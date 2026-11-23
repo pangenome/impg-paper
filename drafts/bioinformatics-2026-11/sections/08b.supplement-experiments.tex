@@ -9,10 +9,10 @@ Every run uses one tagged impg build, and no run uses the \texttt{target/release
 % src: supporting/plan.md sections 4 (binary rebuilt at least 5 times on 2026-11-08) and 9 C1
 Next to each result we store \texttt{sha256sum} of the binary, \texttt{impg -{}-version}, the git commit and the tag.
 % src: supporting/plan.md section 7
-The impg 0.5.0 source under study is commit 0987752, which is 656 commits after the v0.5.0 tag.
-% src: git -C /home/guarracino/git/impg describe --tags (v0.5.0-656-g0987752); impg --version (impg 0.5.0)
+The impg 0.5.0 source under study is commit 4008ae1, which is 659 commits after the v0.5.0 tag.
+% src: git -C /home/guarracino/git/impg describe --tags (v0.5.0-659-g4008ae1); impg --version (impg 0.5.0)
 The build also copies the wfmash and FastGA binaries and the WFA2 shared libraries of wfmash next to impg, so we hash them too.
-% src: impg 0987752 build.rs:20-31 (copies wfmash, the WFA2 shared libraries of wfmash, FastGA, FAtoGDB, GIXmake, GIXrm, ALNtoPAF, PAFtoALN, ONEview); VERIFY_CORRECTIONS.md:107
+% src: impg 4008ae1 build.rs:20-31 (copies wfmash, the WFA2 shared libraries of wfmash, FastGA, FAtoGDB, GIXmake, GIXrm, ALNtoPAF, PAFtoALN, ONEview); VERIFY_CORRECTIONS.md:107
 
 \paragraph{Hardware fields.}
 For each node we report the host name, CPU model, sockets, physical cores, hardware threads, RAM in bytes and swap in bytes.
@@ -27,7 +27,7 @@ The impg option \texttt{-t} sets the thread count, with a default of 4.
 % src: impg index --help, impg query --help (-t default 4)
 Per-query latency runs use one thread.
 Index builds outside the thread sweeps use 16 threads on the workstation and 32 threads on the cluster node.
-% src: lscpu on 2026-11-09 (1 socket, 8 cores per socket, 2 threads per core); Table S1 (B) E1, E3a, E4, E6 index -t 16; E2, E3b index -t 32
+% src: lscpu on 2026-11-09 (1 socket, 8 cores per socket, 2 threads per core); Table S1 (B) E1, E3a, E4 index -t 16; E2, E3b index -t 32
 Thread sweeps use 1, 4, 16 and 48 threads in E2 and 1, 8, 16 and 48 threads in E5, the last as in the Shredtools benchmark.
 % src: supporting/plan.md section 7 E2 and E5; Table S1 (B) E2 batch and E5 index loops; Shivakumar2026shredtools paper.txt:346-349
 The AGC reader opens at most \texttt{IMPG\_AGC\_DECOMPRESSOR\_SLOTS} decompressors, 8 by default and never more than the thread count.
@@ -57,20 +57,20 @@ Identity tests compare the sha256 digests of sorted outputs.
 \texttt{bedtools random} v2.31.1 draws each region set with \texttt{-l} for length, \texttt{-n} for count and a fixed \texttt{-seed} \citep{Quinlan2010bedtools}.
 % src: bedtools random -h (v2.31.1, options -l, -n, -seed, -g)
 For E1, E2 and E3a it draws 1,200 regions per set, and we split them in the order drawn into 1,000 for tuning and 200 as holdout.
-% src: supporting/plan.md section 7 E1; Table S1 (B) E1, E2, E3a blocks (-n 1200); E3b -n 100 per haplotype, E4 and E5 -n 1000, E6 -n 100
+% src: supporting/plan.md section 7 E1; Table S1 (B) E1, E2, E3a blocks (-n 1200); E3b -n 100 per haplotype, E4 and E5 -n 1000
 We sort each set only after the split.
 The genome file comes from \texttt{impg stats -{}-list-sequences}, without its header line, except in the ScRAP arm of E4, which reads the FASTA indexes.
 % src: impg src/main.rs:13267-13277 (prints a Sequence and Length header, then name and length); Table S1 (B) E4 block (y.genome from scrap142/*.fa.gz.fai)
 The seeds are 1 for E1, 2 for E2, 3 for E3a, 4 for E3b, 5 for E4 and 6 for E5.
-They are 7 for the E6 loci, 8 for the E6 C4 haplotypes, 9 for E7 and 10 for E8.
+They are 9 for E7 and 10 for E8.
 % src: supporting/plan.md section 7 E1 to E8
 The harness also fixes the seed of every random pair subset, because \texttt{random:<f>} in impg keeps pairs by a hash threshold.
 % src: sweepga 4713ce0 src/knn_graph.rs:371-392
 
 \paragraph{Tuning and held-out sets.}
-Tuning sets are the 1,000-region sets, the HPRC year-1 chr19 alignments for E4 and the yeast chrV fixture for E6.
-Held-out sets are the 200-region sets, ScRAP 142 for E4 and E9, and the C4 region in 20 haplotypes for E6 \citep{ODonnell2023scrap}.
-% src: supporting/plan.md section 7 E1, E4, E6, E9
+Tuning sets are the 1,000-region sets, the HPRC year-1 chr19 alignments for E4.
+Held-out sets are the 200-region sets, ScRAP 142 for E4 and E9 \citep{ODonnell2023scrap}.
+% src: supporting/plan.md section 7 E1, E4, E9
 Only tuning sets may choose \texttt{-d}, \texttt{-m}, \texttt{-{}-min-transitive-len}, \texttt{-{}-min-distance-between-ranges} or subset fractions.
 % src: supporting/plan.md section 7 (rules for every run)
 We report tuning and held-out scores side by side.
@@ -104,15 +104,14 @@ Scripts with the \texttt{.py} suffix belong to the benchmark harness of code fix
 \toprule
 Tool & Version & Used in \\
 \midrule
-impg & tag to cut (C1), source studied at commit 0987752 (impg 0.5.0) & all \\
-wfmash & wfmash-rs 07ed9a3, vendoring wfmash 9b2a738 & E4, E5, E6 \\
-FastGA & fastga-rs 97a7a56 (pinned in Cargo.lock), bundled with impg & E6, \texttt{-o gfa} arm (default aligner) \\
+impg & tag to cut (C1), source studied at commit 4008ae1 (impg 0.5.0) & all \\
+wfmash & wfmash-rs 07ed9a3, vendoring wfmash 9b2a738 & E4, E5 \\
+FastGA & fastga-rs 97a7a56 (pinned in Cargo.lock), bundled with impg & \texttt{-o gfa} (default aligner) \\
 sweepga & commit 4713ce0 (pinned in Cargo.lock) & E4, E5 \\
-seqwish & v0.7.11-35-gaab5bee & E6 \\
 vg & v1.76.1 & E2, E8 \\
 odgi & v0.9.4-82-g34c461ff & E5 \\
-bedtools & v2.31.1 & E1 to E6, E8 \\
-samtools, bgzip & 1.21 & E3 to E6 \\
+bedtools & v2.31.1 & E1 to E5, E8 \\
+samtools, bgzip & 1.21 & E3 to E5 \\
 pigz & 2.8 & E3, E7 \\
 agc & 3.2.1 & archive checks (C9) \\
 aws-cli & 2.36.24 & downloads \\
@@ -123,7 +122,7 @@ Mumemto & v1.4.0 & E5 \\
 liftOver & to install and pin & E3a \\
 \bottomrule
 \end{tabular}}
-% src: --version of each tool on 2026-11-09; impg 0987752 Cargo.lock (fastga-rs rev 97a7a56299b5a565964123eb907e93c4480c9f32); citation-keys.md (wfmash-rs 07ed9a3 vendors wfmash 9b2a738); Shivakumar2026shredtools paper.txt:637-640 (Mumemto v1.4.0)
+% src: --version of each tool on 2026-11-09; impg 4008ae1 Cargo.lock (fastga-rs rev 97a7a56299b5a565964123eb907e93c4480c9f32); citation-keys.md (wfmash-rs 07ed9a3 vendors wfmash 9b2a738); Shivakumar2026shredtools paper.txt:637-640 (Mumemto v1.4.0)
 
 \medskip
 \noindent\textbf{(B) Commands.} Shared variables, then one block per experiment.
@@ -313,34 +312,6 @@ $IMPG query -a all.paf.gz -i all.t48.impg -b c19_r1000.bed -d 0 -o bedpe -O c19.
 for s in r0.17 r0.06 auto star; do for m in 1 2 3 4 0; do
   $IMPG query -a $s.paf.gz -i $s.t48.impg -b c19_r1000.bed -d 0 -x -m $m -o bedpe \
     -O c19.$s.m$m -t 16; done; done
-
-# E6. Local graphs and restriction (workstation)
-mkdir -p $X/e6 && cd $X/e6
-zcat /home/guarracino/git/impg/tests/test_data/yeast.chrV.fa.gz > yeast.chrV.fa  # gzip, not bgzip
-samtools faidx yeast.chrV.fa && Y=$PWD/yeast.chrV.fa
-$IMPG align --sequence-files $Y --wfmash --format paf --sparsify none -o aln -t 16
-seqwish -p aln/alignments.paf -s $Y -g global.k0.gfa -k 0 -t 16
-seqwish -p aln/alignments.paf -s $Y -g global.k23.gfa -k 23 -t 16
-bgzip -c aln/alignments.paf > aln.paf.gz && $IMPG index -a aln.paf.gz -i aln.impg -f -t 16
-while read -r c b e n rest; do                     # loci100.bed: bedtools random -n 100 -seed 7
-  $IMPG query -a aln.paf.gz -i aln.impg -r "$c:$b-$e" -x -m 0 --min-transitive-len 0 \
-    --min-distance-between-ranges 0 --no-merge -o paf -O C.$n -t 16
-  seqwish -p C.$n.paf -s $Y -g R.$n.k0.gfa -k 0 -t 16
-  seqwish -p C.$n.paf -s $Y -g R.$n.k23.gfa -k 23 -t 16
-  $IMPG query -a aln.paf.gz -i aln.impg -r "$c:$b-$e" -x --no-merge -o paf -O D.$n -t 16
-  seqwish -p D.$n.paf -s $Y -g RD.$n.k0.gfa -k 0 -t 16
-  $IMPG query -a aln.paf.gz -i aln.impg -r "$c:$b-$e" -x -m 0 --min-transitive-len 0 \
-    --min-distance-between-ranges 0 -d 0 -o gfa --gfa-engine seqwish --sequence-files $Y \
-    -O T.$n -t 16
-  for a in "k0 R.$n.k0" "k23 R.$n.k23" "k0 RD.$n.k0" "k0 T.$n"; do set -- $a
-    python3 -I compare_classes.py --global global.$1.gfa --local $2.gfa --closure C.$n.paf \
-      > cmp.$2.tsv; done                        # denominator: the bases of closure C
-done < loci100.bed
-# C4 holdout: 20 haplotypes (seed 8) from the E1 star index; then the same steps on c4_20.fa
-$IMPG query -a $P38 -i ../e1/paf.impg -r 'GRCh38#0#chr6:31891045-32123783' -d 0 \
-  --subset-sequence-list c4_20_contigs.txt --sequence-files $AGC -o fasta -O c4_20 -t 16
-# c4_20.fa names carry ':start-end', so -r on them needs an explicit range, e.g.
-# -r 'GRCh38#0#chr6:31891045-32123783:0-232738'
 
 # E7. Copy representation in the released alignments (workstation)
 mkdir -p $X/e7 && cd $X/e7          # a1..a3.paf.gz: 3 assembly per-target PAF.gz files, seed 9

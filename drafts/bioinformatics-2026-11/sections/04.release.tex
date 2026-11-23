@@ -1,57 +1,25 @@
 \section{The HPRC release 2 implicit pangenome}
 \label{sec:release}
 
-The Human Pangenome Reference Consortium release 2 (HPRC r2) also provides the alignments behind its PGGB graph through impg \citep{HPRC2026resources,Garrison2024pggb}.
-% src: phase1/web/hpp_readme.md:151 (HPRC2026resources): "that same all-vs-all alignment is also provided through IMPG (implicit pangenome)"
-The release README calls these alignments all-vs-all, although they do not cover every haplotype pair.
-% src: phase1/web/hpp_readme.md:149, 151 ("all-vs-all alignment"); scripts/fig2_release.py stdout "ordered pairs 25221 of 216690 = 11.6392%", "unordered pairs 23738 of 108345 = 21.9096%"
-\authornote{Disclose who produced the HPRC r2 IMPG files. The release README (lines 149 to 191) names no producer (plan.md question Q4).}
-The release ships one tracepoint (TPA) file per target haplotype, 466 files in total \citep{Kaushan2026tracepoints,Guarracino2026tpa}.
-% src: phase1/web/hpp_readme.md:183 "one file per haplotype, 466 total"; data/s3_tpas.xml KeyCount 466; per target: GRCh38 TPA and per-target PAF both hold 8,916,633 records (plan.md section 4, proposal-nm-brief.md section 2)
-The 466 files hold 389,234,668 alignment records in 25,070,431,026 bytes (Table~\ref{tab:datasets}).
-% src: scripts/fig2_release.py stdout "files 466 bytes 25070431026 records 389234668" (bytes from data/s3_tpas.xml, records from the TPA headers in data/strtab)
-They comprise 460 HPRC r2 haplotype files from 230 samples, plus GRCh38 and CHM13.
-% src: scripts/fig2_release.py stdout "composition {'reference': 2, 'hprc_r2': 460, 'genbank': 2, 'hg002': 2} hprc_r2 samples 230"; stems in data/partners.tsv column 1 (hprc_r2: 104 hap1, 104 hap2, 126 mat, 126 pat)
-The other four files hold the maternal and paternal assemblies of HG06807 (v1.0, GenBank) and HG002 (v1.1).
-% src: data/partners.tsv column 1 stems HG06807_mat_v1.0.genbank, HG06807_pat_v1.0.genbank, hg002v1.1.mat_MT.PanSN, hg002v1.1.pat.PanSN
-All 466 headers declare Standard tracepoints and the edit-distance complexity metric with a maximum of 128.
-% src: scripts/fig2_release.py stdout "encoding ... ('Standard', 'edit-distance', 128, ('gap-affine-2p', 5, 8, 2, 24, 1)): 466"; header layout ~/.cargo/git/checkouts/tpa-b0b145821a2566b9/f21b012/src/format.rs:869-947
-
+The release ships one TPA file per target haplotype, 466 files with 389,234,668 alignment records in 25,070,431,026 bytes (Table~\ref{tab:datasets})~\citep{HPRC2026resources,Kaushan2026tracepoints}.
+% src: data/partners.tsv; scratchpad phase2/s3_tpas.xml
+The README calls these alignments all-vs-all, although they do not cover every haplotype pair.
+\authornote{Disclose who produced the HPRC r2 IMPG files (plan question Q4). Confirm the HG00272 status noted in the Introduction}
 We read the sequence names in each string table to list the haplotypes that each file aligns (Fig.~\ref{fig:release}).
-% src: scripts/fig2_release.py parse_tpa_prefix (string table layout: tpa f21b012 src/format.rs:1244-1270)
 The GRCh38 and CHM13 files each align all 465 other haplotypes.
-% src: scripts/fig2_release.py stdout "reference GRCh38#0 ... partners 465", "reference CHM13#0 ... partners 465"; data/partner_summary.txt:1
-Each assembly file aligns 35 to 74 other haplotypes, with a median of 52 (Fig.~\ref{fig:release}a).
-% src: scripts/fig2_release.py stdout "assembly files 464 partners min 35 ... max 74 ... median 52.0"; data/partner_summary.txt:2
+Each assembly file aligns 35 to 74 other haplotypes, with a median of 52.
+% src: data/partner_summary.txt
 Together the files store 25,221 of the 216,690 ordered haplotype pairs (11.6392\%).
-% src: scripts/fig2_release.py stdout "ordered pairs 25221 of 216690 = 11.6392%"; data/partner_summary.txt:3; data/pairs_out.txt:1
-By default the index inserts each alignment in both directions, so a pair stored in either file is walked both ways.
-% src: /home/guarracino/git/impg 0987752 src/impg.rs:1686-1709 (ENTRY 2 "if bidirectional && record.query_id != record.target_id", self-alignments skipped); src/main.rs:4085-4090 (--unidirectional turns it off, default bidirectional); src/main.rs:11277-11312 (same flag for per-file index, auto-selected at >= 100 files, and single index)
-The index thus connects 23,738 of the 108,345 unordered pairs (21.9096\%).
-% src: scripts/fig2_release.py stdout "unordered pairs 23738 of 108345 = 21.9096%"; data/pairs_out.txt:3
-For 1,483 of these pairs, both files store alignments \pending{E1b}{index entries against twice the records for one such pair, count}.
-% src: scripts/fig2_release.py stdout "ordered pairs present in both files 2966 unordered 1483"; data/pairs_out.txt:2
-GRCh38 appears as a query in 45 of the 464 assembly files, and CHM13 in 51.
-% src: scripts/fig2_release.py stdout "assembly files listing GRCh38#0 45 of 464", "listing CHM13#0 51 of 464"; data/pairs_out.txt:4
+Because the index inserts each alignment in both directions, it connects 23,738 of the 108,345 unordered pairs (21.9096\%).
+% src: data/pairs_out.txt
 Without the two references, each assembly haplotype has 74 to 123 direct partners (median 98) and reaches all 463 others within 2 hops (Fig.~\ref{fig:release}c).
-% src: scripts/fig2_release.py stdout "non-reference reach of 463: 1 hop min 74 ... max 123 ... median 98.0", "2 hops min 463 ... max 463"; data/pairs_out.txt:6-7
 This reach counts haplotype pairs, not aligned bases \pending{E3}{bp reached per depth from non-reference regions with and without GRCh38 and CHM13 as bridges, percent of region bp}.
-% src: plan.md section 5.4 (NOW for the pair graph, EXP for bases); E3
-The release does not state how the aligned pairs were chosen \authornote{Ask the HPRC builders (plan.md question Q2). The wfmash:auto rule $10\ln(n)/n$ gives 13.1849\% at $n = 466$, against 11.2583\% observed for ordered pairs whose target is an assembly file (24,291 of 215,760).}.
-% src: phase1/web/hpp_readme.md:149-191 (no pair rule stated); scripts/fig2_release.py stdout "nonref pairs 24291 of 215760 = 11.2583%" (fig2_release.py:207-209: all partners of the 464 assembly files over 464 x 465, references included as queries; without them 24195 of 214832 = 11.2623%, my arithmetic); judge-editor.md V8; sweepga 4713ce0 src/knn_graph.rs:202-215 (odgi-shredtools.md C item 8)
+The release does not state how the aligned pairs were chosen.
+\authornote{Ask the HPRC builders (plan question Q2). The wfmash:auto rule $10\ln(n)/n$ gives 13.1849\% at $n = 466$, against 11.2583\% observed for ordered pairs whose target is an assembly file}
 
 We make no storage claim.
-% src: plan.md section 11
-The TPA set is 3.918 times the size of the released GBZ v3 graph (25,070,431,026 vs 6,398,170,680 bytes).
-% src: 25070431026 / 6398170680 = 3.918375 (my arithmetic); TPA bytes data/s3_tpas.xml; GBZ v3 bytes phase2/s3/pggb_wg.tsv (20250930_hprc25272.p98-k311.tmp.fix.v3.gbz)
-TPA files plus the AGC sequence archive take 28,365,501,759 bytes before any impg index.
-% src: 25070431026 + 3295070733 = 28365501759 (my arithmetic); AGC bytes `ls -la` /home/guarracino/git/impg/data/hprcv2/HPRC_r2_assemblies_0.6.1.agc
-This is 4.433 times the GBZ v3 file and 0.840 times the GBZ v1 file (33,768,296,600 bytes).
-% src: 28365501759 / 6398170680 = 4.433377, / 33768296600 = 0.840004 (my arithmetic); GBZ v3 and v1 bytes phase2/s3/pggb_wg.tsv
-The Shredtools index hprcv2\_merged with its bumbl.bi file takes 27,478,774,573 bytes, and hprcv2\_enhanced\_merged takes 31,426,067,714 bytes.
-% src: phase2/gi_all.xml (s3://genome-idx/mumemto/hprc/) hprcv2_merged.bumbl 27424443909 + .bumbl.bi 54330664 = 27478774573; hprcv2_enhanced_merged.bumbl 31371728522 + .bumbl.bi 54339192 = 31426067714 (my arithmetic); the bucket also holds hprcv2, hprcv2_filt and hprcv2_enhanced_filt
-The Shredtools web client queries an enhanced HPRC r2 index remotely by HTTP Range requests, which impg does not support \citep{Shivakumar2026shredtools}.
-% src: paper.txt:473-481 (HTTP Range), 497 (Fig. 5); odgi-shredtools.md B3 Fig. 5 "HPRCr2 (enhanced) index"; odgi-shredtools.md section C item 7 (no HTTP code in impg)
+The TPA set is 3.918 times the released GBZ v3 graph (25,070,431,026 against 6,398,170,680 bytes), and 0.840 times the GBZ v1 file (33,768,296,600 bytes) when the 3,295,070,733-byte AGC archive is added.
+% src: S3 listings 2026-11-08; supporting/plan.md section 4
 Table~\ref{tab:semantics} lists what each regional operation takes, returns and guarantees.
 
 \begin{table*}[!t]
@@ -86,14 +54,14 @@ HPRC year-1 chr19 PGGB graph & 90 haplotypes (pggb -n 90) & 345,202,999 (GFA.gz)
 % src: plan.md section 7 E4 (accessions and download path not checked); ODonnell2023scrap
 ScRAP \textit{S. cerevisiae} & 142 strains \authornote{haplotype count not checked} & \authornote{not checked} & \citet{ODonnell2023scrap} \authornote{accessions} & Holdout never used for tuning (E4, E9) \\
 % src: zcat /home/guarracino/git/impg/tests/test_data/yeast.chrV.fa.gz: 7 headers, 4029392 bp; ls -la 1254257 bytes; git ls-files (tracked, added in 46a0249)
-Yeast chrV fixture & 7 sequences, 4,029,392 bp & 1,254,257 & \url{tests/test_data/yeast.chrV.fa.gz} in impg \citep{Guarracino2026impg} & Tests, local graph tuning (E6) \\
+Yeast chrV fixture & 7 sequences, 4,029,392 bp & 1,254,257 & \url{tests/test_data/yeast.chrV.fa.gz} in impg \citep{Guarracino2026impg} & Tests \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \begin{table*}[!t]
 \caption{\label{tab:semantics}What each regional operation takes, returns and guarantees.
-impg facts come from impg 0.5.0 help text and source at commit 0987752.
+impg facts come from impg 0.5.0 help text and source at commit 4008ae1.
 Shredtools facts come from its preprint \citep{Shivakumar2026shredtools}, and other tools from their help, usage text or README \citep{Guarracino2022odgi,Garrison2018vg,Kent2003chain,Kuhn2013ucsc,Hickey2013hal,Chin2023pgrtk}.
 ``Not stated'' means that we found no statement in those sources.}
 \centering
@@ -129,21 +97,14 @@ PGR-TK pgr-query & Query sequence (FASTA), AGC-backed minimizer database & Hit s
 \end{tabular}
 \end{table*}
 
+
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{fig/fig2_release.pdf}
 \caption{\label{fig:release}The HPRC r2 TPA files as an alignment network.
-Each TPA file holds the alignments that target one haplotype, and its string table names every haplotype that the file aligns.
-(\textbf{a}) Partner haplotypes per assembly file for the 464 assembly files.
-Counts include GRCh38 and CHM13 where a file lists them (45 and 51 files).
-The dashed line marks the median, 52.
+(\textbf{a}) Partner haplotypes per assembly file for the 464 assembly files, with the median 52 dashed.
 The GRCh38 and CHM13 files list 465 partners each and are not shown.
-(\textbf{b}) File size in the S3 listing against alignment records in the header, for all 466 files, on log axes.
-The two reference files are labelled.
-(\textbf{c}) Non-reference haplotypes reached from each of the 464 assembly haplotypes in the undirected pair graph without GRCh38 and CHM13.
-One hop counts direct partners stored in either file, and two hops add their partners.
-The dotted line marks all 463 others, and points are spread vertically for visibility.
-Pairs come from sequence names, not from aligned bases, and E3 measures reach in bases.
-Data are the 466 string tables and the S3 listing in data/, and the script is scripts/fig2\_release.py.}
-% src: scripts/fig2_release.py stdout (panel a histogram, panel b ranges, panel c histograms); data/pairs_out.txt; data/partner_summary.txt
+(\textbf{b}) File size against alignment records for all 466 files, on log axes.
+(\textbf{c}) Non-reference haplotypes reached within one and two hops without GRCh38 and CHM13, from sequence names and not from aligned bases.
+Data are in data/, and the script is scripts/fig2\_release.py.}
 \end{figure*}

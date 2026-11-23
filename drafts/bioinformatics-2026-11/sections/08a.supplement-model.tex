@@ -1,6 +1,6 @@
 % Supplement, part a: model notes S1-S4.
 % Source paths in "% src:" comments.
-%   src/..., tests/... and Cargo.toml are relative to /home/guarracino/git/impg at HEAD 0987752 (impg 0.5.0).
+%   src/..., tests/... and Cargo.toml are relative to /home/guarracino/git/impg at HEAD 4008ae1 (impg 0.5.0).
 %   T: is short for tests/test_transitive_integrity.rs.
 %   sweepga@4713ce0 is /home/guarracino/.cargo/git/checkouts/sweepga-d4f4c2d347bec45b/4713ce0 (Cargo.toml:71).
 %   seqwish@0a7e580 is /home/guarracino/.cargo/git/checkouts/seqwish-be7416204a0fe48d/0a7e580 (Cargo.lock:2872-2874).
@@ -157,39 +157,6 @@ With \texttt{-{}-unidirectional}, the tree of $x$ misses $r$ when $x$ is the que
 Self-hits are written but not expanded (line 2575).
 With \texttt{-{}-approximate} the boundary is interpolated (lines 1471-1520), and Lemma 1 can fail.
 A dropped tracepoint hit removes its columns (lines 1230-1236, 1247-1254, 1330-1338).
-
-\textbf{Assumptions of Proposition \ref{prop:restrict}.}
-(B1) A seqwish match is an \texttt{M}, \texttt{=} or \texttt{X} column with equal bases, not \texttt{N}, at different positions (seqwish@0a7e580 src/alignments.rs:133, 202-204, and seqwish-cpp src/alignments.cpp:54-83).
-(B2) seqwish runs with \texttt{-k} at most 1 and with \texttt{-r}, \texttt{-l} and \texttt{-f} at their default 0.
-Each of these four options can depend on context outside $C$ (seqwish \texttt{-{}-help}).
-(B3) seqwish puts two oriented positions in one node class exactly when the closure of its matches makes them equivalent \citep{Garrison2023seqwish}.
-\authornote{(B3) is the definition in the seqwish paper. We did not check in the seqwish code that the batched transitive closure (-B) gives the same classes for every batch size.}
-(B4) $C$ is closed under $R(A)$.
-(B5) $A|_C$ has exactly the aligned columns of $A$ with both bases in $C$, with the same bases and strands.
-(B6) Both runs read the same sequences.
-We compare node classes, not node identifiers or node boundaries, because compaction can cut nodes differently at the ends of $C$.
-
-\textbf{Proof of Proposition \ref{prop:restrict}.}
-Let $Q_C$ be the oriented positions of the bases of $C$.
-By (B1) and (B5), $R(A|_C)=R(A)\cap(Q_C\times Q_C)$, and by (B2) seqwish keeps every match in both runs.
-For $u,v\in Q_C$, a chain of matches of $A|_C$ is a chain of matches of $A$, so $u\equiv_{A|_C}v$ implies $u\equiv_A v$.
-Conversely, by (B4) and induction, every link of a chain of matches of $A$ from $u$ stays in $Q_C$ and so lies in $R(A|_C)$.
-Hence the two relations agree on $Q_C$, every class of $\equiv_A$ that meets $Q_C$ lies inside it, and (B3) gives the claim.
-$\square$
-
-\textbf{Why \texttt{-k} must be at most 1.}
-Closedness allows a run of 5 matches with 2 columns outside $C$ and 3 inside, cut at the same column on both sequences.
-At \texttt{-k 4}, seqwish keeps the run of 5 in $G(A)$ and drops the run of 3 in $G(A|_C)$ (seqwish@0a7e580 src/alignments.rs:141).
-
-\textbf{Link between the propositions.}
-Under (A1) to (A7) with no self-alignment, $V$ is closed under $R(A)$, so Proposition \ref{prop:restrict} applies with $C=V$.
-With \texttt{-{}-no-merge} and \texttt{-o paf}, every processed frontier interval $J$ and entry $r$ give one row with the CIGAR slice of $r$ over $J$.
-% src: lines 2509-2523, 2559-2571; src/main.rs:12195-12295
-By Lemma 2 and Proposition \ref{prop:closed}, the matches of these rows are exactly $R(A)\cap(Q_V\times Q_V)$, and columns written twice do not change the closure.
-seqwish on these rows should therefore give the classes of $G(A)$ over $V$.
-We derived this from the code, no test covers PAF output on the alignment backend, and \texttt{-o gfa} does not use these rows.
-% src: VERIFY_CORRECTIONS.md (query output formats); src/main.rs:12324-12340
-\pending{E6}{bases of V whose node class differs between seqwish on the closure PAF and the global seqwish graph, on yeast chrV and the C4 holdout}
 
 \subsection*{Supplementary Note S3: sparsification strategies as implemented}
 

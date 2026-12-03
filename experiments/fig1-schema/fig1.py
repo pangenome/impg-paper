@@ -77,8 +77,8 @@ apps = [
     ("Partitioning", "split and lace regions", "partition→lace", "part"),
     ("Genotyping", "call haplotype pairs", "map→genotype", "geno"),
     ("Similarity", "region identity and PCA", "similarity", "sim"),
-    ("Conservation analysis", "homologs per window", "depth", "cons"),
-    ("PHR calling", "shared chromosome ends", "query", "phr"),
+    ("Conservation", "homologs per window", "depth", "cons"),
+    ("PHR calling", "pseudo-homologous regions", "query", "phr"),
     ("Refinement", "optimize boundaries", "refine", "ref"),
 ]
 # sketch centre in its own coordinates (gx = 22, gy = 0)

@@ -40,7 +40,7 @@ Builds htslib and jemalloc from source into `deps/prefix` (lambda01 has neither)
 scripts/01-input.sh > logs/01-input.log 2>&1
 ```
 
-Records checksum, size and the haplotype list, and makes `input/yeast3.fa` and `input/yeast9.fa` (S288C#0 and the first 2 or 8 other haplotypes by name; yeast9 is the smallest set where the sparse strategies can select fewer haplotype pairs than all pairs) to test every step before the full runs.
+Records checksum, size and the haplotype list, and makes `input/yeast9.fa`: the reference S288C#0 plus 8 haplotypes drawn at random (seed 42), the smallest set where the sparse strategies can select fewer haplotype pairs than all pairs. Every step runs on it before the full runs.
 
 ### 2. Alignment: three strategies, two formats
 
@@ -79,7 +79,7 @@ scripts/04-syng.sh FASTA LABEL
 
 ### Test subset
 
-`scripts/run-subset.sh yeast3` (and `yeast9`) runs steps 2 to 4 on that subset for every strategy and format before the full runs on `input/yeast.fa`.
+`scripts/run-subset.sh yeast9` runs steps 2 to 4 on yeast9 for every strategy and format before the full runs on `input/yeast.fa`.
 
 So each analysis below runs on 3 strategies × 3 alignment formats (PAF, 1ALN, TPA) plus the syncmer graph, and the comparison covers results and cost.
 

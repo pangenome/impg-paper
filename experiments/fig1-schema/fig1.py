@@ -78,7 +78,7 @@ apps = [
     ("Genotyping", "call haplotype pairs", "map→genotype", "geno"),
     ("Similarity", "region identity and PCA", "similarity", "sim"),
     ("Conservation", "homologs per window", "depth", "cons"),
-    ("PHR calling", "pseudo-homolog regions", "query", "phr"),
+    ("PHR calling", "pseudo-homolog regions", "untangle", "phr"),
     ("Refinement", "optimize boundaries", "refine", "ref"),
 ]
 # sketch centre in its own coordinates (gx = 22, gy = 0)

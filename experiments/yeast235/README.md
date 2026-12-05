@@ -44,8 +44,8 @@ Records checksum, size and the haplotype list, and makes two nested subsets, eac
 
 | Subset | Haplotypes | Contigs | bp | Use |
 |---|---|---|---|---|
-| `yeast9` | S288C#0 + 8 random | 183 | 108,268,451 | quick checks; smallest set where the sparse strategies can select fewer pairs than all pairs |
-| `yeast50` | yeast9 + 41 random | 1,896 | 668,528,183 | realistic checks (the FastGA band-clip hang appeared only from 100 haplotypes) |
+| `yeast7` | S288C#0 + 6 random | 150 | 84,187,245 | quick checks; smallest set where giant:0.99 can select fewer pairs than all pairs (tree:5:2:0.05 keeps all pairs here) |
+| `yeast50` | yeast7 + 2 + 41 random | 1,896 | 668,528,183 | realistic checks (the FastGA band-clip hang appeared only from 100 haplotypes) |
 | `yeast235` | all | 9,901 | 3,336,976,858 | final run only, when everything else is complete |
 
 ### 2. Alignment: two aligners, three strategies
@@ -87,7 +87,7 @@ scripts/04-syng.sh FASTA LABEL
 
 ### Test subset
 
-`scripts/run-subset.sh SUBSET` runs steps 2 to 4 for every aligner, strategy and format on `input/SUBSET.fa`: yeast9 for every change, yeast50 before results, `yeast` (all 235) only for the final run.
+`scripts/run-subset.sh SUBSET` runs steps 2 to 4 for every aligner, strategy and format on `input/SUBSET.fa`: yeast7 for every change, yeast50 before results, `yeast` (all 235) only for the final run.
 
 So each analysis below runs on FastGA (PAF, 1ALN, TPA), on wfmash with 3 strategies (PAF, TPA) and on the syncmer graph, and the comparison covers results and cost.
 

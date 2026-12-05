@@ -1,10 +1,11 @@
 # Shared settings for every step. Edit only here.
 IMPG_REPO=https://github.com/pangenome/impg.git
-IMPG_COMMIT=54ed2c2498c04332a7b475b3d712e8082db11203   # main, 2026-11-30
+IMPG_COMMIT=3e984eb9af7bf47e7e4df50aa3d383b16541296c   # main, 2026-12-05 (FastGA Local_Alignment band clip, #351)
 YEAST_FA=/mnt/nvme3n1/erikg/sxgc-yeast/syng/yeast.fa   # 235 SAMPLE#HAP haplotypes, 3,336,976,858 bp
 ROOT=/mnt/nvme3n1/guarracino/impg-paper/yeast235       # work directory on lambda01
 THREADS=32   # FastGA GIXmake refuses more than 32 threads ("# of threads can be at most 32")
-IMPG=$ROOT/impg/target/release/impg
+IMPG_DIR=$ROOT/impg-${IMPG_COMMIT:0:7}   # one checkout per commit, so a rebuild never replaces a running binary
+IMPG=$IMPG_DIR/target/release/impg
 log() { echo "[$(date -Is)] $*" >&2; }
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 export PATH=$HOME/.cargo/bin:$PATH

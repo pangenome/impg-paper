@@ -34,37 +34,46 @@ scripts/00-build.sh > logs/00-build.log 2>&1
 
 Builds htslib and jemalloc from source into `deps/prefix` (lambda01 has neither), clones `pangenome/impg`, checks out `IMPG_COMMIT`, builds with `cargo build --release` and writes compiler, library, impg and machine versions to `logs/versions.txt`. `scripts/00b-build-cigzip.sh` does the same for cigzip.
 
-### 1. Input and test subset
+### 1. Input and nested subsets
 
 ```
 scripts/01-input.sh > logs/01-input.log 2>&1
 ```
 
-Records checksum, size and the haplotype list, and makes `input/yeast9.fa`: the reference S288C#0 plus 8 haplotypes drawn at random (seed 42), the smallest set where the sparse strategies can select fewer haplotype pairs than all pairs. Every step runs on it before the full runs.
+Records checksum, size and the haplotype list, and makes three nested subsets, each with the reference S288C#0 (draws with seed 42):
 
-### 2. Alignment: three strategies, two formats
+| Subset | Haplotypes | Contigs | bp | Use |
+|---|---|---|---|---|
+| `yeast5` | S288C#0 + 4 of yeast9 | 84 | 60,407,595 | quickest checks |
+| `yeast9` | S288C#0 + 8 random | 183 | 108,268,451 | quick checks; smallest set where the sparse strategies can select fewer pairs than all pairs |
+| `yeast50` | yeast9 + 41 random | 1,896 | 668,528,183 | realistic checks (the FastGA band-clip hang appeared only from 100 haplotypes) |
+| `yeast235` | all | 9,901 | 3,336,976,858 | final run only, when everything else is complete |
+
+### 2. Alignment: two aligners, three strategies
 
 ```
-scripts/02-align.sh FASTA LABEL SPARSIFY FORMAT
+scripts/02-align.sh FASTA LABEL ALIGNER SPARSIFY FORMAT
 ```
 
-`impg align` with FastGA (default aligner). Every strategy is run in both formats that `impg align` writes:
+`impg align` with two aligners:
+
+| ALIGNER | SPARSIFY | FORMAT |
+|---|---|---|
+| `fastga` (default) | `none` only: FastGA aligns every pair in one run, and impg rejects `--sparsify` with FastGA | `paf`, `1aln` |
+| `wfmash` | `none`, `giant:0.99`, `tree:5:2:0.05`: wfmash aligns only the selected pairs, so the strategies are compared here | `paf` |
 
 | SPARSIFY | Pairs |
 |---|---|
 | `none` | all pairs |
 | `giant:0.99` | at 0.99 impg turns this into `tree:2:1:0.01`, not an Erdős–Rényi graph (impg README) |
-| `tree:5:2:0.05` | 5 nearest, 2 farthest and 5% random pairs by Mash distance (what `auto` picks above 50 samples) |
+| `tree:5:2:0.05` | 5 nearest, 2 farthest and 5% random haplotype pairs by Mash distance (what `auto` picks above 50 samples) |
 
-| FORMAT | |
-|---|---|
-| `paf` | PAF with `cg:Z` CIGAR |
-| `1aln` | FastGA native binary alignment |
+Pairs are chosen between haplotypes, then every contig pair of a chosen haplotype pair is aligned.
 
 ### 3. TPA from PAF
 
 ```
-scripts/03-tpa.sh LABEL SPARSIFY
+scripts/03-tpa.sh LABEL ALIGNER SPARSIFY
 ```
 
 `cigzip compress` (commit in `config.sh`, built by `00b-build-cigzip.sh`) turns each PAF of step 2 into TPA, with standard tracepoints and default settings.
@@ -79,13 +88,13 @@ scripts/04-syng.sh FASTA LABEL
 
 ### Test subset
 
-`scripts/run-subset.sh yeast9` runs steps 2 to 4 on yeast9 for every strategy and format before the full runs on `input/yeast.fa`.
+`scripts/run-subset.sh SUBSET` runs steps 2 to 4 for every aligner, strategy and format on `input/SUBSET.fa`: yeast5 or yeast9 for every change, yeast50 before results, `yeast` (all 235) only for the final run.
 
-So each analysis below runs on 3 strategies × 3 alignment formats (PAF, 1ALN, TPA) plus the syncmer graph, and the comparison covers results and cost.
+So each analysis below runs on FastGA (PAF, 1ALN, TPA), on wfmash with 3 strategies (PAF, TPA) and on the syncmer graph, and the comparison covers results and cost.
 
 ### 5 to 11. Analyses of Fig. 1
 
-To be written after step 2 passes on the test subset:
+To be written after step 2 passes on the subsets:
 
 | Fig. 1 tile | Commands |
 |---|---|

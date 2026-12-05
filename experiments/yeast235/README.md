@@ -40,11 +40,10 @@ Builds htslib and jemalloc from source into `deps/prefix` (lambda01 has neither)
 scripts/01-input.sh > logs/01-input.log 2>&1
 ```
 
-Records checksum, size and the haplotype list, and makes three nested subsets, each with the reference S288C#0 (draws with seed 42):
+Records checksum, size and the haplotype list, and makes two nested subsets, each with the reference S288C#0 (draws with seed 42):
 
 | Subset | Haplotypes | Contigs | bp | Use |
 |---|---|---|---|---|
-| `yeast5` | S288C#0 + 4 of yeast9 | 84 | 60,407,595 | quickest checks |
 | `yeast9` | S288C#0 + 8 random | 183 | 108,268,451 | quick checks; smallest set where the sparse strategies can select fewer pairs than all pairs |
 | `yeast50` | yeast9 + 41 random | 1,896 | 668,528,183 | realistic checks (the FastGA band-clip hang appeared only from 100 haplotypes) |
 | `yeast235` | all | 9,901 | 3,336,976,858 | final run only, when everything else is complete |
@@ -88,7 +87,7 @@ scripts/04-syng.sh FASTA LABEL
 
 ### Test subset
 
-`scripts/run-subset.sh SUBSET` runs steps 2 to 4 for every aligner, strategy and format on `input/SUBSET.fa`: yeast5 or yeast9 for every change, yeast50 before results, `yeast` (all 235) only for the final run.
+`scripts/run-subset.sh SUBSET` runs steps 2 to 4 for every aligner, strategy and format on `input/SUBSET.fa`: yeast9 for every change, yeast50 before results, `yeast` (all 235) only for the final run.
 
 So each analysis below runs on FastGA (PAF, 1ALN, TPA), on wfmash with 3 strategies (PAF, TPA) and on the syncmer graph, and the comparison covers results and cost.
 

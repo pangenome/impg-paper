@@ -1,0 +1,148 @@
+\section{Implementation}
+\label{sec:implementation}
+
+impg keeps one interval tree per target sequence~\citep{Jones2024coitrees} (Fig. \ref{fig:overview}b).
+% src: src/impg.rs:164-226
+An entry holds the other sequence, both coordinate pairs, the strand, a REVERSED flag and the byte offset or record number of the alignment in its file, and the index stores no CIGAR and no sequence.
+% src: src/impg.rs:164-226, QueryMetadata
+Each alignment enters the tree of its target and, flagged REVERSED with swapped coordinates, the tree of its query, so a query on any sequence reaches every alignment that touches it.
+% src: src/impg.rs:1686-1712
+An IMPGIDX2 file stores the names, one block per tree and a trailing tree map, and a query decodes only the trees it touches.
+% src: src/impg.rs:1758-1954
+For PAF input, impg reads the CIGAR at the stored offset and walks it once.
+TPA and 1ALN files store tracepoints~\citep{Guarracino2026tpa,Myers2025fastga,Kaushan2026tracepoints}.
+For them impg fetches the sequence of the overlapping segments from FASTA or AGC~\citep{Deorowicz2023agc} and rebuilds their CIGAR with WFA2~\citep{MarcoSola2021wfa}.
+% src: src/impg.rs:744-1204, 1206-1362
+A hit whose tracepoints cannot be rebuilt is dropped with a debug message only.
+\pending{E1}{percentage of identical sorted rows between TPA exact and PAF projection of the same records at -m 0, 1 and 2, and the number of dropped tracepoint hits}
+\texttt{-{}-approximate} interpolates boundaries inside the first and last segment, without sequences, for BED and BEDPE output.
+% src: src/impg.rs:1419-1637
+\texttt{query} writes BED, BEDPE, PAF, FASTA, GFA, VCF and MAF.
+% src: src/main.rs help of query
+With \texttt{-o gfa}, impg merges the projected intervals, drops their CIGARs and builds a graph from their sequences by new alignment with sweepga, seqwish, smoothxg and GFAffix~\citep{Garrison2023seqwish,Garrison2025smoothxg,Doerr2026gfaffix}.
+% src: src/main.rs:12326-12339; supporting/plan.md section 10
+These graphs come from new alignments, so they need not match any part of $G(A)$.
+\texttt{partition} cuts unassigned bases into windows of \texttt{-w} bp and computes the closure of each with assigned bases masked.
+\texttt{refine} widens a locus in steps of 1,000 bp to maximize the sequences, haplotypes or samples that span both ends.
+% src: src/commands/partition.rs:159-751; src/commands/refine.rs
+Coordinates are 32-bit and operation lengths 29-bit, so impg does not support sequences above 2,147,483,647 bp.
+% src: src/impg.rs:80-109, 164-174
+We use one combined index (\texttt{-i}), not the per-file mode that 100 or more files select by default.
+% src: src/main.rs:11277-11291
+Supplementary Note S6 gives the format, memory model and defaults.
+
+% Section 3: Implementation.
+% Source paths in "% src:" comments.
+%   src/..., tests/... and Cargo.toml are relative to /home/guarracino/git/impg at HEAD 4008ae1 (impg 0.5.0).
+%   "impg <cmd> --help" refers to the saved help texts /tmp/claude-1000/-home-guarracino-git-impg-paper/ed3cfa77-35b3-454f-91de-3d0a63c6ad53/scratchpad/phase2/plan_help_<cmd>.txt.
+%   plan.md is /home/guarracino/git/impg-paper/drafts/bioinformatics-2026-11/supporting/plan.md.
+%   VERIFY_CORRECTIONS.md is /tmp/claude-1000/-home-guarracino-git-impg-paper/ed3cfa77-35b3-454f-91de-3d0a63c6ad53/scratchpad/phase1/VERIFY_CORRECTIONS.md.
+
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >={Stealth[length=1.8mm]},
+  bar/.style={draw, fill=gray!15},
+  plab/.style={font=\bfseries\normalsize, anchor=north west, inner sep=0pt},
+  ptitle/.style={font=\footnotesize\bfseries, anchor=west},
+  entry/.style={draw, rounded corners=1pt, font=\scriptsize, minimum height=4mm, minimum width=19mm, inner sep=1.5pt, anchor=west},
+  fline/.style={font=\ttfamily\scriptsize, anchor=west, inner sep=1.5pt},
+  blk/.style={draw, fill=gray!10, minimum height=5mm, font=\scriptsize, inner sep=1.5pt},
+  obox/.style={draw, rounded corners=2pt, fill=white, align=left, font=\ttfamily\scriptsize, inner sep=2pt, anchor=north west},
+  hop/.style={->, thick, red!70!black},
+]
+%% panel a: sequences and alignments
+\node[plab] at (0,9.95) {a};
+\node[ptitle] at (0.4,9.8) {Alignments as an implicit graph};
+\fill[blue!20] (1.4,8.8) -- (3.4,8.8) -- (3.4,7.7) -- (1.4,7.7) -- cycle;
+\fill[blue!20] (3.9,8.8) -- (5.9,8.8) -- (5.4,7.7) -- (3.4,7.7) -- cycle;
+\fill[orange!35] (3.0,7.4) -- (7.6,7.4) -- (3.0,6.3) -- (7.6,6.3) -- cycle;
+\draw[bar] (1.0,8.8) rectangle (8.2,9.1);
+\node[anchor=east] at (0.95,8.95) {A};
+\draw[bar] (1.0,7.4) rectangle (8.2,7.7);
+\node[anchor=east] at (0.95,7.55) {B};
+\draw[bar] (1.0,6.0) rectangle (8.2,6.3);
+\node[anchor=east] at (0.95,6.15) {C};
+\draw[decorate, decoration={brace, amplitude=2pt}] (3.4,9.15) -- (3.9,9.15) node[midway, above=1pt, font=\scriptsize] {insertion in A};
+\node[font=\scriptsize] at (2.4,8.25) {$a_1$, strand $+$};
+\node[font=\scriptsize, anchor=west] at (7.7,6.85) {$a_2$, strand $-$};
+\node[font=\scriptsize] at (4.6,5.55) {$G(A)$ is implied by $A$ and never built};
+%% panel b: index
+\node[plab] at (9.4,9.95) {b};
+\node[ptitle] at (9.8,9.8) {Index: one interval tree per target};
+\node[anchor=east] at (10.9,9.05) {$T_A$};
+\node[entry, fill=blue!20] (eA) at (11.0,9.05) {$a_1^{R}\to$ B};
+\node[anchor=east] at (10.9,8.5) {$T_B$};
+\node[entry, fill=blue!20] (eB1) at (11.0,8.5) {$a_1\to$ A};
+\node[entry, fill=orange!35] (eB2) at (11.0,8.0) {$a_2^{R}\to$ C};
+\node[anchor=east] at (10.9,7.45) {$T_C$};
+\node[entry, fill=orange!35] (eC) at (11.0,7.45) {$a_2\to$ B};
+\draw[fill=gray!5] (13.3,7.2) rectangle (18.3,9.4);
+\node[font=\scriptsize, anchor=north west] at (13.35,9.38) {alignment file (PAF, TPA or 1ALN)};
+\node[fline, fill=blue!20] (r1) at (13.45,8.65) {A 0 110 + B 0 100 50=10I50=};
+\node[fline, fill=orange!35] (r2) at (13.45,7.75) {B 0 100 - C 0 100 100=};
+\draw[->, gray!60!black] (eA.east) to[out=0, in=180] (r1.west);
+\draw[->, gray!60!black] (eB1.east) to[out=0, in=180] (r1.west);
+\draw[->, gray!60!black] (eB2.east) to[out=0, in=180] (r2.west);
+\draw[->, gray!60!black] (eC.east) to[out=0, in=180] (r2.west);
+\node[font=\scriptsize, anchor=west] at (9.8,6.95) {entry: other sequence, coordinates, strand, flag $R$, offset or record number (no CIGAR)};
+\node[font=\scriptsize, anchor=west] at (9.8,6.55) {IMPGIDX2 file};
+\node[blk, minimum width=9mm, anchor=west] (m1) at (9.8,6.1) {magic};
+\node[blk, minimum width=13mm, right=0pt of m1] (m2) {map offset};
+\node[blk, minimum width=10mm, right=0pt of m2] (m3) {names};
+\node[blk, minimum width=9mm, fill=white, right=0pt of m3] (m4) {$T_A$};
+\node[blk, minimum width=9mm, fill=white, right=0pt of m4] (m5) {$T_B$};
+\node[blk, minimum width=9mm, fill=white, right=0pt of m5] (m6) {$T_C$};
+\node[blk, minimum width=13mm, right=0pt of m6] (m7) {tree map};
+\draw[->, red!70!black] (m7.south) to[out=-150, in=-30] node[below, font=\scriptsize] {decoded on first use} (m5.south);
+%% panel c: two-hop closure
+\node[plab] at (0,4.75) {c};
+\node[ptitle] at (0.4,4.6) {Two-hop projection of $I$ ($m=2$)};
+\draw[bar] (1.0,3.6) rectangle (8.2,3.9);
+\node[anchor=east] at (0.95,3.75) {A};
+\draw[bar] (1.0,2.2) rectangle (8.2,2.5);
+\node[anchor=east] at (0.95,2.35) {B};
+\draw[bar] (1.0,0.8) rectangle (8.2,1.1);
+\node[anchor=east] at (0.95,0.95) {C};
+\fill[red!60] (2.6,3.6) rectangle (4.4,3.9);
+\fill[red!20] (3.2,3.6) rectangle (3.8,3.9);
+\node[font=\scriptsize, anchor=south] at (3.5,3.92) {$I=$ A:40-70, depth 0};
+\fill[red!60] (2.6,2.2) rectangle (3.8,2.5);
+\draw[->, white, thick] (2.75,2.35) -- (3.65,2.35);
+\node[font=\scriptsize, anchor=south west] at (4.2,2.52) {B:40-60, strand $+$, depth 1};
+\fill[red!60] (2.6,0.8) rectangle (3.8,1.1);
+\draw[->, white, thick] (3.65,0.95) -- (2.75,0.95);
+\node[font=\scriptsize, anchor=south west] at (4.2,1.12) {C:40-60, strand $-$, depth 2};
+\draw[hop] (3.2,3.55) -- node[right, font=\scriptsize] {through $a_1^{R}$} (3.2,2.55);
+\draw[hop] (3.2,2.15) -- node[right, font=\scriptsize] {through $a_2^{R}$} (3.2,1.15);
+\node[font=\scriptsize] at (4.6,0.3) {visited sets $V_A$, $V_B$, $V_C$ keep only new parts};
+%% panel d: outputs
+\node[plab] at (9.4,4.75) {d};
+\node[ptitle] at (9.8,4.6) {Outputs};
+\node[obox] at (9.8,4.25) {BED (merged)\\A 40 70 A:40-70 . +\\B 40 60 A:40-70 . +\\C 40 60 A:40-70 . -};
+\node[obox] at (14.6,4.25) {FASTA\\>A:40-70\\ACGT...\\>B:40-60\\ACGT...\\>C:40-60\\ACGT...};
+\node[obox] at (9.8,2.0) {PAF, one row per hop\\C 1000 40 60 - B 1000 40 60\\20 20 255 gi:f:1 bi:f:1 cg:Z:20= ...};
+\node[font=\scriptsize, anchor=west] at (15.0,1.75) {local GFA (re-aligned)};
+\node[draw, circle, inner sep=1.6pt, fill=white] (g1) at (15.3,1.1) {};
+\node[draw, circle, inner sep=1.6pt, fill=white] (g2) at (16.0,1.1) {};
+\node[draw, circle, inner sep=1.6pt, fill=white] (g3) at (16.7,1.1) {};
+\node[draw, circle, inner sep=1.6pt, fill=white] (g4) at (17.4,1.1) {};
+\node[draw, circle, inner sep=1.6pt, fill=white] (g5) at (16.35,0.5) {};
+\draw (g1) -- (g2) -- (g3) -- (g4);
+\draw (g2) -- (g5) -- (g3);
+\end{tikzpicture}%
+}
+\caption{The implicit pangenome graph in impg.
+(a) Three sequences and two pairwise alignments, one with a 10 bp insertion in A and one on the minus strand.
+They imply the graph $G(A)$ that seqwish would induce, and impg never builds it.
+(b) One interval tree per sequence.
+Each alignment enters the tree of its target and, with the REVERSED flag $R$, the tree of its query, and an entry points into the alignment file and stores no CIGAR.
+(c) A query at depth $m=2$ projects A:40-70 to B:40-60 and then to C:40-60 on the minus strand.
+Visited sets keep only new parts.
+(d) Outputs of \texttt{query}.
+Coordinates follow the code with \texttt{-x -m 2 -d 0} and \texttt{-{}-min-transitive-len 0} (derived, not run).}
+\label{fig:overview}
+\end{figure*}

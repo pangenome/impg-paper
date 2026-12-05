@@ -1,0 +1,23 @@
+\section{Introduction}
+\label{sec:intro}
+
+% P1. Pangenomes replace one reference with many assembled sequences.
+Collections of assembled sequences now replace a single reference in human, yeast and many other species~\citep{Liao2023hprc,Lucas2026hprc2,ODonnell2023scrap}.
+\authornote{one sentence on what users want from a pangenome: compare one region across all sequences}
+
+% P2. Graphs answer this, but cost a whole build first.
+Variation graphs answer such questions, but PGGB and Minigraph-Cactus build the graph of a whole chromosome or genome before one region can be studied~\citep{Garrison2024pggb,Hickey2024minigraphcactus}.
+\authornote{cost of a whole build, with a number from the PGGB or Minigraph-Cactus papers}
+
+% P3. The alignments already hold the homology.
+Every graph built by PGGB starts from all-to-all pairwise alignments, and these alignments already hold the homology between the sequences~\citep{Garrison2024pggb,Guarracino2024wfmash}.
+Release 2 of the Human Pangenome Reference Consortium distributes these alignments~\citep{HPRC2026resources,Lucas2026hprc2}.
+A syncmer graph holds the same homology without alignment, as shared syncmers along the path of each sequence~\citep{Durbin2026syng}.
+
+% P4. Other tools: Shredtools, PGR-TK, liftover tools.
+\authornote{position against Shredtools, PGR-TK and liftover tools, one sentence each}~\citep{Shivakumar2026shredtools,Chin2023pgrtk,Shumate2021liftoff}.
+
+% P5. What we present.
+We present impg, which treats this homology as an implicit pangenome graph and queries it without building a variation graph first (Fig.~\ref{fig:overview}).
+impg reads three inputs, projects any region with one kernel, and builds seven applications on top of the kernel.
+We show every application on 235 yeast haplotypes, starting from one FASTA file, and the kernel at human pangenome scale.

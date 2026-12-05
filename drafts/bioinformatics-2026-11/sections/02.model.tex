@@ -1,0 +1,34 @@
+\ifdefined\proposition\else\newtheorem{proposition}{Proposition}\fi
+
+\section{Model}
+\label{sec:model}
+
+Let $S$ be the input sequences, named in PanSN form~\citep{Garrison2022pansn}.
+% src: PanSN spec; src/sequence_namespace.rs
+An alignment $a$ maps an interval of a query sequence to an interval of a target sequence on one strand, with a CIGAR that uses \texttt{=}, \texttt{X}, \texttt{M}, \texttt{I} and \texttt{D}.
+As in seqwish, an aligned column is a match when its two bases are equal, not \texttt{N}, and at different positions.
+Let $\equiv_A$ be the equivalence closure, on oriented positions, of the matches $R(A)$ of an alignment set $A$.
+We call each class of $\equiv_A$ a node class.
+The implied variation graph $G(A)$ has one graph base per pair of reverse-complement node classes and one path per sequence, and seqwish induces it~\citep{Garrison2023seqwish}.
+% src: supporting/opportunities.md section 1; Garrison2023seqwish
+impg never builds $G(A)$, and we call $A$ with its index (Section \ref{sec:implementation}) an implicit pangenome graph.
+For an interval $J$ on one side of $a$, the projection $\pi_a(J)$ spans the other-side bases of the columns of $a$ in $J$ and of the insertions inside $J$ or touching its ends.
+% src: src/impg.rs:2791-2929
+
+The closure $H_m(I)$ of an interval $I$ comes from a breadth-first search over alignments in both directions (Supplementary Algorithm S1).
+% src: src/impg.rs:2379-2628
+Visited sets let only the new parts of each projection into the next frontier.
+The depth $m$ (\texttt{-m}, default 2, 0 for no limit) bounds the number of hops.
+New parts shorter than $\ell$ (default 101 bp) are visited but not expanded, and ends within $\delta$ bp (default 10 bp) of a visited range snap onto it.
+% src: src/main.rs:4226-4256
+Supplementary Notes S1 and S2 give worked examples and proofs.
+
+\begin{proposition}[Closedness]\label{prop:closed}
+Assume one combined bidirectional index, exact projection, $m=0$, $\ell\le 1$, $\delta=0$, no filters and no self-alignments.
+Then $H_0(I)$ contains the $\equiv_A$ class of every base of $I$.
+\end{proposition}
+
+The defaults break closedness, because depth and the 101 bp minimum cut the closure and snapping shifts ends by up to 9 bp.
+Homology missing from $A$ is missing from $H_m$, and impg reports homologs without separating orthologs from paralogs.
+Self-alignments are reported but not expanded, and the BED strand is that of the last hop.
+\authornote{Decision D3 (code fix C7): compose the strand across hops or document per-hop strand, and expand self-hits or document that they are not expanded}

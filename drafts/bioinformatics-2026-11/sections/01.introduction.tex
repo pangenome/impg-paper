@@ -1,0 +1,40 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Pangenome graph builders such as PGGB, Minigraph-Cactus and minigraph construct whole-chromosome or whole-genome graphs before any locus can be studied~\citep{Garrison2024pggb,Hickey2024minigraphcactus,Li2020minigraph}.
+% src: Garrison2024pggb; Hickey2024minigraphcactus; Li2020minigraph
+PGGB built a graph of 90 human chromosome 6 haplotypes (15,508,376,475 bp) in 18.46 h with 137.72 GB of memory on 48 threads~\citep{Garrison2024pggb}.
+% src: Garrison2024pggb Table 1, row hsapiens90.chr6 (scratchpad phase1/pggb-nature-methods.md:82, 90)
+odgi and vg then extract loci from the built graph~\citep{Guarracino2022odgi,Garrison2018vg}.
+At 64 haplotypes and 16 threads, odgi extract took 46.87 s and 7.23 GB, and vg chunk took 1,838.51 s and 60.37 GB~\citep{Guarracino2022odgi}.
+% src: references/odgi-paper/manuscript/table_extract.tex:4, :42
+
+The homology in a PGGB graph comes from pairwise alignments that seqwish induces it from~\citep{Garrison2023seqwish}.
+% src: Garrison2023seqwish; hpp_readme.md:151
+Release 2 of the Human Pangenome Reference Consortium (HPRC r2) ships these alignments ``through IMPG (implicit pangenome)'' as PAF files and as 466 per-haplotype files in the TPA tracepoint format~\citep{HPRC2026resources,Guarracino2026tpa,Kaushan2026tracepoints}.
+% src: hpp_readme.md:151, 183
+The 466 files hold 389,234,668 alignment records over 464 assembly haplotypes, GRCh38 and CHM13.
+% src: sum of column 2 of data/partners.tsv (466 rows)
+\authornote{the TPA set includes both HG00272 haplotypes (1,152,010 and 785,824 records), but the HPRC README says HG00272 was held out of graph construction. Confirm before calling the TPA files the alignment behind the PGGB graph (abstract, here, Section Release, Table~\ref{tab:datasets}). Also state who produced the HPRC r2 IMPG files and the authors' role (plan question Q4)}
+% src: hpp_readme.md:35; data/partners.tsv rows HG00272_hap1_hprc_r2_v1.0.1 and HG00272_hap2_hprc_r2_v1.0.1
+
+Other tools answer regional questions without a built graph.
+Liftover tools project intervals through one chain per assembly pair, and halLiftover projects through a HAL alignment~\citep{Kent2003chain,Chen2024leviosam2,Hickey2013hal}.
+% src: scratchpad phase1/related-work.md:74-78
+PGR-TK fetches a region by sequence similarity and builds a local graph, and it covered 94 HPRC year-1 haplotypes~\citep{Chin2023pgrtk}.
+% src: scratchpad phase1/ft/PMC10406601.txt:9, :14
+Shredtools returns, for each genome, the sequence between the collinear multi-MUMs that flank the query, needs no alignment and answers queries in a web browser through HTTP Range requests~\citep{Shivakumar2026shredtools,Shivakumar2025mumemto}.
+% src: references/biorxiv-2026-07-03-736354/paper.txt:278-283, 24-26
+Its authors tested impg v0.4.0 on 92 HPRC year-1 chromosome 19 assemblies, where the Shredtools index took 252.4 MB, against 10.1 GB for impg with its PAF alignments~\citep{Shivakumar2026shredtools,Liao2023hprc}.
+They were ``unable to compute a comparable index over whole assemblies in HPRCr1 or the larger HPRCr2 collection (N=476)''~\citep{Shivakumar2026shredtools}.
+% src: paper.txt:283-287, 305-306
+The PGGB authors left combined spanning-tree and random sparsification to future work, possibly on implicit pangenome graphs~\citep{Garrison2024pggb}.
+% src: PGGB peer review file, scratchpad phase1/dl_pggb/MOESM3.txt:973-982
+\citet{Yoo2025apes} described an earlier impg in a Supplementary Note, and COSIGT uses \texttt{impg query} and \texttt{impg refine} to extract loci before genotyping~\citep{Bolognini2026cosigt}.
+Neither work defines the model formally or measures its accuracy.
+% src: scratchpad phase2/yoo/MOESM1.txt:648-670; scratchpad phase1/ft/cosigt.txt:45-49; supporting/opportunities.md:97
+
+Here we describe impg, which indexes the pairwise alignments of a genome collection and queries them as an implicit pangenome graph~\citep{Guarracino2026impg}.
+% src: Guarracino2026impg; README.md:9-11
+We give a formal model with a depth-bounded transitive closure, an on-disk index, an audit of the HPRC r2 IMPG release, and evaluations of cost, recall and gene-level accuracy against Shredtools.
+% src: supporting/plan.md sections 5.2 to 5.8

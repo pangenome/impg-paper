@@ -1,0 +1,18 @@
+\section{Model}
+\label{sec:model}
+
+% P1. Implicit graph.
+We define the implicit pangenome graph of a set of sequences as the graph whose nodes are positions of the sequences and whose edges link homologous positions.
+The edges come from the base-level matches of pairwise alignments, which impg reads or computes from the sequences, or from the syncmers that the paths of a syncmer graph share.
+impg never stores this graph, because its inputs and their index define it.
+
+% P2. Projection.
+A projection maps a region of one sequence onto every sequence that has an alignment overlapping it, by walking the CIGAR or the tracepoints of each alignment.
+\authornote{one formula for the projection of an interval through one alignment}
+
+% P3. Transitive projection.
+A transitive projection repeats the projection from each projected region, up to a maximum depth (\texttt{-m}, default 2), and so reaches sequences that have no direct alignment to the queried one.
+\authornote{keep Proposition 1 (closedness) only if a test verifies it, decision of 2026-11-22}
+
+% P4. Syncmer graph as a second source of homology.
+A syncmer graph gives a second source of homology, in which each sequence is a path through closed syncmers and two sequences share a region when their paths share syncmers~\citep{Durbin2026syng}.

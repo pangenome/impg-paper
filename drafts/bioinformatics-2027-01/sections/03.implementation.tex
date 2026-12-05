@@ -1,0 +1,47 @@
+\section{Implementation}
+\label{sec:implementation}
+
+impg is written in Rust and reads three inputs, builds its index automatically, and exposes one kernel and seven applications (Fig.~\ref{fig:overview}, Table~\ref{tab:commands}).
+
+\subsection{Inputs}
+% Sequences.
+Sequences come as FASTA or AGC files, named with PanSN~\citep{Garrison2022pansn,Deorowicz2023agc}.
+% Alignments.
+Pairwise alignments come as PAF, 1ALN or TPA~\citep{Durbin2024onecode,Guarracino2026tpa}.
+\texttt{impg align} computes them from the sequences with FastGA or wfmash~\citep{Myers2025fastga,Guarracino2024wfmash}.
+FastGA aligns every pair of sequences in one run, so \texttt{impg align} accepts sparsification only with wfmash.
+% src: pangenome/impg PR #347, merge bf41121 (2026-12-04)
+With wfmash, \texttt{-{}-sparsify} selects haplotype pairs by Mash distance, and \texttt{giant:0.99} keeps the 2 nearest and the farthest haplotype of each haplotype plus 1\% random pairs, rather than an Erd\H{o}s--R\'enyi graph (Supplementary Note S5)~\citep{Ondov2016mash,Erdos1959random}.
+% src: impg README, sparsification table: giant:<prob> turns prob into a k of a k-nearest rule, tree:k:1:0.01, k = 2 at prob 0.99
+% Syncmer graph.
+A syncmer graph comes from \texttt{impg syng}, which stores closed syncmers in a dictionary and each sequence as a path in a GBWT~\citep{Durbin2026syng,Siren2020gbwt}.
+
+\subsection{Index}
+impg indexes each alignment in both directions, so a query reaches a sequence whether it was the query or the target of the alignment.
+\authornote{index structure (coitrees) and its size per alignment record, with a number}~\citep{Jones2024coitrees}
+
+\subsection{Kernel: region projection}
+\texttt{impg query} projects a region onto all sequences, directly or transitively, and returns intervals, alignments or sequences.
+\authornote{output formats and merging options, one sentence}
+
+\subsection{Applications}
+Seven applications run on the kernel (Table~\ref{tab:commands}).
+
+\begin{table}[t]
+\caption{Applications of the kernel, as pipelines of impg commands.}\label{tab:commands}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Application & Commands & Output\\
+\midrule
+Graph building & \texttt{query}, \texttt{graph}, \texttt{gfa2vcf} & local graph (GFA) and variants (VCF)\\
+Partitioning & \texttt{partition}, \texttt{lace} & whole-pangenome graph\\
+Genotyping & \texttt{map}, \texttt{genotype} & haplotype pair per region\\
+Similarity & \texttt{similarity} & identity matrix and PCA\\
+Conservation & \texttt{depth} & homologs per window\\
+PHR calling & \texttt{untangle} & pseudo-homolog regions\\
+Refinement & \texttt{refine} & region boundaries\\
+\bottomrule
+\end{tabular}
+
+\authornote{untangle is on the impg branch feat/untangle, not yet in main}
+\end{table}

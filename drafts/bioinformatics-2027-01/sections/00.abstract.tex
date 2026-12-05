@@ -1,0 +1,17 @@
+% Abstract body for \abstract{} in main.tex. Budget: at most 150 words with headings.
+\textbf{Motivation:}
+Pangenome graph builders such as PGGB and Minigraph-Cactus build a whole-chromosome or whole-genome graph before one region can be studied~\citep{Garrison2024pggb,Hickey2024minigraphcactus}.
+Many questions need only the sequences homologous to one region.
+\\
+\textbf{Results:}
+impg reads sequences, pairwise alignments or a syncmer graph, and treats the homology they hold as an implicit pangenome graph.
+Its kernel projects a region of one sequence onto every other sequence, directly and transitively through alignments, or through the shared syncmers of a syncmer graph.
+On this kernel, impg builds local and whole-pangenome variation graphs, genotypes samples, measures similarity and conservation, calls pseudo-homolog regions and refines region boundaries.
+Starting from one FASTA file of 235 yeast haplotypes, we run every analysis in \pending{Y1}{total wall time, peak memory}, and we index the \pending{H2}{record count} alignments of the human pangenome in \pending{H2}{wall time, peak memory}.
+\\
+\textbf{Availability and implementation:}
+Rust, MIT license, \url{https://github.com/pangenome/impg}, archived as \pending{C1}{Zenodo version DOI}.
+\\
+\textbf{Contact:} aguarra1@uthsc.edu, erik.garrison@gmail.com
+\\
+\textbf{Supplementary information:} Supplementary data are available at \textit{Bioinformatics} online.

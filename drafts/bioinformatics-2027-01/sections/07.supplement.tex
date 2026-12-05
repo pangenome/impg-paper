@@ -1,0 +1,23 @@
+\subsection*{Supplementary Note S1: reproducing every result from one FASTA file}
+\texttt{experiments/yeast235} in the impg-paper repository runs each step from the yeast FASTA file, with the impg commit and every setting fixed in one file.
+\authornote{step list after the yeast9 test run}
+
+\subsection*{Supplementary Note S2: alignment}
+We aligned all pairs with FastGA, and all pairs, \texttt{giant:0.99} and \texttt{tree:5:2:0.05} with wfmash, in \pending{Y2}{wall time, peak memory and bytes per aligner, strategy and format}~\citep{Myers2025fastga,Guarracino2024wfmash}.
+
+\subsection*{Supplementary Note S3: fixes made while building the pipeline}
+While building the pipeline, we fixed a read past the end of a sequence in FastGA that made ALNtoPAF crash in 18 of 20 runs on nine yeast haplotypes, and 0 of 20 after the fix.
+% src: align agent report 2026-12-03, yeast9, FASTGA fork 4dd4364; thegenemyers/FASTGA PR #33
+\authornote{list the other FastGA fixes (thread cap, seed merge, padding, ONElib race) only if the reviewers need them}
+
+\subsection*{Supplementary Note S4: proofs}
+\authornote{Proposition 1 and its test, if kept}
+
+\subsection*{Supplementary Note S5: sparsification strategies as implemented}
+\authornote{table of strategies, with giant:0.99 as tree:2:1:0.01}
+
+\subsection*{Supplementary Note S6: validation of PHR calling}
+\authornote{design of the 48 synthetic flanks and the comparison with the 2026 caller}
+
+\subsection*{Supplementary Table S1: cost of each step}
+\pending{Y1}{wall time, CPU time, peak memory and disk per step}

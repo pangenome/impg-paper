@@ -14,11 +14,11 @@ if [ ! -f "$DEPS/lib/libjemalloc.a" ]; then
   tar xjf jemalloc-$JEMALLOC_VERSION.tar.bz2
   (cd jemalloc-$JEMALLOC_VERSION && ./configure --prefix="$DEPS" && make -j"$THREADS" && make install)
 fi
-[ -d "$ROOT/impg" ] || git clone "$IMPG_REPO" "$ROOT/impg"
-git -C "$ROOT/impg" fetch origin
-git -C "$ROOT/impg" checkout --detach "$IMPG_COMMIT"
-git -C "$ROOT/impg" submodule update --init --recursive
-cd "$ROOT/impg"
+[ -d "$IMPG_DIR" ] || git clone "$IMPG_REPO" "$IMPG_DIR"
+git -C "$IMPG_DIR" fetch origin
+git -C "$IMPG_DIR" checkout --detach "$IMPG_COMMIT"
+git -C "$IMPG_DIR" submodule update --init --recursive
+cd "$IMPG_DIR"
 "$HERE/prof.sh" build "$ROOT/logs" cargo build --release
-{ echo "impg_commit $(git rev-parse HEAD)"; echo "htslib $HTSLIB_VERSION jemalloc $JEMALLOC_VERSION"; rustc --version; cargo --version; gcc --version | head -1; "$IMPG" --version; uname -a; nproc; free -g | sed -n 2p; } | tee "$ROOT/logs/versions.txt"
-ldd "$IMPG" | tee -a "$ROOT/logs/versions.txt"
+{ echo "impg_commit $(git rev-parse HEAD)"; echo "htslib $HTSLIB_VERSION jemalloc $JEMALLOC_VERSION"; rustc --version; cargo --version; gcc --version | head -1; "$IMPG" --version; uname -a; nproc; free -g | sed -n 2p; } | tee "$ROOT/logs/versions.${IMPG_COMMIT:0:7}.txt"
+ldd "$IMPG" | tee -a "$ROOT/logs/versions.${IMPG_COMMIT:0:7}.txt"

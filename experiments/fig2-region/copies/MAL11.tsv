@@ -1,0 +1,4 @@
+gene	length	contig	strand	end	edit_distance	identity
+MAL11	2339	ABA#0#chrVII	+	1082358	17	0.99273
+MAL11	2339	AIS#1#chrVII	+	1056529	44	0.98119
+MAL11	2339	S288C#0#chrVII	+	1076396	0	1.00000

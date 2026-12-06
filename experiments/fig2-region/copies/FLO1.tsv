@@ -1,0 +1,3 @@
+gene	length	contig	strand	end	edit_distance	identity
+FLO1	4614	ABA#0#chrI	+	219546	766	0.83398
+FLO1	4614	S288C#0#chrI	+	208458	33	0.99285

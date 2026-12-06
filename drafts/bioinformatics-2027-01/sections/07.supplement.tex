@@ -19,5 +19,10 @@ While building the pipeline, we fixed a read past the end of a sequence in FastG
 \subsection*{Supplementary Note S6: validation of PHR calling}
 \authornote{design of the 48 synthetic flanks and the comparison with the 2026 caller}
 
+\subsection*{Supplementary Figure S1: cost and speed}
+\authornote{figure fig/figS1-cost.pdf: (a) wall time and peak memory of each step on yeast: align, index, partition, partition graphs, lace [Y1, Y5]; (b) laced graph against PGGB: wall time, peak memory, graph size [Y5]; (c) bp recall of giant:0.99 and tree:5:2:0.05 against all pairs, per transitive depth [Y3]; (d) human pangenome: index cost and query time against region size, with Shredtools and vg chunk [H2]}
+At human scale, we indexed the alignments of the Human Pangenome Reference Consortium release 2~\citep{Lucas2026hprc2}.
+The index took \pending{H2}{wall time, peak memory, index bytes}, and a 10 kb query took \pending{H2}{median wall time} against \pending{H2}{median wall time} for Shredtools and \pending{H2}{median wall time} for vg chunk~\citep{Shivakumar2026shredtools,Garrison2018vg}.
+
 \subsection*{Supplementary Table S1: cost of each step}
 \pending{Y1}{wall time, CPU time, peak memory and disk per step}

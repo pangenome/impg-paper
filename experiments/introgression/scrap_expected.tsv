@@ -1,0 +1,8 @@
+source	strain	haplotype	item	value	note
+Supp. Table 1	MC9 (AIS)	AIS_HP1	assembly_size	12022902	scaffolds 16, gaps 1, contigs 17, reference_identity 99.3749
+Supp. Table 1	MC9 (AIS)	AIS_HP2	assembly_size	11443056	scaffolds 16, gaps 7, contigs 23, reference_identity 98.6897
+Main text	MC9 (AIS)	HP2	introgression	chrVI complete, chrVII nearly complete, from S. kudriavzevii	no coordinates in text or tables
+Fig. 4e image	MC9 (AIS)	bar with Sk chrVI and chrVII	chrVII breakpoint	S288C chrVII 24,056	colour change at pixel 1603.5 of 1406-2033 for 22,320-27,840 (about 9 bp per pixel)
+Fig. 4e image	MC9 (AIS)	other bar	chrIV left-end Sk block	S288C chrIV 1 to 44,295	colour change at pixel 885.5 of 679-1305 for 42,483-47,987 (about 9 bp per pixel)
+Fig. 4e image	MC9 (AIS)	both bars	chrXII rDNA	Sk rDNA blocks drawn on both bars	no coordinates
+Supp. Table 12	AIC	AIC	HGT region C	chrXV 1,080,008-1,109,825	donor T. microellipsoides (not in yeast11)

@@ -1,0 +1,6 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+AIC#0#chrIII	160000	161000	1000	Sp	CBS432#0	1000	1000	1	0.346	0.186	no
+AIC#0#chrMT	0	8000	8000	Sp	CBS432#0	7000	7000	7	0.896	0.325	no
+AIC#0#chrMT	45000	46000	1000	Sp	CBS432#0	1000	1000	1	0.846	0.735	no
+AIC#0#chrMT	50000	51000	1000	Sk	CR85#0	1000	1000	1	0.195	0.036	no
+AIC#0#chrMT	81000	82326	1326	Sp	CBS432#0	1326	1326	2	0.955	0.647	no

@@ -1,0 +1,3 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+AIS#1#chrIV	1000	46000	45000	Sk	CR85#0	41000	44000	44	0.988	0.330	yes
+AIS#1#chrXIV	731000	740000	9000	Sk	CR85#0	5000	5000	5	0.742	0.096	no

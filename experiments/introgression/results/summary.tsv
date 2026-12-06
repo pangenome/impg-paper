@@ -1,0 +1,13 @@
+aligner	query	segments	bp	Sk_segments	Sk_bp	Sp_segments	Sp_bp
+fastga	S288C#0	0	0	0	0	0	0
+fastga	ABA#0	0	0	0	0	0	0
+fastga	AIC#0	0	0	0	0	0	0
+fastga	CIH#1	1	10000	0	0	1	10000
+fastga	AIS#1	1	45000	1	45000	0	0
+fastga	AIS#2	4	1361000	4	1361000	0	0
+wfmash	S288C#0	0	0	0	0	0	0
+wfmash	ABA#0	1	15000	0	0	1	15000
+wfmash	AIC#0	0	0	0	0	0	0
+wfmash	CIH#1	0	0	0	0	0	0
+wfmash	AIS#1	1	44000	1	44000	0	0
+wfmash	AIS#2	4	1333000	4	1333000	0	0

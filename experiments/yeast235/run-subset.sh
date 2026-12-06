@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Every step on a test subset given as argument (yeast7 or yeast50), all sparsification strategies and formats.
+# Every step on a test subset given as argument (yeast11 or yeast50), all sparsification strategies and formats.
 set -euxo pipefail
 source "$(dirname "$0")/config.sh"
 SUB=$1

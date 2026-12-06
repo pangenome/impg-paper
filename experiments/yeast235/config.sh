@@ -1,6 +1,6 @@
 # Shared settings for every step. Edit only here.
 IMPG_REPO=https://github.com/pangenome/impg.git
-IMPG_COMMIT=7d9e3066827368cdeac6c27647f8e9728d6732fb   # main, 2026-12-05 (one align/filter/write path; --format tpa, #352)
+IMPG_COMMIT=611b7d755bc5b95cd79e581a0376cd7226deab84   # main, 2026-12-06 (one alignment-settings resolver, #353)
 YEAST_FA=/mnt/nvme3n1/erikg/sxgc-yeast/syng/yeast.fa   # 235 SAMPLE#HAP haplotypes, 3,336,976,858 bp
 ROOT=/mnt/nvme3n1/guarracino/impg-paper/yeast235       # work directory on lambda01
 THREADS=32   # FastGA GIXmake refuses more than 32 threads ("# of threads can be at most 32")

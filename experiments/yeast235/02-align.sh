@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Step 2: alignment with impg align. Usage: 02-align.sh FASTA LABEL ALIGNER SPARSIFY FORMAT
-# ALIGNER: fastga | wfmash   SPARSIFY: none | giant:0.99 | tree:5:2:0.05 (wfmash only)   FORMAT: paf | 1aln (fastga only)
+# ALIGNER: fastga | wfmash   SPARSIFY: none | giant:0.99 | tree:5:2:0.05 (wfmash only)   FORMAT: paf | 1aln | tpa (same alignments in every format)
 set -euxo pipefail
 source "$(dirname "$0")/config.sh"
 fa=$1; label=$2; al=$3; sp=$4; fmt=$5

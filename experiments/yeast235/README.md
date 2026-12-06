@@ -26,13 +26,13 @@ Each command runs through `prof.sh NAME OUTDIR COMMAND...`, which writes to `OUT
 
 Run from the scripts directory on lambda01 (`$ROOT/scripts`, a copy of this directory).
 
-### 0. Build impg and cigzip
+### 0. Build impg
 
 ```
 scripts/00-build.sh > logs/00-build.log 2>&1
 ```
 
-Builds htslib and jemalloc from source into `deps/prefix` (lambda01 has neither), clones `pangenome/impg`, checks out `IMPG_COMMIT`, builds with `cargo build --release` and writes compiler, library, impg and machine versions to `logs/versions.txt`. `scripts/00b-build-cigzip.sh` does the same for cigzip.
+Builds htslib and jemalloc from source into `deps/prefix` (lambda01 has neither), clones `pangenome/impg`, checks out `IMPG_COMMIT`, builds with `cargo build --release` and writes compiler, library, impg and machine versions to `logs/versions.txt`.
 
 ### 1. Input and nested subsets
 
@@ -69,13 +69,9 @@ scripts/02-align.sh FASTA LABEL ALIGNER SPARSIFY FORMAT
 
 Pairs are chosen between haplotypes, then every contig pair of a chosen haplotype pair is aligned.
 
-### 3. TPA from PAF
+### 3. TPA
 
-```
-scripts/03-tpa.sh LABEL ALIGNER SPARSIFY
-```
-
-`cigzip compress` (commit in `config.sh`, built by `00b-build-cigzip.sh`) turns each PAF of step 2 into TPA, with standard tracepoints and default settings.
+`impg align --format tpa` writes TPA from the same filtered alignments as PAF and 1ALN (impg #352), so no separate conversion step is needed.
 
 ### 4. Syncmer graph
 
@@ -89,7 +85,7 @@ scripts/04-syng.sh FASTA LABEL
 
 `scripts/run-subset.sh SUBSET` runs steps 2 to 4 for every aligner, strategy and format on `input/SUBSET.fa`: yeast7 for every change, yeast50 before results, `yeast` (all 235) only for the final run.
 
-So each analysis below runs on FastGA (PAF, 1ALN, TPA), on wfmash with 3 strategies (PAF, TPA) and on the syncmer graph, and the comparison covers results and cost.
+So each analysis below runs on FastGA (PAF, 1ALN, TPA), on wfmash with 3 strategies (PAF, 1ALN, TPA) and on the syncmer graph, and the comparison covers results and cost.
 
 ### 5 to 11. Analyses of Fig. 1
 

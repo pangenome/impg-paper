@@ -1,13 +1,15 @@
 #!/bin/bash
-# Run impg query, refine, similarity and query -o gfa on each candidate region of S288C#0 (yeast7, FastGA all pairs).
+# Run impg query, refine, similarity and query -o gfa on each candidate region of S288C#0 ($FA, FastGA all pairs).
 set -euxo pipefail
 source "$(dirname "$0")/config.sh"
 FLANK=5000
 D=10k
-IDX=$W/yeast7.fastga.paf.impg
+COMMIT=$(impg_commit)
+IDX=$W/$(basename $FA .fa).fastga.paf.${COMMIT:0:7}.impg
 O=$W/screen
 mkdir -p $O
-log "start screen: flank $FLANK bp, merge distance $D, alignments $PAF, impg $($IMPG --version)"
+printf 'impg_commit\t%s\nimpg_binary\t%s\nimpg_version\t%s\n' $COMMIT $IMPG "$($IMPG --version)" > $O/impg-version.tsv
+log "start screen: flank $FLANK bp, merge distance $D, alignments $PAF, impg $COMMIT ($IMPG)"
 
 # Candidate regions: span of the S288C#0 gene placements of each cluster, plus FLANK bp per side (clipped to the contig).
 awk -F'\t' -v F=$FLANK 'BEGIN {

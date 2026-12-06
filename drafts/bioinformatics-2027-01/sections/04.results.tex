@@ -15,49 +15,49 @@ We run every application of Fig.~\ref{fig:overview} on 235 haplotypes of \textit
 % src: lambda01:/mnt/nvme3n1/erikg/sxgc-yeast/syng/yeast.fa, 235 haplotypes, 9,901 contigs, 3,336,976,858 bp (experiments/yeast235/01-input.sh, 2026-12-03)
 The FASTA file holds 9,901 contigs and 3,336,976,858 bp.
 \todo{ScRAP has 142 strains, our FASTA has 167 strains (235 haplotypes): ask Erik where the other 25 strains come from and fix this citation}
-\texttt{impg align} computed all pairwise alignments in \pending{Y1}{wall time, peak memory}, and \texttt{impg syng} built the syncmer graph in \pending{Y1}{wall time, peak memory}.
-Supplementary Table S1 gives the cost of every step.
+Each subsection below starts from a question a user asks about these sequences and shows what impg returns.
+The cost of every step, and the comparisons of speed with other tools, are in Supplementary Figure S1 and Supplementary Table S1.
 
-\subsection{The kernel projects any region through the implicit graph}
+\subsection{Where is a region in every other sequence, and how does it vary?}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{fig/fig2-kernel.pdf}
-\caption{The kernel.
-(a) Direct and transitive projection of one region of S288C onto the 235 haplotypes, through alignments and through the syncmer graph.
-(b) Base-pair recall of sparse alignment sets against all pairs, per transitive depth.
-(c) Human pangenome: index cost and query time against region size, with Shredtools and vg chunk.}
-\label{fig:kernel}
+\includegraphics[width=\textwidth]{fig/fig2-region.pdf}
+\caption{One region across 235 haplotypes.
+(a) Homologs of \pending{F2}{gene} in each haplotype, found by \texttt{impg query} from its S288C coordinates: copies, lengths and identity.
+(b) Graph of the region built from the query output.
+(c) Pairwise identity of the homologs and its principal components (\texttt{impg similarity}).
+(d) The region before and after \texttt{impg refine}, with the haplotypes that span both of its ends.}
+\label{fig:region}
 \end{figure*}
-We project \pending{Y3}{number and size of random regions} of S288C onto all haplotypes (Fig.~\ref{fig:kernel}a).
-Queries took \pending{Y3}{median and p95 wall time, through alignments and through the syncmer graph}.
-Alignment sets that hold only a subset of pairs recovered \pending{Y3}{bp recall of giant:0.99 and tree:5:2:0.05 against all pairs, per depth} (Fig.~\ref{fig:kernel}b).
-At human scale, we index the alignments of the Human Pangenome Reference Consortium release 2~\citep{Lucas2026hprc2}.
-The index took \pending{H2}{wall time, peak memory, index bytes}, and a 10 kb query took \pending{H2}{median wall time} against \pending{H2}{median wall time} for Shredtools and \pending{H2}{median wall time} for vg chunk (Fig.~\ref{fig:kernel}c)~\citep{Shivakumar2026shredtools,Garrison2018vg}.
-\authornote{keep the human panel (c) in the main text or move it to the supplement}
+\texttt{impg query} takes the coordinates of a region on one sequence and returns its homologs in every other sequence, directly through alignments, transitively through chains of alignments, or through the shared syncmers of the syncmer graph.
+From the S288C coordinates of \pending{F2}{gene}, \texttt{impg query} found \pending{F2}{copies per haplotype, range of lengths and identity} (Fig.~\ref{fig:region}a).
+The same output gives the sequences of the homologs and a graph of the region (Fig.~\ref{fig:region}b).
+\texttt{impg similarity} computes the pairwise identity of the homologs and their principal components, and \pending{F2}{grouping of the haplotypes} (Fig.~\ref{fig:region}c).
+\texttt{impg refine} extends the region until the largest number of haplotypes spans both of its ends, and \pending{F2}{haplotypes spanning both ends before and after, extension in bp} (Fig.~\ref{fig:region}d).
+Alignment sets that hold only a subset of the pairs recovered \pending{Y3}{bp recall of giant:0.99 and tree:5:2:0.05 against all pairs, per transitive depth} of the homologs (Supplementary Figure S1).
 
-\subsection{From one FASTA file to a pangenome graph}
+\subsection{What is the pangenome graph of all sequences?}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig/fig3-graph.pdf}
-\caption{From one FASTA file to a pangenome graph with partition and lace.
-(a) Cost of each step: alignment, index, partition, partition graphs, lace.
-(b) The laced graph against the PGGB graph of the same sequences: wall time, peak memory, graph size and variant concordance.
-(c) Graph and variants of one region, built with query, graph and gfa2vcf.}
+\caption{From one FASTA file to a pangenome graph.
+(a) \texttt{impg partition} cuts all sequences into regions that the implicit graph links: partitions along the chromosomes.
+(b) The graph laced from the graphs of the partitions, against the PGGB graph of the same sequences: variant concordance.
+(c) Variants of one region, called from its graph.}
 \label{fig:graph}
 \end{figure*}
-\texttt{impg partition} cuts all sequences into regions that the implicit graph links, and \texttt{impg lace} joins the graphs of the regions into one graph (Fig.~\ref{fig:graph}a).
+\texttt{impg partition} cuts all sequences into regions that the implicit graph links, \texttt{impg graph} builds the graph of each region, and \texttt{impg lace} joins them into one graph (Fig.~\ref{fig:graph}a).
 Partitioning gave \pending{Y5}{partitions, uncovered bp, bp owned twice}.
-The laced graph took \pending{Y5}{wall time, peak memory} against \pending{Y5}{wall time, peak memory} for PGGB, and the two graphs agreed on \pending{Y5}{variant concordance} (Fig.~\ref{fig:graph}b)~\citep{Garrison2024pggb}.
-For a single region, \texttt{impg query}, \texttt{impg graph} and \texttt{impg gfa2vcf} build the graph and call its variants in \pending{Y4}{wall time} (Fig.~\ref{fig:graph}c)~\citep{Garrison2023seqwish,Mwaniki2024povu}.
-\authornote{choose the yeast region of panel c}
+The laced graph and the PGGB graph agreed on \pending{Y5}{variant concordance} (Fig.~\ref{fig:graph}b)~\citep{Garrison2024pggb}.
+For a single region, \texttt{impg query}, \texttt{impg graph} and \texttt{impg gfa2vcf} give its graph and variants, \pending{Y4}{variants by type in the chosen region} (Fig.~\ref{fig:graph}c)~\citep{Garrison2023seqwish,Mwaniki2024povu}.
 
-\subsection{Genotyping}
+\subsection{Which haplotypes does a sample carry?}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig/fig4-genotype.pdf}
 \caption{Genotyping.
-(a) Yeast reads simulated from haplotypes left out of the panel.
-(b) Public yeast reads.
+(a) Yeast reads simulated from haplotypes left out of the panel: haplotype pairs called correctly.
+(b) Public yeast reads: haplotypes called along the chromosomes of one sample.
 (c) Human: the COSIGT benchmark.}
 \label{fig:genotype}
 \end{figure*}
@@ -66,27 +66,23 @@ Genotypes of reads simulated from left-out haplotypes matched the true haplotype
 \authornote{accessions of the public yeast reads}
 On the COSIGT benchmark, COSIGT reached 93.9\% (CMRG) and 96.7\% (SV regions) high-quality calls at 30X, and impg reached \pending{H6}{same fractions} (Fig.~\ref{fig:genotype}c)~\citep{Bolognini2026cosigt}.
 % src: drafts/bioinformatics-2026-11/supporting/plan-2026-11-22.md, Genotyping
-\authornote{keep the human panel (c) or not}
 
-\subsection{Similarity, conservation, pseudo-homolog regions and refinement in yeast}
+\subsection{What is conserved, what varies, and what moves between chromosomes?}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig/fig5-yeast.pdf}
-\caption{Region-level analyses in yeast.
-(a) Principal components of pairwise identity in one region (similarity).
-(b) Homologs per window along the chromosomes (depth).
-(c) Pseudo-homolog regions at chromosome ends (untangle).
-(d) A region before and after refine.}
+\caption{Conservation and pseudo-homolog regions in yeast.
+(a) Homologs per window along the chromosomes (\texttt{impg depth}): regions shared by all haplotypes and regions carried by few.
+(b) Pseudo-homolog regions at chromosome ends (\texttt{impg untangle}).
+(c) One chromosome end: the chromosomes that its segments are homologous to, per haplotype.}
 \label{fig:yeast}
 \end{figure*}
-\texttt{impg similarity} computes the pairwise identity of the sequences homologous to a region and their principal components (Fig.~\ref{fig:yeast}a).
-\texttt{impg depth} counts, for each window, how many sequences carry a homolog, and reports every base once (Fig.~\ref{fig:yeast}b).
+\texttt{impg depth} counts, for each window, how many haplotypes carry a homolog, and reports every base once (Fig.~\ref{fig:yeast}a).
 % src: pangenome/impg PR #125 comment: chrV, 8 sequences, 4,619,204 bp reported once at -t 1, 4 and 8 (2026-12-03)
+\pending{Y7}{bp shared by all haplotypes, by most, by few}.
 Pseudo-homolog regions (PHRs) are regions shared between different chromosomes~\citep{Guarracino2023acrocentric}.
 \texttt{impg untangle} scores, for each segment of a sequence, the best homologous regions on a set of reference sequences, as odgi untangle does on a graph~\citep{Guarracino2022odgi}.
 Two short scripts call PHRs from its output, one with the entropy rule of \citet{Guarracino2023acrocentric} and one with the chromosome-count rule of \authornote{2026 PHR paper, to cite}.
 On 48 synthetic subtelomeric flanks with planted exchanges, the second script gave the same calls as the original caller, 36 flanks with a PHR.
 % src: experiments/phr-untangle/run_validation.sh, run 2026-12-03 18:34 MST with impg feat/untangle b428278
-In yeast, we found \pending{Y8}{PHRs per chromosome end, lengths} (Fig.~\ref{fig:yeast}c).
-\texttt{impg refine} extends a region until the largest number of sequences spans both of its ends, and \pending{Y9}{region, haplotypes spanning both ends before and after, extension in bp} (Fig.~\ref{fig:yeast}d).
-\pending{Y7}{similarity and depth results, with a region and a number}
+In yeast, we found \pending{Y8}{PHRs per chromosome end, lengths} (Fig.~\ref{fig:yeast}b,c).

@@ -38,7 +38,7 @@ while IFS=$'\t' read -r ctg a b name gs ge; do
   $TS $IMPG similarity -a $PAF -i $IDX -r "$R" -d $D --sequence-files $FA --gfa-engine poa --delim '#' --delim-pos 2 -t $T > $O/$name.similarity.tsv 2> $O/$name.similarity.log
   $TS $IMPG similarity -a $PAF -i $IDX -r "$R" -d $D --sequence-files $FA --gfa-engine poa --delim '#' --delim-pos 2 --pca -t $T > $O/$name.pca.tsv 2> $O/$name.pca.log
   cat $O/$name.pca.tsv
-  $TS $IMPG query -a $PAF -i $IDX -r "$R" -d $D --sequence-files $FA -o gfa --force-large-region -O $O/$name -t $T > $O/$name.gfa.log 2>&1
+  $TS $IMPG query -a $PAF -i $IDX -r "$R" -d $D --sequence-files $FA -o gfa --deterministic --force-large-region -O $O/$name -t $T > $O/$name.gfa.log 2>&1
   awk '$1 == "S" {s++; bp += length($3)} $1 == "L" {l++} $1 == "P" {p++} END {print "graph S", s, "bp", bp, "L", l, "P", p}' $O/$name.gfa
   log "$name done"
 done < $O/candidates.bed

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Step 1: record the input FASTA (checksum, size, haplotypes) and make the test subsets yeast11 and yeast50.
+# Step 1: record the input FASTA (checksum, size, haplotypes) and make the test subsets yeast11, yeast11-cer and yeast50.
 set -euxo pipefail
 source "$(dirname "$0")/config.sh"
 mkdir -p "$ROOT/input"
@@ -28,3 +28,10 @@ for sub in yeast11 yeast50; do
   samtools faidx "$ROOT/input/$sub.fa"
   log "$sub: $(paste -sd, "$ROOT/input/$sub.haplotypes.txt"), $(wc -l < "$ROOT/input/$sub.contigs.txt") contigs, $(awk '{s+=$2} END{print s}' "$ROOT/input/$sub.fa.fai") bp"
 done
+# yeast11-cer, the syng input (user 2026-12-08): the 6 S. cerevisiae haplotypes of yeast11, because syng with default
+# parameters does not reach sequences at 87% identity (S. paradoxus). Aligners keep all of yeast11.
+head -6 "$ROOT/input/yeast11.haplotypes.txt" > "$ROOT/input/yeast11-cer.haplotypes.txt"
+awk -F'\t' 'NR==FNR {keep[$1]; next} {split($1, f, "#"); if ((f[1] "#" f[2]) in keep) print $1}' "$ROOT/input/yeast11-cer.haplotypes.txt" "$YEAST_FA.fai" > "$ROOT/input/yeast11-cer.contigs.txt"
+samtools faidx "$YEAST_FA" -r "$ROOT/input/yeast11-cer.contigs.txt" > "$ROOT/input/yeast11-cer.fa"
+samtools faidx "$ROOT/input/yeast11-cer.fa"
+log "yeast11-cer: $(paste -sd, "$ROOT/input/yeast11-cer.haplotypes.txt"), $(wc -l < "$ROOT/input/yeast11-cer.contigs.txt") contigs, $(awk '{s+=$2} END{print s}' "$ROOT/input/yeast11-cer.fa.fai") bp"

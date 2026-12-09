@@ -17,7 +17,8 @@ def chip(x, y, s):
 PAD, CAP = 16, 13                      # margin, cap height of the column headings
 IX, IW, KX, KW, AX, AW = PAD, 240, 296, 344, 686, 394
 W = AX + AW + PAD
-HY, Y0, TH, GAP, N = PAD + CAP, PAD + CAP + 13, 86, 8, 7
+HY, Y0, GAP, N = PAD + CAP, PAD + CAP + 13, 8, 7
+TH = 74  # compact tiles: PHR and introgression share one tile
 BOT = Y0 + N * TH + (N - 1) * GAP
 H, MID = BOT + PAD, (Y0 + BOT) / 2
 
@@ -36,13 +37,13 @@ def panel(top, title, chips):
 t = tops[0]
 b += panel(t, "Sequences", ["FASTA", "AGC"])
 for i, (n, w) in enumerate(zip("ABCDE", (190, 168, 182, 156, 176))):
-    b += [T(IX + 24, t + 59 + i * 23, n, "mono b", "middle"), R(IX + 34, t + 46 + i * 23, w, 15, "seq", 2)]
+    b += [T(IX + 24, t + 55 + i * 19, n, "mono b", "middle"), R(IX + 34, t + 43 + i * 19, w, 14, "seq", 2)]
 t = tops[1]
 b += panel(t, "Pairwise alignments", ["PAF", "1ALN", "TPA"])
-b += [R(IX + 16, t + 46, 208, 16, "seq", 2), PG([(IX + 44, t + 62), (IX + 208, t + 62), (IX + 224, t + 140), (IX + 30, t + 140)], "alnb"), R(IX + 16, t + 140, 208, 16, "seq", 2)]
+b += [R(IX + 16, t + 44, 208, 16, "seq", 2), PG([(IX + 44, t + 60), (IX + 208, t + 60), (IX + 224, t + 112), (IX + 30, t + 112)], "alnb"), R(IX + 16, t + 112, 208, 16, "seq", 2)]
 t = tops[2]
-b += panel(t, "Syncmer graph", ["syng"])
-nodes = [(IX + 28 + dx, t + 101 + dy) for dx, dy in [(0, 0), (46, 0), (92, -44), (92, 44), (138, 0), (184, 0)]]
+b += panel(t, "Syncmer graph", ["SYNG"])
+nodes = [(IX + 28 + dx, t + 86 + dy) for dx, dy in [(0, 0), (46, 0), (92, -30), (92, 30), (138, 0), (184, 0)]]
 for a, c, cl in [(0, 1, "pa"), (1, 2, "pa"), (2, 4, "pa"), (4, 5, "pa"), (1, 3, "pb"), (3, 4, "pb")]:
     b.append(L(nodes[a][0] + 11, nodes[a][1], nodes[c][0] - 11, nodes[c][1], cl))
 b += [R(cx - 11, cy - 11, 22, 22, "k", 3) for cx, cy in nodes]
@@ -56,7 +57,7 @@ b += [T(kc, HY, "Kernel", "h", "middle"), R(KX, ky, KW, KH, "kernel", 12),
       T(KX + 16, ky + 52, "project a region across sequences", "s15"),
       T(KX + 16, ky + 77, "query", "mono s15 cmd")]
 x0, bw = KX + 36, 214
-ys_ = [ky + 104 + i * 129 for i in range(5)]
+ys_ = [ky + 98 + i * (KH - 98 - 30) / 4 for i in range(5)]
 hits = [(107, 158), (61, 168), (80, 171), (46, 184), (88, 161)]
 for i, (n, y) in enumerate(zip("ABCDE", ys_)):
     b += [T(x0 - 14, y + 13, n, "mono b", "middle"), R(x0, y, bw, 16, "seq", 2), R(x0 + hits[i][0], y, hits[i][1] - hits[i][0], 16, "k", 2)]
@@ -78,16 +79,16 @@ apps = [
     ("Genotyping", "call haplotype pairs", "map→genotype", "geno"),
     ("Similarity", "region identity and PCA", "similarity", "sim"),
     ("Conservation", "homologs per window", "depth", "cons"),
-    ("PHR calling", "pseudo-homolog regions", "untangle", "phr"),
+    ("PHR and introgression", "best homolog elsewhere", "untangle", "phrintro"),
     ("Refinement", "optimize boundaries", "refine", "ref"),
 ]
 # sketch centre in its own coordinates (gx = 22, gy = 0)
-MIDS = {"graph": (56, 28), "part": (56, 24), "geno": (58, 23), "sim": (58, 26), "cons": (55, 26), "phr": (46, 28), "ref": (56, 25)}
+MIDS = {"graph": (56, 28), "part": (56, 24), "geno": (58, 23), "sim": (58, 26), "cons": (55, 26), "phr": (46, 28), "ref": (56, 25), "phrintro": (58, 28)}
 b.append(T(AX + AW / 2, HY, "Applications", "h", "middle"))
-SC = 1.2
+SC = 1.05
 for i, (t, d, cmd, kind) in enumerate(apps):
     y = Y0 + i * (TH + GAP)
-    b += [R(AX, y, AW, TH, "app", 8), T(AX + 16, y + 27, t, "tt"), T(AX + 16, y + 52, d, "s15"), T(AX + 16, y + 77, cmd, "mono s15 cmd")]
+    b += [R(AX, y, AW, TH, "app", 8), T(AX + 16, y + 24, t, "tt"), T(AX + 16, y + 46, d, "s15"), T(AX + 16, y + 67, cmd, "mono s15 cmd")]
     mx, my_ = MIDS[kind]
     b.append(f'<g transform="translate({AX + AW - 82 - SC * mx},{y + TH / 2 - SC * my_}) scale({SC})">')
     gx, gy = 22, 0
@@ -135,6 +136,21 @@ for i, (t, d, cmd, kind) in enumerate(apps):
                 b.append(R(ox + nx, my + ny - 3, 6, 6, cls[k], 1))
             if k:
                 b.append(L(ox - 10, my, ox, my, "lnk2"))
+    elif kind == "phrintro":
+        e, bh, x0, x1 = 20, 13, gx - 20, gx + 30
+        ys = [gy - 4, gy + 22, gy + 48]
+        b += [PG([(x0, ys[0] + bh), (x0 + e, ys[0] + bh), (x0 + e, ys[1]), (x0, ys[1])], "band2"),
+              PG([(x0, ys[1] + bh), (x0 + e, ys[1] + bh), (x1, ys[2]), (x1 - e, ys[2])], "band2")]
+        for r, (ex, arm) in enumerate([(x0, "1p"), (x0, "2p"), (x1 - e, "3q")]):
+            y = ys[r]
+            b += [R(x0, y + 3.5, x1 - x0, 6, "seq", 2), R(ex, y, e, bh, "k", 2), T(ex + e / 2, y + 10.8, arm, "mono s8 wtx", "middle")]
+        for r in range(3):
+            y = gy + 4 + r * 19
+            b.append(R(gx + 44, y + 2, 48, 8, "path" if r == 2 else "k", 2))
+            if r == 1:
+                b.append(R(gx + 58, y + 2, 20, 8, "path", 0))
+        b += [PG([(gx + l, gy + 14), (gx + r_, gy + 14), (gx + r_, gy + 25), (gx + l, gy + 25)], "band2") for l, r_ in ((44, 58), (78, 92))]
+        b.append(f'<polygon points="{gx+58},{gy+33} {gx+78},{gy+33} {gx+70},{gy+44} {gx+50},{gy+44}" class="path" style="fill-opacity:.25"/>')
     elif kind == "ref":
         b += [R(gx - 20, gy + 4, 110, 8, "seq", 2), R(gx - 2, gy + 4, 78, 8, "halo", 2), R(gx + 20, gy + 4, 30, 8, "k", 2), R(gx + 20, gy + 2.5, 30, 11, "start sm", 2.5)]
         b += [L(gx - 2, gy - 2, gx - 2, gy + 53, "kd"), L(gx + 76, gy - 2, gx + 76, gy + 53, "kd")]

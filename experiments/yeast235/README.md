@@ -46,7 +46,8 @@ Records checksum, size and the haplotype list, and makes two nested subsets, eac
 |---|---|---|---|---|
 | `yeast11` | S. cerevisiae S288C#0, ABA#0, AIC#0, CIH#1, AIS#1, AIS#2; S. kudriavzevii CR85#0, IFO1802#0, ZP591#0; S. paradoxus CBS432#0, YPS138#0 | 215 | 130,123,347 | quick checks; AIS carries chrVI and most of chrVII from S. kudriavzevii (ScRAP), the positive control for introgression |
 | `yeast50` | S288C#0 + 49 random | 1,896 | 668,528,183 | realistic checks (the FastGA band-clip hang appeared only from 100 haplotypes) |
-| `yeast235` | all | 9,901 | 3,336,976,858 | final run only, when everything else is complete |
+| `yeast142` | the 142 ScRAP strains (210 haplotypes, `scrap142.strains.txt` from ScRAP Supp. Table 1) + 23 outgroup Saccharomyces samples (`outgroups23.samples.txt`); 233 haplotypes, AAA and YGL3210 dropped | 9,867 | 3,312,610,753 | the paper dataset (user 2026-12-09) |
+| `yeast235` | all | 9,901 | 3,336,976,858 | not used in the paper (user 2026-12-09: yeast142 instead) |
 
 ### 2. Alignment: two aligners, three strategies
 

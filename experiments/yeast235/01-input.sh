@@ -35,3 +35,13 @@ awk -F'\t' 'NR==FNR {keep[$1]; next} {split($1, f, "#"); if ((f[1] "#" f[2]) in 
 samtools faidx "$YEAST_FA" -r "$ROOT/input/yeast11-cer.contigs.txt" > "$ROOT/input/yeast11-cer.fa"
 samtools faidx "$ROOT/input/yeast11-cer.fa"
 log "yeast11-cer: $(paste -sd, "$ROOT/input/yeast11-cer.haplotypes.txt"), $(wc -l < "$ROOT/input/yeast11-cer.contigs.txt") contigs, $(awk '{s+=$2} END{print s}' "$ROOT/input/yeast11-cer.fa.fai") bp"
+# yeast142, the paper dataset (user 2026-12-09): the 142 ScRAP strains (Supp. Table 1 standardized names, all phased
+# haplotypes) plus the 23 outgroup Saccharomyces samples of the ScRAP tree, needed for introgressions; drops the two
+# non-ScRAP S. cerevisiae AAA and YGL3210.
+awk -F'#' 'NR==FNR {keep[$1]; next} ($1 in keep)' <(cat "$(dirname "$0")/scrap142.strains.txt" "$(dirname "$0")/outgroups23.samples.txt") "$ROOT/input/haplotypes.txt" > "$ROOT/input/yeast142.haplotypes.txt"
+n=$(wc -l < "$ROOT/input/yeast142.haplotypes.txt")
+[ "$n" -eq 233 ] || { log "yeast142: expected 233 haplotypes (210 ScRAP + 23 outgroups), got $n"; exit 1; }
+awk -F'\t' 'NR==FNR {keep[$1]; next} {split($1, f, "#"); if ((f[1] "#" f[2]) in keep) print $1}' "$ROOT/input/yeast142.haplotypes.txt" "$YEAST_FA.fai" > "$ROOT/input/yeast142.contigs.txt"
+samtools faidx "$YEAST_FA" -r "$ROOT/input/yeast142.contigs.txt" > "$ROOT/input/yeast142.fa"
+samtools faidx "$ROOT/input/yeast142.fa"
+log "yeast142: $n haplotypes, $(wc -l < "$ROOT/input/yeast142.contigs.txt") contigs, $(awk '{s+=$2} END{print s}' "$ROOT/input/yeast142.fa.fai") bp"

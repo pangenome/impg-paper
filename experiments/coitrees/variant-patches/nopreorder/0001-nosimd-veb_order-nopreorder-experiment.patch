@@ -1,0 +1,117 @@
+From 5e06cd59b8fcb161caed76dffa6867532e01734c Mon Sep 17 00:00:00 2001
+From: AndreaGuarracino <andreaguarracino@outlook.com>
+Date: Wed, 9 Dec 2026 13:42:08 -0700
+Subject: [PATCH] nosimd veb_order: nopreorder (experiment)
+
+---
+ src/nosimd.rs | 29 +++++++++++------------------
+ 1 file changed, 11 insertions(+), 18 deletions(-)
+
+diff --git a/src/nosimd.rs b/src/nosimd.rs
+index fa8d52a..bb891ec 100644
+--- a/src/nosimd.rs
++++ b/src/nosimd.rs
+@@ -655,8 +655,7 @@ where
+     I: IntWithMax,
+ {
+     depth: u32,
+-    inorder: I,  // in-order visit number
+-    preorder: I, // pre-order visit number
++    inorder: I, // in-order visit number
+     subtree_size: I,
+     parent: I,
+     expected_hit_proportion: f32,
+@@ -670,7 +669,6 @@ where
+         TraversalInfo {
+             depth: 0,
+             inorder: I::default(),
+-            preorder: I::default(),
+             subtree_size: I::one(),
+             parent: I::MAX,
+             expected_hit_proportion: 0.0,
+@@ -680,7 +678,8 @@ where
+ 
+ // dfs traversal of an implicit bst computing dfs number, node depth, subtree
+ // size, and left and right pointers.
+-fn traverse<T, I>(nodes: &mut [IntervalNode<T, I>]) -> Vec<TraversalInfo<I>>
++// Also writes the nodes in pre-order (dfs order) into `dfs`.
++fn traverse<T, I>(nodes: &mut [IntervalNode<T, I>], dfs: &mut [I]) -> Vec<TraversalInfo<I>>
+ where
+     T: Clone,
+     I: IntWithMax,
+@@ -692,6 +691,7 @@ where
+     traverse_recursion(
+         nodes,
+         &mut info,
++        dfs,
+         0,
+         n,
+         0,
+@@ -707,6 +707,7 @@ where
+ fn traverse_recursion<T, I>(
+     nodes: &mut [IntervalNode<T, I>],
+     info: &mut [TraversalInfo<I>],
++    dfs: &mut [I],
+     start: usize,
+     end: usize,
+     depth: u32,
+@@ -726,7 +727,7 @@ where
+     let subtree_size = end - start;
+ 
+     info[root_idx].depth = depth;
+-    info[root_idx].preorder = I::from_usize(*preorder);
++    dfs[*preorder] = I::from_usize(root_idx);
+     info[root_idx].parent = parent;
+     *preorder += 1;
+ 
+@@ -739,6 +740,7 @@ where
+         let (left, left_subtree_first, left_expected_hits_) = traverse_recursion(
+             nodes,
+             info,
++            dfs,
+             start,
+             root_idx,
+             depth + 1,
+@@ -767,6 +769,7 @@ where
+         let (right, right_subtree_first, right_expected_hits_) = traverse_recursion(
+             nodes,
+             info,
++            dfs,
+             root_idx + 1,
+             end,
+             depth + 1,
+@@ -882,7 +885,8 @@ where
+     // eprintln!("sorting nodes: {}s", now.elapsed().as_millis() as f64 / 1000.0);
+ 
+     // let now = Instant::now();
+-    let info = traverse(&mut nodes);
++    let idxs: &mut [I] = &mut vec![I::default(); n];
++    let info = traverse(&mut nodes, idxs);
+     // eprintln!("traversing: {}s", now.elapsed().as_millis() as f64 / 1000.0);
+ 
+     let mut max_depth = 0;
+@@ -892,20 +896,9 @@ where
+         }
+     }
+ 
+-    let idxs: &mut [I] = &mut vec![I::default(); n];
+-
+-    idxs.iter_mut()
+-        .enumerate()
+-        .for_each(|(i, idx)| *idx = I::from_usize(i));
+-
++    // idxs already holds the nodes in dfs order (written by traverse)
+     let tmp: &mut [I] = &mut vec![I::default(); n];
+ 
+-    // put in dfs order
+-    for i in &*idxs {
+-        tmp[info[i.to_usize()].preorder.to_usize()] = *i;
+-    }
+-    let (idxs, tmp) = (tmp, idxs);
+-
+     // space used to by stable_ternary_tree_partition
+     let partition: &mut [i8] = &mut vec![0; n];
+ 
+-- 
+2.48.1
+

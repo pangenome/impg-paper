@@ -1,0 +1,15 @@
+[package]
+name = "coitrees-harness"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+cb = { package = "coitrees", path = "@BASE@" }
+cn = { package = "coitrees", path = "@NEW@" }
+rand = "0.8"
+
+[profile.release]
+debug = 1
+lto = true
+codegen-units = 1
+opt-level = 3

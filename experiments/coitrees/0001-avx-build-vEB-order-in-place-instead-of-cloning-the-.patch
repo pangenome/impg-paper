@@ -1,0 +1,75 @@
+From eb6f72e3e7ac7c3dc3e8e27e551b4c9ff5996c9b Mon Sep 17 00:00:00 2001
+From: AndreaGuarracino <andreaguarracino@outlook.com>
+Date: Wed, 9 Dec 2026 13:34:55 -0700
+Subject: [PATCH 1/2] avx: build vEB order in place instead of cloning the node
+ array
+
+---
+ src/avx.rs | 30 ++++++++++++++++++++----------
+ 1 file changed, 20 insertions(+), 10 deletions(-)
+
+diff --git a/src/avx.rs b/src/avx.rs
+index 07eb7ae..8c1bd6b 100644
+--- a/src/avx.rs
++++ b/src/avx.rs
+@@ -1261,11 +1261,10 @@ where
+     I: IntWithMax,
+ {
+     // let now = Instant::now();
+-    let mut veb_nodes = nodes.clone();
+-    let n = veb_nodes.len();
++    let n = nodes.len();
+ 
+-    if veb_nodes.is_empty() {
+-        return (veb_nodes, 0, 0);
++    if nodes.is_empty() {
++        return (nodes, 0, 0);
+     }
+ 
+     // let now = Instant::now();
+@@ -1306,9 +1305,10 @@ where
+         revidx[j.to_usize()] = I::from_usize(i);
+     }
+ 
+-    // put nodes in vEB order
+-    for (i_, mut node) in revidx.iter().zip(nodes) {
+-        let i = i_.to_usize();
++    // Put nodes in vEB order in place, instead of scattering them into a second
++    // array. Remapping the child pointers only reads revidx, so it runs as its own
++    // pass here, leaving the reordering below as a pure permutation.
++    for node in nodes.iter_mut() {
+         if node.left != node.right {
+             if node.left < I::MAX {
+                 node.left = revidx[node.left.to_usize()];
+@@ -1318,15 +1318,25 @@ where
+                 node.right = revidx[node.right.to_usize()];
+             }
+         }
+-        veb_nodes[i.to_usize()] = node;
+     }
+ 
+     let root_idx = revidx[root_idx.to_usize()].to_usize();
+ 
++    // Element k belongs at revidx[k]. Cycle-swapping with revidx performs exactly
++    // that scatter in place. This consumes revidx, so it must run after the pointer
++    // remap and after root_idx has been translated above.
++    for i in 0..n {
++        while revidx[i].to_usize() != i {
++            let j = revidx[i].to_usize();
++            nodes.swap(i, j);
++            revidx.swap(i, j);
++        }
++    }
++
+     // eprintln!("ordering: {}s", now.elapsed().as_millis() as f64 / 1000.0);
+-    debug_assert!(compute_tree_size(&veb_nodes, root_idx) == n);
++    debug_assert!(compute_tree_size(&nodes, root_idx) == n);
+ 
+-    (veb_nodes, root_idx, max_depth as usize)
++    (nodes, root_idx, max_depth as usize)
+ }
+ 
+ // Traverse the tree and return the size, used as a basic sanity check.
+-- 
+2.48.1
+

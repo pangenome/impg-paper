@@ -1,0 +1,13 @@
+dataset	step	build	reps	wall_s_median	cpu_s_median	maxrss_kib_median	maxrss_kib_min-max	paired_wall_ratio_median	paired_maxrss_ratio_median	md5_same_as_ref_all_reps	md5_sorted_same
+yeast50	index	main	5	4.21	48.11	313896	306288-321824	1.000	1.000	False	True
+yeast50	index	fix	5	4.62	52.10	317732	313980-328484	1.073	1.025	False	True
+yeast50	q1_chrV_bed	main	5	0.01	0.01	14392	14356-16408	1.000	1.000	True	True
+yeast50	q1_chrV_bed	fix	5	0.01	0.01	16396	14356-16412	1.000	1.140	True	True
+yeast50	q2_chrV_transitive_bed	main	5	0.02	0.17	16396	14380-16416	1.000	1.000	True	True
+yeast50	q2_chrV_transitive_bed	fix	5	0.03	0.18	16424	16400-16468	1.000	1.003	True	True
+yeast50	q3_chrIV_paf	main	5	0.02	0.01	16440	14364-16440	1.000	1.000	True	True
+yeast50	q3_chrIV_paf	fix	5	0.02	0.02	16388	14364-16400	1.000	0.997	True	True
+yeast50	q4_windows_bed	main	5	0.10	0.10	16436	14364-16472	1.000	1.000	True	True
+yeast50	q4_windows_bed	fix	5	0.11	0.11	16408	14360-16440	1.100	1.000	True	True
+yeast50	q5_windows_transitive_bed	main	5	0.92	7.53	75880	73784-77880	1.000	1.000	True	True
+yeast50	q5_windows_transitive_bed	fix	5	0.97	8.15	77892	69692-79928	1.066	1.027	True	True

@@ -1,0 +1,7 @@
+tree	meta	n	reps	build_s_base	build_s_new	build_ratio_paired_median	build_ratio_min-max	peak_added_MiB_base	peak_added_MiB_new	peak_ratio_paired_median	process_maxrss_MiB_base	process_maxrss_MiB_new	query_s_base	query_s_new	query_ratio_paired_median	checksums_equal
+simd	qm	100000	5	0.0183	0.0141	0.769	0.482-0.916	8.9	7.6	0.855	23.3	22.0	0.3172	0.2986	0.970	True
+simd	qm	1000000	5	0.2215	0.1790	0.807	0.781-0.851	102.1	94.4	0.925	157.7	150.0	0.8191	0.8014	0.981	True
+simd	qm	10000000	5	2.3996	2.3476	0.879	0.850-1.353	1029.8	952.4	0.925	1497.5	1420.0	2.1025	2.1068	1.002	True
+simd	unit	100000	5	0.0070	0.0053	0.816	0.589-0.853	1.7	1.7	1.000	12.0	12.0	0.2932	0.2940	1.010	True
+simd	unit	1000000	5	0.0671	0.0588	0.872	0.792-0.958	26.2	18.6	0.710	43.6	36.0	0.4501	0.4594	1.021	True
+simd	unit	10000000	5	0.7063	0.6612	0.966	0.793-1.038	266.5	189.9	0.713	352.6	276.0	1.3426	1.4060	1.047	True

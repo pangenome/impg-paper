@@ -1,0 +1,7 @@
+tree	meta	n	reps	build_s_base	build_s_new	build_ratio_paired_median	build_ratio_min-max	peak_added_MiB_base	peak_added_MiB_new	peak_ratio_paired_median	process_maxrss_MiB_base	process_maxrss_MiB_new	query_s_base	query_s_new	query_ratio_paired_median	checksums_equal
+basic	qm	100000	5	0.0203	0.0161	0.806	0.776-0.829	13.7	7.7	0.561	28.0	22.0	0.2824	0.2833	1.002	True
+basic	qm	1000000	5	0.2236	0.2002	0.896	0.823-0.950	152.4	92.4	0.606	208.0	148.0	0.5324	0.5304	0.987	True
+basic	qm	10000000	5	3.4658	3.2840	1.010	0.572-1.412	1534.5	924.4	0.602	2002.0	1392.0	2.0942	1.5909	0.808	True
+basic	unit	100000	5	0.0119	0.0114	0.955	0.913-0.974	5.5	3.5	0.635	16.0	14.0	0.2503	0.2575	1.027	True
+basic	unit	1000000	5	0.1324	0.1324	1.004	0.939-1.028	68.6	48.6	0.708	86.0	66.0	0.3813	0.3965	1.024	True
+basic	unit	10000000	5	1.6037	1.3658	0.908	0.815-1.219	695.9	503.9	0.724	782.0	590.0	1.6754	1.3436	0.904	True

@@ -1,0 +1,5 @@
+      2 warning: this function has too many arguments (8/7)
+      1 warning: unneeded `return` statement
+      1 warning: this function has too many arguments (10/7)
+      1 warning: the following explicit lifetimes could be elided: 'a
+      1 warning: `coitrees` (lib) generated 5 warnings (run `cargo clippy --fix --lib -p coitrees` to apply 2 suggestions)

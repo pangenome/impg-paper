@@ -1,0 +1,165 @@
+From fba96f818dcf2de5dc4801c6d0d5253daa21a76f Mon Sep 17 00:00:00 2001
+From: AndreaGuarracino <andreaguarracino@outlook.com>
+Date: Wed, 9 Dec 2026 13:44:12 -0700
+Subject: [PATCH] nosimd veb_order: hybrid-orderlist (experiment)
+
+---
+ src/nosimd.rs | 119 ++++++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 97 insertions(+), 22 deletions(-)
+
+diff --git a/src/nosimd.rs b/src/nosimd.rs
+index fa8d52a..2108ee8 100644
+--- a/src/nosimd.rs
++++ b/src/nosimd.rs
+@@ -907,12 +907,25 @@ where
+     let (idxs, tmp) = (tmp, idxs);
+ 
+     // space used to by stable_ternary_tree_partition
+-    let partition: &mut [i8] = &mut vec![0; n];
++    let mut partition: Vec<i8> = vec![0; n];
+ 
+     // let now = Instant::now();
+     let root_idx = veb_order_recursion(
+-        idxs, tmp, partition, &info, &mut nodes, 0, n, false, 0, max_depth,
++        idxs,
++        tmp,
++        &mut partition,
++        &info,
++        &mut nodes,
++        0,
++        n,
++        false,
++        0,
++        max_depth,
+     );
++    // Free the recursion's scratch space before reordering, which then needs
++    // at most this much on top of the nodes.
++    drop(partition);
++    drop(info);
+     // eprintln!("computing order: {}s", now.elapsed().as_millis() as f64 / 1000.0);
+ 
+     // let now = Instant::now();
+@@ -922,31 +935,76 @@ where
+         revidx[j.to_usize()] = I::from_usize(i);
+     }
+ 
+-    // Put nodes in vEB order in place, instead of scattering them into a second
+-    // array. Remapping the child pointers only reads revidx, so it runs as its own
+-    // pass here, leaving the reordering below as a pure permutation.
+-    for node in nodes.iter_mut() {
+-        if node.left != node.right {
+-            if node.left < I::MAX {
+-                node.left = revidx[node.left.to_usize()];
+-            }
++    let root_idx = revidx[root_idx.to_usize()].to_usize();
+ 
+-            if node.right < I::MAX {
+-                node.right = revidx[node.right.to_usize()];
+-            }
+-        }
++    // When a node is no larger than the TraversalInfo and partition byte just
++    // freed, a second node array costs no more than they did: gather into it,
++    // with sequential writes and independent reads. Larger nodes are put in vEB
++    // order in place below.
++    if std::mem::size_of::<IntervalNode<T, I>>() <= std::mem::size_of::<TraversalInfo<I>>() + 1 {
++        let veb_nodes: Vec<IntervalNode<T, I>> = idxs
++            .iter()
++            .map(|s| {
++                let mut node = nodes[s.to_usize()].clone();
++                remap_children(&mut node, revidx);
++                node
++            })
++            .collect();
++        debug_assert!(compute_tree_size(&veb_nodes, root_idx) == n);
++        return (veb_nodes, root_idx, max_depth as usize);
+     }
+ 
+-    let root_idx = revidx[root_idx.to_usize()].to_usize();
++    for node in nodes.iter_mut() {
++        remap_children(node, revidx);
++    }
+ 
+-    // Element k belongs at revidx[k]. Cycle-swapping with revidx performs exactly
+-    // that scatter in place. This consumes revidx, so it must run after the pointer
+-    // remap and after root_idx has been translated above.
++    // Put nodes in vEB order in place: position k takes the node at sorted
++    // position idxs[k]. First list the positions of every cycle of idxs, reusing
++    // revidx (no longer needed) for the list: this walks only the small idxs
++    // array. Then move the nodes along the list holding each cycle's first node
++    // aside: every node moves once, and since the positions come from the list,
++    // the node loads do not wait on each other.
++    let order = revidx;
++    let mut seen = vec![0u64; n.div_ceil(64)];
++    let mut len = 0;
+     for i in 0..n {
+-        while revidx[i].to_usize() != i {
+-            let j = revidx[i].to_usize();
+-            nodes.swap(i, j);
+-            revidx.swap(i, j);
++        if seen[i / 64] >> (i % 64) & 1 == 1 || idxs[i].to_usize() == i {
++            continue;
++        }
++        let mut k = i;
++        loop {
++            seen[k / 64] |= 1 << (k % 64);
++            order[len] = I::from_usize(k);
++            len += 1;
++            k = idxs[k].to_usize();
++            if k == i {
++                break;
++            }
++        }
++    }
++    drop(seen);
++    let p = nodes.as_mut_ptr();
++    let mut u = 0;
++    while u < len {
++        let start = order[u].to_usize();
++        // SAFETY: order[..len] holds positions < n, idxs is a permutation of
++        // 0..n, so every pointer is in bounds; u < len inside a cycle because
++        // each listed cycle ends with the position whose idxs is its start. The
++        // node read out of `start` is written back at the end of its cycle, and
++        // nothing in between can panic (unchecked reads and node copies only).
++        unsafe {
++            let held = std::ptr::read(p.add(start));
++            loop {
++                debug_assert!(u < len);
++                let k = order.get_unchecked(u).to_usize();
++                let s = idxs.get_unchecked(k).to_usize();
++                u += 1;
++                if s == start {
++                    std::ptr::write(p.add(k), held);
++                    break;
++                }
++                std::ptr::copy_nonoverlapping(p.add(s), p.add(k), 1);
++            }
+         }
+     }
+ 
+@@ -956,6 +1014,23 @@ where
+     (nodes, root_idx, max_depth as usize)
+ }
+ 
++// Translate a node's child pointers from sorted to vEB positions.
++#[inline(always)]
++fn remap_children<T, I>(node: &mut IntervalNode<T, I>, revidx: &[I])
++where
++    T: Clone,
++    I: IntWithMax,
++{
++    if node.left != node.right {
++        if node.left < I::MAX {
++            node.left = revidx[node.left.to_usize()];
++        }
++        if node.right < I::MAX {
++            node.right = revidx[node.right.to_usize()];
++        }
++    }
++}
++
+ // Traverse the tree and return the size, used as a basic sanity check.
+ fn compute_tree_size<T, I>(nodes: &[IntervalNode<T, I>], root_idx: usize) -> usize
+ where
+-- 
+2.48.1
+

@@ -1,0 +1,68 @@
+From 7e81b4600ef2ff7a432689282d89b3c2a2d04ab2 Mon Sep 17 00:00:00 2001
+From: AndreaGuarracino <andreaguarracino@outlook.com>
+Date: Wed, 9 Dec 2026 15:23:45 -0700
+Subject: [PATCH] index: write trees in target id order, so the same input
+ gives the same file
+
+---
+ src/impg.rs | 36 +++++++++++++++++++++++++++++++-----
+ 1 file changed, 31 insertions(+), 5 deletions(-)
+
+diff --git a/src/impg.rs b/src/impg.rs
+index cbade9f..18713f7 100644
+--- a/src/impg.rs
++++ b/src/impg.rs
+@@ -2534,12 +2534,16 @@ impl Impg {
+         writer.write_all(&seq_index_data)?;
+         current_offset += seq_index_data.len() as u64;
+ 
+-        // Serialize each tree and track its offset
++        // Serialize each tree and track its offset, in target id order: the
++        // map's iteration order depends on how the parallel build inserted the
++        // trees, so writing in that order changed the file from run to run.
+         let trees = self.trees.read().unwrap();
+-        for (&key, tree) in trees.iter() {
+-            if (key >> 32) as u32 != self.cache_ns {
+-                continue;
+-            }
++        let mut own: Vec<_> = trees
++            .iter()
++            .filter(|(&key, _)| (key >> 32) as u32 == self.cache_ns)
++            .collect();
++        own.sort_unstable_by_key(|(&key, _)| key);
++        for (&key, tree) in own {
+             let target_id = key as u32;
+             // Record the offset before serializing this tree
+             forest_map.add_entry(target_id, current_offset);
+@@ -4380,6 +4384,28 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn serialized_index_writes_trees_in_target_id_order() {
++        let paf: String = (0..20)
++            .map(|i| format!("q\t100\t0\t100\t+\tt{i}\t100\t0\t100\t60\t100\t255\tcg:Z:100=\n"))
++            .collect();
++        let mut seq_index = SequenceIndex::new();
++        let records = parse_paf(BufReader::new(paf.as_bytes()), &mut seq_index).unwrap();
++        let impg =
++            Impg::from_multi_alignment_records(&[(records, "a.paf".into())], seq_index, None, true)
++                .unwrap();
++        let mut bytes = std::io::Cursor::new(Vec::new());
++        impg.serialize_with_forest_map(&mut bytes).unwrap();
++        let bytes = bytes.into_inner();
++        let at = u64::from_le_bytes(bytes[8..16].try_into().unwrap()) as usize;
++        let (map, _): (ForestMap, usize) =
++            bincode::serde::decode_from_slice(&bytes[at..], bincode::config::standard()).unwrap();
++        let mut trees: Vec<(u64, u32)> = map.entries.iter().map(|(&t, &o)| (o, t)).collect();
++        trees.sort_unstable();
++        assert_eq!(trees.len(), 21);
++        assert!(trees.windows(2).all(|w| w[0].1 < w[1].1));
++    }
++
+     #[test]
+     fn serialized_index_carries_the_file_list_and_refuses_a_mismatch() {
+         let temp = tempfile::TempDir::new().unwrap();
+-- 
+2.48.1
+

@@ -1,0 +1,101 @@
+From 8957cff40210ac96d198e9ad183ab3544e702b1d Mon Sep 17 00:00:00 2001
+From: AndreaGuarracino <andreaguarracino@outlook.com>
+Date: Wed, 9 Dec 2026 13:42:08 -0700
+Subject: [PATCH] nosimd veb_order: holdone (experiment)
+
+---
+ src/nosimd.rs | 65 ++++++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 46 insertions(+), 19 deletions(-)
+
+diff --git a/src/nosimd.rs b/src/nosimd.rs
+index fa8d52a..bdce342 100644
+--- a/src/nosimd.rs
++++ b/src/nosimd.rs
+@@ -922,31 +922,41 @@ where
+         revidx[j.to_usize()] = I::from_usize(i);
+     }
+ 
+-    // Put nodes in vEB order in place, instead of scattering them into a second
+-    // array. Remapping the child pointers only reads revidx, so it runs as its own
+-    // pass here, leaving the reordering below as a pure permutation.
+     for node in nodes.iter_mut() {
+-        if node.left != node.right {
+-            if node.left < I::MAX {
+-                node.left = revidx[node.left.to_usize()];
+-            }
+-
+-            if node.right < I::MAX {
+-                node.right = revidx[node.right.to_usize()];
+-            }
+-        }
++        remap_children(node, revidx);
+     }
+ 
+     let root_idx = revidx[root_idx.to_usize()].to_usize();
+ 
+-    // Element k belongs at revidx[k]. Cycle-swapping with revidx performs exactly
+-    // that scatter in place. This consumes revidx, so it must run after the pointer
+-    // remap and after root_idx has been translated above.
++    // Put nodes in vEB order in place: position k takes the node at sorted
++    // position idxs[k]. Walk each cycle of idxs holding its first node aside, so
++    // every node moves once. idxs[k] = MAX marks position k as done.
++    let p = nodes.as_mut_ptr();
+     for i in 0..n {
+-        while revidx[i].to_usize() != i {
+-            let j = revidx[i].to_usize();
+-            nodes.swap(i, j);
+-            revidx.swap(i, j);
++        let first = idxs[i];
++        if first == I::MAX {
++            continue;
++        }
++        idxs[i] = I::MAX;
++        let mut s = first.to_usize();
++        if s == i {
++            continue;
++        }
++        let mut k = i;
++        // SAFETY: k and s are < n (idxs is a permutation of 0..n), so every
++        // pointer is in bounds. The node read out of position i is written back
++        // to the last position of its cycle before the next iteration, and
++        // nothing between the read and the write can panic: the cycle loop only
++        // reads idxs through get_unchecked and copies nodes.
++        unsafe {
++            let held = std::ptr::read(p.add(i));
++            while s != i {
++                std::ptr::copy_nonoverlapping(p.add(s), p.add(k), 1);
++                k = s;
++                s = idxs.get_unchecked(k).to_usize();
++                *idxs.get_unchecked_mut(k) = I::MAX;
++            }
++            std::ptr::write(p.add(k), held);
+         }
+     }
+ 
+@@ -956,6 +966,23 @@ where
+     (nodes, root_idx, max_depth as usize)
+ }
+ 
++// Translate a node's child pointers from sorted to vEB positions.
++#[inline(always)]
++fn remap_children<T, I>(node: &mut IntervalNode<T, I>, revidx: &[I])
++where
++    T: Clone,
++    I: IntWithMax,
++{
++    if node.left != node.right {
++        if node.left < I::MAX {
++            node.left = revidx[node.left.to_usize()];
++        }
++        if node.right < I::MAX {
++            node.right = revidx[node.right.to_usize()];
++        }
++    }
++}
++
+ // Traverse the tree and return the size, used as a basic sanity check.
+ fn compute_tree_size<T, I>(nodes: &[IntervalNode<T, I>], root_idx: usize) -> usize
+ where
+-- 
+2.48.1
+

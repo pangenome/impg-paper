@@ -1,0 +1,9 @@
+      4 warning: this function has too many arguments (8/7)
+      3 warning: unnecessary transmute
+      2 warning: unneeded `return` statement
+      2 warning: this function has too many arguments (10/7)
+      1 warning: using `clone` on type `T` which implements the `Copy` trait
+      1 warning: the following explicit lifetimes could be elided: 'a
+      1 warning: manual implementation of `.is_multiple_of()`
+      1 warning: hiding a lifetime that's elided elsewhere is confusing
+      1 warning: `coitrees` (lib) generated 15 warnings (run `cargo clippy --fix --lib -p coitrees` to apply 9 suggestions)

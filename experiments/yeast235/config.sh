@@ -4,6 +4,7 @@ IMPG_COMMIT=9f45c0107631af2c868e6e6a8ea1250e522dad0d   # main, 2026-12-08 (syng 
 YEAST_FA=/mnt/nvme3n1/erikg/sxgc-yeast/syng/yeast.fa   # 235 SAMPLE#HAP haplotypes, 3,336,976,858 bp
 ROOT=/mnt/nvme3n1/guarracino/impg-paper/yeast235       # work directory on lambda01
 THREADS=32   # FastGA GIXmake refuses more than 32 threads ("# of threads can be at most 32")
+SYNG_MAX_CHAIN_GAP=30000   # every impg query on a syng index passes --syng-max-chain-gap $SYNG_MAX_CHAIN_GAP (user 2026-12-09; experiments/syng-chain-gap, yeast11-cer sweep)
 IMPG_DIR=$ROOT/impg-${IMPG_COMMIT:0:7}   # one checkout per commit, so a rebuild never replaces a running binary
 IMPG=$IMPG_DIR/target/release/impg
 log() { echo "[$(date -Is)] $*" >&2; }

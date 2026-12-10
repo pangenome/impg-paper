@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Step 1b: build the paper input scrap142.fa from the 142 ScRAP strains (O'Donnell et al. 2023, Supp. Table 1,
-# scrap.supp_table1.tsv), downloaded from GenBank by assembly accession (user 2026-12-10). One set of sequences per
+# Step 1b: build the paper input scrap135.fa from 135 of the 142 ScRAP strains (O'Donnell et al. 2023, Supp. Table 1,
+# scrap.supp_table1.tsv), downloaded from GenBank by assembly accession (user 2026-12-10); SGDref and 6 contig-level
+# public assemblies are left out (EXCLUDE below, user 2026-12-10). One set of sequences per
 # strain: the HP1 and HP2 rows of the 21 strains with "diploid assemblies", else the "haploid/collapsed assemblies" row,
 # also for the 13 triploid/tetraploid strains (their *_HP files are not T2T and mix haplotypes).
 # Source: NCBI FTP when NCBI has the accession version of the table, else the ENA WGS set (NCBI lacks the 21 HP1 sets).
@@ -8,7 +9,7 @@
 # when the record names one chromosome per contig, else the GenBank accession.
 # Outgroups (user 2026-12-10): the 20 strains of other Saccharomyces species of ScRAP Supp. Table 4 with a GenBank
 # assembly (outgroups.accessions.tsv; DG1768 has none), SAMPLE = strain, HAP = 0, into outgroups.fa. Aligners use
-# scrap142-outgroups.fa, the concatenation of both.
+# scrap135-outgroups.fa, the concatenation of both.
 set -euxo pipefail
 export TZ=America/Phoenix
 source "$(dirname "$0")/config.sh"
@@ -18,15 +19,21 @@ OUT=$ROOT/input
 RAW=$OUT/scrap142-raw
 OGRAW=$OUT/outgroups-raw
 mkdir -p "$RAW" "$OGRAW"
-log "inputs: table $TABLE (sha256 $(sha256sum "$TABLE" | cut -d' ' -f1)), outgroups $OGTABLE (sha256 $(sha256sum "$OGTABLE" | cut -d' ' -f1)), raw downloads $RAW and $OGRAW, outputs $OUT/scrap142.fa, $OUT/outgroups.fa, $OUT/scrap142-outgroups.fa"
+log "inputs: table $TABLE (sha256 $(sha256sum "$TABLE" | cut -d' ' -f1)), outgroups $OGTABLE (sha256 $(sha256sum "$OGTABLE" | cut -d' ' -f1)), raw downloads $RAW and $OGRAW, outputs $OUT/scrap135.fa, $OUT/outgroups.fa, $OUT/scrap135-outgroups.fa"
 
 # 1. Select the assemblies. CEN.PK113-7D has GenBank records CP022966-CP022981 instead of an assembly accession in the
 # table: NCBI links CP022966 to assembly GCA_002885995.1, and step 3 checks that its chromosomes are those records.
 python3 -I - "$TABLE" > "$RAW/selection.tsv" <<'EOF'
 import csv, sys, collections
 rows = list(csv.DictReader(open(sys.argv[1]), delimiter='\t'))
+# Strains left out (user 2026-12-10). SGDref is S288C again (R64): the S288C assembly of Yue 2017 has 28 of 32
+# telomeres (SGDref 21) and the 11-copy CUP1 array (SGDref 2). The other 6 are contig-level public assemblies that ScRAP
+# curated (mitochondria, rDNA and redundant contigs removed) without depositing the curated version.
+EXCLUDE = {'SGDref': 'same strain as S288C, less complete', **{s: 'contig-level public assembly, ScRAP curated version not public' for s in ('L1374', 'RM11', 'UWOPS052272', 'UWOPS837873', 'W303', 'YPS606')}}
 by = collections.defaultdict(list)
-for r in rows: by[r['standardized_name']].append(r)
+for r in rows:
+    if r['standardized_name'] in EXCLUDE: print(f'exclude strain {r["standardized_name"]} ({r["assembly"]}): {EXCLUDE[r["standardized_name"]]}', file=sys.stderr); continue
+    by[r['standardized_name']].append(r)
 print('strain\thap\tassembly\taccession\twgs\texpected_size\tploidy\tspecies')
 n = collections.Counter()
 for s, rs in by.items():
@@ -51,7 +58,7 @@ for s, rs in by.items():
         print(s, hap, r['assembly'], acc, wgs, r['assembly_size'], r['ploidy'], 'Saccharomyces cerevisiae', sep='\t')
         n['assemblies'] += 1; n['bp'] += int(r['assembly_size'])
 print(f'table rows {len(rows)}, strains {len(by)}, ' + ', '.join(f'{k} {v}' for k, v in n.items()), file=sys.stderr)
-assert len(by) == 142 and n['assemblies'] == 163 and n['phased strains'] == 21 and n['dropped rows'] == 197 - 163
+assert len(by) == 142 - len(EXCLUDE) and n['assemblies'] == 156 and n['phased strains'] == 21 and n['dropped rows'] == 197 - len(EXCLUDE) - 156
 EOF
 log "selected $(($(wc -l < "$RAW/selection.tsv") - 1)) assemblies"
 
@@ -141,7 +148,6 @@ ctg = open(f'{out}/{prefix}.contigs.tsv', 'w')
 man.write('strain\thap\tspecies\tassembly\taccession\tsource\texpected_size\tobserved_size\tobserved_nuclear_size\tcontigs\tchromosome\tchromosome_fragment\trearranged\tmitochondrion\tunassigned\tdropped\tsha256\n')
 ctg.write('name\tgenbank\tsubmitter_name\tcategory\tlength\n')
 bad, tot = [], collections.Counter()
-KNOWN = {'L1374': 12358191, 'RM11': 11946317, 'UWOPS052272': 12148981, 'UWOPS837873': 12039431, 'W303': 12468180, 'YPS606': 12176864}
 for r in csv.DictReader(open(sel), delimiter='\t'):
     src, fpath, rep = open(f'{raw}/{r["assembly"]}/source.tsv').read().rstrip('\n').split('\t')
     info = {}  # GenBank accession -> (submitter name, role, molecule, molecule type)
@@ -187,7 +193,6 @@ for r in csv.DictReader(open(sel), delimiter='\t'):
     print(f'{r["strain"]}#{r["hap"]} {r["assembly"]} {r["accession"]} {src}: {len(names)} contigs (' + ', '.join(f'{c} {n[c]}' for c in cats) + f'), nuclear {nuc} bp, all records {allbp} bp, expected {r["expected_size"]} bp ({scope})', file=sys.stderr)
     if scope == 'all':
         if allbp - (obs - nuc) != int(r['expected_size']): bad.append(f'{r["assembly"]} {r["accession"]}: records without mitochondria {allbp - (obs - nuc)} bp, NCBI {r["expected_size"]} bp')
-    elif r['assembly'] in KNOWN and nuc == KNOWN[r['assembly']]: print(f'KNOWN SIZE DIFFERENCE {r["assembly"]} {r["accession"]}: observed nuclear {nuc} bp, table {r["expected_size"]} bp, difference {nuc - int(r["expected_size"])} bp', file=sys.stderr)
     elif nuc != int(r['expected_size']): bad.append(f'{r["assembly"]} {r["accession"]}: observed nuclear {nuc} bp, table {r["expected_size"]} bp, difference {nuc - int(r["expected_size"])} bp')
     tot.update(n); tot['assemblies'] += 1; tot['bp'] += obs; tot['nuclear bp'] += nuc
 print('total: ' + ', '.join(f'{k} {v}' for k, v in tot.items()), file=sys.stderr)
@@ -203,7 +208,7 @@ finish() {  # PREFIX HAPLOTYPES: index, list haplotypes, check counts and unique
   sha256sum "$OUT/$1.fa" | tee "$OUT/$1.fa.sha256"
   log "$1.fa: $(wc -l < "$OUT/$1.haplotypes.txt") haplotypes, $(wc -l < "$OUT/$1.fa.fai") contigs, $(awk '{s+=$2} END{print s}' "$OUT/$1.fa.fai") bp"
 }
-build scrap142 "$RAW" nuclear 163
+build scrap135 "$RAW" nuclear 156
 build outgroups "$OGRAW" all 20
-cat "$OUT/scrap142.fa" "$OUT/outgroups.fa" > "$OUT/scrap142-outgroups.fa"
-finish scrap142-outgroups 183
+cat "$OUT/scrap135.fa" "$OUT/outgroups.fa" > "$OUT/scrap135-outgroups.fa"
+finish scrap135-outgroups 176

@@ -1,0 +1,274 @@
+[2026-12-10T00:00:51Z INFO  impg] Building syng index with syncmer params: paper k=63, paper s=8, internal k=8, w=55, seed=7, threads=32
+[2026-12-10T00:00:51Z INFO  impg] Reading sequences from FASTA: /tmp/impg-paper/syng-chain-gap-cer/data/yeast11-cer.fa at +0us
+[2026-12-10T00:00:51Z INFO  impg] Online regular sampled position sidecars enabled: every 256 syncmer steps per path
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrI (241978 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrI: 241978 bp, 9447 syncmers, indexed=true, elapsed 6.206ms, total 1 sequences / 241978 bp / 9447 syncmers at +6.745ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrIII (327654 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrIII: 327654 bp, 12663 syncmers, indexed=true, elapsed 5.429ms, total 2 sequences / 569632 bp / 22110 syncmers at +12.761ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrIX (458738 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrIX: 458738 bp, 17631 syncmers, indexed=true, elapsed 7.462ms, total 3 sequences / 1028370 bp / 39741 syncmers at +21.010ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrMT (88998 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrMT: 88998 bp, 4070 syncmers, indexed=true, elapsed 1.607ms, total 4 sequences / 1117368 bp / 43811 syncmers at +22.775ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrII (807049 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrII: 807049 bp, 31141 syncmers, indexed=true, elapsed 13.238ms, total 5 sequences / 1924417 bp / 74952 syncmers at +37.491ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrV (576826 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrV: 576826 bp, 22395 syncmers, indexed=true, elapsed 9.685ms, total 6 sequences / 2501243 bp / 97347 syncmers at +48.136ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrVI (300067 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrVI: 300067 bp, 11520 syncmers, indexed=true, elapsed 5.089ms, total 7 sequences / 2801310 bp / 108867 syncmers at +53.747ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrIV (1551313 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrIV: 1551313 bp, 59122 syncmers, indexed=true, elapsed 26.895ms, total 8 sequences / 4352623 bp / 167989 syncmers at +83.513ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrX (751951 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrX: 751951 bp, 28733 syncmers, indexed=true, elapsed 13.398ms, total 9 sequences / 5104574 bp / 196722 syncmers at +98.194ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrVIII (544142 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrVIII: 544142 bp, 21162 syncmers, indexed=true, elapsed 9.580ms, total 10 sequences / 5648716 bp / 217884 syncmers at +108.688ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrVII (1112268 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrVII: 1112268 bp, 42803 syncmers, indexed=true, elapsed 20.114ms, total 11 sequences / 6760984 bp / 260687 syncmers at +130.658ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrXI (669760 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrXI: 669760 bp, 25537 syncmers, indexed=true, elapsed 12.329ms, total 12 sequences / 7430744 bp / 286224 syncmers at +144.192ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrXII (1032105 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrXII: 1032105 bp, 39765 syncmers, indexed=true, elapsed 19.162ms, total 13 sequences / 8462849 bp / 325989 syncmers at +165.106ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrXIII (934841 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrXIII: 934841 bp, 35919 syncmers, indexed=true, elapsed 31.935ms, total 14 sequences / 9397690 bp / 361908 syncmers at +198.753ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrXVI (936510 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrXVI: 936510 bp, 35815 syncmers, indexed=true, elapsed 17.807ms, total 15 sequences / 10334200 bp / 397723 syncmers at +218.101ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrXIV (786223 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrXIV: 786223 bp, 29706 syncmers, indexed=true, elapsed 14.904ms, total 16 sequences / 11120423 bp / 427429 syncmers at +234.297ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing ABA#0#chrXV (1077852 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed ABA#0#chrXV: 1077852 bp, 41502 syncmers, indexed=true, elapsed 20.974ms, total 17 sequences / 12198275 bp / 468931 syncmers at +257.083ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrII (800994 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrII: 800994 bp, 30906 syncmers, indexed=true, elapsed 15.312ms, total 18 sequences / 12999269 bp / 499837 syncmers at +273.712ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrIX (434841 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrIX: 434841 bp, 16707 syncmers, indexed=true, elapsed 8.434ms, total 19 sequences / 13434110 bp / 516544 syncmers at +282.872ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrIII (344065 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrIII: 344065 bp, 13256 syncmers, indexed=true, elapsed 6.373ms, total 20 sequences / 13778175 bp / 529800 syncmers at +289.832ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrVI (255331 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrVI: 255331 bp, 9902 syncmers, indexed=true, elapsed 5.006ms, total 21 sequences / 14033506 bp / 539702 syncmers at +295.264ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrX (746635 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrX: 746635 bp, 28476 syncmers, indexed=true, elapsed 14.872ms, total 22 sequences / 14780141 bp / 568178 syncmers at +311.414ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrXI (676635 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrXI: 676635 bp, 25807 syncmers, indexed=true, elapsed 13.477ms, total 23 sequences / 15456776 bp / 593985 syncmers at +326.070ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrXIV (782769 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrXIV: 782769 bp, 29638 syncmers, indexed=true, elapsed 15.958ms, total 24 sequences / 16239545 bp / 623623 syncmers at +343.327ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrXIII (902138 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrXIII: 902138 bp, 34619 syncmers, indexed=true, elapsed 18.759ms, total 25 sequences / 17141683 bp / 658242 syncmers at +363.573ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrXVI (917350 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrXVI: 917350 bp, 34903 syncmers, indexed=true, elapsed 18.838ms, total 26 sequences / 18059033 bp / 693145 syncmers at +383.991ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrVII (1069850 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrVII: 1069850 bp, 41187 syncmers, indexed=true, elapsed 21.956ms, total 27 sequences / 19128883 bp / 734332 syncmers at +407.822ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrXV (1119371 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrXV: 1119371 bp, 42960 syncmers, indexed=true, elapsed 23.500ms, total 28 sequences / 20248254 bp / 777292 syncmers at +433.293ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrI (196942 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrI: 196942 bp, 7714 syncmers, indexed=true, elapsed 3.841ms, total 29 sequences / 20445196 bp / 785006 syncmers at +437.503ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrV (552668 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrV: 552668 bp, 21490 syncmers, indexed=true, elapsed 10.949ms, total 30 sequences / 20997864 bp / 806496 syncmers at +449.406ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrVIII (532353 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrVIII: 532353 bp, 20600 syncmers, indexed=true, elapsed 10.449ms, total 31 sequences / 21530217 bp / 827096 syncmers at +460.802ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrXII (1039192 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrXII: 1039192 bp, 40068 syncmers, indexed=true, elapsed 21.402ms, total 32 sequences / 22569409 bp / 867164 syncmers at +484.001ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrIV (1500234 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrIV: 1500234 bp, 57166 syncmers, indexed=true, elapsed 29.883ms, total 33 sequences / 24069643 bp / 924330 syncmers at +516.394ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIC#0#chrMT (82326 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIC#0#chrMT: 82326 bp, 3832 syncmers, indexed=true, elapsed 1.854ms, total 34 sequences / 24151969 bp / 928162 syncmers at +518.415ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIS#1#chrI (206464 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIS#1#chrI: 206464 bp, 7995 syncmers, indexed=true, elapsed 4.033ms, total 35 sequences / 24358433 bp / 936157 syncmers at +522.812ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIS#1#chrVI (251606 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIS#1#chrVI: 251606 bp, 9757 syncmers, indexed=true, elapsed 5.109ms, total 36 sequences / 24610039 bp / 945914 syncmers at +528.348ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIS#1#chrIII (323423 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIS#1#chrIII: 323423 bp, 12440 syncmers, indexed=true, elapsed 6.026ms, total 37 sequences / 24933462 bp / 958354 syncmers at +534.924ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIS#1#chrVIII (541936 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIS#1#chrVIII: 541936 bp, 20940 syncmers, indexed=true, elapsed 10.763ms, total 38 sequences / 25475398 bp / 979294 syncmers at +546.606ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIS#1#chrII (803549 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIS#1#chrII: 803549 bp, 30952 syncmers, indexed=true, elapsed 15.013ms, total 39 sequences / 26278947 bp / 1010246 syncmers at +562.992ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIS#1#chrXIV (740767 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIS#1#chrXIV: 740767 bp, 27977 syncmers, indexed=true, elapsed 15.189ms, total 40 sequences / 27019714 bp / 1038223 syncmers at +579.460ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIS#1#chrXIII (928143 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIS#1#chrXIII: 928143 bp, 35537 syncmers, indexed=true, elapsed 18.839ms, total 41 sequences / 27947857 bp / 1073760 syncmers at +599.893ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIS#1#chrVII (1076913 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIS#1#chrVII: 1076913 bp, 41379 syncmers, indexed=true, elapsed 21.719ms, total 42 sequences / 29024770 bp / 1115139 syncmers at +623.450ms
+[2026-12-10T00:00:51Z INFO  impg]   Processing AIS#1#chrIV (1501747 bp)
+[2026-12-10T00:00:51Z INFO  impg]   Indexed AIS#1#chrIV: 1501747 bp, 57133 syncmers, indexed=true, elapsed 29.171ms, total 43 sequences / 30526517 bp / 1172272 syncmers at +655.207ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#1#chrX (746704 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#1#chrX: 746704 bp, 28450 syncmers, indexed=true, elapsed 16.037ms, total 44 sequences / 31273221 bp / 1200722 syncmers at +672.548ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#1#chrV (550916 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#1#chrV: 550916 bp, 21306 syncmers, indexed=true, elapsed 11.081ms, total 45 sequences / 31824137 bp / 1222028 syncmers at +684.575ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#1#chrXI (658098 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#1#chrXI: 658098 bp, 25137 syncmers, indexed=true, elapsed 13.345ms, total 46 sequences / 32482235 bp / 1247165 syncmers at +699.031ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#1#chrXII (1295856 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#1#chrXII: 1295856 bp, 50082 syncmers, indexed=true, elapsed 25.429ms, total 47 sequences / 33778091 bp / 1297247 syncmers at +726.590ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#1#chrXV (1045095 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#1#chrXV: 1045095 bp, 40143 syncmers, indexed=true, elapsed 22.073ms, total 48 sequences / 34823186 bp / 1337390 syncmers at +750.462ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#1#chrXVI (920402 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#1#chrXVI: 920402 bp, 35134 syncmers, indexed=true, elapsed 18.727ms, total 49 sequences / 35743588 bp / 1372524 syncmers at +770.768ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#1#chrIX (431283 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#1#chrIX: 431283 bp, 16603 syncmers, indexed=true, elapsed 8.440ms, total 50 sequences / 36174871 bp / 1389127 syncmers at +779.940ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#2#chrI (208123 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#2#chrI: 208123 bp, 8186 syncmers, indexed=true, elapsed 4.142ms, total 51 sequences / 36382994 bp / 1397313 syncmers at +784.450ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#2#chrIII (312802 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#2#chrIII: 312802 bp, 11972 syncmers, indexed=true, elapsed 5.952ms, total 52 sequences / 36695796 bp / 1409285 syncmers at +790.965ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#2#chrIV (1397887 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#2#chrIV: 1397887 bp, 52371 syncmers, indexed=true, elapsed 30.180ms, total 53 sequences / 38093683 bp / 1461656 syncmers at +823.774ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#2#chrII (766567 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#2#chrII: 766567 bp, 29335 syncmers, indexed=true, elapsed 16.284ms, total 54 sequences / 38860250 bp / 1490991 syncmers at +841.475ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#2#chrVII (1118811 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#2#chrVII: 1118811 bp, 42179 syncmers, indexed=true, elapsed 24.876ms, total 55 sequences / 39979061 bp / 1533170 syncmers at +868.393ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#2#chrXI (585548 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#2#chrXI: 585548 bp, 21737 syncmers, indexed=true, elapsed 13.442ms, total 56 sequences / 40564609 bp / 1554907 syncmers at +882.924ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#2#chrVI (285396 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#2#chrVI: 285396 bp, 10784 syncmers, indexed=true, elapsed 43.558ms, total 57 sequences / 40850005 bp / 1565691 syncmers at +927.028ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#2#chrXIII (887083 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#2#chrXIII: 887083 bp, 33850 syncmers, indexed=true, elapsed 20.614ms, total 58 sequences / 41737088 bp / 1599541 syncmers at +949.269ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#2#chrX (684692 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#2#chrX: 684692 bp, 26044 syncmers, indexed=true, elapsed 15.312ms, total 59 sequences / 42421780 bp / 1625585 syncmers at +965.853ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#2#chrXVI (741387 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#2#chrXVI: 741387 bp, 27698 syncmers, indexed=true, elapsed 16.918ms, total 60 sequences / 43163167 bp / 1653283 syncmers at +984.145ms
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#2#chrXII (1287517 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#2#chrXII: 1287517 bp, 49398 syncmers, indexed=true, elapsed 28.356ms, total 61 sequences / 44450684 bp / 1702681 syncmers at +1.015s
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#2#chrVIII (496667 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#2#chrVIII: 496667 bp, 19190 syncmers, indexed=true, elapsed 11.247ms, total 62 sequences / 44947351 bp / 1721871 syncmers at +1.027s
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#2#chrXIV (735599 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#2#chrXIV: 735599 bp, 27901 syncmers, indexed=true, elapsed 16.652ms, total 63 sequences / 45682950 bp / 1749772 syncmers at +1.045s
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#2#chrXV (927155 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#2#chrXV: 927155 bp, 35230 syncmers, indexed=true, elapsed 21.224ms, total 64 sequences / 46610105 bp / 1785002 syncmers at +1.068s
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#2#chrV (596246 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#2#chrV: 596246 bp, 23111 syncmers, indexed=true, elapsed 13.086ms, total 65 sequences / 47206351 bp / 1808113 syncmers at +1.082s
+[2026-12-10T00:00:52Z INFO  impg]   Processing AIS#2#chrIX (411576 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed AIS#2#chrIX: 411576 bp, 15771 syncmers, indexed=true, elapsed 8.743ms, total 66 sequences / 47617927 bp / 1823884 syncmers at +1.092s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrI_1 (170624 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrI_1: 170624 bp, 6668 syncmers, indexed=true, elapsed 3.920ms, total 67 sequences / 47788551 bp / 1830552 syncmers at +1.096s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrII_2 (478678 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrII_2: 478678 bp, 18250 syncmers, indexed=true, elapsed 10.744ms, total 68 sequences / 48267229 bp / 1848802 syncmers at +1.108s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrII_1 (315192 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrII_1: 315192 bp, 12246 syncmers, indexed=true, elapsed 7.285ms, total 69 sequences / 48582421 bp / 1861048 syncmers at +1.116s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrIV_3 (133494 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrIV_3: 133494 bp, 5145 syncmers, indexed=true, elapsed 2.992ms, total 70 sequences / 48715915 bp / 1866193 syncmers at +1.119s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrIV_2 (440534 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrIV_2: 440534 bp, 16731 syncmers, indexed=true, elapsed 9.340ms, total 71 sequences / 49156449 bp / 1882924 syncmers at +1.129s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrIII (316661 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrIII: 316661 bp, 12234 syncmers, indexed=true, elapsed 6.358ms, total 72 sequences / 49473110 bp / 1895158 syncmers at +1.136s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrVI_2 (118406 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrVI_2: 118406 bp, 4555 syncmers, indexed=true, elapsed 2.455ms, total 73 sequences / 49591516 bp / 1899713 syncmers at +1.138s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrIX (435185 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrIX: 435185 bp, 16763 syncmers, indexed=true, elapsed 8.978ms, total 74 sequences / 50026701 bp / 1916476 syncmers at +1.148s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrVII_7 (311901 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrVII_7: 311901 bp, 12000 syncmers, indexed=true, elapsed 6.725ms, total 75 sequences / 50338602 bp / 1928476 syncmers at +1.155s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXI_2 (65648 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXI_2: 65648 bp, 2434 syncmers, indexed=true, elapsed 1.374ms, total 76 sequences / 50404250 bp / 1930910 syncmers at +1.157s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrV_1 (153444 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrV_1: 153444 bp, 6028 syncmers, indexed=true, elapsed 3.278ms, total 77 sequences / 50557694 bp / 1936938 syncmers at +1.160s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXII_4 (6208 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXII_4: 6208 bp, 252 syncmers, indexed=true, elapsed 170us, total 78 sequences / 50563902 bp / 1937190 syncmers at +1.161s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrVIII_chrXII (340885 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrVIII_chrXII: 340885 bp, 13085 syncmers, indexed=true, elapsed 7.191ms, total 79 sequences / 50904787 bp / 1950275 syncmers at +1.168s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXIII_2 (86823 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXIII_2: 86823 bp, 3308 syncmers, indexed=true, elapsed 1.867ms, total 80 sequences / 50991610 bp / 1953583 syncmers at +1.170s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXII_6 (273515 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXII_6: 273515 bp, 10473 syncmers, indexed=true, elapsed 5.842ms, total 81 sequences / 51265125 bp / 1964056 syncmers at +1.177s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXIII_1 (375479 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXIII_1: 375479 bp, 14561 syncmers, indexed=true, elapsed 8.063ms, total 82 sequences / 51640604 bp / 1978617 syncmers at +1.185s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXII_2 (220282 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXII_2: 220282 bp, 8480 syncmers, indexed=true, elapsed 4.710ms, total 83 sequences / 51860886 bp / 1987097 syncmers at +1.191s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrX_2 (695237 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrX_2: 695237 bp, 26440 syncmers, indexed=true, elapsed 14.798ms, total 84 sequences / 52556123 bp / 2013537 syncmers at +1.207s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrIV_4 (514693 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrIV_4: 514693 bp, 19410 syncmers, indexed=true, elapsed 10.707ms, total 85 sequences / 53070816 bp / 2032947 syncmers at +1.218s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXII_1 (61380 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXII_1: 61380 bp, 2391 syncmers, indexed=true, elapsed 1.367ms, total 86 sequences / 53132196 bp / 2035338 syncmers at +1.220s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXII_5 (303786 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXII_5: 303786 bp, 11653 syncmers, indexed=true, elapsed 6.463ms, total 87 sequences / 53435982 bp / 2046991 syncmers at +1.227s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrV_2 (319052 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrV_2: 319052 bp, 12395 syncmers, indexed=true, elapsed 6.996ms, total 88 sequences / 53755034 bp / 2059386 syncmers at +1.234s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrVIII_1 (129633 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrVIII_1: 129633 bp, 5074 syncmers, indexed=true, elapsed 3.058ms, total 89 sequences / 53884667 bp / 2064460 syncmers at +1.237s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrIV_1 (419543 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrIV_1: 419543 bp, 16101 syncmers, indexed=true, elapsed 9.349ms, total 90 sequences / 54304210 bp / 2080561 syncmers at +1.248s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXIII_3 (452362 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXIII_3: 452362 bp, 17174 syncmers, indexed=true, elapsed 10.580ms, total 91 sequences / 54756572 bp / 2097735 syncmers at +1.259s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXIV_4 (73081 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXIV_4: 73081 bp, 2775 syncmers, indexed=true, elapsed 1.819ms, total 92 sequences / 54829653 bp / 2100510 syncmers at +1.261s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXIV_2 (429376 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXIV_2: 429376 bp, 16279 syncmers, indexed=true, elapsed 10.198ms, total 93 sequences / 55259029 bp / 2116789 syncmers at +1.272s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXVI (900969 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXVI: 900969 bp, 34292 syncmers, indexed=true, elapsed 21.314ms, total 94 sequences / 56159998 bp / 2151081 syncmers at +1.295s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXV (1054486 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXV: 1054486 bp, 40371 syncmers, indexed=true, elapsed 25.611ms, total 95 sequences / 57214484 bp / 2191452 syncmers at +1.322s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrVII_8 (96277 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrVII_8: 96277 bp, 3759 syncmers, indexed=true, elapsed 2.367ms, total 96 sequences / 57310761 bp / 2195211 syncmers at +1.325s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXIV_5 (156182 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXIV_5: 156182 bp, 6018 syncmers, indexed=true, elapsed 3.753ms, total 97 sequences / 57466943 bp / 2201229 syncmers at +1.329s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrVII_6 (96046 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrVII_6: 96046 bp, 3733 syncmers, indexed=true, elapsed 2.270ms, total 98 sequences / 57562989 bp / 2204962 syncmers at +1.332s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXI_3 (216692 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXI_3: 216692 bp, 8245 syncmers, indexed=true, elapsed 5.229ms, total 99 sequences / 57779681 bp / 2213207 syncmers at +1.337s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrVI_1 (147910 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrVI_1: 147910 bp, 5759 syncmers, indexed=true, elapsed 3.492ms, total 100 sequences / 57927591 bp / 2218966 syncmers at +1.341s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrVII_2 (93340 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrVII_2: 93340 bp, 3545 syncmers, indexed=true, elapsed 2.153ms, total 101 sequences / 58020931 bp / 2222511 syncmers at +1.343s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXI_1 (404077 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXI_1: 404077 bp, 15463 syncmers, indexed=true, elapsed 9.483ms, total 102 sequences / 58425008 bp / 2237974 syncmers at +1.354s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrVII_3 (120768 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrVII_3: 120768 bp, 4583 syncmers, indexed=true, elapsed 2.822ms, total 103 sequences / 58545776 bp / 2242557 syncmers at +1.357s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrVIII_2 (110602 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrVIII_2: 110602 bp, 4337 syncmers, indexed=true, elapsed 2.616ms, total 104 sequences / 58656378 bp / 2246894 syncmers at +1.359s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXIV_1 (84488 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXIV_1: 84488 bp, 3137 syncmers, indexed=true, elapsed 1.980ms, total 105 sequences / 58740866 bp / 2250031 syncmers at +1.362s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrVII_5 (130773 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrVII_5: 130773 bp, 5007 syncmers, indexed=true, elapsed 3.044ms, total 106 sequences / 58871639 bp / 2255038 syncmers at +1.365s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrVIII_3 (58550 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrVIII_3: 58550 bp, 2234 syncmers, indexed=true, elapsed 1.353ms, total 107 sequences / 58930189 bp / 2257272 syncmers at +1.366s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrVII_4 (31353 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrVII_4: 31353 bp, 1232 syncmers, indexed=true, elapsed 723us, total 108 sequences / 58961542 bp / 2258504 syncmers at +1.367s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrVII_1 (199717 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrVII_1: 199717 bp, 7668 syncmers, indexed=true, elapsed 4.760ms, total 109 sequences / 59161259 bp / 2266172 syncmers at +1.372s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXII_3 (97568 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXII_3: 97568 bp, 3739 syncmers, indexed=true, elapsed 2.323ms, total 110 sequences / 59258827 bp / 2269911 syncmers at +1.375s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrV_3 (131691 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrV_3: 131691 bp, 5015 syncmers, indexed=true, elapsed 3.110ms, total 111 sequences / 59390518 bp / 2274926 syncmers at +1.378s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrI_2 (5327 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrI_2: 5327 bp, 202 syncmers, indexed=true, elapsed 142us, total 112 sequences / 59395845 bp / 2275128 syncmers at +1.378s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrX_1 (53071 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrX_1: 53071 bp, 2062 syncmers, indexed=true, elapsed 1.326ms, total 113 sequences / 59448916 bp / 2277190 syncmers at +1.380s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrXIV_3 (46685 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrXIV_3: 46685 bp, 1742 syncmers, indexed=true, elapsed 1.106ms, total 114 sequences / 59495601 bp / 2278932 syncmers at +1.381s
+[2026-12-10T00:00:52Z INFO  impg]   Processing CIH#1#chrI_3 (50555 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed CIH#1#chrI_3: 50555 bp, 1972 syncmers, indexed=true, elapsed 1.125ms, total 115 sequences / 59546156 bp / 2280904 syncmers at +1.382s
+[2026-12-10T00:00:52Z INFO  impg]   Processing S288C#0#chrIII (341580 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed S288C#0#chrIII: 341580 bp, 13120 syncmers, indexed=true, elapsed 7.292ms, total 116 sequences / 59887736 bp / 2294024 syncmers at +1.390s
+[2026-12-10T00:00:52Z INFO  impg]   Processing S288C#0#chrV (583092 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed S288C#0#chrV: 583092 bp, 22615 syncmers, indexed=true, elapsed 13.207ms, total 117 sequences / 60470828 bp / 2316639 syncmers at +1.404s
+[2026-12-10T00:00:52Z INFO  impg]   Processing S288C#0#chrVIII (581049 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed S288C#0#chrVIII: 581049 bp, 22703 syncmers, indexed=true, elapsed 13.416ms, total 118 sequences / 61051877 bp / 2339342 syncmers at +1.419s
+[2026-12-10T00:00:52Z INFO  impg]   Processing S288C#0#chrX (751611 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed S288C#0#chrX: 751611 bp, 28638 syncmers, indexed=true, elapsed 17.217ms, total 119 sequences / 61803488 bp / 2367980 syncmers at +1.437s
+[2026-12-10T00:00:52Z INFO  impg]   Processing S288C#0#chrXII (1075542 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed S288C#0#chrXII: 1075542 bp, 40471 syncmers, indexed=true, elapsed 25.898ms, total 120 sequences / 62879030 bp / 2408451 syncmers at +1.465s
+[2026-12-10T00:00:52Z INFO  impg]   Processing S288C#0#chrIX (440036 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed S288C#0#chrIX: 440036 bp, 16900 syncmers, indexed=true, elapsed 9.892ms, total 121 sequences / 63319066 bp / 2425351 syncmers at +1.476s
+[2026-12-10T00:00:52Z INFO  impg]   Processing S288C#0#chrXIV (777615 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed S288C#0#chrXIV: 777615 bp, 29676 syncmers, indexed=true, elapsed 18.441ms, total 122 sequences / 64096681 bp / 2455027 syncmers at +1.496s
+[2026-12-10T00:00:52Z INFO  impg]   Processing S288C#0#chrXIII (930506 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed S288C#0#chrXIII: 930506 bp, 35700 syncmers, indexed=true, elapsed 21.674ms, total 123 sequences / 65027187 bp / 2490727 syncmers at +1.519s
+[2026-12-10T00:00:52Z INFO  impg]   Processing S288C#0#chrVI (271539 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed S288C#0#chrVI: 271539 bp, 10492 syncmers, indexed=true, elapsed 6.451ms, total 124 sequences / 65298726 bp / 2501219 syncmers at +1.526s
+[2026-12-10T00:00:52Z INFO  impg]   Processing S288C#0#chrIV (1566853 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed S288C#0#chrIV: 1566853 bp, 59718 syncmers, indexed=true, elapsed 35.116ms, total 125 sequences / 66865579 bp / 2560937 syncmers at +1.564s
+[2026-12-10T00:00:52Z INFO  impg]   Processing S288C#0#chrXV (1091343 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed S288C#0#chrXV: 1091343 bp, 41840 syncmers, indexed=true, elapsed 26.174ms, total 126 sequences / 67956922 bp / 2602777 syncmers at +1.592s
+[2026-12-10T00:00:52Z INFO  impg]   Processing S288C#0#chrXVI (954457 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed S288C#0#chrXVI: 954457 bp, 36407 syncmers, indexed=true, elapsed 22.400ms, total 127 sequences / 68911379 bp / 2639184 syncmers at +1.617s
+[2026-12-10T00:00:52Z INFO  impg]   Processing S288C#0#chrXI (666862 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed S288C#0#chrXI: 666862 bp, 25435 syncmers, indexed=true, elapsed 15.829ms, total 128 sequences / 69578241 bp / 2664619 syncmers at +1.634s
+[2026-12-10T00:00:52Z INFO  impg]   Processing S288C#0#chrII (813597 bp)
+[2026-12-10T00:00:52Z INFO  impg]   Indexed S288C#0#chrII: 813597 bp, 31445 syncmers, indexed=true, elapsed 17.923ms, total 129 sequences / 70391838 bp / 2696064 syncmers at +1.653s
+[2026-12-10T00:00:52Z INFO  impg]   Processing S288C#0#chrVII (1091538 bp)
+[2026-12-10T00:00:53Z INFO  impg]   Indexed S288C#0#chrVII: 1091538 bp, 41895 syncmers, indexed=true, elapsed 25.644ms, total 130 sequences / 71483376 bp / 2737959 syncmers at +1.681s
+[2026-12-10T00:00:53Z INFO  impg]   Processing S288C#0#chrI (219929 bp)
+[2026-12-10T00:00:53Z INFO  impg]   Indexed S288C#0#chrI: 219929 bp, 8584 syncmers, indexed=true, elapsed 4.940ms, total 131 sequences / 71703305 bp / 2746543 syncmers at +1.686s
+[2026-12-10T00:00:53Z INFO  impg]   Processing S288C#0#chrMT (85793 bp)
+[2026-12-10T00:00:53Z INFO  impg]   Indexed S288C#0#chrMT: 85793 bp, 3889 syncmers, indexed=true, elapsed 2.181ms, total 132 sequences / 71789098 bp / 2750432 syncmers at +1.689s
+[2026-12-10T00:00:53Z INFO  impg] Built syng paths from 132 sequences (71789098 bp, 2750432 syncmers) in 1.689s
+[2026-12-10T00:00:53Z INFO  impg::syng] Parallel regular sampled-position rebuild: 132 paths, 2750432 syncmer steps, grid period 256, 32 rayon threads
+[2026-12-10T00:00:53Z INFO  impg] Regular sampled path-step grid compacted in 4.587ms: 10933 checkpoints across 132 paths from 132 walked paths (sample_rate=256 syncmer steps) at +1.693s
+[2026-12-10T00:00:53Z INFO  impg] Saving index to prefix: /tmp/impg-paper/syng-chain-gap-cer/data/syng/yeast11-cer.syng
+[2026-12-10T00:00:53Z INFO  impg] Index saved in 271.610ms: /tmp/impg-paper/syng-chain-gap-cer/data/syng/yeast11-cer.syng.1khash, /tmp/impg-paper/syng-chain-gap-cer/data/syng/yeast11-cer.syng.1gbwt, /tmp/impg-paper/syng-chain-gap-cer/data/syng/yeast11-cer.syng.names, /tmp/impg-paper/syng-chain-gap-cer/data/syng/yeast11-cer.syng.spos, /tmp/impg-paper/syng-chain-gap-cer/data/syng/yeast11-cer.syng.pstep, /tmp/impg-paper/syng-chain-gap-cer/data/syng/yeast11-cer.syng.meta
+[2026-12-10T00:00:53Z INFO  impg] Name map contains 132 sequences
+[2026-12-10T00:00:53Z INFO  impg] Total syng build time: 1.965s

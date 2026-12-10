@@ -1,0 +1,9 @@
+L63_w3	s8_L63	--syng-seed-walk-anchors 3
+L63_w2	s8_L63	--syng-seed-walk-anchors 2
+L63_w1	s8_L63	--syng-seed-walk-anchors 1
+L63_mca0	s8_L63	--syng-min-chain-anchors 0
+L63_gap10k	s8_L63	--syng-max-chain-gap 10000
+L63_gap200k	s8_L63	--syng-max-chain-gap 200000
+L63_w1_mca0	s8_L63	--syng-seed-walk-anchors 1 --syng-min-chain-anchors 0
+L63_w1_mca0_gap10k	s8_L63	--syng-seed-walk-anchors 1 --syng-min-chain-anchors 0 --syng-max-chain-gap 10000
+L63_w1_mca0_gap200k	s8_L63	--syng-seed-walk-anchors 1 --syng-min-chain-anchors 0 --syng-max-chain-gap 200000

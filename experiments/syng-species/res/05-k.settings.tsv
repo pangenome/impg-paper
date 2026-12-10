@@ -1,0 +1,7 @@
+setting	options	index	rows	wall_s	sum_query_s	max_rss_kb	cer_recall	par_recall	kud_recall	noncer_rows_bp	noncer_union_bp	noncer_fastga_bp	noncer_found_fastga_bp	noncer_outside_fastga_bp	other_chr_bp
+L63_default		/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-species/idx/s8_L63/yeast11.syng	6194	14.129579372	209.01	220260	0.9899	0.0079	0.0008	316397	316397	25266441	173820	142577	35330031
+s8_L47_default		/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-species/idx/s8_L47/yeast11.syng	6550	15.375988121	225.54	313124	0.9928	0.0307	0.0108	1009065	1009065	25266441	701758	307307	40008502
+s8_L31_default		/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-species/idx/s8_L31/yeast11.syng	9972	23.844043366	348.56	342592	0.9958	0.4204	0.0327	10350325	10350325	25266441	9165657	1184668	58629225
+s8_L23_default		/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-species/idx/s8_L23/yeast11.syng	15148	35.408081484	512.87	522400	0.9983	0.9038	0.3969	30652312	30652312	25266441	20932972	9719340	107771366
+s8_L15_default		/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-species/idx/s8_L15/yeast11.syng	85804	115.786467784	1680.72	699996	0.9994	0.9959	0.9465	76884410	76884410	25266441	24978305	51906105	1181383137
+s5_L31_default		/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-species/idx/s5_L31/yeast11.syng	10326	26.903942257	398.68	346388	0.9962	0.5116	0.0485	12723019	12723019	25266441	11186459	1536560	59947619

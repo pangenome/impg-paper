@@ -1,0 +1,3 @@
+setting	options	index	rows	wall_s	sum_query_s	max_rss_kb	cer_recall	par_recall	kud_recall	noncer_rows_bp	noncer_union_bp	noncer_fastga_bp	noncer_found_fastga_bp	noncer_outside_fastga_bp	other_chr_bp
+ref_wfmash	NA	NA	1143	NA	NA	NA	0.9896	0.9762	0.0247	22301877	22301877	25266441	21091158	1210719	1009620
+ref_fastga	NA	NA	3560	NA	NA	NA	1.0000	1.0000	1.0000	25266441	25266441	25266441	25266441	0	2123466

@@ -1,0 +1,2 @@
+setting	options	index	rows	wall_s	sum_query_s	max_rss_kb	cer_recall	par_recall	kud_recall	noncer_rows_bp	noncer_union_bp	noncer_fastga_bp	noncer_found_fastga_bp	noncer_outside_fastga_bp	other_chr_bp
+L63_default		/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-species/idx/s8_L63/yeast11.syng	6194	14.129579372	209.01	220260	0.9899	0.0079	0.0008	316397	316397	25266441	173820	142577	35330031

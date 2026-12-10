@@ -1,0 +1,39 @@
+fastga.default	fastga	
+fastga.nofilter	fastga	--no-filter
+fastga.nm_1-1	fastga	--num-mappings 1:1
+fastga.nm_1-many	fastga	--num-mappings 1:many
+fastga.nm_2-2	fastga	--num-mappings 2:2
+fastga.sj_0	fastga	--scaffold-jump 0
+fastga.sj_10k	fastga	--scaffold-jump 10k
+fastga.sj_200k	fastga	--scaffold-jump 200k
+fastga.sm_0	fastga	--scaffold-mass 0
+fastga.sm_1k	fastga	--scaffold-mass 1k
+fastga.sm_5k	fastga	--scaffold-mass 5k
+fastga.sm_20k	fastga	--scaffold-mass 20k
+fastga.sf_1-1	fastga	--scaffold-filter 1:1
+fastga.sf_1-many	fastga	--scaffold-filter 1:many
+fastga.sf_2-2	fastga	--scaffold-filter 2:2
+fastga.ov_0.5	fastga	--overlap 0.5
+fastga.ov_0.8	fastga	--overlap 0.8
+fastga.ov_0.99	fastga	--overlap 0.99
+fastga.id_0.8	fastga	--min-aln-identity 0.8
+fastga.id_0.9	fastga	--min-aln-identity 0.9
+fastga.id_0.95	fastga	--min-aln-identity 0.95
+fastga.mml_1k	fastga	--min-map-length 1k
+fastga.mml_5k	fastga	--min-map-length 5k
+fastga.mml_20k	fastga	--min-map-length 20k
+fastga.sd_10k	fastga	--scaffold-dist 10k
+fastga.sd_50k	fastga	--scaffold-dist 50k
+fastga.sd_200k	fastga	--scaffold-dist 200k
+fastga.f50.nofilter	fastga	--fastga-frequency 50 --no-filter
+fastga.f200.nofilter	fastga	--fastga-frequency 200 --no-filter
+fastga.f1000.nofilter	fastga	--fastga-frequency 1000 --no-filter
+fastga.f50	fastga	--fastga-frequency 50
+fastga.f200	fastga	--fastga-frequency 200
+fastga.f1000	fastga	--fastga-frequency 1000
+wfmash.default	wfmash	
+wfmash.nofilter	wfmash	--no-filter
+wfmash.n5.nofilter	wfmash	--num-mappings 5:5 --no-filter
+wfmash.l5k.nofilter	wfmash	--min-aln-length 5000 --no-filter
+wfmash.l5k.n5.nofilter	wfmash	--min-aln-length 5000 --num-mappings 5:5 --no-filter
+wfmash.l5k	wfmash	--min-aln-length 5000

@@ -1,0 +1,4 @@
+syng other-chromosome Ty/LTR rows 3643, 26.10 Mb
+FastGA_nofilter	covered 2.95 Mb (11.3% of bp)	rows with any overlap 483 (13.3%)
+wfmash_nofilter	covered 0.39 Mb (1.5% of bp)	rows with any overlap 10 (0.3%)
+syng-only rows (no method covers any bp) 3160, 21.34 Mb

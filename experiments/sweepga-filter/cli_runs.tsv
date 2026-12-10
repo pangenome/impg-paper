@@ -1,0 +1,44 @@
+fastga.nofilter	cli.fastga.default	
+fastga.nofilter	cli.fastga.id_0.9	--min-aln-identity 0.9 --min-scaffold-identity 0.9
+wfmash.nofilter	cli.wfmash.default	
+wfmash.l5k.n5.nofilter	cli.wfmash.l5k.n5.default	
+wfmash.n5.nofilter	cli.wfmash.n5.default	
+wfmash.nofilter	cli.wfmash.nm_1-1	--num-mappings 1:1
+wfmash.nofilter	cli.wfmash.nm_1-many	--num-mappings 1:many
+wfmash.nofilter	cli.wfmash.nm_2-2	--num-mappings 2:2
+wfmash.nofilter	cli.wfmash.sj_0	--scaffold-jump 0
+wfmash.nofilter	cli.wfmash.sj_10k	--scaffold-jump 10k
+wfmash.nofilter	cli.wfmash.sj_200k	--scaffold-jump 200k
+wfmash.nofilter	cli.wfmash.sm_0	--scaffold-mass 0
+wfmash.nofilter	cli.wfmash.sm_1k	--scaffold-mass 1k
+wfmash.nofilter	cli.wfmash.sm_5k	--scaffold-mass 5k
+wfmash.nofilter	cli.wfmash.sm_20k	--scaffold-mass 20k
+wfmash.nofilter	cli.wfmash.sf_1-1	--scaffold-filter 1:1
+wfmash.nofilter	cli.wfmash.sf_1-many	--scaffold-filter 1:many
+wfmash.nofilter	cli.wfmash.sf_2-2	--scaffold-filter 2:2
+wfmash.nofilter	cli.wfmash.ov_0.5	--overlap 0.5
+wfmash.nofilter	cli.wfmash.ov_0.8	--overlap 0.8
+wfmash.nofilter	cli.wfmash.ov_0.99	--overlap 0.99
+wfmash.nofilter	cli.wfmash.id_0.8	--min-aln-identity 0.8 --min-scaffold-identity 0.8
+wfmash.nofilter	cli.wfmash.id_0.9	--min-aln-identity 0.9 --min-scaffold-identity 0.9
+wfmash.nofilter	cli.wfmash.id_0.95	--min-aln-identity 0.95 --min-scaffold-identity 0.95
+wfmash.nofilter	cli.wfmash.mml_1k	--min-aln-length 1k
+wfmash.nofilter	cli.wfmash.mml_5k	--min-aln-length 5k
+wfmash.nofilter	cli.wfmash.mml_20k	--min-aln-length 20k
+wfmash.nofilter	cli.wfmash.sd_10k	--scaffold-dist 10k
+wfmash.nofilter	cli.wfmash.sd_50k	--scaffold-dist 50k
+wfmash.nofilter	cli.wfmash.sd_200k	--scaffold-dist 200k
+fastga.nofilter	cli.fastga.so_0.2	--scaffold-overlap 0.2
+fastga.nofilter	cli.fastga.so_0.8	--scaffold-overlap 0.8
+fastga.nofilter	cli.fastga.so_0.99	--scaffold-overlap 0.99
+fastga.nofilter	cli.fastga.msi_0.9	--min-scaffold-identity 0.9
+fastga.nofilter	cli.fastga.msi_0.95	--min-scaffold-identity 0.95
+fastga.nofilter	cli.fastga.msi_0.98	--min-scaffold-identity 0.98
+wfmash.nofilter	cli.wfmash.so_0.2	--scaffold-overlap 0.2
+wfmash.nofilter	cli.wfmash.so_0.8	--scaffold-overlap 0.8
+wfmash.nofilter	cli.wfmash.so_0.99	--scaffold-overlap 0.99
+wfmash.nofilter	cli.wfmash.msi_0.9	--min-scaffold-identity 0.9
+wfmash.nofilter	cli.wfmash.msi_0.95	--min-scaffold-identity 0.95
+wfmash.nofilter	cli.wfmash.msi_0.98	--min-scaffold-identity 0.98
+fastga.f1000.nofilter	cli.fastga.f1000.sj_0	--scaffold-jump 0
+wfmash.l5k.n5.nofilter	cli.wfmash.l5k.n5.sj_0	--scaffold-jump 0

@@ -1,0 +1,21 @@
+strain	species	accession	note
+CBS432	Saccharomyces paradoxus	GCA_002079055.1	Yue et al. 2017, chromosome level
+LL2011_012	Saccharomyces paradoxus	GCA_030035085.1	chromosome level, 2023; derivative MATa ho::kanMX4 ade2::hphNT1; GCA_004353095.1 is the 2019 contig-level assembly of the wild strain
+LL2012_001	Saccharomyces paradoxus	GCA_004352965.1	contig level, 2019
+LL2012_016	Saccharomyces paradoxus	GCA_004353035.1	contig level, 2019
+MSH604	Saccharomyces paradoxus	GCA_030035025.1	chromosome level, 2023; derivative MATa ho::natMX4 ade2::hphNT1; GCA_004353105.1 is the 2019 contig-level assembly of the wild strain
+N44	Saccharomyces paradoxus	GCA_002079085.1	Yue et al. 2017, chromosome level
+R23	Saccharomyces paradoxus	GCA_004352945.1	contig level, 2019
+UFRJ50816	Saccharomyces paradoxus	GCA_002079145.1	Yue et al. 2017, chromosome level
+UWOPS919171	Saccharomyces paradoxus	GCA_002079175.1	Yue et al. 2017, chromosome level
+WX20	Saccharomyces paradoxus	GCA_004352955.1	contig level, 2019
+YPS138	Saccharomyces paradoxus	GCA_002079115.1	Yue et al. 2017, chromosome level
+CR85	Saccharomyces kudriavzevii	GCA_003327635.1	chromosome level, Delft 2018
+IFO1802	Saccharomyces kudriavzevii	GCA_947243775.1	complete genome, Dublin 2022
+ZP591	Saccharomyces kudriavzevii	GCA_947243785.1	complete genome, Dublin 2022
+CL216	Saccharomyces eubayanus	GCA_015353015.1	chromosome level, NCBI strain name 216.1
+CL450	Saccharomyces eubayanus	GCA_015353045.1	chromosome level, NCBI strain name 450.1
+FM1318	Saccharomyces eubayanus	GCA_001298625.1	chromosome level, 2015
+CBS7001	Saccharomyces uvarum	GCA_947243805.1	complete genome, Dublin 2022
+H6	Saccharomyces arboricola	GCA_000292725.1	chromosome level, 2012, 216 sequences
+IFO1815	Saccharomyces mikatae	GCA_947241705.1	complete genome, Dublin 2022

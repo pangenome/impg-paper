@@ -1,0 +1,9 @@
+set	paf	haplotype	records	frac_qS288C	frac_tS288C	frac_both
+chrV_pair	/tmp/impg-paper/fastga-ctx/runs/chrV_pair.paf	CR85#0	132	0.7937	0.0000	0.7937
+chrV_onefile	/tmp/impg-paper/fastga-ctx/runs/chrV_onefile.paf	CR85#0	55	0.2394	0.2394	0.2394
+chrV_near	/tmp/impg-paper/fastga-ctx/runs/chrV_near.paf	ABA#0	116	0.9868	0.0000	0.9868
+chrV_near	/tmp/impg-paper/fastga-ctx/runs/chrV_near.paf	CR85#0	43	0.3443	0.0000	0.3443
+chrV_k16_pair	/tmp/impg-paper/fastga-ctx/runs/chrV_k16_pair.paf	CR85#0	127	0.7937	0.0000	0.7937
+chrV_k16_near	/tmp/impg-paper/fastga-ctx/runs/chrV_k16_near.paf	ABA#0	130	0.9847	0.0000	0.9847
+chrV_k16_near	/tmp/impg-paper/fastga-ctx/runs/chrV_k16_near.paf	CR85#0	102	0.7748	0.0000	0.7748
+chrV_k16_onefile	/tmp/impg-paper/fastga-ctx/runs/chrV_k16_onefile.paf	CR85#0	200	0.7748	0.7811	0.7832

@@ -1,0 +1,5 @@
+set	paf	haplotype	records	frac_qS288C	frac_tS288C	frac_both
+yeast11.f11.filter.impg9f45c01	/mnt/nvme3n1/guarracino/impg-paper/yeast235/align/yeast11/fastga/none/paf/aln/alignments.paf	CR85#0	484	0.1029	0.1009	0.1036
+yeast11.f11.filter.impg9f45c01	/mnt/nvme3n1/guarracino/impg-paper/yeast235/align/yeast11/fastga/none/paf/aln/alignments.paf	IFO1802#0	465	0.1050	0.1048	0.1062
+yeast11.f11.filter.impg9f45c01	/mnt/nvme3n1/guarracino/impg-paper/yeast235/align/yeast11/fastga/none/paf/aln/alignments.paf	ZP591#0	442	0.0960	0.0939	0.0964
+yeast11.f11.filter.impg9f45c01	/mnt/nvme3n1/guarracino/impg-paper/yeast235/align/yeast11/fastga/none/paf/aln/alignments.paf	CBS432#0	1044	0.8836	0.8838	0.8843

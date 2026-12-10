@@ -1,0 +1,23 @@
+wfmash.p70.s1000.l0	wfmash	-p 70 -s 1000 -l 0 -n 1
+wfmash.p70.s2000.l0	wfmash	-p 70 -s 2000 -l 0 -n 1
+wfmash.p70.s5000.l0	wfmash	-p 70 -s 5000 -l 0 -n 1
+wfmash.p75.s1000.l0	wfmash	-p 75 -s 1000 -l 0 -n 1
+wfmash.p75.s2000.l0	wfmash	-p 75 -s 2000 -l 0 -n 1
+wfmash.p75.s5000.l0	wfmash	-p 75 -s 5000 -l 0 -n 1
+wfmash.p80.s1000.l0	wfmash	-p 80 -s 1000 -l 0 -n 1
+wfmash.p80.s2000.l0	wfmash	-p 80 -s 2000 -l 0 -n 1
+wfmash.p80.s5000.l0	wfmash	-p 80 -s 5000 -l 0 -n 1
+wfmash.p85.s1000.l0	wfmash	-p 85 -s 1000 -l 0 -n 1
+wfmash.p85.s2000.l0	wfmash	-p 85 -s 2000 -l 0 -n 1
+wfmash.p85.s5000.l0	wfmash	-p 85 -s 5000 -l 0 -n 1
+wfmash.p90.s5000.l15000	wfmash	-p 90 -s 5000 -l 15000 -n 1
+wfmash.p80.s5000.l15000	wfmash	-p 80 -s 5000 -l 15000 -n 1
+wfmash.p70.s1000.l5000	wfmash	-p 70 -s 1000 -l 5000 -n 1
+fastga.f10	fastga	-f10
+fastga.f50	fastga	-f50
+fastga.f200	fastga	-f200
+fastga.f10.c50	fastga	-f10 -c50
+fastga.f50.c50	fastga	-f50 -c50
+fastga.f50.c50.i0.6	fastga	-f50 -c50 -i.6
+minimap2.asm20	minimap2	-x asm20
+minimap2.mapont	minimap2	-x map-ont

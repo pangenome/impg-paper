@@ -1,0 +1,9 @@
+set	paf	haplotype	records	frac_qS288C	frac_tS288C	frac_both
+S288C_vs_kud3_CBS432	/tmp/impg-paper/kudria/ctx/S288C_vs_kud3_CBS432.paf	CR85#0	2458	0.8250	0.0000	0.8250
+S288C_vs_kud3_CBS432	/tmp/impg-paper/kudria/ctx/S288C_vs_kud3_CBS432.paf	IFO1802#0	1916	0.8155	0.0000	0.8155
+S288C_vs_kud3_CBS432	/tmp/impg-paper/kudria/ctx/S288C_vs_kud3_CBS432.paf	ZP591#0	1954	0.8135	0.0000	0.8135
+S288C_vs_kud3_CBS432	/tmp/impg-paper/kudria/ctx/S288C_vs_kud3_CBS432.paf	CBS432#0	3437	0.9327	0.0000	0.9327
+S288C_vs_kud3_ABA	/tmp/impg-paper/kudria/ctx/S288C_vs_kud3_ABA.paf	CR85#0	856	0.2837	0.0000	0.2837
+S288C_vs_kud3_ABA	/tmp/impg-paper/kudria/ctx/S288C_vs_kud3_ABA.paf	IFO1802#0	695	0.2800	0.0000	0.2800
+S288C_vs_kud3_ABA	/tmp/impg-paper/kudria/ctx/S288C_vs_kud3_ABA.paf	ZP591#0	716	0.2705	0.0000	0.2705
+S288C_vs_kud3_ABA	/tmp/impg-paper/kudria/ctx/S288C_vs_kud3_ABA.paf	CBS432#0	0	0.0000	0.0000	0.0000

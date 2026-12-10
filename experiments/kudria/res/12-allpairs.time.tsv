@@ -1,0 +1,4 @@
+run	exit	wall	user_s	sys_s	maxrss_kib_single	peak_tree_rss_kib	outdir_bytes
+default	0	0:18.60	154.13	11.62	1193256	1284996	193873918
+batch1	0	3:52.42	911.77	171.83	468992	393460	534956710
+allpairs	0	3:33.76	878.39	153.68	469020	482920	502270656

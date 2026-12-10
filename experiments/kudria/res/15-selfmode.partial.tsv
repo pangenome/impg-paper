@@ -1,0 +1,5 @@
+set	paf	haplotype	records	frac_qS288C	frac_tS288C	frac_both
+onefile	runs/onefile.paf	CR85#0	1230	0.1618	0.1602	0.1638
+self1_onefile	runs/self1_onefile.paf	CR85#0	5547	0.8290	0.8294	0.8345
+#time	onefile	0:02.71	15.02	555180
+#time	self1_onefile	0:03.52	29.76	352516

@@ -1,47 +1,45 @@
 #!/usr/bin/env bash
-# Step 1: record the input FASTA (checksum, size, haplotypes) and make the test subsets yeast11, yeast11-cer and yeast50.
+# Step 1: make the quick-check subsets yeast12 and yeast12-cer from the paper input scrap135-outgroups.fa (01b-scrap135.sh),
+# by haplotype name, so that the paper run is the same pipeline on scrap135-outgroups.
+# yeast12 (user 2026-12-10), 12 haplotypes:
+#   S. cerevisiae S288C#0 (11 CUP1 copies), ABA#0, AIC#0 (1 and 6 CUP1 copies), CIH#1 and CIH#2 (both haplotypes of CIH),
+#   AIS#1 and AIS#2 (MC9, ScRAP HP1 and HP2; HP2 carries chrVI and most of chrVII from S. kudriavzevii, the positive
+#   control of the introgression analysis);
+#   outgroups S. kudriavzevii CR85#0, IFO1802#0, ZP591#0 and S. paradoxus CBS432#0, YPS138#0 (outgroups.accessions.tsv).
+# yeast12-cer, the SYNG input: the 7 S. cerevisiae haplotypes of yeast12, because SYNG with default parameters does not
+# reach sequences at 87% identity (S. paradoxus; user 2026-12-08). Aligners use all of yeast12.
+# The paper run uses the same names: scrap135-outgroups (aligners) and scrap135-outgroups-cer = scrap135.fa (SYNG).
+# SUB.species.tsv (haplotype, species, from the manifests of 01b-scrap135.sh) tells the analyses which haplotypes are
+# S. cerevisiae (introgression queries) and which are outgroups.
 set -euxo pipefail
 source "$(dirname "$0")/config.sh"
-mkdir -p "$ROOT/input"
-ln -sf "$YEAST_FA" "$ROOT/input/yeast.fa"
-ln -sf "$YEAST_FA.fai" "$ROOT/input/yeast.fa.fai"
-sha256sum "$YEAST_FA" | tee "$ROOT/input/yeast.fa.sha256"
-awk '{n++; bp+=$2} END{print "contigs", n, "bp", bp}' "$YEAST_FA.fai" | tee "$ROOT/input/yeast.stats.txt"
-cut -f1 "$YEAST_FA.fai" | awk -F'#' '{print $1"#"$2}' | sort -u > "$ROOT/input/haplotypes.txt"
-log "haplotypes: $(wc -l < "$ROOT/input/haplotypes.txt")"
-# yeast11, the quick check, fixed by name: S. cerevisiae S288C#0, ABA#0, AIC#0, CIH#1 (1, 6 and 3 CUP1 copies on
-# yeast7, 2026-12-06), AIS#1 and AIS#2 (the two haplotypes of MC9, one of which carries chrVI and most of chrVII from
-# S. kudriavzevii, ScRAP 2023), and the outgroups S. kudriavzevii CR85#0, IFO1802#0, ZP591#0 and S. paradoxus
-# CBS432#0, YPS138#0 (ScRAP Supp. Table 4), the positive control for introgression analyses.
-# yeast50, the realistic check: S288C#0 plus 49 random haplotypes, SGDref#0 excluded as a second copy of S288C,
-# draws with Python random.seed(42). yeast235 is the final run only.
-draw() { python3 -c 'import random, sys; h = sys.stdin.read().split(); random.seed(42); print("\n".join(sorted(random.sample(h, int(sys.argv[1])))))' "$1"; }
-others=$(grep -v -E '^(S288C|SGDref)#' "$ROOT/input/haplotypes.txt")
-first8=$(echo "$others" | draw 8)
-printf '%s\n' S288C#0 ABA#0 AIC#0 CIH#1 AIS#1 AIS#2 CR85#0 IFO1802#0 ZP591#0 CBS432#0 YPS138#0 > "$ROOT/input/yeast11.haplotypes.txt"
-{ echo 'S288C#0'; echo "$first8"; echo "$others" | grep -v -x -F -f <(echo "$first8") | draw 41; } > "$ROOT/input/yeast50.haplotypes.txt"
-for sub in yeast11 yeast50; do
-  n=$(sort -u "$ROOT/input/$sub.haplotypes.txt" | wc -l)
-  [ "$n" -eq "${sub#yeast}" ] || { log "$sub: expected ${sub#yeast} haplotypes, got $n"; exit 1; }
-  awk -F'\t' 'NR==FNR {keep[$1]; next} {split($1, f, "#"); if ((f[1] "#" f[2]) in keep) print $1}' "$ROOT/input/$sub.haplotypes.txt" "$YEAST_FA.fai" > "$ROOT/input/$sub.contigs.txt"
-  samtools faidx "$YEAST_FA" -r "$ROOT/input/$sub.contigs.txt" > "$ROOT/input/$sub.fa"
-  samtools faidx "$ROOT/input/$sub.fa"
-  log "$sub: $(paste -sd, "$ROOT/input/$sub.haplotypes.txt"), $(wc -l < "$ROOT/input/$sub.contigs.txt") contigs, $(awk '{s+=$2} END{print s}' "$ROOT/input/$sub.fa.fai") bp"
-done
-# yeast11-cer, the syng input (user 2026-12-08): the 6 S. cerevisiae haplotypes of yeast11, because syng with default
-# parameters does not reach sequences at 87% identity (S. paradoxus). Aligners keep all of yeast11.
-head -6 "$ROOT/input/yeast11.haplotypes.txt" > "$ROOT/input/yeast11-cer.haplotypes.txt"
-awk -F'\t' 'NR==FNR {keep[$1]; next} {split($1, f, "#"); if ((f[1] "#" f[2]) in keep) print $1}' "$ROOT/input/yeast11-cer.haplotypes.txt" "$YEAST_FA.fai" > "$ROOT/input/yeast11-cer.contigs.txt"
-samtools faidx "$YEAST_FA" -r "$ROOT/input/yeast11-cer.contigs.txt" > "$ROOT/input/yeast11-cer.fa"
-samtools faidx "$ROOT/input/yeast11-cer.fa"
-log "yeast11-cer: $(paste -sd, "$ROOT/input/yeast11-cer.haplotypes.txt"), $(wc -l < "$ROOT/input/yeast11-cer.contigs.txt") contigs, $(awk '{s+=$2} END{print s}' "$ROOT/input/yeast11-cer.fa.fai") bp"
-# yeast142, the paper dataset (user 2026-12-09): the 142 ScRAP strains (Supp. Table 1 standardized names, all phased
-# haplotypes) plus the 23 outgroup Saccharomyces samples of the ScRAP tree, needed for introgressions; drops the two
-# non-ScRAP S. cerevisiae AAA and YGL3210.
-awk -F'#' 'NR==FNR {keep[$1]; next} ($1 in keep)' <(cat "$(dirname "$0")/scrap142.strains.txt" "$(dirname "$0")/outgroups23.samples.txt") "$ROOT/input/haplotypes.txt" > "$ROOT/input/yeast142.haplotypes.txt"
-n=$(wc -l < "$ROOT/input/yeast142.haplotypes.txt")
-[ "$n" -eq 233 ] || { log "yeast142: expected 233 haplotypes (210 ScRAP + 23 outgroups), got $n"; exit 1; }
-awk -F'\t' 'NR==FNR {keep[$1]; next} {split($1, f, "#"); if ((f[1] "#" f[2]) in keep) print $1}' "$ROOT/input/yeast142.haplotypes.txt" "$YEAST_FA.fai" > "$ROOT/input/yeast142.contigs.txt"
-samtools faidx "$YEAST_FA" -r "$ROOT/input/yeast142.contigs.txt" > "$ROOT/input/yeast142.fa"
-samtools faidx "$ROOT/input/yeast142.fa"
-log "yeast142: $n haplotypes, $(wc -l < "$ROOT/input/yeast142.contigs.txt") contigs, $(awk '{s+=$2} END{print s}' "$ROOT/input/yeast142.fa.fai") bp"
+IN=$ROOT/input
+SRC=$IN/scrap135-outgroups.fa
+log "start 01-input: source $SRC ($(cut -d' ' -f1 "$SRC.sha256")), $(wc -l < "$SRC.fai") contigs, $(awk '{s+=$2} END{print s}' "$SRC.fai") bp"
+CER="S288C#0 ABA#0 AIC#0 CIH#1 CIH#2 AIS#1 AIS#2"
+OUTGROUPS="CR85#0 IFO1802#0 ZP591#0 CBS432#0 YPS138#0"
+subset() {  # NAME HAPLOTYPES...
+  local name=$1; shift
+  printf '%s\n' "$@" > "$IN/$name.haplotypes.txt"
+  awk -F'\t' 'NR==FNR {keep[$1]; next} {split($1, f, "#"); if ((f[1] "#" f[2]) in keep) print $1}' "$IN/$name.haplotypes.txt" "$SRC.fai" > "$IN/$name.contigs.txt"
+  local found
+  found=$(cut -d'#' -f1,2 "$IN/$name.contigs.txt" | sort -u | wc -l)
+  [ "$found" -eq "$#" ] || { log "$name: $# haplotypes asked, $found found in $SRC"; exit 1; }
+  samtools faidx "$SRC" -r "$IN/$name.contigs.txt" > "$IN/$name.fa"
+  samtools faidx "$IN/$name.fa"
+  sha256sum "$IN/$name.fa" | tee "$IN/$name.fa.sha256"
+  log "$name: $(paste -sd, "$IN/$name.haplotypes.txt"), $(wc -l < "$IN/$name.fa.fai") contigs, $(awk '{s+=$2} END{print s}' "$IN/$name.fa.fai") bp"
+  cut -f1 "$IN/$name.fa.fai" | cut -d'#' -f1,2 | uniq -c | awk '{print "  " $2 "\t" $1 " contigs"}' >&2
+}
+species() {  # NAME: haplotype and species of every haplotype of NAME.fa, from the manifests
+  cut -f1 "$IN/$1.fa.fai" | cut -d'#' -f1,2 | uniq | awk -F'\t' 'NR==FNR {if (FNR > 1) sp[$1 "#" $2] = $3; next} {if (!($1 in sp)) {print "no species for " $1 > "/dev/stderr"; exit 1} print $1 "\t" sp[$1]}' \
+    <(cat "$IN/scrap135.manifest.tsv" "$IN/outgroups.manifest.tsv") - > "$IN/$1.species.tsv"
+  log "$1 species: $(cut -f2 "$IN/$1.species.tsv" | sort | uniq -c | awk '{n=$1; $1=""; printf "%s%s %d", (NR>1?", ":""), substr($0,2), n}')"
+}
+subset yeast12 $CER $OUTGROUPS
+subset yeast12-cer $CER
+ln -sf scrap135.fa "$IN/scrap135-outgroups-cer.fa"
+ln -sf scrap135.fa.fai "$IN/scrap135-outgroups-cer.fa.fai"
+for name in yeast12 yeast12-cer scrap135-outgroups scrap135-outgroups-cer; do species $name; done
+[ "$(awk -F'\t' '$2 != "Saccharomyces cerevisiae"' "$IN/yeast12-cer.species.tsv" "$IN/scrap135-outgroups-cer.species.tsv" | wc -l)" -eq 0 ]
+log "end 01-input"

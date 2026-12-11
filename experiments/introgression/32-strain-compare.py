@@ -2,7 +2,7 @@
 """Per-strain comparison: our marker runs (31-pertruth.py runs.tsv, DBVPG6765#0 coordinates) against the D'Angiolo 2020 per-strain
 introgressions (Extended Data Fig. 1a source data, MOESM7 FigS1a) for AHL, AIE, AVB, CPG, and caller detection of the runs outside them.
 Usage: 32-strain-compare.py RUNS_TSV FIGS1A_TSV TABLE3 DBVPG_FAI OUT_DIR NAME=KEPT_TSV...
-Also: per caller, the Table 3 segments present by markers in each haplotype and how many a kept S. paradoxus call overlaps."""
+Also: per caller, call bp outside every run by distance to the nearest run (100 bp steps), interior calls far from any run, and the Table 3 segments present by markers in each haplotype and how many a kept S. paradoxus call overlaps."""
 import csv, sys, time
 from collections import Counter, defaultdict
 RUNS, S1A, T3, FAI, O = sys.argv[1:6]
@@ -56,3 +56,22 @@ for name, kf in KEPT:
     allp = set().union(*pres.values()); allf = set().union(*found.values())
     log("%s: segments present by markers / found, per haplotype: %s; union %d / %d; present but not found: %s" % (name,
         ", ".join("%s %d/%d" % (h, len(pres[h]), len(found[h])) for h in H), len(allp), len(allf), ",".join(sorted(allp - allf))))
+
+    # call bp outside every run, by distance to the nearest run, at 100 bp steps (haplotype coordinates)
+    hl = {l.split("\t")[0]: int(l.split("\t")[1]) for l in open(FAI)}
+    rr = defaultdict(list)
+    for r in runs:
+        rr[r["hap_contig"]].append((int(r["hap_start"]), int(r["hap_end"])))
+    n = Counter(); iso = []
+    for c, iv in calls.items():
+        if c.split("#")[0] not in H:
+            continue
+        for a, b in iv:
+            if not any(x < b and y > a for x, y in rr[c]) and min(a, hl[c] - b) >= 30000:
+                iso.append("%s:%d-%d" % (c, a, b))
+            for p in range(a, b, 100):
+                if any(x <= p < y for x, y in rr[c]):
+                    n["in run"] += 100; continue
+                d = min([min(abs(p - x), abs(p - y)) for x, y in rr[c]] or [10 ** 9])
+                n["<=5 kb from a run" if d <= 5000 else "5-20 kb from a run" if d <= 20000 else "far, <30 kb from an end" if min(p, hl[c] - p) < 30000 else "far, interior"] += 100
+    log("%s: call bp by class (100 bp steps): %s; interior calls overlapping no run: %d (%s)" % (name, ", ".join("%s %d" % kv for kv in sorted(n.items())), len(iso), ", ".join(iso)))

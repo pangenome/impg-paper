@@ -10,20 +10,23 @@
 # Snakemake runs with --keep-going: a region COSIGT cannot type (no assembly spans both 1 kb flanks, so bedtools_getfasta
 # writes an empty FASTA and samtools faidx exits 1) is logged and left without a call instead of stopping every region.
 # A re-run resumes from the finished outputs; each attempt keeps its own time.N.txt.
+# Environment (optional): COSIGT_DIR (clone, default $W/cosigt), COSIGT_INPUTS (default $W/cosigt-inputs), COSIGT_TARGET
+# (default cosigt; graph = per-region graphs only, used for the truth graphs of 11-cosigt-truth.sh).
 # Usage: 04-cosigt-run.sh NAME REGIONS.bed   (lambda01, cores 0-31; NAME = run directory under cosigt-runs/)
 set -euxo pipefail
 source /mnt/nvme3n1/guarracino/impg-paper/yeast235/scripts/config.sh
 NAME=$1; BED=$2
 W=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/genotype-check
-I=$W/cosigt-inputs
-C=$W/cosigt
+I=${COSIGT_INPUTS:-$W/cosigt-inputs}
+C=${COSIGT_DIR:-$W/cosigt}
+TGT=${COSIGT_TARGET:-cosigt}
 R=$W/cosigt-runs/$NAME
 SMK=$W/mamba/envs/cosigt/bin/snakemake
 PY=$W/mamba/envs/cosigt/bin/python
 export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt   # the guix python of snakemake has no CA bundle; container pulls fail without it
 mkdir -p "$W/bin"; ln -sfn /usr/bin/apptainer "$W/bin/singularity"; export PATH=$W/bin:$PATH   # snakemake calls `singularity`; on lambda01 that is guix singularity 2.6.1, which fails (setgroups: Permission denied)
 mkdir -p "$R/tmp"
-log "start COSIGT run $NAME: regions $BED ($(grep -vc '^#' "$BED")), cosigt $(git -C "$C" rev-parse --short HEAD), snakemake $($SMK --version), $(apptainer --version)"
+log "start COSIGT run $NAME (target $TGT, clone $C, inputs $I): regions $BED ($(grep -vc '^#' "$BED")), cosigt $(git -C "$C" rev-parse --short HEAD), snakemake $($SMK --version), $(apptainer --version)"
 cd "$C"
 git apply --reverse --check "$W/scripts/cosigt-kfilt-empty.patch" 2>/dev/null || git apply "$W/scripts/cosigt-kfilt-empty.patch"
 git diff --stat >&2
@@ -36,11 +39,11 @@ sed -e "s|^output: .*|output: $R/results|" -e "s|^reference: .*|reference: $I/re
     cosigt_smk/config/config.yaml.example > cosigt_smk/config/config.yaml
 rc=0; diff cosigt_smk/config/config.yaml.example cosigt_smk/config/config.yaml >&2 || rc=$?   # show the changed keys
 [ "$rc" -eq 1 ] || { log "diff of config.yaml exited $rc, expected 1 (files differ)"; exit 1; }
-N=$(( $(ls "$R"/time.*.txt 2>/dev/null | wc -l) + 1 ))   # attempt number
+N=1; while [ -f "$R/time.$N.txt" ]; do N=$((N + 1)); done   # attempt number
 [ ! -d cosigt_smk/benchmarks ] || mv cosigt_smk/benchmarks "$R/benchmarks.before.$N"   # per-rule benchmarks of an earlier run that did not finish
-if [ -n "$(ls cosigt_smk/.snakemake/locks 2>/dev/null)" ]; then log "stale Snakemake locks: $(ls cosigt_smk/.snakemake/locks | paste -sd,), unlocking"; make run SNAKEMAKE="$SMK" PYTHON="$PY" PROFILE=local SOFTWARE=apptainer CORES=32 TARGET=cosigt SMK_ARGS=--unlock > "$R/unlock.log" 2>&1; fi
-make check SNAKEMAKE="$SMK" PYTHON="$PY" PROFILE=local SOFTWARE=apptainer CORES=32 TARGET=cosigt > "$R/check.log" 2>&1
-rc=0; /usr/bin/time -v -o "$R/time.$N.txt" make run SNAKEMAKE="$SMK" PYTHON="$PY" PROFILE=local SOFTWARE=apptainer CORES=32 TARGET=cosigt SMK_ARGS=--keep-going > "$R/run.$N.log" 2>&1 || rc=$?
+if [ -n "$(ls cosigt_smk/.snakemake/locks 2>/dev/null)" ]; then log "stale Snakemake locks: $(ls cosigt_smk/.snakemake/locks | paste -sd,), unlocking"; make run SNAKEMAKE="$SMK" PYTHON="$PY" PROFILE=local SOFTWARE=apptainer CORES=32 TARGET=$TGT SMK_ARGS=--unlock > "$R/unlock.log" 2>&1; fi
+make check SNAKEMAKE="$SMK" PYTHON="$PY" PROFILE=local SOFTWARE=apptainer CORES=32 TARGET=$TGT > "$R/check.log" 2>&1
+rc=0; /usr/bin/time -v -o "$R/time.$N.txt" make run SNAKEMAKE="$SMK" PYTHON="$PY" PROFILE=local SOFTWARE=apptainer CORES=32 TARGET=$TGT SMK_ARGS=--keep-going > "$R/run.$N.log" 2>&1 || rc=$?
 grep -E "Elapsed|Maximum resident" "$R/time.$N.txt" >&2
 mv cosigt_smk/benchmarks "$R/benchmarks.$N"
 log "attempt $N: make run exited $rc, failed jobs: $(grep -c 'Error in rule' "$R/run.$N.log"), rules and regions: $(grep -A4 'Error in rule' "$R/run.$N.log" | grep -oE 'Error in rule [a-z_0-9]+|getfasta/chr[^/]+/[^/]+' | sort | uniq -c | paste -sd ';')"

@@ -21,6 +21,8 @@ Work directory: `lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/gen
 | `cosigt_to_mosaic.py` | Converts COSIGT calls to the mosaic rows that genotype_score.py scores |
 | `genotype_qv.py` | Sequence-level score as in COSIGT: QV = -10 log10(max(0.5, D) / S), D and S the edit distance and alignment length of an edlib global alignment of called and true sequence |
 | `agreement.py` | Per-window agreement of two tools: both right, only one, neither |
+| `11-cosigt-truth.sh` | Truth graphs for COSIGT's leave_all_out benchmark: COSIGT `TARGET=graph` on the panel assemblies plus BBF#1 and BBF#2, same regions and settings |
+| `cosigt_qv.sh`, `cosigt_qv.py` | QV exactly as COSIGT's benchmark computes it, for COSIGT, impg d98a430 and the impg PR alike (definition below) |
 
 genotype_score.py is used unchanged from experiments/yeast235.
 
@@ -97,6 +99,25 @@ Without span and anchor minimums 33 of the 40 become heterozygous calls, but spa
 CUP1 (S288C#0#chrVIII:213042-233213): d98a430 finds no candidate, S288C#0's own interval has 18 anchors and span 0.208 of the window, because the tandem CUP1 copies share their syncmers and `unique_anchor_hits` drops every syncmer repeated inside the window.
 Measuring the span against the extent of the unique syncmers makes S288C#0 span 1.0, and S288C 30X reads get S288C/S288C (cosine 0.997548 without the mask, 0.997955 with it).
 For BBF reads it stays a no-call: the other haplotypes carry fewer CUP1 copies (3 to 12 kb intervals) and fail the span minimum, and BBF reads touch none of S288C's 47 unmasked nodes.
+
+### QV as COSIGT computes it
+
+The user asked on 2026-12-11 to measure QV the way COSIGT does; genotype_qv.py (Score B above) clipped the called sequence to the path interval the tool reports, which is why a correct S288C call scored 33.9 against a best of 51.1.
+How COSIGT builds the two sequences (COSIGT 4b345e6; paper Bolognini et al. 2026, Methods "Leave-zero-out: CMRGs" and "Leave-all-out: CMRGs"):
+- Predicted: the whole path of each called haplotype in the region graph, written by `odgi paths -f` after `odgi flip --ref-flips` against the reference path, with the `_inv` suffix removed (workflow/rules/benchmark.smk:19-60, scripts/benchmark_prepare.sh:95-103). A path is one haplotype's whole allele: impg query of the region, blocks merged within 200 kb, kept when they span both 1 kb flanks (rules/impg.smk:64-78).
+- True: the sample's own paths in the same flipped FASTA, matched by PanSN sample name, exactly two required, otherwise the sample is recorded as missing (benchmark_prepare.sh:76-93). In leave_zero_out the truth graph is the genotyping graph, in leave_all_out a separate graph that holds the held-out haplotypes (benchmark.smk:7-16).
+- Orientation: only through odgi flip, compute_qv itself aligns forward only (scripts/compute_qv.cpp, edlib EDLIB_MODE_NW, QV = -10 log10(max(0.5, D) / alignment length)).
+- Pairing: both pred-true pairings are scored and the one with the higher sum is kept (scripts/benchmark_qv.sh:69-90).
+- Normalisation: only in leave_all_out, QVmax of each true haplotype is its best QV against every path of the genotyping graph, and QVfrac = (QV1 + QV2) / (QVmax1 + QVmax2) (benchmark_qv.sh:41-59, 95-100; paper: "QVmax = sum of the two best-matching QVs"). In leave_zero_out QVmax and QVfrac are NA.
+
+cosigt_qv.py applies this to all three tools on one truth graph per region (11-cosigt-truth.sh: panel plus BBF, so BBF is the leave_all_out case and AIS and S288C are leave_zero_out cases whose QVmax is their own exact path), and computes QVmax and QVfrac for every sample.
+COSIGT calls are allele names, so they map to paths directly.
+An impg call is a mosaic of path intervals per phase: each phase takes the truth-graph path of the same contig that overlaps its rows (the most overlapping bp when several do), and the counts of phases that span several paths (`mosaic`) or none (`outside_graph`, scored with the called interval itself) are logged.
+The S288C positive control has one S288C path (the reference interval), used as both true haplotypes (COSIGT would record it as missing).
+Regions where COSIGT cannot build the genotyping graph (no assembly spans both 1 kb flanks) are excluded and counted.
+
+Test on the 2 first-run regions (`qv-cosigt/first/`): the correct S288C/S288C call in chrII:500155-600177 now scores QV 53.01 for all three tools, equal to QVmax 53.01, and the BBF call AIS#2 + S288C#0 scores 22.32 and 21.69 against QVmax 22.43 and 22.41 (QVfrac 0.9815) for all three tools.
+In CUP1 (chrVIII:213042-233213, 20171 bp) COSIGT's BBF call CIH#1/CIH#1 scores 0.65 per haplotype against QVmax 30.48 (QVfrac 0.0212), and impg has no call in its genome-wide windows.
 
 ### COSIGT vs impg
 

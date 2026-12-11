@@ -1,0 +1,31 @@
+id	length	position	end30kb	cause	haplotype	windows_by_class	maskers	example
+A003	233	Interstitial	no	sc_like	AHL#0	sc_like:2		AHL#0#chrII:226000-227000 rank1 DBVPG6765#0 1.000/1.000, best S.par N44#0 0.806/0.886, best S.cer DBVPG6765#0 1.000, S.cer reference 0.000
+A008	265	Interstitial	no	sc_like	AHL#0	sc_like:2		AHL#0#chrII:312000-313000 rank1 S288C#0 1.000/1.000, best S.par N44#0 0.822/0.900, best S.cer S288C#0 1.000, S.cer reference 0.000
+A011	244	Interstitial	no	sc_like	AHL#0	sc_like:2		AHL#0#chrII:731000-732000 rank1 CPI_1c#0 0.998/0.999, best S.par N44#0 0.768/0.858, best S.cer DBVPG6765#0 0.998, S.cer reference 0.000
+A017	5325	Interstitial	no	sc_like	AHL#0	sc_like:8		AHL#0#chrIV:375000-376000 rank1 DBVPG6765#0 1.000/1.000, best S.par YPS138#0 0.794/0.876, best S.cer DBVPG6765#0 1.000, S.cer reference 0.000
+A021	3273	Interstitial	no	sc_like	AHL#0	sc_like:5		AHL#0#chrIV:545000-546000 rank1 DBVPG6765#0 1.000/1.000, best S.par LL2012_001#0 0.821/0.895, best S.cer DBVPG6765#0 1.000, S.cer reference 0.000
+A028	595	Interstitial	no	sc_like	AHL#0	sc_like:2		AHL#0#chrIV:1246000-1247000 rank1 DBVPG6765#0 0.996/0.998, best S.par N44#0 0.810/0.890, best S.cer DBVPG6765#0 0.996, S.cer reference 0.000
+A029	3143	Interstitial	no	sc_like	AVB#0	sc_like:6		AVB#0#chrIV:1301000-1302000 rank1 CPI_1c#0 1.000/1.000, best S.par LL2012_016#0 0.663/0.801, best S.cer DBVPG6765#0 1.000, S.cer reference 0.000
+A030	750	Interstitial	no	sc_like	AHL#0	sc_like:2		AHL#0#chrIV:1316000-1317000 rank1 DBVPG6765#0 1.000/1.000, best S.par N44#0 0.762/0.859, best S.cer DBVPG6765#0 1.000, S.cer reference 0.000
+A035	276	Interstitial	no	sc_like	AHL#0	sc_like:2		AHL#0#chrV:238000-239000 rank1 DBVPG6765#0 1.000/1.000, best S.par N44#0 0.759/0.849, best S.cer DBVPG6765#0 1.000, S.cer reference 0.000
+A041	210	Interstitial	no	sc_like	AHL#0	sc_like:2		AHL#0#chrVI:41000-42000 rank1 DBVPG6765#0 1.000/1.000, best S.par N44#0 0.815/0.895, best S.cer DBVPG6765#0 1.000, S.cer reference 0.000
+A043	1155	Interstitial	no	sc_like	AHL#0	sc_like:3		AHL#0#chrVI:64000-65000 rank1 DBVPG6765#0 1.000/1.000, best S.par LL2012_001#0 0.828/0.901, best S.cer DBVPG6765#0 1.000, S.cer reference 0.000
+A047	2741	Interstitial	no	sc_like	AHL#0	sc_like:4		AHL#0#chrVI:149000-150000 rank1 CPI_1c#0 0.998/0.999, best S.par CBS432#0 0.761/0.858, best S.cer CPI_1c#0 0.998, S.cer reference 0.000
+A050	580	Interstitial	no	sc_like	AHL#0	sc_like:3		AHL#0#chrVII:38000-39000 rank1 DBVPG6765#0 0.998/0.999, best S.par YPS138#0 0.812/0.888, best S.cer S288C#0 0.998, S.cer reference 0.000
+A060	370	Interstitial	no	sc_like	AHL#0	sc_like:2		AHL#0#chrVIII:211000-212000 rank1 CPI_1c#0 0.998/0.999, best S.par UFRJ50816#0 0.814/0.896, best S.cer S288C#0 0.998, S.cer reference 0.000
+A065	7614	Interstitial	no	sc_like	AHL#0	sc_like:9		AHL#0#chrIX:136000-137000 rank1 CPI_1c#0 0.998/0.999, best S.par CBS432#0 0.840/0.904, best S.cer DBVPG6765#0 0.998, S.cer reference 0.000
+A069	537	Interstitial	no	sc_like	AHL#0	sc_like:2		AHL#0#chrIX:371000-372000 rank1 CPI_1c#0 0.998/0.999, best S.par LL2011_012#0 0.869/0.925, best S.cer S288C#0 0.998, S.cer reference 0.000
+A071	165	Interstitial	no	sc_like	AIE#0	sc_like:2		AIE#0#chrX:37000-38000 rank1 S288C#0 0.976/0.988, best S.par LL2012_001#0 0.832/0.907, best S.cer S288C#0 0.976, S.cer reference 0.000
+A074	8294	Interstitial	no	sc_like	AHL#0	sc_like:10		AHL#0#chrX:124000-125000 rank1 DBVPG6765#0 0.999/0.999, best S.par LL2012_001#0 0.771/0.858, best S.cer DBVPG6765#0 0.999, S.cer reference 0.000
+A075	175	Interstitial	no	sc_like	AHL#0	sc_like:2		AHL#0#chrX:148000-149000 rank1 DBVPG6765#0 1.000/1.000, best S.par WX20#0 0.794/0.883, best S.cer DBVPG6765#0 1.000, S.cer reference 0.000
+A084	2113	Interstitial	no	sc_like	AHL#0	sc_like:4		AHL#0#chrXII:65000-66000 rank1 DBVPG6765#0 0.992/0.996, best S.par LL2012_001#0 0.772/0.865, best S.cer DBVPG6765#0 0.992, S.cer reference 0.000
+A085	135	Interstitial	no	sc_like	AHL#0	sc_like:2		AHL#0#chrXII:249000-250000 rank1 DBVPG6765#0 0.994/0.997, best S.par CBS432#0 0.860/0.923, best S.cer DBVPG6765#0 0.994, S.cer reference 0.000
+A088	582	Interstitial	no	sc_like	AHL#0	sc_like:3		AHL#0#chrXII:385000-386000 rank1 DBVPG6765#0 1.000/1.000, best S.par LL2012_001#0 0.808/0.889, best S.cer S288C#0 1.000, S.cer reference 0.000
+A093	1665	Interstitial	no	sc_like	AHL#0	sc_like:4		AHL#0#chrXIII:262000-263000 rank1 DBVPG6765#0 0.999/0.999, best S.par N44#0 0.808/0.889, best S.cer DBVPG6765#0 0.999, S.cer reference 0.000
+A096	410	Interstitial	no	sc_like	AHL#0	sc_like:2		AHL#0#chrXIII:506000-507000 rank1 S288C#0 0.996/0.998, best S.par LL2012_001#0 0.812/0.892, best S.cer S288C#0 0.996, S.cer reference 0.000
+A102	12894	Interstitial	yes	masked	AHL#0	masked:1,no_sp:1,sc_like:11	S288C#0:1	AHL#0#chrIII:318000-319000 rank1 DBVPG6765#0 0.931/0.962, best S.par LL2012_001#0 0.918/0.957, best S.cer S288C#0 0.931, S.cer reference 0.000
+A103	11489	Interstitial	no	sc_like	AHL#0	sc_like:14		AHL#0#chrXV:122000-123000 rank1 DBVPG6765#0 1.000/1.000, best S.par N44#0 0.785/0.873, best S.cer DBVPG6765#0 1.000, S.cer reference 0.000
+A104	147	Interstitial	no	sc_like	AHL#0	sc_like:2		AHL#0#chrXV:153000-154000 rank1 DBVPG6765#0 0.998/0.999, best S.par LL2011_012#0 0.809/0.896, best S.cer DBVPG6765#0 0.998, S.cer reference 0.000
+A107	8558	Interstitial	no	sc_like	AHL#0	sc_like:11		AHL#0#chrXV:473000-474000 rank1 CPI_1c#0 1.000/1.000, best S.par N44#0 0.814/0.889, best S.cer DBVPG6765#0 1.000, S.cer reference 0.000
+A111	2446	Interstitial	no	masked	AHL#0	masked:1,sc_like:3	S288C#0:1	AHL#0#chrXVI:360000-361000 rank1 S288C#0 0.916/0.953, best S.par LL2012_001#0 0.910/0.951, best S.cer S288C#0 0.916, S.cer reference 0.000
+A113	222	Interstitial	no	sc_like	AHL#0	sc_like:2		AHL#0#chrXVI:831000-832000 rank1 DBVPG6765#0 0.996/0.998, best S.par LL2012_001#0 0.543/0.815, best S.cer DBVPG6765#0 0.996, S.cer reference 0.000

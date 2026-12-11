@@ -9,7 +9,7 @@ Grid: mode all|clade, metric jaccard|identity, sc-ref best|median|k2|k5|k10, min
 margin 0.02|0.05|0.1|0.2, bridge 0|2000|5000|10000, minimum segment 1000|2000|3000|5000|10000 (11,200 configurations).
 Scores (bp of kept segment spans, start to end, as 11-ctl-recall.py):
   Alpechin queries: a D'Angiolo 2020 segment is found when a kept S. paradoxus segment overlaps its projection on the query;
-  tune = AHL#0 + AIE#0, hold = AVB#0 + CPG_1a#0, a segment counts once if found in either haplotype of the set; bp recall = sum over
+  tune = AHL#0 + AIE#0, hold = AVB#0 + CPG_1a#0, all4 = the four, a segment counts once if found in any haplotype of the set; bp recall = sum over
   segments of the larger overlap / sum of the larger projection; false bp = kept bp that is not S. paradoxus inside a projection,
   split into end (within 30 kb of a contig end) and interior.
   AIS: recall = S. kudriavzevii bp inside ais_expected.tsv / expected bp; false = every other kept bp.
@@ -321,6 +321,7 @@ def main():
                         if o.panel == "ctl":
                             row.update(set_scores("tune_", R, TUNE))
                             row.update(set_scores("hold_", R, HOLD))
+                            row.update(set_scores("all4_", R, TUNE + HOLD))
                             if "S288C#0" in R:
                                 row["ctl_ref_kept_bp"] = sum(R[q]["kept"] for q in ("S288C#0", "DBVPG6765#0"))
                                 row["ctl_CPI_kept_bp"] = R["CPI_1c#0"]["kept"]

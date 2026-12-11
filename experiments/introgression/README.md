@@ -177,3 +177,57 @@ impg findings (impg d98a430, not changed):
 - `untangle --unidirectional` refuses a bidirectional index ("Rebuild it with --force-reindex"), so it needs its own index (`results/opt/issues/untangle.unidirectional.AHL-0.log`).
 - The BEDPE prints Jaccard with 6 decimals while ranks use the unrounded value, so two rows can print the same score in either order (2 windows of ABA#0 with `-w 2k` in yeast12); the caller now takes the BEDPE rank 1 when it is not excluded.
 - The bundled FastGA calls FAtoGDB, GIXmake and ALNtoPAF through PATH: with the guix profile first in PATH it ran another FAtoGDB, which crashed with a segmentation fault ("Call to FAtoGDB failed"). `20-opt-targeted.sh` puts the impg release directory first.
+
+## Maximizing detection on the four Alpechin haplotypes (lambda01, 2026-12-11)
+
+Question: how many of the 114 D'Angiolo segments can we find in AHL#0, AIE#0, AVB#0 and CPG_1a#0 together, with no tuned and held-out split (user decision, 2026-12-11)?
+Number to move: all4_found and all4_bp_recall of `17-opt-grid.py` (found: a kept S. paradoxus segment overlaps the segment projection on any of the four haplotypes, bp_recall: largest overlap over the four, summed, over the largest projection, summed), printed by `24-detect-summary.py GRID_TSV OUT_DIR`.
+We report false bp (interior, end) on the four haplotypes, AIS recall and end calls for every configuration, as checks, not as caps.
+
+Scripts:
+- `24-detect-summary.py`: top 100 configurations by bp recall and the two Pareto fronts (bp recall or segments found against all4 false bp), `results/detect/detect.{top,pareto.bp,pareto.found}.tsv`.
+- `23-opt-missed.py` and `28-detect-missed.sh`: the cause of each missed segment from the kept segments of one configuration, `results/detect/missed/*.tsv`.
+- `25-detect-align.sh`: all pairs alignment variants of panel ctl (`--fastga-haplotype-seeds`, `--no-filter`, wfmash `--map-pct-identity 70`), then untangle (w1k, w500, w2k) and the grid.
+- `26-twopass.py` and `27-twopass.sh`: two-pass exclusion, we drop the S. cerevisiae target rows whose target interval was itself called S. paradoxus in the previous pass, re-rank, and call again (3 passes, the first with clade exclusion or without, min-donor identity 0.95, margin 0.1, bridge 5 kb, minimum 2 kb).
+- `29-detect-compare.py`: the best configuration of each variant and five fixed configurations, `results/detect/compare.tsv`.
+
+Best configurations from the existing grid (224,000 configurations, panel ctl for Alpechin, ais for AIS, end and y12 for the end calls):
+
+| configuration | found of 114 | bp recall | false int bp | false end bp | AIS recall (ais) | end calls bp (end, y12) |
+|---|---|---|---|---|---|---|
+| default: w1k all jaccard best none 0.1 5 kb 10 kb | 7 | 0.1009 | 17,041 | 10,000 | 0.9947 | 10,000, 10,000 |
+| earlier recommendation: w1k clade jaccard best identity:0.95 0.1 5 kb 2 kb | 68 | 0.6154 | 88,137 | 318,924 | 0.9897 | 0, 0 |
+| w1k clade jaccard best identity:0.90 0.1 10 kb 1 kb | 77 | 0.6607 | 90,137 | 354,406 | 0.9931 | 4,000, 3,000 |
+| highest bp recall: w1k_id80 clade identity k5 none 0.2 10 kb 1 kb | 84 | 0.7405 | 305,332 | 392,069 | 0.9967 | 24,000, 24,000 |
+| most found: w1k_l1k clade identity k5 none 0.1 2 kb 1 kb | 89 | 0.7060 | 783,334 | 346,174 | 0.9763 | 10,000, 10,000 |
+| w500 clade jaccard best identity:0.90 0.02 10 kb 1 kb | 82 | 0.7036 | 93,019 | 356,323 | 0.9843 | 3,500, 5,500 |
+
+The bp recall Pareto front has 138 configurations and the found front 49 (`results/detect/detect.pareto.*.tsv`).
+From 0.7036 to 0.7405 bp recall the interior false bp grows from 93,019 to 305,332, and from 84 to 89 segments found it grows from 305,332 to 783,334.
+Every configuration with more than 60 found uses clade exclusion, and the best without it (all, sc-ref median, min-donor identity 0.90, margin 0.02, bridge 0, minimum 1 kb, untangle -l 1000) finds 57 with bp recall 0.2364.
+
+Why segments are missed (`results/detect/missed/best_bp.tsv`, the highest bp recall configuration: 30 missed of 114, 61,266 + 15,340 = 76,606 bp of the 902,805 bp):
+- 28 segments (61,266 bp, median length 581 bp, median 53 markers in D'Angiolo Table 3, none terminal): sc_like, every window has its best S. paradoxus identity below 0.95.
+  In the 10 longest checked on all four haplotypes, the best S. paradoxus identity per 1 kb window has a median of 0.859 to 0.912 and the best S. cerevisiae outside Alpechin 0.992 to 1.000.
+  Example: A017 (5,325 bp) in AHL#0, 8 windows, best S. paradoxus identity median 0.886 (max 0.927), best S. cerevisiae outside Alpechin median 0.999, the same in AIE#0, AVB#0 and CPG_1a#0.
+  So the four ScRAP assemblies carry S. cerevisiae sequence there, and no caller on these assemblies can find them: the segment is absent from these four strains, or D'Angiolo called it from markers that the assemblies do not reproduce, we cannot tell which from our data.
+- 2 segments (15,340 bp): masked, one window has S. paradoxus identity of at least 0.95 but an S. cerevisiae target (S288C#0) is as good. Example: A111 (2,446 bp) in AHL#0 chrXVI 360,000-361,000, rank 1 S288C#0 identity 0.953, best S. paradoxus LL2012_001#0 0.951.
+- 0 segments: no S. paradoxus alignment, donor below the identity threshold, too short, or within 30 kb of a contig end.
+For the found segments the median length is 6,902 bp and the median marker count 626.
+With the w500 configuration of the table (`balanced.tsv`, 32 missed): 21 sc_like, 6 short, 3 masked, 1 margin, 1 identity.
+With 250 bp windows (`w250_j90.tsv`, 37 missed): 13 sc_like, 15 short (S. paradoxus windows found but the segment shorter than the 1 kb minimum), 8 masked, 1 identity, so smaller windows turn sc_like into short, not into found.
+
+Attempt log (number: all4 bp recall and found, best configuration of each variant, `results/detect/compare.tsv`):
+
+| attempt | best found, bp recall | false int, end bp | same configuration as the best all pairs one (w1k clade identity k5 none 0.2 10 kb 1 kb) | kept or dropped |
+|---|---|---|---|---|
+| all pairs FastGA, existing grid | 84, 0.7405 | 305,332, 392,069 | 84, 0.7405, 314,332, 403,069 | baseline |
+| larger S. paradoxus panel | not run | | | all 11 S. paradoxus haplotypes of `scrap135-outgroups.fa` are already in ctl, including CBS432 (the D'Angiolo donor), and the sc_like segments are S. cerevisiae in the assemblies, so a new donor cannot help them |
+| `--fastga-haplotype-seeds` (5 min 19 s, 6.39 GB, 733,533 PAF records against 179,114) | 83, 0.7126 | 406,966, 874,998 | 83, 0.7126, 406,966, 874,998 | dropped: 1 fewer found, 2.2 times the end false bp |
+| `--no-filter` (1 min 17 s, 1.67 GB, 280,167 records) | 84, 0.7235 | 308,332, 424,069 | 84, 0.7235, 308,332, 424,069 | dropped |
+| two-pass exclusion, first pass with clade exclusion | 84, 0.7405 | 314,332, 403,069 | 84, 0.7405, 314,332, 403,069 | dropped for the best rule: the gain is for the rule that uses no clade labels after the first pass (w1k all jaccard median identity:0.90 0.02 0 1 kb) goes from 51 found, 0.2335 to 75 found, 0.6353, false int from 23,403 to 88,662 bp, but the first pass still needs the clade labels |
+| two-pass exclusion, first pass without clade exclusion | 84, 0.7405 | 314,332, 403,069 | 84, 0.7405, 314,332, 403,069 | dropped: no change for the label-free rule (51 found, 0.2335) |
+| untangle `-w 100` (10 s, 133 MB for AHL#0), every caller configuration | 78, 0.7090 | 365,079, 483,706 | 78, 0.7090, 365,079, 483,706 | dropped: 6 fewer found, more false bp |
+| wfmash all pairs `--map-pct-identity 70` | running on lambda01 since 15:31 MST, wfmash at 13.5% after 32 min | | | |
+
+Extra AIS calls (task 4), recommended rule in panel ais (`$W/opt/aischeck/`): 32 calls of 2 to 3 kb at a 9 kb period, 91,000 bp, lie in the rDNA arrays (AIS#1 chrXII 593 to 696 kb, AIS#2 chrXII 507 to 591 kb and 697 to 782 kb), and 4 calls of 7 to 8 kb (31,000 bp) lie within 9 kb of a contig end (AIS#1 chrVIII, chrXIII, chrXIV, AIS#2 chrII).

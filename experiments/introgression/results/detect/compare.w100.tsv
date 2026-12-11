@@ -1,0 +1,3 @@
+variant	choice	untangle	mode	metric	scref	mind	margin	bridge	minlen	all4_found	all4_bp_recall	all4_false_int_bp	all4_false_end_bp	all4_found_<2kb	all4_found_2-5kb	all4_found_5-10kb	all4_found_>=10kb	all4_found_interior	all4_found_terminal	ctl_ref_kept_bp	ctl_CPI_kept_bp
+w100	max_bp_recall	w100	clade	identity	k5	none	0.2	10000	1000	78	0.709	365079	483706	7	23	14	34	71	7	94415	289764
+w100	max_found	w100	clade	identity	k5	none	0.2	10000	1000	78	0.709	365079	483706	7	23	14	34	71	7	94415	289764

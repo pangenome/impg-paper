@@ -19,3 +19,4 @@ w1k_j05	0	-w 1k -j 0.5
 w1k_self	1	-w 1k
 w1k_self_s1.5	1	-w 1k -s 1.5
 w1k_self_s2	1	-w 1k -s 2
+w100	0	-w 100

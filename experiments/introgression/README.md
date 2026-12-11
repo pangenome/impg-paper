@@ -231,3 +231,34 @@ Attempt log (number: all4 bp recall and found, best configuration of each varian
 | wfmash all pairs `--map-pct-identity 70` | running on lambda01 since 15:31 MST, wfmash at 13.5% after 32 min | | | |
 
 Extra AIS calls (task 4), recommended rule in panel ais (`$W/opt/aischeck/`): 32 calls of 2 to 3 kb at a 9 kb period, 91,000 bp, lie in the rDNA arrays (AIS#1 chrXII 593 to 696 kb, AIS#2 chrXII 507 to 591 kb and 697 to 782 kb), and 4 calls of 7 to 8 kb (31,000 bp) lie within 9 kb of a contig end (AIS#1 chrVIII, chrXIII, chrXIV, AIS#2 chrII).
+
+### Why the 30 missed segments are missed (2026-12-11)
+
+Question: are the missed segments absent from our four assemblies, misplaced by the coordinate transfer, or present but not called?
+Example: A017 (5,325 bp, chrIV) is carried, per D'Angiolo, only by CGD and CGE, two Alpechin strains that ScRAP did not assemble, and at its 551 markers AHL#0 has the S. paradoxus base at 3 and the S. cerevisiae base at 547.
+
+How D'Angiolo et al. 2020 built Table 3 (accepted manuscript HAL hal-03430153, Methods, "Mapping LOH and introgressions' boundaries", pages 18 to 20, and "Natural and experimental yeast strains", page 13):
+- Data: Illumina short reads of 17 Alpechin strains (ABM, AHL, AHM, AID, AIE, AQA, AQD, ATQ, AVB, BRK, CDT, CGD, CGE, CPG, YAE, YBR, YDM, Supplementary Table 1), "previously reported" in Peter et al. 2018 or newly sequenced (page 13).
+- Reference and markers: "a defined set of single nucleotide markers derived from the alignment of DBVPG6765 (Wine/European S. cerevisiae) and CBS432 (European S. paradoxus) genome assemblies. We generated a list of 1059399 reliable markers between the two assemblies using the software nucmer" (page 18 to 19), "We mapped Illumina reads on the S. cerevisiae DBVPG6765 assembly using BWA", "We used the software freebayes (v0.9.5) to call markers" (page 19).
+- Genotype per marker: "If the allelic fraction equals 0 or 1 the marker is in homozygosity for the S. cerevisiae or the S. paradoxus subgenome", "Markers with a coverage <20 were considered unassigned", "<50" for the Alpechins except YAE and YDM (page 19).
+- Minimum per segment: "regions containing at least 10 consecutive markers in homozygosity (interspaced by less than 10 markers with a different state)", applied to the Alpechins as "homozygous introgressions" (page 19).
+- Validation: "we tested the reliability of LOH and introgression predictions by manually inspecting recombinant reads spanning their boundaries using IGV (v2.3.68). LOH and introgressions for which we could not find recombinant reads were excluded" (page 19).
+- Per strain, then merged: "For each of the introgressed clades (including Alpechin), we separately summed up the introgressions in their isolates in order to build a pan-introgression reference collection. In case multiple isolates within the same clade had different boundaries for an overlapping introgression, the largest event was kept" (page 19), and "902805 bp (with a range of 467265 – 583627 bp in individual strains)" (page 20).
+- So Table 3 is the union over 17 strains, and the per-strain carriers are in the Fig. 1b source data (`MOESM4`, columns "#strains carrying the introgression" and "Strains carrying the introgression"), copied to `results/detect/dangiolo2020_fig1b_carriers.tsv`.
+
+ScRAP and D'Angiolo name the same strains: AHL is CBS3081, AIE CBS2910, AVB CECT10266 and CPG 1560 (AQ1560) in both supplements (ScRAP Supp. Table 1, D'Angiolo Supp. Table 1), and ScRAP CPG_1a is a monosporic derivative of 1560.
+The other 13 Alpechin strains are not in the 142 ScRAP strains.
+ScRAP DBVPG6765 is the public Yue et al. assembly (GCA_002057805.1) that D'Angiolo used.
+
+Checks (`30-markers.sh`, `30-markers.py`, `results/detect/markers.tsv`, `results/detect/missed30.tsv`): we mapped each Table 3 segment +-5 kb of DBVPG6765#0 with minimap2 asm20 to CBS432#0 and to each Alpechin haplotype, rebuilt the markers as the DBVPG6765#0 to CBS432#0 mismatches inside the segment, and read the base each Alpechin haplotype carries there.
+- Coordinates: our marker count over D'Angiolo's is 0.71 to 1.44 (median 1.03) over the 114 segments, and the segment start mapped to CBS432#0 lies a median of 9 bp (maximum 207 bp, 112 of 114 mapped) from the CBS432 start in Table 3, so the Table 3 coordinates fit our DBVPG6765#0 and CBS432#0.
+- Placement: for 29 of the 30 missed segments, segment and both 5 kb flanks map collinearly to the same contig of all four haplotypes and overlap our projection by 1.00. A060 has one extra 566 bp record inside its left flank, outside the segment. A102 maps across two contigs in AIE#0 (right flank on another contig), and AIE does not carry A102.
+- DBVPG6765 itself: the markers are by definition DBVPG6765#0 against CBS432#0 differences, and DBVPG6765#0 has 0 kept S. paradoxus calls at 10 kb outside chrMT (section above), so DBVPG6765 is S. cerevisiae there.
+
+Verdict for the 30 segments missed by the highest bp recall configuration:
+- 19 absent (55,964 bp): D'Angiolo lists none of AHL, AIE, AVB, CPG among the carriers, and at the rebuilt markers all four haplotypes carry the S. cerevisiae base (at most 9 S. paradoxus bases of 18 to 1,163 markers). Example: A103 (11,489 bp, 1,186 markers) is carried by AID only, AHL#0 has 7 S. paradoxus and 1,154 S. cerevisiae bases.
+- 8 present but short (135 to 582 bp): the D'Angiolo carriers among our four carry the S. paradoxus base at most markers, the non-carriers the S. cerevisiae base. Example: A041 (210 bp) is carried by AIE, AVB, CPG, which have 19 S. paradoxus of 20 markers, and AHL, not a carrier, has 1 of 20. These are below the 1 kb windows of untangle and the 1 kb minimum segment.
+- 1 partial and short: A050 (580 bp) is carried by AVB and CPG, which have the S. paradoxus base at 8 of 34 markers.
+- 2 masked (15,340 bp): A102 (12,894 bp) is carried by AHL, AVB, CPG, which have the S. paradoxus base at 16, 128 and 349 of 1,188 markers (the Table 3 span is the largest event over the 8 carriers), and A111 (2,446 bp) by AHL with 107 of 290.
+- Over all 114, 95 segments are carried by at least one of our four strains, and the 84 found are all among them.
+So with these four assemblies the ceiling is 95 of 114, we find 84 of 95, and of the 11 carried but missed, 9 are 135 to 582 bp long and 2 are carried only in part.

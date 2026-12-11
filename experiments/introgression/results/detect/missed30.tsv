@@ -1,0 +1,31 @@
+id	length	dangiolo_markers	dangiolo_strains_n	dangiolo_strains	our_markers	AHL_sp/sc	AIE_sp/sc	AVB_sp/sc	CPG_1a_sp/sc	placement_all4	our_cause	verdict
+A003	233	29	2	AQD;ATQ	28	0/28	0/28	0/28	0/28	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A008	265	19	1	AQA	22	1/21	1/21	1/21	1/21	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A011	244	27	3	AVB;CDT;CPG	28	1/27	1/27	26/2	26/2	collinear	sc_like	present in AVB,CPG_1a, 244 bp, shorter than the 1 kb window
+A017	5325	470	2	CGD;CGE	551	3/547	3/547	4/546	4/546	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A021	3273	329	2	AQD;ATQ	335	1/330	1/334	1/333	1/334	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A028	595	56	2	ABM;AHM	58	0/58	0/58	0/58	0/58	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A029	3143	368	1	CDT	382	1/381	1/381	1/381	1/381	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A030	750	78	1	CDT	77	1/76	3/74	1/76	1/76	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A035	276	29	1	CPG	28	0/28	0/28	0/28	27/1	collinear	sc_like	present in CPG_1a, 276 bp, shorter than the 1 kb window
+A041	210	21	9	AID;AIE;AQA;AVB;CDT;CGD;CGE;CPG;YAE	20	1/19	19/1	19/1	19/1	collinear	sc_like	present in AIE,AVB,CPG_1a, 210 bp, shorter than the 1 kb window
+A043	1155	152	3	AQA;AQD;ATQ	151	2/149	1/150	2/149	2/149	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A047	2741	267	4	AID;AQA;CGD;CGE	273	0/273	0/273	0/273	0/273	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A050	580	35	4	ABM;AHM;AVB;CPG	34	1/33	1/33	8/24	8/24	collinear	sc_like	carried by AVB,CPG_1a but S. paradoxus allele at 8 of 34 markers (partial tract), 580 bp, shorter than the 1 kb window
+A060	370	38	2	CGD;CGE	37	0/37	0/37	0/37	0/37	AHL not_collinear flanks 1.00/1.00 seg 1.00, 2 records, 0 elsewhere;AIE not_collinear flanks 1.00/1.00 seg 1.00, 2 records, 0 elsewhere;AVB not_collinear flanks 1.00/1.00 seg 1.00, 2 records, 0 elsewhere;CPG_1a not_collinear flanks 1.00/1.00 seg 1.00, 2 records, 0 elsewhere	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A065	7614	715	2	CGD;CGE	849	8/836	8/836	9/823	8/836	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A069	537	50	2	ABM;AHM	49	1/48	1/48	1/48	1/48	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A071	165	14	3	AID;AIE;YAE	13	1/12	11/2	1/12	1/12	collinear	sc_like	present in AIE, 165 bp, shorter than the 1 kb window
+A074	8294	768	3	AQA;AQD;ATQ	944	4/917	4/917	4/923	4/917	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A075	175	18	5	AVB;CDT;CGD;CGE;CPG	17	0/17	0/17	15/2	15/2	collinear	sc_like	present in AVB,CPG_1a, 175 bp, shorter than the 1 kb window
+A084	2113	212	3	ABM;AHM;CDT	226	2/224	2/224	2/223	2/224	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A085	135	13	1	AIE	12	0/12	11/1	0/12	0/12	collinear	sc_like	present in AIE, 135 bp, shorter than the 1 kb window
+A088	582	60	17	ALL	59	47/9	47/9	47/9	47/9	collinear	sc_like	present in AHL,AIE,AVB,CPG_1a, 582 bp, shorter than the 1 kb window
+A093	1665	144	5	AQA;AQD;ATQ;CDT;YDM	149	1/148	1/148	1/148	1/148	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A096	410	37	1	YDM	36	1/35	1/35	1/35	1/35	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A102	12894	1192	8	AHL;AQA;AVB;BRK;CGD;CGE;CPG;YBR	1188	16/1170	4/818	128/1058	349/839	AIE not_collinear flanks 1.00/0.00 seg 0.72, 1 records, 1 elsewhere	masked	carried by AHL,AVB,CPG_1a, S. paradoxus markers 16/1170,128/1058,349/839, S288C#0 as close as the best S. paradoxus in one window
+A103	11489	1186	1	AID	1163	7/1154	6/1154	6/1155	9/1152	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A104	147	19	2	AQD;ATQ	18	0/18	0/18	0/18	0/18	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A107	8558	839	3	CGD;CGE;YDM	876	3/873	4/871	3/872	4/872	collinear	sc_like	absent: carried only by Alpechin strains outside ScRAP, S. cerevisiae allele at the markers in all 4
+A111	2446	291	6	ABM;AHL;AHM;BRK;CDT;YBR	290	107/183	0/290	0/290	0/290	collinear	masked	carried by AHL, S. paradoxus markers 107/183, S288C#0 as close as the best S. paradoxus in one window
+A113	222	19	6	AID;AIE;CGD;CGE;YAE;YDM	18	0/18	17/1	0/18	0/18	collinear	sc_like	present in AIE, 222 bp, shorter than the 1 kb window

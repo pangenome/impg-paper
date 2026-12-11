@@ -1,0 +1,13 @@
+fastga.none.paf	/mnt/nvme3n1/guarracino/impg-paper/yeast235/align/yeast12/fastga/none/paf/aln/alignments.paf	/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/index/fastga.none.paf.impg
+fastga.none.1aln	/mnt/nvme3n1/guarracino/impg-paper/yeast235/align/yeast12/fastga/none/1aln/aln/alignments.1aln	/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/index/fastga.none.1aln.impg
+fastga.none.tpa	/mnt/nvme3n1/guarracino/impg-paper/yeast235/align/yeast12/fastga/none/tpa/aln/alignments.tpa	/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/index/fastga.none.tpa.impg
+wfmash.none.paf	/mnt/nvme3n1/guarracino/impg-paper/yeast235/align/yeast12/wfmash/none/paf/aln/alignments.paf	/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/index/wfmash.none.paf.impg
+wfmash.none.1aln	/mnt/nvme3n1/guarracino/impg-paper/yeast235/align/yeast12/wfmash/none/1aln/aln/alignments.1aln	/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/index/wfmash.none.1aln.impg
+wfmash.none.tpa	/mnt/nvme3n1/guarracino/impg-paper/yeast235/align/yeast12/wfmash/none/tpa/aln/alignments.tpa	/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/index/wfmash.none.tpa.impg
+wfmash.giant_0.99.paf	/mnt/nvme3n1/guarracino/impg-paper/yeast235/align/yeast12/wfmash/giant_0.99/paf/aln/alignments.paf	/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/index/wfmash.giant_0.99.paf.impg
+wfmash.giant_0.99.1aln	/mnt/nvme3n1/guarracino/impg-paper/yeast235/align/yeast12/wfmash/giant_0.99/1aln/aln/alignments.1aln	/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/index/wfmash.giant_0.99.1aln.impg
+wfmash.giant_0.99.tpa	/mnt/nvme3n1/guarracino/impg-paper/yeast235/align/yeast12/wfmash/giant_0.99/tpa/aln/alignments.tpa	/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/index/wfmash.giant_0.99.tpa.impg
+wfmash.tree_5_2_0.05.paf	/mnt/nvme3n1/guarracino/impg-paper/yeast235/align/yeast12/wfmash/tree_5_2_0.05/paf/aln/alignments.paf	/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/index/wfmash.tree_5_2_0.05.paf.impg
+wfmash.tree_5_2_0.05.1aln	/mnt/nvme3n1/guarracino/impg-paper/yeast235/align/yeast12/wfmash/tree_5_2_0.05/1aln/aln/alignments.1aln	/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/index/wfmash.tree_5_2_0.05.1aln.impg
+wfmash.tree_5_2_0.05.tpa	/mnt/nvme3n1/guarracino/impg-paper/yeast235/align/yeast12/wfmash/tree_5_2_0.05/tpa/aln/alignments.tpa	/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/index/wfmash.tree_5_2_0.05.tpa.impg
+syng	/mnt/nvme3n1/guarracino/impg-paper/yeast235/syng/yeast12-cer/yeast12-cer.syng	NA

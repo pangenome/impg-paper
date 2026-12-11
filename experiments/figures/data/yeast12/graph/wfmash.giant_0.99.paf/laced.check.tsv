@@ -1,0 +1,2 @@
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/graph/wfmash.giant_0.99.paf/laced.gfa	5257618	38903376	6892345	299	310	299	299	0	143170

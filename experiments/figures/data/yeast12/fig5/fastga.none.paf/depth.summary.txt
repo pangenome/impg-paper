@@ -1,0 +1,25 @@
+Anchor-perspective depth distribution:
+Total anchor bases: 39376507
+  depth=1: 6974572 bp (17.71%)
+  depth=2: 10362646 bp (26.32%)
+  depth=3: 9076834 bp (23.05%)
+  depth=4: 1560471 bp (3.96%)
+  depth=5: 587116 bp (1.49%)
+  depth=6: 304771 bp (0.77%)
+  depth=7: 8989382 bp (22.83%)
+  depth=8: 298890 bp (0.76%)
+  depth=9: 181185 bp (0.46%)
+  depth=10: 1040640 bp (2.64%)
+
+Pangenome-wide depth distribution:
+Total pangenome bases: 143128813
+  depth=1: 6974572 bp (4.87%)
+  depth=2: 20684323 bp (14.45%)
+  depth=3: 27197144 bp (19.00%)
+  depth=4: 6203227 bp (4.33%)
+  depth=5: 2923640 bp (2.04%)
+  depth=6: 1827754 bp (1.28%)
+  depth=7: 62891372 bp (43.94%)
+  depth=8: 2390293 bp (1.67%)
+  depth=9: 1631123 bp (1.14%)
+  depth=10: 10405365 bp (7.27%)

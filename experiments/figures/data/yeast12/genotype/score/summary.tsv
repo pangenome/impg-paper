@@ -1,0 +1,6 @@
+sample	true_haplotypes	windows_called	windows_true_absent	bp_true_absent	windows_scored	both_correct	one_correct	none_correct	not_two_phases	scored_bp	both_correct_bp	both_correct_bp_fraction
+sim.2	BBF#1,BBF#2	290	11	215714	279	132	112	35	0	10628927	5032934	0.4735
+sim.5	BBF#1,BBF#2	289	11	215714	278	138	108	32	0	10602294	5065420	0.4778
+sim.10	BBF#1,BBF#2	290	11	215714	279	146	100	33	0	10628927	5610165	0.5278
+sim.30	BBF#1,BBF#2	290	11	215714	279	145	100	34	0	10628927	5367879	0.5050
+sra.AIS	AIS#1,AIS#2	303	25	378182	278	177	76	25	0	10630821	7245112	0.6815

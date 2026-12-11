@@ -1,0 +1,13 @@
+run_a	yf_paf
+run_b	yf_tpa_mc0
+rows_a	3560
+rows_b	3560
+rows_same	3560
+rows_only_a	0
+rows_only_b	0
+tiles_differing	0
+bp_a	94899229
+bp_b	94899229
+bp_shared	94899229
+bp_only_a	0
+bp_only_b	0

@@ -1,0 +1,5 @@
+main_cer	cer_N0	tiles_differing	0	sha_main_cer	940c0256c7ec0e33	sha_cer_N0	940c0256c7ec0e33
+main_sp	sp_N0	tiles_differing	0	sha_main_sp	4711dd0152a35a1a	sha_sp_N0	4711dd0152a35a1a
+main_sp	diag	tiles_differing	0	sha_main_sp	4711dd0152a35a1a	sha_diag	4711dd0152a35a1a
+cer_N0	cer_N8	tiles_differing	0	sha_cer_N0	940c0256c7ec0e33	sha_cer_N8	940c0256c7ec0e33
+sp_N0	sp_N8	tiles_differing	0	sha_sp_N0	4711dd0152a35a1a	sha_sp_N8	4711dd0152a35a1a

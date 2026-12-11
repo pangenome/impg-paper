@@ -1,0 +1,13 @@
+class	scope	unit	group	total	exact	missed_at_0	offset_only_le1	offset_only_le2	offset_only_le4	offset_only_le8	node	frac_missed_recoverable_by_offset_le8
+all	same_chr	pair	cer	939530	240623	698907	0	0	0	0	698907	0.00000
+all	same_chr	pair	par	375812	279	375533	0	0	0	0	375533	0.00000
+all	same_chr	pair	kud	563718	40	563678	0	0	0	0	563678	0.00000
+all	same_chr	seed	cer	187906	73515	114391	0	0	0	0	114391	0.00000
+all	same_chr	seed	par	187906	250	187656	0	0	0	0	187656	0.00000
+all	same_chr	seed	kud	187906	25	187881	0	0	0	0	187881	0.00000
+all	any	pair	cer	939530	258744	680786	0	0	0	0	680786	0.00000
+all	any	pair	par	375812	602	375210	0	0	0	0	375210	0.00000
+all	any	pair	kud	563718	52	563666	0	0	0	0	563666	0.00000
+all	any	seed	cer	187906	78502	109404	0	0	0	0	109404	0.00000
+all	any	seed	par	187906	571	187335	0	0	0	0	187335	0.00000
+all	any	seed	kud	187906	31	187875	0	0	0	0	187875	0.00000

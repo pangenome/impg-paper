@@ -1,0 +1,23 @@
+run_a	yf_paf
+run_b	yf_tpa
+rows_a	3560
+rows_b	3560
+rows_same	3551
+rows_only_a	9
+rows_only_b	9
+tiles_differing	8
+bp_a	94899229
+bp_b	94899228
+bp_shared	94899224
+bp_only_a	5
+bp_only_b	4
+example	S288C#0#chrI:100000-200000	only_yf_paf	CBS432#0#chrI	192874	193992	S288C#0#chrI:100000-200000	.	+
+example	S288C#0#chrI:100000-200000	only_yf_tpa	CBS432#0#chrI	192874	193991	S288C#0#chrI:100000-200000	.	+
+example	S288C#0#chrI:200000-219929	only_yf_paf	CBS432#0#chrI	193992	195377	S288C#0#chrI:200000-219929	.	+
+example	S288C#0#chrI:200000-219929	only_yf_tpa	CBS432#0#chrI	193991	195377	S288C#0#chrI:200000-219929	.	+
+example	S288C#0#chrVI:0-100000	only_yf_paf	CBS432#0#chrVI	116029	119350	S288C#0#chrVI:0-100000	.	+
+example	S288C#0#chrVI:0-100000	only_yf_tpa	CBS432#0#chrVI	116029	119349	S288C#0#chrVI:0-100000	.	+
+example	S288C#0#chrVI:100000-200000	only_yf_paf	CBS432#0#chrVI	119350	121025	S288C#0#chrVI:100000-200000	.	+
+example	S288C#0#chrVI:100000-200000	only_yf_tpa	CBS432#0#chrVI	119349	121025	S288C#0#chrVI:100000-200000	.	+
+example	S288C#0#chrVII:100000-200000	only_yf_paf	YPS138#0#chrVII	180446	201664	S288C#0#chrVII:100000-200000	.	-
+example	S288C#0#chrVII:100000-200000	only_yf_tpa	YPS138#0#chrVII	180446	201663	S288C#0#chrVII:100000-200000	.	-

@@ -1,0 +1,7 @@
+run	skip_located_hits	skip_ranges_capped	kept_seeds
+h_main	0	0	66416
+h_skip0	0	0	66416
+h_skip1	15688	43075	66416
+y_main	0	0	187946
+y_skip0	0	0	187946
+y_skip1	11535	0	187946

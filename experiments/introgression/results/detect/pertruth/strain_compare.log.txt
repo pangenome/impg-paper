@@ -1,0 +1,6 @@
+[2026-12-11 16:37:47 MST] AHL: dangiolo hom_sp, run 77 (542576 bp), run, dangiolo hom_sp 81 (533479 bp), run, dangiolo none 38 (47733 bp)
+[2026-12-11 16:37:47 MST] AIE: dangiolo hom_sp, no run 1 (1532 bp), dangiolo hom_sp, run 70 (484426 bp), run, dangiolo hom_sp 76 (495196 bp), run, dangiolo none 39 (36464 bp)
+[2026-12-11 16:37:47 MST] AVB: dangiolo hom_sp, no run 1 (580 bp), dangiolo hom_sp, run 78 (490292 bp), run, dangiolo hom_sp 88 (463144 bp), run, dangiolo none 35 (42683 bp)
+[2026-12-11 16:37:47 MST] CPG_1a: dangiolo hom_sp, no run 1 (580 bp), dangiolo hom_sp, run 72 (462827 bp), run, dangiolo het 1 (3727 bp), run, dangiolo hom_sp 74 (461550 bp), run, dangiolo none 36 (49462 bp)
+[2026-12-11 16:37:47 MST] best_bp: segments present by markers / found, per haplotype: AHL 66/62, AIE 57/50, AVB 67/61, CPG_1a 64/57; union 94 / 85; present but not found: A011,A035,A041,A071,A075,A085,A088,A111,A113
+[2026-12-11 16:37:47 MST] w500: segments present by markers / found, per haplotype: AHL 66/62, AIE 57/50, AVB 67/58, CPG_1a 64/55; union 94 / 82; present but not found: A011,A035,A041,A046,A057,A071,A072,A075,A085,A088,A105,A113

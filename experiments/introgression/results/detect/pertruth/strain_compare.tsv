@@ -1,0 +1,769 @@
+haplotype	kind	contig	start	end	length	sp_markers	dangiolo_state	in_table3	dist_to_end
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrI	13784	22272	8488	534	hom_sp	1	13784
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrI	54809	56015	1206	99	hom_sp	1	54809
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrI	59213	63638	4425	408	hom_sp	1	59213
+AHL	run, dangiolo none	DBVPG6765#0#chrVIII	519907	520397	490	26	none	0	13000
+AHL	run, dangiolo none	DBVPG6765#0#chrVIII	530890	530949	59	10	none	0	2448
+AHL	run, dangiolo none	DBVPG6765#0#chrXIV	762694	763096	402	25	none	0	2014
+AHL	run, dangiolo none	DBVPG6765#0#chrVIII	532488	532984	496	21	none	0	413
+AHL	run, dangiolo none	DBVPG6765#0#chrI	1844	2237	393	12	none	0	1844
+AHL	run, dangiolo none	DBVPG6765#0#chrI	330	826	496	21	none	0	330
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrII	230437	234434	3997	327	hom_sp	1	230437
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrII	234613	238132	3519	190	hom_sp	1	234613
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrII	291603	300566	8963	940	hom_sp	1	291603
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrII	343841	355821	11980	1042	hom_sp	1	343841
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrII	373553	377913	4360	349	hom_sp	1	373553
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIII	241127	246569	5442	689	hom_sp	1	80720
+AHL	run, dangiolo none	DBVPG6765#0#chrIII	302844	308287	5443	408	none	0	19002
+AHL	run, dangiolo none	DBVPG6765#0#chrIII	321816	325270	3454	35	none	0	2019
+AHL	run, dangiolo none	DBVPG6765#0#chrIII	325396	327047	1651	19	none	0	242
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIV	22632	34161	11529	1335	hom_sp	1	22632
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIV	326588	331497	4909	602	hom_sp	1	326588
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIV	432193	441352	9159	488	hom_sp	1	432193
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIV	510042	523312	13270	515	hom_sp	1	510042
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIV	552310	567594	15284	1558	hom_sp	1	552310
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIV	938237	941348	3111	405	hom_sp	1	546739
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIV	948589	970105	21516	1603	hom_sp	1	517982
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1106155	1108987	2832	268	hom_sp	1	379100
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1117168	1118460	1292	180	hom_sp	1	369627
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1119813	1141081	21268	1517	hom_sp	1	347006
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1230281	1235547	5266	563	hom_sp	1	252540
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1440545	1448304	7759	970	hom_sp	1	39783
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1450699	1483383	32684	2026	hom_sp	1	4704
+AHL	run, dangiolo none	DBVPG6765#0#chrIX	4349	4531	182	10	none	0	4349
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIX	249402	249889	487	53	hom_sp	1	169932
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIX	303682	307875	4193	430	hom_sp	1	111946
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIX	312330	313004	674	61	hom_sp	1	106817
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIX	313074	314715	1641	188	hom_sp	1	105106
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrIX	356163	368491	12328	1136	hom_sp	1	51330
+AHL	run, dangiolo none	DBVPG6765#0#chrIX	369866	370383	517	16	none	0	49438
+AHL	run, dangiolo none	DBVPG6765#0#chrV	20234	22214	1980	274	none	0	20234
+AHL	run, dangiolo none	DBVPG6765#0#chrV	22508	23504	996	119	none	0	22508
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrV	23959	39491	15532	1481	hom_sp	1	23959
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrV	175279	183511	8232	734	hom_sp	1	175279
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrV	183607	186074	2467	61	hom_sp	1	183607
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrV	280676	301233	20557	1972	hom_sp	1	275551
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrV	311049	313162	2113	237	hom_sp	1	263622
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrV	318648	321735	3087	206	hom_sp	1	255049
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrV	502615	509944	7329	602	hom_sp	1	66840
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrV	521212	534492	13280	1375	hom_sp	1	42292
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVI	50139	56952	6813	718	hom_sp	1	50139
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVI	79193	86110	6917	304	hom_sp	1	79193
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVI	97331	100307	2976	295	hom_sp	1	97331
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVI	230095	234198	4103	378	hom_sp	1	23238
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVI	234623	235181	558	50	hom_sp	1	22255
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVI	235411	236051	640	53	hom_sp	1	21385
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVI	236395	237746	1351	122	hom_sp	1	19690
+AHL	run, dangiolo none	DBVPG6765#0#chrVI	253610	255214	1604	17	none	0	2222
+AHL	run, dangiolo none	DBVPG6765#0#chrVI	255290	257026	1736	32	none	0	410
+AHL	run, dangiolo none	DBVPG6765#0#chrVII	6628	7048	420	25	none	0	6628
+AHL	run, dangiolo none	DBVPG6765#0#chrXV	1043543	1043760	217	14	none	0	76328
+AHL	run, dangiolo none	DBVPG6765#0#chrXV	1042859	1043058	199	18	none	0	77030
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVII	405568	411311	5743	465	hom_sp	1	405568
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVII	419883	433964	14081	1228	hom_sp	1	419883
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVII	455688	455755	67	10	hom_sp	1	455688
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVII	455919	461834	5915	569	hom_sp	1	455919
+AHL	run, dangiolo none	DBVPG6765#0#chrVII	483236	483591	355	11	none	0	483236
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVII	573793	574908	1115	115	hom_sp	1	495328
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVII	852287	853007	720	94	hom_sp	1	217229
+AHL	run, dangiolo none	DBVPG6765#0#chrIX	414613	417103	2490	15	none	0	2718
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVIII	40972	43205	2233	240	hom_sp	1	40972
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVIII	278562	295040	16478	1277	hom_sp	1	238357
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVIII	355858	360227	4369	373	hom_sp	1	173170
+AHL	run, dangiolo none	DBVPG6765#0#chrX	12699	14193	1494	43	none	0	12699
+AHL	run, dangiolo none	DBVPG6765#0#chrX	19092	26492	7400	546	none	0	19092
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrX	99646	100106	460	65	hom_sp	1	99646
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrX	102840	109122	6282	559	hom_sp	1	102840
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrX	110491	112181	1690	163	hom_sp	1	110491
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrX	410386	412407	2021	221	hom_sp	1	318550
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrX	655758	662117	6359	754	hom_sp	1	68840
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrX	691848	703228	11380	725	hom_sp	1	27729
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrX	711853	720417	8564	403	hom_sp	1	10540
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXI	10680	15685	5005	204	hom_sp	1	10680
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXI	63033	64465	1432	153	hom_sp	1	63033
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXI	95293	96320	1027	112	hom_sp	1	95293
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXI	257813	264686	6873	573	hom_sp	1	257813
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXI	512599	524327	11728	1021	hom_sp	1	133090
+AHL	run, dangiolo none	DBVPG6765#0#chrXI	480	734	254	12	none	0	480
+AHL	run, dangiolo none	DBVPG6765#0#chrXII	1342	1607	265	13	none	0	1342
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXII	268929	274925	5996	669	hom_sp	1	268929
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXII	279719	280950	1231	153	hom_sp	1	279719
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXII	368080	372896	4816	361	hom_sp	1	368080
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXII	385842	386392	550	48	hom_sp	1	385842
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXII	501479	503202	1723	215	hom_sp	1	501479
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXII	980190	1004239	24049	2544	hom_sp	1	17947
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	95881	99781	3900	366	hom_sp	1	95881
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	324173	344051	19878	2160	hom_sp	1	324173
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	491988	501077	9089	803	hom_sp	1	411940
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	869440	870617	1177	74	hom_sp	1	42400
+AHL	run, dangiolo none	DBVPG6765#0#chrXIII	870793	872519	1726	57	none	1	40498
+AHL	run, dangiolo none	DBVPG6765#0#chrIV	17843	18208	365	15	none	0	17843
+AHL	run, dangiolo none	DBVPG6765#0#chrIV	18288	18831	543	32	none	0	18288
+AHL	run, dangiolo none	DBVPG6765#0#chrX	720983	721361	378	36	none	0	9596
+AHL	run, dangiolo none	DBVPG6765#0#chrX	720450	720810	360	25	none	0	10147
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXIV	25504	30164	4660	15	hom_sp	0	25504
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXIV	221723	224021	2298	181	hom_sp	1	221723
+AHL	run, dangiolo none	DBVPG6765#0#chrXIV	731625	731940	315	11	none	0	33170
+AHL	run, dangiolo none	DBVPG6765#0#chrXIV	733049	733219	170	14	none	0	31891
+AHL	run, dangiolo none	DBVPG6765#0#chrXIV	754410	757134	2724	258	none	0	7976
+AHL	run, dangiolo none	DBVPG6765#0#chrXV	580	1617	1037	63	none	0	580
+AHL	run, dangiolo none	DBVPG6765#0#chrXV	12488	12670	182	10	none	0	12488
+AHL	run, dangiolo none	DBVPG6765#0#chrXV	18858	19426	568	61	none	0	18858
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXV	145584	146494	910	101	hom_sp	1	145584
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXV	270686	272527	1841	220	hom_sp	1	270686
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXV	937500	950834	13334	904	hom_sp	1	169254
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXV	1022839	1024163	1324	117	hom_sp	1	95925
+AHL	run, dangiolo none	DBVPG6765#0#chrXI	9844	10272	428	15	none	0	9844
+AHL	run, dangiolo none	DBVPG6765#0#chrXVI	2926	5453	2527	20	none	0	2926
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXVI	330240	330984	744	100	hom_sp	1	330240
+AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXVI	479284	484164	4880	488	hom_sp	1	436044
+AHL	run, dangiolo none	DBVPG6765#0#chrXVI	916556	919973	3417	42	none	0	235
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrIII	241128	246587	5459		Homozygous S. paradoxus	1	80702
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrII	230438	234445	4007		Homozygous S. paradoxus	1	230438
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrII	234614	238059	3445		Homozygous S. paradoxus	1	234614
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrII	291604	300576	8972		Homozygous S. paradoxus	1	291604
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrII	343842	355849	12007		Homozygous S. paradoxus	1	343842
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrII	374078	377924	3846		Homozygous S. paradoxus	1	374078
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrI	18214	22277	4063		Homozygous S. paradoxus	1	18214
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrI	54810	56052	1242		Homozygous S. paradoxus	1	54810
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrI	59214	63647	4433		Homozygous S. paradoxus	1	59214
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrIV	22642	34178	11536		Homozygous S. paradoxus	1	22642
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrIV	326589	331526	4937		Homozygous S. paradoxus	1	326589
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrIV	432194	441421	9227		Homozygous S. paradoxus	1	432194
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrIV	510043	520735	10692		Homozygous S. paradoxus	1	510043
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrIV	552311	567609	15298		Homozygous S. paradoxus	1	552311
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrIV	938238	941371	3133		Homozygous S. paradoxus	1	546716
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrIV	948590	970123	21533		Homozygous S. paradoxus	1	517964
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrIV	1106156	1108990	2834		Homozygous S. paradoxus	1	379097
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrIV	1117169	1141114	23945		Homozygous S. paradoxus	1	346973
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrIV	1230282	1235556	5274		Homozygous S. paradoxus	1	252531
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrIV	1440546	1483351	42805		Homozygous S. paradoxus	1	4736
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrIX	249403	249934	531		Homozygous S. paradoxus	1	169887
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrIX	303683	307926	4243		Homozygous S. paradoxus	1	111895
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrIX	312331	314757	2426		Homozygous S. paradoxus	1	105064
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrIX	356174	368502	12328		Homozygous S. paradoxus	1	51319
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrVIII	40973	43208	2235		Homozygous S. paradoxus	1	40973
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrVIII	278563	295076	16513		Homozygous S. paradoxus	1	238321
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrVIII	355859	360269	4410		Homozygous S. paradoxus	1	173128
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrVII	405569	411350	5781		Homozygous S. paradoxus	1	405569
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrVII	419884	433973	14089		Homozygous S. paradoxus	1	419884
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrVII	455689	455774	85		Homozygous S. paradoxus	1	455689
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrVII	455920	461885	5965		Homozygous S. paradoxus	1	455920
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrVII	573794	574844	1050		Homozygous S. paradoxus	1	495392
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrVII	852288	853033	745		Homozygous S. paradoxus	1	217203
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrVI	50140	56971	6831		Homozygous S. paradoxus	1	50140
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrVI	79194	86159	6965		Homozygous S. paradoxus	1	79194
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrVI	97332	100370	3038		Homozygous S. paradoxus	1	97332
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrVI	230096	234204	4108		Homozygous S. paradoxus	1	23232
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrVI	234624	235244	620		Homozygous S. paradoxus	1	22192
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrVI	235412	236111	699		Homozygous S. paradoxus	1	21325
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrVI	236396	246751	10355		Homozygous S. paradoxus	1	10685
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrV	28026	39500	11474		Homozygous S. paradoxus	1	28026
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrV	175280	186104	10824		Homozygous S. paradoxus	1	175280
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrV	280677	301239	20562		Homozygous S. paradoxus	1	275545
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrV	311050	313186	2136		Homozygous S. paradoxus	1	263598
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrV	318649	321757	3108		Homozygous S. paradoxus	1	255027
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrV	502616	509989	7373		Homozygous S. paradoxus	1	66795
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrV	521213	534528	13315		Homozygous S. paradoxus	1	42256
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	95882	99789	3907		Homozygous S. paradoxus	1	95882
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	324174	344056	19882		Homozygous S. paradoxus	1	324174
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	491989	501098	9109		Homozygous S. paradoxus	1	411919
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	869441	870644	1203		Homozygous S. paradoxus	1	42373
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXII	268930	274940	6010		Homozygous S. paradoxus	1	268930
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXII	279720	280968	1248		Homozygous S. paradoxus	1	279720
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXII	368078	372966	4888		Homozygous S. paradoxus	1	368078
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXII	385843	386425	582		Homozygous S. paradoxus	1	385843
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXII	501480	503135	1655		Homozygous S. paradoxus	1	501480
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXII	980191	1004266	24075		Homozygous S. paradoxus	1	17920
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXI	10919	15709	4790		Homozygous S. paradoxus	1	10919
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXI	63034	64483	1449		Homozygous S. paradoxus	1	63034
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXI	95294	96329	1035		Homozygous S. paradoxus	1	95294
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXI	257814	264692	6878		Homozygous S. paradoxus	1	257814
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXI	512600	524357	11757		Homozygous S. paradoxus	1	133060
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXIV	25505	30245	4740		Homozygous S. paradoxus	0	25505
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXIV	221724	224033	2309		Homozygous S. paradoxus	1	221724
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrX	99647	100110	463		Homozygous S. paradoxus	1	99647
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrX	102841	109144	6303		Homozygous S. paradoxus	1	102841
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrX	110492	112243	1751		Homozygous S. paradoxus	1	110492
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrX	410541	412417	1876		Homozygous S. paradoxus	1	318540
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrX	655759	662150	6391		Homozygous S. paradoxus	1	68807
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrX	691849	714374	22525		Homozygous S. paradoxus	1	16583
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrX	719177	720270	1093		Homozygous S. paradoxus	1	10687
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXVI	330241	330995	754		Homozygous S. paradoxus	1	330241
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXVI	479285	484215	4930		Homozygous S. paradoxus	1	435993
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXV	145585	146512	927		Homozygous S. paradoxus	1	145585
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXV	271054	272633	1579		Homozygous S. paradoxus	1	271054
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXV	937501	954118	16617		Homozygous S. paradoxus	1	165970
+AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXV	1022840	1024193	1353		Homozygous S. paradoxus	1	95895
+AIE	run, dangiolo none	DBVPG6765#0#chrI	655	826	171	13	none	0	655
+AIE	run, dangiolo none	DBVPG6765#0#chrI	1925	2306	381	10	none	0	1925
+AIE	run, dangiolo none	DBVPG6765#0#chrVIII	532488	532632	144	12	none	0	765
+AIE	run, dangiolo none	DBVPG6765#0#chrVIII	531012	531393	381	10	none	0	2004
+AIE	run, dangiolo none	DBVPG6765#0#chrVIII	519817	520262	445	21	none	0	13135
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrI	52537	61135	8598	575	hom_sp	1	52537
+AIE	run, dangiolo none	DBVPG6765#0#chrXIV	762661	763096	435	15	none	0	2014
+AIE	run, dangiolo none	DBVPG6765#0#chrXV	1159	1988	829	47	none	0	1159
+AIE	run, dangiolo none	DBVPG6765#0#chrXV	580	1048	468	32	none	0	580
+AIE	run, dangiolo none	DBVPG6765#0#chrXV	36	307	271	17	none	0	36
+AIE	run, dangiolo none	DBVPG6765#0#chrIII	324030	325049	1019	16	none	0	2240
+AIE	run, dangiolo none	DBVPG6765#0#chrXVI	2218	5453	3235	45	none	0	2218
+AIE	run, dangiolo none	DBVPG6765#0#chrXVI	217	1478	1261	16	none	0	217
+AIE	run, dangiolo none	DBVPG6765#0#chrII	375	1070	695	35	none	0	375
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrII	230437	234434	3997	327	hom_sp	1	230437
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrII	234613	238132	3519	268	hom_sp	1	234613
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrII	295680	297106	1426	141	hom_sp	1	295680
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrII	343841	355821	11980	1042	hom_sp	1	343841
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrII	364563	377913	13350	1372	hom_sp	1	364563
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIII	104049	107849	3800	310	hom_sp	1	104049
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIII	107989	112170	4181	424	hom_sp	1	107989
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIII	116935	122352	5417	555	hom_sp	1	116935
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIII	127384	132975	5591	574	hom_sp	1	127384
+AIE	run, dangiolo none	DBVPG6765#0#chrIII	302844	304815	1971	214	none	0	22474
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIV	5896	34161	28265	2199	hom_sp	1	5896
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIV	429506	431268	1762	136	hom_sp	1	429506
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIV	432193	435395	3202	292	hom_sp	1	432193
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIV	511020	517224	6204	299	hom_sp	1	511020
+AIE	run, dangiolo none	DBVPG6765#0#chrIV	534573	534703	130	12	none	0	534573
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIV	552310	556662	4352	426	hom_sp	1	552310
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIV	557488	567594	10106	1056	hom_sp	1	557488
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIV	952110	970105	17995	1178	hom_sp	1	517982
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1106155	1129206	23051	1652	hom_sp	1	358881
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1129354	1139742	10388	851	hom_sp	1	348345
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1230281	1235547	5266	563	hom_sp	1	252540
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1440545	1448304	7759	970	hom_sp	1	39783
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1449134	1483383	34249	2180	hom_sp	1	4704
+AIE	run, dangiolo none	DBVPG6765#0#chrXVI	918457	919973	1516	19	none	0	235
+AIE	run, dangiolo none	DBVPG6765#0#chrIX	4349	4531	182	10	none	0	4349
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIX	235894	241693	5799	541	hom_sp	1	178128
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIX	245701	249889	4188	361	hom_sp	1	169932
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIX	303682	309870	6188	599	hom_sp	1	109951
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIX	312330	313004	674	61	hom_sp	1	106817
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIX	313074	314715	1641	188	hom_sp	1	105106
+AIE	run, dangiolo none	DBVPG6765#0#chrIX	369866	370290	424	10	none	0	49531
+AIE	run, dangiolo none	DBVPG6765#0#chrIX	370382	371090	708	47	none	0	48731
+AIE	run, dangiolo none	DBVPG6765#0#chrV	20234	22214	1980	274	none	0	20234
+AIE	run, dangiolo none	DBVPG6765#0#chrV	22508	25241	2733	450	none	0	22508
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrV	27882	39491	11609	1471	hom_sp	1	27882
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrV	179714	180748	1034	97	hom_sp	1	179714
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrV	182334	183511	1177	106	hom_sp	1	182334
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrV	183607	186074	2467	63	hom_sp	1	183607
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrV	280676	301233	20557	1973	hom_sp	1	275551
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrV	311049	313162	2113	237	hom_sp	1	263622
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrV	318648	321735	3087	206	hom_sp	1	255049
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrV	521212	534492	13280	1378	hom_sp	1	42292
+AIE	run, dangiolo none	DBVPG6765#0#chrV	574134	575603	1469	65	none	0	1181
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVI	42698	42876	178	20	hom_sp	1	42698
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVI	53938	56952	3014	332	hom_sp	1	53938
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVI	97331	104056	6725	556	hom_sp	1	97331
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVI	104403	105970	1567	152	hom_sp	1	104403
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVI	139056	141196	2140	183	hom_sp	1	116240
+AIE	run, dangiolo none	DBVPG6765#0#chrVI	253313	255064	1751	13	none	0	2372
+AIE	run, dangiolo none	DBVPG6765#0#chrXV	1043543	1043760	217	14	none	0	76328
+AIE	run, dangiolo none	DBVPG6765#0#chrXV	1042859	1043058	199	18	none	0	77030
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVII	405568	411311	5743	466	hom_sp	1	405568
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVII	419883	420025	142	11	hom_sp	1	419883
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVII	420441	433964	13523	1157	hom_sp	1	420441
+AIE	run, dangiolo none	DBVPG6765#0#chrVII	483236	483591	355	11	none	0	483236
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVII	812707	813160	453	49	hom_sp	1	257076
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVII	852287	853007	720	94	hom_sp	1	217229
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVIII	278562	282449	3887	333	hom_sp	1	250948
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVIII	289710	295040	5330	529	hom_sp	1	238357
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVIII	445826	450055	4229	426	hom_sp	1	83342
+AIE	run, dangiolo none	DBVPG6765#0#chrX	12699	18973	6274	296	none	0	12699
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrX	37249	37407	158	12	hom_sp	1	37249
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrX	102840	109122	6282	559	hom_sp	1	102840
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrX	110491	112181	1690	163	hom_sp	1	110491
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrX	410386	412407	2021	221	hom_sp	1	318550
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrX	655758	662675	6917	827	hom_sp	1	68282
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrX	691848	703329	11481	737	hom_sp	1	27628
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrX	712975	720417	7442	284	hom_sp	1	10540
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXI	63234	64066	832	136	hom_sp	1	63234
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXI	257813	264686	6873	573	hom_sp	1	257813
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXI	511729	524327	12598	1105	hom_sp	1	133090
+AIE	run, dangiolo none	DBVPG6765#0#chrXI	480	847	367	14	none	0	480
+AIE	run, dangiolo none	DBVPG6765#0#chrXII	1342	1607	265	12	none	0	1342
+AIE	run, dangiolo none	DBVPG6765#0#chrXII	52974	53395	421	22	none	0	52974
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXII	249731	249855	124	12	hom_sp	1	249731
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXII	368080	372641	4561	350	hom_sp	1	368080
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXII	385842	386392	550	48	hom_sp	1	385842
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXII	980190	1000067	19877	1981	hom_sp	1	22119
+AIE	run, dangiolo none	DBVPG6765#0#chrIII	309318	310000	682	118	none	0	17289
+AIE	run, dangiolo none	DBVPG6765#0#chrXII	1018249	1019592	1343	11	none	0	2594
+AIE	run, dangiolo none	DBVPG6765#0#chrXII	1020169	1021938	1769	26	none	0	248
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	324173	327711	3538	427	hom_sp	1	324173
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	491988	501077	9089	803	hom_sp	1	411940
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	595720	607968	12248	1526	hom_sp	1	305049
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	862494	863226	732	71	hom_sp	1	49791
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	868549	870617	2068	143	hom_sp	1	42400
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	870793	872519	1726	57	hom_sp	1	40498
+AIE	run, dangiolo none	DBVPG6765#0#chrX	720983	721361	378	36	none	0	9596
+AIE	run, dangiolo none	DBVPG6765#0#chrX	720450	720810	360	21	none	0	10147
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXIV	25504	30164	4660	12	hom_sp	0	25504
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXIV	221723	224021	2298	181	hom_sp	1	221723
+AIE	run, dangiolo none	DBVPG6765#0#chrXIV	731625	731940	315	11	none	0	33170
+AIE	run, dangiolo none	DBVPG6765#0#chrXIV	733049	733219	170	14	none	0	31891
+AIE	run, dangiolo none	DBVPG6765#0#chrXV	12488	12670	182	10	none	0	12488
+AIE	run, dangiolo none	DBVPG6765#0#chrXV	18858	19426	568	60	none	0	18858
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXV	270686	272527	1841	224	hom_sp	1	270686
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXV	937500	950834	13334	904	hom_sp	1	169254
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXV	1022839	1024163	1324	117	hom_sp	1	95925
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXV	1025014	1025582	568	49	hom_sp	1	94506
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXVI	795073	795257	184	18	hom_sp	1	124951
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXVI	801374	825631	24257	2643	hom_sp	1	94577
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrIII	103882	107864	3982		Homozygous S. paradoxus	1	103882
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrIII	107990	132991	25001		Homozygous S. paradoxus	1	107990
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrII	230438	234445	4007		Homozygous S. paradoxus	1	230438
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrII	234614	238059	3445		Homozygous S. paradoxus	1	234614
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrII	295681	297127	1446		Homozygous S. paradoxus	1	295681
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrII	343842	355849	12007		Homozygous S. paradoxus	1	343842
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrII	364564	377924	13360		Homozygous S. paradoxus	1	364564
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrI	52538	61154	8616		Homozygous S. paradoxus	1	52538
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrIV	22661	34178	11517		Homozygous S. paradoxus	1	22661
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrIV	429507	431277	1770		Homozygous S. paradoxus	1	429507
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrIV	432194	435430	3236		Homozygous S. paradoxus	1	432194
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrIV	511021	514571	3550		Homozygous S. paradoxus	1	511021
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrIV	552311	556669	4358		Homozygous S. paradoxus	1	552311
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrIV	557489	567609	10120		Homozygous S. paradoxus	1	557489
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrIV	952111	970123	18012		Homozygous S. paradoxus	1	517964
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrIV	1106156	1139752	33596		Homozygous S. paradoxus	1	348335
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrIV	1230282	1235556	5274		Homozygous S. paradoxus	1	252531
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrIV	1440546	1483351	42805		Homozygous S. paradoxus	1	4736
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrIX	236697	241735	5038		Homozygous S. paradoxus	1	178086
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrIX	245702	249934	4232		Homozygous S. paradoxus	1	169887
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrIX	303683	309893	6210		Homozygous S. paradoxus	1	109928
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrIX	312331	314757	2426		Homozygous S. paradoxus	1	105064
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrVIII	278563	282484	3921		Homozygous S. paradoxus	1	250913
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrVIII	289711	295076	5365		Homozygous S. paradoxus	1	238321
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrVIII	446032	450078	4046		Homozygous S. paradoxus	1	83319
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrVII	405569	411350	5781		Homozygous S. paradoxus	1	405569
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrVII	419884	433973	14089		Homozygous S. paradoxus	1	419884
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrVII	812708	813185	477		Homozygous S. paradoxus	1	257051
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrVII	852288	853033	745		Homozygous S. paradoxus	1	217203
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrVI	42699	42909	210		Homozygous S. paradoxus	1	42699
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrVI	53939	56971	3032		Homozygous S. paradoxus	1	53939
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrVI	97332	104122	6790		Homozygous S. paradoxus	1	97332
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrVI	104404	105979	1575		Homozygous S. paradoxus	1	104404
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrVI	139057	141212	2155		Homozygous S. paradoxus	1	116224
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrV	28026	39500	11474		Homozygous S. paradoxus	1	28026
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrV	179715	180764	1049		Homozygous S. paradoxus	1	179715
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrV	182335	186104	3769		Homozygous S. paradoxus	1	182335
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrV	280677	301239	20562		Homozygous S. paradoxus	1	275545
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrV	311050	313186	2136		Homozygous S. paradoxus	1	263598
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrV	318649	321757	3108		Homozygous S. paradoxus	1	255027
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrV	521213	534528	13315		Homozygous S. paradoxus	1	42256
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	324174	327735	3561		Homozygous S. paradoxus	1	324174
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	491989	501098	9109		Homozygous S. paradoxus	1	411919
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	595721	608020	12299		Homozygous S. paradoxus	1	304997
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	862495	863229	734		Homozygous S. paradoxus	1	49788
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	868550	872636	4086		Homozygous S. paradoxus	1	40381
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXII	249732	249867	135		Homozygous S. paradoxus	1	249732
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXII	368078	372966	4888		Homozygous S. paradoxus	1	368078
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXII	385843	386425	582		Homozygous S. paradoxus	1	385843
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXII	980191	1000079	19888		Homozygous S. paradoxus	1	22107
+AIE	dangiolo hom_sp, no run	DBVPG6765#0#chrXII	1004103	1005635	1532		Homozygous S. paradoxus	1	16551
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXI	63235	63562	327		Homozygous S. paradoxus	1	63235
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXI	257814	264692	6878		Homozygous S. paradoxus	1	257814
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXI	511730	524357	12627		Homozygous S. paradoxus	1	133060
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXIV	25505	30245	4740		Homozygous S. paradoxus	0	25505
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXIV	221724	224033	2309		Homozygous S. paradoxus	1	221724
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrX	37250	37415	165		Homozygous S. paradoxus	1	37250
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrX	102841	109144	6303		Homozygous S. paradoxus	1	102841
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrX	110492	112243	1751		Homozygous S. paradoxus	1	110492
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrX	410541	412417	1876		Homozygous S. paradoxus	1	318540
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrX	655759	662684	6925		Homozygous S. paradoxus	1	68273
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrX	691849	701076	9227		Homozygous S. paradoxus	1	29881
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrX	702058	703331	1273		Homozygous S. paradoxus	1	27626
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrX	712976	714374	1398		Homozygous S. paradoxus	1	16583
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrX	719177	720270	1093		Homozygous S. paradoxus	1	10687
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXVI	795074	795296	222		Homozygous S. paradoxus	1	124912
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXVI	801375	825661	24286		Homozygous S. paradoxus	1	94547
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXV	271054	272633	1579		Homozygous S. paradoxus	1	271054
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXV	937501	954118	16617		Homozygous S. paradoxus	1	165970
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXV	1022840	1024193	1353		Homozygous S. paradoxus	1	95895
+AIE	dangiolo hom_sp, run	DBVPG6765#0#chrXV	1025015	1025603	588		Homozygous S. paradoxus	1	94485
+AVB	run, dangiolo none	DBVPG6765#0#chrI	330	826	496	21	none	0	330
+AVB	run, dangiolo none	DBVPG6765#0#chrI	1844	2237	393	12	none	0	1844
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrI	52537	67004	14467	1108	hom_sp	1	52537
+AVB	run, dangiolo none	DBVPG6765#0#chrVIII	519817	520397	580	21	none	0	13000
+AVB	run, dangiolo none	DBVPG6765#0#chrVIII	532488	532984	496	22	none	0	413
+AVB	run, dangiolo none	DBVPG6765#0#chrII	375	876	501	12	none	0	375
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrII	230437	234434	3997	326	hom_sp	1	230437
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrII	234613	237830	3217	232	hom_sp	1	234613
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrII	291351	294275	2924	341	hom_sp	1	291351
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrII	312236	316648	4412	471	hom_sp	1	312236
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrII	343841	355821	11980	1040	hom_sp	1	343841
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrII	364563	368068	3505	441	hom_sp	1	364563
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrII	373553	377913	4360	350	hom_sp	1	373553
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrII	741450	741754	304	44	hom_sp	1	53905
+AVB	run, dangiolo none	DBVPG6765#0#chrIII	302844	308287	5443	408	none	0	19002
+AVB	run, dangiolo none	DBVPG6765#0#chrV	570872	575659	4787	76	none	0	1125
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIV	25730	34161	8431	1042	hom_sp	1	25730
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIV	161400	163873	2473	240	hom_sp	1	161400
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIV	164224	176304	12080	1306	hom_sp	1	164224
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIV	326588	331497	4909	602	hom_sp	1	326588
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIV	432193	435395	3202	292	hom_sp	1	432193
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIV	459249	460863	1614	170	hom_sp	1	459249
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIV	510042	511312	1270	57	hom_sp	1	510042
+AVB	run, dangiolo none	DBVPG6765#0#chrIV	534573	534739	166	16	none	0	534573
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIV	552310	562856	10546	1049	hom_sp	1	552310
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIV	899846	900446	600	142	hom_sp	1	587641
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIV	938237	941348	3111	405	hom_sp	1	546739
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIV	948589	958469	9880	1130	hom_sp	1	529618
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIV	969565	970105	540	70	hom_sp	1	517982
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1106155	1110177	4022	364	hom_sp	1	377910
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1117168	1139742	22574	1526	hom_sp	1	348345
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1230108	1235547	5439	574	hom_sp	1	252540
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1440545	1476331	35786	3069	hom_sp	1	11756
+AVB	run, dangiolo none	DBVPG6765#0#chrIX	4349	4531	182	10	none	0	4349
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIX	235894	241693	5799	542	hom_sp	1	178128
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIX	245314	249889	4575	392	hom_sp	1	169932
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIX	303682	313004	9322	914	hom_sp	1	106817
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIX	313074	314715	1641	188	hom_sp	1	105106
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIX	356081	357546	1465	143	hom_sp	1	62275
+AVB	run, dangiolo none	DBVPG6765#0#chrIX	369866	371090	1224	56	none	0	48731
+AVB	run, dangiolo none	DBVPG6765#0#chrV	20234	22214	1980	274	none	0	20234
+AVB	run, dangiolo none	DBVPG6765#0#chrV	22508	25241	2733	450	none	0	22508
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	27882	34418	6536	932	hom_sp	1	27882
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	175279	183526	8247	733	hom_sp	1	175279
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	183607	186074	2467	63	hom_sp	1	183607
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	197336	199988	2652	289	hom_sp	1	197336
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	280676	286952	6276	718	hom_sp	1	280676
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	297580	301233	3653	313	hom_sp	1	275551
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	311049	313162	2113	237	hom_sp	1	263622
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	318648	320115	1467	108	hom_sp	1	256669
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	320259	321735	1476	98	hom_sp	1	255049
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	502615	513596	10981	846	hom_sp	1	63188
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	521212	527240	6028	624	hom_sp	1	49544
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	527853	534492	6639	658	hom_sp	1	42292
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVI	42698	42876	178	20	hom_sp	1	42698
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVI	94656	105970	11314	900	hom_sp	1	94656
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVI	153229	153865	636	69	hom_sp	1	103571
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVI	230095	233069	2974	320	hom_sp	1	24367
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVI	234623	235181	558	50	hom_sp	1	22255
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVI	235471	236051	580	50	hom_sp	1	21385
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVI	236395	237746	1351	122	hom_sp	1	19690
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVIII	278562	295040	16478	1277	hom_sp	1	238357
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVIII	445826	450055	4229	426	hom_sp	1	83342
+AVB	run, dangiolo none	DBVPG6765#0#chrXVI	919417	919986	569	25	none	0	222
+AVB	run, dangiolo none	DBVPG6765#0#chrXVI	918457	918831	374	14	none	0	1377
+AVB	run, dangiolo none	DBVPG6765#0#chrXII	1018475	1019592	1117	36	none	0	2594
+AVB	run, dangiolo none	DBVPG6765#0#chrIX	413954	415394	1440	41	none	0	4427
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	1004102	1006299	2197	254	hom_sp	1	15887
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	999215	1000067	852	104	hom_sp	1	22119
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	989820	997887	8067	805	hom_sp	1	24299
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	982642	988844	6202	812	hom_sp	1	33342
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	981442	982607	1165	109	hom_sp	1	39579
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	980190	981376	1186	115	hom_sp	1	40810
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	852841	854738	1897	249	hom_sp	1	167448
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVII	419883	433964	14081	1228	hom_sp	1	419883
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVII	455688	455755	67	10	hom_sp	1	455688
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVII	455919	461834	5915	563	hom_sp	1	455919
+AVB	run, dangiolo none	DBVPG6765#0#chrVII	483236	483591	355	11	none	0	483236
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVII	705348	708487	3139	329	hom_sp	1	361749
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVII	717192	718066	874	106	hom_sp	1	352170
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVII	812707	813160	453	49	hom_sp	1	257076
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVII	852287	853007	720	94	hom_sp	1	217229
+AVB	run, dangiolo none	DBVPG6765#0#chrX	12699	14193	1494	44	none	0	12699
+AVB	run, dangiolo none	DBVPG6765#0#chrX	19092	26492	7400	546	none	0	19092
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrX	99646	100106	460	65	hom_sp	1	99646
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrX	102840	109122	6282	559	hom_sp	1	102840
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrX	110491	112181	1690	163	hom_sp	1	110491
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrX	148032	148188	156	16	hom_sp	1	148032
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrX	410897	412407	1510	161	hom_sp	1	318550
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrX	655758	662675	6917	828	hom_sp	1	68282
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrX	691848	703329	11481	737	hom_sp	1	27628
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrX	712975	720417	7442	284	hom_sp	1	10540
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXI	10680	15685	5005	204	hom_sp	1	10680
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXI	257813	264686	6873	572	hom_sp	1	257813
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXI	512599	524327	11728	1021	hom_sp	1	133090
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	95881	103350	7469	711	hom_sp	1	95881
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	491988	501077	9089	803	hom_sp	1	411940
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	678663	683256	4593	489	hom_sp	1	229761
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	862494	863226	732	71	hom_sp	1	49791
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	869440	870617	1177	74	hom_sp	1	42400
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	870793	872519	1726	57	hom_sp	1	40498
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	368080	381216	13136	715	hom_sp	1	368080
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	385842	386392	550	48	hom_sp	1	385842
+AVB	run, dangiolo none	DBVPG6765#0#chrXV	1042859	1043467	608	30	none	0	76621
+AVB	run, dangiolo none	DBVPG6765#0#chrXV	1043543	1043760	217	15	none	0	76328
+AVB	run, dangiolo none	DBVPG6765#0#chrVII	6628	7048	420	28	none	0	6628
+AVB	run, dangiolo none	DBVPG6765#0#chrIV	17843	18208	365	15	none	0	17843
+AVB	run, dangiolo none	DBVPG6765#0#chrIV	18288	18831	543	32	none	0	18288
+AVB	run, dangiolo none	DBVPG6765#0#chrX	720983	721361	378	36	none	0	9596
+AVB	run, dangiolo none	DBVPG6765#0#chrX	720450	720810	360	25	none	0	10147
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXIV	25504	30164	4660	15	hom_sp	0	25504
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXIV	221723	224021	2298	181	hom_sp	1	221723
+AVB	run, dangiolo none	DBVPG6765#0#chrXIV	731625	731940	315	11	none	0	33170
+AVB	run, dangiolo none	DBVPG6765#0#chrXIV	733049	733219	170	14	none	0	31891
+AVB	run, dangiolo none	DBVPG6765#0#chrXV	580	1781	1201	54	none	0	580
+AVB	run, dangiolo none	DBVPG6765#0#chrXV	12488	12670	182	10	none	0	12488
+AVB	run, dangiolo none	DBVPG6765#0#chrXV	18858	19426	568	61	none	0	18858
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXV	937500	950834	13334	903	hom_sp	1	169254
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXV	1022839	1025582	2743	252	hom_sp	1	94506
+AVB	run, dangiolo none	DBVPG6765#0#chrXI	9844	10272	428	15	none	0	9844
+AVB	run, dangiolo none	DBVPG6765#0#chrXI	791	1177	386	31	none	0	791
+AVB	run, dangiolo none	DBVPG6765#0#chrXVI	136	1871	1735	27	none	0	136
+AVB	run, dangiolo none	DBVPG6765#0#chrXVI	2094	5171	3077	24	none	0	2094
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrII	230438	234445	4007		Homozygous S. paradoxus	1	230438
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrII	234614	237843	3229		Homozygous S. paradoxus	1	234614
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrII	291352	294284	2932		Homozygous S. paradoxus	1	291352
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrII	312237	316660	4423		Homozygous S. paradoxus	1	312237
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrII	343842	355849	12007		Homozygous S. paradoxus	1	343842
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrII	364564	368077	3513		Homozygous S. paradoxus	1	364564
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrII	374078	377924	3846		Homozygous S. paradoxus	1	374078
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrII	741528	741772	244		Homozygous S. paradoxus	1	53887
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrI	52538	67010	14472		Homozygous S. paradoxus	1	52538
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIV	25731	34178	8447		Homozygous S. paradoxus	1	25731
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIV	161401	163879	2478		Homozygous S. paradoxus	1	161401
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIV	164225	176320	12095		Homozygous S. paradoxus	1	164225
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIV	326589	331526	4937		Homozygous S. paradoxus	1	326589
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIV	432194	435430	3236		Homozygous S. paradoxus	1	432194
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIV	459250	460881	1631		Homozygous S. paradoxus	1	459250
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIV	510043	511330	1287		Homozygous S. paradoxus	1	510043
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIV	552311	562857	10546		Homozygous S. paradoxus	1	552311
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIV	899847	900459	612		Homozygous S. paradoxus	1	587628
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIV	938238	941371	3133		Homozygous S. paradoxus	1	546716
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIV	948590	970123	21533		Homozygous S. paradoxus	1	517964
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIV	1106156	1110195	4039		Homozygous S. paradoxus	1	377892
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIV	1117169	1139752	22583		Homozygous S. paradoxus	1	348335
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIV	1230109	1235556	5447		Homozygous S. paradoxus	1	252531
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIV	1440546	1483351	42805		Homozygous S. paradoxus	1	4736
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIX	236697	241735	5038		Homozygous S. paradoxus	1	178086
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIX	245315	249934	4619		Homozygous S. paradoxus	1	169887
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIX	303683	314757	11074		Homozygous S. paradoxus	1	105064
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrIX	356082	357573	1491		Homozygous S. paradoxus	1	62248
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrVIII	278563	295076	16513		Homozygous S. paradoxus	1	238321
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrVIII	445887	450078	4191		Homozygous S. paradoxus	1	83319
+AVB	dangiolo hom_sp, no run	DBVPG6765#0#chrVII	39788	40368	580		Homozygous S. paradoxus	1	39788
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrVII	419884	433973	14089		Homozygous S. paradoxus	1	419884
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrVII	455689	455774	85		Homozygous S. paradoxus	1	455689
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrVII	455920	461885	5965		Homozygous S. paradoxus	1	455920
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrVII	705349	708508	3159		Homozygous S. paradoxus	1	361728
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrVII	717351	718084	733		Homozygous S. paradoxus	1	352152
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrVII	812708	813185	477		Homozygous S. paradoxus	1	257051
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrVII	852288	853033	745		Homozygous S. paradoxus	1	217203
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrVI	42699	42909	210		Homozygous S. paradoxus	1	42699
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrVI	94657	105979	11322		Homozygous S. paradoxus	1	94657
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrVI	153230	153908	678		Homozygous S. paradoxus	1	103528
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrVI	230096	236111	6015		Homozygous S. paradoxus	1	21325
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrVI	236396	246751	10355		Homozygous S. paradoxus	1	10685
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrV	28026	34541	6515		Homozygous S. paradoxus	1	28026
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrV	175280	186104	10824		Homozygous S. paradoxus	1	175280
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrV	197413	200005	2592		Homozygous S. paradoxus	1	197413
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrV	280677	286967	6290		Homozygous S. paradoxus	1	280677
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrV	299570	301239	1669		Homozygous S. paradoxus	1	275545
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrV	311050	313186	2136		Homozygous S. paradoxus	1	263598
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrV	318649	321757	3108		Homozygous S. paradoxus	1	255027
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrV	502616	513638	11022		Homozygous S. paradoxus	1	63146
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrV	521213	527255	6042		Homozygous S. paradoxus	1	49529
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrV	527854	534528	6674		Homozygous S. paradoxus	1	42256
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	95882	103368	7486		Homozygous S. paradoxus	1	95882
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	491989	501098	9109		Homozygous S. paradoxus	1	411919
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	678664	683301	4637		Homozygous S. paradoxus	1	229716
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	862495	863229	734		Homozygous S. paradoxus	1	49788
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	869441	872636	3195		Homozygous S. paradoxus	1	40381
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXII	368078	381220	13142		Homozygous S. paradoxus	1	368078
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXII	385843	386425	582		Homozygous S. paradoxus	1	385843
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXII	852842	854753	1911		Homozygous S. paradoxus	1	167433
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXII	980191	1000079	19888		Homozygous S. paradoxus	1	22107
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXII	1004103	1005635	1532		Homozygous S. paradoxus	1	16551
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXI	10919	15709	4790		Homozygous S. paradoxus	1	10919
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXI	257814	264692	6878		Homozygous S. paradoxus	1	257814
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXI	512600	524357	11757		Homozygous S. paradoxus	1	133060
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXIV	25505	30245	4740		Homozygous S. paradoxus	0	25505
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXIV	221724	224033	2309		Homozygous S. paradoxus	1	221724
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrX	99647	100110	463		Homozygous S. paradoxus	1	99647
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrX	102841	109144	6303		Homozygous S. paradoxus	1	102841
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrX	110492	112243	1751		Homozygous S. paradoxus	1	110492
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrX	148033	148208	175		Homozygous S. paradoxus	1	148033
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrX	410898	412417	1519		Homozygous S. paradoxus	1	318540
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrX	655759	662684	6925		Homozygous S. paradoxus	1	68273
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrX	691849	703331	11482		Homozygous S. paradoxus	1	27626
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrX	712976	714374	1398		Homozygous S. paradoxus	1	16583
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrX	719177	720270	1093		Homozygous S. paradoxus	1	10687
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXV	937501	954118	16617		Homozygous S. paradoxus	1	165970
+AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXV	1022840	1025603	2763		Homozygous S. paradoxus	1	94485
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrI	330	826	496	22	none	0	330
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrI	1844	2237	393	12	none	0	1844
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXIV	762661	763096	435	15	none	0	2014
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXIV	762378	762562	184	10	none	0	2548
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrVIII	532488	532772	284	17	none	0	625
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrVIII	531081	531474	393	12	none	0	1923
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrI	52537	63203	10666	762	hom_sp	1	52537
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrII	230437	234434	3997	327	hom_sp	1	230437
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrII	234613	238132	3519	268	hom_sp	1	234613
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrII	343841	355821	11980	1041	hom_sp	1	343841
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrII	373553	377913	4360	351	hom_sp	1	373553
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrII	741450	741754	304	44	hom_sp	1	53905
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrIII	302844	308287	5443	408	none	0	19002
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrIII	321816	325173	3357	29	none	0	2116
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrIII	325396	327047	1651	24	none	0	242
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrIV	16686	17125	439	10	none	0	16686
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIV	172369	176304	3935	372	hom_sp	1	172369
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIV	326588	331497	4909	602	hom_sp	1	326588
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIV	429030	435395	6365	570	hom_sp	1	429030
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIV	459249	460863	1614	170	hom_sp	1	459249
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIV	510042	523312	13270	514	hom_sp	1	510042
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrIV	534573	534739	166	16	none	0	534573
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIV	552310	556662	4352	426	hom_sp	1	552310
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIV	557488	567594	10106	1056	hom_sp	1	557488
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIV	899846	900446	600	142	hom_sp	1	587641
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIV	938237	941348	3111	405	hom_sp	1	546739
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIV	952110	970105	17995	1178	hom_sp	1	517982
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1106155	1108987	2832	268	hom_sp	1	379100
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1117168	1141081	23913	1700	hom_sp	1	347006
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1230108	1235547	5439	574	hom_sp	1	252540
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIV	1440545	1483383	42838	3211	hom_sp	1	4704
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrIX	4349	4531	182	10	none	0	4349
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIX	62710	64988	2278	163	hom_sp	1	62710
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIX	235894	241693	5799	542	hom_sp	1	178128
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIX	245314	249889	4575	395	hom_sp	1	169932
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIX	303682	313004	9322	913	hom_sp	1	106817
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrIX	313074	314715	1641	188	hom_sp	1	105106
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrIX	369866	371090	1224	67	none	0	48731
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrV	20234	22214	1980	273	none	0	20234
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrV	22508	23439	931	106	none	0	22508
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrV	23959	42328	18369	1748	hom_sp	1	23959
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrV	175279	186074	10795	797	hom_sp	1	175279
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrV	243383	243614	231	28	hom_sp	1	243383
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrV	280676	286952	6276	718	hom_sp	1	280676
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrV	297580	301233	3653	314	hom_sp	1	275551
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrV	311049	313162	2113	237	hom_sp	1	263622
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrV	318648	321735	3087	206	hom_sp	1	255049
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrV	502615	509944	7329	602	hom_sp	1	66840
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrV	521212	527240	6028	624	hom_sp	1	49544
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrV	527853	534492	6639	658	hom_sp	1	42292
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrV	563415	575603	12188	91	none	0	1181
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVI	42698	42876	178	20	hom_sp	1	42698
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVI	75234	100307	25073	1644	hom_sp	1	75234
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVI	153313	153865	552	60	hom_sp	1	103571
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVI	230095	236051	5956	527	hom_sp	1	21385
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVI	236395	237746	1351	122	hom_sp	1	19690
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrVI	256150	257030	880	11	none	0	406
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrVII	6628	7048	420	28	none	0	6628
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXV	1043543	1043760	217	14	none	0	76328
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXV	1042859	1043058	199	18	none	0	77030
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVII	405568	407548	1980	146	hom_sp	1	405568
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVII	408595	411311	2716	319	hom_sp	1	408595
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVII	419883	433964	14081	1229	hom_sp	1	419883
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVII	455688	455755	67	10	hom_sp	1	455688
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVII	455919	461834	5915	569	hom_sp	1	455919
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrVII	483236	483591	355	11	none	0	483236
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVII	705348	708487	3139	329	hom_sp	1	361749
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVII	717192	718066	874	106	hom_sp	1	352170
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVII	812707	813160	453	49	hom_sp	1	257076
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVII	852287	853007	720	94	hom_sp	1	217229
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVIII	278562	295040	16478	1277	hom_sp	1	238357
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVIII	355858	359746	3888	318	hom_sp	1	173651
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVIII	445826	450055	4229	426	hom_sp	1	83342
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrVIII	519718	520418	700	28	none	0	12979
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrX	12699	14193	1494	41	none	0	12699
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrX	21162	26492	5330	272	none	0	21162
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrX	102840	109122	6282	559	hom_sp	1	102840
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrX	110491	112181	1690	163	hom_sp	1	110491
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrX	148032	148188	156	16	hom_sp	1	148032
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrX	410386	412407	2021	221	hom_sp	1	318550
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrX	655907	662675	6768	827	hom_sp	1	68282
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrX	691848	703329	11481	737	hom_sp	1	27628
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrX	712975	720417	7442	284	hom_sp	1	10540
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXI	10680	15685	5005	204	hom_sp	1	10680
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXI	257813	264686	6873	573	hom_sp	1	257813
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXI	512599	524327	11728	929	hom_sp	1	133090
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXII	368134	372641	4507	342	hom_sp	1	368134
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXII	385842	386392	550	48	hom_sp	1	385842
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXII	852841	854738	1897	247	hom_sp	1	167448
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXII	980190	1000067	19877	1979	hom_sp	1	22119
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXII	1018475	1019797	1322	12	none	0	2389
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	491988	501077	9089	803	hom_sp	1	411940
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	862494	863226	732	71	hom_sp	1	49791
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	869440	870617	1177	74	hom_sp	1	42400
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	870793	872519	1726	57	hom_sp	1	40498
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrX	720450	721361	911	61	none	0	9596
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXIV	25504	30164	4660	15	hom_sp	0	25504
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXIV	221723	224021	2298	181	hom_sp	1	221723
+CPG_1a	run, dangiolo het	DBVPG6765#0#chrXIV	745738	749465	3727	388	het	1	15645
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXIV	754596	755029	433	10	none	0	10081
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXIV	756195	757134	939	67	none	0	7976
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXV	580	1781	1201	55	none	0	580
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXV	12488	12670	182	10	none	0	12488
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXV	18858	19426	568	61	none	0	18858
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXV	572542	574982	2440	269	hom_sp	1	545106
+CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXV	1022839	1024100	1261	112	hom_sp	1	95988
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXI	9844	10272	428	15	none	0	9844
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXI	1246	1472	226	16	none	0	1246
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXI	480	928	448	18	none	0	480
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXVI	3007	5453	2446	12	none	0	3007
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXVI	918672	919689	1017	18	none	0	519
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrII	230438	234445	4007		Homozygous S. paradoxus	1	230438
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrII	234614	238059	3445		Homozygous S. paradoxus	1	234614
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrII	343842	355849	12007		Homozygous S. paradoxus	1	343842
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrII	373554	377924	4370		Homozygous S. paradoxus	1	373554
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrII	741528	741772	244		Homozygous S. paradoxus	1	53887
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrI	52538	63239	10701		Homozygous S. paradoxus	1	52538
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIV	172370	176320	3950		Homozygous S. paradoxus	1	172370
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIV	326589	331526	4937		Homozygous S. paradoxus	1	326589
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIV	429031	435430	6399		Homozygous S. paradoxus	1	429031
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIV	459250	460881	1631		Homozygous S. paradoxus	1	459250
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIV	510043	520735	10692		Homozygous S. paradoxus	1	510043
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIV	552311	556669	4358		Homozygous S. paradoxus	1	552311
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIV	557489	567609	10120		Homozygous S. paradoxus	1	557489
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIV	899847	900459	612		Homozygous S. paradoxus	1	587628
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIV	938238	941371	3133		Homozygous S. paradoxus	1	546716
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIV	952111	970123	18012		Homozygous S. paradoxus	1	517964
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIV	1106156	1108990	2834		Homozygous S. paradoxus	1	379097
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIV	1117169	1141114	23945		Homozygous S. paradoxus	1	346973
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIV	1230109	1235556	5447		Homozygous S. paradoxus	1	252531
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIV	1440546	1483351	42805		Homozygous S. paradoxus	1	4736
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIX	62711	65015	2304		Homozygous S. paradoxus	1	62711
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIX	236697	241735	5038		Homozygous S. paradoxus	1	178086
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIX	245315	249934	4619		Homozygous S. paradoxus	1	169887
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIX	303683	313008	9325		Homozygous S. paradoxus	1	106813
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrIX	313083	314757	1674		Homozygous S. paradoxus	1	105064
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrVIII	278563	295076	16513		Homozygous S. paradoxus	1	238321
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrVIII	355859	359754	3895		Homozygous S. paradoxus	1	173643
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrVIII	446032	450078	4046		Homozygous S. paradoxus	1	83319
+CPG_1a	dangiolo hom_sp, no run	DBVPG6765#0#chrVII	39788	40368	580		Homozygous S. paradoxus	1	39788
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrVII	405569	411350	5781		Homozygous S. paradoxus	1	405569
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrVII	419884	433973	14089		Homozygous S. paradoxus	1	419884
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrVII	455689	455774	85		Homozygous S. paradoxus	1	455689
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrVII	455920	461885	5965		Homozygous S. paradoxus	1	455920
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrVII	705349	708508	3159		Homozygous S. paradoxus	1	361728
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrVII	717351	718084	733		Homozygous S. paradoxus	1	352152
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrVII	812708	813185	477		Homozygous S. paradoxus	1	257051
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrVII	852288	853033	745		Homozygous S. paradoxus	1	217203
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrVI	42699	42909	210		Homozygous S. paradoxus	1	42699
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrVI	75235	100370	25135		Homozygous S. paradoxus	1	75235
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrVI	153314	153908	594		Homozygous S. paradoxus	1	103528
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrVI	230096	236111	6015		Homozygous S. paradoxus	1	21325
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrVI	236396	246751	10355		Homozygous S. paradoxus	1	10685
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrV	28026	42336	14310		Homozygous S. paradoxus	1	28026
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrV	175280	186104	10824		Homozygous S. paradoxus	1	175280
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrV	243384	243660	276		Homozygous S. paradoxus	1	243384
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrV	280677	286967	6290		Homozygous S. paradoxus	1	280677
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrV	299570	301239	1669		Homozygous S. paradoxus	1	275545
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrV	311050	313186	2136		Homozygous S. paradoxus	1	263598
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrV	318649	321757	3108		Homozygous S. paradoxus	1	255027
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrV	502616	509989	7373		Homozygous S. paradoxus	1	66795
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrV	521213	527255	6042		Homozygous S. paradoxus	1	49529
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrV	527854	534528	6674		Homozygous S. paradoxus	1	42256
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	492146	501098	8952		Homozygous S. paradoxus	1	411919
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	862495	863229	734		Homozygous S. paradoxus	1	49788
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrXIII	869441	872636	3195		Homozygous S. paradoxus	1	40381
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrXII	368135	372966	4831		Homozygous S. paradoxus	1	368135
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrXII	385843	386425	582		Homozygous S. paradoxus	1	385843
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrXII	852842	854753	1911		Homozygous S. paradoxus	1	167433
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrXII	980191	1000079	19888		Homozygous S. paradoxus	1	22107
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrXI	10919	15709	4790		Homozygous S. paradoxus	1	10919
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrXI	257814	264692	6878		Homozygous S. paradoxus	1	257814
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrXI	512600	524357	11757		Homozygous S. paradoxus	1	133060
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrXIV	25505	30245	4740		Homozygous S. paradoxus	0	25505
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrXIV	221724	224033	2309		Homozygous S. paradoxus	1	221724
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrX	102841	109144	6303		Homozygous S. paradoxus	1	102841
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrX	110492	112243	1751		Homozygous S. paradoxus	1	110492
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrX	148033	148208	175		Homozygous S. paradoxus	1	148033
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrX	410541	412417	1876		Homozygous S. paradoxus	1	318540
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrX	655994	662684	6690		Homozygous S. paradoxus	1	68273
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrX	691849	703331	11482		Homozygous S. paradoxus	1	27626
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrX	712976	720125	7149		Homozygous S. paradoxus	1	10832
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrXV	572543	574994	2451		Homozygous S. paradoxus	1	545094
+CPG_1a	dangiolo hom_sp, run	DBVPG6765#0#chrXV	1022840	1024115	1275		Homozygous S. paradoxus	1	95973

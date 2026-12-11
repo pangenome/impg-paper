@@ -2,13 +2,13 @@ chr	sp	sps	spe	sc	scs	sce	len	mk	state	pos	nlo	lb	rb	nstr	strains	id	cause	inour
 chrI	S. paradoxus	21828	37807	S. cerevisiae	18214	34178	15964	1587	Homozygous S. paradoxus	Terminal	0	NO	NO	6	AHL;AQA;AQD;ATQ;BRK;YBR	A001	found	AHL
 chrI	S. paradoxus	56126	70498	S. cerevisiae	52538	67010	14472	1004	Homozygous S. paradoxus	Interstitial	4	YES	NO	15	ABM;AHL;AHM;AID;AIE;AQD;AVB;BRK;CDT;CGD;CGE;CPG;YAE;YBR;YDM	A002	found	AHL,AIE,AVB,CPG
 chrII	S. paradoxus	259672	259905	S. cerevisiae	226626	226859	233	29	Homozygous S. paradoxus	Interstitial	0	NO	NO	2	AQD;ATQ	A003	sc_like	
-chrII	S. paradoxus	263471	267548	S. cerevisiae	230438	234445	4007	357	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A004	found	
-chrII	S. paradoxus	267717	271320	S. cerevisiae	234614	238139	3525	289	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A005	found	
+chrII	S. paradoxus	263471	267548	S. cerevisiae	230438	234445	4007	357	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A004	found	AHL,AIE,AVB,CPG
+chrII	S. paradoxus	267717	271320	S. cerevisiae	234614	238139	3525	289	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A005	found	AHL,AIE,AVB,CPG
 chrII	S. paradoxus	324907	334100	S. cerevisiae	291352	300576	9224	902	Homozygous S. paradoxus	Interstitial	0	NO	NO	15	ABM;AHL;AHM;AID;AIE;AQA;AQD;ATQ;AVB;BRK;CDT;CGD;CGE;YAE;YBR	A006	found	AHL,AIE,AVB
 chrII	S. paradoxus	339800	345690	S. cerevisiae	312237	318121	5884	411	Homozygous S. paradoxus	Interstitial	0	NO	NO	6	AQA;AQD;ATQ;AVB;CDT;YDM	A007	found	AVB
 chrII	S. paradoxus	346062	346324	S. cerevisiae	318502	318767	265	19	Homozygous S. paradoxus	Interstitial	0	NO	NO	1	AQA	A008	sc_like	
-chrII	S. paradoxus	371813	383840	S. cerevisiae	343842	355857	12015	931	Homozygous S. paradoxus	Interstitial	1	YES	NO	17	ALL	A009	found	
-chrII	S. paradoxus	392494	405720	S. cerevisiae	364564	377924	13360	1283	Homozygous S. paradoxus	Interstitial	1	NO	YES	17	ALL	A010	found	
+chrII	S. paradoxus	371813	383840	S. cerevisiae	343842	355857	12015	931	Homozygous S. paradoxus	Interstitial	1	YES	NO	17	ALL	A009	found	AHL,AIE,AVB,CPG
+chrII	S. paradoxus	392494	405720	S. cerevisiae	364564	377924	13360	1283	Homozygous S. paradoxus	Interstitial	1	NO	YES	17	ALL	A010	found	AHL,AIE,AVB,CPG
 chrII	S. paradoxus	775375	775613	S. cerevisiae	741528	741772	244	27	Homozygous S. paradoxus	Interstitial	0	NO	NO	3	AVB;CDT;CPG	A011	sc_like	AVB,CPG
 chrIII	S. paradoxus	129072	159933	S. cerevisiae	103882	133178	29296	2045	Homozygous S. paradoxus	Interstitial	1	YES	YES	5	ABM;AID;AIE;CDT;YAE	A012	found	AIE
 chrIII	S. paradoxus	268421	275746	S. cerevisiae	239653	246981	7328	818	Homozygous S. paradoxus	Interstitial	0	NO	NO	10	ABM;AHL;AHM;AQA;AQD;ATQ;BRK;CGD;CGE;YBR	A013	found	AHL
@@ -16,33 +16,33 @@ chrIV	S. paradoxus	24971	36509	S. cerevisiae	22633	34178	11545	1320	Homozygous S
 chrIV	S. paradoxus	161724	176614	S. cerevisiae	161401	176320	14919	1481	Homozygous S. paradoxus	Interstitial	2	YES	YES	11	ABM;AHM;AQA;AQD;ATQ;AVB;CDT;CGD;CGE;CPG;YDM	A015	found	AVB,CPG
 chrIV	S. paradoxus	326875	331806	S. cerevisiae	326589	331526	4937	549	Homozygous S. paradoxus	Interstitial	1	YES	YES	15	ABM;AHL;AHM;AID;AQA;AQD;ATQ;AVB;BRK;CDT;CGD;CGE;CPG;YBR;YDM	A016	found	AHL,AVB,CPG
 chrIV	S. paradoxus	364418	369753	S. cerevisiae	363821	369146	5325	470	Homozygous S. paradoxus	Interstitial	0	NO	NO	2	CGD;CGE	A017	sc_like	
-chrIV	S. paradoxus	426838	441231	S. cerevisiae	427216	441421	14205	1118	Homozygous S. paradoxus	Interstitial	1	NO	NO	17	ALL	A018	found	
+chrIV	S. paradoxus	426838	441231	S. cerevisiae	427216	441421	14205	1118	Homozygous S. paradoxus	Interstitial	1	NO	NO	17	ALL	A018	found	AHL,AIE,AVB,CPG
 chrIV	S. paradoxus	447152	474768	S. cerevisiae	447381	475197	27816	2224	Homozygous S. paradoxus	Interstitial	1	NO	NO	11	ABM;AHM;AID;AQA;AQD;ATQ;AVB;CDT;CGD;CGE;CPG	A019	found	AVB,CPG
 chrIV	S. paradoxus	509986	519873	S. cerevisiae	510043	520735	10692	520	Homozygous S. paradoxus	Interstitial	1	YES	YES	16	ABM;AHL;AHM;AID;AQA;AQD;ATQ;AVB;BRK;CDT;CGD;CGE;CPG;YAE;YBR;	A020	found	AHL,AVB,CPG
 chrIV	S. paradoxus	534951	538210	S. cerevisiae	543544	546817	3273	329	Homozygous S. paradoxus	Interstitial	0	NO	NO	2	AQD;ATQ	A021	sc_like	
-chrIV	S. paradoxus	543727	559474	S. cerevisiae	552311	567609	15298	1407	Homozygous S. paradoxus	Interstitial	2	YES	YES	17	ALL	A022	found	
+chrIV	S. paradoxus	543727	559474	S. cerevisiae	552311	567609	15298	1407	Homozygous S. paradoxus	Interstitial	2	YES	YES	17	ALL	A022	found	AHL,AIE,AVB,CPG
 chrIV	S. paradoxus	879369	890173	S. cerevisiae	889526	900459	10933	1186	Homozygous S. paradoxus	Interstitial	1	YES	YES	3	AVB;CDT;CPG	A023	found	AVB,CPG
 chrIV	S. paradoxus	927953	931103	S. cerevisiae	938238	941371	3133	393	Homozygous S. paradoxus	Interstitial	1	YES	YES	11	AHL;AQA;AQD;ATQ;AVB;BRK;CDT;CGD;CGE;CPG;YBR	A024	found	AHL,AVB,CPG
-chrIV	S. paradoxus	938327	955987	S. cerevisiae	948590	970123	21533	1470	Homozygous S. paradoxus	Interstitial	1	NO	YES	17	ALL	A025	found	
-chrIV	S. paradoxus	1090684	1125777	S. cerevisiae	1106156	1141114	34958	2441	Homozygous S. paradoxus	Interstitial	2	YES	NO	17	ALL	A026	found	
+chrIV	S. paradoxus	938327	955987	S. cerevisiae	948590	970123	21533	1470	Homozygous S. paradoxus	Interstitial	1	NO	YES	17	ALL	A025	found	AHL,AIE,AVB,CPG
+chrIV	S. paradoxus	1090684	1125777	S. cerevisiae	1106156	1141114	34958	2441	Homozygous S. paradoxus	Interstitial	2	YES	NO	17	ALL	A026	found	AHL,AIE,AVB,CPG
 chrIV	S. paradoxus	1215320	1220760	S. cerevisiae	1230109	1235568	5459	575	Homozygous S. paradoxus	Interstitial	1	YES	YES	11	AHL;AID;AIE;AVB;BRK;CGD;CGE;CPG;YAE;YBR;YDM	A027	found	AHL,AIE,AVB,CPG
 chrIV	S. paradoxus	1222491	1223086	S. cerevisiae	1237259	1237854	595	56	Homozygous S. paradoxus	Interstitial	0	NO	NO	2	ABM;AHM	A028	sc_like	
 chrIV	S. paradoxus	1290247	1293394	S. cerevisiae	1304954	1308097	3143	368	Homozygous S. paradoxus	Interstitial	0	NO	NO	1	CDT	A029	sc_like	
 chrIV	S. paradoxus	1293545	1294294	S. cerevisiae	1308250	1309000	750	78	Homozygous S. paradoxus	Interstitial	0	NO	NO	1	CDT	A030	sc_like	
-chrIV	S. paradoxus	1437813	1475661	S. cerevisiae	1440546	1483394	42848	3421	Homozygous S. paradoxus	Terminal	1	YES	YES	17	ALL	A031	found	
+chrIV	S. paradoxus	1437813	1475661	S. cerevisiae	1440546	1483394	42848	3421	Homozygous S. paradoxus	Terminal	1	YES	YES	17	ALL	A031	found	AHL,AIE,AVB,CPG
 chrIX	S. paradoxus	70883	73552	S. cerevisiae	62711	65372	2661	293	Homozygous S. paradoxus	Interstitial	1	YES	YES	5	AQA;CDT;CGD;CGE;CPG;	A064	found	CPG
 chrIX	S. paradoxus	124410	132162	S. cerevisiae	116286	123900	7614	715	Homozygous S. paradoxus	Interstitial	0	NO	NO	2	CGD;CGE	A065	sc_like	
 chrIX	S. paradoxus	250024	255061	S. cerevisiae	236697	241735	5038	532	Homozygous S. paradoxus	Interstitial	1	YES	YES	9	ABM;AHM;AID;AIE;AVB;CDT;CPG;YAE;YDM	A066	found	AIE,AVB,CPG
 chrIX	S. paradoxus	258648	263258	S. cerevisiae	245315	249934	4619	367	Homozygous S. paradoxus	Interstitial	1	YES	YES	15	ABM;AHL;AHM;AID;AIE;AQA;AQD;ATQ;AVB;BRK;CDT;CPG;YAE;YBR;YDM	A067	found	AHL,AIE,AVB,CPG
-chrIX	S. paradoxus	317180	328806	S. cerevisiae	303683	314757	11074	1003	Homozygous S. paradoxus	Interstitial	1	NO	YES	17	ALL	A068	found	
+chrIX	S. paradoxus	317180	328806	S. cerevisiae	303683	314757	11074	1003	Homozygous S. paradoxus	Interstitial	1	NO	YES	17	ALL	A068	found	AHL,AIE,AVB,CPG
 chrIX	S. paradoxus	353421	353958	S. cerevisiae	338215	338752	537	50	Homozygous S. paradoxus	Interstitial	0	NO	NO	2	ABM;AHM	A069	sc_like	
 chrIX	S. paradoxus	371323	383902	S. cerevisiae	356082	368502	12420	979	Homozygous S. paradoxus	Interstitial	1	YES	NO	7	AHL;AQD;ATQ;AVB;BRK;CDT;YBR	A070	found	AHL,AVB
-chrV	S. paradoxus	24894	39189	S. cerevisiae	28026	42336	14310	1393	Homozygous S. paradoxus	Terminal	1	YES	NO	17	ALL	A032	found	
-chrV	S. paradoxus	165107	175713	S. cerevisiae	175280	186104	10824	882	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A033	found	
+chrV	S. paradoxus	24894	39189	S. cerevisiae	28026	42336	14310	1393	Homozygous S. paradoxus	Terminal	1	YES	NO	17	ALL	A032	found	AHL,AIE,AVB,CPG
+chrV	S. paradoxus	165107	175713	S. cerevisiae	175280	186104	10824	882	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A033	found	AHL,AIE,AVB,CPG
 chrV	S. paradoxus	186193	188777	S. cerevisiae	197413	200005	2592	279	Homozygous S. paradoxus	Interstitial	0	NO	NO	1	AVB	A034	found	AVB
 chrV	S. paradoxus	231842	232118	S. cerevisiae	243384	243660	276	29	Homozygous S. paradoxus	Interstitial	0	NO	NO	1	CPG	A035	sc_like	CPG
-chrV	S. paradoxus	269168	289222	S. cerevisiae	280677	301239	20562	1716	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A036	found	
-chrV	S. paradoxus	299014	301139	S. cerevisiae	311050	313186	2136	229	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A037	found	
+chrV	S. paradoxus	269168	289222	S. cerevisiae	280677	301239	20562	1716	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A036	found	AHL,AIE,AVB,CPG
+chrV	S. paradoxus	299014	301139	S. cerevisiae	311050	313186	2136	229	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A037	found	AHL,AIE,AVB,CPG
 chrV	S. paradoxus	306620	309769	S. cerevisiae	318649	321757	3108	210	Homozygous S. paradoxus	Interstitial	1	YES	NO	16	ABM;AHL;AHM;AID;AIE;AQA;AQD;AVB;BRK;CDT;CGD;CGE;CPG;YAE;YBR;YDM	A038	found	AHL,AIE,AVB,CPG
 chrV	S. paradoxus	489829	502596	S. cerevisiae	500904	513638	12734	1161	Homozygous S. paradoxus	Interstitial	1	NO	NO	11	AHL;AQA;AQD;ATQ;AVB;BRK;CDT;CGD;CGE;CPG;YBR	A039	found	AHL,AVB,CPG
 chrV	S. paradoxus	510143	523484	S. cerevisiae	521213	534528	13315	1340	Homozygous S. paradoxus	Interstitial	1	NO	NO	16	ABM;AHL;AHM;AID;AIE;AQA;AQD;AVB;BRK;CDT;CGD;CGE;YAE;YBR;YDM	A040	found	AHL,AIE,AVB
@@ -57,49 +57,49 @@ chrVI	S. paradoxus	262121	268132	S. cerevisiae	230096	236111	6015	573	Homozygous
 chrVI	S. paradoxus	268417	281029	S. cerevisiae	236396	246751	10355	279	Homozygous S. paradoxus	Terminal	1	NO	YES	16	ABM;AHL;AHM;AID;AQA;AQD;ATQ;AVB;BRK;CDT;CGD;CGE;CPG;YAE;YBR;YDM	A049	found	AHL,AVB,CPG
 chrVII	S. paradoxus	40657	41237	S. cerevisiae	39788	40368	580	35	Homozygous S. paradoxus	Interstitial	0	NO	NO	4	ABM;AHM;AVB;CPG	A050	sc_like	AVB,CPG
 chrVII	S. paradoxus	397361	409046	S. cerevisiae	405569	411350	5781	393	Homozygous S. paradoxus	Interstitial	1	YES	YES	16	ABM;AHL;AHM;AID;AIE;AQA;AQD;ATQ;BRK;CDT;CGD;CGE;CPG;YAE;YBR;YDM	A051	found	AHL,AIE,CPG
-chrVII	S. paradoxus	418119	431463	S. cerevisiae	419884	433973	14089	1182	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A052	found	
+chrVII	S. paradoxus	418119	431463	S. cerevisiae	419884	433973	14089	1182	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A052	found	AHL,AIE,AVB,CPG
 chrVII	S. paradoxus	453876	460075	S. cerevisiae	455689	461885	6196	594	Homozygous S. paradoxus	Interstitial	2	YES	YES	12	ABM;AHL;AHM;AID;AQA;AVB;BRK;CDT;CGD;CGE;CPG;YBR	A053	found	AHL,AVB,CPG
 chrVII	S. paradoxus	573639	575638	S. cerevisiae	573794	575799	2005	190	Homozygous S. paradoxus	Interstitial	0	NO	NO	4	AHL;BRK;CDT;YBR	A054	found	AHL
 chrVII	S. paradoxus	699800	702963	S. cerevisiae	705349	708508	3159	316	Homozygous S. paradoxus	Interstitial	0	NO	NO	4	AVB;CGD;CGE;CPG	A055	found	AVB,CPG
 chrVII	S. paradoxus	711826	712557	S. cerevisiae	717351	718084	733	78	Homozygous S. paradoxus	Interstitial	0	NO	NO	4	AVB;CGD;CGE;CPG	A056	found	AVB,CPG
 chrVII	S. paradoxus	808276	808753	S. cerevisiae	812708	813185	477	52	Homozygous S. paradoxus	Interstitial	1	YES	YES	12	ABM;AHM;AID;AIE;AQD;ATQ;AVB;CGD;CGE;CPG;YAE;YDM	A057	found	AIE,AVB,CPG
-chrVII	S. paradoxus	847863	848635	S. cerevisiae	852288	853059	771	97	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A058	found	
+chrVII	S. paradoxus	847863	848635	S. cerevisiae	852288	853059	771	97	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A058	found	AHL,AIE,AVB,CPG
 chrVIII	S. paradoxus	39555	41800	S. cerevisiae	40973	43208	2235	223	Homozygous S. paradoxus	Interstitial	0	NO	NO	3	AHL;BRK;YBR	A059	found	AHL
 chrVIII	S. paradoxus	203386	203756	S. cerevisiae	211429	211799	370	38	Homozygous S. paradoxus	Interstitial	0	NO	NO	2	CGD;CGE	A060	sc_like	
-chrVIII	S. paradoxus	270793	287307	S. cerevisiae	278563	295163	16600	1169	Homozygous S. paradoxus	Interstitial	2	YES	YES	17	ALL	A061	found	
+chrVIII	S. paradoxus	270793	287307	S. cerevisiae	278563	295163	16600	1169	Homozygous S. paradoxus	Interstitial	2	YES	YES	17	ALL	A061	found	AHL,AIE,AVB,CPG
 chrVIII	S. paradoxus	348731	353161	S. cerevisiae	355859	360269	4410	391	Homozygous S. paradoxus	Interstitial	0	NO	NO	7	AHL;AQA;AQD;ATQ;BRK;CPG;YBR	A062	found	AHL,CPG
 chrVIII	S. paradoxus	438375	442597	S. cerevisiae	445887	450078	4191	428	Homozygous S. paradoxus	Interstitial	1	YES	YES	8	ABM;AID;AIE;AVB;CDT;CPG;YAE;YDM	A063	found	AIE,AVB,CPG
 chrX	S. paradoxus	35836	36001	S. cerevisiae	37250	37415	165	14	Homozygous S. paradoxus	Interstitial	0	NO	NO	3	AID;AIE;YAE	A071	sc_like	AIE
 chrX	S. paradoxus	98217	98680	S. cerevisiae	99647	100110	463	66	Homozygous S. paradoxus	Interstitial	0	NO	NO	4	AHL;AVB;BRK;YBR	A072	found	AHL,AVB
-chrX	S. paradoxus	101482	111388	S. cerevisiae	102841	112750	9909	910	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A073	found	
+chrX	S. paradoxus	101482	111388	S. cerevisiae	102841	112750	9909	910	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A073	found	AHL,AIE,AVB,CPG
 chrX	S. paradoxus	123572	131956	S. cerevisiae	124482	132776	8294	768	Homozygous S. paradoxus	Interstitial	0	NO	NO	3	AQA;AQD;ATQ	A074	sc_like	
 chrX	S. paradoxus	147201	147376	S. cerevisiae	148033	148208	175	18	Homozygous S. paradoxus	Interstitial	0	NO	NO	5	AVB;CDT;CGD;CGE;CPG	A075	sc_like	AVB,CPG
 chrX	S. paradoxus	404256	406130	S. cerevisiae	410541	412417	1876	195	Homozygous S. paradoxus	Interstitial	1	YES	YES	16	ABM;AHL;AHM;AID;AIE;AQA;AQD;ATQ;AVB;BRK;CDT;CGD;CGE;CPG;YAE;YBR	A076	found	AHL,AIE,AVB,CPG
-chrX	S. paradoxus	657462	664408	S. cerevisiae	655759	662684	6925	796	Homozygous S. paradoxus	Interstitial	1	YES	NO	17	ALL	A077	found	
-chrX	S. paradoxus	693622	722384	S. cerevisiae	691849	720270	28421	1797	Homozygous S. paradoxus	Terminal	1	YES	NO	17	ALL	A078	found	
+chrX	S. paradoxus	657462	664408	S. cerevisiae	655759	662684	6925	796	Homozygous S. paradoxus	Interstitial	1	YES	NO	17	ALL	A077	found	AHL,AIE,AVB,CPG
+chrX	S. paradoxus	693622	722384	S. cerevisiae	691849	720270	28421	1797	Homozygous S. paradoxus	Terminal	1	YES	NO	17	ALL	A078	found	AHL,AIE,AVB,CPG
 chrXI	S. paradoxus	17552	21917	S. cerevisiae	10919	15709	4790	184	Homozygous S. paradoxus	Interstitial	1	YES	YES	13	ABM;AHL;AHM;AQA;AQD;ATQ;AVB;BRK;CDT;CGD;CGE;CPG;YBR	A079	found	AHL,AVB,CPG
 chrXI	S. paradoxus	68241	70563	S. cerevisiae	62122	64483	2361	213	Homozygous S. paradoxus	Interstitial	1	YES	YES	13	ABM;AHL;AHM;AID;AIE;AQA;AQD;ATQ;BRK;CGD;CGE;YAE;YBR	A080	found	AHL,AIE
 chrXI	S. paradoxus	107319	108351	S. cerevisiae	95294	96329	1035	106	Homozygous S. paradoxus	Interstitial	0	NO	NO	6	AHL;AQA;AQD;ATQ;BRK;YBR	A081	found	AHL
-chrXI	S. paradoxus	272131	279017	S. cerevisiae	257814	264692	6878	658	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A082	found	
-chrXI	S. paradoxus	533391	546864	S. cerevisiae	511361	524690	13329	1283	Homozygous S. paradoxus	Interstitial	1	NO	YES	17	ALL	A083	found	
+chrXI	S. paradoxus	272131	279017	S. cerevisiae	257814	264692	6878	658	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A082	found	AHL,AIE,AVB,CPG
+chrXI	S. paradoxus	533391	546864	S. cerevisiae	511361	524690	13329	1283	Homozygous S. paradoxus	Interstitial	1	NO	YES	17	ALL	A083	found	AHL,AIE,AVB,CPG
 chrXII	S. paradoxus	71937	74046	S. cerevisiae	65060	67173	2113	212	Homozygous S. paradoxus	Interstitial	0	NO	NO	3	ABM;AHM;CDT	A084	sc_like	
 chrXII	S. paradoxus	257009	257144	S. cerevisiae	249732	249867	135	13	Homozygous S. paradoxus	Interstitial	0	NO	NO	1	AIE	A085	sc_like	AIE
 chrXII	S. paradoxus	276190	293357	S. cerevisiae	268930	286129	17199	1886	Homozygous S. paradoxus	Interstitial	0	NO	NO	11	ABM;AHL;AHM;AQA;AQD;ATQ;BRK;CDT;CGD;CGE;YBR	A086	found	AHL
-chrXII	S. paradoxus	376083	389474	S. cerevisiae	368078	381220	13142	1161	Homozygous S. paradoxus	Interstitial	1	YES	NO	17	ALL	A087	found	
-chrXII	S. paradoxus	394102	394684	S. cerevisiae	385843	386425	582	60	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A088	sc_like	
+chrXII	S. paradoxus	376083	389474	S. cerevisiae	368078	381220	13142	1161	Homozygous S. paradoxus	Interstitial	1	YES	NO	17	ALL	A087	found	AHL,AIE,AVB,CPG
+chrXII	S. paradoxus	394102	394684	S. cerevisiae	385843	386425	582	60	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A088	sc_like	AHL,AIE,AVB,CPG
 chrXII	S. paradoxus	511183	513012	S. cerevisiae	501480	503310	1830	227	Homozygous S. paradoxus	Interstitial	0	NO	NO	8	AHL;AID;AQD;ATQ;BRK;CDT;YBR;YDM	A089	found	AHL
 chrXII	S. paradoxus	856347	858282	S. cerevisiae	852842	854753	1911	241	Homozygous S. paradoxus	Interstitial	0	NO	NO	2	AVB;CPG	A090	found	AVB,CPG
-chrXII	S. paradoxus	983226	1009515	S. cerevisiae	980191	1005688	25497	2271	Homozygous S. paradoxus	Terminal	1	YES	NO	17	ALL	A091	found	
+chrXII	S. paradoxus	983226	1009515	S. cerevisiae	980191	1005688	25497	2271	Homozygous S. paradoxus	Terminal	1	YES	NO	17	ALL	A091	found	AHL,AIE,AVB,CPG
 chrXIII	S. paradoxus	100687	108159	S. cerevisiae	95882	103368	7486	687	Homozygous S. paradoxus	Interstitial	0	NO	NO	12	ABM;AHL;AHM;AQA;AQD;ATQ;AVB;BRK;CDT;CGD;CGE;YBR	A092	found	AHL,AVB
 chrXIII	S. paradoxus	274728	276393	S. cerevisiae	268662	270327	1665	144	Homozygous S. paradoxus	Interstitial	0	NO	NO	5	AQA;AQD;ATQ;CDT;YDM	A093	sc_like	
 chrXIII	S. paradoxus	331700	351538	S. cerevisiae	324174	344056	19882	2157	Homozygous S. paradoxus	Interstitial	0	NO	NO	13	AHL;AHM;AID;AIE;AQA;AQD;ATQ;BRK;CGD;CGE;YAE;YBR;YDM	A094	found	AHL,AIE
-chrXIII	S. paradoxus	493849	503014	S. cerevisiae	491989	501098	9109	797	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A095	found	
+chrXIII	S. paradoxus	493849	503014	S. cerevisiae	491989	501098	9109	797	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A095	found	AHL,AIE,AVB,CPG
 chrXIII	S. paradoxus	519492	519902	S. cerevisiae	517534	517944	410	37	Homozygous S. paradoxus	Interstitial	0	NO	NO	1	YDM	A096	sc_like	
 chrXIII	S. paradoxus	605183	617469	S. cerevisiae	595721	608020	12299	1482	Homozygous S. paradoxus	Interstitial	0	NO	NO	3	AID;AIE;YAE	A097	found	AIE
 chrXIII	S. paradoxus	688005	692666	S. cerevisiae	678664	683301	4637	438	Homozygous S. paradoxus	Interstitial	1	YES	YES	1	AVB	A098	found	AVB
 chrXIII	S. paradoxus	872464	873206	S. cerevisiae	862495	863229	734	65	Homozygous S. paradoxus	Interstitial	0	NO	NO	14	ABM;AHM;AID;AIE;AQA;AQD;ATQ;AVB;CDT;CGD;CGE;CPG;YAE;YDM	A099	found	AIE,AVB,CPG
-chrXIII	S. paradoxus	878453	882618	S. cerevisiae	868497	872663	4166	356	Homozygous S. paradoxus	Interstitial	0	NO	NO	17	ALL	A100	found	
-chrXIV	S. paradoxus	231657	233955	S. cerevisiae	221724	224033	2309	178	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A101	found	
+chrXIII	S. paradoxus	878453	882618	S. cerevisiae	868497	872663	4166	356	Homozygous S. paradoxus	Interstitial	0	NO	NO	17	ALL	A100	found	AHL,AIE,AVB,CPG
+chrXIV	S. paradoxus	231657	233955	S. cerevisiae	221724	224033	2309	178	Homozygous S. paradoxus	Interstitial	1	YES	YES	17	ALL	A101	found	AHL,AIE,AVB,CPG
 chrXIV	S. paradoxus	745405	758412	S. cerevisiae	736323	749217	12894	1192	Homozygous S. paradoxus	Interstitial	0	NO	NO	8	AHL;AQA;AVB;BRK;CGD;CGE;CPG;YBR	A102	masked	AHL,AVB,CPG
 chrXV	S. paradoxus	112351	123856	S. cerevisiae	109542	121031	11489	1186	Homozygous S. paradoxus	Interstitial	1	NO	NO	1	AID	A103	sc_like	
 chrXV	S. paradoxus	143079	143226	S. cerevisiae	140208	140355	147	19	Homozygous S. paradoxus	Interstitial	1	NO	NO	2	AQD;ATQ	A104	sc_like	

@@ -260,5 +260,37 @@ Verdict for the 30 segments missed by the highest bp recall configuration:
 - 8 present but short (135 to 582 bp): the D'Angiolo carriers among our four carry the S. paradoxus base at most markers, the non-carriers the S. cerevisiae base. Example: A041 (210 bp) is carried by AIE, AVB, CPG, which have 19 S. paradoxus of 20 markers, and AHL, not a carrier, has 1 of 20. These are below the 1 kb windows of untangle and the 1 kb minimum segment.
 - 1 partial and short: A050 (580 bp) is carried by AVB and CPG, which have the S. paradoxus base at 8 of 34 markers.
 - 2 masked (15,340 bp): A102 (12,894 bp) is carried by AHL, AVB, CPG, which have the S. paradoxus base at 16, 128 and 349 of 1,188 markers (the Table 3 span is the largest event over the 8 carriers), and A111 (2,446 bp) by AHL with 107 of 290.
-- Over all 114, 95 segments are carried by at least one of our four strains, and the 84 found are all among them.
+- Over all 114, 95 segments are carried by at least one of our four strains: 67 name AHL, AIE, AVB or CPG in the carrier column and 28 have the value "ALL" (17 of 17 strains, column "#strains carrying the introgression" = 17), and the 84 found are all among them (57 named, 27 "ALL").
 So with these four assemblies the ceiling is 95 of 114, we find 84 of 95, and of the 11 carried but missed, 9 are 135 to 582 bp long and 2 are carried only in part.
+
+### Per-assembly truth from markers (2026-12-11)
+
+Question: which S. paradoxus segments does each of our four assemblies really carry, independent of our caller and of the D'Angiolo carrier list?
+Example: D'Angiolo list 15 strain names for A040 (chrV, 13,315 bp) but give 16 carriers, CPG is not among the names, and CPG_1a#0 has the S. paradoxus base at 1,281 of 1,393 markers there, in two runs (521,213-527,240 and 527,853-534,492) that match the two CPG intervals of their per-strain data (521,213-527,255 and 527,854-534,528).
+
+Method (`31-pertruth.sh`, `31-pertruth.py`, `32-strain-compare.py`, `results/detect/pertruth/`):
+- Markers: DBVPG6765#0 (16 nuclear contigs) mapped with minimap2 asm20 to CBS432#0, mismatches in primary records with mapq >= 5: 1,140,295 markers on 10,331,415 aligned bp (D'Angiolo: 1,059,399 markers on 11,210,867 bp with nucmer).
+- The base of each Alpechin haplotype at each marker, from DBVPG6765#0 mapped the same way to the haplotype: S. paradoxus 45,124 (CPG_1a) to 53,288 (AHL), S. cerevisiae 1,080,921 to 1,090,820, no base 3,107 to 6,119.
+- Runs, D'Angiolo's rule, along the haplotype: S. paradoxus markers joined across fewer than 10 S. cerevisiae markers, kept with at least 10 S. paradoxus markers, split where consecutive markers are more than 5 kb apart in the haplotype (unaligned sequence such as the rDNA array).
+- Result: 119 runs (581,212 bp in DBVPG6765#0 coordinates) in AHL#0, 115 (531,660 bp) in AIE#0, 123 (505,827 bp) in AVB#0, 111 (514,739 bp) in CPG_1a#0, `runs.tsv`.
+- D'Angiolo per-strain intervals: Extended Data Fig. 1a source data (MOESM7, FigS1a), 1,453 intervals in 17 strains and the living ancestor, `dangiolo2020_figS1a_perstrain.tsv`.
+
+Per-assembly truth against D'Angiolo (`strain_compare.tsv`):
+- Their homozygous S. paradoxus intervals with a run of ours: AHL 77 of 77, AIE 70 of 71, AVB 78 of 79, CPG 72 of 73. The three without a run: A050 (580 bp) in AVB and CPG, 8 S. paradoxus of 34 markers in both assemblies, and AIE chrXII 1,004,103-1,005,635 (1,532 bp), 16.5 kb from the contig end, where 169 of 2,751 A091 markers have no base in AIE#0.
+- Table 3 segment by haplotype (456 pairs) against the Fig. 1b carrier list (`segments.tsv`): 252 carrier and present, 198 non-carrier and absent, 6 disagree.
+  - Non-carrier but present, 2: A020 in AIE (300 S. paradoxus markers, run 511,020-517,224) and A040 in CPG_1a (1,281 markers). Both carrier lists name 15 strains for 16 carriers, and the per-strain data has AIE 511,021-514,571 and CPG 521,213-527,255 plus 527,854-534,528: the Fig. 1b list misses one name in each.
+  - Carrier but absent, 4: A050 in AVB and CPG_1a (8 of 34 markers, below 10), and A102 in AHL (16 of 1,188) and AVB (10 of 1,188, 384 markers without a base). The per-strain data gives A102 as heterozygous S. cerevisiae/S. paradoxus in AHL, AVB and CPG (AHL and AVB 736,323-737,789, CPG 736,323-749,217), and ScRAP assembled one haplotype per strain (AHL, AVB haploid, CPG_1a a spore), which here carries mostly the S. cerevisiae copy (CPG_1a 349 S. paradoxus markers).
+- Table 3 segments present by markers in at least one of our four assemblies: 94 of 114 (the 95 carried minus A050). The 20 others are the 19 absent segments of the section above and A050.
+- The 27 segments found although no name of ours is in the carrier column are 27 of the 28 "ALL" segments, and markers show each of the 28 present in all four haplotypes.
+
+Callers against the per-assembly truth (`score.tsv`, `strain_compare.log.txt`; the highest bp recall configuration, then w500 clade jaccard best identity:0.90 0.02 10 kb 1 kb):
+- Table 3 segments present by markers and found by a kept S. paradoxus call: AHL 62 of 66, AIE 50 of 57, AVB 61 of 67, CPG_1a 57 of 64, union 85 of 94 (highest bp recall), and AHL 62, AIE 50, AVB 58, CPG_1a 55, union 82 of 94 (w500).
+- Present but not found by the highest bp recall configuration: the 8 short segments A011, A035, A041, A071, A075, A085, A088, A113 (135 to 582 bp) and A111 (AHL, 107 of 290 markers).
+- bp recall of the runs inside Table 3 segments, per haplotype: 0.9547, 0.9676, 0.9488, 0.9654 (highest bp recall), 0.9652, 0.9687, 0.9401, 0.9574 (w500).
+- Call bp outside every run, four haplotypes: 803,300 bp (highest bp recall) and 443,000 bp (w500). Of these, within 5 kb of a run 496,400 and 231,700 bp (segment ends extended by the 1 kb windows and the 10 kb bridge), 5 to 20 kb from a run 206,200 and 184,400 bp, far from a run but within 30 kb of a contig end 26,200 and 22,900 bp, and far from a run in the interior 74,500 and 5,000 bp.
+- The interior calls far from any run, highest bp recall configuration: 10 calls, 78,000 bp, of which AHL#0 chrXII 453,000-508,000 (55,000 bp) and AVB#0 chrXII_chrVII 483,000-492,000 (9,000 bp) have no DBVPG6765#0 alignment (rDNA array), and 8 calls of 1 to 3 kb.
+
+Runs outside the D'Angiolo per-strain intervals (task 4, `strain_compare.tsv`, kind "run, dangiolo none"):
+- 148 runs over the four haplotypes, 176,342 bp, median 496 bp (59 to 12,188 bp): 98 under 1 kb, 30 of 1 to 2 kb, 12 of 2 to 5 kb, 8 of 5 kb or more.
+- 120 of 148 (164,688 bp) lie within 30 kb of a DBVPG6765#0 contig end, the subtelomeres D'Angiolo excluded, for example chrX 19,092-26,492 (7,400 bp, 546 S. paradoxus markers) in AHL#0 and AVB#0. The other 28 runs are 11,654 bp in total.
+- The highest bp recall configuration overlaps 28 of the 148 (22 of the 50 of 1 kb or more), w500 overlaps 21.

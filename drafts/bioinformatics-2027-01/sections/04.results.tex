@@ -6,7 +6,7 @@
 \includegraphics[width=\textwidth]{fig/fig1-overview.pdf}
 \caption{Overview of impg.
 Left, the three inputs: sequences (FASTA or AGC), pairwise alignments (PAF, 1ALN or TPA) and a syncmer graph (SYNG).
-Middle, the kernel: \texttt{impg query} projects an input region on sequence C onto B and D through direct alignments (hop) and onto A and E through transitive hops.
+Middle, the kernel: sequences A to E are aligned all-vs-all, and \texttt{impg query} projects an input region on sequence A onto B, C, D and E through direct alignments (first hop); transitive queries continue from C onto F and G and from D onto H and I (second hop), and from G onto J (third hop).
 Right, seven applications, each labelled with its pipeline of impg commands.}
 \label{fig:overview}
 \end{figure*}
@@ -65,7 +65,7 @@ For a single region, \texttt{impg query}, \texttt{impg graph} and \texttt{impg g
 Genotypes of reads simulated from left-out haplotypes matched the true haplotype in \pending{Y6}{fraction of regions} (Fig.~\ref{fig:genotype}a), and public reads gave \pending{Y6}{result} (Fig.~\ref{fig:genotype}b).
 \authornote{accessions of the public yeast reads}
 On the COSIGT benchmark, COSIGT reached 93.9\% (CMRG) and 96.7\% (SV regions) high-quality calls at 30X, and impg reached \pending{H6}{same fractions} (Fig.~\ref{fig:genotype}c)~\citep{Bolognini2026cosigt}.
-% src: drafts/bioinformatics-2026-11/supporting/plan-2026-11-22.md, Genotyping
+% src: drafts/bioinformatics-2027-01/supporting/plan-2026-11-22.md, Genotyping
 
 \subsection{What is conserved, what varies, and what moves between chromosomes?}
 \begin{figure*}[t]

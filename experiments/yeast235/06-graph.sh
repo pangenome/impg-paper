@@ -61,7 +61,8 @@ REFP=$(awk -F'\t' -v h="$REF_HAP#chrV" '$1 == "P" && index($2, h) == 1 {print $2
 timed "$T" graph.chrV.impg.gfa2vcf "$IMPG" gfa2vcf -g "$C/impg.gfa" -r "$REFP" -o "$C/impg.vcf" -t "$THREADS" > "$C/impg.gfa2vcf.log" 2>&1 \
   || { failed+=(chrV.gfa2vcf); log "chrV impg gfa2vcf failed: $(grep ERROR "$C/impg.gfa2vcf.log" | tail -1)"; rm -f "$C/impg.vcf"; }
 rm -rf "$C/pggb"
-timed "$T" graph.chrV.pggb env PATH="$TOOLS:$PATH" pggb -i "$C/chrV.fa.gz" -o "$C/pggb" -n "$NHAP" -t "$THREADS" -V "${REF_HAP%%#*}" -D "$C/pggb-tmp" > "$C/pggb.log" 2>&1
+# -p 75: the default -p 90 leaves S. kudriavzevii (about 80% identity to S. cerevisiae) unaligned
+timed "$T" graph.chrV.pggb env PATH="$TOOLS:$PATH" pggb -i "$C/chrV.fa.gz" -o "$C/pggb" -n "$NHAP" -p 75 -t "$THREADS" -V "${REF_HAP%%#*}" -D "$C/pggb-tmp" > "$C/pggb.log" 2>&1
 PGFA=$(ls "$C"/pggb/*.final.gfa); PVCF=$(ls "$C"/pggb/*.final.*.vcf)
 log "PGGB graph $PGFA, VCF $PVCF"
 for v in impg pggb; do

@@ -1,0 +1,12 @@
+[2026-12-11T22:07:14Z INFO  gfaffix] writing refined graph to /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/.tmpd9mSYE.gfa
+[2026-12-11T22:07:14Z INFO  gfaffix] transforming paths+walks
+[2026-12-11T22:07:14Z INFO  gfaffix] done
+[2026-12-11T22:07:14Z ERROR impg] fastga alignment failed: FastGA failed on /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/.tmpl0vEmk.fa vs /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/.tmpl0vEmk.fa: FastGA failed with code Some(1)
+    stdout: 
+    stderr: malloc(): unsorted double linked list corrupted
+    Aborted (core dumped)
+    
+    FastGA: Call to GIXmake failed
+    
++ rc=1
+AIS#2#chrXV	789728	794738

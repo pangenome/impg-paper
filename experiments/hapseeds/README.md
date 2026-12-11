@@ -1,0 +1,214 @@
+# hapseeds: should `--fastga-haplotype-seeds` become the impg default?
+
+The problem: FastGA drops every k-mer seed whose total frequency reaches the frequency threshold, and in yeast12 a k-mer present once in each of the 12 haplotypes reaches the impg threshold of 12, so FastGA aligns only 1.21 to 1.36 Mb of the 12.16 Mb of S288C nuclear chromosomes to each S. kudriavzevii haplotype.
+`--fastga-haplotype-seeds` passes FastGA `-H`, which counts seed frequency per target haplotype (threshold 10 per haplotype).
+The sweepga help warns that `-H` can align across chromosomes through repeat copies and recommends `--num-mappings 1:1`, while impg keeps many:many by default.
+
+We ran on lambda01 (2026-12-11, 14:10 to 15:53 MST) with impg a38babd (main, partition fixes #396 and #397), on yeast12 (7 S. cerevisiae, 2 S. paradoxus, 3 S. kudriavzevii haplotypes, 310 contigs, 142,905,323 bp), 4 configurations of the impg all-pairs FastGA alignment:
+
+| config | flags |
+|---|---|
+| default | none (as `yeast235/02-align.sh` made the paper PAF) |
+| mm11 | `--num-mappings 1:1` |
+| hapseeds | `--fastga-haplotype-seeds` |
+| hapseeds_mm11 | `--fastga-haplotype-seeds --num-mappings 1:1` |
+
+## Scripts (lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/)
+- `00-build.sh`: impg a38babd in a git worktree of the yeast235 clone.
+- `01-run.sh CONFIG` (driven by `run-all.sh`): `impg align` exactly as `yeast235/02-align.sh` plus the flags, `paf_stats.py`, `impg index`, `impg depth -b` on the 16 S288C nuclear chromosomes (direct, no `-x`) with `species_depth.py` (experiments/figures), `impg partition -w 100000 -d 20k -o gfa --separate-files --deterministic -t 32`, `impg lace --fill-gaps 2`, `gfa_check.py`, then `03-chrV.sh`.
+- `03-chrV.sh CONFIG`: chrV graphs as in experiments/graph-sharing: `impg graph` on chrV.fa with the same flags, and `impg graph -a` on the step 1 PAF cut to chrV, then `sharing_track.py` and `track_stats.py`.
+- `02-timing.sh`: 3 more `impg align` runs per configuration in rotated order, PAF md5 compared with the first run.
+- `04-stats.sh`, `summarize.py`: the tables below (`results/tables.md`), from `results/*/`.
+- Every step runs pinned to CPUs 96-127 (`numactl --physcpubind=96-127 --membind=1`) under `/usr/bin/time -v`.
+
+## Checks
+- The default PAF equals the paper PAF byte for byte (md5 bffd4bcf, 43,902 records), and the default chrV numbers equal experiments/graph-sharing (11.6% and 11.4% of S288C chrV bp shared by all 12, S288C chrV aligned to S. kudriavzevii 71,779 to 87,934 bp).
+- All 12 replicate PAFs of `02-timing.sh` equal the first run of their configuration (md5).
+- The host was shared: 1-minute load average 50 to 253 (256 CPUs) and the pinned CPUs 0.7% to 99.7% busy just before a step (columns in the cost tables), so wall times carry noise. CPU time and peak RSS vary less.
+
+## Result
+Haplotype seeds raise the S288C bp aligned to each S. kudriavzevii haplotype from 1,207,376-1,361,893 bp (default) to 10,377,888-10,523,019 bp, and the mean S. kudriavzevii haplotypes per S288C base (impg depth, of 3) from 0.31 to 2.57.
+Alone, they also add 82,879 off-chromosome records (1,894 by default, 84,773 with hapseeds) holding 113,333,340 aligned bp (8,868,533 by default), almost all shorter than 10 kb, and the fraction of S. cerevisiae to S. cerevisiae aligned bp on the same chromosome falls from 0.9871 to 0.9081.
+With `--num-mappings 1:1` the off-chromosome records drop to 624 (3,277,350 bp) and the same-chromosome fraction rises to 0.9953 (S. cerevisiae pairs) and 0.9994 (S. cerevisiae to S. kudriavzevii), while S. kudriavzevii coverage of S288C stays at 10,127,947-10,149,815 bp and depth at 2.50.
+Cost of the alignment: CPU 173 s (default) vs 1,549 s (hapseeds_mm11), peak RSS 1.21 vs 3.43 GB, wall 19 vs 123 s in the first run (medians of 3 replicates under load: 35 vs 128 s).
+
+Example of an off-chromosome alignment that only haplotype seeds make: S288C#0#chrVII:548,807-554,202 (inside GSC2, placed on S288C#0 at 548,516-554,204 by exact match of the SGD R64 gene ends) aligns to CR85#0#chrXII:763,766-769,146 (5,468 aligned bp, 4,388 matches, 80.2%), the S. kudriavzevii region that aligns to S288C FKS1 (S288C#0#chrXII:804,049-809,680), the paralog of GSC2.
+The same S288C region also aligns to its ortholog region CR85#0#chrVII:555,774-564,533 (8,927 aligned bp, 7,211 matches, 80.8%).
+hapseeds keeps both records, hapseeds_mm11 keeps only the chrVII one, default and mm11 have neither.
+
+The longest off-chromosome record, ABA#0#chrX:0-34,022 on chrXIV of 5 of the 6 other S. cerevisiae haplotypes (all but AIS#2) and of S. paradoxus CBS432#0 (for example S288C#0#chrXIV:743,860-777,615, 99.2% matches), is in all 4 configurations and the 1:1 filter keeps it: at most 26.4% of that ABA#0 region also aligns to chrX of the same partner (also_same_chrom1 0.000 to 0.264), so it looks like a rearrangement in ABA#0, not a repeat copy.
+
+## impg failure: partition -o gfa with hapseeds_mm11
+`impg partition -o gfa` exits 1 after 350 s on the hapseeds_mm11 PAF, in partition 304 (AIS#2#chrXV:789728-794738, 0-based, 5,010 bp: CCATCACCCC then 5,000 N).
+impg builds each partition graph by aligning its sequences with FastGA, and FastGA's GIXmake aborts on this sequence (`malloc(): unsorted double linked list corrupted`, `FastGA: Call to GIXmake failed`).
+The other 3 configurations put that region in a larger partition, so they pass.
+The bug is a memory error in GIXmake: under valgrind, FastGA on a FASTA holding only `>c` and `CCATCACCCC` gives an invalid write of size 4 in GIXmake `distribute`, 0 bytes after a 36-byte block, and 2 invalid reads of size 8 in `distribute` (FastGA `Get_GDB_Paths` also reads 1 to 3 bytes before a block in `strcmp`).
+On a 2,000 bp random sequence valgrind reports 0 GIXmake errors and 2 `Get_GDB_Paths` reads, and FastGA exits 0, so the GIXmake errors come with the 10 bp input.
+Whether glibc then aborts depends on the heap layout: in one directory `impg graph` on that FASTA failed 5 of 5 times, in 3 other directories it passed.
+Reproduction (lambda01, impg a38babd, files in repro-fastga/):
+```
+printf '>c\nCCATCACCCC\n' > c.fa
+valgrind --trace-children=yes -q FastGA -1:o.1aln -P. -T1 c.fa c.fa   # FastGA, GIXmake from impg's target/release on PATH
+impg graph --sequence-files c.fa -g c.gfa -t 4 --temp-dir $PWD     # exit 1 in repro-fastga/impg, 5 of 5 runs
+samtools faidx yeast12.fa 'AIS#2#chrXV:789729-794738' > p304.fa; impg graph --sequence-files p304.fa -g p304.gfa -t 1   # exit 1, also with -t 4 and -t 32
+```
+We did not fix it.
+
+## Tables
+
+### Cost of every step (pinned CPUs 96-127)
+
+| config | step | exit | wall s | CPU s (user+sys) | peak RSS GB | load avg 1 min | pinned CPUs busy % before |
+|---|---|---|---|---|---|---|---|
+| default | align | 0 | 18.7 | 172.7 | 1.21 | 49.54 | 12.1 |
+| default | index | 0 | 0.3 | 4.9 | 0.04 | 75.06 | 1.9 |
+| default | depth | 0 | 0.0 | 0.1 | 0.02 | 73.61 | 0.7 |
+| default | partition.gfa | 0 | 269.1 | 7502.4 | 14.70 | 73.61 | 3.6 |
+| default | lace | 0 | 35.1 | 47.9 | 0.98 | 251.55 | 97.1 |
+| default | check | 0 | 32.0 | 32.0 | 1.26 | 197.83 | 97.3 |
+| default | chrV.graph | 0 | 252.6 | 412.3 | 1.42 | 180.65 | 99.0 |
+| default | chrV.paf | 0 | 170.9 | 305.7 | 1.56 | 156.29 | 97.2 |
+| mm11 | align | 0 | 28.0 | 200.4 | 1.21 | 111.60 | 55.5 |
+| mm11 | index | 0 | 0.6 | 5.6 | 0.05 | 118.13 | 82.0 |
+| mm11 | depth | 0 | 0.0 | 0.0 | 0.02 | 118.13 | 66.1 |
+| mm11 | partition.gfa | 0 | 353.9 | 8756.6 | 14.47 | 116.59 | 60.1 |
+| mm11 | lace | 0 | 45.8 | 64.9 | 0.96 | 253.49 | 86.7 |
+| mm11 | check | 0 | 41.7 | 41.6 | 1.26 | 204.86 | 96.7 |
+| mm11 | chrV.graph | 0 | 256.9 | 421.5 | 1.38 | 210.75 | 91.7 |
+| mm11 | chrV.paf | 0 | 156.1 | 306.6 | 1.54 | 178.35 | 95.4 |
+| hapseeds | align | 0 | 114.3 | 1615.1 | 3.44 | 143.52 | 78.6 |
+| hapseeds | index | 0 | 1.5 | 17.2 | 0.10 | 137.87 | 96.1 |
+| hapseeds | depth | 0 | 0.4 | 0.4 | 0.09 | 140.76 | 93.5 |
+| hapseeds | partition.gfa | 0 | 422.7 | 8364.1 | 15.36 | 141.74 | 95.0 |
+| hapseeds | lace | 0 | 39.7 | 60.1 | 0.99 | 182.20 | 98.4 |
+| hapseeds | check | 0 | 30.5 | 30.5 | 1.22 | 178.14 | 95.7 |
+| hapseeds | chrV.graph | 0 | 264.8 | 475.1 | 1.26 | 159.16 | 91.6 |
+| hapseeds | chrV.paf | 0 | 318.5 | 500.3 | 1.35 | 152.56 | 55.6 |
+| hapseeds_mm11 | align | 0 | 123.4 | 1549.0 | 3.43 | 156.09 | 95.2 |
+| hapseeds_mm11 | index | 0 | 1.0 | 12.3 | 0.07 | 162.49 | 51.1 |
+| hapseeds_mm11 | depth | 0 | 0.1 | 0.1 | 0.04 | 156.28 | 53.2 |
+| hapseeds_mm11 | partition.gfa | 1 | 350.5 | 8529.6 | 11.35 | 156.28 | 50.7 |
+| hapseeds_mm11 | lace | not run |  |  |  |  |  |
+| hapseeds_mm11 | check | not run |  |  |  |  |  |
+| hapseeds_mm11 | chrV.graph | 0 | 301.0 | 497.0 | 1.38 | 120.67 | 97.3 |
+| hapseeds_mm11 | chrV.paf | 0 | 280.3 | 440.6 | 1.40 | 163.95 | 96.3 |
+
+### impg align, 3 replicates per configuration (median, min-max)
+
+| config | runs | exit | wall s | CPU s | peak RSS GB | load avg 1 min | pinned CPUs busy % before |
+|---|---|---|---|---|---|---|---|
+| default | 3 | 0,0,0 | 35.2 (33.9-50.9) | 226.8 (202.1-266.7) | 1.2 (1.2-1.2) | 191.6 (142.4-197.8) | 90.3 (21.9-92.8) |
+| mm11 | 3 | 0,0,0 | 44.0 (35.1-47.2) | 238.1 (208.8-272.6) | 1.2 (1.2-1.2) | 160.9 (153.2-202.8) | 88.6 (84.0-96.7) |
+| hapseeds | 3 | 0,0,0 | 134.5 (118.5-136.1) | 1540.9 (1467.2-1645.4) | 3.4 (3.4-3.4) | 175.2 (159.6-190.9) | 97.1 (11.0-98.7) |
+| hapseeds_mm11 | 3 | 0,0,0 | 127.7 (121.3-133.6) | 1502.4 (1375.1-1580.9) | 3.4 (3.4-3.4) | 178.0 (156.2-190.5) | 96.3 (80.9-99.7) |
+
+### The 4 configurations
+
+| config | align wall s / CPU s / peak RSS GB | PAF records | S288C bp covered by each S. kudriavzevii haplotype (min-max of 3) | fraction of aligned bp on the same chromosome cer-cer / cer-par / cer-kud | off-chromosome records >= 10 kb | depth on S288C: mean haplotypes per base cer / par / kud | partition: graphs, wall, peak RSS | lace: wall, peak RSS | laced paths equal to input | chrV % S288C bp shared by all 12: impg graph / graph from cut PAF |
+|---|---|---|---|---|---|---|---|---|---|---|
+| default | 19 / 173 / 1.21 | 43902 | 1,207,376-1,361,893 | 0.9871 / 0.9983 / 0.9954 | 293 | 6.52 / 1.76 / 0.31 | 452, 269 s, 14.7 GB | 35 s, 1.0 GB | 303 of 310 sequences (0 differ, 37,787 bp without path) | 11.6 / 11.4 |
+| mm11 | 28 / 200 / 1.21 | 39066 | 1,203,501-1,358,839 | 0.9957 / 0.9993 / 1.0000 | 121 | 6.48 / 1.76 / 0.31 | 503, 354 s, 14.5 GB | 46 s, 1.0 GB | 300 of 310 sequences (0 differ, 57,377 bp without path) | 11.6 / 11.1 |
+| hapseeds | 114 / 1615 / 3.44 | 233263 | 10,377,888-10,523,019 | 0.9081 / 0.9204 / 0.9534 | 351 | 6.79 / 1.89 / 2.57 | 278, 423 s, 15.4 GB | 40 s, 1.0 GB | 305 of 310 sequences (0 differ, 25,319 bp without path) | 28.0 / 28.4 |
+| hapseeds_mm11 | 123 / 1549 / 3.43 | 117994 | 10,127,947-10,149,815 | 0.9953 / 0.9981 / 0.9994 | 131 | 6.56 / 1.81 / 2.50 | failed (exit 1) after 350 s | not run | not run | 28.3 / 28.3 |
+
+### Aligned bp per species pair (both directions of each alignment counted)
+
+| config | species pair | haplotype pairs | records | aligned bp | aligned bp on the same chromosome | fraction |
+|---|---|---|---|---|---|---|
+| default | cer-cer | 21 | 11923 | 473,195,831 | 467,088,710 | 0.9871 |
+| default | cer-par | 14 | 13632 | 297,061,563 | 296,562,958 | 0.9983 |
+| default | cer-kud | 21 | 9543 | 62,687,384 | 62,397,243 | 0.9954 |
+| default | par-par | 1 | 1020 | 23,441,953 | 23,154,513 | 0.9877 |
+| default | par-kud | 6 | 4143 | 30,106,330 | 30,063,632 | 0.9986 |
+| default | kud-kud | 3 | 2014 | 71,648,767 | 70,006,239 | 0.9771 |
+| mm11 | cer-cer | 21 | 10031 | 460,234,957 | 458,269,272 | 0.9957 |
+| mm11 | cer-par | 14 | 13368 | 296,197,025 | 295,987,933 | 0.9993 |
+| mm11 | cer-kud | 21 | 9302 | 61,613,150 | 61,612,050 | 1.0000 |
+| mm11 | par-par | 1 | 795 | 22,897,105 | 22,897,105 | 1.0000 |
+| mm11 | par-kud | 6 | 4004 | 29,912,261 | 29,912,261 | 1.0000 |
+| mm11 | kud-kud | 3 | 1354 | 69,670,108 | 69,572,839 | 0.9986 |
+| hapseeds | cer-cer | 21 | 44062 | 541,533,062 | 491,741,570 | 0.9081 |
+| hapseeds | cer-par | 14 | 43540 | 340,505,584 | 313,412,042 | 0.9204 |
+| hapseeds | cer-kud | 21 | 95563 | 463,690,036 | 442,093,170 | 0.9534 |
+| hapseeds | par-par | 1 | 3730 | 25,645,619 | 23,732,119 | 0.9254 |
+| hapseeds | par-kud | 6 | 25169 | 134,840,982 | 127,874,990 | 0.9483 |
+| hapseeds | kud-kud | 3 | 8293 | 76,491,868 | 70,519,920 | 0.9219 |
+| hapseeds_mm11 | cer-cer | 21 | 12674 | 470,480,397 | 468,275,444 | 0.9953 |
+| hapseeds_mm11 | cer-par | 14 | 18016 | 308,345,699 | 307,754,537 | 0.9981 |
+| hapseeds_mm11 | cer-kud | 21 | 65038 | 430,255,437 | 429,986,166 | 0.9994 |
+| hapseeds_mm11 | par-par | 1 | 1179 | 23,196,065 | 23,193,027 | 0.9999 |
+| hapseeds_mm11 | par-kud | 6 | 16429 | 125,802,268 | 125,686,100 | 0.9991 |
+| hapseeds_mm11 | kud-kud | 3 | 1639 | 69,729,520 | 69,636,762 | 0.9987 |
+
+### Off-chromosome records between haplotypes, by aligned bp of the record (records / aligned bp)
+
+| record length | default | mm11 | hapseeds | hapseeds_mm11 |
+|---|---|---|---|---|
+| <1kb | 307 / 181,961 | 5 / 2,555 | 50,460 / 19,239,539 | 129 / 52,847 |
+| 1-5kb | 987 / 2,524,676 | 37 / 118,529 | 28,430 / 55,722,027 | 308 / 778,274 |
+| 5-10kb | 307 / 2,028,621 | 44 / 326,376 | 5,532 / 33,380,684 | 56 / 399,542 |
+| >=10kb | 293 / 4,133,275 | 121 / 1,825,686 | 351 / 4,991,090 | 131 / 2,046,687 |
+| total | 1,894 / 8,868,533 | 207 / 2,273,146 | 84,773 / 113,333,340 | 624 / 3,277,350 |
+
+### bp of each S. cerevisiae haplotype covered by alignments with each S. paradoxus and S. kudriavzevii haplotype (fraction of aligned bp on the same chromosome)
+
+| S. cerevisiae | partner | default | mm11 | hapseeds | hapseeds_mm11 |
+|---|---|---|---|---|---|
+| ABA#0 | CBS432#0 | 10,853,612 (0.9934) | 10,759,761 (0.9987) | 11,576,965 (0.8643) | 11,086,149 (0.9968) |
+| ABA#0 | YPS138#0 | 10,703,606 (0.9936) | 10,613,036 (0.9988) | 11,363,909 (0.9212) | 10,980,992 (0.9986) |
+| ABA#0 | CR85#0 | 1,188,632 (0.9961) | 1,175,737 (1.0000) | 10,477,902 (0.9503) | 10,124,191 (0.9987) |
+| ABA#0 | IFO1802#0 | 1,277,583 (1.0000) | 1,275,420 (1.0000) | 10,588,738 (0.9279) | 10,168,992 (0.9988) |
+| ABA#0 | ZP591#0 | 1,214,180 (0.9954) | 1,200,230 (1.0000) | 10,433,950 (0.9505) | 10,121,476 (0.9986) |
+| AIC#0 | CBS432#0 | 10,714,094 (0.9990) | 10,709,306 (0.9990) | 11,314,461 (0.9110) | 11,012,240 (0.9981) |
+| AIC#0 | YPS138#0 | 10,624,925 (0.9990) | 10,617,845 (0.9990) | 11,207,426 (0.9429) | 10,948,584 (0.9979) |
+| AIC#0 | CR85#0 | 1,205,721 (1.0000) | 1,205,721 (1.0000) | 10,284,951 (0.9672) | 10,089,736 (0.9990) |
+| AIC#0 | IFO1802#0 | 1,291,179 (1.0000) | 1,291,179 (1.0000) | 10,355,690 (0.9514) | 10,088,640 (0.9990) |
+| AIC#0 | ZP591#0 | 1,210,067 (1.0000) | 1,210,067 (1.0000) | 10,279,389 (0.9675) | 10,109,264 (0.9993) |
+| AIS#1 | CBS432#0 | 10,647,870 (0.9986) | 10,643,720 (0.9990) | 11,262,892 (0.9025) | 10,931,479 (0.9979) |
+| AIS#1 | YPS138#0 | 10,603,198 (0.9974) | 10,590,405 (0.9978) | 11,191,462 (0.9303) | 10,915,145 (0.9974) |
+| AIS#1 | CR85#0 | 1,686,288 (0.9908) | 1,643,562 (1.0000) | 10,553,012 (0.9505) | 10,045,999 (0.9992) |
+| AIS#1 | IFO1802#0 | 1,664,413 (0.9944) | 1,648,188 (1.0000) | 10,661,442 (0.9339) | 10,106,376 (0.9990) |
+| AIS#1 | ZP591#0 | 1,669,544 (0.9853) | 1,637,029 (1.0000) | 10,532,857 (0.9556) | 10,078,953 (0.9993) |
+| AIS#2 | CBS432#0 | 9,303,604 (1.0000) | 9,295,792 (1.0000) | 10,545,791 (0.9034) | 10,305,675 (0.9982) |
+| AIS#2 | YPS138#0 | 9,131,081 (0.9999) | 9,129,349 (1.0000) | 10,480,711 (0.9363) | 10,255,863 (0.9985) |
+| AIS#2 | CR85#0 | 2,453,217 (0.9843) | 2,419,584 (1.0000) | 10,292,225 (0.9451) | 9,764,663 (1.0000) |
+| AIS#2 | IFO1802#0 | 2,617,660 (0.9928) | 2,503,449 (1.0000) | 10,382,269 (0.9258) | 9,807,907 (1.0000) |
+| AIS#2 | ZP591#0 | 2,451,156 (0.9899) | 2,428,420 (1.0000) | 10,284,947 (0.9480) | 9,779,040 (0.9999) |
+| CIH#1 | CBS432#0 | 10,764,335 (0.9981) | 10,721,862 (0.9990) | 11,334,293 (0.9299) | 11,031,090 (0.9988) |
+| CIH#1 | YPS138#0 | 10,613,205 (0.9991) | 10,583,797 (0.9991) | 11,087,053 (0.9568) | 10,889,687 (0.9985) |
+| CIH#1 | CR85#0 | 1,198,413 (1.0000) | 1,195,360 (1.0000) | 10,276,127 (0.9655) | 10,077,399 (0.9995) |
+| CIH#1 | IFO1802#0 | 1,246,247 (1.0000) | 1,244,084 (1.0000) | 10,345,883 (0.9531) | 10,082,982 (0.9996) |
+| CIH#1 | ZP591#0 | 1,212,029 (1.0000) | 1,209,866 (1.0000) | 10,278,065 (0.9657) | 10,087,507 (0.9994) |
+| CIH#2 | CBS432#0 | 10,579,481 (0.9992) | 10,564,073 (1.0000) | 11,056,700 (0.9558) | 10,891,818 (0.9977) |
+| CIH#2 | YPS138#0 | 10,452,762 (1.0000) | 10,443,907 (1.0000) | 10,896,691 (0.9653) | 10,782,314 (0.9973) |
+| CIH#2 | CR85#0 | 1,157,215 (1.0000) | 1,153,537 (1.0000) | 10,089,442 (0.9721) | 9,929,400 (0.9996) |
+| CIH#2 | IFO1802#0 | 1,177,968 (1.0000) | 1,175,588 (1.0000) | 10,124,767 (0.9659) | 9,953,084 (0.9994) |
+| CIH#2 | ZP591#0 | 1,159,535 (1.0000) | 1,156,747 (1.0000) | 10,113,971 (0.9720) | 9,969,433 (0.9995) |
+| S288C#0 | CBS432#0 | 10,837,351 (0.9999) | 10,810,429 (1.0000) | 11,668,130 (0.8529) | 11,130,525 (0.9980) |
+| S288C#0 | YPS138#0 | 10,689,902 (1.0000) | 10,671,055 (1.0000) | 11,394,947 (0.9345) | 11,073,088 (0.9993) |
+| S288C#0 | CR85#0 | 1,253,816 (1.0000) | 1,250,831 (1.0000) | 10,433,503 (0.9615) | 10,149,815 (0.9998) |
+| S288C#0 | IFO1802#0 | 1,361,893 (1.0000) | 1,358,839 (1.0000) | 10,523,019 (0.9398) | 10,138,505 (0.9996) |
+| S288C#0 | ZP591#0 | 1,207,376 (0.9995) | 1,203,501 (0.9995) | 10,377,888 (0.9609) | 10,127,947 (0.9998) |
+
+### % of each S288C chromosome covered by alignments with CR85#0 / IFO1802#0 / ZP591#0
+
+| chrom | bp | default | mm11 | hapseeds | hapseeds_mm11 |
+|---|---|---|---|---|---|
+| chrI | 219,929 | 16.4 / 11.6 / 16.4 | 16.4 / 11.6 / 16.4 | 67.0 / 67.0 / 67.1 | 64.2 / 65.0 / 64.5 |
+| chrII | 813,597 | 15.4 / 16.0 / 15.6 | 15.4 / 16.0 / 15.6 | 88.6 / 90.5 / 90.1 | 86.8 / 87.4 / 88.1 |
+| chrIII | 341,580 | 10.7 / 9.7 / 10.7 | 10.7 / 9.7 / 10.7 | 75.4 / 76.5 / 74.1 | 70.5 / 70.5 / 69.2 |
+| chrIV | 1,566,853 | 5.8 / 7.0 / 6.5 | 5.8 / 7.0 / 6.5 | 86.0 / 87.0 / 86.2 | 83.2 / 83.1 / 83.4 |
+| chrV | 583,092 | 10.9 / 12.2 / 10.9 | 10.9 / 12.2 / 10.9 | 81.0 / 84.5 / 81.2 | 78.7 / 79.4 / 79.0 |
+| chrVI | 271,539 | 2.8 / 2.8 / 2.8 | 2.8 / 2.8 / 2.8 | 71.7 / 77.1 / 72.7 | 68.9 / 72.3 / 71.1 |
+| chrVII | 1,091,538 | 9.8 / 11.7 / 10.0 | 9.8 / 11.7 / 10.0 | 86.5 / 87.7 / 86.9 | 84.7 / 85.8 / 85.5 |
+| chrVIII | 581,049 | 8.0 / 9.5 / 8.3 | 8.0 / 9.5 / 8.3 | 84.3 / 85.0 / 82.6 | 78.5 / 78.9 / 78.2 |
+| chrIX | 440,036 | 14.9 / 11.4 / 9.3 | 14.9 / 11.4 / 9.3 | 84.5 / 85.4 / 83.5 | 79.8 / 80.7 / 80.4 |
+| chrX | 751,611 | 8.6 / 10.0 / 8.6 | 8.6 / 10.0 / 8.6 | 86.2 / 86.4 / 86.6 | 83.8 / 83.1 / 84.2 |
+| chrXI | 666,862 | 5.4 / 6.9 / 5.4 | 5.4 / 6.9 / 5.4 | 87.2 / 88.6 / 88.5 | 86.7 / 88.0 / 88.0 |
+| chrXII | 1,075,542 | 11.7 / 14.3 / 11.8 | 11.7 / 14.3 / 11.8 | 84.9 / 85.6 / 84.1 | 83.2 / 82.7 / 83.0 |
+| chrXIII | 930,506 | 13.4 / 14.2 / 11.9 | 13.4 / 14.2 / 11.9 | 88.9 / 90.2 / 88.2 | 86.6 / 87.3 / 86.3 |
+| chrXIV | 777,615 | 11.1 / 11.2 / 10.8 | 10.7 / 10.8 / 10.3 | 90.0 / 89.9 / 90.1 | 88.5 / 88.9 / 88.7 |
+| chrXV | 1,091,343 | 10.7 / 15.1 / 12.0 | 10.7 / 15.1 / 12.0 | 85.4 / 86.3 / 85.7 | 84.1 / 84.7 / 84.6 |
+| chrXVI | 954,457 | 8.8 / 9.6 / 8.8 | 8.8 / 9.6 / 8.8 | 85.9 / 88.6 / 86.3 | 84.0 / 84.1 / 84.1 |
+| chrMT | 85,793 | 44.3 / 0.0 / 0.0 | 44.3 / 0.0 / 0.0 | 77.1 / 0.0 / 0.0 | 72.6 / 0.0 / 0.0 |
+

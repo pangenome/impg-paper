@@ -98,3 +98,82 @@ Results, tables in `results/ctl/`, logs in `logs/ctl/`:
 - Non-Alpechin queries: S288C#0 has 5 S. paradoxus and 1 S. kudriavzevii calls (27,000 bp, 3 on chrMT) at 2 kb and 0 at 10 kb. DBVPG6765#0 has 1 call at 10 kb, on chrMT. CPI_1c#0 (Mexican agave, 1.95% S. paradoxus in Tellini 2024) has 8 calls, 159,000 bp, at 10 kb.
 - End calls (`results/ctl/endcalls/summary.tsv`): CIH#1#chrVI_1:4000-14000 is 0.9987 identical to CIC#1 over 10,000 bp (61 S. cerevisiae haplotypes hit) and at most 0.8901 to S. paradoxus over 4,004 bp. ABA#0#chrXIII:910000-925000 is 0.9992 to ACH#0 over 14,993 bp and at most 0.8534 to S. paradoxus over 4,799 bp. Both have 0 bp of X or Y' elements. ABA#0#chrVII:0-12000 is 11,567 of 12,000 bp Y' element.
 - rDNA (`results/ctl/rdna/`): AIS#1 chrXII has 256,713 bp aligned to the unit (28 unit lengths) and AIS#2 chrXII 305,035 bp (33 unit lengths), while each S. kudriavzevii assembly has a collapsed array of 10,578 to 28,762 bp. In AIS#2 chrXII 505-592 kb, 27 windows in 9 units (the intergenic spacer, which does not align to the R64 spacer) have IFO1802#0 as best target (Jaccard 0.930-0.986) over the best S. cerevisiae target (0.641-0.839, AIS#1 in 26), but the 6 kb of 35S rRNA between spacers is ambiguous, so the caller makes 3 kb S. kudriavzevii segments 9 kb apart that the 5 kb bridge cannot join, and drops them below 10 kb. In AIS#2 690-782 kb, 9 to 10 more units with the same spacer type have AIS#1 as best target in 90 of 92 windows (Jaccard >= 0.990), so the caller calls them S. cerevisiae.
+
+## Optimizing the caller (lambda01, 2026-12-11)
+
+Question: which impg untangle options and caller rules find the known Alpechin segments, including those shared by several Alpechin strains, keep the AIS S. kudriavzevii regions, and make no false end calls?
+Example: D'Angiolo segment A002 (14,472 bp) in AHL#0 chrI 83,000-84,000: the rank-1 target is AIE#0 (Jaccard 1.000), the best S. paradoxus is CBS432#0 at rank 4 (0.998), the best S. cerevisiae outside Alpechin is CPI_1c#0 (0.727), so the default caller calls the window S. cerevisiae.
+
+Split, written before the first run:
+- Tuned: AHL#0 and AIE#0 in panel ctl (the 21 haplotypes of `ctl.haplotypes.txt`).
+- Holdout, never used to choose: AVB#0 and CPG_1a#0 (panel ctl), AIS (#2 chrVI and chrVII, #1 chrIV, `ais_expected.tsv`) in panel ais (ctl + AIS#1 + AIS#2), the end calls of `endcalls.tsv` in panel end (ctl + CIH#1 + ABA#0), and yeast12 as is (panel y12).
+
+The number we tune and the command that prints it: `21-opt-summary.py GRID_DIR OUT_DIR` prints tune_found, the D'Angiolo segments (of 114) found in AHL#0 or AIE#0, for the best configuration among those with at most 40,000 bp of interior false calls in AHL#0 + AIE#0.
+
+Score columns (`17-opt-grid.py`, bp of kept segment spans):
+- found: a kept S. paradoxus segment overlaps the projection of the D'Angiolo segment on the haplotype, counted once per set (tune: AHL#0 or AIE#0, hold: AVB#0 or CPG_1a#0), also by size bin (<2, 2-5, 5-10, >=10 kb) and by terminal or interstitial position.
+- bp_recall: per segment the larger overlap of the two haplotypes, summed, over the larger projection, summed.
+- false_int_bp and false_end_bp: kept bp that is not S. paradoxus inside a projection, more than 30 kb from a contig end or within 30 kb.
+- AIS_recall: S. kudriavzevii bp inside `ais_expected.tsv` over its 1,414,547 bp. AIS_false: every other kept bp of AIS.
+- endcall_bp: kept bp overlapping the three end calls. other_int and other_end: kept bp elsewhere on those queries.
+
+Scripts:
+- `14-clades.py`: `clades.tsv`, ScRAP Supp. Table 2 clade per strain (Alpechin: AHL AIE AVB CPG_1a, Wine European 2: AIS AIC, NA for ABA, S288C and the outgroups).
+- `experiments/yeast235/introgression_call.py`: new options `--metric jaccard|identity`, `--sc-ref best|median|kN`, `--min-donor jaccard:X|identity:X`, `--exclude-clade TSV`. Defaults give the old output (14 of 14 segment files identical on the ctl run), and `--exclude-clade` gives the same segments as untangle with the other Alpechin strains removed by `-R` (7 of 7 files identical).
+- `15-opt-panels.sh`: panels ais and end (FastGA all pairs, 54 s and 52 s, 1.97 GB).
+- `16-opt-untangle.sh` with `untangle_configs.tsv`: 20 untangle configurations, about 1 s and 25 MB per query.
+- `17-opt-grid.py`: every caller configuration (mode all|clade, metric jaccard|identity, sc-ref best|median|k2|k5|k10, min-donor none|jaccard or identity 0.90, 0.95, 0.98, margin 0.02|0.05|0.1|0.2, bridge 0|2|5|10 kb, minimum 1|2|3|5|10 kb: 11,200) on one panel and one untangle configuration, with numpy.
+- `18-opt-verify.sh`: 40 configurations on 4 panel and untangle pairs, kept segments of `17-opt-grid.py` and of `introgression_call.py` identical in 40 of 40.
+- `19-opt-grid-run.sh`, `21-opt-summary.py`: 80 grid files, 224,000 configurations, `results/opt/allpairs/` (grid.tsv.gz, pareto.tune.tsv, pareto.hold.tsv, one_knob.tsv).
+- `20-opt-targeted.sh`: targeted alignments and their grid, `results/opt/targeted/`.
+- `22-opt-distributions.py`: donor similarity per window group, `results/opt/distributions.tsv`.
+
+Measured before choosing (`results/opt/distributions.tsv`, 1 kb windows with a donor rank-1 target):
+- Inside the AHL#0 and AIE#0 projections (991 windows, same clade excluded): rank-1 identity median 0.998, 5th percentile 0.930.
+- The yeast12 end calls (21 windows): rank-1 identity median 0.843, 95th percentile 0.914. Example: CIH#1 chrVI_1 6,000-7,000 has one row, CBS432#0 at Jaccard 0.766 and identity 0.852, and no S. cerevisiae row, so the margin is 0.766.
+- AIS (1,391 windows): rank-1 identity median 0.998, 5th percentile 0.973.
+
+One knob at a time from the default (w1k, all, jaccard, best, none, margin 0.1, bridge 5 kb, minimum 10 kb), from `results/opt/allpairs/one_knob.tsv`:
+
+| change | tune found | tune bp recall | tune false int bp | hold found | AIS recall (ais) | end calls bp (end, y12) |
+|---|---|---|---|---|---|---|
+| default | 6 | 0.094 | 17,041 | 1 | 0.9947 | 10,000, 10,000 |
+| mode clade | 26 | 0.408 | 49,628 | 23 | 0.9974 | 10,000, 10,000 |
+| sc-ref median | 6 | 0.095 | 27,041 | 1 | 0.9954 | 10,000, 10,000 |
+| min-donor identity 0.90 | 6 | 0.094 | 17,041 | 1 | 0.9897 | 0, 0 |
+| min-donor identity 0.95 | 6 | 0.094 | 17,041 | 1 | 0.9883 | 0, 0 |
+| minimum 2 kb | 17 | 0.150 | 17,041 | 12 | 0.9947 | 21,000, 21,000 |
+| margin 0.2 | 5 | 0.066 | 15,041 | 0 | 0.9940 | 25,000, 25,000 |
+| bridge 0 | 6 | 0.094 | 15,041 | 1 | 0.9374 | 0, 0 |
+| metric identity | 6 | 0.088 | 15,041 | 0 | 0.9862 | 10,000, 10,000 |
+| untangle -w 250 | 6 | 0.096 | 16,791 | 1 | 0.9388 | 0, 0 |
+| untangle -w 2k | 7 | 0.100 | 15,041 | 1 | 0.9935 | 10,000, 10,000 |
+| untangle -w 5k | 7 | 0.099 | 19,924 | 2 | 0.9862 | 9,000, 24,000 |
+| untangle -w auto -m 1k | 3 | 0.043 | 17,400 | 2 | 0.9903 | 0, 0 |
+| untangle --min-result-identity 0.90 | 6 | 0.094 | 17,041 | 1 | 0.9918 | 0, 0 |
+| untangle -l 1000 | 6 | 0.092 | 17,041 | 1 | 0.9727 | 0, 0 |
+| untangle --unidirectional | 6 | 0.094 | 17,041 | 1 | 0.9947 | 10,000, 10,000 |
+| untangle -s 1.5 or 2 (query also a target) | 6 | 0.094 | 17,041 | 1 | 0.9947 | 10,000, 10,000 |
+
+Attempt log (target: tune found with tune false int <= 40,000 bp; holdout: hold found, AIS recall in panel ais, end calls in panels end and y12):
+
+| attempt | tune found, false int bp | hold found, false int bp | AIS recall | end calls bp | kept or dropped |
+|---|---|---|---|---|---|
+| default | 6, 17,041 | 1, 0 | 0.9947 | 10,000, 10,000 | baseline |
+| clade exclusion (A002 window: CBS432#0 becomes rank 1, margin 0.27) | 26, 49,628 | 23, 23,460 | 0.9974 | 10,000, 10,000 | kept, over the cap alone |
+| clade + min-donor identity 0.95 + minimum 2 kb | 59, 56,006 | 56, 32,131 | 0.9897 | 0, 0 | kept as the recommended rule, over the cap |
+| best under the cap: untangle --unidirectional, clade, min-donor identity 0.90, margin 0.2, bridge 0, minimum 1 kb | 58, 39,881 | 50, 19,675 | 0.9472 | 4,000, 3,000 | the tuned number; dropped: bp recall 0.298 and 0.211, AIS and end calls worse |
+| without clade labels: all, sc-ref median, min-donor jaccard 0.90, margin 0.02, bridge 0, minimum 1 kb, -l 1000 | 33, 23,041 | 25, 3,362 | 0.8886 | 0, 0 | kept as the label-free option |
+| targeted FastGA, same rule as the recommended one | 59, 56,006 | 56, 30,131 | 0.9904 | 0 | dropped: equal to all pairs |
+| targeted wfmash -p 70, same rule | 59, 58,006 | 56, 31,439 | 0.9883 | 0 | dropped: 0.556 vs 0.548 tune bp recall for 2,000 more false bp |
+| targeted minimap2 asm20, same rule | 30, 47,806 | 23, 21,726 | 0.9848 | 0 | dropped |
+
+Targeted alignments (`results/opt/times.tsv`; pieces = known regions +-20 kb: 270 pieces, 16,996,713 bp for the Alpechin set; 3 pieces, 1,454,547 bp for AIS; 3 pieces, 110,841 bp for the end calls):
+- Alpechin pieces: FastGA 18 s, 0.78 GB; FastGA -f50 -c50 -i.6 18 s, 0.79 GB; wfmash 2 min 19 s, 7.9 GB; minimap2 30 s, 15.4 GB. All pairs FastGA of the whole ctl panel: 71 s, 1.70 GB.
+- With the recommended rule and scoring only windows inside the pieces, all pairs finds 59 and 56 segments, targeted FastGA 59 and 56, wfmash 59 and 56, minimap2 30 and 23 (`results/opt/targeted/grid.tsv.gz`).
+
+impg findings (impg d98a430, not changed):
+- `untangle -l` applies to the records after they are cut to the segment, so `-l` at or above the window size drops every record: with `-w 1k -l 5000` the log reports "217496 shorter than --min-output-length ... 0 kept" (`results/opt/issues/untangle.l5000.AHL-0.log`).
+- `untangle --unidirectional` refuses a bidirectional index ("Rebuild it with --force-reindex"), so it needs its own index (`results/opt/issues/untangle.unidirectional.AHL-0.log`).
+- The BEDPE prints Jaccard with 6 decimals while ranks use the unrounded value, so two rows can print the same score in either order (2 windows of ABA#0 with `-w 2k` in yeast12); the caller now takes the BEDPE rank 1 when it is not excluded.
+- The bundled FastGA calls FAtoGDB, GIXmake and ALNtoPAF through PATH: with the guix profile first in PATH it ran another FAtoGDB, which crashed with a segmentation fault ("Call to FAtoGDB failed"). `20-opt-targeted.sh` puts the impg release directory first.

@@ -1,0 +1,21 @@
+name	self	args
+w1k	0	-w 1k
+w250	0	-w 250
+w500	0	-w 500
+w2k	0	-w 2k
+w5k	0	-w 5k
+auto_m0	0	-w auto
+auto_m500	0	-w auto -m 500
+auto_m1k	0	-w auto -m 1k
+auto_m2k	0	-w auto -m 2k
+auto_m5k	0	-w auto -m 5k
+w1k_id80	0	-w 1k --min-result-identity 0.80
+w1k_id90	0	-w 1k --min-result-identity 0.90
+w1k_id95	0	-w 1k --min-result-identity 0.95
+w1k_l1k	0	-w 1k -l 1000
+w1k_l500	0	-w 1k -l 500
+w1k_uni	0	-w 1k --unidirectional
+w1k_j05	0	-w 1k -j 0.5
+w1k_self	1	-w 1k
+w1k_self_s1.5	1	-w 1k -s 1.5
+w1k_self_s2	1	-w 1k -s 2

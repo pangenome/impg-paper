@@ -5,17 +5,27 @@ and its score beats the best S. cerevisiae target score by at least MARGIN (0 wh
 A window is called S. cerevisiae when the best S. cerevisiae score beats the best non-cerevisiae score by at least MARGIN.
 Consecutive X windows on one query contig form a segment, bridging ambiguous or unaligned windows up to BRIDGE bp, never a window called
 S. cerevisiae or another species. Segments of at least MINLEN bp are kept.
-Usage: introgression_call.py UNTANGLE_DIR OUT_DIR MARGIN BRIDGE MINLEN SPECIES_TSV FAI LABEL[,LABEL...]
+Usage: introgression_call.py UNTANGLE_DIR OUT_DIR MARGIN BRIDGE MINLEN SPECIES_TSV FAI LABEL[,LABEL...] [options]
+Options (defaults give the rule above):
+  --metric jaccard|identity  score compared with MARGIN: Jaccard (column 7), or the identity (column 11) of the best-Jaccard interval
+                             of each target haplotype; the rank-1 target is always the best Jaccard
+  --sc-ref best|median|kN    S. cerevisiae reference score in the donor test: the best S. cerevisiae haplotype, the median over every
+                             S. cerevisiae target haplotype, or the N-th best (haplotypes without an interval in the window score 0)
+  --min-donor jaccard:X|identity:X   a donor window also needs its rank-1 interval to reach X in that metric
+  --exclude-clade TSV        (haplotype or strain, clade) lines: ignore target rows of the query strain's other haplotypes and of
+                             strains of the same clade (NA: strain only), and re-rank the remaining rows as impg untangle does
+The S. cerevisiae call that ends a segment always uses the best S. cerevisiae score.
 UNTANGLE_DIR/LABEL/QUERY.bedpe (QUERY = SAMPLE-HAP) for every S. cerevisiae haplotype of SPECIES_TSV (haplotype, species);
 every other species is a donor. FAI gives the contig lengths. Copied from experiments/introgression/04-call.py (yeast11)
 and generalized to any set of haplotypes, species and alignment sets (yeast235, 2026-12-10)."""
-import collections, os, sys, time
+import argparse, collections, os, statistics, sys, time
 
 # ScRAP (O'Donnell 2023) Fig. 4e, read from the image: S. kudriavzevii on AIS HP2 chrVI (whole) and chrVII (right of the breakpoint
 # drawn in the window S288C chrVII 22,320-27,840), and on the other AIS haplotype at chrIV left of the breakpoint drawn in S288C chrIV 42,483-47,987.
 # Breakpoints at the red/blue colour change, 627-628 pixels per window: chrVII 24,056, chrIV 44,295 (about 9 bp per pixel).
 EXPECTED = [("AIS#2#chrVI", None, None), ("AIS#2#chrVII", ("S288C#0#chrVII", 24056), None), ("AIS#1#chrIV", None, ("S288C#0#chrIV", 44295))]
 SPECIES, QUERIES, DONORS = {}, [], []  # haplotype -> species code; S. cerevisiae haplotypes; donor species codes
+OPT = None  # parsed options
 
 
 def code(sp):
@@ -39,36 +49,65 @@ def species(name):
     return SPECIES[h]
 
 
-def read_windows(path):
-    """Per window: best score per species, the rank-1 target, and every S288C#0 interval (to place breakpoints in S288C coordinates)."""
+def read_windows(path, query, excluded=frozenset(), sc_targets=()):
+    """Per window: best score per species, the rank-1 target, and every S288C#0 interval (to place breakpoints in S288C coordinates).
+    The rank-1 target is the BEDPE rank-1 row; when that row is on an excluded haplotype, the rank-1 target is recomputed from the rows
+    left (score as printed, then target name, start, end, strand, as impg untangle ranks; impg ranks by the unrounded score, so two
+    scores equal in print can be ordered differently). Rows on the query haplotype itself (present when the query was also a target, for self.cov) are
+    skipped too. sc_targets: S. cerevisiae target haplotypes, for --sc-ref median and kN."""
     win = collections.OrderedDict()
-    rows = 0
+    rows = skipped = 0
     for line in open(path):
         if line.startswith("#"):
             continue
         f = line.rstrip("\n").split("\t")
         rows += 1
+        h = hap(f[3])
+        if h in excluded or h == query:
+            skipped += 1
+            continue
         k = (f[0], int(f[1]), int(f[2]))
-        w = win.setdefault(k, dict({"Sc": 0.0, "best": None, "s288c": []}, **{d: 0.0 for d in DONORS}))
-        s, sc = species(f[3]), float(f[6])
-        w[s] = max(w[s], sc)
+        w = win.setdefault(k, {"cand": None, "r1row": None, "s288c": [], "hap": {}, "rank1": 0})
+        jac, idn = float(f[6]), float(f[10])
+        key = (-jac, f[3], int(f[4]), int(f[5]), f[7])
+        if w["cand"] is None or key < w["cand"][0]:
+            w["cand"] = (key, (f[3], int(f[4]), int(f[5]), jac, idn), f[9])
+        if h not in w["hap"] or jac > w["hap"][h][0]:
+            w["hap"][h] = (jac, idn)
+        w["rank1"] += f[9] == "1"
         if f[9] == "1":
-            if w["best"] is not None:
-                raise SystemExit("two rank-1 rows for %s in %s" % (k, path))
-            w["best"] = (f[3], int(f[4]), int(f[5]), sc)
+            w["r1row"] = (f[3], int(f[4]), int(f[5]), jac, idn)
         if f[3].startswith("S288C#0#"):
-            w["s288c"].append((f[3], int(f[4]), int(f[5]), sc))
+            w["s288c"].append((f[3], int(f[4]), int(f[5]), jac))
+    m = 0 if OPT.metric == "jaccard" else 1
     for k, w in win.items():
-        if w["best"] is None:
-            raise SystemExit("no rank-1 row for %s in %s" % (k, path))
-    return win, rows
+        _, b, rank = w.pop("cand")
+        if w["rank1"] > 1 or (not skipped and w["rank1"] != 1):
+            raise SystemExit("%d rank-1 rows for %s in %s" % (w["rank1"], k, path))
+        if w["r1row"] is not None:
+            if w["r1row"][3] != b[3]:
+                raise SystemExit("rank-1 row %s scores %g, below %s at %g, for %s in %s" % (w["r1row"][0], w["r1row"][3], b[0], b[3], k, path))
+            b = w["r1row"]
+        w["best"] = (b[0], b[1], b[2], b[3 + m])
+        w["best_jaccard"], w["best_identity"] = b[3], b[4]
+        for s in ["Sc"] + DONORS:
+            w[s] = max([v[m] for h, v in w["hap"].items() if SPECIES[h] == s], default=0.0)
+        if OPT.sc_ref == "best":
+            w["Sc_ref"] = w["Sc"]
+        else:
+            v = sorted([w["hap"][h][m] if h in w["hap"] else 0.0 for h in sc_targets], reverse=True)
+            w["Sc_ref"] = statistics.median(v) if OPT.sc_ref == "median" else (v[int(OPT.sc_ref[1:]) - 1] if len(v) >= int(OPT.sc_ref[1:]) else 0.0)
+        del w["hap"], w["rank1"], w["r1row"]
+    return win, rows, skipped
 
 
 def classify(w, margin):
     b = w["best"][0]
     s = species(b)
     other = max(w[d] for d in DONORS)
-    if s != "Sc" and w["best"][3] - w["Sc"] >= margin:
+    if s != "Sc" and w["best"][3] - w["Sc_ref"] >= margin:
+        if OPT.min_donor and w["best_" + OPT.min_donor[0]] < OPT.min_donor[1]:
+            return "amb"
         return s
     if w["Sc"] - other >= margin:
         return "Sc"
@@ -109,7 +148,7 @@ def segments(win, margin, bridge):
         s["best_target"], s["best_target_bp"] = bp.most_common(1)[0]
         s["called_bp"] = sum(en - st for st, en, w in s["wins"])
         s["mean_best"] = sum(w["best"][3] for _, _, w in s["wins"]) / len(s["wins"])
-        s["mean_sc"] = sum(w["Sc"] for _, _, w in s["wins"]) / len(s["wins"])
+        s["mean_sc"] = sum(w["Sc_ref"] for _, _, w in s["wins"]) / len(s["wins"])
     return segs, cls
 
 
@@ -146,8 +185,24 @@ def overlap(a, b):
 
 
 def main():
-    udir, odir, margin, bridge, minlen = sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
-    species_tsv, fai, labels = sys.argv[6], sys.argv[7], sys.argv[8].split(",")
+    global OPT
+    ap = argparse.ArgumentParser(usage=__doc__.split("Usage: ")[1].split("\n")[0])
+    for a in ("udir", "odir", "margin", "bridge", "minlen", "species_tsv", "fai", "labels"):
+        ap.add_argument(a)
+    ap.add_argument("--metric", choices=("jaccard", "identity"), default="jaccard")
+    ap.add_argument("--sc-ref", default="best")
+    ap.add_argument("--min-donor", default=None)
+    ap.add_argument("--exclude-clade", default=None)
+    OPT = ap.parse_args()
+    if OPT.sc_ref not in ("best", "median") and not (OPT.sc_ref[0] == "k" and OPT.sc_ref[1:].isdigit() and int(OPT.sc_ref[1:]) >= 1):
+        raise SystemExit("--sc-ref must be best, median or kN with N >= 1, not %s" % OPT.sc_ref)
+    if OPT.min_donor:
+        mt, _, x = OPT.min_donor.partition(":")
+        if mt not in ("jaccard", "identity") or not x:
+            raise SystemExit("--min-donor must be jaccard:X or identity:X, not %s" % OPT.min_donor)
+        OPT.min_donor = (mt, float(x))
+    udir, odir, margin, bridge, minlen = OPT.udir, OPT.odir, float(OPT.margin), int(OPT.bridge), int(OPT.minlen)
+    species_tsv, fai, labels = OPT.species_tsv, OPT.fai, OPT.labels.split(",")
     for line in open(species_tsv):
         h, sp = line.rstrip("\n").split("\t")
         SPECIES[h] = code(sp)
@@ -159,12 +214,30 @@ def main():
         raise SystemExit("species codes collide: %s" % sorted(set(SPECIES.values())))
     os.makedirs(odir, exist_ok=True)
     log("haplotypes %d, S. cerevisiae queries %d, donor species %s, alignment sets %s" % (len(SPECIES), len(QUERIES), DONORS, labels))
-    log("start: untangle dir %s, out %s, margin %g, bridge %d bp, minimum segment %d bp" % (udir, odir, margin, bridge, minlen))
+    log("start: untangle dir %s, out %s, margin %g, bridge %d bp, minimum segment %d bp, metric %s, S. cerevisiae reference %s, "
+        "minimum donor %s, clade file %s" % (udir, odir, margin, bridge, minlen, OPT.metric, OPT.sc_ref, OPT.min_donor, OPT.exclude_clade))
+    clade = {}
+    if OPT.exclude_clade:
+        for line in open(OPT.exclude_clade):
+            k, c = line.rstrip("\n").split("\t")
+            clade[k] = c
+    def strain(h):
+        return h.split("#")[0]
+    def excluded(q):
+        if not OPT.exclude_clade:
+            return frozenset()
+        if strain(q) not in clade and q not in clade:
+            raise SystemExit("no clade for query %s in %s" % (q, OPT.exclude_clade))
+        cq = clade.get(q, clade.get(strain(q)))
+        return frozenset(h for h in SPECIES if h != q and (strain(h) == strain(q) or (cq != "NA" and clade.get(h, clade.get(strain(h))) == cq)))
     calls, wins = {}, {}
     for a in labels:
         for q in QUERIES:
             path = "%s/%s/untangle/%s.bedpe" % (udir, a, q.replace("#", "-"))
-            win, rows = read_windows(path)
+            ex = excluded(q)
+            win, rows, skipped = read_windows(path, q, ex, [h for h in QUERIES if h != q and h not in ex])
+            if skipped:
+                log("%s %s: excluded targets %s and the query itself, %d BEDPE rows skipped" % (a, q, " ".join(sorted(ex)) or "none", skipped))
             segs, cls = segments(win, margin, bridge)
             kept = [s for s in segs if s["end"] - s["start"] >= minlen]
             log("%s %s: %d BEDPE rows, %d windows with a target (%s); %d segments, %d kept >= %d bp (%d bp), %d dropped shorter (%d bp)" % (

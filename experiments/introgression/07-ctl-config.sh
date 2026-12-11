@@ -12,6 +12,7 @@ Y12FA=$ROOT/input/yeast12.fa
 TOOLS=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin   # minimap2, samtools, bedtools
 export PATH=$TOOLS:$PATH
 T=32
+PY=/usr/bin/python3                                # system python with numpy (17-opt-grid.py); the guix profile python has no numpy
 ALPECHIN="AHL#0 AIE#0 AVB#0 CPG_1a#0"            # ScRAP strains of the Alpechin clade (Tellini 2024 Supp. Table 2)
 export TZ=MST7                                   # MST (-0700), the laptop time zone; POSIX form because the guix date has no tzdata
 export TMPDIR=$W/tmp

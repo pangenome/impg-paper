@@ -7,6 +7,9 @@
 # unmapped-read file of a sample whose reads all map (pos.S288C.*); the patch then recruits no unmapped reads.
 # Snakemake 8.30 (lambda01 guix) is not used: after each job it ran `conda info` inside the container and failed
 # ("conda: not found", exit 127) although conda was not a deployment method.
+# Snakemake runs with --keep-going: a region COSIGT cannot type (no assembly spans both 1 kb flanks, so bedtools_getfasta
+# writes an empty FASTA and samtools faidx exits 1) is logged and left without a call instead of stopping every region.
+# A re-run resumes from the finished outputs; each attempt keeps its own time.N.txt.
 # Usage: 04-cosigt-run.sh NAME REGIONS.bed   (lambda01, cores 0-31; NAME = run directory under cosigt-runs/)
 set -euxo pipefail
 source /mnt/nvme3n1/guarracino/impg-paper/yeast235/scripts/config.sh
@@ -33,10 +36,12 @@ sed -e "s|^output: .*|output: $R/results|" -e "s|^reference: .*|reference: $I/re
     cosigt_smk/config/config.yaml.example > cosigt_smk/config/config.yaml
 rc=0; diff cosigt_smk/config/config.yaml.example cosigt_smk/config/config.yaml >&2 || rc=$?   # show the changed keys
 [ "$rc" -eq 1 ] || { log "diff of config.yaml exited $rc, expected 1 (files differ)"; exit 1; }
-rm -rf cosigt_smk/benchmarks   # per-rule benchmarks of this run only
+N=$(( $(ls "$R"/time.*.txt 2>/dev/null | wc -l) + 1 ))   # attempt number
+[ ! -d cosigt_smk/benchmarks ] || mv cosigt_smk/benchmarks "$R/benchmarks.before.$N"   # per-rule benchmarks of an earlier run that did not finish
 if [ -n "$(ls cosigt_smk/.snakemake/locks 2>/dev/null)" ]; then log "stale Snakemake locks: $(ls cosigt_smk/.snakemake/locks | paste -sd,), unlocking"; make run SNAKEMAKE="$SMK" PYTHON="$PY" PROFILE=local SOFTWARE=apptainer CORES=32 TARGET=cosigt SMK_ARGS=--unlock > "$R/unlock.log" 2>&1; fi
 make check SNAKEMAKE="$SMK" PYTHON="$PY" PROFILE=local SOFTWARE=apptainer CORES=32 TARGET=cosigt > "$R/check.log" 2>&1
-/usr/bin/time -v -o "$R/time.txt" make run SNAKEMAKE="$SMK" PYTHON="$PY" PROFILE=local SOFTWARE=apptainer CORES=32 TARGET=cosigt > "$R/run.log" 2>&1
-grep -E "Elapsed|Maximum resident" "$R/time.txt" >&2
-cp -r cosigt_smk/benchmarks "$R/benchmarks"
+rc=0; /usr/bin/time -v -o "$R/time.$N.txt" make run SNAKEMAKE="$SMK" PYTHON="$PY" PROFILE=local SOFTWARE=apptainer CORES=32 TARGET=cosigt SMK_ARGS=--keep-going > "$R/run.$N.log" 2>&1 || rc=$?
+grep -E "Elapsed|Maximum resident" "$R/time.$N.txt" >&2
+mv cosigt_smk/benchmarks "$R/benchmarks.$N"
+log "attempt $N: make run exited $rc, failed jobs: $(grep -c 'Error in rule' "$R/run.$N.log"), rules and regions: $(grep -A4 'Error in rule' "$R/run.$N.log" | grep -oE 'Error in rule [a-z_0-9]+|getfasta/chr[^/]+/[^/]+' | sort | uniq -c | paste -sd ';')"
 log "end COSIGT run $NAME"

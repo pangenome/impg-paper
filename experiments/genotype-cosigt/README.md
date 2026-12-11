@@ -89,7 +89,7 @@ Score B, median QVpred / median QVmax and the bp fraction with QVpred/QVmax >= 0
 sim.30 21.45/23.67, 0.8412 vs 21.75/23.66, 0.8863; sra.AIS 26.30/47.54, 0.0907 vs 27.59/47.60, 0.0973; pos.S288C.30 31.15/47.88, 0.1633 vs 32.54/47.88, 0.2171.
 For truths inside the panel QVmax is about 48 (an exact match), and QVpred stays near 27-33 even for correct calls, because the path interval the tool reports ends tens of bp short of the projected window (S288C#0#chrII:35932-100160: QVpred 33.9 for the correct S288C call, QVmax 51.1).
 
-The PR keeps `ext+mask` with masking on by default (`--keep-shared-nodes` turns it off); the default build reproduces the `ext+mask` column in every sample.
+The PR (pangenome/impg#399, branch fix/genotype-locus-nodes, commit 22c3841 on main c1e1d32) keeps `ext+mask` with masking on by default (`--keep-shared-nodes` turns it off); the default build reproduces the `ext+mask` column in every sample.
 `anc` is left out: it lowers the holdout (0.7834 to 0.7756 or 0.7781).
 The remaining AIS error is candidate discovery: in pos.AIS.30, 40 windows are called AIS#1/AIS#1 or AIS#2/AIS#2, in 39 of them the other AIS haplotype is not a candidate, and its identity to the called one is 0.82 to 0.87 (a divergent region): few syncmers are shared, so its span is below 0.8 (S288C#0#chrVII:441094-500182: AIS#2 has 104 anchors, span 0.2948).
 Without span and anchor minimums 33 of the 40 become heterozygous calls, but span 0 lets in spurious candidates elsewhere (pos.S288C.30 0.9949 to 0.7271).
@@ -115,4 +115,5 @@ COSIGT input alignment with bwa-mem2 (whole genome, once per sample): index 9.08
 | CUP1 | pos.AIS.30 | one_correct (AIS#1 + CIH#1) | no call | no call |
 | CUP1 | pos.S288C.10/30 | both_correct | no call | both_correct |
 
-All 284 regions: see the run in `cosigt-runs/all/` (running at the time of writing).
+All 284 regions x 9 samples (`cosigt-runs/all/`): attempt 1 ran 2:09:56 (peak RSS 2406400 KiB) and stopped at 5621 of 18867 steps, because bedtools_getfasta wrote an empty FASTA for two regions where no assembly spans both 1 kb flanks (chrIX:9787-100178, 90391 bp; chrII:347893-348196, 303 bp, shorter than the two flanks) and samtools faidx exited 1 ("File truncated at line 1").
+Attempt 2 resumes with `--keep-going` (13246 steps left) and leaves such regions without a COSIGT call; `10-compare-all.sh` then scores COSIGT and compares it per window with impg d98a430 and the PR (genome-wide mosaics; 280 of the 284 regions are impg windows).

@@ -1,4 +1,4 @@
 graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
 /mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/graph/chrV/impg.gfa	304058	1335623	405206	21	21	21	21	0	0
 graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
-/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/graph/chrV/pggb/chrV.fa.gz.bf3285f.11fba48.8f32976.smooth.final.gfa	209432	1513225	283556	21	21	21	21	0	0
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/graph/chrV/pggb/chrV.fa.gz.d43b9fa.11fba48.719d4a5.smooth.final.gfa	277625	1277264	378596	21	21	21	21	0	0

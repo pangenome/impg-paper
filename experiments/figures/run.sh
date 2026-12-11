@@ -15,7 +15,6 @@ NBINS=200
 GRAPH_INPUT=wfmash.giant_0.99.paf   # laced graph of Fig. 3d, must match GRAPH_INPUT in plot_figures.py
 INTRO_SETS="fastga.none.paf wfmash.none.paf wfmash.giant_0.99.paf"   # must match INTRO_SETS in plot_figures.py
 INTRO_CONTIGS='AIS#2#chrVI AIS#2#chrVII AIS#1#chrIV'                 # must match INTROGRESSION in plot_figures.py
-PGGB_DIR=pggb.p75   # PGGB chrV output in graph/chrV (pggb.p75: rerun with -p 75, 2026-12-11), must match PGGB_DIR in plot_figures.py
 REF=S288C#0         # reference haplotype, must match REF in plot_figures.py
 SGD=$ROOT/ref/sgd/saccharomyces_cerevisiae.gff.gz   # SGD R64 annotation, downloaded by yeast235/05-region.sh
 echo "[$(date -Is)] start run.sh: subset $SUB, lambda01:$A -> $D, figures -> $OUT"
@@ -26,7 +25,7 @@ rsync -a --prune-empty-dirs --include='*/' \
   --include="/region/$REGION_INPUT/*.similarity.tsv" --include="/region/$REGION_INPUT/*.pca.tsv" \
   --include="/region/$REGION_INPUT/*.refine.tsv" --include="/region/$REGION_INPUT/*.refine.support.bed" \
   --include='/graph/*/partition.stats.tsv' --include='/graph/*/partitions.bed' --include='/graph/*/laced.check.tsv' \
-  --include='/graph/chrV/gfa.check.tsv' --include="/graph/chrV/$PGGB_DIR.gfa.check.tsv" \
+  --include='/graph/chrV/gfa.check.tsv' \
   --include='/genotype/score/summary.tsv' --include='/genotype/score/windows.tsv' \
   --include='/genotype/*.mosaic.tsv' --include='/genotype/*.readstats.tsv' \
   --include="/fig5/$FIG5_INPUT/depth.summary.txt" \
@@ -41,7 +40,7 @@ cut -f4 "$D/region/candidates.bed" | while read -r name; do
 done
 # Fig. 3d: node sharing along S288C chrV and private bp per haplotype, in the chrV graphs (impg, PGGB) and the laced graph
 mkdir -p "$D/graph/var"
-PGFA=$(ssh lambda01 "ls $A/graph/chrV/$PGGB_DIR/*.smooth.final.gfa")
+PGFA=$(ssh lambda01 "ls $A/graph/chrV/pggb/*.smooth.final.gfa")
 for g in "impg:$A/graph/chrV/impg.gfa" "pggb:$PGFA" "laced:$A/graph/$GRAPH_INPUT/laced.gfa"; do
   for t in windows haplotypes; do
     ssh lambda01 "python3 -I - $t ${g%%:*} ${g#*:} 'S288C#0#chrV' 100000 '#chrV(_[0-9]+)?\$'" < "$HERE/graph_var.py" > "$D/graph/var/${g%%:*}.$t.tsv"
@@ -63,10 +62,13 @@ ssh lambda01 "set -euo pipefail; source $ROOT/scripts/config.sh
   idx=\$(awk -F'\t' '\$1 == \"$FIG5_INPUT\" {print \$2, \$3}' $A/inputs.tsv)
   echo \"[\$(date -Is)] impg depth -b $F5/ref.nuclear.bed (\$(wc -l < $F5/ref.nuclear.bed) chromosomes) on \$idx\" >&2
   \$IMPG depth -a \${idx% *} -i \${idx#* } -b $F5/ref.nuclear.bed -O $F5/region -t \$THREADS 2> $F5/region.depth.log
-  echo \"[\$(date -Is)] \$(grep -vc '^#' $F5/region.depth.tsv) depth rows\" >&2"
+  echo \"[\$(date -Is)] \$(grep -vc '^#' $F5/region.depth.tsv) depth rows\" >&2
+  \$IMPG depth -a \${idx% *} -i \${idx#* } -b $F5/ref.nuclear.bed -x -O $F5/region.x -t \$THREADS 2> $F5/region.x.depth.log
+  echo \"[\$(date -Is)] -x (transitive, default -m 2): \$(grep -vc '^#' $F5/region.x.depth.tsv) depth rows\" >&2"
 ssh lambda01 python3 -I - "$F5/region.depth.tsv" "$ROOT/input/$SUB.species.tsv" 1000 < "$HERE/species_depth.py" > "$D/fig5/$FIG5_INPUT/species_depth.1kb.tsv"
+ssh lambda01 python3 -I - "$F5/region.x.depth.tsv" "$ROOT/input/$SUB.species.tsv" 1000 < "$HERE/species_depth.py" > "$D/fig5/$FIG5_INPUT/species_depth.x.1kb.tsv"
 ssh lambda01 python3 -I - "$SGD" "$ROOT/input/$SUB.fa" "'$REF#'" < "$HERE/place_cen.py" > "$D/input/$SUB.cen.bed"
-wc -l "$D"/graph/var/*.tsv "$D"/fig5/introgression/best/*.tsv "$D/fig5/$FIG5_INPUT/species_depth.1kb.tsv" "$D/input/$SUB.cen.bed"
+wc -l "$D"/graph/var/*.tsv "$D"/fig5/introgression/best/*.tsv "$D/fig5/$FIG5_INPUT"/species_depth.*1kb.tsv "$D/input/$SUB.cen.bed"
 echo "[$(date -Is)] copied $(find "$D" -type f | wc -l) files, $(du -sh "$D" | cut -f1)"
 python3 "$HERE/plot_figures.py" "$D" "$OUT"
 echo "[$(date -Is)] end run.sh"

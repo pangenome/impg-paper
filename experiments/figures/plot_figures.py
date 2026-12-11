@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Draw Fig. 2, 3, 4, 5 and Supp. Fig. S1 of the impg paper from the tables of one yeast235 subset.
-Usage: plot_figures.py DATA_DIR OUT_DIR   (DATA_DIR = data/SUB, filled by run.sh)
+Usage: plot_figures.py DATA_DIR OUT_DIR [FIG5A_HOPS]   (DATA_DIR = data/SUB, filled by run.sh; FIG5A_HOPS: direct or x)
 Panels that the data cannot fill are drawn as an empty frame with a grey note that says why."""
 import collections, os, re, sys, textwrap, time
 import matplotlib
@@ -26,11 +26,9 @@ GENOTYPE_SAMPLE = 'sra.AIS'          # public reads of Fig. 4b
 INTRO_SETS = [('fastga.none.paf', 'FastGA, all pairs'), ('wfmash.none.paf', 'wfmash, all pairs'), ('wfmash.giant_0.99.paf', 'wfmash, giant:0.99')]  # Fig. 5d rows
 INTROGRESSION = [('AIS#2#chrVI', None), ('AIS#2#chrVII', None), ('AIS#1#chrIV', 100000)]  # Fig. 5d: contig, bp shown (None: all)
 REF = 'S288C#0'
+FIG5A_HOPS = 'direct'                # Fig. 5a homologs: direct (alignments to REF) or x (impg depth -x, transitive)
 ZOOM_CHROM = 'chrVI'                 # Fig. 5a enlarged chromosome (yeast12: the lowest mean)
-PGGB_DIR = 'pggb.p75'               # PGGB chrV output in graph/chrV: pggb.p75 = rerun with -p 75 (2026-12-11), pggb = 06-graph.sh
-PGGB_STEP = 'graph.chrV.pggb.p75'    # its steps.tsv row
-PGGB_LABEL = 'PGGB -p 75'                # 06-graph.sh runs PGGB with -p 75 since 2026-12-11
-PGGB_CHECK = f'graph/chrV/{PGGB_DIR}.gfa.check.tsv' if PGGB_DIR != 'pggb' else 'graph/chrV/gfa.check.tsv'
+PGGB_LABEL = 'PGGB -p 75'            # 06-graph.sh runs PGGB with -p 75 into graph/chrV/pggb since 2026-12-11
 COST_STEPS = [  # Supp. Fig. S1a: label, step (align:ALIGNER/SPARSIFY/FORMAT, syng, or a name of steps.tsv)
     ('align, FastGA, all pairs', 'align:fastga/none/paf'),
     ('align, wfmash, all pairs', 'align:wfmash/none/paf'),
@@ -59,6 +57,8 @@ plt.rcParams.update({'font.size': 6.5, 'axes.titlesize': 6.5, 'axes.labelsize': 
 W = 7.0  # two-column width, inches
 
 D, OUT = sys.argv[1:3]
+if len(sys.argv) > 3: FIG5A_HOPS = sys.argv[3]
+if FIG5A_HOPS not in ('direct', 'x'): sys.exit(f'FIG5A_HOPS must be direct or x, not {FIG5A_HOPS}')
 SUB = os.path.basename(os.path.normpath(D))
 def log(m): print(f"[{time.strftime('%F %T %Z')}] plot_figures: {m}", file=sys.stderr, flush=True)
 def tsv(path, header=True):
@@ -381,7 +381,7 @@ def axin(x, top, w, h): return fig.add_axes([x / W, 1 - (top + h) / H5, w / W, h
 SPC = [s for s in SPECIES_COLOR if s in SPECIES.values()]
 nsp = {s: sum(v == s for v in SPECIES.values()) for s in SPC}
 sdep = collections.defaultdict(list)
-for r in tsv(f'{F5}/species_depth.1kb.tsv'): sdep[r['chrom']].append((int(r['start']), int(r['end']), [float(r[s]) for s in SPC]))
+for r in tsv(f"{F5}/species_depth.{'x.' if FIG5A_HOPS == 'x' else ''}1kb.tsv"): sdep[r['chrom']].append((int(r['start']), int(r['end']), [float(r[s]) for s in SPC]))
 cen = {r[0]: (int(r[1]), int(r[2]), r[3]) for r in tsv(f'input/{SUB}.cen.bed', header=False)}
 chroms = [c for c in clen if hap(c) == REF and c in sdep]  # fai order, chrI to chrXVI
 for c in chroms:
@@ -409,8 +409,8 @@ fig = plt.figure(figsize=(W, H5))
 X0, XW, RH, RP, RT = 0.8, 4.0, 0.245, 0.305, 0.66
 mx = max(clen[c] for c in chroms)
 fig.text(0.005, 1 - 0.42 / H5, 'a', fontsize=9, weight='bold', va='bottom')
-fig.text(0.03, 1 - 0.42 / H5, f'Haplotypes with a homolog along {REF.split("#")[0]} (impg depth -b, {FIG5_INPUT}, 1 kb bins; y: 0 to {NHAP} haplotypes), '
-         f'stacked by species; red: mean', fontsize=6.5, va='bottom')
+fig.text(0.03, 1 - 0.42 / H5, f'Haplotypes with a homolog along {REF.split("#")[0]}, by species (impg depth -b' + (' -x, up to 2 hops' if FIG5A_HOPS == 'x' else ', direct alignments') +
+         f', {FIG5_INPUT}, 1 kb bins, y 0 to {NHAP}); red: mean', fontsize=6.5, va='bottom')
 allm = {}
 for k, c in enumerate(chroms):
     ax = axin(X0, RT + k * RP, XW * clen[c] / mx, RH)
@@ -527,13 +527,13 @@ ax1.set_yticks(range(len(costs))); ax1.set_yticklabels([c[0] for c in costs]); a
 ax1.set_title(f'cost of each step ({SUB})', loc='left')
 letter(ax1, 'a', x=-0.5)
 ax = fig.add_subplot(gs[0, 0])
-gc = {'impg': [r for r in tsv('graph/chrV/gfa.check.tsv') if r['graph'].endswith('/impg.gfa')], 'pggb': [r for r in tsv(PGGB_CHECK) if f'/{PGGB_DIR}/' in r['graph']]}
+gc = {'impg': [r for r in tsv('graph/chrV/gfa.check.tsv') if r['graph'].endswith('/impg.gfa')], 'pggb': [r for r in tsv('graph/chrV/gfa.check.tsv') if '/pggb/' in r['graph']]}
 for k, v in gc.items():
     if len(v) != 1 or v[0]['paths_equal'] != v[0]['fasta_sequences']: sys.exit(f'S1b: {k} gfa check rows {v}: expected one row with every path equal to its input')
 gc = {k: v[0] for k, v in gc.items()}
-log(f"S1b: PGGB {gc['pggb']['graph']}, step {PGGB_STEP}")
-meas = [('wall time (s)', STEPS['graph.chrV.impg.graph']['wall'], STEPS[PGGB_STEP]['wall'], '{:.0f}'),
-        ('peak memory (GB)', STEPS['graph.chrV.impg.graph']['rss_gb'], STEPS[PGGB_STEP]['rss_gb'], '{:.2f}'),
+log(f"S1b: PGGB {gc['pggb']['graph']}")
+meas = [('wall time (s)', STEPS['graph.chrV.impg.graph']['wall'], STEPS['graph.chrV.pggb']['wall'], '{:.0f}'),
+        ('peak memory (GB)', STEPS['graph.chrV.impg.graph']['rss_gb'], STEPS['graph.chrV.pggb']['rss_gb'], '{:.2f}'),
         ('graph bp (Mb)', int(gc['impg']['segment_bp']) / 1e6, int(gc['pggb']['segment_bp']) / 1e6, '{:.2f}'),
         ('nodes (k)', int(gc['impg']['segments']) / 1e3, int(gc['pggb']['segments']) / 1e3, '{:.0f}')]
 for j, (l, a_, b_, f) in enumerate(meas):

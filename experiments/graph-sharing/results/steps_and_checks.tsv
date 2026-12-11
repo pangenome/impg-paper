@@ -1,0 +1,43 @@
+impg.fastga	0	199.08	369.96	14.94	1494324	2026-12-11T10:10:15-07:00
+impg.fastga.nofilter	0	217.86	378.99	15.83	1443476	2026-12-11T10:10:34-07:00
+impg.paf.wfmash_allpairs	0	234.49	334.65	43.98	1448904	2026-12-11T10:14:28-07:00
+impg.paf.fastga_allpairs	0	278.87	386.26	44.98	1558888	2026-12-11T10:14:54-07:00
+impg.paf.pggb_p75	0	210.05	354.11	8.32	1458136	2026-12-11T10:17:58-07:00
+impg.fastga.hapseeds	0	291.67	541.55	18.58	1399872	2026-12-11T10:18:01-07:00
+seqwish.impg.paf.pggb_p75.nofilter	0	14.79	17.75	3.03	493800	2026-12-11T10:18:13-07:00
+impg.paf.pggb_p75.nofilter	0	207.94	346.18	8.44	1462500	2026-12-11T10:18:22-07:00
+seqwish.impg.fastga	0	18.92	30.16	5.80	481924	2026-12-11T10:18:32-07:00
+impg.wfmash.p75	0	736.76	7427.89	643.52	4327444	2026-12-11T10:19:13-07:00
+seqwish0711.pggb_p75	0	2.34	10.93	1.02	227724	2026-12-11T10:19:15-07:00
+seqwish0711.impg.fastga	0	2.65	13.16	1.21	215976	2026-12-11T10:19:18-07:00
+impg.paf.pggb_p75.poa1	0	247.97	392.51	8.19	1608768	2026-12-11T10:25:56-07:00
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/sharing/gfa/impg.06graph.gfa	304058	1335623	405206	21	21	21	21	0	0
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/sharing/gfa/impg.fastga.gfa	304058	1335623	405206	21	21	21	21	0	0
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/sharing/gfa/impg.fastga.hapseeds.gfa	355328	1147826	483059	21	21	21	21	0	0
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/sharing/gfa/impg.fastga.nofilter.gfa	301395	1292025	404443	21	21	21	21	0	0
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/sharing/gfa/impg.paf.fastga_allpairs.gfa	296426	1454915	389786	21	21	21	21	0	0
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/sharing/gfa/impg.paf.pggb_p75.gfa	348690	1344853	458508	21	21	21	21	0	0
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/sharing/gfa/impg.paf.pggb_p75.nofilter.gfa	346995	1340987	456492	21	21	21	21	0	0
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/sharing/gfa/impg.paf.wfmash_allpairs.gfa	262931	1542566	341811	21	21	21	21	0	0
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/sharing/gfa/impg.wfmash.p75.gfa	350083	1289723	467193	21	21	21	21	0	0
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/sharing/gfa/pggb.p75.final.gfa	277625	1277264	378596	21	21	21	21	0	0
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/sharing/gfa/seqwish0711.impg.fastga.gfa	70157	1762320	97151	21	21	21	21	0	0
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/sharing/gfa/seqwish0711.pggb_p75.gfa	73196	1851042	98760	21	21	21	21	0	0
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/sharing/gfa/seqwish.impg.fastga.gfa	70754	1754445	95045	21	21	21	21	0	0
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/sharing/gfa/seqwish.impg.paf.pggb_p75.nofilter.gfa	73682	1846068	98868	21	21	21	21	0	0
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/sharing/gfa/impg.fastga.hapseeds.gfa	355328	1147826	483059	21	21	21	21	0	0

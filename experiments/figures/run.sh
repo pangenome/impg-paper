@@ -8,7 +8,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=/mnt/nvme3n1/guarracino/impg-paper/yeast235
 A=$ROOT/analysis/$SUB
 D=$HERE/data/$SUB
-OUT=$(cd "$HERE/../../drafts/bioinformatics-2027-01/fig" && pwd)
+OUT=${OUT:-$(cd "$HERE/../../drafts/bioinformatics-2027-01/fig" && pwd)}   # set OUT to preview elsewhere
 REGION_INPUT=fastga.none.paf   # must match REGION_INPUT in plot_figures.py
 FIG5_INPUT=fastga.none.paf     # must match FIG5_INPUT in plot_figures.py
 NBINS=200
@@ -16,6 +16,7 @@ GRAPH_INPUT=wfmash.giant_0.99.paf   # laced graph of Fig. 3d, must match GRAPH_I
 INTRO_SETS="fastga.none.paf wfmash.none.paf wfmash.giant_0.99.paf"   # must match INTRO_SETS in plot_figures.py
 INTRO_CONTIGS='AIS#2#chrVI AIS#2#chrVII AIS#1#chrIV'                 # must match INTROGRESSION in plot_figures.py
 REF=S288C#0         # reference haplotype, must match REF in plot_figures.py
+FIG5_REFS="S288C#0 CBS432#0 IFO1802#0"  # Fig. 5a references, must match FIG5_REFS in plot_figures.py
 SGD=$ROOT/ref/sgd/saccharomyces_cerevisiae.gff.gz   # SGD R64 annotation, downloaded by yeast235/05-region.sh
 echo "[$(date -Is)] start run.sh: subset $SUB, lambda01:$A -> $D, figures -> $OUT"
 mkdir -p "$D/input" "$D/align" "$D/syng"
@@ -54,21 +55,26 @@ for s in $INTRO_SETS; do
     ssh lambda01 "awk -F'\t' -v c='$c' '\$1 == c && \$10 == 1' $A/fig5/$s/untangle/$q.bedpe" | cut -f1-7 > "$D/fig5/introgression/best/$s.$q.$(echo "$c" | cut -d'#' -f3).tsv"
   done
 done
-# Fig. 5a: haplotypes per species with a homolog along the nuclear REF chromosomes (impg depth region mode lists every
-# homologous sequence per sample), in 1 kb bins; centromeres of REF from the SGD GFF, placed by exact match
+# Fig. 5a: haplotypes per species with a homolog along the nuclear chromosomes of three references, one per species (impg depth
+# region mode, direct alignments, lists every homologous sequence per sample), in 1 kb bins. Centromeres: SGD GFF placed by exact
+# match on REF, then projected with impg query -x onto the other references
 F5=$A/fig5/$FIG5_INPUT
-ssh lambda01 "set -euo pipefail; source $ROOT/scripts/config.sh
-  awk -F'\t' -v OFS='\t' -v r='$REF#' 'index(\$1, r) == 1 && \$1 !~ /#chrMT\$/ {print \$1, 0, \$2}' $ROOT/input/$SUB.fa.fai > $F5/ref.nuclear.bed
-  idx=\$(awk -F'\t' '\$1 == \"$FIG5_INPUT\" {print \$2, \$3}' $A/inputs.tsv)
-  echo \"[\$(date -Is)] impg depth -b $F5/ref.nuclear.bed (\$(wc -l < $F5/ref.nuclear.bed) chromosomes) on \$idx\" >&2
-  \$IMPG depth -a \${idx% *} -i \${idx#* } -b $F5/ref.nuclear.bed -O $F5/region -t \$THREADS 2> $F5/region.depth.log
-  echo \"[\$(date -Is)] \$(grep -vc '^#' $F5/region.depth.tsv) depth rows\" >&2
-  \$IMPG depth -a \${idx% *} -i \${idx#* } -b $F5/ref.nuclear.bed -x -O $F5/region.x -t \$THREADS 2> $F5/region.x.depth.log
-  echo \"[\$(date -Is)] -x (transitive, default -m 2): \$(grep -vc '^#' $F5/region.x.depth.tsv) depth rows\" >&2"
-ssh lambda01 python3 -I - "$F5/region.depth.tsv" "$ROOT/input/$SUB.species.tsv" 1000 < "$HERE/species_depth.py" > "$D/fig5/$FIG5_INPUT/species_depth.1kb.tsv"
-ssh lambda01 python3 -I - "$F5/region.x.depth.tsv" "$ROOT/input/$SUB.species.tsv" 1000 < "$HERE/species_depth.py" > "$D/fig5/$FIG5_INPUT/species_depth.x.1kb.tsv"
+for R in $FIG5_REFS; do
+  r=${R/\#/-}
+  ssh lambda01 "set -euo pipefail; source $ROOT/scripts/config.sh
+    awk -F'\t' -v OFS='\t' -v r='$R#' 'index(\$1, r) == 1 && \$1 !~ /#chrMT\$/ {print \$1, 0, \$2}' $ROOT/input/$SUB.fa.fai > $F5/$r.nuclear.bed
+    idx=\$(awk -F'\t' '\$1 == \"$FIG5_INPUT\" {print \$2, \$3}' $A/inputs.tsv)
+    echo \"[\$(date -Is)] impg depth -b $F5/$r.nuclear.bed (\$(wc -l < $F5/$r.nuclear.bed) chromosomes) on \$idx\" >&2
+    \$IMPG depth -a \${idx% *} -i \${idx#* } -b $F5/$r.nuclear.bed -O $F5/region.$r -t \$THREADS 2> $F5/region.$r.depth.log
+    echo \"[\$(date -Is)] $R: \$(grep -vc '^#' $F5/region.$r.depth.tsv) depth rows\" >&2"
+  ssh lambda01 python3 -I - "$F5/region.$r.depth.tsv" "$ROOT/input/$SUB.species.tsv" 1000 < "$HERE/species_depth.py" > "$D/fig5/$FIG5_INPUT/species_depth.$r.1kb.tsv"
+done
 ssh lambda01 python3 -I - "$SGD" "$ROOT/input/$SUB.fa" "'$REF#'" < "$HERE/place_cen.py" > "$D/input/$SUB.cen.bed"
-wc -l "$D"/graph/var/*.tsv "$D"/fig5/introgression/best/*.tsv "$D/fig5/$FIG5_INPUT"/species_depth.*1kb.tsv "$D/input/$SUB.cen.bed"
+scp -q "$D/input/$SUB.cen.bed" "lambda01:$F5/cen.${REF/\#/-}.bed"
+ssh lambda01 "set -euo pipefail; source $ROOT/scripts/config.sh
+  idx=\$(awk -F'\t' '\$1 == \"$FIG5_INPUT\" {print \$2, \$3}' $A/inputs.tsv)
+  \$IMPG query -a \${idx% *} -i \${idx#* } -b $F5/cen.${REF/\#/-}.bed -x -d 1000 -o bedpe -t \$THREADS 2> $F5/cen.projected.log" > "$D/fig5/$FIG5_INPUT/cen.projected.bedpe"
+wc -l "$D"/graph/var/*.tsv "$D"/fig5/introgression/best/*.tsv "$D/fig5/$FIG5_INPUT"/species_depth.*1kb.tsv "$D/input/$SUB.cen.bed" "$D/fig5/$FIG5_INPUT/cen.projected.bedpe"
 echo "[$(date -Is)] copied $(find "$D" -type f | wc -l) files, $(du -sh "$D" | cut -f1)"
 python3 "$HERE/plot_figures.py" "$D" "$OUT"
 echo "[$(date -Is)] end run.sh"

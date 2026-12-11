@@ -15,5 +15,5 @@ for p in paf/fastga.allpairs.paf paf/wfmash.allpairs.paf paf/pggb.p75.paf log/im
          log/impg.wfmash.p75.debug/raw.paf log/impg.fastga.hapseeds.debug/raw.paf; do
   ssh lambda01 "python3 -I - $W/$p 'S288C#0#chrV'" < "$HERE/paf_cover.py" | awk -v p="$p" 'NR == 1 {print "paf\t" $0; next} {print p "\t" $0}'
 done | awk 'NR == 1 || $1 != "paf"' > "$OUT/paf_cover.tsv"
-ssh lambda01 "cat $W/steps.tsv; cat $W/gfa_check.tsv $W/impg.fastga.hapseeds.gfa_check.tsv" > "$OUT/steps_and_checks.tsv"
+ssh lambda01 "cat $W/steps.tsv; cat $W/gfa_check.tsv $W/*.gfa_check.tsv" > "$OUT/steps_and_checks.tsv"
 python3 "$HERE/compare_tracks.py" "$OUT/track/impg.06graph.tsv" "$OUT/track/pggb.p75.final.tsv" 1 | grep "^#" > "$OUT/impg_vs_pggb.missing.tsv"

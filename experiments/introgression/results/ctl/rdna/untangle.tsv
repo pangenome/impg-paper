@@ -1,0 +1,4 @@
+contig	span_start	span_end	windows_in_span	windows_with_rows	rank1_Sc	rank1_Sk	rank1_Sp	mean_rank1_jaccard	windows_with_any_Sk_target	max_Sk_jaccard	rank1_targets
+AIS#1#chrXII	441370	723857	283	282	280	2	0	0.998	35	1.000	AIS#2:237,ABA#0:37,CIH#2:4,AIC#0:2,CR85#0:2
+AIS#2#chrXII	435586	481482	46	46	46	0	0	0.945	1	0.540	AIS#1:30,ABA#0:15,AIC#0:1
+AIS#2#chrXII	509340	809779	301	300	234	66	0	0.992	114	1.000	AIS#1:208,IFO1802#0:66,ABA#0:22,AIC#0:3,CIH#2:1

@@ -1,0 +1,15 @@
+set	query	donor	first_bp	set_bp	common_bp	only_first_bp	only_set_bp
+noalp	AHL#0	Sp	73000	579000	73000	0	506000
+noalp	AHL#0	Sk	0	0	0	0	0
+noalp	AIE#0	Sp	96000	485665	96000	0	389665
+noalp	AIE#0	Sk	0	0	0	0	0
+noalp	AVB#0	Sp	17000	450000	17000	0	433000
+noalp	AVB#0	Sk	0	0	0	0	0
+noalp	CPG_1a#0	Sp	7000	458000	7000	0	451000
+noalp	CPG_1a#0	Sk	0	0	0	0	0
+noalp	CPI_1c#0	Sp	200000	200000	200000	0	0
+noalp	CPI_1c#0	Sk	0	0	0	0	0
+noalp	DBVPG6765#0	Sp	10000	10000	10000	0	0
+noalp	DBVPG6765#0	Sk	0	0	0	0	0
+noalp	S288C#0	Sp	18000	18000	18000	0	0
+noalp	S288C#0	Sk	0	0	0	0	0

@@ -1,0 +1,17 @@
+piece	piece_bp	element	covered_bp	fraction	best_identity	elements_hitting
+CIH1_chrVI_1.segment	10000	X_element	0	0.000	NA	0
+CIH1_chrVI_1.segment	10000	Y_prime_element	0	0.000	NA	0
+CIH1_chrVI_1.left10k	4000	X_element	0	0.000	NA	0
+CIH1_chrVI_1.left10k	4000	Y_prime_element	0	0.000	NA	0
+CIH1_chrVI_1.right10k	10000	X_element	0	0.000	NA	0
+CIH1_chrVI_1.right10k	10000	Y_prime_element	0	0.000	NA	0
+ABA0_chrXIII.segment	15000	X_element	0	0.000	NA	0
+ABA0_chrXIII.segment	15000	Y_prime_element	0	0.000	NA	0
+ABA0_chrXIII.left10k	10000	X_element	0	0.000	NA	0
+ABA0_chrXIII.left10k	10000	Y_prime_element	0	0.000	NA	0
+ABA0_chrXIII.right10k	9841	X_element	460	0.047	0.9557	27
+ABA0_chrXIII.right10k	9841	Y_prime_element	0	0.000	NA	0
+ABA0_chrVII.segment	12000	X_element	0	0.000	NA	0
+ABA0_chrVII.segment	12000	Y_prime_element	11567	0.964	0.9715	17
+ABA0_chrVII.right10k	10000	X_element	0	0.000	NA	0
+ABA0_chrVII.right10k	10000	Y_prime_element	325	0.033	0.9939	14

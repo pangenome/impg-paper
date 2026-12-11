@@ -1,0 +1,25 @@
+piece	piece_bp	species	nearest_haplotype	identity	aligned_query_bp	haplotypes_with_hit
+CIH1_chrVI_1.segment	10000	Saccharomyces paradoxus	LL2012_001#0	0.8901	4004	11
+CIH1_chrVI_1.segment	10000	Saccharomyces kudriavzevii	IFO1802#0	0.8490	1523	3
+CIH1_chrVI_1.segment	10000	Saccharomyces cerevisiae	CIC#1	0.9987	10000	61
+CIH1_chrVI_1.left10k	4000	Saccharomyces paradoxus	WX20#0	0.8611	1706	10
+CIH1_chrVI_1.left10k	4000	Saccharomyces kudriavzevii	CR85#0	0.8548	1218	3
+CIH1_chrVI_1.left10k	4000	Saccharomyces cerevisiae	CIC#1	1.0000	3993	142
+CIH1_chrVI_1.right10k	10000	Saccharomyces paradoxus	N44#0	0.6968	4651	11
+CIH1_chrVI_1.right10k	10000	Saccharomyces kudriavzevii	none	NA	0	0
+CIH1_chrVI_1.right10k	10000	Saccharomyces cerevisiae	CHS_3a#0	0.9990	10000	151
+ABA0_chrXIII.segment	15000	Saccharomyces paradoxus	R23#0	0.8534	4799	11
+ABA0_chrXIII.segment	15000	Saccharomyces kudriavzevii	none	NA	0	0
+ABA0_chrXIII.segment	15000	Saccharomyces cerevisiae	ACH#0	0.9992	14993	143
+ABA0_chrXIII.left10k	10000	Saccharomyces paradoxus	N44#0	0.8875	2960	11
+ABA0_chrXIII.left10k	10000	Saccharomyces kudriavzevii	CR85#0	0.8394	1649	2
+ABA0_chrXIII.left10k	10000	Saccharomyces cerevisiae	AVN#0	0.9912	10000	155
+ABA0_chrXIII.right10k	9841	Saccharomyces paradoxus	YPS138#0	0.8423	1078	2
+ABA0_chrXIII.right10k	9841	Saccharomyces kudriavzevii	none	NA	0	0
+ABA0_chrXIII.right10k	9841	Saccharomyces cerevisiae	ACH#0	0.9805	9841	62
+ABA0_chrVII.segment	12000	Saccharomyces paradoxus	CBS432#0	0.8485	11715	1
+ABA0_chrVII.segment	12000	Saccharomyces kudriavzevii	none	NA	0	0
+ABA0_chrVII.segment	12000	Saccharomyces cerevisiae	ASB#2	0.9098	11986	83
+ABA0_chrVII.right10k	10000	Saccharomyces paradoxus	MSH604#0	0.8618	3956	11
+ABA0_chrVII.right10k	10000	Saccharomyces kudriavzevii	ZP591#0	0.8923	1123	3
+ABA0_chrVII.right10k	10000	Saccharomyces cerevisiae	CIC#1	0.9961	10000	133

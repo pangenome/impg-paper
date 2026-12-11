@@ -1,0 +1,118 @@
+# genotype-cosigt
+
+Two questions about impg genotyping on the yeast12 panel (7 S. cerevisiae haplotypes: S288C#0, ABA#0, AIC#0, AIS#1, AIS#2, CIH#1, CIH#2; impg d98a430):
+1. Why the fraction of bp with both haplotypes correct does not rise with read depth (BBF 2X 0.4735, 5X 0.4778, 10X 0.5278, 30X 0.5050; AIS public reads 0.6815; experiments/yeast235/08-genotype.sh).
+2. How impg compares with COSIGT (Bolognini et al. 2026, Genome Biology 27:286) on the same panel, reads, truth and score.
+
+Work directory: `lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/genotype-check/`. Every script runs there pinned to cores 0-31 and sources `experiments/yeast235/config.sh` (impg, wgsim, timing helper).
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `01-positive-control.sh` | Reads simulated from panel haplotypes (AIS#1+AIS#2, and S288C#0 twice) at 10X and 30X, the 08-genotype.sh pipeline and score |
+| `02-cos-recompute.sh`, `cos_recompute.py` | Dumps impg's per-window cosine evidence (`impg genotype cos --emit-report`) and recomputes the call in four modes: `raw` (as impg), `rep` (repeat nodes masked), `anc` (low-anchor candidates dropped), `rep_anc` |
+| `05-ceiling-tiles.sh`, `ceiling.py`, `split_by_mosaic.py` | Per-window ceiling for BBF: identity of the best panel haplotype, haplotypes within the 0.001 tolerance, mosaic of panel haplotypes inside the window (10 kb tiles) |
+| `03-cosigt-inputs.sh` | COSIGT inputs: S288C#0 reference, per-chromosome assemblies of the other 6 haplotypes, bwa-mem2 BAMs of the same reads (9 samples) |
+| `04-cosigt-run.sh`, `cosigt-kfilt-empty.patch` | Runs COSIGT (master 4b345e6, Snakemake 9.23.1, Apptainer 1.3.5, pggb at 4 threads instead of 24) on a region BED, `/usr/bin/time -v` and per-rule benchmarks; the patch lets kfilt accept an empty unmapped-read file |
+| `06-impg-regions.sh` | impg genotype-infer on the same regions, one `-r` call per region, `/usr/bin/time -v` |
+| `07-impg-variants.sh`, `08-qv-rerun.sh` | impg genotype-infer with one build and option set on the 9 samples, both scores |
+| `09-score-regions.sh` | Both scores for region mosaics (COSIGT or impg) |
+| `cosigt_to_mosaic.py` | Converts COSIGT calls to the mosaic rows that genotype_score.py scores |
+| `genotype_qv.py` | Sequence-level score as in COSIGT: QV = -10 log10(max(0.5, D) / S), D and S the edit distance and alignment length of an edlib global alignment of called and true sequence |
+| `agreement.py` | Per-window agreement of two tools: both right, only one, neither |
+
+genotype_score.py is used unchanged from experiments/yeast235.
+
+## Results (2026-12-11 MST)
+
+Score A is genotype_score.py: the fraction of window bp where both called haplotypes are within 0.001 identity of the best panel haplotype for each true haplotype.
+Score B is genotype_qv.py: QVpred per haplotype call, QVmax the best QV any panel haplotype reaches; the called sequence is the projection of the window on the called path, clipped to the interval the tool reports.
+
+### Why accuracy is flat with depth
+
+The same reads model with a truth inside the panel (positive control, impg d98a430):
+
+| Sample | Score A |
+|---|---|
+| pos.AIS.10 | 0.7495 |
+| pos.AIS.30 | 0.7475 |
+| pos.S288C.10 | 0.7903 |
+| pos.S288C.30 | 0.7874 |
+
+S288C at 30X, the reference itself, has 42 none_correct windows of 285.
+Example S288C#0#chrI:0-100174: impg calls ABA/ABA (cosine 0.302449) and ranks S288C/S288C 8th (0.143748).
+13 repeat nodes carry 697 to 1362 reads against about 17 on a single-copy node, they occur 2 or 3 times in ABA's candidate and not in S288C's, so they dominate the cosine.
+Cause 1: syncmer nodes that the panel carries elsewhere in the genome (repeats) collect reads from every copy.
+Cause 2: a paralog candidate, e.g. S288C#0#chrII:600177-643903 called S288C#0#chrII + S288C#0#chrXVI:405734-436199 (cosine 0.961724 vs 0.933701), the chrXVI candidate has 2 anchors against 1628.
+
+Recomputing the cosine from the `--emit-report` evidence (`cos_recompute.py`; raw reproduces impg in every window):
+
+| Sample | raw | rep | anc | rep_anc |
+|---|---|---|---|---|
+| sim.2 | 0.4735 | 0.5400 | 0.4835 | 0.5408 |
+| sim.5 | 0.4778 | 0.5075 | 0.4813 | 0.5084 |
+| sim.10 | 0.5278 | 0.5526 | 0.5317 | 0.5536 |
+| sim.30 | 0.5050 | 0.5462 | 0.5087 | 0.5470 |
+| sra.AIS | 0.6815 | 0.7739 | 0.6737 | 0.7661 |
+| pos.AIS.10 | 0.7495 | 0.8507 | 0.7354 | 0.8366 |
+| pos.AIS.30 | 0.7475 | 0.8641 | 0.7334 | 0.8500 |
+| pos.S288C.10 | 0.7888 | 0.9776 | 0.8008 | 0.9840 |
+| pos.S288C.30 | 0.7859 | 0.9813 | 0.7987 | 0.9877 |
+
+BBF ceiling (BBF is held out of the panel): best panel identity quantiles 5/25/50/75/95% are 0.99050/0.99461/0.99594/0.99714/0.99915 (BBF#1) and 0.99173/0.99469/0.99598/0.99741/0.99915 (BBF#2).
+The median gap between the best and second-best panel haplotype is 0.00020 (BBF#1) and 0.00021 (BBF#2), five times below the 0.001 tolerance.
+Windows with 1/2/3+ acceptable haplotypes: BBF#1 43/55/181, BBF#2 55/42/182.
+Only 0.3368 (BBF#1) and 0.3057 (BBF#2) of the bp lie in windows where one haplotype is acceptable over the window and in each of its 10 kb tiles: BBF is a mosaic of panel haplotypes inside many windows.
+Identity deficit of called haplotypes (<=0.001 / 0.001-0.002 / 0.002-0.005 / 0.005-0.02 / >0.02): sim.2 raw 373/69/74/32/10, sim.30 raw 387/71/61/29/10, sim.30 rep 408/70/55/18/7.
+Depth does not help because the errors are not sampling noise: repeats and paralogs bias the cosine at every depth, and the remaining BBF errors are near-ties between panel haplotypes that differ by less than the tolerance or a mosaic inside the window.
+
+### impg fixes, before and after (Score A)
+
+Tuned on the positive controls; sra.AIS (public reads) is the holdout.
+`mask` = leave out of the cosine the candidate nodes that occur in the panel outside the candidates (GBWT occurrence count > 2 x copies inside the candidates; the GBWT stores each path in both orientations).
+`anc` = drop candidates with fewer anchors than a fraction of the best-anchored candidate. `span0` = no minimum span fraction. `ext` = span measured against the extent of the window's unique syncmers (the CUP1 fix).
+
+| Sample | d98a430 | ext | ext+anc0.5 | ext+mask | ext+mask+anc0.5 | ext+mask+anc0.01 | ext+mask+span0 | ext+mask+span0+anc0.01 |
+|---|---|---|---|---|---|---|---|---|
+| sim.2 | 0.4735 | 0.4735 | 0.4835 | 0.5556 | 0.5513 | 0.5597 | 0.4846 | 0.5144 |
+| sim.5 | 0.4778 | 0.4778 | 0.4813 | 0.5583 | 0.5627 | 0.5624 | 0.4960 | 0.5270 |
+| sim.10 | 0.5278 | 0.5278 | 0.5317 | 0.5907 | 0.5946 | 0.5948 | 0.5324 | 0.5554 |
+| sim.30 | 0.5050 | 0.5050 | 0.5087 | 0.5654 | 0.5691 | 0.5696 | 0.4934 | 0.5366 |
+| sra.AIS (holdout) | 0.6815 | 0.6815 | 0.6737 | 0.7834 | 0.7756 | 0.7781 | 0.6842 | 0.7997 |
+| pos.AIS.10 | 0.7495 | 0.7495 | 0.7354 | 0.8631 | 0.8512 | 0.8578 | 0.8123 | 0.8927 |
+| pos.AIS.30 | 0.7475 | 0.7475 | 0.7334 | 0.8683 | 0.8563 | 0.8630 | 0.8319 | 0.8910 |
+| pos.S288C.10 | 0.7903 | 0.7903 | 0.8008 | 0.9949 | 0.9990 | 0.9990 | 0.7323 | 0.9235 |
+| pos.S288C.30 | 0.7874 | 0.7874 | 0.7987 | 0.9949 | 0.9990 | 0.9990 | 0.7271 | 0.9259 |
+
+Score B, median QVpred / median QVmax and the bp fraction with QVpred/QVmax >= 0.8, d98a430-equivalent (`ext`) vs `ext+mask`:
+sim.30 21.45/23.67, 0.8412 vs 21.75/23.66, 0.8863; sra.AIS 26.30/47.54, 0.0907 vs 27.59/47.60, 0.0973; pos.S288C.30 31.15/47.88, 0.1633 vs 32.54/47.88, 0.2171.
+For truths inside the panel QVmax is about 48 (an exact match), and QVpred stays near 27-33 even for correct calls, because the path interval the tool reports ends tens of bp short of the projected window (S288C#0#chrII:35932-100160: QVpred 33.9 for the correct S288C call, QVmax 51.1).
+
+The PR keeps `ext+mask` with masking on by default (`--keep-shared-nodes` turns it off); the default build reproduces the `ext+mask` column in every sample.
+`anc` is left out: it lowers the holdout (0.7834 to 0.7756 or 0.7781).
+The remaining AIS error is candidate discovery: in pos.AIS.30, 40 windows are called AIS#1/AIS#1 or AIS#2/AIS#2, in 39 of them the other AIS haplotype is not a candidate, and its identity to the called one is 0.82 to 0.87 (a divergent region): few syncmers are shared, so its span is below 0.8 (S288C#0#chrVII:441094-500182: AIS#2 has 104 anchors, span 0.2948).
+Without span and anchor minimums 33 of the 40 become heterozygous calls, but span 0 lets in spurious candidates elsewhere (pos.S288C.30 0.9949 to 0.7271).
+
+CUP1 (S288C#0#chrVIII:213042-233213): d98a430 finds no candidate, S288C#0's own interval has 18 anchors and span 0.208 of the window, because the tandem CUP1 copies share their syncmers and `unique_anchor_hits` drops every syncmer repeated inside the window.
+Measuring the span against the extent of the unique syncmers makes S288C#0 span 1.0, and S288C 30X reads get S288C/S288C (cosine 0.997548 without the mask, 0.997955 with it).
+For BBF reads it stays a no-call: the other haplotypes carry fewer CUP1 copies (3 to 12 kb intervals) and fail the span minimum, and BBF reads touch none of S288C's 47 unmasked nodes.
+
+### COSIGT vs impg
+
+First run, 2 regions x 9 samples, COSIGT wall 2:00.64 (h:mm:ss), peak RSS 2398208 KiB (largest rule pggb_construct on chrII, 826.73 MB), sum of per-rule wall times 516.74 s.
+impg genotype-infer per region: 0.58 to 3.98 s wall and 105088 to 120504 KiB peak RSS (genome-wide read mapping, once per sample, is extra: map pack 1.28 s and map gaf 1.38 s for sim.30, 9.48 s and 9.33 s for sra.AIS).
+COSIGT input alignment with bwa-mem2 (whole genome, once per sample): index 9.08 s, sim.2 2.60 s, sim.30 23.01 s, sra.AIS 79.86 s.
+
+| Region | Samples | COSIGT | impg d98a430 | impg PR |
+|---|---|---|---|---|
+| chrII:500155-600177 | BBF 2/5/10/30X | one_correct (AIS#2 + S288C#0) | one_correct | one_correct |
+| chrII:500155-600177 | sra.AIS, pos.AIS.10/30 | both_correct | both_correct | both_correct |
+| chrII:500155-600177 | pos.S288C.10/30 | both_correct | both_correct | both_correct |
+| CUP1 | BBF 2/5/30X | none_correct (CIH#1/CIH#1) | no call | no call |
+| CUP1 | BBF 10X | none_correct (AIS#2/CIH#1) | no call | no call |
+| CUP1 | sra.AIS, pos.AIS.10 | one_correct (AIS#1 + S288C#0) | no call | sra.AIS none_correct (S288C/S288C), pos.AIS no call |
+| CUP1 | pos.AIS.30 | one_correct (AIS#1 + CIH#1) | no call | no call |
+| CUP1 | pos.S288C.10/30 | both_correct | no call | both_correct |
+
+All 284 regions: see the run in `cosigt-runs/all/` (running at the time of writing).

@@ -1,0 +1,19 @@
+diff --git a/cosigt_smk/workflow/rules/kfilt.smk b/cosigt_smk/workflow/rules/kfilt.smk
+index 62db3ce..7d5712d 100644
+--- a/cosigt_smk/workflow/rules/kfilt.smk
++++ b/cosigt_smk/workflow/rules/kfilt.smk
+@@ -125,6 +125,8 @@ rule kfilt_filter_unmapped:
+ 		'../envs/kfilt.yaml'
+ 	shell:
+ 		'''
++		# local patch: kfilt exits 1 on an input with no reads (no unmapped reads), so recruit none
++		if [ -z "$(zcat {input.sample} | head -c 1)" ]; then printf "" | gzip > {output}; else
+ 		kfilt \
+ 			filter \
+ 			-I {input.sample} \
+@@ -135,4 +137,5 @@ rule kfilt_filter_unmapped:
+ 			-n 1 \
+ 			-m 0 \
+ 			-t {threads}
++		fi
+ 		'''

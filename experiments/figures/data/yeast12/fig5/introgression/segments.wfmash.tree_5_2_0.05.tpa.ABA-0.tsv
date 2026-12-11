@@ -1,0 +1,4 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+ABA#0#chrIII	324000	325000	1000	Sk	IFO1802#0	1000	1000	1	0.889	0.143	no
+ABA#0#chrVII	0	12000	12000	Sk	IFO1802#0	12000	12000	12	0.654	0.034	yes
+ABA#0#chrXV	0	6000	6000	Sk	IFO1802#0	6000	6000	6	0.558	0.029	no

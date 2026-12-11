@@ -1,0 +1,6 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+ABA#0#chrII	803000	807000	4000	Sp	CBS432#0	4000	4000	4	0.871	0.000	no
+ABA#0#chrVIII	535000	539000	4000	Sp	CBS432#0	4000	4000	4	0.719	0.180	no
+ABA#0#chrXIII	910000	914000	4000	Sp	CBS432#0	4000	4000	4	0.697	0.118	no
+ABA#0#chrXIII	918000	926000	8000	Sp	CBS432#0	8000	8000	8	0.585	0.046	no
+ABA#0#chrXV	76000	78000	2000	Sp	YPS138#0	2000	2000	2	0.970	0.727	no

@@ -1,0 +1,4 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+CIH#2#chrV_8	94000	94088	88	Sp	CBS432#0	88	88	1	0.978	0.682	no
+CIH#2#chrXVI_5	80000	81000	1000	Sp	YPS138#0	1000	1000	1	0.236	0.000	no
+CIH#2#chrX_4	0	6000	6000	Sp	CBS432#0	6000	6000	6	0.793	0.018	no

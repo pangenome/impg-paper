@@ -1,0 +1,13 @@
+run_a	h_paf
+run_b	merged_h_paf
+rows_a	523
+rows_b	523
+rows_same	523
+rows_only_a	0
+rows_only_b	0
+tiles_differing	0
+bp_a	47745949
+bp_b	47745949
+bp_shared	47745949
+bp_only_a	0
+bp_only_b	0

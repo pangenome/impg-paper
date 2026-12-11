@@ -32,6 +32,8 @@ All runs are on lambda01 in `/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/
 | `07-tpa-settings.sh` | writes the yeast11 PAF as TPA with max complexity 32 (the `impg align` default) and 0 (`tpa-write/`, tpa crate rev 455663a, the one sweepga 6b0125f uses), indexes and queries both, compares with impg on PAF |
 | `tpa-write/` | `tpa-write IN.paf OUT.tpa TYPE MAX_COMPLEXITY`, a wrapper of `tpa::paf_to_tpa` |
 | `09-human-tpa-mc0.sh` | writes the human5 PAF as TPA with max complexity 0, indexes and queries it with the fix build, compares with impg on PAF (fix build) |
+| `10-pr-checks.sh`, `11-pr-checks2.sh`, `12-pr-variants.sh` | PR checks of the fix branches: the new test fails on main and passes on the fix, rustfmt and clippy compared with main, full test suites |
+| `13-tpa-check.sh` | `[SETS="human yeast"] 13-tpa-check.sh NAME REF`: builds impg REF, indexes and queries PAF, default TPA and TPA max complexity 0, compares (`tables/NAME.*_vs_*.tsv`), runs `tpa_vs_paf.py` |
 | `08-tpafix.sh` | builds impg branch `fix/tpa-paf-projection` (unit tests), re-indexes the yeast PAF, TPA, TPA max complexity 0 and the human PAF and TPA, queries all tiles, compares into `tables/fix.*.tsv` |
 
 Group files: `yeast11.groups`, `yeast11-cer.groups`, `yeast11-diag.groups`, `human5.groups`, `human5-diag.groups` (haplotype to group; the query haplotype is left out of the diag files).
@@ -51,3 +53,7 @@ Tables `*.tpa_vs_paf.tsv` (one row per differing BED end: edit cost of each path
 | human PAF vs TPA max complexity 0 | fix | 0 | |
 
 No end has a TPA path costlier than the FastGA path. TPA size for exact CIGARs (max complexity 0): yeast 51,058,543 vs 5,165,958 bytes (9.9 times), human 6,978,747,919 vs 414,870,132 bytes (16.8 times, the PAF is 27,090,246,616 bytes); human write 142 s wall, index 287 s wall.
+
+## After the merge of pangenome/impg PR #398 (ba8bd45, 2026-12-11)
+
+PR #398 has only the projection fix (pure insertion at a range end) and its test, with no change to the record ranking. With ba8bd45, impg on PAF gives the same 523 rows as main a37c3ee on the 40 human tiles (`merged.h_paf_vs_merged_h_paf.tsv`), and impg on default TPA gives the same 523 rows as main too. PAF vs default TPA: 509 rows identical, 14 differ on each side, in 8 tiles (`merged.merged_h_paf_vs_merged_h_tpa.tsv`). PAF vs TPA max complexity 0: 2 rows differ (the mirror-record ranking, `merged.merged_h_paf_vs_merged_h_tpa_mc0.tsv`). Both impg inputs are byte-identical to the main runs, so `merged.human.tpa_vs_paf.tsv` is a copy of `human.tpa_vs_paf.tsv` (main). We stopped the re-run of `tpa_vs_paf.py` on ba8bd45 after 2 h, at 3 of 14 ends. The 14 differing ends shift by 1 bp (4 ends), 2 bp (1), 5 bp (7), 6 bp (1) and 10 bp (1). By alignment-line pair (17 rows): 10 TPA path cheaper than the FastGA path, 5 equal-cost alternative, 2 different record of equal cost. The yeast check could not run because the yeast11 FASTA and FastGA PAF and TPA on lambda01 were deleted on 2026-12-11 around 07:25 MST. `scan.*` tables are the same check on the PR head before the merge (60aff2b).

@@ -1,0 +1,17 @@
+run_a	merged_h_paf
+run_b	merged_h_tpa_mc0
+rows_a	523
+rows_b	523
+rows_same	521
+rows_only_a	2
+rows_only_b	2
+tiles_differing	2
+bp_a	47745949
+bp_b	47745955
+bp_shared	47745949
+bp_only_a	0
+bp_only_b	6
+example	CHM13#0#chr1:133300000-133400000	only_merged_h_paf	HG002#2#chr1	130291370	131407590	CHM13#0#chr1:133300000-133400000	.	+
+example	CHM13#0#chr1:133300000-133400000	only_merged_h_tpa_mc0	HG002#2#chr1	130291370	131407591	CHM13#0#chr1:133300000-133400000	.	+
+example	CHM13#0#chr1:139300000-139400000	only_merged_h_paf	HG002#2#chr1	135409639	136277649	CHM13#0#chr1:139300000-139400000	.	+
+example	CHM13#0#chr1:139300000-139400000	only_merged_h_tpa_mc0	HG002#2#chr1	135409634	136277649	CHM13#0#chr1:139300000-139400000	.	+

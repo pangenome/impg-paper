@@ -52,7 +52,7 @@ def walk(qs, qe, strand, ts, cg, invert=False, lo=None, hi=None):
                 pts.append((q, t))
         if lo is not None and t > hi: break
     return pts, ops
-@functools.lru_cache(maxsize=None)
+@functools.lru_cache(maxsize=8)
 def parsed(cg, invert=False):
     """CIGAR runs and the tile and contig offset before each run (and after the last)."""
     runs = re.findall(r"(\d+)([=XIDM])", cg); n = np.array([int(x) for x, _ in runs], dtype=np.int64); o = np.array([op for _, op in runs])

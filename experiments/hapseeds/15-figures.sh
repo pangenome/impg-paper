@@ -11,6 +11,9 @@ CFG=$ROOT/ci-tmp/hapseeds/rerun12/scripts-${SHA:0:7}/config.sh
 C=$HERE/figures-run
 echo "[$(date -Is)] start 15-figures: impg $SHA, config $CFG, copy $C, figures $HERE/fig-new"
 ssh -n lambda01 "grep -q '^IMPG_COMMIT=$SHA' $CFG"
+# every steps.tsv row must carry this impg commit in column 8 (written by timed() of the scripts-SHA7 copy), else exit 1;
+# ALLOW_MIXED=1 draws previews from a steps.tsv of several commits (the count is still printed), never paper figures
+[ "${ALLOW_MIXED:-0}" = 1 ] && echo "[$(date -Is)] ALLOW_MIXED=1: preview figures, steps.tsv rows of other commits are allowed" || ssh -n lambda01 "awk -F'\t' -v c=$SHA 'NF != 8 || \$8 != c {n++; if (n <= 5) print \"row \" NR \": \" \$1 \" commit \" (NF == 8 ? \$8 : \"none\") > \"/dev/stderr\"} END {print NR \" rows, \" n+0 \" not from $SHA\" > \"/dev/stderr\"; exit (n > 0 || NR == 0)}' $ROOT/analysis/yeast12nd/steps.tsv"
 mkdir -p "$C" "$HERE/fig-new"
 cp "$HERE"/../figures/*.py "$C/"
 # the schema PDFs of Fig. 2a and 3a are found next to experiments/figures, so point the copy there

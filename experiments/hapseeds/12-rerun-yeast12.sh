@@ -22,6 +22,16 @@ for step in "$@"; do
       rm -rf "$SC"; cp -r "$ROOT/scripts" "$SC"
       sed -i "s|^IMPG_COMMIT=.*|IMPG_COMMIT=$SHA|; s|^IMPG_DIR=.*|IMPG_DIR=$I|" "$SC/config.sh"
       grep -n '^IMPG_COMMIT=\|^IMPG_DIR=' "$SC/config.sh" >&2
+      # every row timed() writes (steps.tsv, scripts.tsv) gets the impg commit as an 8th column, so 15-figures.sh can check one commit
+      python3 -I - "$SC/config.sh" <<'PY'
+import sys
+p = sys.argv[1]; s = open(p).read()
+a = """printf '%s\\t%s\\t%s\\t%s\\n' "$name" "$rc" "$(tail -1 "$tf")" "$(date -Is)" >> "$tab\""""
+b = """printf '%s\\t%s\\t%s\\t%s\\t%s\\n' "$name" "$rc" "$(tail -1 "$tf")" "$(date -Is)" "$IMPG_COMMIT" >> "$tab\""""
+if s.count(a) != 1: sys.exit(f'{p}: timed() printf line found {s.count(a)} times, expected 1')
+open(p, 'w').write(s.replace(a, b))
+PY
+      grep -n 'IMPG_COMMIT" >> "$tab"' "$SC/config.sh" >&2
       log "built $("$I/target/release/impg" --version) at $(git -C "$I" rev-parse HEAD)"
       # yeast12nd links (additive, nothing of yeast12 is replaced)
       for f in .fa .fa.fai .species.tsv .contigs.txt .haplotypes.txt -cer.fa -cer.fa.fai -cer.species.tsv -cer.contigs.txt -cer.haplotypes.txt; do

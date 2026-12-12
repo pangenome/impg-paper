@@ -1,0 +1,7 @@
+graph	impg_records	vg_records	shared_exact	new_mixed_records	new_mixed_identical_to_vg	new_mixed_differ	new_mixed_id_not_in_vg
+fastga.none.paf.ACT1	1915	1682	1395	31	27	0	4
+wfmash.none.paf.MAL1	471	614	360	1	1	0	0
+syng.ACT1	117	130	106	2	1	1	0
+fastga.none.paf.ACT1 ID not in vg >1980>1983: impg POS 3292 REF AA ALT A,AT
+fastga.none.paf.ACT1 ID not in vg >3601>3604: impg POS 7107 REF AG ALT A,AA
+syng.ACT1 differ >808>813: impg POS 9997 REF TA ALT T,TAA,TAAA | vg POS 9997 REF TA ALT T; POS 11309 REF TATTTTAA ALT T,TAA,TAAA

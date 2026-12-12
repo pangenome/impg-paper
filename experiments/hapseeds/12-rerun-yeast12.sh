@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Re-run the yeast235 steps on yeast12 with the new impg FastGA default (haplotype seeds -H -f2, 1:1), under the label
-# yeast12nd, so the old yeast12 outputs stay for the comparison. Usage: 12-rerun-yeast12.sh SHA STEP...   (on lambda01)
+# yeast12nd (or $LABEL), so the old yeast12 outputs stay for the comparison. Usage: [LABEL=...] 12-rerun-yeast12.sh SHA STEP...   (on lambda01)
 # STEP: build | align (02, FastGA paf, 1aln, tpa) | index (03) | 05 | 06 | 07 | eval (08 step 5 only: truth alignment with
 # the new impg; index and score with the old impg d98a430 on the old calls, so only the truth alignment changes).
 # The yeast235 scripts run from a copy ($S/scripts-SHA7, from lambda01:$ROOT/scripts, the copy that made the old outputs)
@@ -8,7 +8,7 @@
 # yeast12nd are links to the yeast12 ones (the default changes none of them). Every output dir gets impg_commit.SHA7.txt.
 set -euxo pipefail
 source "$(dirname "$0")/config.sh"
-SHA=$1; shift; S7=${SHA:0:7}; S=$W/rerun12; L=yeast12nd; O=yeast12
+SHA=$1; shift; S7=${SHA:0:7}; S=$W/rerun12; L=${LABEL:-yeast12nd}; O=yeast12
 SC=$S/scripts-$S7; I=$S/impg-$S7; OLDIMPG=$ROOT/impg-d98a430/target/release/impg
 mkdir -p "$S"
 stamp() { mkdir -p "$1"; echo "impg $SHA ($I/target/release/impg), step $2, $(date -Is)" >> "$1/impg_commit.$S7.txt"; }

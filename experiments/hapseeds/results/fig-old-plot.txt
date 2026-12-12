@@ -1,0 +1,137 @@
+[2026-12-12 08:43:39 MST] plot_figures: data data/yeast12, output /tmp/claude-1000/s/392310633780/scratchpad/fig-old, subset yeast12: 12 haplotypes of 10 samples, 7 S. cerevisiae; regions ['CUP1', 'ENA']
+[2026-12-12 08:43:39 MST] plot_figures: steps.tsv: region.fastga.none.paf.ACT1.query.d0 appears again (rerun), the last row is kept
+[2026-12-12 08:43:39 MST] plot_figures: steps.tsv: region.fastga.none.paf.ACT1.query.d10k appears again (rerun), the last row is kept
+[2026-12-12 08:43:39 MST] plot_figures: steps.tsv: region.fastga.none.paf.ACT1.query.x appears again (rerun), the last row is kept
+[2026-12-12 08:43:39 MST] plot_figures: steps.tsv: region.fastga.none.paf.ACT1.query.gfa appears again (rerun), the last row is kept
+[2026-12-12 08:43:39 MST] plot_figures: steps.tsv: region.fastga.none.paf.ACT1.gfa2vcf appears again (rerun), the last row is kept
+[2026-12-12 08:43:39 MST] plot_figures: steps.tsv: graph.chrV.impg.gfa2vcf appears again (rerun), the last row is kept
+[2026-12-12 08:43:39 MST] plot_figures: steps.tsv: 760 steps
+[2026-12-12 08:43:39 MST] plot_figures: Fig. 2 CUP1 S288C#0#chrVIII:208042-238213: S288C#0 copies 11 genome-wide 11 bp 30171 id NA spans no; ABA#0 copies 1 genome-wide 1 bp 10180 id 0.9944 spans yes; AIC#0 copies 6 genome-wide 6 bp 18384 id 0.9954 spans yes; AIS#1 copies 4 genome-wide 4 bp 15092 id 0.9952 spans yes; AIS#2 copies 1 genome-wide 1 bp 10182 id 0.9956 spans yes; CIH#1 copies 3 genome-wide 3 bp 14042 id 0.9946 spans yes; CIH#2 copies 3 genome-wide 3 bp 12505 id 0.9952 spans yes; CBS432#0 copies 1 genome-wide 1 bp 10159 id 0.8782 spans yes; YPS138#0 copies 1 genome-wide 1 bp 10152 id 0.8694 spans yes; CR85#0 copies 0 genome-wide 1 bp 4592 id 0.8030 spans no; IFO1802#0 copies 0 genome-wide 0 bp 4603 id 0.8037 spans no; ZP591#0 copies 0 genome-wide 1 bp 4592 id 0.8030 spans no
+[2026-12-12 08:43:39 MST] plot_figures: Fig. 2c CUP1: graph 4333 segments 44033 bp 12 paths, max path depth in a bin 5.76
+[2026-12-12 08:43:39 MST] plot_figures: Fig. 2d CUP1: 12 haplotypes in the similarity table, identity 0.6879 to 1
+[2026-12-12 08:43:39 MST] plot_figures: Fig. 2d CUP1 PCA: ABA#0 0.103,-0.175; AIC#0 0.278,0.186; AIS#1 0.250,0.053; AIS#2 0.104,-0.175; CBS432#0 0.046,-0.230; CIH#1 0.224,-0.007; CIH#2 0.196,-0.069; CR85#0 -0.504,0.072; IFO1802#0 -0.502,0.070; S288C#0 0.264,0.435; YPS138#0 0.044,-0.234; ZP591#0 -0.504,0.072
+[2026-12-12 08:43:39 MST] plot_figures: Fig. 2e CUP1: support before 8 after 8, extension 0 0
+[2026-12-12 08:43:39 MST] plot_figures: Fig. 2 ENA S288C#0#chrIV:522366-551182: S288C#0 copies 5 genome-wide 5 bp 28816 id NA spans no; ABA#0 copies 4 genome-wide 4 bp 24926 id 0.9949 spans yes; AIC#0 copies 2 genome-wide 2 bp 17152 id 0.9852 spans yes; AIS#1 copies 2 genome-wide 2 bp 17150 id 0.9785 spans yes; AIS#2 copies 1 genome-wide 1 bp 13265 id 0.9846 spans yes; CIH#1 copies 2 genome-wide 2 bp 17117 id 0.9788 spans yes; CIH#2 copies 1 genome-wide 1 bp 13300 id 0.9368 spans yes; CBS432#0 copies 1 genome-wide 1 bp 13270 id 0.9352 spans yes; YPS138#0 copies 1 genome-wide 1 bp 13325 id 0.8997 spans yes; CR85#0 copies 0 genome-wide 1 bp 0 id NA spans no; IFO1802#0 copies 0 genome-wide 1 bp 0 id NA spans no; ZP591#0 copies 0 genome-wide 1 bp 0 id NA spans no
+[2026-12-12 08:43:39 MST] plot_figures: Fig. 2c ENA: graph 5234 segments 17469 bp 9 paths, max path depth in a bin 4.77
+[2026-12-12 08:43:39 MST] plot_figures: Fig. 2d ENA: 9 haplotypes in the similarity table, identity 0.8742 to 1
+[2026-12-12 08:43:39 MST] plot_figures: Fig. 2d ENA PCA: ABA#0 0.306,-0.040; AIC#0 0.037,0.116; AIS#1 0.033,0.121; AIS#2 -0.164,0.003; CBS432#0 -0.209,-0.085; CIH#1 0.035,0.122; CIH#2 -0.187,-0.018; S288C#0 0.368,-0.117; YPS138#0 -0.220,-0.101
+[2026-12-12 08:43:39 MST] plot_figures: Fig. 2e ENA: support before 8 after 8, extension 0 0
+[2026-12-12 08:43:40 MST] plot_figures: wrote /tmp/claude-1000/s/392310633780/scratchpad/fig-old/fig2-region.pdf
+[2026-12-12 08:43:40 MST] plot_figures: fig2-region: schema /home/guarracino/git/impg-paper/experiments/figures/../fig2-schema/query.pdf (892.5 x 201.0 pt) scaled by 0.5602 to 6.94 x 1.56 in; smallest schema font 15 px = 6.30 pt
+[2026-12-12 08:43:40 MST] plot_figures: Fig. 3b fastga.none.paf: 332 partitions, 37787 bp in none, 0 bp in 2+; 19 other chrV contigs share a partition with S288C#0; S288C#0 chrV partitions ['331', '0', '90', '91', '92', '93', '94', '70', '13', '311']; bp in those partitions per contig {'S288C#0#chrV': 583092, 'ABA#0#chrV': 564165, 'AIC#0#chrV': 552668, 'AIS#1#chrV': 550916, 'AIS#2#chrV': 596246, 'CIH#1#chrV_1': 141864, 'CIH#1#chrV_2': 313910, 'CIH#1#chrV_3': 131691, 'CIH#2#chrV_1': 129715, 'CIH#2#chrV_2': 185122, 'CIH#2#chrV_4': 60442, 'CIH#2#chrV_5': 38773, 'CIH#2#chrV_6': 7351, 'CIH#2#chrV_7': 24315, 'CIH#2#chrV_8': 94088, 'CBS432#0#chrV': 541638, 'YPS138#0#chrV': 534138, 'CR85#0#chrV': 236555, 'IFO1802#0#chrV': 236056, 'ZP591#0#chrV': 241561}
+[2026-12-12 08:43:40 MST] plot_figures: Fig. 3b wfmash.none.paf: 277 partitions, 57377 bp in none, 0 bp in 2+; 16 other chrV contigs share a partition with S288C#0; S288C#0 chrV partitions ['235', '149', '125', '150', '151', '152', '153', '14']; bp in those partitions per contig {'S288C#0#chrV': 583092, 'ABA#0#chrV': 557453, 'AIC#0#chrV': 542308, 'AIS#1#chrV': 550916, 'AIS#2#chrV': 591647, 'CIH#1#chrV_1': 147866, 'CIH#1#chrV_2': 314001, 'CIH#1#chrV_3': 131691, 'CIH#2#chrV_1': 129808, 'CIH#2#chrV_2': 185122, 'CIH#2#chrV_4': 60442, 'CIH#2#chrV_5': 43394, 'CIH#2#chrV_6': 7013, 'CIH#2#chrV_7': 24315, 'CIH#2#chrV_8': 90546, 'CBS432#0#chrV': 565208, 'YPS138#0#chrV': 571131}
+[2026-12-12 08:43:40 MST] plot_figures: Fig. 3b wfmash.giant_0.99.paf: 358 partitions, 143170 bp in none, 0 bp in 2+; 10 other chrV contigs share a partition with S288C#0; S288C#0 chrV partitions ['434', '189', '231', '232', '233', '234', '235', '321']; bp in those partitions per contig {'S288C#0#chrV': 583092, 'ABA#0#chrV': 558155, 'AIC#0#chrV': 46593, 'AIS#2#chrV': 596246, 'CIH#1#chrV_3': 21598, 'CIH#2#chrV_1': 129792, 'CIH#2#chrV_2': 185122, 'CIH#2#chrV_4': 60442, 'CIH#2#chrV_5': 38793, 'CIH#2#chrV_7': 24315, 'CIH#2#chrV_8': 94088}
+[2026-12-12 08:43:40 MST] plot_figures: Fig. 3b wfmash.tree_5_2_0.05.paf: 278 partitions, 57377 bp in none, 0 bp in 2+; 16 other chrV contigs share a partition with S288C#0; S288C#0 chrV partitions ['325', '125', '149', '150', '151', '152', '153', '14']; bp in those partitions per contig {'S288C#0#chrV': 583092, 'ABA#0#chrV': 576826, 'AIC#0#chrV': 552668, 'AIS#1#chrV': 550916, 'AIS#2#chrV': 596246, 'CIH#1#chrV_1': 147864, 'CIH#1#chrV_2': 314001, 'CIH#1#chrV_3': 131691, 'CIH#2#chrV_1': 129808, 'CIH#2#chrV_2': 185122, 'CIH#2#chrV_4': 60442, 'CIH#2#chrV_5': 43394, 'CIH#2#chrV_6': 7442, 'CIH#2#chrV_7': 24315, 'CIH#2#chrV_8': 94088, 'CBS432#0#chrV': 550270, 'YPS138#0#chrV': 548009}
+[2026-12-12 08:43:41 MST] plot_figures: Fig. 3b syng: 244 partitions, 0 bp in none, 0 bp in 2+; 15 other chrV contigs share a partition with S288C#0; S288C#0 chrV partitions ['14', '183', '0', '135', '13', '5', '156', '4', '195', '18', '122', '12', '8', '75', '28', '104', '6', '115', '58', '253', '30', '90', '31', '126', '119', '169', '154', '9', '76', '266', '202']; bp in those partitions per contig {'S288C#0#chrV': 583092, 'ABA#0#chrV': 571678, 'AIC#0#chrV': 543670, 'AIS#1#chrV': 550916, 'AIS#2#chrV': 596246, 'CIH#1#chrV_1': 153444, 'CIH#1#chrV_2': 319052, 'CIH#1#chrV_3': 131691, 'CIH#2#chrV_1': 135401, 'CIH#2#chrV_2': 185122, 'CIH#2#chrV_3': 5885, 'CIH#2#chrV_4': 60442, 'CIH#2#chrV_5': 43394, 'CIH#2#chrV_6': 12578, 'CIH#2#chrV_7': 24315, 'CIH#2#chrV_8': 92442}
+[2026-12-12 08:43:41 MST] plot_figures: Fig. 3c impg: S288C#0 chrV 583092 bp, mean haplotypes per base 8.33, bp by sharing 1:1900, 2:7688, 3:4370, 4:20402, 5:7045, 6:23228, 7:132963, 8:44249, 9:264843, 10:4981, 11:3674, 12:67749
+[2026-12-12 08:43:41 MST] plot_figures: Fig. 3c pggb: S288C#0 chrV 583092 bp, mean haplotypes per base 9.09, bp by sharing 1:13663, 2:7012, 3:10755, 4:16038, 5:5730, 6:19011, 7:93299, 8:26881, 9:163705, 10:9032, 11:14581, 12:203385
+[2026-12-12 08:43:41 MST] plot_figures: Fig. 3c laced: S288C#0 chrV 583092 bp, mean haplotypes per base 3.82, bp by sharing 1:26760, 2:9496, 3:40699, 4:478543, 5:26213, 6:5, 7:176, 8:428, 9:772, 10:0, 11:0, 12:0
+[2026-12-12 08:43:41 MST] plot_figures: Fig. 3c impg private % of chrV path bp: S288C#0 0.33, ABA#0 3.18, AIC#0 2.49, AIS#1 0.64, AIS#2 1.21, CIH#1 0.86, CIH#2 1.11, CBS432#0 5.09, YPS138#0 8.88, CR85#0 1.87, IFO1802#0 3.33, ZP591#0 0.09
+[2026-12-12 08:43:41 MST] plot_figures: Fig. 3c pggb private % of chrV path bp: S288C#0 2.34, ABA#0 4.26, AIC#0 2.95, AIS#1 1.03, AIS#2 2.40, CIH#1 4.58, CIH#2 4.61, CBS432#0 4.95, YPS138#0 9.33, CR85#0 2.96, IFO1802#0 4.47, ZP591#0 0.27
+[2026-12-12 08:43:41 MST] plot_figures: Fig. 3c laced private % of chrV path bp: S288C#0 4.59, ABA#0 3.49, AIC#0 5.19, AIS#1 3.40, AIS#2 7.87, CIH#1 16.48, CIH#2 6.18, CBS432#0 6.15, YPS138#0 9.19, CR85#0 1.18, IFO1802#0 3.38, ZP591#0 1.04
+[2026-12-12 08:43:41 MST] plot_figures: Fig. 3d: laced graph (wfmash.giant_0.99.paf) 299 of 299 paths spell their sequence
+[2026-12-12 08:43:41 MST] plot_figures: placeholder "laced graph vs PGGB": Not computed: impg gfa2vcf exits 1 on the chrV graph ("mixed variant types at one site").
+[2026-12-12 08:43:41 MST] plot_figures: placeholder "variants of one region": Not computed: impg gfa2vcf exits 1 on 52 of 65 region graphs, CUP1 and ENA included.
+[2026-12-12 08:43:42 MST] plot_figures: wrote /tmp/claude-1000/s/392310633780/scratchpad/fig-old/fig3-graph.pdf
+[2026-12-12 08:43:42 MST] plot_figures: fig3-graph: schema /home/guarracino/git/impg-paper/experiments/figures/../fig3-schema/partition_lace_gfa2vcf.pdf (892.5 x 330.0 pt) scaled by 0.5602 to 6.94 x 2.57 in; smallest schema font 15 px = 6.30 pt
+[2026-12-12 08:43:42 MST] plot_figures: Fig. 4a sim.2: 2.0X, scored bp 10628927: both 5032934 (0.4735), one 4486107 (0.4221), none 1109886 (0.1044)
+[2026-12-12 08:43:42 MST] plot_figures: Fig. 4a sim.5: 5.0X, scored bp 10602294: both 5065420 (0.4778), one 4438906 (0.4187), none 1097968 (0.1036)
+[2026-12-12 08:43:42 MST] plot_figures: Fig. 4a sim.10: 9.9X, scored bp 10628927: both 5610165 (0.5278), one 3911404 (0.3680), none 1107358 (0.1042)
+[2026-12-12 08:43:42 MST] plot_figures: Fig. 4a sim.30: 29.8X, scored bp 10628927: both 5367879 (0.5050), one 4128332 (0.3884), none 1132716 (0.1066)
+[2026-12-12 08:43:42 MST] plot_figures: Fig. 4a sra.AIS: 106.0X, scored bp 10630821: both 7245112 (0.6815), one 2532670 (0.2382), none 853039 (0.0802)
+[2026-12-12 08:43:42 MST] plot_figures: Fig. 4b sra.AIS: 285 windows drawn on S288C#0, 18 windows on other contigs not drawn; bp per called haplotype (two phases) {'AIS#1': 12067436, 'ABA#0': 962614, 'AIS#2': 5407011, 'S288C#0': 75943, 'AIC#0': 2010751, 'CIH#2': 328948, 'CIH#1': 568785}
+[2026-12-12 08:43:42 MST] plot_figures: placeholder "human: COSIGT": Human genotyping on the COSIGT benchmark runs in a separate experiment, not in this yeast run.
+[2026-12-12 08:43:43 MST] plot_figures: wrote /tmp/claude-1000/s/392310633780/scratchpad/fig-old/fig4-genotype.pdf
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0#chrI: 219929 bp, 220 bins, mean haplotypes 8.280 = S. cerevisiae 6.386 + S. paradoxus 1.450 + S. kudriavzevii 0.444, CEN1 151907-152025
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0#chrII: 813597 bp, 814 bins, mean haplotypes 9.073 = S. cerevisiae 6.752 + S. paradoxus 1.851 + S. kudriavzevii 0.470, CEN2 238600-238717
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0#chrIII: 341580 bp, 342 bins, mean haplotypes 8.113 = S. cerevisiae 6.312 + S. paradoxus 1.489 + S. kudriavzevii 0.311, CEN3 119674-119791
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0#chrIV: 1566853 bp, 1567 bins, mean haplotypes 8.513 = S. cerevisiae 6.544 + S. paradoxus 1.775 + S. kudriavzevii 0.194, CEN4 449654-449765
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0#chrV: 583092 bp, 584 bins, mean haplotypes 8.604 = S. cerevisiae 6.559 + S. paradoxus 1.706 + S. kudriavzevii 0.339, CEN5 152215-152333
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0#chrVI: 271539 bp, 272 bins, mean haplotypes 7.477 = S. cerevisiae 5.872 + S. paradoxus 1.522 + S. kudriavzevii 0.084, CEN6 149636-149754
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0#chrVII: 1091538 bp, 1092 bins, mean haplotypes 8.117 = S. cerevisiae 6.036 + S. paradoxus 1.766 + S. kudriavzevii 0.315, CEN7 497088-497207
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0#chrVIII: 581049 bp, 582 bins, mean haplotypes 8.322 = S. cerevisiae 6.428 + S. paradoxus 1.637 + S. kudriavzevii 0.257, CEN8 106092-106210
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0#chrIX: 440036 bp, 441 bins, mean haplotypes 8.736 = S. cerevisiae 6.645 + S. paradoxus 1.735 + S. kudriavzevii 0.356, CEN9 355714-355831
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0#chrX: 751611 bp, 752 bins, mean haplotypes 8.579 = S. cerevisiae 6.570 + S. paradoxus 1.738 + S. kudriavzevii 0.272, CEN10 442223-442342
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0#chrXI: 666862 bp, 667 bins, mean haplotypes 8.840 = S. cerevisiae 6.812 + S. paradoxus 1.851 + S. kudriavzevii 0.177, CEN11 440140-440258
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0#chrXII: 1075542 bp, 1076 bins, mean haplotypes 8.542 = S. cerevisiae 6.411 + S. paradoxus 1.752 + S. kudriavzevii 0.378, CEN12 150866-150986
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0#chrXIII: 930506 bp, 931 bins, mean haplotypes 8.932 = S. cerevisiae 6.696 + S. paradoxus 1.840 + S. kudriavzevii 0.396, CEN13 273806-273925
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0#chrXIV: 777615 bp, 778 bins, mean haplotypes 8.943 = S. cerevisiae 6.733 + S. paradoxus 1.878 + S. kudriavzevii 0.331, CEN14 622282-622400
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0#chrXV: 1091343 bp, 1092 bins, mean haplotypes 8.791 = S. cerevisiae 6.601 + S. paradoxus 1.813 + S. kudriavzevii 0.377, CEN15 326612-326731
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0#chrXVI: 954457 bp, 955 bins, mean haplotypes 8.568 = S. cerevisiae 6.525 + S. paradoxus 1.772 + S. kudriavzevii 0.271, CEN16 556194-556311
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a S288C#0: 12157149 bp, genome mean 8.593 haplotypes = S. cerevisiae 6.519 of 7, S. paradoxus 1.763 of 2, S. kudriavzevii 0.311 of 3; centromeres 16 of 16, missing []
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a CBS432#0#chrI: 235665 bp, 236 bins, mean haplotypes 7.106 = S. cerevisiae 4.574 + S. paradoxus 1.918 + S. kudriavzevii 0.615, CEN1 141498-141614
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a CBS432#0#chrII: 835812 bp, 836 bins, mean haplotypes 8.915 = S. cerevisiae 6.283 + S. paradoxus 1.938 + S. kudriavzevii 0.693, no centromere placed
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a CBS432#0#chrIII: 357685 bp, 358 bins, mean haplotypes 7.283 = S. cerevisiae 4.997 + S. paradoxus 1.839 + S. kudriavzevii 0.446, no centromere placed
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a CBS432#0#chrIV: 1477988 bp, 1478 bins, mean haplotypes 8.944 = S. cerevisiae 6.430 + S. paradoxus 1.980 + S. kudriavzevii 0.535, no centromere placed
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a CBS432#0#chrV: 565208 bp, 566 bins, mean haplotypes 8.825 = S. cerevisiae 6.211 + S. paradoxus 1.952 + S. kudriavzevii 0.662, no centromere placed
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a CBS432#0#chrVI: 296034 bp, 297 bins, mean haplotypes 6.997 = S. cerevisiae 4.547 + S. paradoxus 1.891 + S. kudriavzevii 0.560, CEN6 162393-162513
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a CBS432#0#chrVII: 1119193 bp, 1120 bins, mean haplotypes 8.028 = S. cerevisiae 5.497 + S. paradoxus 1.953 + S. kudriavzevii 0.578, CEN7 497999-498119
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a CBS432#0#chrVIII: 531267 bp, 532 bins, mean haplotypes 8.779 = S. cerevisiae 6.265 + S. paradoxus 1.965 + S. kudriavzevii 0.549, CEN8 93531-93650
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a CBS432#0#chrIX: 443128 bp, 444 bins, mean haplotypes 8.284 = S. cerevisiae 6.009 + S. paradoxus 1.935 + S. kudriavzevii 0.340, CEN9 349774-349893
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a CBS432#0#chrX: 743843 bp, 744 bins, mean haplotypes 8.790 = S. cerevisiae 6.146 + S. paradoxus 1.924 + S. kudriavzevii 0.720, CEN10 434129-434248
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a CBS432#0#chrXI: 690553 bp, 691 bins, mean haplotypes 8.556 = S. cerevisiae 6.165 + S. paradoxus 1.943 + S. kudriavzevii 0.447, CEN11 461789-461907
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a CBS432#0#chrXII: 1023116 bp, 1024 bins, mean haplotypes 9.289 = S. cerevisiae 6.388 + S. paradoxus 1.948 + S. kudriavzevii 0.953, no centromere placed
+[2026-12-12 08:43:43 MST] plot_figures: Fig. 5a CBS432#0#chrXIII: 941477 bp, 942 bins, mean haplotypes 8.900 = S. cerevisiae 6.300 + S. paradoxus 1.959 + S. kudriavzevii 0.640, CEN13 262097-262217
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a CBS432#0#chrXIV: 778926 bp, 779 bins, mean haplotypes 9.139 = S. cerevisiae 6.523 + S. paradoxus 1.973 + S. kudriavzevii 0.644, CEN14 620073-620207
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a CBS432#0#chrXV: 1078405 bp, 1079 bins, mean haplotypes 8.880 = S. cerevisiae 6.317 + S. paradoxus 1.958 + S. kudriavzevii 0.605, CEN15 318084-318203
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a CBS432#0#chrXVI: 903028 bp, 904 bins, mean haplotypes 9.301 = S. cerevisiae 6.441 + S. paradoxus 1.984 + S. kudriavzevii 0.876, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a CBS432#0: 12021328 bp, genome mean 8.714 haplotypes = S. cerevisiae 6.125 of 7, S. paradoxus 1.951 of 2, S. kudriavzevii 0.638 of 3; centromeres 10 of 16, missing ['chrII', 'chrIII', 'chrIV', 'chrV', 'chrXII', 'chrXVI']
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0#chrI: 216969 bp, 217 bins, mean haplotypes 4.419 = S. cerevisiae 1.015 + S. paradoxus 0.591 + S. kudriavzevii 2.814, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0#chrII: 806230 bp, 807 bins, mean haplotypes 4.277 = S. cerevisiae 0.854 + S. paradoxus 0.463 + S. kudriavzevii 2.960, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0#chrIII: 355935 bp, 356 bins, mean haplotypes 3.946 = S. cerevisiae 0.717 + S. paradoxus 0.318 + S. kudriavzevii 2.911, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0#chrIV: 1470946 bp, 1471 bins, mean haplotypes 3.896 = S. cerevisiae 0.573 + S. paradoxus 0.353 + S. kudriavzevii 2.970, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0#chrV: 556891 bp, 557 bins, mean haplotypes 4.257 = S. cerevisiae 0.914 + S. paradoxus 0.389 + S. kudriavzevii 2.955, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0#chrVI: 288445 bp, 289 bins, mean haplotypes 4.603 = S. cerevisiae 1.374 + S. paradoxus 0.330 + S. kudriavzevii 2.898, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0#chrVII: 1119750 bp, 1120 bins, mean haplotypes 4.992 = S. cerevisiae 1.714 + S. paradoxus 0.346 + S. kudriavzevii 2.931, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0#chrVIII: 523467 bp, 524 bins, mean haplotypes 4.192 = S. cerevisiae 0.790 + S. paradoxus 0.446 + S. kudriavzevii 2.956, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0#chrIX: 456381 bp, 457 bins, mean haplotypes 3.915 = S. cerevisiae 0.761 + S. paradoxus 0.217 + S. kudriavzevii 2.937, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0#chrX: 719910 bp, 720 bins, mean haplotypes 4.070 = S. cerevisiae 0.667 + S. paradoxus 0.462 + S. kudriavzevii 2.940, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0#chrXI: 686475 bp, 687 bins, mean haplotypes 3.682 = S. cerevisiae 0.439 + S. paradoxus 0.317 + S. kudriavzevii 2.925, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0#chrXII: 1040685 bp, 1041 bins, mean haplotypes 4.639 = S. cerevisiae 1.039 + S. paradoxus 0.620 + S. kudriavzevii 2.981, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0#chrXIII: 921530 bp, 922 bins, mean haplotypes 4.407 = S. cerevisiae 0.959 + S. paradoxus 0.472 + S. kudriavzevii 2.976, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0#chrXIV: 797769 bp, 798 bins, mean haplotypes 3.937 = S. cerevisiae 0.643 + S. paradoxus 0.354 + S. kudriavzevii 2.940, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0#chrXV: 1050702 bp, 1051 bins, mean haplotypes 4.384 = S. cerevisiae 1.018 + S. paradoxus 0.398 + S. kudriavzevii 2.968, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0#chrXVI: 901691 bp, 902 bins, mean haplotypes 4.226 = S. cerevisiae 0.696 + S. paradoxus 0.565 + S. kudriavzevii 2.965, no centromere placed
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a IFO1802#0: 11913776 bp, genome mean 4.257 haplotypes = S. cerevisiae 0.885 of 7, S. paradoxus 0.420 of 2, S. kudriavzevii 2.951 of 3; centromeres 0 of 16, missing ['chrI', 'chrII', 'chrIII', 'chrIV', 'chrV', 'chrVI', 'chrVII', 'chrVIII', 'chrIX', 'chrX', 'chrXI', 'chrXII', 'chrXIII', 'chrXIV', 'chrXV', 'chrXVI']
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a zoom S288C#0#chrVI: mean 7.477, rank 1 from lowest on S288C#0; S. cerevisiae 5.872, S. paradoxus 1.522, S. kudriavzevii 0.084
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5a histogram: all sequences bp per sample depth {1: 6974572, 2: 20684323, 3: 27197144, 4: 6203227, 5: 2923640, 6: 1827754, 7: 62891372, 8: 2390293, 9: 1631123, 10: 10405365}
+[2026-12-12 08:43:44 MST] plot_figures: placeholder "PHRs at chromosome ends": Too few to plot: 2 of 606 sequence ends carry a PHR in 12 haplotypes (CIH#1#chrVII_8 qarm, CIH#1#chrXI_3 qarm).
+[2026-12-12 08:43:44 MST] plot_figures: placeholder "one chromosome end": No chromosome end with PHRs in more than one haplotype (12 haplotypes).
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5d fastga.none.paf AIS#2#chrVI: expected [0, 285396) 285396 bp, called Sk inside 284000, outside 0; best-homolog bp by species in the first 285396 bp {'S. cerevisiae': 4000, 'S. kudriavzevii': 281000}
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5d wfmash.none.paf AIS#2#chrVI: expected [0, 285396) 285396 bp, called Sk inside 280000, outside 0; best-homolog bp by species in the first 285396 bp {'S. kudriavzevii': 278000, 'S. cerevisiae': 2000}
+[2026-12-12 08:43:44 MST] plot_figures: Fig. 5d wfmash.giant_0.99.paf AIS#2#chrVI: expected [0, 285396) 285396 bp, called Sk inside 279000, outside 0; best-homolog bp by species in the first 285396 bp {'S. kudriavzevii': 278000, 'S. cerevisiae': 1000}
+[2026-12-12 08:43:45 MST] plot_figures: Fig. 5d fastga.none.paf AIS#2#chrVII: expected [36030, 1118811) 1082781 bp, called Sk inside 1077000, outside 0; best-homolog bp by species in the first 1118811 bp {'S. cerevisiae': 43811, 'S. kudriavzevii': 1065000}
+[2026-12-12 08:43:45 MST] plot_figures: Fig. 5d wfmash.none.paf AIS#2#chrVII: expected [36030, 1118811) 1082781 bp, called Sk inside 1063000, outside 0; best-homolog bp by species in the first 1118811 bp {'S. cerevisiae': 35000, 'S. kudriavzevii': 1056000, 'S. paradoxus': 6811}
+[2026-12-12 08:43:46 MST] plot_figures: Fig. 5d wfmash.giant_0.99.paf AIS#2#chrVII: expected [36030, 1118811) 1082781 bp, called Sk inside 1056970, outside 30; best-homolog bp by species in the first 1118811 bp {'S. cerevisiae': 29000, 'S. kudriavzevii': 1053000}
+[2026-12-12 08:43:46 MST] plot_figures: Fig. 5d fastga.none.paf AIS#1#chrIV: expected [0, 46370) 46370 bp, called Sk inside 45000, outside 0; best-homolog bp by species in the first 100000 bp {'S. cerevisiae': 55000, 'S. kudriavzevii': 45000}
+[2026-12-12 08:43:46 MST] plot_figures: Fig. 5d wfmash.none.paf AIS#1#chrIV: expected [0, 46370) 46370 bp, called Sk inside 44000, outside 0; best-homolog bp by species in the first 100000 bp {'S. kudriavzevii': 45000, 'S. cerevisiae': 54000}
+[2026-12-12 08:43:46 MST] plot_figures: Fig. 5d wfmash.giant_0.99.paf AIS#1#chrIV: expected [0, 46370) 46370 bp, called Sk inside 44000, outside 0; best-homolog bp by species in the first 100000 bp {'S. kudriavzevii': 45000, 'S. cerevisiae': 54000}
+[2026-12-12 08:43:46 MST] plot_figures: Fig. 5d fastga.none.paf: kept segments on other contigs of the control haplotypes: none
+[2026-12-12 08:43:46 MST] plot_figures: Fig. 5d wfmash.none.paf: kept segments on other contigs of the control haplotypes: none
+[2026-12-12 08:43:46 MST] plot_figures: Fig. 5d wfmash.giant_0.99.paf: kept segments on other contigs of the control haplotypes: AIS#1#chrV:521000-531000 Sp; AIS#1#chrV:537000-550916 Sp; AIS#1#chrX:0-12000 Sp; AIS#1#chrXII:686000-697000 Sk; AIS#1#chrXIV:0-16000 Sp; AIS#2#chrXII:754000-764000 Sk; AIS#2#chrXII:770000-782000 Sk
+[2026-12-12 08:43:48 MST] plot_figures: wrote /tmp/claude-1000/s/392310633780/scratchpad/fig-old/fig5-yeast.pdf
+[2026-12-12 08:43:48 MST] plot_figures: S1a align, FastGA, all pairs: 63.88 s, 1.347 GB
+[2026-12-12 08:43:48 MST] plot_figures: S1a align, wfmash, all pairs: 383.49 s, 10.117 GB
+[2026-12-12 08:43:48 MST] plot_figures: S1a align, wfmash, giant:0.99: 177.99 s, 8.077 GB
+[2026-12-12 08:43:48 MST] plot_figures: S1a align, wfmash, tree:5:2:0.05: 322.59 s, 10.105 GB
+[2026-12-12 08:43:48 MST] plot_figures: S1a SYNG index: 3.84 s, 0.027 GB
+[2026-12-12 08:43:48 MST] plot_figures: S1a impg index, FastGA PAF: 0.59 s, 0.048 GB
+[2026-12-12 08:43:48 MST] plot_figures: S1a query, CUP1 -d 10k: 0.01 s, 0.015 GB
+[2026-12-12 08:43:48 MST] plot_figures: S1a partition, BED: 1.93 s, 0.013 GB
+[2026-12-12 08:43:48 MST] plot_figures: S1a partition, graphs: 250.50 s, 129.076 GB
+[2026-12-12 08:43:48 MST] plot_figures: S1a lace: 41.87 s, 0.611 GB
+[2026-12-12 08:43:48 MST] plot_figures: S1a depth: 0.04 s, 0.015 GB
+[2026-12-12 08:43:48 MST] plot_figures: S1a untangle, PHR: 0.74 s, 0.019 GB
+[2026-12-12 08:43:48 MST] plot_figures: S1a map + genotype-infer, 30X: 16.15 s, 0.339 GB
+[2026-12-12 08:43:48 MST] plot_figures: S1b: PGGB /mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/graph/chrV/pggb/chrV.fa.gz.d43b9fa.11fba48.719d4a5.smooth.final.gfa
+[2026-12-12 08:43:48 MST] plot_figures: S1b wall time (s): impg 156.95 PGGB 498.26
+[2026-12-12 08:43:48 MST] plot_figures: S1b peak memory (GB): impg 2.546659328 PGGB 2.958852096
+[2026-12-12 08:43:48 MST] plot_figures: S1b graph bp (Mb): impg 1.335623 PGGB 1.277264
+[2026-12-12 08:43:48 MST] plot_figures: S1b nodes (k): impg 304.058 PGGB 277.625
+[2026-12-12 08:43:48 MST] plot_figures: S1c wfmash.giant_0.99.paf: recall by -m 1:0.3881, 2:0.7173, 3:0.9207
+[2026-12-12 08:43:48 MST] plot_figures: S1c wfmash.tree_5_2_0.05.paf: recall by -m 1:1.0, 2:0.9948, 3:0.9895
+[2026-12-12 08:43:48 MST] plot_figures: S1c wfmash.none.paf: recall by -m 1:0.9398, 2:0.8622, 3:0.849
+[2026-12-12 08:43:48 MST] plot_figures: S1c syng: recall by -m 1:0.9872, 2:0.979, 3:0.9696
+[2026-12-12 08:43:48 MST] plot_figures: placeholder "query time vs region size": Not in this run: the HPRC comparison (impg vs Shredtools vs vg chunk) is a separate human experiment.
+[2026-12-12 08:43:48 MST] plot_figures: wrote /tmp/claude-1000/s/392310633780/scratchpad/fig-old/figS1-cost.pdf
+[2026-12-12 08:43:48 MST] plot_figures: done

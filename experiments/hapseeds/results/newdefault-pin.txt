@@ -1,0 +1,10 @@
+[2026-12-12T08:11:29-07:00] impg /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/gixfix/impg-pin/target/release/impg (impg 0.5.0, e2de9f6f); input /mnt/nvme3n1/guarracino/impg-paper/yeast235/input/yeast12.fa; threads 32; CPUs 32-63
+[2026-12-12T08:12:32-07:00] newdefault: FastGA call:  -H -f2
+[2026-12-12T08:12:32-07:00] newdefault: num-mappings 1:1
+[2026-12-12T08:12:34-07:00] newdefault: PAF 110904 records md5 41444f7b47d888df22bf15d577270d27; /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/cand/hapf2_mm11/aln/alignments.paf 110904 records md5 41444f7b47d888df22bf15d577270d27: same
+[2026-12-12T08:12:59-07:00] olddefault: FastGA call:  -f12
+[2026-12-12T08:12:59-07:00] olddefault: num-mappings many:many'
+[2026-12-12T08:13:00-07:00] olddefault: PAF 43902 records md5 bffd4bcf02470b1c84a805101a6615c7; /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/default/aln/alignments.paf 43902 records md5 bffd4bcf02470b1c84a805101a6615c7: same
+[2026-12-12T08:13:00-07:00] joblist: 1 line(s): FastGA -f2 -H -T32 -l0 /mnt/nvme3n1/guarracino/impg-paper/yeast235/input/yeast12.fa > /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/newdefault/joblist/yeast12_vs_yeast12.paf
+[2026-12-12T08:13:52-07:00] joblist: FastGA PAF 210180 records
+[2026-12-12T08:13:52-07:00] end 09-newdefault

@@ -1,0 +1,15 @@
+graph	bp	mean_haplotypes	pct_all_12	mean_cerevisiae	mean_paradoxus	mean_kudriavzevii
+impg.06graph	583092	8.332	11.6	6.597	1.341	0.394
+impg.fastga.hapseeds	583092	8.958	28.3	6.577	1.347	1.033
+impg.fastga.nofilter	583092	9.001	28.2	6.630	1.349	1.022
+impg.fastga	583092	8.958	28.3	6.577	1.347	1.033
+impg.paf.fastga_allpairs	583092	8.786	28.1	6.480	1.279	1.026
+impg.paf.pggb_p75.nofilter	583092	8.746	26.4	6.482	1.307	0.958
+impg.paf.pggb_p75	583092	8.742	26.3	6.471	1.307	0.965
+impg.paf.wfmash_allpairs	583092	7.809	0.0	6.478	1.331	0.000
+impg.wfmash.p75	583092	8.860	27.8	6.505	1.335	1.019
+pggb.p75.final	583092	9.089	34.9	6.477	1.421	1.191
+seqwish0711.impg.fastga	583092	7.445	6.7	6.564	0.603	0.278
+seqwish0711.pggb_p75	583092	7.288	6.6	6.432	0.582	0.275
+seqwish.impg.fastga	583092	7.449	6.7	6.567	0.604	0.278
+seqwish.impg.paf.pggb_p75.nofilter	583092	7.290	6.6	6.433	0.582	0.275

@@ -1,0 +1,41 @@
+build	input	args	exit	records	md5	stderr_lines
+pangenome	chrV	-f2 -H -T32 chrV.fa	0	9263	053454f12505dec79421cd3d9b1da6ca	0
+pangenome	chrV	-f12 -T32 chrV.fa chrV.fa	0	3664	3edb1abfa67bad65f5d69cfbeaea3188	0
+pangenome	chrV	-f2 -H -T32 -l0 chrV.fa	1	0	d41d8cd98f00b204e9800998ecf8427e	5
+pangenome	chrV	-f12 -T32 -l0 chrV.fa chrV.fa	1	0	d41d8cd98f00b204e9800998ecf8427e	3
+pangenome	chrV	-f2 -H -T32 -l1 chrV.fa	1	0	d41d8cd98f00b204e9800998ecf8427e	3
+pangenome	chrV	-f12 -T32 -l1 chrV.fa chrV.fa	1	0	d41d8cd98f00b204e9800998ecf8427e	4
+pangenome	chrV	-f2 -H -T32 -l50 chrV.fa	1	0	d41d8cd98f00b204e9800998ecf8427e	8
+pangenome	chrV	-f12 -T32 -l50 chrV.fa chrV.fa	1	0	d41d8cd98f00b204e9800998ecf8427e	4
+pangenome	chrV	-f2 -H -T32 -l51 chrV.fa	0	9760	f05fa8bac816b4cd823cbe7c3c087a85	0
+pangenome	chrV	-f12 -T32 -l51 chrV.fa chrV.fa	0	3667	505638ce7636765c9820fe7afd5076f5	0
+pangenome	chrV	-f2 -H -T32 -l100 chrV.fa	0	9263	053454f12505dec79421cd3d9b1da6ca	0
+pangenome	chrV	-f12 -T32 -l100 chrV.fa chrV.fa	0	3664	3edb1abfa67bad65f5d69cfbeaea3188	0
+paf-gather-file	chrV	-f2 -H -T32 chrV.fa	0	9263	053454f12505dec79421cd3d9b1da6ca	0
+paf-gather-file	chrV	-f12 -T32 chrV.fa chrV.fa	0	3664	3edb1abfa67bad65f5d69cfbeaea3188	0
+paf-gather-file	chrV	-f2 -H -T32 -l0 chrV.fa	0	9760	f05fa8bac816b4cd823cbe7c3c087a85	0
+paf-gather-file	chrV	-f12 -T32 -l0 chrV.fa chrV.fa	0	3667	505638ce7636765c9820fe7afd5076f5	0
+paf-gather-file	chrV	-f2 -H -T32 -l1 chrV.fa	0	9760	f05fa8bac816b4cd823cbe7c3c087a85	0
+paf-gather-file	chrV	-f12 -T32 -l1 chrV.fa chrV.fa	0	3667	505638ce7636765c9820fe7afd5076f5	0
+paf-gather-file	chrV	-f2 -H -T32 -l50 chrV.fa	0	9760	f05fa8bac816b4cd823cbe7c3c087a85	0
+paf-gather-file	chrV	-f12 -T32 -l50 chrV.fa chrV.fa	0	3667	505638ce7636765c9820fe7afd5076f5	0
+paf-gather-file	chrV	-f2 -H -T32 -l51 chrV.fa	0	9760	f05fa8bac816b4cd823cbe7c3c087a85	0
+paf-gather-file	chrV	-f12 -T32 -l51 chrV.fa chrV.fa	0	3667	505638ce7636765c9820fe7afd5076f5	0
+paf-gather-file	chrV	-f2 -H -T32 -l100 chrV.fa	0	9263	053454f12505dec79421cd3d9b1da6ca	0
+paf-gather-file	chrV	-f12 -T32 -l100 chrV.fa chrV.fa	0	3664	3edb1abfa67bad65f5d69cfbeaea3188	0
+pangenome	yeast12	-f2 -H -T32 yeast12.fa	0	202946	e39f072dc72c2899760ef29f8f0fb681	0
+pangenome	yeast12	-f12 -T32 yeast12.fa yeast12.fa	0	71657	3a95cd2247337f38508a5db40776033c	0
+pangenome	yeast12	-f2 -H -T32 -l0 yeast12.fa	1	0	d41d8cd98f00b204e9800998ecf8427e	12
+pangenome	yeast12	-f12 -T32 -l0 yeast12.fa yeast12.fa	1	0	d41d8cd98f00b204e9800998ecf8427e	5
+pangenome	yeast12	-f2 -H -T32 -l1 yeast12.fa	1	0	d41d8cd98f00b204e9800998ecf8427e	13
+pangenome	yeast12	-f2 -H -T32 -l50 yeast12.fa	1	0	d41d8cd98f00b204e9800998ecf8427e	10
+pangenome	yeast12	-f2 -H -T32 -l51 yeast12.fa	0	210180	1c0a3db683ec43441288ebf8253c4bd7	0
+pangenome	yeast12	-f2 -H -T32 -l100 yeast12.fa	0	202946	e39f072dc72c2899760ef29f8f0fb681	0
+paf-gather-file	yeast12	-f2 -H -T32 yeast12.fa	0	202946	e39f072dc72c2899760ef29f8f0fb681	0
+paf-gather-file	yeast12	-f12 -T32 yeast12.fa yeast12.fa	0	71657	3a95cd2247337f38508a5db40776033c	0
+paf-gather-file	yeast12	-f2 -H -T32 -l0 yeast12.fa	0	210180	1c0a3db683ec43441288ebf8253c4bd7	0
+paf-gather-file	yeast12	-f12 -T32 -l0 yeast12.fa yeast12.fa	0	71830	93f85665392326270f79373710a5f8cc	0
+paf-gather-file	yeast12	-f2 -H -T32 -l1 yeast12.fa	0	210180	1c0a3db683ec43441288ebf8253c4bd7	0
+paf-gather-file	yeast12	-f2 -H -T32 -l50 yeast12.fa	0	210180	1c0a3db683ec43441288ebf8253c4bd7	0
+paf-gather-file	yeast12	-f2 -H -T32 -l51 yeast12.fa	0	210180	1c0a3db683ec43441288ebf8253c4bd7	0
+paf-gather-file	yeast12	-f2 -H -T32 -l100 yeast12.fa	0	202946	e39f072dc72c2899760ef29f8f0fb681	0

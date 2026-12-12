@@ -1,0 +1,15 @@
+[2026-12-11T21:37:14-07:00] pre413: e05ef8f5 Merge pull request #412 from pangenome/fix/refine-merge-homolog-axis, build exit 0
+[2026-12-11T21:40:49-07:00] m413: 6546e0a7 Merge pull request #413 from pangenome/feat/fastga-hapseeds-default, build exit 0
+[2026-12-11T21:44:35-07:00] fix: 11c07bb4 graph: given alignments keep --num-mappings many:many by default, build exit 0
+[2026-12-11T21:47:33-07:00] test on fix: exit 0, test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 2.93s
+[2026-12-11T21:50:12-07:00] test on 6546e0a: exit 101, test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 1.17s
+[2026-12-11T21:54:49-07:00] pre413 pggb.p75: GFA md5 e82b8a2c69718832e65b15615987c9a5, kept 178 of 183 alignments (n=many:many
+[2026-12-11T21:58:53-07:00] m413 pggb.p75: GFA md5 e82b8a2c69718832e65b15615987c9a5, kept 178 of 183 alignments (n=1:1
+[2026-12-11T22:02:41-07:00] fix pggb.p75: GFA md5 e82b8a2c69718832e65b15615987c9a5, kept 178 of 183 alignments (n=many:many
+[2026-12-11T22:05:27-07:00] pre413 wfmash.allpairs: GFA md5 77f19b713d4352fa54cdc851c1cd9f6c, kept 197 of 197 alignments (n=many:many
+[2026-12-11T22:08:08-07:00] m413 wfmash.allpairs: GFA md5 77f19b713d4352fa54cdc851c1cd9f6c, kept 197 of 197 alignments (n=1:1
+[2026-12-11T22:10:44-07:00] fix wfmash.allpairs: GFA md5 77f19b713d4352fa54cdc851c1cd9f6c, kept 197 of 197 alignments (n=many:many
+[2026-12-11T22:13:34-07:00] pre413 fastga.allpairs: GFA md5 45365c328e3694ce22a588bcb6c4b472, kept 2068 of 2068 alignments (n=many:many
+[2026-12-11T22:15:54-07:00] m413 fastga.allpairs: GFA md5 420221277c1340377f1776ff3ffcf478, kept 2036 of 2068 alignments (n=1:1
+[2026-12-11T22:19:17-07:00] fix fastga.allpairs: GFA md5 45365c328e3694ce22a588bcb6c4b472, kept 2068 of 2068 alignments (n=many:many
+[2026-12-11T22:19:17-07:00] end 11-graph-a

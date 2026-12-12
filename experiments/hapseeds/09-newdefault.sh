@@ -2,8 +2,8 @@
 # impg with haplotype seeds (-H -f2) and 1:1 as the FastGA default (pangenome/impg#413) on yeast12:
 # 1) impg align with no seed flags: PAF md5 against cand/hapf2_mm11 (impg a38babd, explicit flags)
 # 2) impg align --fastga-global-seeds --num-mappings many:many: PAF md5 against default/ (the old default, a38babd)
-# 3) impg align --format joblist -t 1: the FastGA line, then the line run as written (exit code, records). FastGA's own
-#    PAF output exits 1 on yeast12 ("Cannot write overlap gather file") at -T32 and at -T1, so the script stops there
+# 3) impg align --format joblist: the FastGA line, then the line run as written (exit code, records). Before FASTGA 7d8b5e0
+#    (impg #419) the line exited 1 on yeast12 ("Cannot write overlap gather file": -l0 kept empty local alignments)
 # Usage: 09-newdefault.sh IMPG_SOURCE_DIR   (on lambda01; CPUs 32-63, NUMA node 0, because 96-127 run 06-scaling.sh:
 # wall and CPU here are not comparable with the other tables, only the md5s)
 set -euxo pipefail
@@ -24,7 +24,7 @@ check() {   # NAME REFERENCE_PAF FLAGS...
 check newdefault "$W/cand/hapf2_mm11/aln/alignments.paf"
 check olddefault "$W/default/aln/alignments.paf" --fastga-global-seeds --num-mappings many:many
 O=$R/joblist; rm -rf "$O"; mkdir -p "$O"
-"$IMPG" align --sequence-files "$FA" --format joblist --aligner fastga --sparsify none -o "$O" -t 1 > "$O/joblist.log" 2>&1
+"$IMPG" align --sequence-files "$FA" --format joblist --aligner fastga --sparsify none -o "$O" -t "$THREADS" > "$O/joblist.log" 2>&1
 log "joblist: $(wc -l < "$O/align_jobs.txt") line(s): $(cat "$O/align_jobs.txt")"
 cd "$O"
 PATH=$SRC/target/release:$PATH run "$T" joblist.fastga bash "$O/align_jobs.txt" > "$O/fastga.log" 2>&1

@@ -1,0 +1,77 @@
+++ dirname scripts/59-ais-score.sh
++ source scripts/07-ctl-config.sh
++++ hostname -s
+++ '[' lambda01 = lambda01 ']'
+++ ROOT=/mnt/nvme3n1/guarracino/impg-paper/yeast235
+++ W=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl
+++ S=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts
+++ IMPG=/mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg
+++ FA_ALL=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.fa
+++ SP_ALL=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.species.tsv
+++ GFF=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ref/sgd/saccharomyces_cerevisiae.gff.gz
+++ Y12=/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/fig5
+++ Y12FA=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/yeast12.fa
+++ TOOLS=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin
+++ export PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ T=32
+++ PY=/usr/bin/python3
+++ ALPECHIN='AHL#0 AIE#0 AVB#0 CPG_1a#0'
+++ export TZ=MST7
+++ TZ=MST7
+++ export TMPDIR=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
+++ TMPDIR=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
+++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
++ v=def
++ O=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt
++ P=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais
++ A=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais
++ U=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/def/ais/untangle/w100/untangle
+++ cat /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/def/ais/55.done
++ '[' 0 = 0 ']'
++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/scores
++ log 'start: AIS scoring, variant def'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:07:10 MST] start: AIS scoring, variant def'
+[2026-12-12 09:07:10 MST] start: AIS scoring, variant def
++ DONORS=Sp,Sk
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/49-rule-a.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/def/ais/untangle/w100/untangle /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.species.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/clades.tsv AIS#1 AIS#2
++ cat /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/rulea_def.log
+[2026-12-12 09:07:32 MST] AIS#1 Sp: 2424024 BEDPE rows, 117906 windows with a donor or out-of-clade S. cerevisiae row, 1212 donor windows, 224 calls, 120870 bp
+[2026-12-12 09:07:38 MST] AIS#1 Sk: 2424024 BEDPE rows, 117362 windows with a donor or out-of-clade S. cerevisiae row, 846 donor windows, 119 calls, 84600 bp
+[2026-12-12 09:07:56 MST] AIS#2 Sp: 2292315 BEDPE rows, 110026 windows with a donor or out-of-clade S. cerevisiae row, 8543 donor windows, 2583 calls, 854211 bp
+[2026-12-12 09:08:03 MST] AIS#2 Sk: 2292315 BEDPE rows, 111642 windows with a donor or out-of-clade S. cerevisiae row, 13569 donor windows, 185 calls, 1356900 bp
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/58-ais-score.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_truth.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_zones.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.fa.fai rulea_def /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/rulea_def.kept.tsv
++ for sp in split1 split2
+++ awk '-F\t' -v s=split1 '$1==s && $11=="tune"{print $4","$5","$6","$7","$8","$9","$10}' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ruleb_selected.tsv
++ cfg=clade,jaccard,best,jaccard:0.98,0.05,10000,0
++ '[' -n clade,jaccard,best,jaccard:0.98,0.05,10000,0 ']'
++ n=ruleb_split1_def
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/17-opt-grid.py --panel ais --untangle /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/def/ais/untangle/w100/untangle --untangle-name ruleb_split1_def --species /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.species.tsv --fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.fa.fai --clades /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/clades.tsv --projection /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/recall.projection.tsv --ais /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_truth.tsv --endcalls /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/endcalls.tsv --queries AIS#1,AIS#2 --minlens 0,250,500,1000,2000,3000 --out /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ruleb_split1_def.grid.tsv --dump clade,jaccard,best,jaccard:0.98,0.05,10000,0
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/58-ais-score.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_truth.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_zones.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.fa.fai ruleb_split1_def /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ruleb_split1_def.kept.tsv
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/scores/ruleb_split1_def.tsv
++ log 'ruleb_split1_def (clade,jaccard,best,jaccard:0.98,0.05,10000,0): ruleb_split1_def	all	1407487	3 of 3	1352480	0.9609	136700	10919'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:08:40 MST] ruleb_split1_def (clade,jaccard,best,jaccard:0.98,0.05,10000,0): ruleb_split1_def	all	1407487	3 of 3	1352480	0.9609	136700	10919'
+[2026-12-12 09:08:40 MST] ruleb_split1_def (clade,jaccard,best,jaccard:0.98,0.05,10000,0): ruleb_split1_def	all	1407487	3 of 3	1352480	0.9609	136700	10919
++ for sp in split1 split2
+++ awk '-F\t' -v s=split2 '$1==s && $11=="tune"{print $4","$5","$6","$7","$8","$9","$10}' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ruleb_selected.tsv
++ cfg=clade,jaccard,best,identity:0.98,0.05,10000,250
++ '[' -n clade,jaccard,best,identity:0.98,0.05,10000,250 ']'
++ n=ruleb_split2_def
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/17-opt-grid.py --panel ais --untangle /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/def/ais/untangle/w100/untangle --untangle-name ruleb_split2_def --species /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.species.tsv --fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.fa.fai --clades /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/clades.tsv --projection /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/recall.projection.tsv --ais /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_truth.tsv --endcalls /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/endcalls.tsv --queries AIS#1,AIS#2 --minlens 0,250,500,1000,2000,3000 --out /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ruleb_split2_def.grid.tsv --dump clade,jaccard,best,identity:0.98,0.05,10000,250
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/58-ais-score.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_truth.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_zones.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.fa.fai ruleb_split2_def /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ruleb_split2_def.kept.tsv
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/scores/ruleb_split2_def.tsv
++ log 'ruleb_split2_def (clade,jaccard,best,identity:0.98,0.05,10000,250): ruleb_split2_def	all	1407487	3 of 3	1356280	0.9636	142000	18900'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:09:09 MST] ruleb_split2_def (clade,jaccard,best,identity:0.98,0.05,10000,250): ruleb_split2_def	all	1407487	3 of 3	1356280	0.9636	142000	18900'
+[2026-12-12 09:09:09 MST] ruleb_split2_def (clade,jaccard,best,identity:0.98,0.05,10000,250): ruleb_split2_def	all	1407487	3 of 3	1356280	0.9636	142000	18900
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/scores/rulea_def.tsv
++ log 'rulea_def: rulea_def	all	1407487	3 of 3	1351080	0.9599	990623	62938'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:09:09 MST] rulea_def: rulea_def	all	1407487	3 of 3	1351080	0.9599	990623	62938'
+[2026-12-12 09:09:09 MST] rulea_def: rulea_def	all	1407487	3 of 3	1351080	0.9599	990623	62938
++ log end
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:09:09 MST] end'
+[2026-12-12 09:09:09 MST] end

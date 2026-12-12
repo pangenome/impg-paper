@@ -478,7 +478,7 @@ Rule (b) selection (`ruleb_selected.tsv`, full grid with the F1 of every configu
 - Split 2, tuned on AVB+CPG_1a: clade jaccard best identity:0.98 0.05 10 kb 250, F1 0.8851 on AVB+CPG_1a (139 of 152), then once on AHL+AIE: F1 0.8791, 140 of 148.
 - Each best configuration is the only one at its F1. "b_heldout" below scores AHL and AIE with the split 2 configuration and AVB and CPG_1a with the split 1 configuration, so every haplotype is scored with a rule tuned on the other two.
 
-Main table (`main_published.tsv`, untangle -w 100, published intervals found of 300, bp recall, call bp outside the intervals interior and within 30 kb of a contig end; totals recomputed from the per-haplotype values):
+Main table (`results/final/supp_dangiolo300_main.tsv`, untangle -w 100, published intervals found of 300, bp recall, call bp outside the intervals interior and within 30 kb of a contig end; totals recomputed from the per-haplotype values):
 
 | alignment | rule | AHL | AIE | AVB | CPG_1a | total | bp recall | false int bp | false end bp |
 |---|---|---|---|---|---|---|---|---|---|
@@ -491,13 +491,13 @@ Main table (`main_published.tsv`, untangle -w 100, published intervals found of 
 
 For context only, not neutral: the hs11 call rule that we tuned on our strict-marker truth (clade identity k5 identity:0.9 0.2 5 kb 0) finds 298 of 300 with hs11 -w 100 (`published/hs11rule_hs11.hom.score.tsv`).
 
-Missed intervals (`published_missed.tsv`, each with its length, untangle windows, median best S. cerevisiae and S. paradoxus identity, and reason):
+Missed intervals (`results/final/supp_dangiolo300_missed.tsv`, each with its length, untangle windows, median best S. cerevisiae and S. paradoxus identity, and reason):
 - Rule (a), impg align default, 4: AIE DBVPG6765 chrXIV 25,504-30,245 (4,741 bp, tie: median identity 1.000 to a non-Alpechin S. cerevisiae and 1.000 to a S. paradoxus haplotype), AIE chrX 37,249-37,415 (166 bp, S. cerevisiae closer, 0.990 against 0.940), AVB and CPG_1a chrVII 39,787-40,368 (581 bp, S. cerevisiae closer, 1.000 against 0.960).
 - Rule (b) held-out, impg align default, 15: the 4 above plus chrXIV 25,504-30,245 in AHL, AVB and CPG_1a (tie), AIE chrXII 249,731-249,867 (136 bp, S. cerevisiae closer), and 7 intervals where S. paradoxus is closer but the tuned rule keeps no call (min-donor 0.98): AHL chrVII 455,688-455,774 (86 bp) and chrXIII 869,440-870,644 (1,204 bp), AIE chrVI 42,698-42,909 (211 bp) and chrXVI 795,073-795,296 (223 bp), AVB chrVII 455,688-455,774 (86 bp), CPG_1a chrXIII 869,440-872,636 (3,196 bp) and chrXII 385,842-386,425 (583 bp).
 
-Limit of the published truth on these assemblies (`published_limit.tsv`, median over the 100 bp windows of the impg align default untangle): 291 of 300 intervals have S. paradoxus-like sequence (S. paradoxus closer), 5 have S. cerevisiae closer (AIE chrX 37,249-37,415 and chrXII 249,731-249,867, AVB and CPG_1a chrVII 39,787-40,368, CPG_1a chrVII 455,688-455,774), and 4 are ties at identity 1.000 (chrXIV 25,504-30,245 in all four haplotypes). Same counts with hs11 and wfmash70. These 9 stay in the truth. Possible causes, not tested: different isolates (D'Angiolo sequenced their isolates with Illumina, ScRAP assembled possibly different ones, CPG against the spore CPG_1a), and S. paradoxus-like sequence shared with a non-Alpechin S. cerevisiae haplotype (identity 1.000 to both).
+Limit of the published truth on these assemblies (`results/final/supp_dangiolo300_limit.tsv`, median over the 100 bp windows of the impg align default untangle): 291 of 300 intervals have S. paradoxus-like sequence (S. paradoxus closer), 5 have S. cerevisiae closer (AIE chrX 37,249-37,415 and chrXII 249,731-249,867, AVB and CPG_1a chrVII 39,787-40,368, CPG_1a chrVII 455,688-455,774), and 4 are ties at identity 1.000 (chrXIV 25,504-30,245 in all four haplotypes). Same counts with hs11 and wfmash70. These 9 stay in the truth. Possible causes, not tested: different isolates (D'Angiolo sequenced their isolates with Illumina, ScRAP assembled possibly different ones, CPG against the spore CPG_1a), and S. paradoxus-like sequence shared with a non-Alpechin S. cerevisiae haplotype (identity 1.000 to both).
 
-Heterozygous intervals (`published_heterozygous.tsv`, scored apart): DBVPG6765 chrXIV 736,322-737,789 in AHL and AVB and 736,322-749,217 in CPG. With every alignment and rule, AHL and AVB are not found (S. cerevisiae closer, 1.000 against 0.945 and 0.940) and CPG_1a is found (3,496 bp of S. paradoxus calls), consistent with haploid assemblies that carry one of the two copies.
+Heterozygous intervals (`results/final/supp_dangiolo300_heterozygous.tsv`, scored apart): DBVPG6765 chrXIV 736,322-737,789 in AHL and AVB and 736,322-749,217 in CPG. With every alignment and rule, AHL and AVB are not found (S. cerevisiae closer, 1.000 against 0.945 and 0.940) and CPG_1a is found (3,496 bp of S. paradoxus calls), consistent with haploid assemblies that carry one of the two copies.
 
 Note: `lift.log.txt`, `identity.log.txt` and `rulea.log.txt` hold the lines of a first run that stopped at the heterozygous scoring (division by zero in `33-runscore.py` for a haplotype without intervals) and of the complete run.
 
@@ -554,3 +554,32 @@ Part 1, AIS, set before scoring (2026-12-12):
 - Scores per region (`58-ais-score.py`): found (a S. kudriavzevii call overlaps it), bp recall (S. kudriavzevii call bp inside it over its bp), and false bp: call bp of any donor on AIS#1 and AIS#2 that is neither S. kudriavzevii inside a truth region nor inside a breakpoint zone (so an S. paradoxus call inside a truth region is false), interior and within 30 kb of a contig end.
 
 Scoring of Part 2: the 173 confirmed intervals scored with `33-runscore.py` on the kept segments of rule (a) and of the frozen rule (b) configurations already made for the 300 (`results/published/`), and `52-published-report.py` for missed intervals and identity classes; false bp are call bp outside the 173 confirmed intervals, so calls on the 127 unconfirmed intervals count as false.
+
+Main truth for the paper (user decision 2026-12-12, truth A): AIS (ScRAP, positive control) plus the 173 D'Angiolo intervals confirmed by Peter et al. 2018. The 300 D'Angiolo intervals are supplementary (`results/final/supp_dangiolo300_*.tsv`), and the truths we built (strict markers, D'Angiolo markers) stay supplementary (`results/final/supp_built_by_us_*.tsv`).
+
+Limits to state in the caption:
+- Same reads: Peter's ORFs confirm the D'Angiolo intervals with a different method on the same Illumina runs (ERP014555), not with independent data, and neither study looked at the ScRAP assemblies.
+- Short-interval bias of full containment: a confirming ORF must lie fully inside the interval, so short intervals are rarely confirmed. Confirmed by length: under 1 kb 0 of 45, 1-2 kb 7 of 41, 2-5 kb 43 of 86, 5-10 kb 55 of 56, 10 kb and over 68 of 72. Median length 6,879 bp confirmed against 1,520 bp unconfirmed (shortest confirmed 1,492 bp). The confirmed set therefore tests the long introgressions, not the short ones.
+- On the 300 published intervals the same calls find 296 of 300 (rule a) and 285 of 300 (rule b held-out) with the default; the misses are short intervals (`results/final/supp_dangiolo300_missed.tsv`).
+
+Results (run 2026-12-12 08:56 to 09:12 MST, after the rules were committed in abba59a, 321fb0c and 8f35c55; `57-confirmed.sh`, `55-ais-align.sh`, `59-ais-score.sh`, `60-confirmed-final.py`; main table `results/final/main_confirmed.tsv`, inputs in `results/confirmed/`). False bp: call bp outside the truth, interior / within 30 kb of a contig end.
+
+| truth | alignment | rule | found | bp recall | false interior bp | false end bp |
+|---|---|---|---|---|---|---|
+| AIS (3 regions, 1,407,487 bp) | default | a | 3 of 3 | 0.9599 | 990,623 | 62,938 |
+| AIS | default | b split1 | 3 of 3 | 0.9609 | 136,700 | 10,919 |
+| AIS | default | b split2 | 3 of 3 | 0.9636 | 142,000 | 18,900 |
+| AIS | hs11 | a | 3 of 3 | 0.9600 | 902,523 | 81,147 |
+| AIS | hs11 | b split1 | 3 of 3 | 0.9612 | 71,800 | 9,915 |
+| AIS | hs11 | b split2 | 3 of 3 | 0.9639 | 72,000 | 20,800 |
+| confirmed D'Angiolo (173 intervals, 1,691,094 bp in the haplotypes) | default | a | 173 of 173 | 0.9647 | 389,889 | 411,288 |
+| confirmed D'Angiolo | default | b held-out | 173 of 173 | 0.9741 | 271,143 | 319,908 |
+| confirmed D'Angiolo | hs11 | a | 173 of 173 | 0.9659 | 420,089 | 492,984 |
+| confirmed D'Angiolo | hs11 | b held-out | 173 of 173 | 0.9709 | 267,643 | 321,308 |
+| confirmed D'Angiolo | wfmash70 | a | 173 of 173 | 0.9720 | 491,876 | 702,035 |
+| confirmed D'Angiolo | wfmash70 | b held-out | 173 of 173 | 0.9656 | 261,206 | 454,314 |
+
+- Per strain and per region rows are in `results/final/main_confirmed.tsv`. wfmash70 on AIS is still aligning (started 08:57 MST); its AIS rows will be added by `61-chain-ais-wfmash.sh` and `60-confirmed-final.py ... def hs11 wfmash70`.
+- On the confirmed set, the false bp include calls on the 127 unconfirmed D'Angiolo intervals.
+- Rule (a) on AIS: 829,911 of the 990,623 false interior bp (default) are S. paradoxus calls inside the S. kudriavzevii regions or breakpoint zones (hs11: 831,700 bp). Rule (a) compares each donor only with S. cerevisiae, and inside S. kudriavzevii sequence S. paradoxus is also closer than S. cerevisiae, so the same windows are called both. We keep the frozen rule and report this. The frozen rule (b) configurations take the rank-1 donor and call 2,611 bp of S. paradoxus there (default, split1).
+- AIS alignment, ais panel (23 haplotypes), lambda01 at load about 500 on 256 cores: default 5 min 21.26 s, 4.58 GB, 352,611 PAF records; hs11 8 min 22.80 s, 7.23 GB, 380,415 PAF records.

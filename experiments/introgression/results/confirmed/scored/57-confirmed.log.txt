@@ -1,0 +1,124 @@
+++ dirname scripts/57-confirmed.sh
++ source scripts/07-ctl-config.sh
++++ hostname -s
+++ '[' lambda01 = lambda01 ']'
+++ ROOT=/mnt/nvme3n1/guarracino/impg-paper/yeast235
+++ W=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl
+++ S=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts
+++ IMPG=/mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg
+++ FA_ALL=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.fa
+++ SP_ALL=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.species.tsv
+++ GFF=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ref/sgd/saccharomyces_cerevisiae.gff.gz
+++ Y12=/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/fig5
+++ Y12FA=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/yeast12.fa
+++ TOOLS=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin
+++ export PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ T=32
+++ PY=/usr/bin/python3
+++ ALPECHIN='AHL#0 AIE#0 AVB#0 CPG_1a#0'
+++ export TZ=MST7
+++ TZ=MST7
+++ export TMPDIR=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
+++ TMPDIR=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
+++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
++ O=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt
++ P=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl
++ D=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published
++ C=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed
++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed
++ log 'start: confirmed set'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 08:56:59 MST] start: confirmed set'
+[2026-12-12 08:56:59 MST] start: confirmed set
++ awk '-F\t' 'NR==1 || $6=="yes"{print $1"\t"$2"\t"$3}' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/peter2018/confirmed.tsv
++ awk '-F\t' 'NR==FNR{k[$1"\t"$2"\t"$3]=1; next} FNR==1 || k[$1"\t"$2"\t"$3]' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/confirmed.keys /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_hom.tsv
+++ wc -l
++ log 'confirmed intervals: 173'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 08:56:59 MST] confirmed intervals: 173'
+[2026-12-12 08:56:59 MST] confirmed intervals: 173
++ cp /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_het.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/identity_het_def.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/identity_het_hs11.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/identity_het_wfmash70.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/
++ for v in def hs11 wfmash70
++ awk '-F\t' 'NR==FNR{k[$7"\t"$8"\t"$9]=1; next} FNR==1 || k[$2"\t"$3"\t"$4]' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/intervals_hom.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/identity_hom_def.tsv
++ for n in rulea_$v ruleb_split1_$v ruleb_split2_$v
++ ln -sf /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/rulea_def.kept.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/rulea_def.kept.tsv
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/33-runscore.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/intervals_hom.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa.fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/rulea_def.hom.missed.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/rulea_def.kept.tsv
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/rulea_def.hom.score.tsv
++ log 'rulea_def: all4	173	173	1691094	0.9648	389889	411288'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 08:56:59 MST] rulea_def: all4	173	173	1691094	0.9648	389889	411288'
+[2026-12-12 08:56:59 MST] rulea_def: all4	173	173	1691094	0.9648	389889	411288
++ for n in rulea_$v ruleb_split1_$v ruleb_split2_$v
++ ln -sf /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ruleb_split1_def.kept.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split1_def.kept.tsv
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/33-runscore.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/intervals_hom.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa.fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split1_def.hom.missed.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split1_def.kept.tsv
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split1_def.hom.score.tsv
++ log 'ruleb_split1_def: all4	173	173	1691094	0.9731	268549	298616'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 08:56:59 MST] ruleb_split1_def: all4	173	173	1691094	0.9731	268549	298616'
+[2026-12-12 08:56:59 MST] ruleb_split1_def: all4	173	173	1691094	0.9731	268549	298616
++ for n in rulea_$v ruleb_split1_$v ruleb_split2_$v
++ ln -sf /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ruleb_split2_def.kept.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split2_def.kept.tsv
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/33-runscore.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/intervals_hom.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa.fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split2_def.hom.missed.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split2_def.kept.tsv
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split2_def.hom.score.tsv
++ log 'ruleb_split2_def: all4	173	173	1691094	0.9772	288472	327808'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 08:56:59 MST] ruleb_split2_def: all4	173	173	1691094	0.9772	288472	327808'
+[2026-12-12 08:56:59 MST] ruleb_split2_def: all4	173	173	1691094	0.9772	288472	327808
++ for v in def hs11 wfmash70
++ awk '-F\t' 'NR==FNR{k[$7"\t"$8"\t"$9]=1; next} FNR==1 || k[$2"\t"$3"\t"$4]' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/intervals_hom.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/identity_hom_hs11.tsv
++ for n in rulea_$v ruleb_split1_$v ruleb_split2_$v
++ ln -sf /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/rulea_hs11.kept.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/rulea_hs11.kept.tsv
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/33-runscore.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/intervals_hom.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa.fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/rulea_hs11.hom.missed.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/rulea_hs11.kept.tsv
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/rulea_hs11.hom.score.tsv
++ log 'rulea_hs11: all4	173	173	1691094	0.9659	420089	492984'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 08:56:59 MST] rulea_hs11: all4	173	173	1691094	0.9659	420089	492984'
+[2026-12-12 08:56:59 MST] rulea_hs11: all4	173	173	1691094	0.9659	420089	492984
++ for n in rulea_$v ruleb_split1_$v ruleb_split2_$v
++ ln -sf /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ruleb_split1_hs11.kept.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split1_hs11.kept.tsv
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/33-runscore.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/intervals_hom.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa.fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split1_hs11.hom.missed.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split1_hs11.kept.tsv
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split1_hs11.hom.score.tsv
++ log 'ruleb_split1_hs11: all4	173	173	1691094	0.9699	265149	304808'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 08:56:59 MST] ruleb_split1_hs11: all4	173	173	1691094	0.9699	265149	304808'
+[2026-12-12 08:56:59 MST] ruleb_split1_hs11: all4	173	173	1691094	0.9699	265149	304808
++ for n in rulea_$v ruleb_split1_$v ruleb_split2_$v
++ ln -sf /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ruleb_split2_hs11.kept.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split2_hs11.kept.tsv
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/33-runscore.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/intervals_hom.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa.fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split2_hs11.hom.missed.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split2_hs11.kept.tsv
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split2_hs11.hom.score.tsv
++ log 'ruleb_split2_hs11: all4	173	173	1691094	0.9740	280372	348508'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 08:56:59 MST] ruleb_split2_hs11: all4	173	173	1691094	0.9740	280372	348508'
+[2026-12-12 08:56:59 MST] ruleb_split2_hs11: all4	173	173	1691094	0.9740	280372	348508
++ for v in def hs11 wfmash70
++ awk '-F\t' 'NR==FNR{k[$7"\t"$8"\t"$9]=1; next} FNR==1 || k[$2"\t"$3"\t"$4]' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/intervals_hom.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/identity_hom_wfmash70.tsv
++ for n in rulea_$v ruleb_split1_$v ruleb_split2_$v
++ ln -sf /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/rulea_wfmash70.kept.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/rulea_wfmash70.kept.tsv
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/33-runscore.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/intervals_hom.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa.fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/rulea_wfmash70.hom.missed.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/rulea_wfmash70.kept.tsv
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/rulea_wfmash70.hom.score.tsv
++ log 'rulea_wfmash70: all4	173	173	1691094	0.9720	491876	702035'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 08:56:59 MST] rulea_wfmash70: all4	173	173	1691094	0.9720	491876	702035'
+[2026-12-12 08:56:59 MST] rulea_wfmash70: all4	173	173	1691094	0.9720	491876	702035
++ for n in rulea_$v ruleb_split1_$v ruleb_split2_$v
++ ln -sf /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ruleb_split1_wfmash70.kept.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split1_wfmash70.kept.tsv
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/33-runscore.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/intervals_hom.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa.fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split1_wfmash70.hom.missed.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split1_wfmash70.kept.tsv
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split1_wfmash70.hom.score.tsv
++ log 'ruleb_split1_wfmash70: all4	173	173	1691094	0.9644	258912	439655'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 08:57:00 MST] ruleb_split1_wfmash70: all4	173	173	1691094	0.9644	258912	439655'
+[2026-12-12 08:57:00 MST] ruleb_split1_wfmash70: all4	173	173	1691094	0.9644	258912	439655
++ for n in rulea_$v ruleb_split1_$v ruleb_split2_$v
++ ln -sf /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ruleb_split2_wfmash70.kept.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split2_wfmash70.kept.tsv
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/33-runscore.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/intervals_hom.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa.fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split2_wfmash70.hom.missed.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split2_wfmash70.kept.tsv
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/ruleb_split2_wfmash70.hom.score.tsv
++ log 'ruleb_split2_wfmash70: all4	173	173	1691094	0.9688	274861	463302'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 08:57:00 MST] ruleb_split2_wfmash70: all4	173	173	1691094	0.9688	274861	463302'
+[2026-12-12 08:57:00 MST] ruleb_split2_wfmash70: all4	173	173	1691094	0.9688	274861	463302
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/52-published-report.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/final
++ log end
+++ date '+%F %T %Z'
++ echo '[2026-12-12 08:57:00 MST] end'
+[2026-12-12 08:57:00 MST] end

@@ -1,0 +1,16 @@
+alignment	haplotype	intervals	sp_closer	sc_closer	tie	no_window
+default	AHL	49	49	0	0	0
+default	AIE	41	41	0	0	0
+default	AVB	42	42	0	0	0
+default	CPG_1a	41	41	0	0	0
+default	all4	173	173	0	0	0
+hs11	AHL	49	49	0	0	0
+hs11	AIE	41	41	0	0	0
+hs11	AVB	42	42	0	0	0
+hs11	CPG_1a	41	41	0	0	0
+hs11	all4	173	173	0	0	0
+wfmash70	AHL	49	49	0	0	0
+wfmash70	AIE	41	41	0	0	0
+wfmash70	AVB	42	42	0	0	0
+wfmash70	CPG_1a	41	41	0	0	0
+wfmash70	all4	173	173	0	0	0

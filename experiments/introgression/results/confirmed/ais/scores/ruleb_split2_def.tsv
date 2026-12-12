@@ -1,0 +1,5 @@
+label	region	region_bp	found	sk_bp_inside	recall	false_interior_bp	false_end30kb_bp
+ruleb_split2_def	AIS#2#chrVI:0-285396	285396	yes	273000	0.9566		
+ruleb_split2_def	AIS#1#chrIV:0-44245	44245	yes	42145	0.9525		
+ruleb_split2_def	AIS#2#chrVII:40965-1118811	1077846	yes	1041135	0.9659		
+ruleb_split2_def	all	1407487	3 of 3	1356280	0.9636	142000	18900

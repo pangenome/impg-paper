@@ -16,11 +16,11 @@ impg: main db9b71d (2026-12-11, contains a38babd, the #399 masking), built by `0
 | `00-build.sh COMMIT` | Clones and builds impg at COMMIT, checks that it contains a38babd |
 | `01-run.sh K IMPG` | `impg syng --syncmer-length K --smer-length 8`, then per sample `impg map -o pack`, `impg map -o gaf`, `impg genotype-infer` with the options of genotype-cosigt/07-impg-variants.sh (PR defaults: masking on, min span 0.8, min anchors 2) and the k=63 partitions `analysis/yeast12/genotype/partitions.ref-first.bed` (same windows for every K), score A with genotype_score.py, and the example window `S288C#0#chrVII:441094-500182` with `impg genotype cos --min-span-fraction 0 --emit-report` on pos.AIS.30. Its block of `genotype cos` on one row per partition (124 windows) is superseded by 03-masked.sh |
 | `03-masked.sh K IMPG` | `impg genotype cos` (genotype-infer defaults) on the 305 windows genotype-infer typed for pos.AIS.30, sums `#shared_nodes_masked` |
-| `02-summary.py SK K...` | The table below; the error set is taken from the first K (63) |
+| `02-summary.py SK K...` | The table below. The error set is taken from the first K (63) |
 
-Smer length: s = 8 works for every k here; impg requires k odd and k > s (main.rs `resolve_syng_syncmer_params`).
+Smer length: s = 8 works for every k here. impg requires k odd and k > s (main.rs `resolve_syng_syncmer_params`).
 syng selects closed syncmers, a k-mer whose smallest s-mer is at its first or last position, so the density is about 2/(k-s+1): 1 per 28 bp at k=63, 1 per 7 bp at k=21.
-No length needed a different s, so we did not test one; the cost of the higher density shows up as more nodes (GBWT vertices below).
+No length needed a different s, so we did not test one. The cost of the higher density shows up as more nodes (GBWT vertices below).
 
 The k=63 control with db9b71d reproduces the PR column of genotype-cosigt (`variants/pr`): identical score A for all 9 samples and identical calls for pos.AIS.30, sra.AIS and sim.30.
 
@@ -63,9 +63,9 @@ The k=63 control with db9b71d reproduces the PR column of genotype-cosigt (`vari
 Definitions:
 - Score A: genotype_score.py, the fraction of window bp where both called haplotypes are within 0.001 identity of the best panel haplotype for each true haplotype.
 - AIS error windows fixed: of the 40 pos.AIS.30 windows that k=63 calls AIS#1/AIS#1 or AIS#2/AIS#2 with status one_correct (1341478 bp), those where at least half of the bp now lie in windows scored both_correct with phases AIS#1 and AIS#2.
-- Masked nodes: `#shared_nodes_masked` of `impg genotype cos` summed over the windows it typed (a node masked in two windows counts twice); windows where cos stops ("sample pack has zero coverage over candidate graph features" or "no syng genotype candidates") report none.
+- Masked nodes: `#shared_nodes_masked` of `impg genotype cos` summed over the windows it typed (a node masked in two windows counts twice). Windows where cos stops ("sample pack has zero coverage over candidate graph features" or "no syng genotype candidates") report none.
 - NO_CALL: rows with status NO_CALL in the genotype-infer calls.
-- Times are wall seconds under `/usr/bin/time`, summed over the 9 samples; RSS is the largest peak among the 9.
+- Times are wall seconds under `/usr/bin/time`, summed over the 9 samples. RSS is the largest peak among the 9.
 
 Tuned samples (positive controls), mean score A of pos.S288C.10/30 and pos.AIS.10/30: k=63 0.9303, k=51 0.9353, k=41 0.9372, k=31 0.9406, k=21 0.7270.
 Holdout sra.AIS (public AIS reads, never tuned on): k=63 0.7834, k=51 0.7984, k=41 0.8021, k=31 0.8089, k=21 0.6122.
@@ -77,12 +77,12 @@ From k=31 AIS#2 passes the 0.8 span minimum and the call changes from AIS#1/AIS#
 
 What shorter syncmers break: paralog candidates.
 pos.S288C.30 drops from 0.9949 (k=63) to 0.9941, 0.9835, 0.9655 and 0.6996, and its wrong windows rise from 6 to 13 at k=31 and 61 (48 one_correct, 9 none_correct, 4 true haplotype absent) at k=21.
-Example S288C#0#chrII:35932-100160 at k=31: impg calls S288C#0#chrII:35935-100186 + S288C#0#chrV:363329-436241, the chrV copy with 48 anchors against 5572 but span 0.834, above the 0.8 minimum; at k=63 the call is S288C/S288C and correct.
+Example S288C#0#chrII:35932-100160 at k=31: impg calls S288C#0#chrII:35935-100186 + S288C#0#chrV:363329-436241, the chrV copy with 48 anchors against 5572 but span 0.834, above the 0.8 minimum. At k=63 the call is S288C/S288C and correct.
 At k=21, 61 of the 74 wrong phase rows of pos.S288C.30 are S288C#0 intervals on another contig.
 Short syncmers occur more often elsewhere in the panel: masked nodes per syncmer node (sum over windows / (GBWT vertices / 2)) are 0.279, 0.301, 0.344, 0.435 and 3.722 for k = 63, 51, 41, 31, 21.
 The held-out BBF reads (sim.*) do not gain: sim.5 0.5583 (k=63) vs 0.5215 (k=31), sim.10 0.5907 vs 0.5513, sim.2 0.5556 vs 0.5818, sim.30 0.5654 vs 0.5539.
 
-Costs: the index grows from 31640307 bytes (k=63) to 46442593 (k=31) and 71441290 (k=21); genotype-infer, summed over the 9 samples, from 162.2 s to 434.1 s (k=31) and 4210.5 s (k=21), peak RSS from 364816 KiB to 769504 KiB and 2174136 KiB.
+Costs: the index grows from 31640307 bytes (k=63) to 46442593 (k=31) and 71441290 (k=21). Summed over the 9 samples, genotype-infer time rises from 162.2 s to 434.1 s (k=31) and 4210.5 s (k=21), and its peak RSS from 364816 KiB to 769504 KiB and 2174136 KiB.
 sra.AIS genotype-infer alone takes 49.3 s at k=63 and 2307.9 s at k=21.
 The k=21 time is a serial dependency, not compute: about 130% CPU on 32 threads, spent in the read-walk evidence of the GAF, where linked candidate pairs for sim.30 rise from 1291722 (k=63) to 17366488 (k=31) and 93124659 (k=21).
 impg map and syng build stay under 25 s and 9 s per length.

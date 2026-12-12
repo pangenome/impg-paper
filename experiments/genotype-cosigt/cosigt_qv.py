@@ -18,9 +18,9 @@ higher sum is kept (benchmark_qv.sh:69-90). QVmax(t) = max over the genotyping g
 (QV1 + QV2) / (QVmax1 + QVmax2) (benchmark_qv.sh:41-59, 95-100), computed here for every sample.
 Regions where COSIGT cannot build the genotyping graph (no assembly spans both flanks) are excluded and counted.
 
-Usage: cosigt_qv.py prepare FLIPPED_DIR GENO_RESULTS BED PANEL_FA OUT_DIR TOOL=SAMPLE=CALLS ...
+Usage: cosigt_qv.py prepare FLIPPED_DIR GENO_RESULTS[,GENO_RESULTS...] BED PANEL_FA OUT_DIR TOOL=SAMPLE=CALLS ...
        cosigt_qv.py assemble OUT_DIR
-CALLS is a COSIGT results dir (cosigt:...) or an impg mosaic TSV. prepare writes OUT_DIR/seq/*.fa, OUT_DIR/pairs.tsv (pred
+CALLS is cosigt:RESULTS_DIR[,RESULTS_DIR...] or an impg mosaic TSV. prepare writes OUT_DIR/seq/*.fa, OUT_DIR/pairs.tsv (pred
 file, true file) and OUT_DIR/plan.json; cosigt_qv.sh runs compute_qv on pairs.tsv into OUT_DIR/qv.tsv; assemble writes
 OUT_DIR/qv_regions.tsv and OUT_DIR/qv_summary.tsv."""
 import collections, hashlib, json, os, statistics, sys, time
@@ -53,19 +53,21 @@ def prepare(flipped_dir, geno, bed, panel_fa, out, specs):
     regions, excluded = [], []
     for l in open(bed):
         c, s, e = l.split('\t')[:3]; r = f'{c}_{s}_{e}'
-        g = f'{geno}/bedtools/getfasta/{c}/{r}/{r}.fasta.gz.fai'
-        f = f'{flipped_dir}/{r}.flipped.fasta'
-        if not os.path.exists(g): excluded.append((r, 'no genotyping graph (no assembly spans both flanks)')); continue
+        gs = [x for x in (f'{d}/bedtools/getfasta/{c}/{r}/{r}.fasta.gz.fai' for d in geno.split(',')) if os.path.exists(x)]
+        if len(gs) > 1: raise SystemExit(f'{r}: genotyping graph in more than one results directory: {gs}')
+        if not gs: excluded.append((r, 'no genotyping graph (no assembly spans both flanks)')); continue
+        g, f = gs[0], f'{flipped_dir}/{r}.flipped.fasta'
         if not os.path.exists(f): excluded.append((r, 'no truth graph')); continue
         regions.append((c, int(s), int(e), r, g, f))
     log(f'{len(regions)} regions kept, {len(excluded)} excluded: ' + '; '.join(f'{r} {why}' for r, why in excluded))
     calls = collections.defaultdict(dict)   # (tool, sample) -> region -> {'0': rows, '1': rows} or ('cosigt', h1, h2)
     for tool, sample, src in specs:
         if src.startswith('cosigt:'):
-            res = src[7:]
             for c, s, e, r, _, _ in regions:
-                f = f'{res}/cosigt/{sample}/{c}/{r}/{r}.cosigt_genotype.tsv'
-                if not os.path.exists(f): continue
+                fs = [x for x in (f'{d}/cosigt/{sample}/{c}/{r}/{r}.cosigt_genotype.tsv' for d in src[7:].split(',')) if os.path.exists(x)]
+                if len(fs) > 1: raise SystemExit(f'{r} {sample}: COSIGT call in more than one results directory: {fs}')
+                if not fs: continue
+                f = fs[0]
                 rows = [x.rstrip('\n').split('\t') for x in open(f)]
                 calls[(tool, sample)][r] = ('names', rows[1][rows[0].index('haplotype.1')], rows[1][rows[0].index('haplotype.2')])
         else:

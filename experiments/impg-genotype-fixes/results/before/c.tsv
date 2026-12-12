@@ -1,0 +1,4 @@
+run	exit	last_stderr_line
+name	1	[2026-12-12T15:14:53Z ERROR impg] target path 'S288C#0#chrIV' is not present in graph
+name_interval	0	[2026-12-12T15:14:53Z INFO  impg::commands::genotype] Loaded graph gfa-fnv1a64:ba5a5ba9aad526ac with 2021 segment(s), 8 path(s), feature_id_mode=segment-name
+none	0	[2026-12-12T15:14:53Z INFO  impg::commands::genotype] Loaded graph gfa-fnv1a64:ba5a5ba9aad526ac with 2021 segment(s), 8 path(s), feature_id_mode=segment-name

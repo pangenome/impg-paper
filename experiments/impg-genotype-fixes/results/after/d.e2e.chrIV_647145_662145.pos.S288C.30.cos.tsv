@@ -1,0 +1,17 @@
+#impg genotype cos
+#region	all-graph-paths
+#method	cos
+#metric	cosine
+#alias	cosigt
+#feature_space	gfa-segment
+#graph_source	gfa
+#graph_id	gfa-fnv1a64:ba5a5ba9aad526ac
+#graph_feature_id_mode	segment-name
+#graph_contribution_model	length-normalized
+#ploidy	2
+#candidates	8
+#locus_features	2021
+#pack_nonzero_nodes	1567
+#rank	method	ploidy	similarity	qv	dot	sample_norm	genotype_norm	haplotypes	regions	candidate_anchors	candidate_span_fractions
+1	cos	2	0.980961903	17.204	135518.810	1421.272963	97.200823	S288C#0#chrIV:647145-662145,S288C#0#chrIV:647145-662145	S288C#0#chrIV:647145-662145:0-15000(+),S288C#0#chrIV:647145-662145:0-15000(+)	1770,1770	1.000000,1.000000
+2	cos	2	0.980340320	17.064	67773.783	1421.272963	48.641546	S288C#0#chrIV:647145-662145,CIH#2#chrIV_2:5945-8955	S288C#0#chrIV:647145-662145:0-15000(+),CIH#2#chrIV_2:5945-8955:0-3010(+)	1770,4	1.000000,1.000000

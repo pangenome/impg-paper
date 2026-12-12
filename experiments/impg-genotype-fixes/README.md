@@ -1,0 +1,86 @@
+# impg-genotype-fixes
+
+Question: do four impg defects found while genotyping gene regions (experiments/genotype-genes) go away with one fix each, on the same reproductions?
+User approval: 2026-12-12.
+
+Work directory: `lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/impg-genotype-fixes/` (scripts copied to `scripts/`, impg builds in `impg-<name>/`, ragc build in `ragc-v2/`).
+Read only: `ci-tmp/genotype-genes` (region graphs `graph/<set>/<region>/g.gfa`, the 9 sample GAFs of each, projections, `regions/panel.contigs.txt`, the ragc archive `agc/yeast12-cer.agc`), COSIGT containers of `ci-tmp/genotype-check`.
+Baseline: impg main e1aad21. Inputs: yeast12 FastGA alignment as PAF and TPA, the 7 S. cerevisiae panel haplotypes `input/yeast12-cer.fa` (227 contigs), all 12 haplotypes `input/yeast12.fa`.
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `config.sh` | Paths shared by every script |
+| `01-build.sh` | Builds impg at a commit or branch with the lambda01 build env |
+| `02-tpa-subset.sh` | Defect (a): `impg query` on the TPA with the panel FASTA (bed, gfa) and the full FASTA (control) |
+| `03-agc21.sh` | Defect (b): `impg query -o gfa --deterministic` with the panel as FASTA, ragc archive (format 3) and agc 2.1 archive (format 2) |
+| `04-cos-target-path.sh` | Defect (c): `impg genotype cos --graph` on chrIV:647145-662145, pos.S288C.30, with `--target-path` as the P-line name, as name:0-15000, and without |
+| `06-c-affected.sh`, `c_affected.py` | Defect (c) extent: region graphs with a P-line longer than the S288C#0 P-line |
+| `07-weight-queries.sh`, `wq_compare.py` | Defect (d): `impg project` against gafpack 0.1.3 (COSIGT's container) `--weight-queries`, with and without `--len-scale`, on 9 regions x 9 samples |
+| `05-ragc-build.sh`, `08-ragc-agc21.sh` | Defect (b), ragc side: build ragc-cli, `ragc listset`/`getset` on both archives compared with the FASTA |
+| `09-ragc-fixture.sh`, `ragc_fixture.py` | The 4,955-byte agc 2.1 archive of two samples used by the ragc test |
+| `10-ragc-ci.sh` | The ragc CI Test Suite job (test, fmt, clippy) on lambda01 |
+
+Outputs: `results/before/` (impg main e1aad21, ragc ebfa5eb), `results/after/` (the fix branches), `results/main-final/` (impg main after the merges).
+
+## (a) TPA query with a subset FASTA
+
+Problem: on tracepoint alignments impg rebuilds each CIGAR from both sequences of the record, so a sequence missing from `--sequence-files` stopped the query with a panic.
+Example: `impg query -a alignments.tpa -r S288C#0#chrII:545000-555000 --sequence-files yeast12-cer.fa` (panel only) panicked at `src/impg.rs:1246` (`get_target_sequence_cached`, `fetch_sequence(...).unwrap_or_else(|e| panic!(...))`), exit 101: `Failed to fetch target sequence: Sequence 'YPS138#0#chrII' not found in any FASTA file`.
+The query sequence fetch at `src/impg.rs:1720` (`fetch_tracepoint_sequences`) has the same panic.
+Returning the error from those two fetches would change the five query methods of the `ImpgIndex` trait, their five implementations and 33 call sites outside `impg.rs`.
+We check instead, once, in `initialize_index` (`src/main.rs`), which every command with `-a` passes through: with a `.tpa` or `.1aln` input and sequence files, every sequence of the alignment index must be in the sequence files.
+
+| run | main e1aad21 | fix |
+|---|---|---|
+| panel FASTA, `-o bed` | exit 101, panic at impg.rs:1246 | exit 1: `83 of the 303 sequences of the tracepoint alignments are not in the sequence files (.../yeast12-cer.fa): CBS432#0#chrI, ... and 78 more` |
+| panel FASTA, `-o gfa` | exit 101, same panic | exit 1, same error |
+| full FASTA, `-o bed` | exit 0, 0.01 s | exit 0, 0.01 s |
+
+A side effect: a tracepoint query in `--approximate` bed mode, which needs no sequences, now also refuses sequence files that miss sequences, when such files are given.
+
+## (b) AGC archives of agc 2.1
+
+Problem: agc 2.1 writes archive format 2.0 and ragc read every archive as format 3.
+Format 2 keeps the collection in `collection-main` and batched `collection-details` (agc `src/common/collection_v2.cpp`, `collection_v1.cpp`) and names segment streams `seg-N-ref`/`seg-N-delta`; format 3 has `collection-samples`, `collection-contigs`, `collection-details` and base64 names `xNr`/`xNd` (`src/common/utils.cpp`).
+ragc failed in `CollectionV3::prepare_for_decompression` (`ragc-common/src/collection.rs:343`, ragc ebfa5eb, the revision impg pinned) and used its own constant version 3.0 for stream names (`ragc-core/src/decompressor.rs:499` and `:732` on ebfa5eb).
+impg pins `AndreaGuarracino/ragc` (the user's fork of ekg/ragc), so the fix is a PR there, then a bump in impg.
+
+| check | before | after |
+|---|---|---|
+| `ragc listset` + `getset` of the agc 2.1 archive | exit 1, `collection-samples stream not found in archive` | 1 sample, 227 contigs, same sequences as the FASTA |
+| same on the ragc archive (control) | 7 samples, 227 contigs, same as the FASTA | same |
+| `impg query -o gfa --deterministic`, agc 2.1 archive | exit 1, same error | exit 0, GFA md5 cf6cfea2 |
+| same with FASTA and ragc archive | GFA md5 cf6cfea2 | GFA md5 cf6cfea2 |
+
+`ragc getset` with several sample names writes only the first sample (16 contigs for ABA#0 + AIC#0, ragc ebfa5eb and the fix alike), so `08-ragc-agc21.sh` calls it once per sample.
+
+## (c) `impg genotype cos --graph`
+
+Problem 1: `--target-path 'S288C#0#chrIV:647145-662145'`, a P-line name as `impg query -o gfa` writes it, was parsed as path `S288C#0#chrIV` plus an interval: `target path 'S288C#0#chrIV' is not present in graph` (`collect_graph_candidates`, `src/commands/genotype.rs:1985` on e1aad21).
+Problem 2: with an interval, every candidate path was cut to the target's offsets (`src/commands/genotype.rs:2013-2018`): AIS#1#chrIV:630380-653480 (23,100 bp) and AIC#0#chrIV:626268-649349 (23,081 bp) were scored on 0-15000.
+Fix: a spec that is a P-line name is that path; every candidate is scored on its whole path, and an interval only labels the region and sets the span-fraction denominator.
+One PR, because graph_region.sh worked around problem 1 with `--target-path NAME:0-LEN`, and that is what triggers problem 2: 812 of 1,164 region graphs of genotype-genes (70 of 111 complex, 742 of 1,053 all) have a P-line longer than the first S288C#0 P-line (`results/before/c_affected.tsv`).
+
+| run (pos.S288C.30, raw model) | main e1aad21 top call | fix top call |
+|---|---|---|
+| `--target-path` P-line name | exit 1 | S288C#0 + ABA#0, 0.828083401 |
+| `--target-path` name:0-15000 | S288C#0 + AIC#0 (AIC#0 on 0-15000), 0.849767573 | S288C#0 + ABA#0, 0.828083401 |
+| no `--target-path` | S288C#0 + ABA#0, 0.828083401 | S288C#0 + ABA#0, 0.828083401 |
+
+## (d) gafpack `--weight-queries`
+
+COSIGT 4b345e6 runs `gafpack --gfa <region>.gfa --gaf <sample>.gaf --len-scale --weight-queries` (`workflow/rules/gafpack.smk`, container `davidebolo1993/gafpack:0.1.3`, whose binary prints 0.1.2 and has the v0.1.3 help text).
+In gafpack v0.1.3 (`src/main.rs`), a first pass counts the GAF records per key (query name, query start, query end); the second pass adds, for each record and each node of its walk, the aligned bases on the node (the first and last node clipped to the path interval) divided by that count; `--len-scale` divides each node's sum by the node length.
+impg project counted one visit per record and node, with no weighting.
+`impg project --gfa --gaf --weight-queries` (needs `--graph-contribution-model length-normalized`) writes a third pack column, `weighted_bp`, with gafpack's value; `genotype cos --graph` divides it by node length, which is gafpack `--len-scale --weight-queries`.
+Data: the 9 regions of genotype-genes `12-input-check.sh` (first 5 of each set, PAU8 chrI:0-10000 in both), 9 samples each, GAFs of bwa-mem2 and gfainject `--alt-hits 10000` (in pos.AIS.30 at chrI:21423-31423, 1,808 of 1,956 query keys have more than one record).
+
+| impg | nonzero nodes (81 region-sample pairs) | nodes differing from gafpack `-w` | from gafpack `-l -w` |
+|---|---|---|---|
+| main e1aad21, visit counts | 349,800 | 315,334 (max 201,471 bp) | 315,334 (max 1,451.05) |
+| main e1aad21, `--weight-queries` | none: exit 2, unexpected argument | | |
+| fix, `--weight-queries` | 349,800 | 0 (max 0) | 0 (max 0) |
+
+End to end on chrIV:647145-662145, pos.S288C.30 (truth S288C#0,S288C#0), `--graph-contribution-model length-normalized` with the weighted pack calls S288C#0,S288C#0 with similarity 0.980961903.

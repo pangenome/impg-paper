@@ -1,0 +1,4 @@
+run	exit	wall_s	max_rss_kib	last_stderr_line
+panel_bed	101	0.01	18508	Failed to fetch target sequence: Sequence 'YPS138#0#chrII' not found in any FASTA file
+panel_gfa	101	0.01	18472	Failed to fetch target sequence: Sequence 'YPS138#0#chrII' not found in any FASTA file
+full_bed	0	0.01	16452	[2026-12-12T15:14:43Z INFO  impg] Query complete: S288C#0#chrII:545000-555000 (S288C#0#chrII:545000-555000) in 8.634ms

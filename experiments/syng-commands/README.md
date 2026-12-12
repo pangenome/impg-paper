@@ -77,3 +77,27 @@ Rule 2c failed the holdout (complex: PAF-only 95 to 136 against FastGA 1:1; all:
 The chain-end diagnosis (`19-chain-ends.sh`) found 11 of the 25 new PAF-only cases where the syntenic chain won but the region homolog was dropped: we tested membership in a winning chain by a shared anchor, and the extended-region chaining can pick other anchor blocks inside repeats (FLO11 in AIC: winner AIC#0#chrIX:324,714-424,624 contains the homolog AIC#0#chrIX:376,294-385,577 but shares no anchor). The definition says every member of the winning chain is kept, so membership is now containment: same target sequence and strand, inside the winning chain's query span and target span. No threshold changes. Rescored on the same holdouts against FastGA 1:1 and wfmash.
 
 The first containment build (c2b) replaced the shared-anchor test instead of adding to it, so a homolog that shares anchors with a winning chain but reaches past its span was dropped (CUP1 in AIC: the homolog AIC#0#chrVIII:201,404-219,788 split into PAF-only pieces; PAF-only on the 20 regions rose from 20 to 53). Membership is now either test: a shared anchor, or containment. Rescored as c2c.
+
+## Decision on Rule 2 (user, 2026-12-12): stop at Rule 1, Rule 2 tried and not shipped
+
+We tried Rule 2 in four forms and none passed the holdout criterion (no new PAF-only interval on the 111 complex and 1,053 all gene regions). The prototypes stay on the unpushed branch proto/stack, with no PR.
+
+PAF-only intervals against FastGA 1:1 [wfmash], per variant (Rule 1 alone is the shipped baseline):
+
+| variant | 20 regions | 111 complex | 1,053 all |
+|---|---|---|---|
+| Rule 1 alone | 20 [0] | 95 (183,186 bp) [33] | 604 (1,290,732 bp) [79] |
+| Rule 2 best support | 22 | 163 (526,190 bp) [89] | 684 [150] |
+| Rule 2c chain 1:1 | 20 [0] | 136 (458,835 bp) [61] | 679 (1,691,491 bp) [134] |
+| Rule 2c(A) own haplotype exempt | 20 [0] | 120 (329,161 bp) [61] | 649 (1,553,494 bp) [134] |
+| Rule 2c(A), shared anchor or containment | 20 [0] | 114 (298,722 bp) [57] | 641 (1,519,615 bp) [129] |
+
+SYNG-only intervals on another chromosome against FastGA 1:1: Rule 1 alone 8,060 (complex) and 11,164 (all), Rule 2c 847 and 970, Rule 2c(A) 2,677 and 3,561, Rule 2c(A) with containment 2,680 and 3,564.
+
+Of the 25 new PAF-only cases of Rule 2c outside S288C#0 on complex, 14 sit where a contig end cuts the 50 kb flank, so the syntenic copy has no 10 kb chain or loses the competition (`19-chain-ends.sh`, `tables/chain-ends.diagnosis.tsv`); containment brought back 6 of the other 11.
+
+Cost: Rule 2c runs a second seed query on the region plus 50 kb on each side, so untangle on the control panel took 1,059.63 s and 0.54 GB for one haplotype (AHL-0), against 12.7-13.6 s with Rule 1, about 80 times more. We stopped the published-truth runs of Rule 2c after that haplotype, so Rule 2c has no published-truth score.
+
+## Limitation under Rule 1: paralog cost
+
+Without Rule 2, SYNG reports every paralog copy that chains colinearly. Similarity on the 20 regions with the final stack (#425 + depth + similarity) gives 80,810 pairs in 2:47 and 78.8 GB, against 1,291 pairs in 0:57 and 51.5 GB from the FastGA PAF. Depth over all of S288C agrees with the PAF on 11,529,421 of 12,242,942 bp (0.9417) in 1:58 and 5.2 GB.

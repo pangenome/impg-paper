@@ -1,0 +1,7 @@
+species1	species2	hap_pairs	records	aligned_bp	same_chrom_bp	frac_same_chrom
+Saccharomyces cerevisiae	Saccharomyces cerevisiae	21	11487	462830149	460638129	0.9953
+Saccharomyces cerevisiae	Saccharomyces paradoxus	14	14043	297699947	297337825	0.9988
+Saccharomyces cerevisiae	Saccharomyces kudriavzevii	21	16578	91770685	91766861	1.0000
+Saccharomyces paradoxus	Saccharomyces paradoxus	1	841	22918814	22912405	0.9997
+Saccharomyces paradoxus	Saccharomyces kudriavzevii	6	5607	37112614	37104821	0.9998
+Saccharomyces kudriavzevii	Saccharomyces kudriavzevii	3	1627	69759396	69665159	0.9986

@@ -32,3 +32,17 @@ run() {
   log "end $name: exit $rc, wall ${wall}s user ${user}s sys ${sys}s peak RSS ${rss} KiB"
   return "$rc"
 }
+# Middle-way candidates (05-candidates.sh): NAME|flags of impg align
+CANDS="f24_mm11|--fastga-frequency-multiplier 2 --num-mappings 1:1
+f36_mm11|--fastga-frequency-multiplier 3 --num-mappings 1:1
+f48_mm11|--fastga-frequency-multiplier 4 --num-mappings 1:1
+f48|--fastga-frequency-multiplier 4
+f100_mm11|--fastga-frequency 100 --num-mappings 1:1
+f200_mm11|--fastga-frequency 200 --num-mappings 1:1
+hapf1_mm11|--fastga-haplotype-seeds --fastga-frequency 1 --num-mappings 1:1
+hapf2_mm11|--fastga-haplotype-seeds --fastga-frequency 2 --num-mappings 1:1
+hapf3_mm11|--fastga-haplotype-seeds --fastga-frequency 3 --num-mappings 1:1
+hapf5_mm11|--fastga-haplotype-seeds --fastga-frequency 5 --num-mappings 1:1
+batch25M_mm11|--batch-bytes 25M --num-mappings 1:1
+batch50M_mm11|--batch-bytes 50M --num-mappings 1:1"
+cand_flags() { awk -F'|' -v n="$1" '$1 == n {print $2; f = 1} END {exit !f}' <<< "$CANDS"; }

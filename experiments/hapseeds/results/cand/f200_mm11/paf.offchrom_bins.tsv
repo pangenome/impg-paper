@@ -1,0 +1,5 @@
+aligned_bp_bin	records	aligned_bp
+<1kb	40	16111
+1-5kb	85	255518
+5-10kb	49	361782
+>=10kb	132	2032994

@@ -52,9 +52,31 @@ valgrind --trace-children=yes -q FastGA -1:o.1aln -P. -T1 c.fa c.fa   # FastGA, 
 impg graph --sequence-files c.fa -g c.gfa -t 4 --temp-dir $PWD     # exit 1 in repro-fastga/impg, 5 of 5 runs
 samtools faidx yeast12.fa 'AIS#2#chrXV:789729-794738' > p304.fa; impg graph --sequence-files p304.fa -g p304.gfa -t 1   # exit 1, also with -t 4 and -t 32
 ```
-We did not fix it.
+We did not fix it in this first pass. The user approved the fix the same day (next section).
+
+## GIXmake fix (user, 2026-12-11)
+The bug, at FASTGA fork 634c555 (AndreaGuarracino/FASTGA, branch pangenome; upstream thegenemyers/FASTGA 178afcb has the same code): `distribute()` in GIXmake.c splits the k-mer first bytes into NPARTS parts (at least 8) at thresholds `t = n * total / NPARTS`.
+With fewer k-mers than parts, `t` is 0, so every bucket passes `buck[i] >= t`: at i = 0 line 677 reads `buck[-1]`, and `n` grows past NPARTS so line 683 writes `Ksplit[n]` past the NPARTS+1 ints allocated at line 1919 (valgrind on the debug build: invalid read of size 8 at GIXmake.c:677, invalid write of size 4 at GIXmake.c:683, then a SIGSEGV in `k_sort`, GIXmake.c:1325).
+The fix stops splitting at NPARTS and takes 0 before bucket 0 (2 lines).
+- FASTGA PR AndreaGuarracino/FASTGA#12, merged as 436bdeb. The fork runs no CI (no workflow runs, Actions never triggered), so we tested on lambda01 (Linux x86_64) only, no macOS: with the fix, valgrind reports no GIXmake error on the 10 bp input and FastGA exits 0; tiny inputs (1 to 60 bp and partition 304, at -T 1, 4, 32) fail 0 of 36 times (14 of 36 before); FastGA PAFs of yeast12 chrV are byte-identical before and after, with -f12 (3,664 records) and with -H (13,746 records).
+- fastga-rs PR pangenome/fastga-rs#33 (submodule bump, test `sequence_shorter_than_a_kmer`: fails before, passes after on lambda01), CI green on ubuntu and macOS, merged as e5dcf02.
+- sweepga PR pangenome/sweepga#69 (fastga-rs pin, no test), CI green on ubuntu and macOS, merged as b2ebf62.
+- impg PR pangenome/impg#405 (sweepga and fastga-rs pins, test `graph_of_a_sequence_shorter_than_a_kmer`: fails before on lambda01 with "GIXmake: Failed read of GDB sequence file", passes after), CI green on ubuntu, ubuntu arm and macOS, merged as 23bb688.
+- Re-run with impg 23bb688 (`07-rerun.sh`): the default and hapseeds_mm11 PAFs are byte-identical to the a38babd ones (md5 bffd4bcf and 135977ca). `impg partition -o gfa` on hapseeds_mm11 now exits 0 (307 s, 14.5 GB), 364 partition graphs, partition304.gfa holds the path AIS#2#chrXV:789728-794738; lace exits 0; all 301 laced paths spell their input (0 differ), 9 of 310 sequences (52,050 bp) have no path (7 sequences, 37,787 bp, with the default).
+- Not fixed, other valgrind reports: FastGA `Get_GDB_Paths` (GDB.c:240) reads 1 to 3 bytes before a string in `strcmp`, on both inputs we ran under valgrind (10 bp and 2,000 bp); GIXmake `compress_thread` (GIXmake.c:1233, 1262) reads an uninitialised byte when a part holds no k-mer.
+
+## Middle way between the default and haplotype seeds
+What the options do (sweepga 6b0125f): `--fastga-frequency N` passes FastGA `-f N`; without it, `-f` = haplotypes x `--fastga-frequency-multiplier` (at least 10), so 12 for yeast12; with `--fastga-haplotype-seeds` FastGA `-H` counts seeds per target haplotype and `-f` defaults to 10 per haplotype; `--batch-bytes` splits the FASTA into batches of sequences and aligns every pair of batches in a separate FastGA run with the same `-f`.
+`05-candidates.sh` runs each candidate as `01-run.sh` (align, paf_stats.py, index, depth) and the chrV graph from the PAF cut to chrV; `08-cand-timing.sh` repeats the alignment of the closest candidates 3 times in rotated order (all PAFs identical to the first run).
+
+Result: raising the total frequency cutoff barely moves S. kudriavzevii coverage, because FastGA still chooses its seeds over all 12 haplotypes together: S288C bp covered by each S. kudriavzevii haplotype 1,839,865-1,988,115 (`-f24` + 1:1) and 1,960,911-2,152,003 (`-f200` + 1:1), vs 1,207,376-1,361,893 (default) and 10,127,947-10,149,815 (hapseeds_mm11).
+Batches help unevenly: with `--batch-bytes 25M` the 3 S. kudriavzevii haplotypes cover 2,061,260 to 10,043,099 bp, depending on their batch.
+The middle way is haplotype seeds with a lower per-haplotype frequency: `-H -f2` + 1:1 (hapf2_mm11) covers 10,094,380-10,117,202 bp (99.7% of hapseeds_mm11), with S. kudriavzevii depth 2.49 vs 2.50 of 3, same-chromosome fractions 0.9956 / 0.9982 / 0.9994 vs 0.9953 / 0.9981 / 0.9994, off-chromosome 621 records / 3,039,613 bp vs 624 / 3,277,350, chrV shared by all 12 28.1% vs 28.3%, at a median 992 vs 1,595 CPU s, 2.3 vs 3.4 GB peak RSS and 74 vs 121 s wall (3 replicates each; default 247 CPU s, 1.2 GB, 32 s).
+`-H -f1` gives an empty PAF (FastGA writes 0 records) and impg align exits 0 anyway; impg depth then exits 1.
 
 ## Tables
+
+The candidate tables, with the Pareto front of coverage against CPU, are in `results/cand_tables.md`.
 
 ### Cost of every step (pinned CPUs 96-127)
 

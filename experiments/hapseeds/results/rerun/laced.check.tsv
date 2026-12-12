@@ -1,0 +1,2 @@
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/rerun/hapseeds_mm11/laced.gfa	6206023	31273095	8232187	301	310	301	301	0	52050

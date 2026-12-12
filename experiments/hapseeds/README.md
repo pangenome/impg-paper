@@ -260,3 +260,20 @@ The candidate tables, with the Pareto front of coverage against CPU, are in `res
 | chrXVI | 954,457 | 8.8 / 9.6 / 8.8 | 8.8 / 9.6 / 8.8 | 85.9 / 88.6 / 86.3 | 84.0 / 84.1 / 84.1 |
 | chrMT | 85,793 | 44.3 / 0.0 / 0.0 | 44.3 / 0.0 / 0.0 | 77.1 / 0.0 / 0.0 | 72.6 / 0.0 / 0.0 |
 
+
+## Synteny-aware 1:1 on chains in sweepga (user, 2026-12-12)
+The problem: the 1:1 filter keeps, at each position, only the best-scoring alignment, so a long paralog can push out the true homolog. Example: on MAL1, S288C chrVII:1,076,380-1,082,123 aligns to AIC chrVII:1,056,771-1,062,520 (5,758 bp, 1.8% divergence), but on AIC chrVII that stretch lies inside the alignment with S288C chrII:800,927-812,602 (11,717 bp, 2.8% divergence), which scores higher (identity times log of length) and wins; the AIC chrVII copy is dropped in both directions.
+
+Principle, written before any scoring: the true homolog keeps the order of its neighbours, so 1:1 compares collinear chains, not single alignments.
+- A chain is a run of alignments between the same two sequences, on the same strand, in increasing order on both sequences, with gaps up to 50 kb on each (sweepga scaffold-jump 50000), kept only if it covers at least 10 kb (scaffold-mass 10000). Both thresholds are sweepga's existing defaults, applied as they are, with no new threshold.
+- Chains compete 1:1 across all chromosomes of each pair of genomes, and every member of the winning chain is kept.
+- Where no chain covers a stretch, today's per-alignment 1:1 applies.
+- impg keeps its default 1:1 until we have measured this; we do not switch to many:many.
+- The SYNG synteny Rule 2 uses the same definition.
+
+Measures, against today's 1:1, many:many and the old paper PAF on yeast12: MAL1 orthologs, depth-0 bp and refine support; ENA, CUP1, ACT1 and ASP3; chrV sharing and S. kudriavzevii bp from non-syntenic chromosomes; Fig. 5a means; PAF records, time and peak RSS. Holdouts, never tuned on: introgression on the confirmed truth and genotype refine SYNG against PAF.
+
+Step 1, checked with sweepga 59ecb30 on lambda01 (unfiltered FastGA `-H -f2` PAF of yeast12, 202,946 records):
+- `sweepga --num-mappings 1:1` gives 110,904 records (10.8 s, 173 MB), and the first 12 columns are identical to the impg default PAF (md5 of sorted columns b6150a77).
+- Removing only the 2 S288C chrII to AIC chrVII records (one per direction) and re-running 1:1 keeps the AIC chrVII copy in both directions, so that chrII alignment alone removes it. The AIC chrX alignment overlaps the copy by 702 bp (12%) on S288C and is not the cause.
+- Existing options do not do this: `--num-mappings many:many --scaffold-filter 1:1` keeps the AIC chrVII and CIH#1 copies but gives 130,321 records and also keeps AIC chrII:787,372-793,118 for the same S288C stretch, because the scaffold 1:1 sweep compares chains only within one pair of chromosomes (sweepga src/plane_sweep_scaffold.rs, apply_one_to_one_sweep).

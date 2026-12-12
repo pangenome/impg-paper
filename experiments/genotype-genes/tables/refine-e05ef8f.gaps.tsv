@@ -1,0 +1,12 @@
+gap	length	R64_hit	identity	R64_features
+S288C#0#chrI:162918-181493	18576	chrI:162474-181050 (query 0-18576)	0.9999	LTR_retrotransposon:YARCTy1-1,long_terminal_repeat:YARCdelta5
+S288C#0#chrII:30040-35995	5956	chrII:29643-35599 (query 0-5956)	0.9976	long_terminal_repeat:YBLWdelta4,LTR_retrotransposon:YBLWTy2-1,long_terminal_repeat:YBLWdelta5
+S288C#0#chrII:30040-36617	6578	chrII:29643-36221 (query 0-6578)	0.9979	long_terminal_repeat:YBLWdelta4,LTR_retrotransposon:YBLWTy2-1,long_terminal_repeat:YBLWdelta5,long_terminal_repeat:YBLWdelta6,long_terminal_repeat:YBLCtau1
+S288C#0#chrIV:1214434-1220350	5917	chrIV:1206704-1212621 (query 0-5917)	1.0000	long_terminal_repeat:YDRWdelta27,LTR_retrotransposon:YDRWTy1-5,long_terminal_repeat:YDRWdelta28
+S288C#0#chrIV:3823-11592	7770	chrIV:3884-11653 (query 0-7770)	0.9999	no Ty or LTR
+S288C#0#chrVII:568986-574944	5959	chrVII:568741-574700 (query 0-5959)	1.0000	long_terminal_repeat:YGRCdelta17,LTR_retrotransposon:YGRCTy2-1,long_terminal_repeat:YGRCdelta18
+S288C#0#chrVIII:85895-92634	6740	chrVIII:85385-92127 (query 0-6740)	0.9997	long_terminal_repeat:YHLCsigma1,long_terminal_repeat:YHLWtau1,LTR_retrotransposon:YHLWTy4-1,long_terminal_repeat:YHLWtau2,long_terminal_repeat:YHLCdelta1
+S288C#0#chrXI:376412-381839	5428	chrXI:376402-381830 (query 0-5428)	1.0000	no Ty or LTR
+S288C#0#chrXIV:512688-518587	5900	chrXIV:519162-525062 (query 0-5900)	0.9998	long_terminal_repeat:YNLWdelta3,LTR_retrotransposon:YNLWTy1-2,long_terminal_repeat:YNLWdelta4
+S288C#0#chrXV:970325-976283	5959	chrXV:970286-976245 (query 0-5959)	1.0000	long_terminal_repeat:YORWdelta23,LTR_retrotransposon:YORWTy2-2,long_terminal_repeat:YORWdelta24
+S288C#0#chrXVI:804886-810802	5917	chrXVI:804645-810562 (query 0-5917)	1.0000	long_terminal_repeat:YPRCdelta18,LTR_retrotransposon:YPRCTy1-2,long_terminal_repeat:YPRCdelta19

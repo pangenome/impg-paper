@@ -1,0 +1,155 @@
+# genotype-genes
+
+Question: do impg and COSIGT agree when both genotype the same gene-based regions, as COSIGT does for its CMRG genes, instead of impg's partition windows (284 windows from 63 bp to 130 kb, 44 under 10 kb, experiments/genotype-cosigt)?
+User approval: 2026-12-11 ("che brutto modo di genotipizzare. nn possiamo prendere geni?").
+
+Work directory: `lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/genotype-genes/` (scripts copied to `scripts/`).
+Read only: `ci-tmp/genotype-check` (COSIGT clone and containers, scorers of experiments/genotype-cosigt), `ci-tmp/syncmer-k/k63` (k=63 SYNG index, packs and GAFs of the 9 samples), `analysis/yeast12/genotype` (truth alignment of genotype_score.py).
+impg: main 0e25462 (`ci-tmp/syncmer-k/impg-0e25462`), new genotype defaults (span 0.3, anchor ratio 0.02) and old ones (`--min-span-fraction 0.8 --min-anchor-ratio 0`). impg code was not changed.
+COSIGT: master 4b345e6 with the kfilt patch of experiments/genotype-cosigt, same inputs (hard links), same settings.
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `config.sh` | Paths shared by every script |
+| `01-place-genes.sh`, `place_all_genes.py` | Task 1: every nuclear SGD gene on S288C#0, exact match first, minimap2 -x asm20 for the rest |
+| `02-regions.sh`, `complex_genes.py`, `regions.py`, `flanks.sh` | Tasks 2 and 3: the curated complex genes, gene windows of at least 10 kb, `impg refine` with COSIGT's settings, length distributions, COSIGT's flank test before and after refinement |
+| `03-cosigt-inputs.sh` | Hard links of the genotype-cosigt COSIGT inputs (genotyping and truth) |
+| `04-cosigt-run.sh`, `07-launch-cosigt.sh` | COSIGT on shards of a region set, one Snakemake instance per shard, genotyping (`TARGET=cosigt`) and truth graphs (`TARGET=graph`, panel plus BBF#1 and BBF#2) |
+| `05-impg.sh`, `08-impg-all.sh` | impg genotype-infer, one `--target-bed` call per sample (checked: same calls as one `-r` call per region on 4 regions in sim.30 and pos.AIS.30) |
+| `09-build-main.sh` | Builds impg main at a commit (58263f5, e05ef8f) in the work directory |
+| `10-refine-syng.sh` | Refine on the SYNG index with impg 58263f5 (#410), compared with the PAF refine |
+| `13-refine-compare.sh`, `refine_cause.py` | Refine on the PAF and on SYNG with impg e05ef8f (#412), and the cause of every region where they differ |
+| `14-gap-ty.sh` | The R64 features (Ty elements, solo LTRs) inside the region-axis gaps that SYNG chains bridge |
+| `graph_region.sh`, `gfa_paths.py`, `11-graph-all.sh`, `graph_to_mosaic.py` | Third path: impg query -o gfa on the FastGA PAF, COSIGT's read recruitment and bwa-mem2 plus gfainject, impg project and impg genotype cos |
+| `12-input-check.sh` | The region graph from PAF or TPA, FASTA or AGC (ragc), byte for byte |
+| `lists.py`, `lists/` | The three published gene sets and the subsets of the all-gene regions they select |
+| `06-score.sh`, `tables.py` | Score A (genotype_score.py), per-region agreement, score B (COSIGT-defined QV, cosigt_qv.py), report tables |
+
+## Refine on SYNG and on the PAF, impg e05ef8f (#412)
+
+Problem: `impg refine` (COSIGT settings, `-d 200000`) gives a different window or a different support on the SYNG index than on the FastGA PAF in some regions, and we want the cause of each.
+Support is the number of haplotypes other than S288C#0 (at most 6) with a homolog that covers 1 kb inside each edge of the window.
+We ran `13-refine-compare.sh` with impg main e05ef8f (#412: refine merges two pieces only when they are within `-d` on the homolog axis) on the pre-refine regions of both sets.
+The PAF windows of e05ef8f equal those of 0e25462 in 1,053 of 1,053 and 111 of 111 regions (1 support value changes, HXT16 2 to 1).
+On SYNG, e05ef8f changes the window of 4 complex and 5 all regions relative to 58263f5.
+
+| set | regions | differ (window or support) | window differs | support after refine differs | mean support after refine PAF / SYNG / SYNG `--no-merge` |
+|---|---|---|---|---|---|
+| complex | 111 | 55 | 19 | 44 | 3.47 / 3.89 / 3.49 |
+| all | 1,053 | 268 | 184 | 126 | 5.39 / 5.41 / 5.36 |
+
+For each region that differs, we ran refine without extension on its pre-refine window and on both refined windows, whole and as the first and last 2 kb, on both inputs, and classified each haplotype that spans on one input only (`tables/refine-e05ef8f.<set>.compare.tsv`).
+A haplotype that spans on SYNG and not on the PAF falls in one of three classes. `syng_chain_bridge`: it stops spanning with `--syng-max-chain-gap 1000`, so a SYNG chain joins syncmer blocks across a gap of 1 to 30 kb where the PAF has separate records or none. `refine_merge`: it still spans with chain gap 1000 but not with `--no-merge`, so refine joins two SYNG pieces that lie within 200 kb on the homolog. `syng_edge_only`: it spans in all three runs.
+A haplotype that spans on the PAF and not on SYNG is `syng_misses_edge` (no SYNG homolog covers 1 kb of an edge) or `syng_split`.
+
+| set | regions that differ | syng_chain_bridge | refine_merge | syng_edge_only | syng_misses_edge | syng_split |
+|---|---|---|---|---|---|---|
+| complex | 55 | 6 | 24 | 16 | 22 | 4 |
+| all | 268 | 13 | 34 | 63 | 180 | 23 |
+
+A region can be in more than one class.
+SYNG chains bridging a gap explain 6 of 55 complex regions (BCL1, COS7+HXT15, PAU10, PAU21, SEN34+BUD14+PAU7, YGR161W-C) and 13 of 268 all regions.
+The most frequent cause in the all set is SYNG missing an edge the PAF covers (180 of 268).
+The bridged gaps are mostly on the region axis, not on the homolog axis as at MAL1.core with ABA#0 (experiments/refine-syng): S288C#0 carries a sequence the other haplotypes lack, the FastGA records stop at it and restart after it, and the SYNG chain spans it.
+Of the 11 region-axis gaps of at least 1 kb, 9 overlap an R64 Ty element and its LTRs (Ty1 in 4, Ty2 in 4 of which 2 gaps on the same chrII element, Ty4 in 1; gaps of 5,900 to 18,576 bp, identity 0.9976 to 1.0000 to R64, `tables/refine-e05ef8f.gaps.tsv`), and 2 contain none (S288C#0#chrIV:3823-11592, 7,770 bp, subtelomeric, and chrXI:376412-381839, 5,428 bp).
+Example: at YOR342C (S288C#0#chrXV:962232-972232), SYNG extends the window to 977232 and support goes from 1 to 6, because 4 haplotypes span a window whose right 2 kb edge lies mostly in the Ty2 element YORWTy2-2 (S288C#0#chrXV:970325-976283), which they lack; the FastGA records of AIS#1 stop at 970324 and restart at 976283 with no gap on AIS#1.
+Two bridges are on the homolog axis as at MAL1.core: BCL1 (ABA#0 and AIC#0, 24,143 and 24,141 bp between the PAF pieces) and COS7+HXT15 (AIS#2, 13,668 bp).
+`refine_merge` remains after #412 because `-d 200000` (COSIGT's value) still joins pieces within 200 kb on the homolog: at ACB1+ORM1 (S288C#0#chrVII:555722-566100), the right edge lies in the Ty1 element YGRCTy1-2, SYNG returns Ty copies on every contig, and refine joins one within 200 kb with the ortholog, so the support BED reports ABA#0#chrVII:556108-777705 (221,597 bp) and AIS#1#chrVII:412582-727027 (314,445 bp); PAF and SYNG `--no-merge` give support 0, SYNG 3.
+Time (8 threads, lambda01): refine on the PAF 1.75 s (complex) and 0.22 s (all), on SYNG 18.84 s and 28.95 s, peak RSS 107,276 KiB.
+
+## Refine with impg 6ac82b0 (#415, joint search of both edges)
+
+The coordinator asked on 2026-12-11 for the refine step of the gene regions with impg main >= 6ac82b0, on SYNG and on the PAF.
+We reran `13-refine-compare.sh` with 6ac82b0 (`refine-6ac82b0/` on lambda01).
+On the PAF, the complex windows are identical to those of 0e25462 (111 of 111, byte-identical table), and 2 of 1,053 all windows change: YCL021W-A from chrIII:84102-94102 (support 0) to chrIII:79102-99102 (support 6), and ARO8 from chrVII:112226-122226 (support 5) to chrVII:107226-127226 (support 6).
+`15-regions-6ac82b0.sh` makes the 6ac82b0 PAF windows the all set we genotype (the previous BED is kept as `all.refined.0e25462.bed`), and genotypes the 2 changed windows with COSIGT (shards `all.geno.5`, `all.truth.5`), the graph path, and impg (whole set rerun). COSIGT can build both (6 of 6 contigs pass its flank test).
+On SYNG, 6ac82b0 changes 2 complex and 22 all windows relative to e05ef8f.
+SYNG and PAF differ in 55 of 111 complex regions (window 20, support 43) and 267 of 1,053 all regions (window 184, support 127).
+By cause, complex: syng_chain_bridge 6, refine_merge 24, syng_edge_only 16, syng_misses_edge 22, syng_split 4; all: 13, 33, 62, 181, 24.
+Refine time with 6ac82b0 (8 threads; wall s, peak RSS KiB): PAF complex 2.21 s, 36,076; PAF all 0.25 s, 18,496; SYNG complex 16.86 s, 110,024; SYNG all 22.17 s, 106,312. With e05ef8f: PAF 1.75 s and 0.22 s, SYNG 18.84 s and 28.95 s.
+The joint search tries every pair of left and right extensions; with `--extension-step 10000` and `--max-extension 0.5` a 10 kb region has 2 candidate extensions per edge, so at most 4 pairs.
+
+## Published gene sets (rule fixed 2026-12-12, before scoring the all-gene regions)
+
+The user decided on 2026-12-12 that the paper uses only gene lists published by other groups.
+No published yeast list exists that was built as a benchmark of difficult genes, as CMRG or the GIAB difficult regions are for human (literature search of 2026-12-12: YGOB, Kellis 2004, Peter 2018, Yue 2017, ScRAP, Steenwyk and Rokas 2017, Brown 2010, Strope 2015, Dietrich 2023).
+The user approved three published sets, each used exactly as published (files in `lists/raw`, sources, URLs and md5 in `lists/sources.tsv`; the Peter 2018 xls, 2 MB, stays out of git and is downloaded from the URL in `lists/sources.tsv`):
+
+| set | source | definition by the authors | listed | placed on S288C#0 | all-gene regions selected (bp) |
+|---|---|---|---|---|---|
+| `ygob_v1` | Byrne and Wolfe 2005, Genome Res, 10.1101/gr.3672305, YGOB v1 Pillars.tab (2005-09-20) | ohnolog pairs of the whole-genome duplication: YGOB pillars with both S. cerevisiae slots filled | 551 pairs, 1,102 genes | 1,100 | 720 (7,507,279) |
+| `peter2018` | Peter et al. 2018, Nature, 10.1038/s41586-018-0030-5, Table S3 | variable ORFs of the 1,011-isolate pangenome (absent from at least 1 isolate) that S288C carries | 1,144 ORFs | 1,102 | 452 (4,750,000) |
+| `yue2017` | Yue et al. 2017, Nat Genet, 10.1038/ng.3847, SGDref.subtelomere.gff (R64-1-1) | subtelomeres: from the most distal syntenic block shared by 12 strains to the first X or Y' element | 32 regions, 198 SGD genes inside | 190 | 48 (500,000) |
+
+Rule: a region of the 1,053 all-gene regions (`regions/all.refined.bed`, impg 6ac82b0 PAF refine) belongs to a set when at least one listed gene, placed on S288C#0 by `place_all_genes.py`, overlaps it by at least 1 bp. No region is added or changed, and the sets are fixed before any all-gene score is computed.
+For `peter2018`, a row that stands for a collapsed family (`_NumOfGenes_N`) contributes its representative ORF only, as published; for `yue2017`, the listed genes are the SGD nuclear genes whose R64 interval lies inside a subtelomere.
+We report every tool on all 9 samples on the 1,053 regions and on each set.
+The complex set above (111 regions, 165 genes) was built by us: it is the tuning set of the rule agent only and stays out of the main tables.
+
+## Results on the 1,053 all-gene regions (scored 2026-12-12, after the sets above were fixed)
+
+Tools: `impg_new` and `impg_old` are impg genotype-infer 0e25462 on the SYNG k=63 packs (new and old defaults); `impg_graph` and `impg_graph_ln` are the third path (impg d98a430: query -o gfa on the FastGA PAF, COSIGT's read recruitment, bwa-mem2 and gfainject, impg project, impg genotype cos on the whole region graph with raw or `--graph-contribution-model length-normalized` coverage); `cosigt` is COSIGT 4b345e6.
+Score A (genotype_score.py) counts a region `both_correct` when both called haplotypes are the true ones within tolerance; scorable regions exclude `true_haplotype_absent`.
+v1 is the both_correct bp fraction of the called scorable regions; v2 is the same over all scorable regions, with a no-call counted as wrong.
+Cells: both_correct regions / called scorable regions, v1 | v2. Tables: `tables/all.scoreA.tsv` (also `cosigt_built`, `cosigt_not_built` and `<set>&cosigt_built`), `tables/all.scoreB.tsv`, `tables/all.agreement.tsv`, per region and sample `tables/all.regions.tsv` (1.7 MB, kept on lambda01 and out of git).
+
+All 1,053 regions (1,026 scorable in the 4 simulated samples, 958 in the AIS samples, 1,053 in the S288C samples):
+
+| sample | impg_new | impg_old | impg_graph | impg_graph_ln | cosigt |
+|---|---|---|---|---|---|
+| sim.2 | 551/1024 0.530 \| 0.529 | 570/1016 0.560 \| 0.555 | 446/1026 0.432 \| 0.432 | 602/1026 0.580 \| 0.580 | 614/1010 0.606 \| 0.597 |
+| sim.5 | 581/1024 0.559 \| 0.558 | 599/1017 0.587 \| 0.582 | 450/1026 0.433 \| 0.433 | 592/1026 0.571 \| 0.571 | 619/1010 0.609 \| 0.600 |
+| sim.10 | 579/1024 0.556 \| 0.555 | 597/1017 0.585 \| 0.580 | 455/1026 0.441 \| 0.441 | 611/1026 0.589 \| 0.589 | 623/1010 0.615 \| 0.605 |
+| sim.30 | 592/1024 0.569 \| 0.568 | 613/1017 0.602 \| 0.597 | 474/1026 0.457 \| 0.457 | 624/1026 0.602 \| 0.602 | 631/1010 0.621 \| 0.612 |
+| sra.AIS | 723/958 0.745 \| 0.745 | 731/954 0.765 \| 0.762 | 511/958 0.531 \| 0.531 | 670/958 0.693 \| 0.693 | 714/949 0.747 \| 0.740 |
+| pos.AIS.10 | 823/956 0.850 \| 0.848 | 831/938 0.884 \| 0.866 | 666/958 0.690 \| 0.690 | 751/958 0.775 \| 0.775 | 820/949 0.858 \| 0.850 |
+| pos.AIS.30 | 834/956 0.861 \| 0.859 | 839/939 0.891 \| 0.874 | 669/958 0.692 \| 0.692 | 757/958 0.781 \| 0.781 | 821/949 0.859 \| 0.851 |
+| pos.S288C.10 | 982/1053 0.917 \| 0.917 | 1040/1053 0.988 \| 0.988 | 332/1053 0.316 \| 0.316 | 757/1053 0.711 \| 0.711 | 962/1031 0.921 \| 0.903 |
+| pos.S288C.30 | 987/1053 0.922 \| 0.922 | 1041/1053 0.989 \| 0.989 | 326/1053 0.311 \| 0.311 | 769/1053 0.723 \| 0.723 | 959/1031 0.917 \| 0.899 |
+
+Score A v2 per published set (sim.30, pos.AIS.30, pos.S288C.30; all 9 samples in `tables/all.scoreA.tsv`):
+
+| set | regions (COSIGT builds) | sample | impg_new | impg_old | impg_graph | impg_graph_ln | cosigt |
+|---|---|---|---|---|---|---|---|
+| ygob_v1 | 720 (718) | sim.30 | 0.597 | 0.626 | 0.472 | 0.623 | 0.638 |
+| ygob_v1 | | pos.AIS.30 | 0.872 | 0.887 | 0.706 | 0.793 | 0.862 |
+| ygob_v1 | | pos.S288C.30 | 0.935 | 0.996 | 0.303 | 0.717 | 0.920 |
+| peter2018 | 452 (432) | sim.30 | 0.548 | 0.569 | 0.429 | 0.569 | 0.575 |
+| peter2018 | | pos.AIS.30 | 0.845 | 0.850 | 0.661 | 0.721 | 0.807 |
+| peter2018 | | pos.S288C.30 | 0.916 | 0.985 | 0.337 | 0.731 | 0.867 |
+| yue2017 | 48 (32) | sim.30 | 0.155 | 0.131 | 0.024 | 0.083 | 0.083 |
+| yue2017 | | pos.AIS.30 | 0.702 | 0.509 | 0.158 | 0.158 | 0.210 |
+| yue2017 | | pos.S288C.30 | 0.710 | 0.840 | 0.320 | 0.690 | 0.580 |
+
+COSIGT cannot build 22 regions (220,000 bp, 0 contigs pass its flank test, `bedtools_getfasta` fails on exactly these 22 in the 20 shards; 16 of them are in yue2017, 20 in peter2018, 2 in ygob_v1).
+impg on these 22 regions, v2 (both_correct / scorable): sim.30 impg_new 1/16, impg_old 1/16, impg_graph 1/16, impg_graph_ln 1/16; pos.AIS.30 4/9, 2/9, 3/9, 2/9; pos.S288C.30 12/22, 13/22, 9/22, 15/22.
+On the 1,031 regions COSIGT builds, v2 for sim.30 is impg_new 0.576, impg_old 0.605, impg_graph 0.463, impg_graph_ln 0.610, cosigt 0.621.
+
+Score B (COSIGT-defined QV; fraction of bp in regions with QV / max QV >= 0.8, regions common to all tools): sim.30 (967 regions) impg_new 0.908, impg_old 0.934, impg_graph 0.900, impg_graph_ln 0.900, cosigt 0.939; pos.AIS.30 (838) 0.923, 0.962, 0.810, 0.876, 0.951; pos.S288C.30 (1,031) 0.921, 0.995, 0.492, 0.775, 0.913.
+
+Agreement with COSIGT on the scorable regions (both both_correct / impg only / COSIGT only / neither), sim.30: impg_new 536/56/95/339, impg_old 546/67/85/328, impg_graph 423/51/208/344, impg_graph_ln 514/110/117/285; pos.S288C.30: impg_new 936/51/23/43, impg_old 957/84/2/10, impg_graph 290/36/669/58, impg_graph_ln 714/55/245/39.
+
+Time and memory (lambda01, all 1,053 regions, 9 samples):
+
+| run | wall | CPU (user + system) | max RSS KiB |
+|---|---|---|---|
+| impg genotype-infer new defaults, 8 threads | 1,039.4 s | | 504,912 |
+| impg genotype-infer old defaults, 8 threads | 241.2 s | | 368,644 |
+| impg graph path, sum of single-thread steps | | 117,166 s (read recruitment 78,088, bwa-mem2 and gfainject 17,273, kfilt index 11,703, query 6,436, bwa index 1,510, project 759 + 706, cos 277 + 210 + 204) | 2,414,592 (kfilt index) |
+| COSIGT genotyping, 21 shards of 4 cores (5, 6-25) | 3:01:50 to 3:50:24 per shard of about 53 regions | 625,872 s | 2,408,448 |
+| COSIGT truth graphs, 5 shards | 1:59 to 4:47:57 per shard | 177,495 s | 989,668 |
+
+COSIGT system time exceeds user time (all.geno.6: 22,308 s system, 11,693 s user), and we measured the Snakemake process alone at 230 to 250% CPU during the run.
+The first 4 genotyping shards ran about 12:10 h each at about 146 steps per hour and we stopped them (`cosigt-runs/stopped`), then reran their regions as 20 shards; their time is not in the table.
+
+Complex set (111 regions, built by us: tuning set of the rule agent only, not a main result), v2: sim.30 impg_new 0.276, impg_old 0.349, impg_graph 0.237, impg_graph_ln 0.304, cosigt 0.355; pos.AIS.30 0.586, 0.723, 0.364, 0.544, 0.630; pos.S288C.30 0.549, 0.971, 0.319, 0.605, 0.450 (`tables/complex.*.tsv`, per gene `tables/complex.genes.tsv`).
+
+## impg defects found on the graph path (reported, not worked around)
+
+1. `impg query` on a TPA with a FASTA that holds only part of the sequences panics at src/impg.rs:1246.
+2. impg's ragc (ebfa5eb) cannot open archives written by agc 2.1 ("collection-samples stream not found"); archives written by ragc work, and the region graph is byte-identical from PAF or TPA, FASTA or AGC in 9 of 9 regions (`12-input-check.sh`).
+3. `impg genotype cos --graph` refuses a target path whose name contains `:start-end`; with an explicit interval it cuts every candidate path to the target's offsets (AIS#1 path of 23,100 bp scored on 0-15000). We therefore score the whole graph without `--target-path`.
+4. `impg genotype cos` has no counterpart of gafpack `--weight-queries`.
+5. `impg genotype cos` stops with "sample graph pack has zero coverage" when no read aligns to the region graph; we record a no-call (7 region-sample pairs in the all set).

@@ -1,0 +1,5 @@
+list	citation	DOI	url	file	md5	downloaded
+ygob_v1	Byrne and Wolfe 2005, Genome Research	10.1101/gr.3672305	http://ygob.ucd.ie/ygob/data/v1-Sep2005/Pillars.tab	raw/ygob_v1_Pillars.tab	4eb3529682639e78a52efbda902578b7	2026-12-12
+ygob_v1	YGOB v1 README	-	http://ygob.ucd.ie/ygob/data/v1-Sep2005/README	raw/ygob_v1_README	ad8e8661f365400d35fd1657fb7636e0	2026-12-12
+peter2018	Peter et al. 2018, Nature, Supplementary Table S3 (sheet "Table S3")	10.1038/s41586-018-0030-5	https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-018-0030-5/MediaObjects/41586_2018_30_MOESM3_ESM.xls	raw/peter2018_MOESM3_ESM.xls	23d0ff1ec5c13a6b2e20a8076eb588c1	2026-12-12
+yue2017	Yue et al. 2017, Nature Genetics, subtelomeres on SGD R64-1-1 (authors GitHub)	10.1038/ng.3847	https://raw.githubusercontent.com/yjx1217/Yeast_PacBio_2016/gh-pages/data/Supplementary_Data_Sets/Subtelomere_GFF/SGDref.subtelomere.gff	raw/yue2017_SGDref.subtelomere.gff	433df7ad55d651eaf22cef4722717e2f	2026-12-12

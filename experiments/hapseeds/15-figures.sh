@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Draw Fig. 2-5 and Supp. Fig. S1 for the yeast12nd re-run (new impg default) without touching the paper figures.
+# Usage: 15-figures.sh SHA   (the impg commit of the rerun12/scripts-SHA7 copy made by 12-rerun-yeast12.sh)
+# Runs a copy of experiments/figures in $HERE/figures-run: impg depth and query use the rerun impg (scripts-SHA7/config.sh),
+# rsync follows the yeast12nd links to the old wfmash alignments (-L), and the figures go to $HERE/fig-new as PDF and PNG.
+set -euxo pipefail
+SHA=$1
+HERE=$(cd "$(dirname "$0")" && pwd)
+ROOT=/mnt/nvme3n1/guarracino/impg-paper/yeast235
+CFG=$ROOT/ci-tmp/hapseeds/rerun12/scripts-${SHA:0:7}/config.sh
+C=$HERE/figures-run
+echo "[$(date -Is)] start 15-figures: impg $SHA, config $CFG, copy $C, figures $HERE/fig-new"
+ssh -n lambda01 "grep -q '^IMPG_COMMIT=$SHA' $CFG"
+mkdir -p "$C" "$HERE/fig-new"
+cp "$HERE"/../figures/*.py "$C/"
+sed -e "s|source \$ROOT/scripts/config.sh|source $CFG|" -e 's|^rsync -a |rsync -aL |' "$HERE/../figures/run.sh" > "$C/run.sh"
+[ "$(grep -c "source $CFG" "$C/run.sh")" = 2 ] && [ "$(grep -c '^rsync -aL ' "$C/run.sh")" = 4 ]
+OUT=$HERE/fig-new bash "$C/run.sh" yeast12nd
+for f in "$HERE"/fig-new/*.pdf; do pdftoppm -png -r 110 -singlefile "$f" "${f%.pdf}"; done
+ls -la "$HERE"/fig-new
+echo "[$(date -Is)] end 15-figures"

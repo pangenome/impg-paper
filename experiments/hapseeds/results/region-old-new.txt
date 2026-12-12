@@ -1,0 +1,141 @@
+== recall: bp at max_depth, recall against the fastga.none.paf baseline
+fastga.none.paf 1 bp 93059590 -> 119730030 recall 1.0000 -> 1.0000 baseline_bp 93059590 -> 119730030
+fastga.none.1aln 1 bp 93059584 -> 119730014 recall 1.0000 -> 1.0000 baseline_bp 93059590 -> 119730030
+fastga.none.tpa 1 bp 93059586 -> 119730016 recall 1.0000 -> 1.0000 baseline_bp 93059590 -> 119730030
+wfmash.none.paf 1 bp 90113902 -> 90113902 recall 0.9398 -> 0.7309 baseline_bp 93059590 -> 119730030
+wfmash.none.1aln 1 bp 89757328 -> 89841953 recall 0.9393 -> 0.7307 baseline_bp 93059590 -> 119730030
+wfmash.none.tpa 1 bp 90104369 -> 90113904 recall 0.9398 -> 0.7309 baseline_bp 93059590 -> 119730030
+wfmash.giant_0.99.paf 1 bp 34969866 -> 34969866 recall 0.3881 -> 0.3881 baseline_bp 90113902 -> 90113902
+wfmash.giant_0.99.1aln 1 bp 34888800 -> 34911541 recall 0.3887 -> 0.3886 baseline_bp 89757328 -> 89841953
+wfmash.giant_0.99.tpa 1 bp 34963497 -> 34969866 recall 0.3880 -> 0.3881 baseline_bp 90104369 -> 90113904
+wfmash.tree_5_2_0.05.paf 1 bp 90113902 -> 90113902 recall 1.0000 -> 1.0000 baseline_bp 90113902 -> 90113902
+wfmash.tree_5_2_0.05.1aln 1 bp 89757328 -> 89841953 recall 1.0000 -> 1.0000 baseline_bp 89757328 -> 89841953
+wfmash.tree_5_2_0.05.tpa 1 bp 90104369 -> 90113904 recall 1.0000 -> 1.0000 baseline_bp 90104369 -> 90113904
+syng 1 bp 97957349 -> 97957349 recall 0.9872 -> 0.9809 baseline_bp 67852937 -> 67433875
+fastga.none.paf 2 bp 104917887 -> 124654690 recall 1.0000 -> 1.0000 baseline_bp 104917887 -> 124654690
+fastga.none.1aln 2 bp 104917720 -> 124654358 recall 1.0000 -> 1.0000 baseline_bp 104917887 -> 124654690
+fastga.none.tpa 2 bp 104917732 -> 124654362 recall 1.0000 -> 1.0000 baseline_bp 104917887 -> 124654690
+wfmash.none.paf 2 bp 94910860 -> 94910860 recall 0.8622 -> 0.7294 baseline_bp 104917887 -> 124654690
+wfmash.none.1aln 2 bp 93838266 -> 94055928 recall 0.8610 -> 0.7285 baseline_bp 104917887 -> 124654690
+wfmash.none.tpa 2 bp 94768881 -> 94910823 recall 0.8621 -> 0.7294 baseline_bp 104917887 -> 124654690
+wfmash.giant_0.99.paf 2 bp 68077021 -> 68077021 recall 0.7173 -> 0.7173 baseline_bp 94910860 -> 94910860
+wfmash.giant_0.99.1aln 2 bp 67702949 -> 67808994 recall 0.7215 -> 0.7209 baseline_bp 93838266 -> 94055928
+wfmash.giant_0.99.tpa 2 bp 68056693 -> 68077003 recall 0.7181 -> 0.7173 baseline_bp 94768881 -> 94910823
+wfmash.tree_5_2_0.05.paf 2 bp 94413978 -> 94413978 recall 0.9948 -> 0.9948 baseline_bp 94910860 -> 94910860
+wfmash.tree_5_2_0.05.1aln 2 bp 93452962 -> 93654429 recall 0.9959 -> 0.9957 baseline_bp 93838266 -> 94055928
+wfmash.tree_5_2_0.05.tpa 2 bp 94310162 -> 94413945 recall 0.9952 -> 0.9948 baseline_bp 94768881 -> 94910823
+syng 2 bp 167638817 -> 167638817 recall 0.9790 -> 0.9661 baseline_bp 70049049 -> 69734198
+fastga.none.paf 3 bp 108260647 -> 126348233 recall 1.0000 -> 1.0000 baseline_bp 108260647 -> 126348233
+fastga.none.1aln 3 bp 108260014 -> 126347431 recall 1.0000 -> 1.0000 baseline_bp 108260647 -> 126348233
+fastga.none.tpa 3 bp 108260239 -> 126347773 recall 1.0000 -> 1.0000 baseline_bp 108260647 -> 126348233
+wfmash.none.paf 3 bp 99130477 -> 99130477 recall 0.8490 -> 0.7312 baseline_bp 108260647 -> 126348233
+wfmash.none.1aln 3 bp 96640673 -> 97246219 recall 0.8470 -> 0.7295 baseline_bp 108260647 -> 126348233
+wfmash.none.tpa 3 bp 98782782 -> 99130360 recall 0.8489 -> 0.7312 baseline_bp 108260647 -> 126348233
+wfmash.giant_0.99.paf 3 bp 91268410 -> 91268410 recall 0.9207 -> 0.9207 baseline_bp 99130477 -> 99130477
+wfmash.giant_0.99.1aln 3 bp 90599812 -> 90845385 recall 0.9375 -> 0.9342 baseline_bp 96640673 -> 97246219
+wfmash.giant_0.99.tpa 3 bp 91226052 -> 91268387 recall 0.9232 -> 0.9207 baseline_bp 98782782 -> 99130360
+wfmash.tree_5_2_0.05.paf 3 bp 98086593 -> 98086593 recall 0.9895 -> 0.9895 baseline_bp 99130477 -> 99130477
+wfmash.tree_5_2_0.05.1aln 3 bp 95977400 -> 96551751 recall 0.9931 -> 0.9929 baseline_bp 96640673 -> 97246219
+wfmash.tree_5_2_0.05.tpa 3 bp 97767146 -> 98086501 recall 0.9897 -> 0.9895 baseline_bp 98782782 -> 99130360
+syng 3 bp 230162840 -> 230162840 recall 0.9696 -> 0.9576 baseline_bp 71618465 -> 70650587
+== regions: changed columns
+fastga.none.paf ACT1 refine_support_after 7->9; refine_left_ext_bp 0->2000; refine_support_haplotypes 7->9; gfa_S 5197->6075; gfa_bp 19650->19379; gfa_L 7098->8275; gfa_P 9->12
+fastga.none.paf ASP3 gfa_S 42->225; gfa_bp 39422->26210; gfa_L 33->257; gfa_P 9->12; vcf_snv 0->31; vcf_indel 0->1
+fastga.none.paf CUP1 refine_support_before 8->11; refine_support_after 8->11; refine_support_haplotypes 8->11; gfa_S 4333->6855; gfa_bp 44033->38525; gfa_L 5771->9166
+fastga.none.paf ENA refine_support_before 8->11; refine_support_after 8->11; refine_support_haplotypes 8->11; gfa_S 5234->8545; gfa_bp 17469->27446; gfa_L 6988->11508; gfa_P 9->13
+fastga.none.paf MAL1 refine_support_before 2->0; refine_support_after 2->0; refine_support_haplotypes 2->0; gfa_S 3667->7258; gfa_bp 42397->71952; gfa_L 4935->9320; gfa_P 9->20
+fastga.none.1aln ACT1 refine_support_after 7->9; refine_left_ext_bp 0->2000; refine_support_haplotypes 7->9; gfa_S 5197->6075; gfa_bp 19650->19379; gfa_L 7098->8275; gfa_P 9->12
+fastga.none.1aln ASP3 gfa_S 42->225; gfa_bp 39422->26210; gfa_L 33->257; gfa_P 9->12; vcf_snv 0->31; vcf_indel 0->1
+fastga.none.1aln CUP1 refine_support_before 8->11; refine_support_after 8->11; refine_support_haplotypes 8->11; gfa_S 4793->6620; gfa_bp 43823->38781; gfa_L 6262->8909
+fastga.none.1aln ENA refine_support_before 8->11; refine_support_after 8->11; refine_support_haplotypes 8->11; gfa_S 5234->8598; gfa_bp 17469->26723; gfa_L 6988->11630; gfa_P 9->13
+fastga.none.1aln MAL1 refine_support_before 2->0; refine_support_after 2->0; refine_support_haplotypes 2->0; gfa_S 3667->7258; gfa_bp 42397->71952; gfa_L 4935->9320; gfa_P 9->20
+fastga.none.tpa ACT1 refine_support_after 7->9; refine_left_ext_bp 0->2000; refine_support_haplotypes 7->9; gfa_S 5197->6075; gfa_bp 19650->19379; gfa_L 7098->8275; gfa_P 9->12
+fastga.none.tpa ASP3 gfa_S 42->225; gfa_bp 39422->26210; gfa_L 33->257; gfa_P 9->12; vcf_snv 0->31; vcf_indel 0->1
+fastga.none.tpa CUP1 refine_support_before 8->11; refine_support_after 8->11; refine_support_haplotypes 8->11; gfa_S 4793->6620; gfa_bp 43823->38781; gfa_L 6262->8909
+fastga.none.tpa ENA refine_support_before 8->11; refine_support_after 8->11; refine_support_haplotypes 8->11; gfa_S 5234->8598; gfa_bp 17469->26723; gfa_L 6988->11630; gfa_P 9->13
+fastga.none.tpa MAL1 refine_support_before 2->0; refine_support_after 2->0; refine_support_haplotypes 2->0; gfa_S 3667->7258; gfa_bp 42397->71952; gfa_L 4935->9320; gfa_P 9->20
+wfmash.none.paf ASP3 gfa_S 716->726; gfa_bp 20252->25877; gfa_L 990->759; vcf_snv 85->31; vcf_indel 52->0
+wfmash.none.paf CUP1 gfa_S 4700->4220; gfa_bp 29997->32910; gfa_L 6154->5726
+wfmash.none.paf ENA gfa_S 5234->5058; gfa_bp 17469->17676; gfa_L 6988->6758
+wfmash.none.paf MAL1 gfa_S 2746->3150; gfa_bp 28579->28520; gfa_L 3535->3988
+wfmash.none.1aln ASP3 gfa_S 716->726; gfa_bp 20252->25877; gfa_L 990->759; vcf_snv 85->31; vcf_indel 52->0
+wfmash.none.1aln CUP1 gfa_bp 29816->33490; gfa_L 5672->5519
+wfmash.none.1aln ENA gfa_S 5234->5058; gfa_bp 17469->17676; gfa_L 6988->6758
+wfmash.none.1aln MAL1 gfa_S 3329->2435; gfa_bp 30199->29849; gfa_L 3997->3224
+wfmash.none.tpa ASP3 gfa_S 716->726; gfa_bp 20252->25877; gfa_L 990->759; vcf_snv 85->31; vcf_indel 52->0
+wfmash.none.tpa CUP1 gfa_bp 29816->33490; gfa_L 5672->5519
+wfmash.none.tpa ENA gfa_S 5234->5058; gfa_bp 17469->17676; gfa_L 6988->6758
+wfmash.none.tpa MAL1 gfa_S 2746->3150; gfa_bp 28579->28520; gfa_L 3535->3988
+wfmash.giant_0.99.paf CUP1 gfa_S 1024->1018; gfa_bp 28058->35967; gfa_L 1198->1103
+wfmash.giant_0.99.paf ENA gfa_S 2360->2379; gfa_bp 15167->14855; gfa_L 3070->3144
+wfmash.giant_0.99.paf MAL1 gfa_S 1255->1321; gfa_bp 24727->24855; gfa_L 1599->1609
+wfmash.giant_0.99.1aln CUP1 gfa_S 1024->1018; gfa_bp 28058->35967; gfa_L 1198->1103
+wfmash.giant_0.99.1aln ENA gfa_S 2360->2379; gfa_bp 15167->14855; gfa_L 3070->3144
+wfmash.giant_0.99.1aln MAL1 gfa_S 1255->1321; gfa_bp 24727->24855; gfa_L 1599->1609
+wfmash.giant_0.99.tpa CUP1 gfa_S 1024->1018; gfa_bp 28058->35967; gfa_L 1198->1103
+wfmash.giant_0.99.tpa ENA gfa_S 2360->2379; gfa_bp 15167->14855; gfa_L 3070->3144
+wfmash.giant_0.99.tpa MAL1 gfa_S 1255->1321; gfa_bp 24727->24855; gfa_L 1599->1609
+wfmash.tree_5_2_0.05.paf ASP3 gfa_S 716->726; gfa_bp 20252->25877; gfa_L 990->759; vcf_snv 85->31; vcf_indel 52->0
+wfmash.tree_5_2_0.05.paf CUP1 gfa_S 4700->4220; gfa_bp 29997->32910; gfa_L 6154->5726
+wfmash.tree_5_2_0.05.paf ENA gfa_S 5234->5058; gfa_bp 17469->17676; gfa_L 6988->6758
+wfmash.tree_5_2_0.05.paf MAL1 gfa_S 2746->3150; gfa_bp 28579->28520; gfa_L 3535->3988
+wfmash.tree_5_2_0.05.1aln ASP3 gfa_S 716->726; gfa_bp 20252->25877; gfa_L 990->759; vcf_snv 85->31; vcf_indel 52->0
+wfmash.tree_5_2_0.05.1aln CUP1 gfa_bp 29816->33490; gfa_L 5672->5519
+wfmash.tree_5_2_0.05.1aln ENA gfa_S 5234->5058; gfa_bp 17469->17676; gfa_L 6988->6758
+wfmash.tree_5_2_0.05.1aln MAL1 gfa_S 3329->2435; gfa_bp 30199->29849; gfa_L 3997->3224
+wfmash.tree_5_2_0.05.tpa ASP3 gfa_S 716->726; gfa_bp 20252->25877; gfa_L 990->759; vcf_snv 85->31; vcf_indel 52->0
+wfmash.tree_5_2_0.05.tpa CUP1 gfa_bp 29816->33490; gfa_L 5672->5519
+wfmash.tree_5_2_0.05.tpa ENA gfa_S 5234->5058; gfa_bp 17469->17676; gfa_L 6988->6758
+wfmash.tree_5_2_0.05.tpa MAL1 gfa_S 2746->3150; gfa_bp 28579->28520; gfa_L 3535->3988
+syng ASP3 gfa_S 3430->12081; gfa_bp 37911->290660; gfa_L 4399->13179
+syng CUP1 gfa_S 1225->493; gfa_bp 28047->31359; gfa_L 1441->605
+syng ENA gfa_S 2526->2540; gfa_bp 15141->15158; gfa_L 3311->3324
+syng MAL1 gfa_S 5405->3735; gfa_bp 56467->87822; gfa_L 6796->4847
+unchanged region rows: 13 of 65
+== haplotypes: changed rows of fastga.none.paf
+ACT1 AIS#2 d0_bp 10474->10717; d10k_bp 10895->11138; d0_paf_identity 0.8373->0.8321; refine_spans_both_ends no->yes
+ACT1 CR85#0 d0_intervals 0->1; d0_bp 0->9162; d10k_bp 0->9162; x_bp 11896->11902; d0_paf_identity NA->0.8405
+ACT1 IFO1802#0 d0_intervals 0->3; d0_bp 0->10777; d10k_bp 0->11916; d0_paf_identity NA->0.8235; refine_spans_both_ends no->yes
+ACT1 ZP591#0 d0_intervals 0->1; d0_bp 0->9164; d10k_bp 0->9164; d0_paf_identity NA->0.8409
+ASP3 ABA#0 x_bp 29855->3325
+ASP3 AIC#0 x_bp 11640->2533
+ASP3 AIS#1 x_bp 125322->4114
+ASP3 AIS#2 x_bp 135702->4914
+ASP3 CIH#2 x_bp 20715->3256
+ASP3 CBS432#0 d0_bp 1016->1345; d10k_bp 1016->1345; x_bp 1212->1471; d0_paf_identity 0.7706->0.7412
+ASP3 CR85#0 d0_intervals 0->1; d0_bp 0->517; d10k_bp 0->517; x_bp 0->525; d0_paf_identity NA->0.7970
+ASP3 IFO1802#0 d0_intervals 0->1; d0_bp 0->517; d10k_bp 0->517; x_bp 0->525; d0_paf_identity NA->0.7992
+ASP3 ZP591#0 d0_intervals 0->1; d0_bp 0->517; d10k_bp 0->517; x_bp 0->525; d0_paf_identity NA->0.7932
+CUP1 AIC#0 d0_bp 11131->11822; d0_paf_identity 0.9954->0.9951
+CUP1 AIS#1 d0_bp 11129->11820; d0_paf_identity 0.9952->0.9946
+CUP1 CIH#1 d0_bp 11901->12110; d0_paf_identity 0.9946->0.9940
+CUP1 CIH#2 d0_bp 11108->11344; d0_paf_identity 0.9952->0.9948
+CUP1 CBS432#0 x_bp 10160->10169
+CUP1 CR85#0 d0_intervals 1->2; d0_bp 4592->10011; d10k_bp 4592->10208; x_bp 4708->10208; d0_paf_identity 0.8030->0.7898; refine_spans_both_ends no->yes
+CUP1 IFO1802#0 d0_intervals 1->2; d0_bp 4603->9971; d10k_bp 4603->10212; x_bp 4604->10213; d0_paf_identity 0.8037->0.7908; refine_spans_both_ends no->yes
+CUP1 ZP591#0 d0_intervals 1->2; d0_bp 4592->9961; d10k_bp 4592->10209; x_bp 4708->10209; d0_paf_identity 0.8030->0.7902; refine_spans_both_ends no->yes
+ENA ABA#0 x_bp 24926->26579
+ENA AIC#0 x_bp 17152->18828; d0_paf_identity 0.9852->0.9885
+ENA AIS#1 x_bp 17150->18803; d0_paf_identity 0.9785->0.9849
+ENA AIS#2 x_bp 13265->14919
+ENA CIH#1 x_bp 17117->18760; d0_paf_identity 0.9788->0.9843
+ENA CIH#2 x_bp 13300->14998; d0_paf_identity 0.9368->0.9350
+ENA S288C#0 d0_intervals 1->3; d0_bp 28816->30031; d10k_bp 28816->30446; x_bp 28816->30447; d0_paf_identity NA->0.7060
+ENA CBS432#0 x_bp 14998->15010; d0_paf_identity 0.9352->0.9214
+ENA YPS138#0 x_bp 15091->15104
+ENA CR85#0 d0_intervals 0->5; d0_bp 0->12012; d10k_bp 0->13294; x_bp 0->15029; d0_paf_identity NA->0.7878; refine_spans_both_ends no->yes
+ENA IFO1802#0 d0_intervals 0->3; d0_bp 0->12567; d10k_bp 0->13315; x_bp 5499->15041; d0_paf_identity NA->0.7997; refine_spans_both_ends no->yes
+ENA ZP591#0 d0_intervals 0->5; d0_bp 0->12016; d10k_bp 0->13298; x_bp 0->15031; d0_paf_identity NA->0.7877; refine_spans_both_ends no->yes
+MAL1 ABA#0 d0_intervals 3->2; d0_bp 20164->18387; d10k_bp 23804->18387; x_bp 37418->32605; d0_paf_identity 0.9767->0.9662; refine_spans_both_ends yes->no
+MAL1 AIC#0 d0_intervals 3->2; d0_bp 11786->6037; d10k_bp 18236->6037; x_bp 29570->18236; d0_paf_identity 0.9671->0.9164
+MAL1 AIS#1 d0_intervals 3->2; d0_bp 18079->12202; d10k_bp 28202->16002; x_bp 49618->39675; d0_paf_identity 0.9765->0.9341
+MAL1 AIS#2 d0_intervals 0->4; d0_bp 0->5030; d10k_bp 0->15994; x_bp 12247->42725; d0_paf_identity NA->0.7822
+MAL1 CIH#1 d0_bp 11261->5428; d10k_bp 16844->11483; x_bp 18598->15145; d0_paf_identity 0.9533->0.8948; refine_spans_both_ends yes->no
+MAL1 CIH#2 x_bp 3182->0
+MAL1 S288C#0 x_bp 31524->24123
+MAL1 CBS432#0 d0_intervals 1->6; d0_bp 1166->9288; d10k_bp 1166->12209; x_bp 18286->18506; d0_paf_identity 0.7135->0.7914
+MAL1 YPS138#0 d0_intervals 2->4; d0_bp 2856->7384; d10k_bp 4467->13552; x_bp 9530->17028; d0_paf_identity 0.8223->0.7873
+MAL1 CR85#0 d0_intervals 0->4; d0_bp 0->5030; d10k_bp 0->15975; x_bp 0->31851; d0_paf_identity NA->0.7818
+MAL1 IFO1802#0 d0_intervals 0->5; d0_bp 0->5881; d10k_bp 0->17056; x_bp 0->32924; d0_paf_identity NA->0.7790
+MAL1 ZP591#0 d0_intervals 0->4; d0_bp 0->5030; d10k_bp 0->15975; x_bp 0->31701; d0_paf_identity NA->0.7820
+changed haplotype rows per input: {'fastga.none.paf': 45, 'fastga.none.1aln': 45, 'fastga.none.tpa': 46, 'wfmash.none.1aln': 4, 'wfmash.none.tpa': 4, 'wfmash.giant_0.99.1aln': 4, 'wfmash.giant_0.99.tpa': 2, 'wfmash.tree_5_2_0.05.1aln': 4, 'wfmash.tree_5_2_0.05.tpa': 4} of 780 rows

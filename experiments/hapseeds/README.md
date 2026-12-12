@@ -285,3 +285,27 @@ Step 2b, no reuse of one stretch inside a chain (user, 2026-12-12), written befo
 ## gfa2vcf fixes in povu and the liteseq pin (user, 2026-12-12)
 povu PR pangenome/povu#36 (base fast-native-flubble-decomposition, the revision impg pins) fixes three native VCF failures on impg region graphs: mixed-type sites (written as vg deconstruct writes them, anchored on the last base of the start node), repeated bubbles (IDs `_2`, `_3` in path order) and their genotypes (each pass from its own sample stretch). With all three, impg gfa2vcf writes a VCF for 65 of 65 yeast12nd region graphs (13 of 65 before).
 povu CI broke on the ubuntu-26.04 runner (GCC 11.5.0, glibc 2.43) at liteseq gfa.c:92 (-Werror=discarded-qualifiers), on the base revision as well. We opened the const fix upstream as urbanslug/liteseq#1 (head 7973985, left open) and, as the user decided ("use our fork if needed"), point povu's cmake/deps.cmake at AndreaGuarracino/liteseq 7973985 in #36. When urbanslug merges #1, povu goes back to urbanslug/liteseq at the merge commit.
+
+### Four 1:1 filters on the holdouts, and the decision (user, 2026-12-12)
+today = sweepga 59ecb30 (impg's FastGA default); ban = e8d374c (today plus chain neighbours overlapping by at most 40 bp); chain = 8ecc59f (1:1 on chains); chain+ban = 76cf892. Introgression calls use rule (c), nearest species, in every row (agent scripts in lambda01:$ROOT/ci-tmp/introgression-ctl/scripts: 67-filters.sh, 68-filters-ban.sh, 62-ladder.sh, 33-runscore.py, 58-ais-score.py, 66-ais-paf.sh); refine is genotype-genes/18-refine-holdout.sh (impg 6ac82b0) against the SYNG refine; false end bp are within 30 kb of a contig end.
+
+| measure | today | ban | chain | chain+ban |
+|---|---|---|---|---|
+| 173 confirmed D'Angiolo: found | 173/173 | 173/173 | 173/173 | 173/173 |
+| 173: bp recall | 0.9721 | 0.9721 | 0.9721 | 0.9721 |
+| 173: false interior / end bp | 495,004 / 471,415 | 503,004 / 454,515 | 539,251 / 556,969 | 518,551 / 596,267 |
+| AIS, 23-haplotype panel: found, recall | 3/3, 0.9628 | 3/3, 0.9628 | 3/3, 0.9714 | 3/3, 0.9641 |
+| AIS-23: false interior / end bp | 168,500 / 40,298 | 169,100 / 43,598 | 241,000 / 67,500 | 199,900 / 82,750 |
+| AIS-23: call bp in the ASP3 array (AIS#1 chrXII:441,364-723,067) | 54,600 | 54,600 | 74,000 | 72,300 |
+| AIS, yeast12: found, recall | 3/3, 0.9631 | 3/3, 0.9631 | 3/3, 0.9711 | 3/3, 0.9683 |
+| AIS-y12: false interior / end bp | 97,562 / 27,276 | 97,962 / 28,676 | 126,262 / 65,026 | 103,862 / 76,226 |
+| AIS-y12: false bp in the ASP3 array | 5,500 | 5,500 | 36,700 | 5,500 |
+| refine vs SYNG, all 1,053 regions: differing | 322 | 324 | 317 | 349 |
+| refine vs SYNG, complex 111: differing | 60 | 60 | 56 | 61 |
+| MAL1 partners of S288C chrVII:1,076,380-1,082,123 (> 3 kb) | ABA chrVII x2, AIC chrX, AIS#1 chrVII | as today | ABA chrVII x2, AIC chrVII, AIS#1 chrVII x2, CIH#1 chrVII_8, S288C chrII | ABA chrII, ABA chrVII, AIC chrVII, AIS#1 chrVII x2, CIH#1 chrVII_8, S288C chrII |
+| yeast12 PAF records | 110,904 | 109,676 | 114,768 | 111,536 |
+| yeast12 off-chromosome records / bp | 621 / 3,039,613 | 570 / 2,918,494 | 664 / 2,500,554 | 718 / 2,502,127 |
+| sweepga filter time / peak RSS (1 run, shared host) | 7.0 s / 173 MB | 8.7 s / 175 MB | 7.9 s / 228 MB | 9.5 s / 175 MB |
+
+Decision (user, 2026-12-12): impg keeps today's 1:1 (sweepga 59ecb30). The branches feat/no-reuse-only, feat/chain-one-to-one and feat/chain-no-reuse stay pushed on pangenome/sweepga with no PR, and we stopped the yeast12ch pipeline run of the chain filter. Stated limit of today's 1:1: at MAL1, the AIC chrVII copy of S288C chrVII:1,076,380-1,082,123 is dropped because the longer S288C chrII paralog alignment covers it on AIC chrVII, and AIC keeps only the chrX paralog alignment there (also the AIS#1 second chrVII copy and the CIH#1 chrVII_8 copy are dropped).
+Full sweepga test suite on lambda01 (`cargo test --release --no-fail-fast`): ban 278 pass, 2 fail (test_golden_paf_output, golden checksum changes with the output; test_performance_regression, 76.7 s against a 60 s limit on a loaded host, not run on 59ecb30 under the same load); the reruns on chain+ban and chain were stopped by the decision.

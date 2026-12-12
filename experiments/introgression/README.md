@@ -314,15 +314,15 @@ Causes of the 151 runs missed by the highest bp recall configuration (w1k_id80 c
 - no_sp, 57: windows exist but no S. paradoxus target, 56 of 57 within 30 kb of a contig end. The default FastGA PAF has no record between these runs and any S. paradoxus haplotype (0 of 57), the `--no-filter` PAF has one for 12 of 57, the `--fastga-haplotype-seeds` PAF for 53 of 57.
 - not_aligned, 8: no record of the haplotype contig over the run in the PAF, all 8 within 30 kb of a contig end, also absent in the hs PAF.
 - short and margin, 0: no run is missed because of the minimum length or the margin.
-- 113 of the 151 runs are shorter than 1 kb (median 445 bp), and 48 of the 151 come from markers of another DBVPG6765#0 chromosome (paralogous subtelomeric mapping, for example chrVIII markers on chrI).
+- 113 of the 151 runs are shorter than 1 kb (median 445 bp), and 51 of the 151 come from markers of another DBVPG6765#0 chromosome (paralogous subtelomeric mapping, for example chrVIII markers on chrI).
 
 Attempt log (runs found of 468 and bp recall over the four haplotypes, false bp interior / end; best configuration of each attempt by runs found, then bp recall):
 
 | attempt | best configuration | runs found | bp recall | false int bp | false end bp | kept or dropped |
 |---|---|---|---|---|---|---|
 | baseline, FastGA, -w 1k (id80) | clade identity k5 none 0.2 10 kb 1 kb | 317 | 0.8973 | 478,440 | 324,294 | baseline |
-| -w 1k, other untangle options (-l, -j 0.5, -s, --unidirectional, --min-result-identity 0.90 or 0.95) | as above | 296 to 320 | 0.8592 to 0.8981 | 192,527 to 1,062,251 | 274,810 to 348,154 | dropped |
-| -w auto (-m 0 to 5k, adaptive cuts) | clade identity k5 none 0.2 10 kb 0 | 160 to 227 | 0.5461 to 0.6212 | 412,727 to 931,200 | 404,766 to 460,771 | dropped |
+| -w 1k, other untangle options (-l, -j 0.5, -s, --unidirectional, --min-result-identity 0.90 or 0.95) | as above | 296 to 320 | 0.8592 to 0.8981 | 192,527 to 1,062,251 | 274,810 to 334,517 | dropped |
+| -w auto (-m 0 to 5k, adaptive cuts) | clade identity k5 none 0.2 10 kb 0 | 160 to 227 | 0.5461 to 0.6212 | 446,542 to 931,200 | 404,766 to 460,771 | dropped |
 | -w 2k, -w 5k | | 294, 233 | 0.8697, 0.7711 | 485,468, 512,542 | 354,201, 376,072 | dropped |
 | -w 500 | clade identity k5 none 0.2 10 kb 500 | 343 | 0.9256 | 455,132 | 357,274 | kept |
 | -w 250 | clade identity k5 none 0.2 10 kb 0 | 353 | 0.9375 | 336,560 | 361,055 | kept |
@@ -340,8 +340,8 @@ Attempt log (runs found of 468 and bp recall over the four haplotypes, false bp 
 Per haplotype, best single configuration (hs -w 100, clade identity k5 none 0.2 5 kb 0): AHL 104 of 119 (bp recall 0.9783), AIE 100 of 115 (0.9697), AVB 106 of 123 (0.9546), CPG_1a 95 of 111 (0.9802), against the baseline 84, 74, 85, 74 of the same totals. Union 2: 107, 101, 107, 97.
 
 The 56 runs that union 2 still misses (`results/runs/causes.union2.tsv`, causes from the hs -w 100 windows and the hs PAF):
-- masked, 45, 35 of them within 30 kb of a contig end. The rank-1 target is S288C#0 in 22, DBVPG6765#0 in 18, CPI_1c#0 in 5, at 100 bp identity 0.96 to 1.00, against 0.62 to 0.96 for the best S. paradoxus.
+- masked, 45, 35 of them within 30 kb of a contig end. The most frequent rank-1 target over the run is S288C#0 in 22, DBVPG6765#0 in 18, CPI_1c#0 in 5. Example: AHL#0 chrI 209,578-210,068, 100 bp windows 209,500-209,800 with DBVPG6765#0 at identity 0.990, 1.000, 1.000 and the best S. paradoxus at 0.800, 0.820, 0.861.
 - not_aligned, 8, and no_sp, 3, all within 30 kb of a contig end.
 - 21 of the 56 runs come from markers of another DBVPG6765#0 chromosome (paralogous mapping in subtelomeres), so they are not orthologous S. paradoxus sequence.
-- The 9 interior masked runs on the same chromosome (166 to 1,921 bp, 10 to 249 markers) have a non-Alpechin S. cerevisiae target at 100 bp identity 0.96 to 1.00 in every window, for example AVB#0 chrVII_chrXII 429,613-431,534 (249 markers, S288C#0 1.000), so S288C, DBVPG6765 or CPI_1c carry the same sequence and untangle has no S. paradoxus-specific signal there.
+- The 9 interior masked runs on the same chromosome (166 to 1,921 bp, 10 to 249 markers) have a non-Alpechin S. cerevisiae target as rank 1 in every window, for example AVB#0 chrVII_chrXII 429,613-431,534 (249 markers), where S288C#0 has identity 1.000, 0.990 and 1.000 in the first three 100 bp windows and the best S. paradoxus 0.900, 0.920 and 0.930, so S288C, DBVPG6765 or CPI_1c carry the same sequence and untangle has no S. paradoxus-specific signal there.
 - impg: no untangle behaviour causes a miss. The no_sp runs come from the alignments: the default `impg align` FastGA PAF has no S. paradoxus record over 57 of the 151 baseline misses, and `--fastga-haplotype-seeds` recovers 53 of them.

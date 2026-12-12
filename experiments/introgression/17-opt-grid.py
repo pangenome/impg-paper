@@ -168,10 +168,13 @@ def main():
     ap.add_argument("--mask", default=None, help="BED: score only windows lying inside these intervals (targeted alignments)")
     ap.add_argument("--runs", default=None, help="31-pertruth.py runs.tsv: also score the Alpechin queries against these marker runs")
     ap.add_argument("--minlens", default=None, help="comma-separated minimum segment lengths (default: %s)" % GRID["minlen"])
+    ap.add_argument("--margins", default=None, help="comma-separated margins (default: %s)" % GRID["margin"])
     o = ap.parse_args()
     log("start: %s" % vars(o))
     if o.minlens:
         GRID["minlen"] = [int(x) for x in o.minlens.split(",")]
+    if o.margins:
+        GRID["margin"] = [float(x) for x in o.margins.split(",")]
     runs = collections.defaultdict(list)  # query -> (hap contig, start, end)
     if o.runs:
         for r in csv.DictReader(open(o.runs), delimiter="\t"):

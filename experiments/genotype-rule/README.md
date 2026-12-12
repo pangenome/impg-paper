@@ -226,3 +226,5 @@ Decision (coordinator, from the user, 2026-12-12: "do the best thing, do not che
 - The PR body states the behavior change, the ASP3-2 no-call and the holdout losses. Commit 472b40c.
 
 Untested idea, not run: a copy-level rule. A syncmer would be ambiguous only when it lies in two different copies of one haplotype after `spanning_copies` chains the hits, so a tandem duplication would stay one copy and keep its anchors. It would need a fresh holdout.
+
+Merged 2026-12-12 10:42 MST after green CI on ubuntu-latest, ubuntu-24.04-arm and macos-latest at head 472b40c: merge commit e3c79a0 on pangenome/impg main.

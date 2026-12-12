@@ -6,7 +6,7 @@ Lowering the span minimum lets it in, but also lets in paralog copies that reach
 The anchor ratio drops a candidate whose anchors are less than a fraction of the best-anchored candidate of the window.
 User approval of this test: 2026-12-11 (recommendation A of experiments/syncmer-k).
 
-impg change: `--min-anchor-ratio` on `impg genotype cos` and `impg genotype-infer` (pangenome/impg#406, branch feat/genotype-anchor-ratio on main ef20c43, commit 6b5c036, `retain_anchor_ratio` in src/commands/genotype.rs, applied after the span and anchor minimums, in both candidate modes, error if outside 0 to 1).
+impg change: `--min-anchor-ratio` on `impg genotype cos` and `impg genotype-infer` (pangenome/impg#406, branch feat/genotype-anchor-ratio on main ef20c43, commit 6b5c036, merged 2026-12-11 17:40 MST as 0e25462 after green CI on ubuntu-latest, ubuntu-24.04-arm and macos-latest, `retain_anchor_ratio` in src/commands/genotype.rs, applied after the span and anchor minimums, in both candidate modes, error if outside 0 to 1).
 The sweep ran this build with the old defaults (span 0.8, ratio 0) and set both options explicitly. The PR then sets the chosen defaults.
 
 Work directory: `lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syncmer-k/cand/` (one `s<SPAN>_r<RATIO>/` per setting), lanes of 8 cores on 224-255, 32-39 and 48-55, `-t 8`.

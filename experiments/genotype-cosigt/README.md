@@ -21,6 +21,7 @@ Work directory: `lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/gen
 | `09-score-regions.sh` | Both scores for region mosaics (COSIGT or impg) |
 | `cosigt_to_mosaic.py` | Converts COSIGT calls to the mosaic rows that genotype_score.py scores |
 | `genotype_qv.py` | Sequence-level score as in COSIGT: QV = -10 log10(max(0.5, D) / S), D and S the edit distance and alignment length of an edlib global alignment of called and true sequence |
+| `12-four-way.sh`, `fourway.py` | impg d98a430, impg old default (a38babd), impg new default (0e25462) and COSIGT on the same 284 regions and 9 samples: score A per region, then the COSIGT-defined QV |
 | `agreement.py` | Per-window agreement of two tools: both right, only one, neither |
 | `11-cosigt-truth.sh` | Truth graphs for COSIGT's leave_all_out benchmark: COSIGT `TARGET=graph` on the panel assemblies plus BBF#1 and BBF#2, same regions and settings |
 | `cosigt_qv.sh`, `cosigt_qv.py` | QV exactly as COSIGT's benchmark computes it, for COSIGT, impg d98a430 and the impg PR alike (definition below) |
@@ -147,3 +148,34 @@ COSIGT input alignment with bwa-mem2 (whole genome, once per sample): index 9.08
 
 All 284 regions x 9 samples (`cosigt-runs/all/`): attempt 1 ran 2:09:56 (peak RSS 2406400 KiB) and stopped at 5621 of 18867 steps, because bedtools_getfasta wrote an empty FASTA for two regions where no assembly spans both 1 kb flanks (chrIX:9787-100178, 90391 bp; chrII:347893-348196, 303 bp, shorter than the two flanks) and samtools faidx exited 1 ("File truncated at line 1").
 Attempt 2 resumes with `--keep-going` (13246 steps left) and leaves such regions without a COSIGT call; `10-compare-all.sh` then scores COSIGT and compares it per window with impg d98a430 and the PR (genome-wide mosaics; the PR has a sim.30 call in 280 of the 284 regions).
+
+### Four tools on the 284 regions (score A, 2026-12-11 19:22 MST)
+
+Regions (`results/four.bed`): all.bed with p2_part3 and p50 replaced by the regions COSIGT can build (experiments/genotype-candidates/adjusted.bed: chrII:346893-349196 and chrIX:39787-100178).
+impg calls are the genome-wide genotype-infer windows for the 282 unchanged regions and `genotype-infer -r` for the 2 adjusted ones.
+impg old default = the PR #399 build (a38babd, span minimum 0.8, no anchor ratio): its genome-wide calls are those of `variants/pr`, identical to the span 0.8 ratio 0 run of experiments/genotype-candidates.
+impg new default = 0e25462 (PR #406, span minimum 0.3, anchor ratio 0.02), run here on all 9 samples (`variants/new-0e25462`): its calls are identical to the s0.3_r0.02 run of experiments/genotype-candidates in all 9 samples.
+COSIGT has no call in 11 regions (144,327 bp; 7 of them under 1 kb), where no assembly spans both 1 kb flanks: chrII:0-7908, chrII:414523-414826, chrII:643903-644295, chrIII:0-82301, chrIII:332846-341580, chrIV:1359827-1360019, chrV:431608-431694, chrV:576314-576377, chrVI:228006-271539, chrVII:1004347-1004650, chrXII:599623-600135.
+
+Score A on the 273 regions COSIGT can type (10,530,610 bp): both_correct bp fraction (both_correct regions).
+
+| Sample | impg d98a430 | impg old | impg new | COSIGT |
+|---|---|---|---|---|
+| sim.2 | 0.4703 (129) | 0.5417 (140) | 0.5478 (142) | 0.4819 (137) |
+| sim.5 | 0.4789 (135) | 0.5458 (145) | 0.5208 (142) | 0.5068 (144) |
+| sim.10 | 0.5308 (144) | 0.5786 (156) | 0.5779 (155) | 0.5316 (150) |
+| sim.30 | 0.5078 (143) | 0.5573 (151) | 0.5579 (152) | 0.5408 (151) |
+| sra.AIS | 0.6775 (175) | 0.7803 (194) | 0.8102 (200) | 0.7258 (186) |
+| pos.AIS.10 | 0.7461 (198) | 0.8608 (224) | 0.8900 (229) | 0.8069 (219) |
+| pos.AIS.30 | 0.7441 (201) | 0.8659 (227) | 0.8958 (233) | 0.8093 (219) |
+| pos.S288C.10 | 0.7924 (220) | 0.9956 (271) | 0.9995 (271) | 0.9945 (271) |
+| pos.S288C.30 | 0.7895 (219) | 0.9956 (271) | 0.9995 (271) | 0.9951 (272) |
+
+On all 284 regions (COSIGT no-calls counted as not right) the same columns are in `results/fourway.summary.tsv`; per region statuses and calls in `results/fourway.windows.tsv`; the set of tools right per region in `results/fourway.patterns.tsv`.
+These fractions differ from the genome-wide table above because the region set and the denominator differ (284 regions here, the scored windows there).
+impg new against COSIGT, per region (`results/agreement.new.summary.tsv`, regions where both have a call):
+- sim.30: both right 134 regions (5,036,970 bp), only impg 18 (837,768 bp; chrI:100174-204079, impg AIS#1/AIC#0, COSIGT ABA#0/AIS#1), only COSIGT 17 (657,573 bp; chrX:210840-300150, impg CIH#1/AIS#2, COSIGT CIH#1/CIH#1), neither 104 (3,998,299 bp).
+- sra.AIS: both 180 (7,561,348 bp), only impg 20 (970,270 bp; chrII:700167-813597, impg AIS#1/AIS#2, COSIGT AIS#1/S288C#0), only COSIGT 6 (82,138 bp; chrXV:200150-228237, impg AIC#0/AIS#2, COSIGT AIS#1/AIS#1), neither 67 (1,916,854 bp).
+- pos.AIS.30: both 216, only impg 17 (951,473 bp), only COSIGT 3 (41,048 bp), neither 37 (1,056,246 bp).
+- pos.S288C.30: both 270, only impg 1 (chrXII:448879-500169, COSIGT ABA#0/ABA#0), only COSIGT 2 (5,161 bp; chrIII:223472-226180, impg AIS#1/S288C#0), neither 0.
+

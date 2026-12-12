@@ -34,14 +34,14 @@ if [ "$PHASE" = a ]; then
   awk '{print "S288C#0#" $1 ":" $2 "-" $3}' "$F/four.bed" > "$F/four.keys"
   for t in d98a430 old new cosigt; do
     mkdir -p "$F/mosaic/$t"
-    for s in $S; do
+    for s in $S; do   # awk, not grep, picks the header lines: COSIGT mosaics have none
       case $t in
         d98a430) gw=$Y/$s.mosaic.tsv; [ "${s:0:4}" = pos. ] && gw=$G/posctl/$s.mosaic.tsv; rg=$G/impg-regions/d98a430-adjusted/$s.mosaic.tsv ;;
         old) gw=$G/variants/pr/$s.mosaic.tsv; rg=$SK/regions/impg-old/$s.mosaic.tsv ;;
         new) gw=$G/variants/new-0e25462/$s.mosaic.tsv; rg=$SK/regions/impg-new/$s.mosaic.tsv ;;
         cosigt) gw=$G/cosigt-runs/all/mosaic/$s.tsv; rg=$SK/regions/cosigt-adjusted/mosaic/$s.tsv ;;
       esac
-      { grep '^#' "$gw"; awk -F'\t' 'NR == FNR {k[$1]; next} !/^#/ && ($3 ":" $4 "-" $5) in k' "$F/four.keys" "$gw"; grep -v '^#' "$rg"; } > "$F/mosaic/$t/$s.tsv"
+      { awk '/^#/' "$gw"; awk -F'\t' 'NR == FNR {k[$1]; next} !/^#/ && ($3 ":" $4 "-" $5) in k' "$F/four.keys" "$gw"; awk '!/^#/' "$rg"; } > "$F/mosaic/$t/$s.tsv"
       log "$t $s: $(grep -vc '^#' "$F/mosaic/$t/$s.tsv") mosaic rows, $(grep -v '^#' "$F/mosaic/$t/$s.tsv" | awk -F'\t' '{print $3 ":" $4 "-" $5}' | sort -u | wc -l) regions with a call ($(grep -vc '^#' "$rg") rows from $rg)"
     done
     [ -f "$F/score-$t/score/summary.tsv" ] || bash "$G/scripts/09-score-regions.sh" "$F/score-$t" "$F/mosaic/$t/SAMPLE.tsv"

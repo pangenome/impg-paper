@@ -418,13 +418,31 @@ wfmash70 (`--aligner wfmash --map-pct-identity 70`) and wfmash70_11 (plus `--num
 ### Paper choices (user, 2026-12-11)
 
 - Truth: the main text uses the strict-marker runs (298 runs, `results/detect/pertruth_strict/runs.tsv`). The supplement gives the D'Angiolo-marker runs (457 runs, `results/detect/pertruth/runs.tsv`) and the 26 D'Angiolo interval-haplotype pairs without a strict run, with the reason for each.
-- Detection: hs11 -w 100, that is `impg align --aligner fastga --fastga-haplotype-seeds --num-mappings 1:1`, untangle -w 100, call rule clade identity k5 identity:0.9 0.2 5 kb 0 (the best configuration of hs11 -w 100 against the strict runs).
-- The `impg align` default is moving to haplotype seeds with -f2 plus 1:1 (impg PR in progress). Once it merges, we re-run detection with the new default and compare it with hs11 -w 100. wfmash70 and wfmash70_11 also get compared with hs11 -w 100 when they finish.
+- Detection (2026-12-11): hs11 -w 100, that is `impg align --aligner fastga --fastga-haplotype-seeds --num-mappings 1:1` (FastGA -H -f10), untangle -w 100, call rule clade identity k5 identity:0.9 0.2 5 kb 0 (the best configuration of hs11 -w 100 against the strict runs).
+- Detection (2026-12-12): plain `impg align` of impg 6546e0a, whose default is FastGA -H -f2 plus 1:1, with the same untangle and call rule. The user's rule was to switch if the new default matches or beats hs11 -w 100 on the strict truth; it finds the same 298 of 298 strict runs with 47,358 fewer false bp (next section).
 
 Final tables (`44-final-tables.py results`, `results/final/`):
-- `main_detection_strict.tsv`: hs11 -w 100 and the baseline (FastGA -w 1k id80) per haplotype against the strict runs. hs11 -w 100 finds 298 of 298 runs (AHL 78 of 78, AIE 72 of 72, AVB 78 of 78, CPG_1a 70 of 70), bp recall 0.9974, false bp 641,045 interior and 558,242 within 30 kb of a contig end. The baseline finds 274 of 298, bp recall 0.9693, false bp 565,646 and 411,435.
-- `supp_detection_dangiolo.tsv`: the same two callers against the D'Angiolo-marker runs. hs11 -w 100 with the call rule above finds 371 of 457, bp recall 0.9544, false bp 526,260 and 422,782. The baseline finds 314 of 457.
+- `main_detection_strict.tsv`: the impg align default (default_w100), hs11 -w 100 and the baseline (FastGA -w 1k id80) per haplotype against the strict runs. The default finds 298 of 298 runs, bp recall 0.9973, false bp 663,380 interior and 488,549 within 30 kb of a contig end. hs11 -w 100 finds 298 of 298 runs (AHL 78 of 78, AIE 72 of 72, AVB 78 of 78, CPG_1a 70 of 70), bp recall 0.9974, false bp 641,045 interior and 558,242 within 30 kb of a contig end. The baseline finds 274 of 298, bp recall 0.9693, false bp 565,646 and 411,435.
+- `supp_detection_dangiolo.tsv`: the same three callers against the D'Angiolo-marker runs. The default finds 371 of 457, bp recall 0.9525, false bp 549,062 and 357,806. hs11 -w 100 with the call rule above finds 371 of 457, bp recall 0.9544, false bp 526,260 and 422,782. The baseline finds 314 of 457.
 - `supp_truths.tsv`: the two truths per haplotype: runs, run bp, D'Angiolo-marker runs with a strict run, D'Angiolo homozygous S. paradoxus intervals with a run, runs outside the intervals.
 - `supp_lost_intervals.tsv`: the 26 interval-haplotype pairs (11 distinct intervals), the Table 3 segments they overlap, the D'Angiolo markers inside split by the first strict condition that fails, and the main reason: an S. paradoxus haplotype has no aligned base 15, fewer than 10 strict S. paradoxus markers in the haplotype 5, the 11 S. paradoxus haplotypes disagree 4, CPI_1c has the S. paradoxus base 2.
 - `supp_all_sets.tsv`: every alignment variant and window, best configuration per untangle set, against both truths.
 - The kept segments and per-run misses of the chosen configuration: `results/runs/final/`.
+
+### New impg align default against hs11 -w 100 (2026-12-12)
+
+Question: does plain `impg align` of impg 6546e0a (FastGA haplotype seeds with -f2, then 1:1, the default merged in impg PR #413) detect the strict runs as well as hs11 -w 100 (FastGA -H -f10, 1:1)?
+Example: the run CPG_1a#0 chrXV 12,095-13,295 (1,200 bp, 55 D'Angiolo markers, no strict support, closer to S. cerevisiae) is called by the default and not by hs11; no strict run differs between the two.
+
+Method (`45-default-check.sh def def_f10`): alignment with impg 6546e0a (built with `ci-tmp/env.sh` on lambda01), `--sparsify none` as for every variant; index and untangle -w 100 with impg d98a430 as for hs11 (its untangle code is the same in 6546e0a); the hs11 call rule; `33-runscore.py` on both truths; `46-run-diff.py` for the runs found by one and not the other. def_f10 adds `--fastga-frequency 10` to separate the -f2 change from the FastGA and sweepga version change between d98a430 and 6546e0a.
+
+| alignment | FastGA options | align time | RSS | PAF records | strict: runs found | bp recall | false int bp | false end bp | D'Angiolo markers: runs found | bp recall | false int bp | false end bp |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| hs11 (impg d98a430) | -H | 5 min 39.66 s | 6.44 GB | 324,834 | 298 of 298 | 0.9974 | 641,045 | 558,242 | 371 of 457 | 0.9544 | 526,260 | 422,782 |
+| def_f10 (impg 6546e0a, -f 10) | -H | 3 min 18.95 s | 6.42 GB | 324,834 | 298 of 298 | 0.9974 | 641,045 | 558,242 | 371 of 457 | 0.9544 | 526,260 | 422,782 |
+| def (impg 6546e0a default) | -H -f2 | 2 min 18.50 s | 4.08 GB | 300,573 | 298 of 298 | 0.9973 | 663,380 | 488,549 | 371 of 457 | 0.9525 | 549,062 | 357,806 |
+
+- def_f10 gives the same PAF record count and the same scores as hs11, so the FastGA and sweepga update changes nothing here; every difference of def comes from -f2. The align times were measured on a shared lambda01 at different loads (hs11 on 2026-12-11, def and def_f10 on 2026-12-12 07:26 to 07:43 MST).
+- Strict truth: def and hs11 find the same 298 runs. def calls 69,693 fewer false bp near contig ends and 22,335 more in the interior, 47,358 fewer in total. Its bp recall is 0.0001 lower (AVB 0.9962 against 0.9967, AHL 0.9971 against 0.9969).
+- D'Angiolo-marker truth: both find 371 of 457. hs11 alone finds 3 runs, all at the start of AVB#0 chrVII_chrXII (102-749, 1,143-1,635, 2,424-3,611, markers from DBVPG6765#0 chrXVI and chrIX, 1 closer to S. cerevisiae, 2 ties). def alone finds 3 runs in CPG_1a#0 (chrI 2,049-2,296, chrXII 1,122,749-1,124,057, chrXV 12,095-13,295, all closer to S. cerevisiae). None of the 6 has strict support (`def_w100.pertruth.diff.tsv`).
+- Decision under the user's rule: the default matches hs11 on the strict runs and has fewer false bp, so the paper uses the default (`results/final/`, caller default_w100).

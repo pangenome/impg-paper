@@ -1,0 +1,7 @@
+side	haplotype	hap_contig	hap_start	hap_end	length	sp_markers	dbvpg_contig	closer
+found_by_A_only	AVB	AVB#0#chrVII_chrXII	102	749	647	28	DBVPG6765#0#chrXVI	sc
+found_by_A_only	AVB	AVB#0#chrVII_chrXII	1143	1635	492	10	DBVPG6765#0#chrXVI	tie
+found_by_A_only	AVB	AVB#0#chrVII_chrXII	2424	3611	1187	31	DBVPG6765#0#chrIX	tie
+found_by_B_only	CPG_1a	CPG_1a#0#chrI	2049	2296	247	22	DBVPG6765#0#chrXIV	sc
+found_by_B_only	CPG_1a	CPG_1a#0#chrXII	1122749	1124057	1308	12	DBVPG6765#0#chrXII	sc
+found_by_B_only	CPG_1a	CPG_1a#0#chrXV	12095	13295	1200	55	DBVPG6765#0#chrXV	sc

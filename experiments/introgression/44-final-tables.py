@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Final tables of the introgression test (user decisions 2026-12-11: strict-marker truth in the main text, D'Angiolo-marker truth in
-the supplement, detection with hs11 -w 100, clade identity k5 identity:0.9 0.2 5 kb 0). Reads the committed results, writes results/final/.
+the supplement; detection with the impg align default of impg 6546e0a, FastGA -H -f2 and 1:1, untangle -w 100, clade identity k5 identity:0.9 0.2
+5 kb 0, which replaced hs11 -w 100 on 2026-12-12 under the user rule "matches or beats hs11 on the strict truth"; hs11 -w 100 and the baseline as comparison). Reads the committed results, writes results/final/.
 Usage: 44-final-tables.py RESULTS_DIR"""
 import csv, os, sys, time
 from collections import defaultdict
@@ -13,12 +14,13 @@ def wr(name, head, rows):
         for r in rows: f.write("\t".join(map(str, r)) + "\n")
     log("wrote %s/%s: %d rows" % (O, name, len(rows)))
 TRUTH = {"strict": "detect/pertruth_strict", "dangiolo": "detect/pertruth"}
-SCORE = {("hs11_w100", t): "%s/runs/final/hs11_w100.%s.score.tsv" % (R, os.path.basename(d)) for t, d in TRUTH.items()}
+CALLERS = ("default_w100", "hs11_w100", "baseline_fastga_w1k")
+SCORE = {(c, t): "%s/runs/final/%s.%s.score.tsv" % (R, f, os.path.basename(d)) for c, f in (("default_w100", "def_w100"), ("hs11_w100", "hs11_w100")) for t, d in TRUTH.items()}
 SCORE.update({("baseline_fastga_w1k", t): "%s/%s/baseline.score.tsv" % (R, d) for t, d in TRUTH.items()})
 H = ["truth", "caller", "haplotype", "runs", "runs_found", "run_bp", "bp_recall", "false_interior_bp", "false_end30kb_bp"]
 def score_rows(t):
     return [[t, c, r["haplotype"], r["runs"], r["runs_found"], r["run_bp"], r["bp_recall"], r["false_int_bp"], r["false_end_bp"]]
-            for c in ("hs11_w100", "baseline_fastga_w1k") for r in rd(SCORE[(c, t)])]
+            for c in CALLERS for r in rd(SCORE[(c, t)])]
 wr("main_detection_strict.tsv", H, score_rows("strict"))
 wr("supp_detection_dangiolo.tsv", H, score_rows("dangiolo"))
 # every alignment variant and window, best configuration per untangle set, both truths

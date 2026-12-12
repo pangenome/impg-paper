@@ -1,4 +1,9 @@
 truth	caller	haplotype	runs	runs_found	run_bp	bp_recall	false_interior_bp	false_end30kb_bp
+strict	default_w100	AHL	78	78	486358	0.9971	177870	127370
+strict	default_w100	AIE	72	72	450751	0.9983	177298	89987
+strict	default_w100	AVB	78	78	442174	0.9962	114843	154158
+strict	default_w100	CPG_1a	70	70	417102	0.9977	193369	117034
+strict	default_w100	all4	298	298	1796385	0.9973	663380	488549
 strict	hs11_w100	AHL	78	78	486358	0.9969	174735	143029
 strict	hs11_w100	AIE	72	72	450751	0.9983	170598	114935
 strict	hs11_w100	AVB	78	78	442174	0.9967	108643	173958

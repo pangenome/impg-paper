@@ -1,4 +1,9 @@
 truth	caller	haplotype	runs	runs_found	run_bp	bp_recall	false_interior_bp	false_end30kb_bp
+dangiolo	default_w100	AHL	117	95	580912	0.9498	141480	96988
+dangiolo	default_w100	AIE	111	88	528913	0.9548	143883	68339
+dangiolo	default_w100	AVB	118	96	518026	0.9536	103348	112177
+dangiolo	default_w100	CPG_1a	111	92	510418	0.9519	160351	80302
+dangiolo	default_w100	all4	457	371	2138269	0.9525	549062	357806
 dangiolo	hs11_w100	AHL	117	95	580912	0.9496	138345	112647
 dangiolo	hs11_w100	AIE	111	88	528913	0.9578	137016	90788
 dangiolo	hs11_w100	AVB	118	99	518026	0.9584	97148	129651

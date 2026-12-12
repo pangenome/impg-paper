@@ -1,0 +1,15 @@
+ra	complex	IMPG_EXP_REF_AXIS=1	
+fl1k	complex	IMPG_EXP_FLANK_BP=1000	
+pu_r0	complex	IMPG_EXP_PATH_UNIQUE=1	--min-anchor-ratio 0
+pu_r0.005	complex	IMPG_EXP_PATH_UNIQUE=1	--min-anchor-ratio 0.005
+pu_r0.01	complex	IMPG_EXP_PATH_UNIQUE=1	--min-anchor-ratio 0.01
+pu_r0.05	complex	IMPG_EXP_PATH_UNIQUE=1	--min-anchor-ratio 0.05
+pu_r0.1	complex	IMPG_EXP_PATH_UNIQUE=1	--min-anchor-ratio 0.1
+pu_r0.2	complex	IMPG_EXP_PATH_UNIQUE=1	--min-anchor-ratio 0.2
+pu_r0.5	complex	IMPG_EXP_PATH_UNIQUE=1	--min-anchor-ratio 0.5
+unc1000	complex	IMPG_EXP_MAX_UNCOVERED=1000	--min-span-fraction 0
+unc2000	complex	IMPG_EXP_MAX_UNCOVERED=2000	--min-span-fraction 0
+unc5000	complex	IMPG_EXP_MAX_UNCOVERED=5000	--min-span-fraction 0
+unc10000	complex	IMPG_EXP_MAX_UNCOVERED=10000	--min-span-fraction 0
+unc20000	complex	IMPG_EXP_MAX_UNCOVERED=20000	--min-span-fraction 0
+pu_ra	complex	IMPG_EXP_PATH_UNIQUE=1 IMPG_EXP_REF_AXIS=1	

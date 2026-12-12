@@ -1,0 +1,12 @@
+ctl406	complex		
+pu	complex	IMPG_EXP_PATH_UNIQUE=1	
+pu_s0	complex	IMPG_EXP_PATH_UNIQUE=1	--min-span-fraction 0
+pu_s0.1	complex	IMPG_EXP_PATH_UNIQUE=1	--min-span-fraction 0.1
+pu_s0.2	complex	IMPG_EXP_PATH_UNIQUE=1	--min-span-fraction 0.2
+pu_s0.4	complex	IMPG_EXP_PATH_UNIQUE=1	--min-span-fraction 0.4
+pu_s0.5	complex	IMPG_EXP_PATH_UNIQUE=1	--min-span-fraction 0.5
+pu_s0.6	complex	IMPG_EXP_PATH_UNIQUE=1	--min-span-fraction 0.6
+pu_s0.7	complex	IMPG_EXP_PATH_UNIQUE=1	--min-span-fraction 0.7
+pu_s0.8	complex	IMPG_EXP_PATH_UNIQUE=1	--min-span-fraction 0.8
+pu_s0.9	complex	IMPG_EXP_PATH_UNIQUE=1	--min-span-fraction 0.9
+pu_s1	complex	IMPG_EXP_PATH_UNIQUE=1	--min-span-fraction 1

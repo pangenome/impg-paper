@@ -66,3 +66,95 @@ impg main e1aad21 gives the same calls as 0e25462 (genotype-genes) in every samp
 5. `old`: revert to span 0.8 and no ratio (baseline).
 
 Before the holdouts we choose by score A and QV on all 9 samples of the tuned set. We weigh pos.S288C.30 and the two AIS samples most, because their truth lies in the panel.
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `config.sh` | Paths (reads genotype-genes/config.sh), cores |
+| `01-build.sh NAME COMMIT [PATCH]` | Builds impg at a commit, optionally with a patch from `patches/` |
+| `02-infer-genes.sh NAME SET BIN [OPTIONS]` | genotype-infer on a gene set, all 9 samples, as genotype-genes/05-impg.sh |
+| `03-candidates.sh SET BIN` | Every candidate copy before the span and ratio filters (genotype cos --emit-report) |
+| `05-homologs.sh SET BIN` | FastGA homolog intervals of each region (impg query -d 200000), for labels only |
+| `cause.py` | The step 1 table: every wrong phase, its copy, span, ratio, chromosome, axis |
+| `04-score-genes.sh SET TAG TOOL=PATTERN...` | Score A and QV on a gene set, as genotype-genes/06-score.sh |
+| `06-attempt.sh`, `07-lane.sh`, `lanes/*.tsv` | One attempt (the experimental build with `IMPG_EXP_*` variables) and the lists of attempts |
+| `08-part.sh NAME BIN [OPTIONS]` | One setting on the 284 partition regions, as genotype-cosigt/12-four-way.sh, score A and QV |
+| `summary.py` | The tables below |
+| `patches/exp-rules.patch` | Experimental build: the 4 rules behind `IMPG_EXP_*` variables (not for merge) |
+| `patches/fix-path-unique.patch` | The PR change |
+
+## Tuned set: 111 complex genes (2026-12-12 MST)
+
+Each cell gives both_correct regions (score A), the regions scored in brackets, and the bp fraction of QV regions with QVfrac >= 0.8.
+The scored count differs between attempts: genotype_score.py scores only regions with a call, so a no-call lowers the bracket. We therefore compare both_correct counts, not bp fractions.
+Table: `tables/complex.attempts.tsv`. The experimental build without a rule (`ctl406`) gives the same calls as main e1aad21 in all 9 samples.
+
+| attempt | what changed | sim.2 | sim.5 | sim.10 | sim.30 | sra.AIS | pos.AIS.10 | pos.AIS.30 | pos.S288C.10 | pos.S288C.30 | kept or dropped |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| old | span 0.8, ratio 0 (main e1aad21) | 34 (93), 0.5694 | 35 (95), 0.5542 | 35 (95), 0.5429 | 36 (95), 0.5877 | 49 (84), 0.8011 | 58 (70), 0.9582 | 59 (72), 0.9582 | 108 (111), 0.9790 | 108 (111), 0.9790 | baseline |
+| r406 | span 0.3, ratio 0.02 (main e1aad21) | 27 (104), 0.3968 | 30 (104), 0.4346 | 26 (104), 0.4261 | 28 (104), 0.4602 | 44 (88), 0.6118 | 48 (88), 0.6880 | 49 (88), 0.6711 | 58 (111), 0.4909 | 61 (111), 0.4909 | baseline |
+| cosigt | COSIGT (genotype-genes) | 38 (91), 0.6363 | 37 (91), 0.6149 | 37 (91), 0.6386 | 38 (91), 0.6291 | 47 (80), 0.7126 | 52 (80), 0.7936 | 51 (80), 0.7823 | 55 (95), 0.4974 | 55 (95), 0.4974 | baseline |
+| ctl406 | experimental build, no rule: #406 defaults | 27 (104), 0.3968 | 30 (104), 0.4346 | 26 (104), 0.4261 | 28 (104), 0.4602 | 44 (88), 0.6118 | 48 (88), 0.6880 | 49 (88), 0.6711 | 58 (111), 0.4909 | 61 (111), 0.4909 | control: identical calls to #406 |
+| pu | path_unique, span 0.3, ratio 0.02 | 37 (104), 0.5263 | 39 (104), 0.5712 | 38 (104), 0.5462 | 40 (104), 0.5693 | 66 (88), 0.8484 | 75 (87), 0.9606 | 76 (87), 0.9606 | 111 (111), 1.0000 | 110 (111), 1.0000 | kept (frozen rule) |
+| ra | ref_axis, span 0.3, ratio 0.02 | 33 (104), 0.4603 | 34 (104), 0.4811 | 30 (104), 0.4563 | 32 (104), 0.5061 | 48 (88), 0.6231 | 51 (88), 0.6880 | 49 (88), 0.6711 | 110 (111), 0.9885 | 111 (111), 1.0000 | dropped: fixes S288C only, AIS and BBF stay near #406 |
+| pu_ra | path_unique, span 0.3, ratio a | 37 (104), 0.5263 | 39 (104), 0.5712 | 38 (104), 0.5462 | 40 (104), 0.5693 | 66 (88), 0.8484 | 75 (87), 0.9606 | 76 (87), 0.9606 | 111 (111), 1.0000 | 110 (111), 1.0000 | curve point |
+| fl1k | flank 1 kb, span 0.3, ratio 0.02 | 35 (92), 0.5626 | 37 (94), 0.5628 | 36 (94), 0.5513 | 37 (94), 0.5967 | 47 (84), 0.7555 | 56 (68), 0.9569 | 57 (70), 0.9569 | 109 (111), 0.9790 | 109 (111), 0.9790 | dropped: at most +1 over old, AIS below pu |
+| unc1000 | at most 1000 bp uncovered, span 0, ratio 0.02 | 35 (92), 0.5626 | 37 (94), 0.5628 | 36 (94), 0.5513 | 37 (94), 0.5967 | 47 (84), 0.7555 | 56 (68), 0.9569 | 57 (70), 0.9569 | 111 (111), 0.9790 | 111 (111), 0.9790 | dropped: curve, no principle for N |
+| unc2000 | at most 2000 bp uncovered, span 0, ratio 0.02 | 35 (95), 0.5584 | 37 (97), 0.5587 | 36 (97), 0.5475 | 37 (97), 0.5918 | 47 (84), 0.7669 | 58 (72), 0.9580 | 59 (74), 0.9580 | 108 (111), 0.9790 | 108 (111), 0.9790 | dropped: curve, no principle for N |
+| unc5000 | at most 5000 bp uncovered, span 0, ratio 0.02 | 35 (104), 0.5450 | 37 (104), 0.5658 | 35 (104), 0.5553 | 36 (104), 0.5876 | 63 (88), 0.8371 | 71 (88), 0.9493 | 70 (88), 0.9493 | 99 (111), 0.9253 | 98 (111), 0.9253 | dropped: curve, no principle for N |
+| unc10000 | at most 10000 bp uncovered, span 0, ratio 0.02 | 23 (104), 0.3830 | 26 (104), 0.4134 | 22 (104), 0.3933 | 24 (104), 0.4020 | 39 (88), 0.6083 | 44 (88), 0.6958 | 46 (88), 0.7183 | 48 (111), 0.4957 | 49 (111), 0.4957 | dropped: curve, no principle for N |
+| unc20000 | at most 20000 bp uncovered, span 0, ratio 0.02 | 12 (104), 0.2398 | 15 (104), 0.2425 | 13 (104), 0.2425 | 15 (104), 0.2493 | 27 (88), 0.3801 | 27 (88), 0.4077 | 32 (88), 0.4303 | 28 (111), 0.2553 | 28 (111), 0.2553 | dropped: curve, no principle for N |
+| pu_s0 | path_unique, span 0, ratio 0.02 | 37 (104), 0.5071 | 39 (104), 0.5516 | 37 (104), 0.5316 | 40 (104), 0.5781 | 62 (88), 0.7990 | 71 (88), 0.9111 | 74 (88), 0.9111 | 111 (111), 1.0000 | 111 (111), 1.0000 | curve point |
+| pu_s0.1 | path_unique, span 0.1, ratio 0.02 | 36 (104), 0.5071 | 39 (104), 0.5516 | 38 (104), 0.5316 | 42 (104), 0.5781 | 64 (88), 0.8371 | 74 (87), 0.9493 | 75 (87), 0.9493 | 111 (111), 1.0000 | 110 (111), 1.0000 | curve point |
+| pu_s0.2 | path_unique, span 0.2, ratio 0.02 | 37 (104), 0.5213 | 39 (104), 0.5658 | 38 (104), 0.5411 | 40 (104), 0.5639 | 66 (88), 0.8484 | 76 (87), 0.9606 | 77 (87), 0.9606 | 111 (111), 1.0000 | 110 (111), 1.0000 | curve point |
+| pu_s0.4 | path_unique, span 0.4, ratio 0.02 | 40 (104), 0.5645 | 40 (104), 0.5712 | 38 (104), 0.5510 | 39 (104), 0.5932 | 63 (88), 0.8484 | 72 (87), 0.9606 | 75 (87), 0.9606 | 109 (109), 1.0000 | 109 (109), 1.0000 | curve point |
+| pu_s0.5 | path_unique, span 0.5, ratio 0.02 | 38 (103), 0.5645 | 38 (103), 0.5712 | 36 (103), 0.5510 | 36 (103), 0.5932 | 60 (88), 0.8371 | 70 (85), 0.9601 | 72 (85), 0.9601 | 108 (108), 1.0000 | 108 (108), 1.0000 | curve point |
+| pu_s0.6 | path_unique, span 0.6, ratio 0.02 | 38 (98), 0.5699 | 37 (99), 0.5617 | 37 (101), 0.5415 | 37 (101), 0.5837 | 56 (83), 0.8259 | 65 (77), 0.9597 | 67 (78), 0.9597 | 107 (107), 1.0000 | 107 (107), 1.0000 | curve point |
+| pu_s0.7 | path_unique, span 0.7, ratio 0.02 | 33 (84), 0.5922 | 32 (86), 0.5763 | 34 (88), 0.5647 | 34 (88), 0.6104 | 47 (74), 0.8081 | 55 (66), 0.9582 | 57 (68), 0.9582 | 98 (98), 1.0000 | 98 (98), 1.0000 | curve point |
+| pu_s0.8 | path_unique, span 0.8, ratio 0.02 | 32 (83), 0.5922 | 31 (85), 0.5823 | 31 (86), 0.5706 | 32 (86), 0.6168 | 45 (73), 0.7999 | 53 (62), 0.9569 | 54 (65), 0.9569 | 96 (96), 1.0000 | 96 (96), 1.0000 | curve point |
+| pu_s0.9 | path_unique, span 0.9, ratio 0.02 | 33 (83), 0.5922 | 32 (85), 0.5823 | 32 (86), 0.5863 | 34 (86), 0.6325 | 42 (73), 0.7704 | 50 (60), 0.9556 | 51 (63), 0.9556 | 94 (94), 1.0000 | 94 (94), 1.0000 | curve point |
+| pu_s1 | path_unique, span 1, ratio 0.02 | 31 (69), 0.6303 | 27 (71), 0.5811 | 28 (72), 0.6096 | 30 (72), 0.6612 | 32 (66), 0.6500 | 36 (42), 0.9214 | 37 (45), 0.9449 | 84 (84), 1.0000 | 84 (84), 1.0000 | curve point |
+| pu_r0 | path_unique, span 0.3, ratio 0 | 37 (104), 0.5263 | 39 (104), 0.5712 | 38 (104), 0.5462 | 40 (104), 0.5693 | 66 (88), 0.8484 | 75 (87), 0.9606 | 75 (87), 0.9606 | 111 (111), 1.0000 | 110 (111), 1.0000 | curve point |
+| pu_r0.005 | path_unique, span 0.3, ratio 0.005 | 37 (104), 0.5263 | 39 (104), 0.5712 | 38 (104), 0.5462 | 40 (104), 0.5693 | 66 (88), 0.8484 | 75 (87), 0.9606 | 75 (87), 0.9606 | 111 (111), 1.0000 | 110 (111), 1.0000 | curve point |
+| pu_r0.01 | path_unique, span 0.3, ratio 0.01 | 37 (104), 0.5263 | 39 (104), 0.5712 | 38 (104), 0.5462 | 40 (104), 0.5693 | 66 (88), 0.8484 | 75 (87), 0.9606 | 75 (87), 0.9606 | 111 (111), 1.0000 | 110 (111), 1.0000 | curve point |
+| pu_r0.05 | path_unique, span 0.3, ratio 0.05 | 37 (104), 0.5263 | 39 (104), 0.5712 | 38 (104), 0.5462 | 40 (104), 0.5693 | 65 (88), 0.8484 | 73 (86), 0.9606 | 75 (86), 0.9606 | 110 (110), 1.0000 | 109 (110), 1.0000 | curve point |
+| pu_r0.1 | path_unique, span 0.3, ratio 0.1 | 38 (104), 0.5406 | 39 (104), 0.5712 | 38 (104), 0.5462 | 40 (104), 0.5693 | 61 (88), 0.8484 | 70 (84), 0.9715 | 71 (85), 0.9715 | 109 (110), 0.9923 | 109 (110), 1.0000 | curve point |
+| pu_r0.2 | path_unique, span 0.3, ratio 0.2 | 40 (101), 0.5603 | 39 (103), 0.5768 | 37 (103), 0.5515 | 38 (103), 0.5748 | 61 (88), 0.8484 | 69 (82), 0.9715 | 70 (82), 0.9715 | 105 (106), 0.9922 | 105 (106), 1.0000 | curve point |
+| pu_r0.5 | path_unique, span 0.3, ratio 0.5 | 37 (98), 0.5892 | 34 (100), 0.5690 | 35 (100), 0.5767 | 36 (100), 0.6270 | 51 (88), 0.7554 | 59 (72), 0.8942 | 60 (74), 0.8942 | 105 (105), 1.0000 | 104 (105), 1.0000 | curve point |
+
+### What the tuned set shows
+
+- `path_unique` (pu) fixes the S288C control: pos.S288C.30 both_correct 110 of 111, against 108 (old), 61 (#406) and 55 of 95 (COSIGT).
+  - The one region left, chrV_573092_583092, calls CIH#1#chrV_3:126000-129755. That copy lies inside the FastGA homolog of the region (CIH#1#chrV_3:125989-131691), so the error is on the homolog axis and is a cosine decision, not a copy elsewhere.
+- pu raises the AIS samples above every baseline:
+
+  | sample | pu | old | #406 | COSIGT |
+  |---|---|---|---|---|
+  | sra.AIS | 66 | 49 | 44 | 47 |
+  | pos.AIS.30 | 76 | 59 | 49 | 51 |
+
+- On BBF it raises both_correct regions, sim.30 40 against 36 (old), 28 (#406) and 38 (COSIGT).
+- On BBF it lowers the QV bp fraction: sim.30 0.5693 against 0.5877 (old) and 0.6291 (COSIGT). sim.2 0.5263 against 0.5694 (old) and 0.6363 (COSIGT).
+- `ref_axis` fixes S288C (111 of 111) but leaves the other samples near #406 (sra.AIS 48), and `pu_ra` equals pu in every sample.
+- `flank1kb` and `unc1000` stay within 2 regions of the old rule, `unc2000` equals the old rule on S288C, and `unc5000`-`unc20000` fall towards #406 or below.
+- Span curve under pu, both_correct regions:
+
+  | span minimum | 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 | 1 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | sra.AIS | 62 | 64 | 66 | 66 | 63 | 60 | 56 | 47 | 45 | 42 | 32 |
+  | pos.AIS.30 | 74 | 75 | 77 | 76 | 75 | 72 | 67 | 57 | 54 | 51 | 37 |
+  | pos.S288C.30 | 111 | 110 | 110 | 110 | 109 | 108 | 107 | 98 | 96 | 94 | 84 |
+  | sim.30 | 40 | 42 | 40 | 40 | 39 | 36 | 37 | 34 | 32 | 34 | 30 |
+
+  The curve is flat from 0.1 to 0.4, and 0.3 (the #406 value) lies on it.
+- Ratio curve under pu: 0 to 0.02 give the same calls except pos.AIS.30 (75 at 0 and 76 at 0.02). From 0.05 up the AIS counts fall (sra.AIS 65, 61, 61, 51 at 0.05, 0.1, 0.2, 0.5).
+
+### Frozen rule (chosen before the holdouts)
+
+The rule is `path_unique` with span 0.3 and ratio 0.02 left at the #406 values. This is the PR change, `patches/fix-path-unique.patch`, and it gives the same calls as the experimental `pu` in all 9 samples.
+- We keep span 0.3 because it lies on the flat part of the span curve.
+- We keep ratio 0.02 because the ratio curve is flat up to 0.02.
+- Neither number moves, so the diff stays one rule.
+
+Holdouts: the 1,053 all-gene regions and the 284 partition regions (273 COSIGT can type). Each runs once with the old rule, the #406 rule and the frozen rule, side by side with COSIGT.

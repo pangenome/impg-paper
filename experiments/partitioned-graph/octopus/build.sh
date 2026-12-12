@@ -12,7 +12,7 @@ export XDG_CACHE_HOME=$W/xdg-cache PORTABLE=1
 mkdir -p $W $XDG_CACHE_HOME
 [ -d $SRC ] || git clone --recursive https://github.com/pangenome/impg $SRC
 git -C $SRC fetch -q origin
-for c in 34be92a b710780; do
+for c in ${COMMITS:-34be92a b710780}; do
   git -C $SRC checkout -q --detach $c
   git -C $SRC submodule update --init --recursive
   log "build $c start $(git -C $SRC rev-parse HEAD)"
@@ -23,4 +23,4 @@ for c in 34be92a b710780; do
   for b in ALNtoPAF FAtoGDB FastGA GIXmake GIXrm ONEview PAFtoALN wfmash gfaffix; do cp $SRC/target/release/$b $B/libexec/impg/; done
   $B/bin/impg --version
 done
-touch $W/build.done
+touch $W/build.${COMMITS:+${COMMITS// /-}.}done

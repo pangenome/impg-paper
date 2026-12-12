@@ -16,6 +16,10 @@ run() {  # COMMIT THREADS TAG
   echo "BENCH $1 t$2 $3 wall_s,rss_kib $(cat $O/time) partitions_s $((tl - t0)) final_s $((te - tl)) md5 $(md5sum < $O/out/partitions.gfa | cut -c1-12) check $(tail -1 $O/check.tsv | cut -f5-9) load_end $(cut -d' ' -f1 /proc/loadavg)"
   cd $W
 }
+if [ -n "${RUNS:-}" ]; then  # RUNS="COMMIT:THREADS:TAG ...", e.g. "3f6a862:32:r1 3f6a862:8:r1"
+  for r in $RUNS; do IFS=: read -r c t g <<< "$r"; run $c $t $g; done
+  echo "$(date -Is) runs end"; touch $W/runs.${RUNS// /_}.done; exit 0
+fi
 for t in 32 8; do run 34be92a $t r1; run b710780 $t r1; done
 for t in 32 8; do run b710780 $t r2; run 34be92a $t r2; done
 echo "$(date -Is) bench end"; touch $W/bench.done

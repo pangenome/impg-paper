@@ -1,0 +1,22 @@
+[2026-12-12 08:24:57 MST] Homozygous S. paradoxus intervals: AHL 77, AIE 71, AVB 79, CPG_1a 73
+[2026-12-12 08:24:59 MST] AHL: 77 intervals, {'mapped': 77}
+[2026-12-12 08:25:02 MST] AIE: 71 intervals, {'mapped': 71}
+[2026-12-12 08:25:05 MST] AVB: 79 intervals, {'mapped': 79}
+[2026-12-12 08:25:07 MST] CPG_1a: 73 intervals, {'mapped': 73}
+[2026-12-12 08:25:07 MST] wrote /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_hom.tsv
+[2026-12-12 08:25:07 MST] Heterozygous S. cerevisiae/S. paradoxus intervals: AHL 1, AVB 1, CPG_1a 1
+[2026-12-12 08:25:07 MST] AHL: 1 intervals, {'mapped': 1}
+[2026-12-12 08:25:07 MST] AVB: 1 intervals, {'mapped': 1}
+[2026-12-12 08:25:07 MST] CPG_1a: 1 intervals, {'mapped': 1}
+[2026-12-12 08:25:07 MST] wrote /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_het.tsv
+[2026-12-12 08:26:54 MST] Homozygous S. paradoxus intervals: AHL 77, AIE 71, AVB 79, CPG_1a 73
+[2026-12-12 08:26:57 MST] AHL: 77 intervals, {'mapped': 77}
+[2026-12-12 08:27:01 MST] AIE: 71 intervals, {'mapped': 71}
+[2026-12-12 08:27:04 MST] AVB: 79 intervals, {'mapped': 79}
+[2026-12-12 08:27:06 MST] CPG_1a: 73 intervals, {'mapped': 73}
+[2026-12-12 08:27:06 MST] wrote /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_hom.tsv
+[2026-12-12 08:27:06 MST] Heterozygous S. cerevisiae/S. paradoxus intervals: AHL 1, AVB 1, CPG_1a 1
+[2026-12-12 08:27:06 MST] AHL: 1 intervals, {'mapped': 1}
+[2026-12-12 08:27:06 MST] AVB: 1 intervals, {'mapped': 1}
+[2026-12-12 08:27:06 MST] CPG_1a: 1 intervals, {'mapped': 1}
+[2026-12-12 08:27:06 MST] wrote /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_het.tsv

@@ -1,0 +1,58 @@
+alignment	rule	haplotype	dbvpg_contig	dbvpg_start	dbvpg_end	published_length	hap_contig	hap_start	hap_end	windows	median_sc_identity	median_sp_identity	closer	reason
+default	a	AIE	DBVPG6765#0#chrXIV	25504	30245	4741	AIE#0#chrXIV	52257	56992	48	1.0000	1.0000	tie	tie by median identity
+default	a	AIE	DBVPG6765#0#chrX	37249	37415	166	AIE#0#chrX	37570	37736	3	0.9900	0.9400	sc	S. cerevisiae closer by median identity
+default	a	AVB	DBVPG6765#0#chrVII	39787	40368	581	AVB#0#chrXII_chrVII	874400	874981	6	1.0000	0.9600	sc	S. cerevisiae closer by median identity
+default	a	CPG_1a	DBVPG6765#0#chrVII	39787	40368	581	CPG_1a#0#chrVII	38912	39493	6	1.0000	0.9600	sc	S. cerevisiae closer by median identity
+default	b_heldout	AHL	DBVPG6765#0#chrVII	455688	455774	86	AHL#0#chrVII	448172	448258	2	0.9501	0.9550	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+default	b_heldout	AHL	DBVPG6765#0#chrXIII	869440	870644	1204	AHL#0#chrXIII	858923	860119	13	0.8900	0.9314	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+default	b_heldout	AHL	DBVPG6765#0#chrXIV	25504	30245	4741	AHL#0#chrXIV	25871	30608	49	1.0000	1.0000	tie	tie by median identity
+default	b_heldout	AIE	DBVPG6765#0#chrVI	42698	42909	211	AIE#0#chrVI	48968	49179	3	0.9400	0.9604	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+default	b_heldout	AIE	DBVPG6765#0#chrXII	249731	249867	136	AIE#0#chrXII	261882	262018	3	0.9800	0.9500	sc	S. cerevisiae closer by median identity
+default	b_heldout	AIE	DBVPG6765#0#chrXIV	25504	30245	4741	AIE#0#chrXIV	52257	56992	48	1.0000	1.0000	tie	tie by median identity
+default	b_heldout	AIE	DBVPG6765#0#chrX	37249	37415	166	AIE#0#chrX	37570	37736	3	0.9900	0.9400	sc	S. cerevisiae closer by median identity
+default	b_heldout	AIE	DBVPG6765#0#chrXVI	795073	795296	223	AIE#0#chrXVI	805948	806171	3	0.9500	0.9900	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+default	b_heldout	AVB	DBVPG6765#0#chrVII	39787	40368	581	AVB#0#chrXII_chrVII	874400	874981	6	1.0000	0.9600	sc	S. cerevisiae closer by median identity
+default	b_heldout	AVB	DBVPG6765#0#chrVII	455688	455774	86	AVB#0#chrVII_chrXII	627407	627493	1	0.9005	0.9800	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+default	b_heldout	AVB	DBVPG6765#0#chrXIV	25504	30245	4741	AVB#0#chrXIV	25396	30133	49	1.0000	1.0000	tie	tie by median identity
+default	b_heldout	CPG_1a	DBVPG6765#0#chrVII	39787	40368	581	CPG_1a#0#chrVII	38912	39493	6	1.0000	0.9600	sc	S. cerevisiae closer by median identity
+default	b_heldout	CPG_1a	DBVPG6765#0#chrXIII	869440	872636	3196	CPG_1a#0#chrXIII	864597	867781	33	0.9000	0.9200	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+default	b_heldout	CPG_1a	DBVPG6765#0#chrXII	385842	386425	583	CPG_1a#0#chrXII	392938	393521	7	0.9300	0.9700	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+default	b_heldout	CPG_1a	DBVPG6765#0#chrXIV	25504	30245	4741	CPG_1a#0#chrXIV	25698	30435	49	1.0000	1.0000	tie	tie by median identity
+hs11	a	AIE	DBVPG6765#0#chrXIV	25504	30245	4741	AIE#0#chrXIV	52257	56992	48	1.0000	1.0000	tie	tie by median identity
+hs11	a	AIE	DBVPG6765#0#chrX	37249	37415	166	AIE#0#chrX	37570	37736	3	0.9900	0.9400	sc	S. cerevisiae closer by median identity
+hs11	a	AVB	DBVPG6765#0#chrVII	39787	40368	581	AVB#0#chrXII_chrVII	874400	874981	6	1.0000	0.9600	sc	S. cerevisiae closer by median identity
+hs11	a	CPG_1a	DBVPG6765#0#chrVII	39787	40368	581	CPG_1a#0#chrVII	38912	39493	6	1.0000	0.9600	sc	S. cerevisiae closer by median identity
+hs11	b_heldout	AHL	DBVPG6765#0#chrVII	455688	455774	86	AHL#0#chrVII	448172	448258	2	0.9501	0.9550	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+hs11	b_heldout	AHL	DBVPG6765#0#chrXIII	869440	870644	1204	AHL#0#chrXIII	858923	860119	13	0.8900	0.9314	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+hs11	b_heldout	AHL	DBVPG6765#0#chrXIV	25504	30245	4741	AHL#0#chrXIV	25871	30608	49	1.0000	1.0000	tie	tie by median identity
+hs11	b_heldout	AIE	DBVPG6765#0#chrVI	42698	42909	211	AIE#0#chrVI	48968	49179	3	0.9400	0.9604	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+hs11	b_heldout	AIE	DBVPG6765#0#chrXII	249731	249867	136	AIE#0#chrXII	261882	262018	3	0.9800	0.9500	sc	S. cerevisiae closer by median identity
+hs11	b_heldout	AIE	DBVPG6765#0#chrXIV	25504	30245	4741	AIE#0#chrXIV	52257	56992	48	1.0000	1.0000	tie	tie by median identity
+hs11	b_heldout	AIE	DBVPG6765#0#chrX	37249	37415	166	AIE#0#chrX	37570	37736	3	0.9900	0.9400	sc	S. cerevisiae closer by median identity
+hs11	b_heldout	AIE	DBVPG6765#0#chrXVI	795073	795296	223	AIE#0#chrXVI	805948	806171	3	0.9500	0.9900	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+hs11	b_heldout	AVB	DBVPG6765#0#chrVII	39787	40368	581	AVB#0#chrXII_chrVII	874400	874981	6	1.0000	0.9600	sc	S. cerevisiae closer by median identity
+hs11	b_heldout	AVB	DBVPG6765#0#chrVII	455688	455774	86	AVB#0#chrVII_chrXII	627407	627493	1	0.9005	0.9800	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+hs11	b_heldout	AVB	DBVPG6765#0#chrXIV	25504	30245	4741	AVB#0#chrXIV	25396	30133	49	1.0000	1.0000	tie	tie by median identity
+hs11	b_heldout	CPG_1a	DBVPG6765#0#chrVII	39787	40368	581	CPG_1a#0#chrVII	38912	39493	6	1.0000	0.9600	sc	S. cerevisiae closer by median identity
+hs11	b_heldout	CPG_1a	DBVPG6765#0#chrXIII	869440	872636	3196	CPG_1a#0#chrXIII	864597	867781	33	0.9000	0.9200	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+hs11	b_heldout	CPG_1a	DBVPG6765#0#chrXII	385842	386425	583	CPG_1a#0#chrXII	392938	393521	7	0.9300	0.9700	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+hs11	b_heldout	CPG_1a	DBVPG6765#0#chrXIV	25504	30245	4741	CPG_1a#0#chrXIV	25698	30435	49	1.0000	1.0000	tie	tie by median identity
+wfmash70	a	AIE	DBVPG6765#0#chrXIV	25504	30245	4741	AIE#0#chrXIV	52257	56992	48	1.0000	1.0000	tie	tie by median identity
+wfmash70	a	AVB	DBVPG6765#0#chrVII	39787	40368	581	AVB#0#chrXII_chrVII	874400	874981	6	1.0000	0.9600	sc	S. cerevisiae closer by median identity
+wfmash70	a	CPG_1a	DBVPG6765#0#chrVII	39787	40368	581	CPG_1a#0#chrVII	38912	39493	6	1.0000	0.9600	sc	S. cerevisiae closer by median identity
+wfmash70	b_heldout	AHL	DBVPG6765#0#chrVII	455688	455774	86	AHL#0#chrVII	448172	448258	2	0.9500	0.9550	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+wfmash70	b_heldout	AHL	DBVPG6765#0#chrXIII	869440	870644	1204	AHL#0#chrXIII	858923	860119	13	0.8900	0.9200	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+wfmash70	b_heldout	AHL	DBVPG6765#0#chrXIV	25504	30245	4741	AHL#0#chrXIV	25871	30608	49	1.0000	1.0000	tie	tie by median identity
+wfmash70	b_heldout	AIE	DBVPG6765#0#chrVI	42698	42909	211	AIE#0#chrVI	48968	49179	3	0.9400	0.9600	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+wfmash70	b_heldout	AIE	DBVPG6765#0#chrXII	249731	249867	136	AIE#0#chrXII	261882	262018	3	0.9800	0.9500	sc	S. cerevisiae closer by median identity
+wfmash70	b_heldout	AIE	DBVPG6765#0#chrXIV	25504	30245	4741	AIE#0#chrXIV	52257	56992	48	1.0000	1.0000	tie	tie by median identity
+wfmash70	b_heldout	AIE	DBVPG6765#0#chrX	37249	37415	166	AIE#0#chrX	37570	37736	3	0.9700	0.9400	sc	S. cerevisiae closer by median identity
+wfmash70	b_heldout	AIE	DBVPG6765#0#chrXVI	795073	795296	223	AIE#0#chrXVI	805948	806171	3	0.9500	0.9900	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+wfmash70	b_heldout	AVB	DBVPG6765#0#chrVII	39787	40368	581	AVB#0#chrXII_chrVII	874400	874981	6	1.0000	0.9600	sc	S. cerevisiae closer by median identity
+wfmash70	b_heldout	AVB	DBVPG6765#0#chrVII	455688	455774	86	AVB#0#chrVII_chrXII	627407	627493	1	0.9000	0.9800	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+wfmash70	b_heldout	AVB	DBVPG6765#0#chrXIII	869440	872636	3196	AVB#0#chrXIII	875720	878904	33	0.8900	0.9100	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+wfmash70	b_heldout	AVB	DBVPG6765#0#chrXIV	25504	30245	4741	AVB#0#chrXIV	25396	30133	49	1.0000	1.0000	tie	tie by median identity
+wfmash70	b_heldout	CPG_1a	DBVPG6765#0#chrVII	39787	40368	581	CPG_1a#0#chrVII	38912	39493	6	1.0000	0.9600	sc	S. cerevisiae closer by median identity
+wfmash70	b_heldout	CPG_1a	DBVPG6765#0#chrXIII	869440	872636	3196	CPG_1a#0#chrXIII	864597	867781	33	0.9000	0.9200	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+wfmash70	b_heldout	CPG_1a	DBVPG6765#0#chrXII	385842	386425	583	CPG_1a#0#chrXII	392938	393521	7	0.9300	0.9700	sp	S. paradoxus closer by median identity, no S. paradoxus call kept by the rule
+wfmash70	b_heldout	CPG_1a	DBVPG6765#0#chrXIV	25504	30245	4741	CPG_1a#0#chrXIV	25698	30435	49	1.0000	1.0000	tie	tie by median identity

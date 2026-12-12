@@ -1,0 +1,4 @@
+haplotype	dbvpg_contig	dbvpg_start	dbvpg_end	sp_markers	sc_markers_inside	hap_contig	hap_start	hap_end	dbvpg_contigs	segments	length	mapped_bp	mapped_frac	hap_contigs	hap_span	reason
+AHL	DBVPG6765#0#chrXIV	736322	737789	NA	NA	AHL#0#chrXIV	743356	744823	DBVPG6765#0#chrXIV	-	1467	1467	1.0000	1	1467	mapped
+AVB	DBVPG6765#0#chrXIV	736322	737789	NA	NA	AVB#0#chrXIV	742125	743592	DBVPG6765#0#chrXIV	-	1467	1467	1.0000	1	1467	mapped
+CPG_1a	DBVPG6765#0#chrXIV	736322	749217	NA	NA	CPG_1a#0#chrXIV	736189	749096	DBVPG6765#0#chrXIV	-	12895	12882	0.9990	1	12907	mapped

@@ -1,0 +1,5 @@
+split	tune	test	mode	metric	scref	mind	margin	bridge	minlen	set	found	n	bp_recall	false_int_bp	false_end_bp	f1	ties_at_best_f1
+split1	AHL+AIE	AVB+CPG_1a	clade	jaccard	best	jaccard:0.98	0.05	10000	0	tune	141	148	0.9536	69707	132683	0.8846	1
+split1	AHL+AIE	AVB+CPG_1a	clade	jaccard	best	jaccard:0.98	0.05	10000	0	test	145	152	0.9302	46946	128404	0.8795	1
+split2	AVB+CPG_1a	AHL+AIE	clade	jaccard	best	identity:0.98	0.05	10000	250	tune	139	152	0.9504	51159	135513	0.8851	1
+split2	AVB+CPG_1a	AHL+AIE	clade	jaccard	best	identity:0.98	0.05	10000	250	test	140	148	0.9588	69861	152869	0.8791	1

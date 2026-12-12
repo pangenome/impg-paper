@@ -364,6 +364,10 @@ def main():
                                 row["runs_false_end_bp"] = sum(R[q]["run_out_end"] for q in A)
                                 for q in A:
                                     row["runs_found_" + q.split("#")[0]] = R[q]["run_found"]
+                                for q in A:  # per haplotype, for cross-strain tuning
+                                    h = q.split("#")[0]
+                                    row.update({"runs_n_" + h: len(Q[q]["rc"]), "runs_bp_" + h: Q[q]["rbp"], "runs_rec_bp_" + h: R[q]["run_rec"],
+                                                "runs_false_int_bp_" + h: R[q]["run_out_int"], "runs_false_end_bp_" + h: R[q]["run_out_end"]})
                             if "S288C#0" in R:
                                 row["ctl_ref_kept_bp"] = sum(R[q]["kept"] for q in ("S288C#0", "DBVPG6765#0"))
                                 row["ctl_CPI_kept_bp"] = R["CPI_1c#0"]["kept"]

@@ -1,0 +1,16 @@
+[2026-12-12 08:25:44 MST] AHL#0: 2214287 BEDPE rows, 116099 windows with a S. paradoxus or out-of-clade S. cerevisiae row, 6735 S. paradoxus windows, 307 calls, 673408 bp
+[2026-12-12 08:25:48 MST] AIE#0: 2213729 BEDPE rows, 116430 windows with a S. paradoxus or out-of-clade S. cerevisiae row, 5818 S. paradoxus windows, 280 calls, 581733 bp
+[2026-12-12 08:25:53 MST] AVB#0: 2216118 BEDPE rows, 115992 windows with a S. paradoxus or out-of-clade S. cerevisiae row, 5918 S. paradoxus windows, 280 calls, 591800 bp
+[2026-12-12 08:25:57 MST] CPG_1a#0: 2219885 BEDPE rows, 117267 windows with a S. paradoxus or out-of-clade S. cerevisiae row, 5859 S. paradoxus windows, 293 calls, 585739 bp
+[2026-12-12 08:27:35 MST] AHL#0: 2214287 BEDPE rows, 116099 windows with a S. paradoxus or out-of-clade S. cerevisiae row, 6735 S. paradoxus windows, 307 calls, 673408 bp
+[2026-12-12 08:27:40 MST] AIE#0: 2213729 BEDPE rows, 116430 windows with a S. paradoxus or out-of-clade S. cerevisiae row, 5818 S. paradoxus windows, 280 calls, 581733 bp
+[2026-12-12 08:27:45 MST] AVB#0: 2216118 BEDPE rows, 115992 windows with a S. paradoxus or out-of-clade S. cerevisiae row, 5918 S. paradoxus windows, 280 calls, 591800 bp
+[2026-12-12 08:27:50 MST] CPG_1a#0: 2219885 BEDPE rows, 117267 windows with a S. paradoxus or out-of-clade S. cerevisiae row, 5859 S. paradoxus windows, 293 calls, 585739 bp
+[2026-12-12 08:28:24 MST] AHL#0: 2225421 BEDPE rows, 116930 windows with a S. paradoxus or out-of-clade S. cerevisiae row, 7178 S. paradoxus windows, 340 calls, 717665 bp
+[2026-12-12 08:28:29 MST] AIE#0: 2223999 BEDPE rows, 117011 windows with a S. paradoxus or out-of-clade S. cerevisiae row, 6102 S. paradoxus windows, 299 calls, 610106 bp
+[2026-12-12 08:28:35 MST] AVB#0: 2224245 BEDPE rows, 116532 windows with a S. paradoxus or out-of-clade S. cerevisiae row, 6168 S. paradoxus windows, 321 calls, 616780 bp
+[2026-12-12 08:28:41 MST] CPG_1a#0: 2228641 BEDPE rows, 117826 windows with a S. paradoxus or out-of-clade S. cerevisiae row, 6020 S. paradoxus windows, 295 calls, 601925 bp
+[2026-12-12 08:29:11 MST] AHL#0: 2256214 BEDPE rows, 118893 windows with a S. paradoxus or out-of-clade S. cerevisiae row, 8326 S. paradoxus windows, 471 calls, 832236 bp
+[2026-12-12 08:29:16 MST] AIE#0: 2251125 BEDPE rows, 117995 windows with a S. paradoxus or out-of-clade S. cerevisiae row, 6801 S. paradoxus windows, 374 calls, 679612 bp
+[2026-12-12 08:29:22 MST] AVB#0: 2241405 BEDPE rows, 117285 windows with a S. paradoxus or out-of-clade S. cerevisiae row, 6499 S. paradoxus windows, 336 calls, 649610 bp
+[2026-12-12 08:29:27 MST] CPG_1a#0: 2264084 BEDPE rows, 119198 windows with a S. paradoxus or out-of-clade S. cerevisiae row, 6769 S. paradoxus windows, 375 calls, 676134 bp

@@ -1,0 +1,8 @@
+[2026-12-12 08:25:35 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_hom.tsv: 300 runs, closer to: {'sp': 291, 'tie': 4, 'sc': 5}
+[2026-12-12 08:25:39 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_het.tsv: 3 runs, closer to: {'sc': 3}
+[2026-12-12 08:27:26 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_hom.tsv: 300 runs, closer to: {'sp': 291, 'tie': 4, 'sc': 5}
+[2026-12-12 08:27:30 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_het.tsv: 3 runs, closer to: {'sc': 3}
+[2026-12-12 08:28:13 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_hom.tsv: 300 runs, closer to: {'sp': 291, 'tie': 4, 'sc': 5}
+[2026-12-12 08:28:19 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_het.tsv: 3 runs, closer to: {'sc': 3}
+[2026-12-12 08:29:00 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_hom.tsv: 300 runs, closer to: {'sp': 291, 'tie': 4, 'sc': 5}
+[2026-12-12 08:29:05 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_het.tsv: 3 runs, closer to: {'sc': 3}

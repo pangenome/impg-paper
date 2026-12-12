@@ -1,0 +1,16 @@
+[2026-12-12 08:25:58 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/rulea_def.kept.tsv: 1160 calls on the four Alpechin haplotypes
+[2026-12-12 08:25:58 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/rulea_def.kept.tsv: 1160 calls on the four Alpechin haplotypes
+Traceback (most recent call last):
+  File "/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/33-runscore.py", line 71, in <module>
+    print("\t".join(map(str, [h, found, len(rr), rbp, "%.4f" % (rec / rbp), fi, fe])))
+                                                                ~~~~^~~~~
+ZeroDivisionError: division by zero
+[2026-12-12 08:27:50 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/rulea_def.kept.tsv: 1160 calls on the four Alpechin haplotypes
+[2026-12-12 08:28:41 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/rulea_hs11.kept.tsv: 1255 calls on the four Alpechin haplotypes
+[2026-12-12 08:29:27 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/rulea_wfmash70.kept.tsv: 1556 calls on the four Alpechin haplotypes
+[2026-12-12 08:37:04 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ruleb_split1_def.kept.tsv: 362 calls on the four Alpechin haplotypes
+[2026-12-12 08:37:49 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ruleb_split1_hs11.kept.tsv: 364 calls on the four Alpechin haplotypes
+[2026-12-12 08:38:31 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ruleb_split1_wfmash70.kept.tsv: 377 calls on the four Alpechin haplotypes
+[2026-12-12 08:39:09 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ruleb_split2_def.kept.tsv: 330 calls on the four Alpechin haplotypes
+[2026-12-12 08:39:46 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ruleb_split2_hs11.kept.tsv: 339 calls on the four Alpechin haplotypes
+[2026-12-12 08:40:25 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ruleb_split2_wfmash70.kept.tsv: 345 calls on the four Alpechin haplotypes

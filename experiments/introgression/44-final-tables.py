@@ -21,15 +21,15 @@ H = ["truth", "caller", "haplotype", "runs", "runs_found", "run_bp", "bp_recall"
 def score_rows(t):
     return [[t, c, r["haplotype"], r["runs"], r["runs_found"], r["run_bp"], r["bp_recall"], r["false_int_bp"], r["false_end_bp"]]
             for c in CALLERS for r in rd(SCORE[(c, t)])]
-wr("main_detection_strict.tsv", H, score_rows("strict"))
-wr("supp_detection_dangiolo.tsv", H, score_rows("dangiolo"))
+wr("supp_built_by_us_strict_detection.tsv", H, score_rows("strict"))
+wr("supp_built_by_us_dangiolo_markers_detection.tsv", H, score_rows("dangiolo"))
 # every alignment variant and window, best configuration per untangle set, both truths
 rows = []
 for t, d in (("strict", "pertruth_strict"), ("dangiolo", "pertruth")):
     for r in rd("%s/runs/rsummary_%s/best_per_untangle.tsv" % (R, d)):
         rows.append([t, r["untangle"], " ".join(r[k] for k in ("mode", "metric", "scref", "mind", "margin", "bridge", "minlen")),
                      r["runs_found"], r["runs_n"], r["runs_bp_recall"], r["runs_false_int_bp"], r["runs_false_end_bp"]])
-wr("supp_all_sets.tsv", ["truth", "untangle_set", "best_configuration", "runs_found", "runs", "bp_recall", "false_interior_bp", "false_end30kb_bp"], rows)
+wr("supp_built_by_us_all_sets.tsv", ["truth", "untangle_set", "best_configuration", "runs_found", "runs", "bp_recall", "false_interior_bp", "false_end30kb_bp"], rows)
 # the two truths per haplotype
 st = defaultdict(list)
 for r in rd(R + "/detect/pertruth_strict/runs.tsv"): st[r["hap_contig"]].append((int(r["hap_start"]), int(r["hap_end"])))
@@ -45,7 +45,7 @@ for h in ("AHL", "AIE", "AVB", "CPG_1a"):
     hom = lambda t: k[t]["dangiolo hom_sp, run"] + k[t]["dangiolo hom_sp, no run"]
     rows.append([h, len(sr), sum(int(r["dbvpg_end"]) - int(r["dbvpg_start"]) for r in sr), len(dr), sum(int(r["dbvpg_end"]) - int(r["dbvpg_start"]) for r in dr),
                  sup, hom("strict"), k["strict"]["dangiolo hom_sp, run"], k["dangiolo"]["dangiolo hom_sp, run"], k["strict"]["run, dangiolo none"], k["dangiolo"]["run, dangiolo none"]])
-wr("supp_truths.tsv", ["haplotype", "strict_runs", "strict_run_bp_dbvpg", "dangiolo_runs", "dangiolo_run_bp_dbvpg", "dangiolo_runs_with_strict_run",
+wr("supp_built_by_us_truths.tsv", ["haplotype", "strict_runs", "strict_run_bp_dbvpg", "dangiolo_runs", "dangiolo_run_bp_dbvpg", "dangiolo_runs_with_strict_run",
                        "dangiolo_hom_sp_intervals", "intervals_with_strict_run", "intervals_with_dangiolo_run", "strict_runs_outside_intervals", "dangiolo_runs_outside_intervals"], rows)
 # the 26 D'Angiolo interval x haplotype pairs without a strict run, with the Table 3 segments they overlap and the main reason
 t3 = rd(os.path.dirname(os.path.abspath(__file__)) + "/alpechin_dangiolo2020_table3.tsv")
@@ -58,4 +58,4 @@ for r in rd(R + "/detect/pertruth_strict/strict_lost.tsv"):
     seg = ",".join(s["id"] for s in t3 if "chr" + s["chrom"] == c and int(s["DBVPG6765_start"]) < b and int(s["DBVPG6765_end"]) > a) or "none"
     top = max(REASON, key=lambda x: int(r[x]))
     rows.append([r["haplotype"], r["contig"], a, b, r["length"], seg, r["dangiolo_markers"]] + [r[x] for x in REASON] + [REASON[top]])
-wr("supp_lost_intervals.tsv", ["haplotype", "contig", "start", "end", "length", "table3_segments", "dangiolo_markers"] + list(REASON) + ["main_reason"], rows)
+wr("supp_built_by_us_strict_lost_intervals.tsv", ["haplotype", "contig", "start", "end", "length", "table3_segments", "dangiolo_markers"] + list(REASON) + ["main_reason"], rows)

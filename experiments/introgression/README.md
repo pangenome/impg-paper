@@ -468,3 +468,37 @@ Rule (b), cross-strain split:
 - Split 1: tune on AHL#0 and AIE#0, freeze the best configuration, test once on AVB#0 and CPG_1a#0. Split 2: tune on AVB#0 and CPG_1a#0, test once on AHL#0 and AIE#0. The full grids are in `results/published/`.
 
 Alignments: the impg align default (impg 6546e0a, FastGA -H -f2, 1:1) for tuning and as the paper setting, hs11 and wfmash70 under the same frozen rules for comparison, all at untangle -w 100.
+
+Results on the published truth (run 2026-12-12 08:24 to 08:41 MST, after the rules above were committed in 3f85782; `50-published.sh`, `53-ruleb-apply.sh`, `52-published-report.py`; tables in `results/final/`, everything else in `results/published/`):
+
+Lift: all 300 homozygous and all 3 heterozygous intervals lift to one haplotype contig each, so no interval is missed for lack of a lift. Median share of interval bases with an aligned haplotype base is below 1 because S. paradoxus sequence aligns to DBVPG6765 with gaps (`intervals_hom.tsv`, column mapped_frac).
+
+Rule (b) selection (`ruleb_selected.tsv`, full grid with the F1 of every configuration on both pairs: `published/grid_def_w100.f1.tsv.gz`, raw grid `published/grid/def_w100.tsv.gz`):
+- Split 1, tuned on AHL+AIE: clade jaccard best jaccard:0.98 0.05 10 kb 0, F1 0.8846 on AHL+AIE (141 of 148 found), then once on AVB+CPG_1a: F1 0.8795, 145 of 152 found.
+- Split 2, tuned on AVB+CPG_1a: clade jaccard best identity:0.98 0.05 10 kb 250, F1 0.8851 on AVB+CPG_1a (139 of 152), then once on AHL+AIE: F1 0.8791, 140 of 148.
+- Each best configuration is the only one at its F1. "b_heldout" below scores AHL and AIE with the split 2 configuration and AVB and CPG_1a with the split 1 configuration, so every haplotype is scored with a rule tuned on the other two.
+
+Main table (`main_published.tsv`, untangle -w 100, published intervals found of 300, bp recall, call bp outside the intervals interior and within 30 kb of a contig end; totals recomputed from the per-haplotype values):
+
+| alignment | rule | AHL | AIE | AVB | CPG_1a | total | bp recall | false int bp | false end bp |
+|---|---|---|---|---|---|---|---|---|---|
+| impg align default | (a) a priori | 77 of 77 | 69 of 71 | 78 of 79 | 72 of 73 | 296 of 300 | 0.9545 | 201,944 | 371,798 |
+| impg align default | (b) held-out | 74 of 77 | 66 of 71 | 76 of 79 | 69 of 73 | 285 of 300 | 0.9449 | 116,807 | 281,273 |
+| hs11 | (a) | 77 | 69 | 78 | 72 | 296 of 300 | 0.9554 | 232,244 | 453,494 |
+| hs11 | (b) held-out | 74 | 66 | 76 | 69 | 285 of 300 | 0.9421 | 113,307 | 282,673 |
+| wfmash70 | (a) | 77 | 70 | 78 | 72 | 297 of 300 | 0.9609 | 304,090 | 662,000 |
+| wfmash70 | (b) held-out | 74 | 66 | 75 | 69 | 284 of 300 | 0.9370 | 107,651 | 415,735 |
+
+For context only, not neutral: the hs11 call rule that we tuned on our strict-marker truth (clade identity k5 identity:0.9 0.2 5 kb 0) finds 298 of 300 with hs11 -w 100 (`published/hs11rule_hs11.hom.score.tsv`).
+
+Missed intervals (`published_missed.tsv`, each with its length, untangle windows, median best S. cerevisiae and S. paradoxus identity, and reason):
+- Rule (a), impg align default, 4: AIE DBVPG6765 chrXIV 25,504-30,245 (4,741 bp, tie: median identity 1.000 to a non-Alpechin S. cerevisiae and 1.000 to a S. paradoxus haplotype), AIE chrX 37,249-37,415 (166 bp, S. cerevisiae closer, 0.990 against 0.940), AVB and CPG_1a chrVII 39,787-40,368 (581 bp, S. cerevisiae closer, 1.000 against 0.960).
+- Rule (b) held-out, impg align default, 15: the 4 above plus chrXIV 25,504-30,245 in AHL, AVB and CPG_1a (tie), AIE chrXII 249,731-249,867 (136 bp, S. cerevisiae closer), and 7 intervals where S. paradoxus is closer but the tuned rule keeps no call (min-donor 0.98): AHL chrVII 455,688-455,774 (86 bp) and chrXIII 869,440-870,644 (1,204 bp), AIE chrVI 42,698-42,909 (211 bp) and chrXVI 795,073-795,296 (223 bp), AVB chrVII 455,688-455,774 (86 bp), CPG_1a chrXIII 869,440-872,636 (3,196 bp) and chrXII 385,842-386,425 (583 bp).
+
+Limit of the published truth on these assemblies (`published_limit.tsv`, median over the 100 bp windows of the impg align default untangle): 291 of 300 intervals have S. paradoxus-like sequence (S. paradoxus closer), 5 have S. cerevisiae closer (AIE chrX 37,249-37,415 and chrXII 249,731-249,867, AVB and CPG_1a chrVII 39,787-40,368, CPG_1a chrVII 455,688-455,774), and 4 are ties at identity 1.000 (chrXIV 25,504-30,245 in all four haplotypes). Same counts with hs11 and wfmash70. These 9 stay in the truth. Possible causes, not tested: different isolates (D'Angiolo sequenced their isolates with Illumina, ScRAP assembled possibly different ones, CPG against the spore CPG_1a), and S. paradoxus-like sequence shared with a non-Alpechin S. cerevisiae haplotype (identity 1.000 to both).
+
+Heterozygous intervals (`published_heterozygous.tsv`, scored apart): DBVPG6765 chrXIV 736,322-737,789 in AHL and AVB and 736,322-749,217 in CPG. With every alignment and rule, AHL and AVB are not found (S. cerevisiae closer, 1.000 against 0.945 and 0.940) and CPG_1a is found (3,496 bp of S. paradoxus calls), consistent with haploid assemblies that carry one of the two copies.
+
+Note: `lift.log.txt`, `identity.log.txt` and `rulea.log.txt` hold the lines of a first run that stopped at the heterozygous scoring (division by zero in `33-runscore.py` for a haplotype without intervals) and of the complete run.
+
+The strict-marker runs and the D'Angiolo-marker runs are built by us. Their tables are now labelled `supp_built_by_us_*` in `results/final/`.

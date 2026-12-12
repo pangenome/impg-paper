@@ -1,0 +1,4 @@
+haplotype	hap_contig	hap_start	hap_end	sp_markers	windows	median_sc_identity	median_sp_identity	closer
+AHL	AHL#0#chrXIV	743356	744823	NA	16	1.0000	0.9450	sc
+AVB	AVB#0#chrXIV	742125	743592	NA	15	1.0000	0.9400	sc
+CPG_1a	CPG_1a#0#chrXIV	736189	749096	NA	130	1.0000	0.9192	sc

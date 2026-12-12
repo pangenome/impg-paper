@@ -218,3 +218,11 @@ We asked the coordinator to choose between three options:
 1. Keep the rule and change the test.
 2. A copy-level variant of the rule, which is a new rule after the freeze.
 3. Revert the defaults to the old rule.
+
+Decision (coordinator, from the user, 2026-12-12: "do the best thing, do not cheat"): we chose option 1 and left the rule unchanged.
+- Block 600-1200 now asserts NO_CALL, with its reason in the test comment.
+- Two mosaic assertions used that block's row, so they had to change too. The mosaic now has to hold exactly blocks 0 and 2. Before, sampleDouble had to appear as a mosaic path; now it has to appear as a block-2 candidate in the calls. The read-link reward check moves from row 3 onward to row 2 onward.
+- The whole-range assertion (sampleDouble called first) is unchanged.
+- The PR body states the behavior change, the ASP3-2 no-call and the holdout losses. Commit 472b40c.
+
+Untested idea, not run: a copy-level rule. A syncmer would be ambiguous only when it lies in two different copies of one haplotype after `spanning_copies` chains the hits, so a tandem duplication would stay one copy and keep its anchors. It would need a fresh holdout.

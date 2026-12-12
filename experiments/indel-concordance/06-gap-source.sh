@@ -35,6 +35,6 @@ log "seqwish VCF: $(grep -vc '^#' seqwish.vcf) records, strict $(grep -vc '^#' s
 PH=$(grep '^P' seqwish.gfa | cut -f2 | awk -F'#' '{p[$1] = p[$1] (p[$1] ? "," : "") $1 "#" $2} END {for (s in p) printf "%s=%s;", s, p[s]}')
 rm -rf hap; mkdir -p hap; python3 -I "$X/hapvcf.py" seqwish.strict.vcf "$PH" hap/impg > hap/hapcounts.tsv
 python3 -I "$X/gfacov.py" seqwish.gfa 'S288C#0#chrV' 1000 cov > cov.tsv
-python3 -I "$X/gapsource.py" "$D/cls/impg_only.tsv" "$D/hap" hap cov aln/alignments.paf 'S288C#0#chrV' > gapsource.tsv
+python3 -I "$X/gapsource.py" "$D/cls/impg_only.tsv" "$D/hap" hap cov aln/alignments.paf 'S288C#0#chrV' seqwish.strict.vcf "$PH" > gapsource.tsv
 cat cov.tsv gapsource.tsv >&2
 log "end 06-gap-source"

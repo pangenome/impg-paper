@@ -1,0 +1,26 @@
+source	size_1	size_2-5	size_6-20	size_21-50	size_>50	total
+FastGA direct alignment	1830	151	2	0	0	1983
+seqwish graph through other alignments	0	1	2	0	0	3
+smoothing: seqwish calls the haplotype here without this indel	96	153	14	6	13	282
+not in the direct FastGA alignment that covers it, no seqwish call	365	602	30	8	31	1036
+not in FastGA (no direct alignment here), no seqwish call	36	23	0	0	0	59
+smoothing: haplotype not aligned before	8	9	0	0	0	17
+total	2335	939	48	14	44	3380
+example	FastGA direct alignment	CBS432#0	POS 211765	AC>A	1 bp
+example	FastGA direct alignment	CBS432#0	POS 218118	C>CT	1 bp
+example	FastGA direct alignment	CR85#0	POS 214168	CT>C	1 bp
+example	seqwish graph through other alignments	CR85#0	POS 335971	GTAAA>G	4 bp
+example	seqwish graph through other alignments	CR85#0	POS 335978	C>CGCGCGCGT	8 bp
+example	seqwish graph through other alignments	IFO1802#0	POS 335978	C>CGCGCGCCT	8 bp
+example	smoothing: seqwish calls the haplotype here without this indel	AIS#1	POS 582873	G>GGTGT	4 bp
+example	smoothing: seqwish calls the haplotype here without this indel	YPS138#0	POS 33701	GC>G	1 bp
+example	smoothing: seqwish calls the haplotype here without this indel	CBS432#0	POS 132024	ATAC>A	3 bp
+example	not in the direct FastGA alignment that covers it, no seqwish call	YPS138#0	POS 176068	ATAAC>A	4 bp
+example	not in the direct FastGA alignment that covers it, no seqwish call	CBS432#0	POS 428970	TGGCG>T	4 bp
+example	not in the direct FastGA alignment that covers it, no seqwish call	CBS432#0	POS 497806	TG>T	1 bp
+example	not in FastGA (no direct alignment here), no seqwish call	CIH#1	POS 137829	AAC>A	2 bp
+example	not in FastGA (no direct alignment here), no seqwish call	CIH#2	POS 442790	AG>A	1 bp
+example	not in FastGA (no direct alignment here), no seqwish call	CIH#2	POS 443990	TA>T	1 bp
+example	smoothing: haplotype not aligned before	CBS432#0	POS 461331	TCA>T	2 bp
+example	smoothing: haplotype not aligned before	CBS432#0	POS 461225	C>CT	1 bp
+example	smoothing: haplotype not aligned before	CBS432#0	POS 461137	AC>A	1 bp

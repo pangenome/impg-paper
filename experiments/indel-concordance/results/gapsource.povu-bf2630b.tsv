@@ -1,0 +1,18 @@
+source	size_1	size_2-5	size_6-20	size_21-50	size_>50	total
+FastGA direct alignment	1830	151	2	0	0	1983
+seqwish graph through other alignments	1	1	2	0	2	6
+smoothing: haplotype aligned before, without this indel	489	772	41	12	42	1356
+smoothing: haplotype not aligned before	15	15	3	2	0	35
+total	2335	939	48	14	44	3380
+example	FastGA direct alignment	CBS432#0	POS 211765	AC>A	1 bp
+example	FastGA direct alignment	CBS432#0	POS 218118	C>CT	1 bp
+example	FastGA direct alignment	CR85#0	POS 214168	CT>C	1 bp
+example	seqwish graph through other alignments	CBS432#0	POS 285067	G>GTAATTTTTTCCCATGCGGT	290 bp
+example	seqwish graph through other alignments	CBS432#0	POS 285069	AATATTTTCCATGGTGCCTT>A	276 bp
+example	seqwish graph through other alignments	IFO1802#0	POS 335978	C>CGCGCGCCT	8 bp
+example	smoothing: haplotype aligned before, without this indel	YPS138#0	POS 541894	C>CAG	2 bp
+example	smoothing: haplotype aligned before, without this indel	CBS432#0	POS 446837	C>CG	1 bp
+example	smoothing: haplotype aligned before, without this indel	CR85#0	POS 524881	T>TAC	2 bp
+example	smoothing: haplotype not aligned before	IFO1802#0	POS 94154	ACC>A	2 bp
+example	smoothing: haplotype not aligned before	CBS432#0	POS 461130	T>TA	1 bp
+example	smoothing: haplotype not aligned before	CBS432#0	POS 461137	AC>A	1 bp

@@ -97,3 +97,26 @@ Data: the 9 regions of genotype-genes `12-input-check.sh` (first 5 of each set, 
 | fix, `--weight-queries` | 349,800 | 0 (max 0) | 0 (max 0) |
 
 End to end on chrIV:647145-662145, pos.S288C.30 (truth S288C#0,S288C#0), `--graph-contribution-model length-normalized` with the weighted pack calls S288C#0,S288C#0 with similarity 0.980961903.
+
+## Follow-up (user decisions, 2026-12-12)
+
+ragc CI: AndreaGuarracino/ragc had 0 Actions runs ever, and the head of ragc#1 had no check suite, although `ci.yml` was valid and triggered on `pull_request` to `main`, the default branch.
+The same old workflow ran when we closed and reopened ragc#1 at 10:12 MST, so the workflow file was not the cause: GitHub started no runs on the fork until Actions was turned on, between 08:32 MST (ragc#1 opened, no run) and 10:12 MST (ragc#2 opened, run).
+https://github.com/AndreaGuarracino/ragc/pull/2 replaces the workflow with one job (fmt, clippy, `cargo test --workspace`, 25 test binaries, 179 tests, about 50 s), formats the files main left unformatted, and drops 8 borrows that clippy of rust 1.100.1 refuses; merged 10:20 MST as ab162bb781b77b7b815c0b70c75d679872c78007.
+ragc#1, rebased on it, passed CI (26 test binaries) and merged 10:23 MST as 35284864e425678613f815c8a2edda9f5f06406b.
+impg #423 now pins ragc 3528486; with it, FASTA, ragc archive and agc 2.1 archive give the same GFA, md5 7d93e5d5 (`results/followup/b.pr423-8d8f2f6.tsv`).
+
+`ragc getset` with several samples: the CLI called `write_sample_fasta` once per sample on one path, and each call truncates the file, so only the last sample remained.
+https://github.com/AndreaGuarracino/ragc/pull/3 writes all samples through one writer; merged 10:32 MST as 606ab0df16e7502bcaf3c5951372d00a9ec6560b.
+
+| `ragc getset agc21.agc s1 s2` | records | record md5 |
+|---|---|---|
+| before (ragc 3528486) | 2 | eac2c18d (= s2.fa) |
+| after (ragc#3) | 4 | c288df6c (= s1.fa then s2.fa) |
+
+`--approximate` and the sequence-file check of #420: query, partition and refine with `--approximate` read no sequences, so https://github.com/pangenome/impg/pull/427 skips the check there; similarity keeps it, because it reads sequences in every mode.
+
+| `query -o bed --approximate`, yeast12 TPA, S288C#0#chrII:545000-555000 | main 3f941f2 | #427 |
+|---|---|---|
+| panel FASTA (7 haplotypes) | exit 1, 83 of 303 sequences missing | exit 0, 7 BED lines, md5 eca77fc3 |
+| full FASTA | exit 0 | exit 0, md5 eca77fc3 |

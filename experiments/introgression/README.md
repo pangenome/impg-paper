@@ -446,3 +446,25 @@ Method (`45-default-check.sh def def_f10`): alignment with impg 6546e0a (built w
 - Strict truth: def and hs11 find the same 298 runs. def calls 69,693 fewer false bp near contig ends and 22,335 more in the interior, 47,358 fewer in total. Its bp recall is 0.0001 lower (AVB 0.9962 against 0.9967, AHL 0.9971 against 0.9969).
 - D'Angiolo-marker truth: both find 371 of 457. hs11 alone finds 3 runs, all at the start of AVB#0 chrVII_chrXII (102-749, 1,143-1,635, 2,424-3,611, markers from DBVPG6765#0 chrXVI and chrIX, 1 closer to S. cerevisiae, 2 ties). def alone finds 3 runs in CPG_1a#0 (chrI 2,049-2,296, chrXII 1,122,749-1,124,057, chrXV 12,095-13,295, all closer to S. cerevisiae). None of the 6 has strict support (`def_w100.pertruth.diff.tsv`).
 - Decision under the user's rule: the default matches hs11 on the strict runs and has fewer false bp, so the paper uses the default (`results/final/`, caller default_w100).
+
+### Published truth: the D'Angiolo per-strain intervals, rules fixed before scoring (2026-12-12)
+
+Goal set by the user on 2026-12-12: the truth is the introgressions published by another group, used as published, and impg untangle must find them. The strict-marker runs and the D'Angiolo-marker runs above are built by us and stay only as supplementary context.
+
+Truth (`48-lift-published.py`, written and run before any scoring on it):
+- D'Angiolo et al. 2020, Extended Data Fig. 1a source data (MOESM7, `dangiolo2020_figS1a_perstrain.tsv`), every "Homozygous S. paradoxus" interval of AHL, AIE, AVB and CPG, no filtering, merging or dropping. Recounted from the file: AHL 77, AIE 71, AVB 79, CPG 73, 300 in total. Their "Heterozygous S. cerevisiae/S. paradoxus" intervals (AHL 1, AVB 1, CPG 1) are scored separately.
+- The intervals are in DBVPG6765 coordinates. We lift them to AHL#0, AIE#0, AVB#0 and CPG_1a#0 with the minimap2 asm20 alignments of DBVPG6765#0 to each haplotype (as in `30-markers.sh`, independent of impg and FastGA): primary records with mapq >= 5, the longest record where primary records overlap, the haplotype contig that receives most interval bases, from the lowest to the highest projected position. An interval that does not lift would count as missed; all 300 lift, each to one haplotype contig.
+- Limit: D'Angiolo called the intervals from Illumina reads of their isolates, ScRAP assembled possibly different isolates of the same strains (CPG against the spore CPG_1a). We measure, by identity, how many intervals have no S. paradoxus-like sequence in our assemblies, and keep them in the truth.
+
+Rule (a), fixed a priori from a principle:
+- Input: the impg untangle BEDPE of each Alpechin haplotype (-w 100, -n 0, every row).
+- A 100 bp window is S. paradoxus when its best identity to a S. paradoxus haplotype exceeds its best identity to a S. cerevisiae haplotype outside the Alpechin clade (S288C#0, DBVPG6765#0, CPI_1c#0). A missing class counts as identity 0, a tie is not S. paradoxus.
+- Merging and length from D'Angiolo's own run rule (at least 10 S. paradoxus markers, joined across fewer than 10 S. cerevisiae markers) translated with their own marker density (1,059,399 markers on 11,210,867 bp, one marker per 10.6 bp): 10 markers are about 106 bp, so one 100 bp window, and fewer than 10 contrary markers are less than one window. So adjacent S. paradoxus windows are merged, no gap is bridged, and every call of one window or more is kept. No other filter.
+- Script: `49-rule-a.py`.
+
+Rule (b), cross-strain split:
+- Grid: the 13,440 configurations of `17-opt-grid.py` (mode, metric, reference, min-donor, margin, bridge, minimum length) on the untangle -w 100 of the impg align default.
+- Objective, fixed before tuning: bp F1 = 2 TP / (2 TP + FN + FP), with TP the S. paradoxus call bp inside the lifted intervals, FN the interval bp without a S. paradoxus call, FP the call bp of any donor outside every interval (interior and contig ends together). Ties: more intervals found, then fewer FP.
+- Split 1: tune on AHL#0 and AIE#0, freeze the best configuration, test once on AVB#0 and CPG_1a#0. Split 2: tune on AVB#0 and CPG_1a#0, test once on AHL#0 and AIE#0. The full grids are in `results/published/`.
+
+Alignments: the impg align default (impg 6546e0a, FastGA -H -f2, 1:1) for tuning and as the paper setting, hs11 and wfmash70 under the same frozen rules for comparison, all at untangle -w 100.

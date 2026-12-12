@@ -417,6 +417,14 @@ wfmash70 (`--aligner wfmash --map-pct-identity 70`) and wfmash70_11 (plus `--num
 
 ### Paper choices (user, 2026-12-11)
 
+Current choices (user, 2026-12-12), which replace the truth and call rule below:
+- Truth (truth A): the AIS S. kudriavzevii regions of ScRAP (positive control) plus the 173 D'Angiolo 2020 homozygous S. paradoxus intervals confirmed by Peter et al. 2018 (section "Confirmed truth"). Caption limits: Peter confirms on the same reads, not independent data; full containment of an ORF confirms long intervals (0 of 45 under 1 kb, 68 of 72 at 10 kb and over).
+- Call rule: rule (c), nearest species (section "Rule (c), nearest species, and the rule ladder"): each 100 bp untangle window takes the species of its rank-1 haplotype outside the query's clade, adjacent windows of one species merge, no threshold, no minimum length, no bridging, no margin.
+- Alignment: the impg align default (impg 6546e0a), with hs11 and wfmash70 as comparisons; untangle -w 100.
+- Main table: `results/final/main_confirmed.tsv` (`64-final-rulec.py`). Supplement: rules (a) and (b) on truth A `results/final/supp_rules_ab_confirmed.tsv`, the rule ladder `results/final/supp_rule_ladder.tsv`, the 300 D'Angiolo intervals `results/final/supp_dangiolo300_*.tsv` (scored with rules (a) and (b)), and the truths we built `results/final/supp_built_by_us_*.tsv`.
+
+Earlier choices (2026-12-11 and 2026-12-12 morning, replaced by the block above):
+
 - Truth: the main text uses the strict-marker runs (298 runs, `results/detect/pertruth_strict/runs.tsv`). The supplement gives the D'Angiolo-marker runs (457 runs, `results/detect/pertruth/runs.tsv`) and the 26 D'Angiolo interval-haplotype pairs without a strict run, with the reason for each.
 - Detection (2026-12-11): hs11 -w 100, that is `impg align --aligner fastga --fastga-haplotype-seeds --num-mappings 1:1` (FastGA -H -f10), untangle -w 100, call rule clade identity k5 identity:0.9 0.2 5 kb 0 (the best configuration of hs11 -w 100 against the strict runs).
 - Detection (2026-12-12): plain `impg align` of impg 6546e0a, whose default is FastGA -H -f2 plus 1:1, with the same untangle and call rule. The user's rule was to switch if the new default matches or beats hs11 -w 100 on the strict truth; it finds the same 298 of 298 strict runs with 47,358 fewer false bp (next section).
@@ -562,7 +570,7 @@ Limits to state in the caption:
 - Short-interval bias of full containment: a confirming ORF must lie fully inside the interval, so short intervals are rarely confirmed. Confirmed by length: under 1 kb 0 of 45, 1-2 kb 7 of 41, 2-5 kb 43 of 86, 5-10 kb 55 of 56, 10 kb and over 68 of 72. Median length 6,879 bp confirmed against 1,520 bp unconfirmed (shortest confirmed 1,492 bp). The confirmed set therefore tests the long introgressions, not the short ones.
 - On the 300 published intervals the same calls find 296 of 300 (rule a) and 285 of 300 (rule b held-out) with the default; the misses are short intervals (`results/final/supp_dangiolo300_missed.tsv`).
 
-Results (run 2026-12-12 08:56 to 09:12 MST, after the rules were committed in abba59a, 321fb0c and 8f35c55; `57-confirmed.sh`, `55-ais-align.sh`, `59-ais-score.sh`, `60-confirmed-final.py`; main table `results/final/main_confirmed.tsv`, inputs in `results/confirmed/`). False bp: call bp outside the truth, interior / within 30 kb of a contig end.
+Results (run 2026-12-12 08:56 to 09:12 MST, after the rules were committed in abba59a, 321fb0c and 8f35c55; `57-confirmed.sh`, `55-ais-align.sh`, `59-ais-score.sh`, `60-confirmed-final.py`; table `results/final/supp_rules_ab_confirmed.tsv`, supplementary since rule (c) was chosen, inputs in `results/confirmed/`). False bp: call bp outside the truth, interior / within 30 kb of a contig end.
 
 | truth | alignment | rule | found | bp recall | false interior bp | false end bp |
 |---|---|---|---|---|---|---|
@@ -579,7 +587,7 @@ Results (run 2026-12-12 08:56 to 09:12 MST, after the rules were committed in ab
 | confirmed D'Angiolo | wfmash70 | a | 173 of 173 | 0.9720 | 491,876 | 702,035 |
 | confirmed D'Angiolo | wfmash70 | b held-out | 173 of 173 | 0.9656 | 261,206 | 454,314 |
 
-- Per strain and per region rows are in `results/final/main_confirmed.tsv`. wfmash70 on AIS is still aligning (started 08:57 MST); its AIS rows will be added by `61-chain-ais-wfmash.sh` and `60-confirmed-final.py ... def hs11 wfmash70`.
+- Per strain and per region rows are in `results/final/supp_rules_ab_confirmed.tsv`. wfmash70 on AIS is still aligning (started 08:57 MST); its AIS rows will be added by `61-chain-ais-wfmash.sh` and `60-confirmed-final.py ... def hs11 wfmash70`.
 - On the confirmed set, the false bp include calls on the 127 unconfirmed D'Angiolo intervals.
 - Rule (a) on AIS: 829,911 of the 990,623 false interior bp (default) are S. paradoxus calls inside the S. kudriavzevii regions or breakpoint zones (hs11: 831,700 bp). Rule (a) compares each donor only with S. cerevisiae, and inside S. kudriavzevii sequence S. paradoxus is also closer than S. cerevisiae, so the same windows are called both. We keep the frozen rule and report this. The frozen rule (b) configurations take the rank-1 donor and call 2,611 bp of S. paradoxus there (default, split1).
 - AIS alignment, ais panel (23 haplotypes), lambda01 at load about 500 on 256 cores: default 5 min 21.26 s, 4.58 GB, 352,611 PAF records; hs11 8 min 22.80 s, 7.23 GB, 380,415 PAF records.

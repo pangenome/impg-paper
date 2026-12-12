@@ -1,45 +1,19 @@
-truth	alignment	rule	set	found	of	truth_bp	bp_recall	false_interior_bp	false_end30kb_bp
-AIS S. kudriavzevii (ScRAP)	default	a	AIS#2#chrVI:0-285396	1	1	285396	0.9594		
-AIS S. kudriavzevii (ScRAP)	default	a	AIS#1#chrIV:0-44245	1	1	44245	0.9864		
-AIS S. kudriavzevii (ScRAP)	default	a	AIS#2#chrVII:40965-1118811	1	1	1077846	0.9590		
-AIS S. kudriavzevii (ScRAP)	default	a	AIS#1+AIS#2	3	3	1407487	0.9599	990623	62938
-AIS S. kudriavzevii (ScRAP)	default	b_split1	AIS#2#chrVI:0-285396	1	1	285396	0.9478		
-AIS S. kudriavzevii (ScRAP)	default	b_split1	AIS#1#chrIV:0-44245	1	1	44245	0.9525		
-AIS S. kudriavzevii (ScRAP)	default	b_split1	AIS#2#chrVII:40965-1118811	1	1	1077846	0.9647		
-AIS S. kudriavzevii (ScRAP)	default	b_split1	AIS#1+AIS#2	3	3	1407487	0.9609	136700	10919
-AIS S. kudriavzevii (ScRAP)	default	b_split2	AIS#2#chrVI:0-285396	1	1	285396	0.9566		
-AIS S. kudriavzevii (ScRAP)	default	b_split2	AIS#1#chrIV:0-44245	1	1	44245	0.9525		
-AIS S. kudriavzevii (ScRAP)	default	b_split2	AIS#2#chrVII:40965-1118811	1	1	1077846	0.9659		
-AIS S. kudriavzevii (ScRAP)	default	b_split2	AIS#1+AIS#2	3	3	1407487	0.9636	142000	18900
-AIS S. kudriavzevii (ScRAP)	hs11	a	AIS#2#chrVI:0-285396	1	1	285396	0.9604		
-AIS S. kudriavzevii (ScRAP)	hs11	a	AIS#1#chrIV:0-44245	1	1	44245	0.9864		
-AIS S. kudriavzevii (ScRAP)	hs11	a	AIS#2#chrVII:40965-1118811	1	1	1077846	0.9588		
-AIS S. kudriavzevii (ScRAP)	hs11	a	AIS#1+AIS#2	3	3	1407487	0.9600	902523	81147
-AIS S. kudriavzevii (ScRAP)	hs11	b_split1	AIS#2#chrVI:0-285396	1	1	285396	0.9478		
-AIS S. kudriavzevii (ScRAP)	hs11	b_split1	AIS#1#chrIV:0-44245	1	1	44245	0.9525		
-AIS S. kudriavzevii (ScRAP)	hs11	b_split1	AIS#2#chrVII:40965-1118811	1	1	1077846	0.9651		
-AIS S. kudriavzevii (ScRAP)	hs11	b_split1	AIS#1+AIS#2	3	3	1407487	0.9612	71800	9915
-AIS S. kudriavzevii (ScRAP)	hs11	b_split2	AIS#2#chrVI:0-285396	1	1	285396	0.9566		
-AIS S. kudriavzevii (ScRAP)	hs11	b_split2	AIS#1#chrIV:0-44245	1	1	44245	0.9525		
-AIS S. kudriavzevii (ScRAP)	hs11	b_split2	AIS#2#chrVII:40965-1118811	1	1	1077846	0.9663		
-AIS S. kudriavzevii (ScRAP)	hs11	b_split2	AIS#1+AIS#2	3	3	1407487	0.9639	72000	20800
-D'Angiolo confirmed by Peter 2018	default	a	AHL	49	49	478740	0.9662	115533	95297
-D'Angiolo confirmed by Peter 2018	default	a	AIE	41	41	421243	0.9838	75239	92067
-D'Angiolo confirmed by Peter 2018	default	a	AVB	42	42	405363	0.9348	79829	133026
-D'Angiolo confirmed by Peter 2018	default	a	CPG_1a	41	41	385748	0.9736	119288	90898
-D'Angiolo confirmed by Peter 2018	default	a	all4	173	173	1691094	0.9647	389889	411288
-D'Angiolo confirmed by Peter 2018	default	b_heldout	AHL	49	49	478740	0.9787	87047	88389
-D'Angiolo confirmed by Peter 2018	default	b_heldout	AIE	41	41	421243	0.9852	51265	71734
-D'Angiolo confirmed by Peter 2018	default	b_heldout	AVB	42	42	405363	0.9580	49547	102126
-D'Angiolo confirmed by Peter 2018	default	b_heldout	CPG_1a	41	41	385748	0.9733	83284	57659
-D'Angiolo confirmed by Peter 2018	default	b_heldout	all4	173	173	1691094	0.9741	271143	319908
-D'Angiolo confirmed by Peter 2018	hs11	a	AHL	49	49	478740	0.9700	134233	119054
-D'Angiolo confirmed by Peter 2018	hs11	a	AIE	41	41	421243	0.9838	81539	114140
-D'Angiolo confirmed by Peter 2018	hs11	a	AVB	42	42	405363	0.9346	86029	151906
-D'Angiolo confirmed by Peter 2018	hs11	a	CPG_1a	41	41	385748	0.9741	118288	107884
-D'Angiolo confirmed by Peter 2018	hs11	a	all4	173	173	1691094	0.9659	420089	492984
-D'Angiolo confirmed by Peter 2018	hs11	b_heldout	AHL	49	49	478740	0.9662	83947	72689
-D'Angiolo confirmed by Peter 2018	hs11	b_heldout	AIE	41	41	421243	0.9852	51265	81534
-D'Angiolo confirmed by Peter 2018	hs11	b_heldout	AVB	42	42	405363	0.9592	49447	113026
-D'Angiolo confirmed by Peter 2018	hs11	b_heldout	CPG_1a	41	41	385748	0.9733	82984	54059
-D'Angiolo confirmed by Peter 2018	hs11	b_heldout	all4	173	173	1691094	0.9709	267643	321308
+truth	alignment	set	found	of	truth_bp	bp_recall	false_interior_bp	false_end30kb_bp
+AIS S. kudriavzevii (ScRAP)	default	AIS#2#chrVI:0-285396	1	1	285396	0.9622		
+AIS S. kudriavzevii (ScRAP)	default	AIS#1#chrIV:0-44245	1	1	44245	0.9864		
+AIS S. kudriavzevii (ScRAP)	default	AIS#2#chrVII:40965-1118811	1	1	1077846	0.9620		
+AIS S. kudriavzevii (ScRAP)	default	AIS#1+AIS#2	3	3	1407487	0.9628	168500	40298
+D'Angiolo confirmed by Peter 2018	default	AHL	49	49	478740	0.9740	135507	112297
+D'Angiolo confirmed by Peter 2018	default	AIE	41	41	421243	0.9893	110143	102367
+D'Angiolo confirmed by Peter 2018	default	AVB	42	42	405363	0.9417	105634	147953
+D'Angiolo confirmed by Peter 2018	default	CPG_1a	41	41	385748	0.9831	143720	108798
+D'Angiolo confirmed by Peter 2018	default	all4	173	173	1691094	0.9721	495004	471415
+AIS S. kudriavzevii (ScRAP)	hs11	AIS#2#chrVI:0-285396	1	1	285396	0.9629		
+AIS S. kudriavzevii (ScRAP)	hs11	AIS#1#chrIV:0-44245	1	1	44245	0.9864		
+AIS S. kudriavzevii (ScRAP)	hs11	AIS#2#chrVII:40965-1118811	1	1	1077846	0.9623		
+AIS S. kudriavzevii (ScRAP)	hs11	AIS#1+AIS#2	3	3	1407487	0.9632	76200	58190
+D'Angiolo confirmed by Peter 2018	hs11	AHL	49	49	478740	0.9780	155407	134154
+D'Angiolo confirmed by Peter 2018	hs11	AIE	41	41	421243	0.9895	117943	124540
+D'Angiolo confirmed by Peter 2018	hs11	AVB	42	42	405363	0.9422	111334	166333
+D'Angiolo confirmed by Peter 2018	hs11	CPG_1a	41	41	385748	0.9833	145820	120784
+D'Angiolo confirmed by Peter 2018	hs11	all4	173	173	1691094	0.9735	530504	545811

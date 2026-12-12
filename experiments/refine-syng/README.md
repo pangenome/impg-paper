@@ -94,7 +94,7 @@ Without extension, PAF MAL1.core support goes from 2 (ABA#0, AIS#1) to 0, and MA
 
 On SYNG, ABA#0 still spans the refined MAL1.core window with one range of 36,639 bp: `impg query -d 10k` returns ABA#0#chrVII:1072415-1109054 as one chain, `--no-merge` as two pieces 19,908 bp apart, because the SYNG chain gap grows with `-d` and the region length up to `--syng-max-chain-gap` 30000; refine's merge rule does not take part.
 
-## Joint edge search (2026-12-11, impg main e05ef8f and joint cada6d7, pangenome/impg#415)
+## Joint edge search (2026-12-11, impg main e05ef8f and joint cada6d7; rebased on main 06b0462 as 3f23026, merged as 6ac82b0 in pangenome/impg#415)
 
 Problem: refine searched one edge at a time (left edge alone, then right edge with the best left fixed, then left again with the best right fixed), keeping a step only if it gained support, so it missed windows that need both edges moved.
 Example: MAL1 (S288C#0#chrVII:1065456-1083832) on SYNG stayed at support 0 with no extension, while main before #412 counted 2 on the window extended 1 kb left and 3 kb right, and #412 counts 1 (AIC#0) on that window.

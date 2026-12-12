@@ -89,6 +89,7 @@ The host was shared (1-minute load average 134 to 285 at the starts), so wall an
 | hapf2_mm11 | CPU s | 992.3 | 3,413.7 | 10,771.1 | 46,597.4 | 1.83 | 0.997 | 130,902 |
 | hapf2_mm11 | peak RSS GB | 2.3 | 6.0 | 14.5 | 27.6 | 1.21 | 0.992 | 62.8 |
 
+hapseeds_mm11 (`-H -f10` + 1:1) is incomplete in `results/scaling.tsv`: N = 24 ran (7,247 CPU s, 8.1 GB), and we stopped the run at N = 48 after 2,281 s (user, 2026-12-11), so that row reads `stopped`, and we did not fit it.
 For the 176 haplotypes of scrap135-outgroups, the fit predicts 3.5 h wall at 32 threads, 36 CPU hours and 63 GB peak RSS with hapf2_mm11 (default: 1.2 h, 15 CPU hours, 27 GB); 176 is 1.8 times the largest N we ran.
 
 impg PRs:

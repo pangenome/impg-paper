@@ -16,7 +16,7 @@ log "changed files: $changed; added: $added"
 fmtc=${added:+rustfmt --check --edition 2021 $added}   # no added file: nothing for rustfmt to check here
 for step in "fmt:${fmtc:-true}" \
             "integration:cargo test --release -j $THREADS --test test_syng_integration -- --test-threads 4" \
-            "unit:cargo test --release -j $THREADS --lib -- untangle syng_transitive syng_graph refine depth similarity" \
+            "unit:cargo test --release -j $THREADS --lib -- untangle syng_transitive syng_graph syng_one_hop refine depth similarity" \
             "clippy:cargo clippy --release -j $THREADS --all-targets"; do
   s=${step%%:*}; c=${step#*:}
   rc=0; CARGO_TARGET_DIR=$R/target taskset -c $CORES $c > $W/logs/test-$name-$s.log 2>&1 || rc=$?

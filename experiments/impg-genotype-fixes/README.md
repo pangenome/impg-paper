@@ -51,7 +51,7 @@ We check instead, once, in `initialize_index` (`src/main.rs`), which every comma
 | panel FASTA, `-o gfa` | exit 101, same panic | exit 1, same error |
 | full FASTA, `-o bed` | exit 0, 0.01 s | exit 0, 0.01 s |
 
-A side effect: a tracepoint query in `--approximate` bed mode, which needs no sequences, now also refuses sequence files that miss sequences, when such files are given.
+A side effect: a tracepoint query in `--approximate` bed mode, which needs no sequences, also refused sequence files that miss sequences, when such files were given. https://github.com/pangenome/impg/pull/427 skips the check in that mode (see Follow-up).
 
 ## (b) AGC archives of agc 2.1
 
@@ -67,7 +67,7 @@ impg pins `AndreaGuarracino/ragc` (the user's fork of ekg/ragc), so the fix is a
 | `impg query -o gfa --deterministic`, agc 2.1 archive | exit 1, same error | exit 0, GFA md5 cf6cfea2 |
 | same with FASTA and ragc archive | GFA md5 cf6cfea2 | GFA md5 cf6cfea2 |
 
-`ragc getset` with several sample names writes only the first sample (16 contigs for ABA#0 + AIC#0, ragc ebfa5eb and the fix alike), so `08-ragc-agc21.sh` calls it once per sample.
+`ragc getset` with several sample names wrote only the last sample, on ragc ebfa5eb and on ragc#1 alike, so `08-ragc-agc21.sh` calls it once per sample. AndreaGuarracino/ragc#3 fixes it (see Follow-up).
 
 ## (c) `impg genotype cos --graph`
 

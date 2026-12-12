@@ -1,7 +1,7 @@
 # Shared settings of the syng-commands experiment (untangle, depth, similarity on a SYNG index). Runs on lambda01.
 B=/mnt/nvme3n1/guarracino/impg-paper/yeast235              # yeast235 work tree on lambda01
 W=$B/ci-tmp/syng-commands                                  # this experiment's work directory
-MAIN=b710780                                               # impg origin/main the changed-file test diffs against (2026-12-12, #424)
+MAIN=8590983                                               # impg origin/main the changed-file test diffs against (2026-12-12, #424)
 SYNG=$B/syng/yeast12-cer/yeast12-cer.syng                  # SYNG index of the 7 S. cerevisiae haplotypes of yeast12
 SFA=$B/input/yeast12-cer.fa                                # its sequences
 PAF=$B/align/yeast12/fastga/none/paf/aln/alignments.paf    # FastGA all-vs-all of yeast12, PAF

@@ -205,3 +205,16 @@ COSIGT and the QV wait for genotype-genes' COSIGT run on this set, which is stil
 Loss against the old rule: sim.30 has 610 both_correct regions against 613.
 
 PR: pangenome/impg#426 (branch fix/genotype-candidate-rule on main e1aad21, commit 283d7fa), with the same calls as the frozen `pu` on the 111 complex genes in all 9 samples.
+
+### CI on #426 (2026-12-12 ~10:15 MST)
+
+ubuntu-latest and ubuntu-24.04-arm fail one existing test, `test_syng_infer_cnv_repeated_syncmer_path_calls_duplicated_haplotype` (tests/test_syng_integration.rs), and we reproduced the failure on lambda01.
+- The panel holds sampleSingle (A-copy-B) and sampleDouble (A-copy-copy-B), and the test types sampleSingle#0#chr1:0-1700 with `--phase-block-size 600`. Block 600-1200 lies entirely inside the 700 bp copy.
+- With the rule, every syncmer of that block lies at two places of sampleDouble, so sampleDouble is not a candidate.
+- The #399 mask then removes every sampleSingle node, because the panel carries them outside the candidates. The block gets NO_CALL ("sample pack has zero coverage over candidate graph features"), and the mosaic has 2 blocks where the test asserts at least 3.
+- Main e1aad21 calls that block with two separate sampleDouble candidates (602-1173 and 1302-1951).
+
+We asked the coordinator to choose between three options:
+1. Keep the rule and change the test.
+2. A copy-level variant of the rule, which is a new rule after the freeze.
+3. Revert the defaults to the old rule.

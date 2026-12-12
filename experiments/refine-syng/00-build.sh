@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build impg main ($MAIN, from GitHub) as base, and main + the branch feat/refine-syng (from a git bundle made on the laptop) as fix.
-# Usage: 00-build.sh <base|fix>   (fix expects $W/impg-refine-syng.bundle with refs/heads/feat/refine-syng)
+# Also builds impg main $NOW (refine on .syng merged, #410) as main, and main + fix/refine-merge-homolog-axis (from a bundle) as merge.
+# Usage: 00-build.sh <base|fix|main|merge>   (fix expects $W/impg-refine-syng.bundle, merge $W/impg-refine-merge.bundle)
 set -euxo pipefail
 source "$(dirname "$0")/config.sh"
 source $B/ci-tmp/env.sh
@@ -12,6 +13,8 @@ git -C $R fetch -q origin
 case $name in
   base) ref=$MAIN ;;
   fix) git -C $R fetch -q $W/impg-refine-syng.bundle "+refs/heads/feat/refine-syng:refs/heads/fix"; ref=fix ;;
+  main) ref=$NOW ;;
+  merge) git -C $R fetch -q $W/impg-refine-merge.bundle "+refs/heads/fix/refine-merge-homolog-axis:refs/heads/merge"; ref=merge ;;
 esac
 git -C $R checkout -q --detach $ref
 git -C $R submodule update -q --init --recursive

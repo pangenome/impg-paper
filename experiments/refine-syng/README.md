@@ -20,7 +20,8 @@ Inputs: the SYNG index of the 7 S. cerevisiae haplotypes of yeast12 (`syng/yeast
 | `03-compare.sh` | refine on the 20 regions: SYNG (`fix`), `paf.cer` and `paf.all` (`fix` and `base`, which must give identical outputs) |
 | `compare.py` | joins the refine tables and support BEDs of two or more runs by region |
 | `04-edges.sh` | refine without extension on each whole region, its first 2 kb and its last 2 kb, on SYNG and `paf.cer`, to find which edge a haplotype misses |
-| `05-test.sh` | the branch's new test, the refine and syng_transitive unit tests, clippy |
+| `05-test.sh` | the branch's new test, the refine and syng_transitive unit tests, clippy (`05-test.sh merge` for the merge-rule branch) |
+| `06-merge.sh` | refine merge rule: impg main 58263f5 (`main`) vs main plus `fix/refine-merge-homolog-axis` (`merge`), on the 20 regions, SYNG (with `-d 10k` and with `--no-merge`), `paf.cer` and `paf.all` |
 
 ## Results (2026-12-11, impg main e2283cd1 and fix 7618b815)
 
@@ -63,3 +64,30 @@ Why they differ (`04-edges.sh`, `tables/edges.haps.tsv`, and `impg query` on the
 3. ACT1.core: AIS#2 spans in the PAF, not in SYNG; the FastGA identity of AIS#2 over ACT1 is 0.837 (`analysis/yeast12/region/haplotypes.tsv`), too low for exact 63 bp syncmers.
 4. CUP1.core: the FastGA records of every haplotype stop at 213.7-214.8 kb and restart at 232.76 kb, with no record inside the CUP1 array, so no haplotype covers 1 kb inside the core edges (PAF 0); SYNG chains continue into the array (5). After 1 kb both reach 6.
 5. Repeats with paralogs (LEU2 next to a Ty element, MAL1 subtelomeric): SYNG returns every copy, and refine merges pieces of the same contig that overlap on the region axis. So AIS#1 at LEU2 (input window) and ABA#0 at MAL1 (refined window) count only through paralog chains merged with the ortholog: with `--no-merge`, LEU2 support drops from 2 to 1 (AIC#0 alone, homolog 103059-114891) and MAL1 from 2 to 1 (AIC#0 alone). The support BED then reports merged ranges of 1.1 Mb (ABA#0#chrVII:3660-1109607) and 213 kb (AIS#1#chrIII:89421-302160). The refined LEU2 window (88467-102883) keeps 6 haplotypes with `--no-merge`, with orthologous ranges. The merge rule (overlap on either axis) is refine's own and also applies to PAF input; `impg query -d 10k` of the LEU2 region on the FastGA PAF (7 haplotypes) returns one chrIII homolog per haplotype, while on SYNG it returns 16 (AIS#2) to 48 (CIH#2) homologs per haplotype, on 9 to 39 contigs.
+
+## Merge rule (2026-12-11, impg main 58263f5 and fix 9d5cc6e)
+
+Problem: refine joined two pieces of the same homolog contig when they overlapped, or were within `-d`, on the region axis alone, however far apart they were on the homolog, so a paralog chain could join the ortholog and count the haplotype as spanning.
+Example: at LEU2 (S288C#0#chrIII:91467-102883, `-d 10k`), main counts AIS#1 through a merged range AIS#1#chrIII:89421-302160 (213 kb).
+The fix (impg branch `fix/refine-merge-homolog-axis`, one line in `should_merge` of `src/commands/refine.rs`) merges two pieces only when they overlap, or are within `-d`, on the homolog axis, the axis on which `impg query -d` merges.
+The rule is shared by the PAF and the SYNG paths, and the PAF path had the same problem (below).
+`06-merge.sh` writes `out/merge/` on lambda01; copies are in `tables/merge.*`.
+
+Refine on the 20 regions, support before → after refine (`tables/merge.syng.tsv`, `tables/merge.main.paf.cer.tsv`, `tables/merge.merge.paf.cer.tsv`); the 17 regions not listed have identical outputs in main and fix, on SYNG and on the PAF:
+
+| region | SYNG main | SYNG fix | SYNG `--no-merge` | PAF (paf.cer) main | PAF (paf.cer) fix |
+|---|---|---|---|---|---|
+| LEU2 | 2 → 6 | 1 → 6 | 1 → 6 | 0 → 5 | 0 → 5 |
+| MAL1 | 0 → 2 (window 1064456-1086832) | 0 → 0 (no extension) | 0 → 0 | 2 → 2 | 1 → 1 |
+| MAL1.core | 2 → 4 | 1 → 4 | 0 → 3 | 2 → 4 | 0 → 3 |
+
+Widest support ranges (support BED): main SYNG ABA#0#chrVII:3660-1109607 (1,105,947 bp, MAL1), AIS#1#chrIII:89421-302160 (212,739 bp, LEU2), AIC#0#chrIII:2866-200598 (197,732 bp, LEU2); fix SYNG ABA#0#chrVII:1072415-1109054 (36,639 bp, MAL1.core), AIS#1#chrIII:89421-98216 at LEU2 (8,795 bp).
+At LEU2 the fix drops AIS#1 before refine, as `--no-merge` does; the refined window (88467-102883) keeps 6 haplotypes, with orthologous ranges.
+At MAL1, the fix gives support 1 (AIC#0) on main's refined window 1064456-1086832, as `--no-merge` does, but refine does not reach that window: it extends the left edge alone, then the right edge alone, and neither one-sided extension gains support.
+SYNG with `--no-merge` gives identical outputs with main and fix.
+
+PAF: `paf.cer` and `paf.all` change only at MAL1 and MAL1.core, where main counted ABA#0 and AIS#1 through two FastGA records that abut on S288C#0 at 1076381 and lie 21,249 bp (ABA#0#chrVII 938191-1082349 and 1103598-1111813) and 11,733 bp (AIS#1#chrVII 1053504-1056520 and 1068253-1073995) apart on the homolog, more than `-d 10k`.
+`impg query -d 10k` of MAL1.core on the same PAF reports each as two ranges (ABA#0 1076425-1082349 and 1103598-1106052, AIS#1 1050801-1056520 and 1068253-1070705), so main's refine counted as one homolog what `impg query` with the same `-d` keeps as two.
+Without extension, PAF MAL1.core support goes from 2 (ABA#0, AIS#1) to 0, and MAL1 from 2 (ABA#0, CIH#1) to 1 (CIH#1).
+
+On SYNG, ABA#0 still spans the refined MAL1.core window with one range of 36,639 bp: `impg query -d 10k` returns ABA#0#chrVII:1072415-1109054 as one chain, `--no-merge` as two pieces 19,908 bp apart, because the SYNG chain gap grows with `-d` and the region length up to `--syng-max-chain-gap` 30000; refine's merge rule does not take part.

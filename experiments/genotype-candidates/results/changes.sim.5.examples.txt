@@ -1,0 +1,18 @@
+## sim.5 new_error
+S288C#0#chrI:100174-204079 (103905 bp)
+  old S288C#0#chrI:100174-204079 both_correct AIS#1/AIC#0: AIS#1#chrI:93421-191658 ok gap 0.00000 anchors 2622 span 0.999 | AIC#0#chrI:86718-177842 ok gap 0.00000 anchors 2448 span 0.999
+  new S288C#0#chrI:100174-204079 one_correct AIS#1/CIH#1: AIS#1#chrI:93421-191658 ok gap 0.00000 anchors 2622 span 0.999 | CIH#1#chrI_1:93555-170131 wrong gap 0.00459 anchors 2184 span 0.791 [absent from the other setting] ; new wrong phase CIH#1 gap to the missed true haplotype 0.01860 (wrong) ; candidates added by the new settings: CIH#1#chrI_1:93555-170131 2184/0.791 (1) ; removed: none (0)
+  cause: new call uses a candidate absent with the old settings (lower span), new wrong phase is a different haplotype, candidate set changed
+
+## sim.5 fixed
+S288C#0#chrXII:500169-587094 (86925 bp)
+  old S288C#0#chrXII:500169-587094 one_correct AIS#1/AIC#0: AIS#1#chrXII:739452-832332 ok gap 0.00000 anchors 2700 span 1.000 | AIC#0#chrXII:477233-569819 wrong gap 0.00108 anchors 2626 span 1.000
+  new S288C#0#chrXII:500169-587094 both_correct AIS#1/CIH#1: AIS#1#chrXII:739452-832332 ok gap 0.00000 anchors 2700 span 1.000 | CIH#1#chrXII_5:23156-110082 ok gap 0.00000 anchors 2683 span 1.000 ; old wrong phase AIC#0 gap to the missed true haplotype 0.00355 (wrong) ; candidates added by the new settings: CIH#2#chrXII_7:16313-77886 1847/0.708 (1) ; removed: none (0)
+  cause: old wrong phase is a different haplotype, candidate set changed
+
+## sim.5 different_but_equal
+S288C#0#chrIV:1400178-1530685 (130507 bp)
+  old S288C#0#chrIV:1400178-1530685 one_correct AIS#1/ABA#0: AIS#1#chrIV:1363000-1493855 ok gap 0.00000 anchors 3417 span 1.000 | ABA#0#chrIV:1389700-1520909 wrong gap 0.00187 anchors 3672 span 1.000
+  new S288C#0#chrIV:1400178-1530685 one_correct ABA#0/AIC#0: ABA#0#chrIV:1389700-1520909 wrong gap 0.00187 anchors 3672 span 1.000 | AIC#0#chrIV:1361300-1497841 ok gap 0.00000 anchors 3284 span 1.000 ; new wrong phase ABA#0 gap to the missed true haplotype 0.00927 (wrong) ; candidates added by the new settings: CIH#2#chrIV_6:76862-135051 1652/0.446 (1) ; removed: none (0)
+  cause: new wrong phase is a different haplotype, candidate set changed
+

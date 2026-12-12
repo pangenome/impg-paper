@@ -96,3 +96,31 @@ Target: score A. Tuned: pos.S288C.10/30, pos.AIS.10/30. Holdout: sra.AIS.
 | ratio 0.05 | any span | 0.9266 to 0.9343 | 0.7781 to 0.7889 | dropped: removes the true divergent AIS#2 copies |
 | span 0.3, ratio 0.02 | both | 0.9497 | 0.8173 | kept: new default |
 | span 0.2 or 0.1, ratio 0.01 | both | 0.9481 / 0.9483 | 0.8312 / 0.8353 | close second, fixes the AIS example window too |
+
+## Old against new default, window by window (BBF sim.5 and sim.30)
+
+`04-changes.py` intersects each old window (span 0.8, ratio 0) with each new window (impg 0e25462 defaults, span 0.3, ratio 0.02) on the same contig and compares the score A status of the two calls. We checked that 0e25462 with its defaults gives byte-identical calls and mosaics to the sweep's `s0.3_r0.02` run for sim.5 and sim.30. Classes are new_error (status falls), fixed (status rises) and different_but_equal (same status, different haplotypes). For each changed segment we re-ran `impg genotype cos --emit-report` with both settings to list the candidates added and removed. Outputs are in `results/changes.*`.
+
+| Sample | new_error | fixed | different_but_equal | unchanged | unscored |
+|---|---|---|---|---|---|
+| sim.5 | 11 segments, 576,093 bp | 7, 257,046 bp | 15, 733,835 bp | 241, 9,008,589 bp | 9, 210,020 bp |
+| sim.30 | 6, 299,632 bp | 6, 247,098 bp | 13, 621,442 bp | 249, 9,407,391 bp | 10, 213,261 bp |
+
+Causes. In all 11 + 7 (sim.5) and 6 + 6 (sim.30) new-error and fixed segments, the new settings added candidates (lower span) and removed none. In 4 of 11 sim.5 new errors (2 of 6 in sim.30) impg calls a newly admitted candidate, for example CIH#1#chrI_1:93555-170131 (2,184 anchors, span 0.791) at chrI:100174-204079. In the other new errors the call uses candidates that were already there: the added candidates change which syncmer nodes are masked as shared (chrXV:900134-970224 in sim.5 goes from 3,291 masked nodes to 369, chrXII:100181-167869 from 2,490 to 1), and this changes the cosine ranking. Only 1 new error per sample is a near-tie (wrong phase within 0.002 identity of the true haplotype): chrIV:1359827-1360019 (192 bp), where the new settings admit 86 candidates with 2 anchors each, including the paralog CIH#2#chrX_3. In every other new error, the wrong phase is 0.00278 to 0.01860 identity away from the missed true haplotype.
+
+## COSIGT on the two regions it could not build
+
+COSIGT keeps an assembly for a region only if, after impg 0.3.3 projection onto S288C and merging of blocks within 200 kb, one block covers both 1 kb flanks (`bedpe_merge_filter.sh`). We reproduced this test with COSIGT's own container, PAF, impg index and blacklist (`05-flanks.sh`, outputs `results/flanks.*`).
+
+- chrII:347893-348196 (303 bp, label p2_part3): all 6 haplotypes (ABA#0, AIC#0, AIS#1, AIS#2, CIH#1, CIH#2) project exactly onto the region (303 bp blocks), so no block can contain a 1 kb flank: the region is shorter than its two flanks. Extending 1 kb on each side (chrII:346893-349196, 2,303 bp, +2,000 bp) passes all 6.
+- chrIX:9787-100178 (90,391 bp, label p50): the right flank passes in 6 of 6 haplotypes, the left fails in all 6. The panel assemblies align to S288C only from chrIX:13139 (ABA#0), 24266 (AIC#0, AIS#1), 26462 (AIS#2), 29631 (CIH#1) and 39744 (CIH#2, a contig that starts there). The first 13 to 40 kb of S288C chrIX (subtelomere) have no alignment. Moving the left edge inward: +1 kb and +2 kb pass 0 haplotypes, +5 kb and +10 kb pass 1 (ABA#0), +20 kb passes 5, +30 kb (chrIX:39787-100178, 60,391 bp, -30,000 bp) passes all 6.
+
+We ran COSIGT (`07-cosigt-regions.sh`, own clone and output directory, 157 of 157 steps, 1 min 59 s) and impg old and new (`06-regions.sh`, `-r` per region) on `adjusted.bed` for all 9 samples, and scored all three with genotype_score.py (`08-score-adjusted.sh`, `results/adjusted.*`).
+
+| Tool | both_correct | one_correct | none_correct | no call |
+|---|---|---|---|---|
+| COSIGT | 17 of 18 | 1 (sim.2 p50_adj) | 0 | 0 |
+| impg old | 16 of 18 | 2 (sim.2 p50_adj, sim.5 p2_part3_adj) | 0 | 0 |
+| impg new | 16 of 18 | 2 (same windows) | 0 | 0 |
+
+impg old and new give the same calls on both adjusted regions in all 9 samples. On sim.5 p2_part3_adj (2,303 bp), impg calls CIH#1/AIC#0 and COSIGT calls AIC#0/AIC#0. On sim.2 p50_adj, impg and COSIGT both call AIS#1 plus CIH#1 and are one_correct.

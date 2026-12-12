@@ -1,0 +1,8 @@
+sample	class	segments	bp	causes
+sim.30	new_error	6	299632	new wrong phase is a different haplotype: 7; candidate set changed: 6; new call uses a candidate absent with the old settings (lower span): 2; new call has a paralog: 1; new wrong phase is a near-tie: 1
+sim.30	fixed	6	247098	candidate set changed: 6; old wrong phase is a different haplotype: 5; new call uses a candidate absent with the old settings (lower span): 3; old wrong phase is a near-tie: 3; old call used a candidate removed by the new settings (anchor ratio or span): 1; old call had a paralog: 1
+sim.30	different_but_equal	13	621442	candidate set changed: 13; new wrong phase is a different haplotype: 7; new call uses a candidate absent with the old settings (lower span): 4; new call has a paralog: 1; old call had a paralog: 1; new wrong phase is a near-tie: 1
+sim.30	unchanged	249	9407391	
+sim.30	unscored	10	213261	
+sim.30	only_old	-	0	
+sim.30	only_new	-	49049	

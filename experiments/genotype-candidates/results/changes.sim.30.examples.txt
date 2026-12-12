@@ -1,0 +1,18 @@
+## sim.30 new_error
+S288C#0#chrIX:9787-100178 (90391 bp)
+  old S288C#0#chrIX:9787-100178 both_correct AIS#2/AIC#0: AIS#2#chrIX:925-73780 ok gap 0.00000 anchors 1864 span 0.805 | AIC#0#chrIX:13536-88678 ok gap 0.00000 anchors 1860 span 0.836
+  new S288C#0#chrIX:9787-100178 one_correct AIS#2/CIH#1: AIS#2#chrIX:925-73780 ok gap 0.00000 anchors 1864 span 0.805 | CIH#1#chrIX:18210-88649 wrong gap 0.00707 anchors 1829 span 0.780 [absent from the other setting] ; new wrong phase CIH#1 gap to the missed true haplotype 0.00707 (wrong) ; candidates added by the new settings: CIH#1#chrIX:18210-88649 1829/0.780, CIH#2#chrIX_3:30-60417 1630/0.668 (2) ; removed: none (0)
+  cause: new call uses a candidate absent with the old settings (lower span), new wrong phase is a different haplotype, candidate set changed
+
+## sim.30 fixed
+S288C#0#chrIV:1220453-1300138 (79685 bp)
+  old S288C#0#chrIV:1220453-1300138 one_correct ABA#0/S288C#0: ABA#0#chrIV:1204522-1284259 wrong gap 0.00183 anchors 2244 span 1.000 | S288C#0#chrIV:1220453-1300200 ok gap 0.00000 anchors 3007 span 1.000
+  new S288C#0#chrIV:1220453-1300138 both_correct S288C#0/CIH#1: S288C#0#chrIV:1220453-1300200 ok gap 0.00000 anchors 3007 span 1.000 | CIH#1#chrIV_4:189089-268838 ok gap 0.00044 anchors 2728 span 1.000 ; old wrong phase ABA#0 gap to the missed true haplotype 0.00451 (wrong) ; candidates added by the new settings: CIH#2#chrIV_5:27-51097 1713/0.640, CIH#2#chrIV_4:25598-53694 999/0.353 (2) ; removed: none (0)
+  cause: old wrong phase is a different haplotype, candidate set changed
+
+## sim.30 different_but_equal
+S288C#0#chrVII:600172-700143 (99971 bp)
+  old S288C#0#chrVII:600172-700143 both_correct ABA#0/S288C#0: ABA#0#chrVII:589068-689039 ok gap 0.00048 anchors 2850 span 1.000 | S288C#0#chrVII:600222-700197 ok gap 0.00000 anchors 3911 span 1.000
+  new S288C#0#chrVII:600172-700143 both_correct CIH#1/S288C#0: CIH#1#chrVII_6:22844-96040 ok gap 0.00000 anchors 2259 span 0.733 [absent from the other setting] | S288C#0#chrVII:600222-700197 ok gap 0.00000 anchors 3911 span 1.000 ; candidates added by the new settings: CIH#1#chrVII_6:22844-96040 2259/0.733 (1) ; removed: AIS#2#chrVII:604424-695824 15/0.948 (1)
+  cause: new call uses a candidate absent with the old settings (lower span), candidate set changed
+

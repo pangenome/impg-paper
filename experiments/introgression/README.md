@@ -621,3 +621,13 @@ Ladder results (run 2026-12-12 09:19 to 09:22 MST, after the plan was committed 
 - Rule (c) on AIS has 168,500 false interior bp (default) against 990,623 for rule (a): one label per window removes the double calls.
 - What each part of rule (b) does, relative to rule (c), default: every part keeps 173 of 173 and 3 of 3. Minimum Jaccard or identity 0.98 lowers false bp most (confirmed interior 495,004 to 382,427 and 395,045) but lowers recall (0.9721 to 0.9094 and 0.9352) and loses 300-set intervals (298 to 289 and 292). Margin 0.05 lowers confirmed interior false bp to 336,012, recall 0.9454, 292 of 300. Bridge 10 kb raises recall to 0.9854 and raises false bp (505,904 / 568,615). Minimum length 250 lowers confirmed interior false bp to 376,392 at recall 0.9711, 290 of 300. Rule (b) with all its parts has the fewest false bp (268,549 / 298,616 confirmed) and the lowest 300-set count (286 and 279).
 - Smallest rule that finds 173 of 173 and 3 of 3: rule (c), with no parts.
+
+### yeast12 PAFs on the AIS part of truth A (request of the sweepga chain-filter agent, 2026-12-12 09:53 MST)
+
+`66-ais-paf.sh PAF LABEL`: impg index and untangle -w 100 -n 0 (impg d98a430) of AIS#1 and AIS#2 on one yeast12 PAF, rule (c), `58-ais-score.py`. The AIS contigs of y12.fa are sequence-identical to those of the ais panel. Rule (c) on yeast12 also excludes AIC#0, which `clades.tsv` puts in the AIS clade. The 173 Alpechin intervals cannot be scored (no Alpechin haplotype in yeast12). Scores in `results/y12paf/`.
+
+| PAF | records | found | bp recall | false interior bp | false end bp |
+|---|---|---|---|---|---|
+| today, impg default 1:1 (`hapseeds/chain11/today.paf`) | 110,904 | 3 of 3 | 0.9631 | 97,562 | 27,276 |
+| 1:1 on chains (`hapseeds/chain11/chain.paf`) | 114,768 | 3 of 3 | 0.9711 | 126,262 | 65,026 |
+| many:many with haplotype seeds (`hapseeds/mal1/mm/alignments.paf`) | 132,559 | 3 of 3 | 0.9751 | 190,562 | 73,054 |

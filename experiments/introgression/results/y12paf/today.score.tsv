@@ -1,0 +1,5 @@
+label	region	region_bp	found	sk_bp_inside	recall	false_interior_bp	false_end30kb_bp
+today	AIS#2#chrVI:0-285396	285396	yes	274700	0.9625		
+today	AIS#1#chrIV:0-44245	44245	yes	43645	0.9864		
+today	AIS#2#chrVII:40965-1118811	1077846	yes	1037235	0.9623		
+today	all	1407487	3 of 3	1355580	0.9631	97562	27276

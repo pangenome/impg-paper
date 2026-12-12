@@ -1,0 +1,76 @@
+++ dirname scripts/66-ais-paf.sh
++ source scripts/07-ctl-config.sh
++++ hostname -s
+++ '[' lambda01 = lambda01 ']'
+++ ROOT=/mnt/nvme3n1/guarracino/impg-paper/yeast235
+++ W=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl
+++ S=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts
+++ IMPG=/mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg
+++ FA_ALL=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.fa
+++ SP_ALL=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.species.tsv
+++ GFF=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ref/sgd/saccharomyces_cerevisiae.gff.gz
+++ Y12=/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/fig5
+++ Y12FA=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/yeast12.fa
+++ TOOLS=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin
+++ export PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ T=32
+++ PY=/usr/bin/python3
+++ ALPECHIN='AHL#0 AIE#0 AVB#0 CPG_1a#0'
+++ export TZ=MST7
+++ TZ=MST7
+++ export TMPDIR=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
+++ TMPDIR=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
+++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
++ PAF=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/mal1/mm/alignments.paf
++ lab=mm
++ P=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/y12
++ A=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais
++ D=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm
++ O=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/untangle
++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/untangle
+++ wc -l
++ log 'start: mm, PAF /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/mal1/mm/alignments.paf, 132559 records'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:53:12 MST] start: mm, PAF /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/mal1/mm/alignments.paf, 132559 records'
+[2026-12-12 09:53:12 MST] start: mm, PAF /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/mal1/mm/alignments.paf, 132559 records
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg index -a /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/mal1/mm/alignments.paf -i /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/y12.impg -t 32
++ cut -f1,6 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/mal1/mm/alignments.paf
++ tr '\t' '\n'
++ sort -u
++ for h in AIS#1 AIS#2
++ n=AIS-1
++ grep '^AIS#1#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/indexed.txt
++ grep -v '^AIS#1#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/indexed.txt
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg untangle -a /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/mal1/mm/alignments.paf -i /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/y12.impg --sequence-files /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/y12/y12.fa -Q /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/untangle/AIS-1.q.txt -R /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/untangle/AIS-1.r.txt -w 100 -n 0 -t 32
+++ wc -l
+++ wc -l
+++ grep -vc '^#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/untangle/AIS-1.bedpe
++ log 'mm AIS#1: 16 query contigs, 287 targets, 1303674 BEDPE rows'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:53:25 MST] mm AIS#1: 16 query contigs, 287 targets, 1303674 BEDPE rows'
+[2026-12-12 09:53:25 MST] mm AIS#1: 16 query contigs, 287 targets, 1303674 BEDPE rows
++ for h in AIS#1 AIS#2
++ n=AIS-2
++ grep '^AIS#2#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/indexed.txt
++ grep -v '^AIS#2#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/indexed.txt
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg untangle -a /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/mal1/mm/alignments.paf -i /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/y12.impg --sequence-files /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/y12/y12.fa -Q /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/untangle/AIS-2.q.txt -R /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/untangle/AIS-2.r.txt -w 100 -n 0 -t 32
+++ wc -l
+++ wc -l
+++ grep -vc '^#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/untangle/AIS-2.bedpe
++ log 'mm AIS#2: 16 query contigs, 287 targets, 1247366 BEDPE rows'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:53:35 MST] mm AIS#2: 16 query contigs, 287 targets, 1247366 BEDPE rows'
+[2026-12-12 09:53:35 MST] mm AIS#2: 16 query contigs, 287 targets, 1247366 BEDPE rows
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/17-opt-grid.py --panel ais --untangle /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/untangle --untangle-name mm --species /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/y12/y12.species.tsv --fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/y12/y12.fa.fai --clades /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/clades.tsv --projection /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/recall.projection.tsv --ais /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_truth.tsv --endcalls /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/endcalls.tsv --queries AIS#1,AIS#2 --minlens 0 --margins 0.0 --out /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/grid.tsv --dump clade,jaccard,best,none,0.0,0,0
++ grep 'excluded in mode clade' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/dump.log
+[2026-12-12 09:53:46 MST] AIS#1: clade 02. Wine European 2, excluded in mode clade: AIC#0 AIS#2
+[2026-12-12 09:53:52 MST] AIS#2: clade 02. Wine European 2, excluded in mode clade: AIC#0 AIS#1
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/58-ais-score.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_truth.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_zones.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/y12/y12.fa.fai mm /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/rulec.kept.tsv
++ cat /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/y12paf/mm/score.log
+[2026-12-12 09:53:53 MST] mm: 788 kept segments on AIS#1 and AIS#2, {'Sk': 1591736, 'Sp': 51180}
+[2026-12-12 09:53:53 MST] mm: 3 of 3 regions found, recall 0.9751, false 190562 interior, 73054 end
++ log end
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:53:53 MST] end'
+[2026-12-12 09:53:53 MST] end

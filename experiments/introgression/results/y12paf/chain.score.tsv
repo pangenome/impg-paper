@@ -1,0 +1,5 @@
+label	region	region_bp	found	sk_bp_inside	recall	false_interior_bp	false_end30kb_bp
+chain	AIS#2#chrVI:0-285396	285396	yes	276000	0.9671		
+chain	AIS#1#chrIV:0-44245	44245	yes	43845	0.9910		
+chain	AIS#2#chrVII:40965-1118811	1077846	yes	1046935	0.9713		
+chain	all	1407487	3 of 3	1366780	0.9711	126262	65026

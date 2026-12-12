@@ -644,3 +644,13 @@ Ladder results (run 2026-12-12 09:19 to 09:22 MST, after the plan was committed 
 
 - On the 173, today and chain have the same S. paradoxus bp inside the intervals (1,643,961 bp; many:many 1,646,461), while chain adds 134,553 bp of S. paradoxus calls elsewhere (2,726,681 against 2,592,128 bp).
 - AIS false bp, yeast12 against the ais panel (default, rule (c)): 97,562 / 27,276 against 168,500 / 40,298. The difference is in S. paradoxus calls, 44,738 bp on yeast12 against 134,398 bp on the ais panel (S. kudriavzevii false calls 80,100 against 74,400 bp). The ais panel has 11 S. paradoxus haplotypes, yeast12 has 2; the largest block is 56,000 bp of S. paradoxus calls on AIS#1 chrXII in the ais panel. We did not separate the panel from the alignment run.
+
+Two more filters (`68-filters-ban.sh`, 2026-12-12 10:07 to 10:15 MST, same unfiltered alignments, `--num-mappings 1:1 -t 16`): ban (sweepga e8d374c, today's 1:1, chained neighbours may overlap by at most 40 bp) and chainban (sweepga 76cf892, 1:1 on chains with the same ban). Rule (c). ASP3: call bp on AIS#1 chrXII:441,364-723,067 (all false; S. paradoxus / S. kudriavzevii).
+
+| filter | records ctl / ais | 173: found, recall, false interior / end bp | AIS: found, recall, false interior / end bp | ASP3 call bp (Sp / Sk) |
+|---|---|---|---|---|
+| today 1:1 | 300,573 / 352,611 | 173, 0.9721, 495,004 / 471,415 | 3, 0.9628, 168,500 / 40,298 | 54,600 (49,300 / 5,300) |
+| ban | 296,417 / 347,994 | 173, 0.9721, 503,004 / 454,515 | 3, 0.9628, 169,100 / 43,598 | 54,600 (49,300 / 5,300) |
+| 1:1 on chains | 311,149 / 365,075 | 173, 0.9721, 539,251 / 556,969 | 3, 0.9714, 241,000 / 67,500 | 74,000 (66,200 / 7,800) |
+| chainban | 301,603 / 354,315 | 173, 0.9721, 518,551 / 596,267 | 3, 0.9641, 199,900 / 82,750 | 72,300 (66,000 / 6,300) |
+| many:many | 369,821 / 435,243 | 173, 0.9736, 508,504 / 713,113 | 3, 0.9748, 208,200 / 77,097 | 60,300 (1,500 / 58,800) |

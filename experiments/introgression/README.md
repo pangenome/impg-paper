@@ -402,7 +402,18 @@ hs11 against hs:
 - Strict runs, -w 100: 298 of 298 for both, false end bp 558,242 against 1,076,676, false interior bp 641,045 against 728,248.
 - So the 1:1 filter removes 518,434 false end bp against the strict truth and loses no strict run. The runs it loses are the ones without strict support.
 
-wfmash70 (`--aligner wfmash --map-pct-identity 70`) and wfmash70_11: running on lambda01, results to come.
+wfmash70 (`--aligner wfmash --map-pct-identity 70`) and wfmash70_11 (plus `--num-mappings 1:1`), finished 2026-12-12, with the hs11 -w 100 call rule (clade identity k5 identity:0.9 0.2 5 kb 0) at -w 100 (`45-default-check.sh`, `results/runs/final/`):
+
+| alignment | align time | RSS | PAF records | strict: runs found | bp recall | false int bp | false end bp | D'Angiolo markers: runs found | bp recall | false int bp | false end bp |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| hs11 | 5 min 39.66 s | 6.44 GB | 324,834 | 298 of 298 | 0.9974 | 641,045 | 558,242 | 371 of 457 | 0.9544 | 526,260 | 422,782 |
+| wfmash70 | 4 h 47 min 29 s | 18.66 GB | 12,905 | 298 of 298 | 0.9967 | 628,902 | 796,922 | 395 of 457 | 0.9736 | 514,617 | 619,477 |
+| wfmash70_11 | 3 h 51 min 29 s | 18.99 GB | 12,047 | 298 of 298 | 0.9967 | 652,714 | 778,752 | 390 of 457 | 0.9690 | 538,429 | 611,246 |
+
+- Against the strict runs all three find 298 of 298. wfmash70 and wfmash70_11 call 238,680 and 220,510 bp more within 30 kb of a contig end than hs11, and take 51 and 41 times as long to align.
+- Against the D'Angiolo-marker runs wfmash70 finds 28 runs that hs11 misses and misses 4 that hs11 finds (`wfmash70_w100.pertruth.diff.tsv`). None of the 28 has strict support; by identity 18 are closer to S. cerevisiae, 9 tie, 1 closer to S. paradoxus. wfmash70_11: 26 and 7, of the 26 17 closer to S. cerevisiae, 8 tie, 1 closer to S. paradoxus.
+- So wfmash does not find any strict run that hs11 misses, and hs11 stays the paper setting against these two.
+- The first wfmash70 run (2026-12-11 15:31 MST) died at the end because 25-detect-align.sh was replaced on lambda01 while it ran. The numbers above come from the clean re-run (`41-variant-runs.sh wfmash70`, finished 2026-12-12 02:52 MST); `47-chain-wfmash.sh` then started wfmash70_11 only after checking that wfmash70 ended.
 
 ### Paper choices (user, 2026-12-11)
 

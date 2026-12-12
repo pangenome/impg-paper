@@ -45,3 +45,15 @@ Rule 2, one copy per haplotype (orthology). In one haplotype (PanSN `sample#hapl
 Expected losses, to measure and report: Rule 2 removes true extra copies in one haplotype (tandem and segmental duplications, CNV alleles), and Rule 1 splits homologs that carry net indels larger than G.
 
 References not built by SYNG, all scored with both numbers: the FastGA PAF on the 20 regions (intervals, bp, bp overlap), untangle on the ctl panel against the published D'Angiolo intervals (`introgression-ctl/opt/published/intervals_hom.tsv`, scorer `33-runscore.py`, call rule (a) of `49-rule-a.py` and the hs11 rule), genotype refine on the gene regions (SYNG against PAF), and the costs (similarity ASP3 memory, LEU2 time, depth and `-w auto` on chrIII).
+
+## Rule 2 failed on the holdout, Rule 2s (synteny) replaces it, fixed before scoring (2026-12-12)
+
+Rule 2 (best exact-match support per haplotype) removed 93-95% of the SYNG-only paralogs, but on the 111 complex gene regions it created 68 intervals that FastGA aligns and SYNG no longer reports (343,004 bp). Example: at BCL1 it replaced the syntenic chrXIV copy by a Ty copy on another chromosome in 5 haplotypes, because a query that contains a repeat shares more exact matches with a repeat copy elsewhere than with its own flanks. The user decided to ship Rule 1 alone (impg PR #425) and to replace Rule 2 with a synteny rule.
+
+Rule 2s, synteny. A copy is orthologous when it lies on the target sequence and diagonal that carry the query's flanking anchors. For each haplotype other than the query's own:
+1. The syntenic sequence is the target sequence and strand whose chains reach furthest toward both ends of the query: the widest query extent, from the smallest to the largest query position of an anchor on it (ties: more exact-match bp).
+2. Its flanking chains are the chain that holds its smallest query anchor and the chain that holds its largest. A chain on that sequence and strand is syntenic when its diagonal lies within G (Rule 1's band, the chain gap) of a flanking chain's diagonal. Tandem copies on the same sequence off those diagonals are not syntenic.
+3. Every syntenic chain is kept. The other chains have no syntenic support: a chain whose query span is covered by syntenic chains (more than 0.95 of it, the overlap threshold of Rule 2) is dropped, and the rest compete among themselves with Rule 2's query-axis plane sweep (one copy per query position, scored by exact-match bp). So a paralog is kept only where the syntenic copy is missing, one per query position.
+In the query's own haplotype the copy in place is the query itself, not a homolog, so that haplotype has no ortholog to prefer and its other copies are all kept.
+
+Pass criterion (user, 2026-12-12): against both alignments (FastGA 1:1 and wfmash), Rule 1 + Rule 2s must add no PAF-only interval relative to Rule 1 alone, on the complex and all gene regions (holdout), and it should reduce SYNG-only intervals.

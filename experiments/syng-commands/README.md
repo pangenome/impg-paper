@@ -112,3 +112,14 @@ Number moved: wall time of `untangle -w auto -m 1k -n 5` of S288C#0#chrIII on th
 | 17 chromosomes (holdout) | 1:32.04, 6.93 GB | 0:53.53, 3.37 GB | 41.85 s / 3.80 s | 11,773,636 of 12,242,942 bp (0.9617) | 0.5588 / 0.5585 |
 
 On the holdout, 809 of the 983 new cut points lie within 100 bp of a cut point before (647 at the same position). The remaining time is step 1/2 (12-15 s), whose one-hop queries of whole target sequences return 26,784 records of which 26,334 go to non-query sequences.
+
+### #429 on the published truth (`21-auto-truth.sh`, untangle -w auto -m 1k -n 0, same rules as `16-untangle-published.sh` and the introgression AIS scoring)
+
+| build | D'Angiolo rule (a): found, recall, false interior + end bp | D'Angiolo hs11 rule | AIS rule (a), donors Sp,Sk |
+|---|---|---|---|
+| main (realigned placement) | 181/300, 0.6965, 356,045 + 389,538 | 190/300, 0.7955, 549,123 + 414,847 | 3 of 3, 0.9978, 433,025 + 67,561 |
+| #429 (anchor placement) | 181/300, 0.6973, 354,098 + 386,046 | 191/300, 0.8025, 571,817 + 408,896 | 3 of 3, 0.9978, 413,696 + 56,522 |
+
+With -w auto both builds find far fewer published intervals than -w 100 (288/300 rule (a) and 293/300 hs11 rule with Rule 1, `16-untangle-published.sh`).
+
+Placement of the projected target cuts, anchor CIGAR against realigned CIGAR, logged by the unpushed diagnostic branch diag/placement (`tables/auto-truth/placement.*.tsv`, columns query, target, target cut, anchor position, realigned position, reverse): chrIII 305 cuts, 160 differ, 54 by more than 100 bp, 14 by more than 1 kb; chrV 219 cuts, 119 differ, 47 by more than 100 bp, 3 by more than 1 kb. Both CIGARs come from the same records (484 on chrIII, 389 on chrV). The largest differences sit in long anchor-free gaps: AIS#2#chrVII:28,535 lands at chrIII 165,397 with the anchors and 194,441 realigned (29,044 bp apart).

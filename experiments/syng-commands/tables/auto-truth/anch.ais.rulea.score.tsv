@@ -1,0 +1,5 @@
+label	region	region_bp	found	sk_bp_inside	recall	false_interior_bp	false_end30kb_bp
+rulea_anch	AIS#2#chrVI:0-285396	285396	yes	285396	1.0000		
+rulea_anch	AIS#1#chrIV:0-44245	44245	yes	42402	0.9583		
+rulea_anch	AIS#2#chrVII:40965-1118811	1077846	yes	1076651	0.9989		
+rulea_anch	all	1407487	3 of 3	1404449	0.9978	413696	56522

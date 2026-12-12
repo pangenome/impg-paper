@@ -22,7 +22,20 @@ Baseline: impg main e1aad21. Inputs: yeast12 FastGA alignment as PAF and TPA, th
 | `09-ragc-fixture.sh`, `ragc_fixture.py` | The 4,955-byte agc 2.1 archive of two samples used by the ragc test |
 | `10-ragc-ci.sh` | The ragc CI Test Suite job (test, fmt, clippy) on lambda01 |
 
-Outputs: `results/before/` (impg main e1aad21, ragc ebfa5eb), `results/after/` (the fix branches), `results/main-final/` (impg main after the merges).
+Outputs: `results/before/` (impg main e1aad21, ragc ebfa5eb), `results/after/` (the fix branches), `results/main-final/` (impg main 3f941f2, after the merges of #420, #421, #422, by `12-main-final.sh`), `results/main-final/b.pr423-22059f6.tsv` (defect (b) with #423 rebased on 3f941f2).
+
+## Pull requests
+
+| defect | PR | state on 2026-12-12 | merge commit |
+|---|---|---|---|
+| (a) | https://github.com/pangenome/impg/pull/420 | merged 09:41 MST | 9a2a258074d68b25156fd9196da9362b4fd36ad3 |
+| (b) ragc | https://github.com/AndreaGuarracino/ragc/pull/1 | open, the fork runs no GitHub Actions | |
+| (b) impg | https://github.com/pangenome/impg/pull/423 | open, pins ragc 6917399, waits for ragc#1 | |
+| (c) | https://github.com/pangenome/impg/pull/421 | merged 08:53 MST | c3dc12126c78d87d7e6afa9d4b6d71d4c9d348f6 |
+| (d) | https://github.com/pangenome/impg/pull/422 | merged 09:59 MST | 3f941f26275b5d176929c680d30d17f5acf66b5d |
+
+On main 3f941f2: (a) exits 1 with the error above, (c) gives S288C#0 + ABA#0 at 0.828083401 in all three runs, (d) differs from gafpack on 0 of 349,800 nonzero nodes, and (b) still fails (`collection-samples stream not found`) until #423 merges.
+With #423 rebased on 3f941f2 (22059f6), FASTA, ragc archive and agc 2.1 archive give the same GFA, md5 7d93e5d5, the md5 of main's FASTA run (main changed the GFA since e1aad21, whose md5 was cf6cfea2).
 
 ## (a) TPA query with a subset FASTA
 

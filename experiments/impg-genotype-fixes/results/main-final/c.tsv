@@ -1,0 +1,4 @@
+run	exit	last_stderr_line
+name	0	[2026-12-12T17:02:50Z INFO  impg::commands::genotype] Loaded graph gfa-fnv1a64:ba5a5ba9aad526ac with 2021 segment(s), 8 path(s), feature_id_mode=segment-name
+name_interval	0	[2026-12-12T17:02:50Z INFO  impg::commands::genotype] Target interval S288C#0#chrIV:647145-662145:0-15000 sets the region label and the span-fraction denominator; every candidate is scored on its whole path, because offsets on the target path are not homologous offsets on the other paths
+none	0	[2026-12-12T17:02:50Z INFO  impg::commands::genotype] Loaded graph gfa-fnv1a64:ba5a5ba9aad526ac with 2021 segment(s), 8 path(s), feature_id_mode=segment-name

@@ -1,0 +1,4 @@
+run	exit	wall_s	max_rss_kib	gfa_md5	last_stderr_line
+fasta	0	2.84	147456	7d93e5d53a252700adcf8f8d606e6b3a	[2026-12-12T17:07:32Z INFO  impg] Query complete: S288C#0#chrII:545000-555000 (S288C#0#chrII:545000-555000) in 2.826s
+ragc_v3	0	2.25	147456	7d93e5d53a252700adcf8f8d606e6b3a	[2026-12-12T17:07:34Z INFO  impg] Query complete: S288C#0#chrII:545000-555000 (S288C#0#chrII:545000-555000) in 2.236s
+agc21_v2	0	2.50	139264	7d93e5d53a252700adcf8f8d606e6b3a	[2026-12-12T17:07:37Z INFO  impg] Query complete: S288C#0#chrII:545000-555000 (S288C#0#chrII:545000-555000) in 2.480s

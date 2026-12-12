@@ -1,0 +1,4 @@
+run	exit	wall_s	max_rss_kib	gfa_md5	last_stderr_line
+fasta	0	2.70	149504	7d93e5d53a252700adcf8f8d606e6b3a	[2026-12-12T17:02:47Z INFO  impg] Query complete: S288C#0#chrII:545000-555000 (S288C#0#chrII:545000-555000) in 2.687s
+ragc_v3	0	2.79	141312	7d93e5d53a252700adcf8f8d606e6b3a	[2026-12-12T17:02:50Z INFO  impg] Query complete: S288C#0#chrII:545000-555000 (S288C#0#chrII:545000-555000) in 2.765s
+agc21_v2	1	0.01	16412	NA	[2026-12-12T17:02:50Z ERROR impg] Failed to build sequence index: Failed to open AGC file: /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/impg-genotype-fixes/agc/yeast12-cer.agc21.agc: collection-samples stream not found in archive

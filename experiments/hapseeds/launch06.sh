@@ -12,7 +12,7 @@ if [ "${RESUME:-0}" = 0 ]; then
   bash $W/scripts/12-rerun-yeast12.sh $SHA build 06 > $W/logs/06-a.log 2>&1 && rc=0 || rc=$?; echo $rc > $W/logs/06-a.exit
 fi
 [ "${RESUME:-0}" = 1 ] || echo "MALLOC_ARENA_MAX=$MALLOC_ARENA_MAX" >> $R/analysis/yeast12nd/impg_commit.$S7.txt
-[ "$(cat $W/logs/06-a.exit)" = 0 ] || [ "$(grep -c "end 06-graph: 1 input sets failed: chrV.gfa2vcf" $W/logs/06-a.log)" = 1 ]
+[ "$(cat $W/logs/06-a.exit)" = 0 ] || [ "$(grep -c "^\[.*\] end 06-graph: 1 input sets failed: chrV.gfa2vcf$" $W/logs/06-a.log)" = 1 ]
 (bash $W/scripts/13-sharing.sh $SHA $W/rerun12-gs-src > $W/logs/06-sharing.log 2>&1 && rc=0 || rc=$?; echo $rc > $W/logs/06-sharing.exit) &
 M=$W/rerun12/md5-arena; rm -rf $M; mkdir -p $M
 ( source $R/ci-tmp/env.sh; unset MALLOC_ARENA_MAX; echo "[$(date -Is)] chrV impg graph, MALLOC_ARENA_MAX=${MALLOC_ARENA_MAX:-unset}"

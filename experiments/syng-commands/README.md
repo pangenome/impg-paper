@@ -67,3 +67,7 @@ Rule 2s above was never scored. The coordinator asked for one definition shared 
 - Own haplotype: the same 1:1 applies; the query's own copy in place always counts as a winning chain.
 Difference from SweepGA, by design: the unit is one query region (plus its 50 kb flanks), not the whole genome pair, because SYNG answers queries; a copy that wins only outside the extended region is not seen.
 Pass criterion unchanged: no PAF-only interval added against FastGA 1:1 and wfmash relative to Rule 1 alone, on the complex and all gene regions; fewer SYNG-only intervals.
+
+## Rule 2c(A): own haplotype exempt (user, 2026-12-12), fixed before scoring
+
+Rule 2c failed the holdout (complex: PAF-only 95 to 136 against FastGA 1:1; all: 604 to 679). 16 of the 41 new PAF-only intervals on complex were other copies in the query's own haplotype S288C#0, which FastGA 1:1 reports. The user chose (A): within the query's own haplotype all other copies are kept, because the copy in place is the query itself, not an ortholog to choose among copies; Rule 2c applies unchanged to every other haplotype. Measured on the same 20, 111 complex and 1,053 all regions against FastGA 1:1, wfmash, and the SweepGA chain 1:1 PAF (yeast12ch) when it exists. The 25 other new PAF-only intervals (subtelomeric families) are diagnosed, not tuned: syntenic chain span, whether the contig end cuts the 50 kb flank, and the paralog chain that won.

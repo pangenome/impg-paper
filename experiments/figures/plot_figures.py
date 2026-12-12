@@ -298,13 +298,32 @@ ax.legend(loc='upper left', bbox_to_anchor=(-0.6, -0.2), ncol=1, frameon=False, 
 regs = tsv('region/regions.tsv')
 nfail = sum(r['vcf_snv'] == 'NA' for r in regs)
 lc = tsv(f'graph/{GRAPH_INPUT}/laced.check.tsv')[0]
-sde = gsc[0, 2].subgridspec(2, 1, hspace=0.45)
+sde = gsc[0, 2].subgridspec(2, 1, hspace=1.45)
 log(f"Fig. 3d: laced graph ({GRAPH_INPUT}) {lc['paths_equal']} of {lc['paths']} paths spell their sequence")
-ax = fig.add_subplot(sde[0, 0]); letter(ax, 'd', x=-0.03)
-placeholder(ax, 'laced graph vs PGGB', 'Not computed: impg gfa2vcf exits 1 on the chrV graph ("mixed variant types at one site").')
-ax = fig.add_subplot(sde[1, 0]); letter(ax, 'e', x=-0.03)
-placeholder(ax, 'variants of one region', f"Not computed: impg gfa2vcf exits 1 on {nfail} of {len(regs)} region graphs, "
-            f"{' and '.join(n for n in REGIONS if regrows[n]['vcf_snv'] == 'NA')} included.")
+if nfail: sys.exit(f'Fig. 3e: impg gfa2vcf has no VCF for {nfail} of {len(regs)} region graphs')
+VT = [('snv', 'SNV'), ('indel', 'indel'), ('other', 'other')]
+ax = fig.add_subplot(sde[0, 0]); letter(ax, 'd', x=-0.03, y=1.5)  # Fig. 3d: impg graph vs PGGB, VCF records on REF_HAP chrV by type
+vc = {r['type']: r for r in tsv(f'graph/{GRAPH_CHROM}/vcf_compare.tsv')}
+for i, (t, lab) in enumerate(VT):
+    a, sh, b = (int(vc[t][k]) for k in ('only_a', 'shared', 'only_b'))
+    for x0, w, c in ((0, a, SERIES[0]), (a, sh, GREY), (a + sh, b, SERIES[1])): ax.barh(i, w / 1e3, left=x0 / 1e3, height=0.6, color=c, linewidth=0)
+    log(f"Fig. 3d {GRAPH_CHROM} {t}: impg {vc[t]['a_records']} PGGB {vc[t]['b_records']} shared {sh} only impg {a} only PGGB {b}")
+ax.set_yticks(range(len(VT))); ax.set_yticklabels([l for _, l in VT]); ax.set_ylim(len(VT) - 0.5, -0.5)
+ax.set_xlabel(f'{GRAPH_CHROM} VCF records (thousands)', labelpad=1)
+ax.set_title('impg graph vs PGGB', loc='left', pad=11)
+log(f"Fig. 3d {GRAPH_CHROM} all: impg {vc['all']['a_records']} PGGB {vc['all']['b_records']} shared {vc['all']['shared']}")
+ax.legend(handles=[Patch(color=SERIES[0], label='impg only'), Patch(color=GREY, label='shared'), Patch(color=SERIES[1], label='PGGB only')],
+          loc='lower left', bbox_to_anchor=(0, 1.0), ncol=3, frameon=False, fontsize=5.5, handlelength=0.8, columnspacing=0.8, handletextpad=0.3, borderaxespad=0.1)
+ax = fig.add_subplot(sde[1, 0]); letter(ax, 'e', x=-0.03, y=1.5)  # Fig. 3e: impg gfa2vcf records of each Fig. 2 region graph
+er = [r for r in regs if r['input'] == REGION_INPUT]
+for i, r in enumerate(er):
+    x0 = 0
+    for j, (t, _) in enumerate(VT): ax.barh(i, int(r[f'vcf_{t}']), left=x0, height=0.6, color=SERIES[[2, 3, 6][j]], linewidth=0); x0 += int(r[f'vcf_{t}'])
+    log(f"Fig. 3e {REGION_INPUT} {r['candidate']} ({int(r['region_bp']):,} bp): " + ', '.join(f"{t} {r[f'vcf_{t}']}" for t, _ in VT))
+ax.set_yticks(range(len(er))); ax.set_yticklabels([r['candidate'] for r in er]); ax.set_ylim(len(er) - 0.5, -0.5)
+ax.set_xlabel('VCF records', labelpad=1)
+ax.set_title('variants of each region', loc='left', pad=11)
+ax.legend(handles=[Patch(color=SERIES[[2, 3, 6][j]], label=l) for j, (_, l) in enumerate(VT)], loc='lower left', bbox_to_anchor=(0, 1.0), ncol=3, frameon=False, fontsize=5.5, handlelength=0.8, columnspacing=0.8, handletextpad=0.3, borderaxespad=0.1)
 fig.suptitle(f'Fig. 3  From one FASTA file to a pangenome graph ({NHAP} haplotypes, {SUB})', x=0.01, y=yf(0.05), va='top', ha='left', fontsize=7.5, weight='bold')
 save(fig, 'fig3-graph')
 overlay('fig3-graph', SCHEMA_PDF, SCHEMA_TOP + 0.04, H3)  # Fig. 3a, full width under the title

@@ -1,0 +1,10 @@
+sample	calls_before	calls_after	attempted_bp_before	attempted_bp_after	attempted_S288C_nuclear_bp_before	attempted_S288C_nuclear_bp_after	scored_bp_before	scored_bp_after	A_before	A_after	old_windows_A_before	old_windows_A_after	old_windows_status_changed	old_windows_lost	new_windows_called	new_windows_scored_bp	new_windows_A	new_windows_status
+sim.2	305	761	11009044	12544289	10710785	12157149	10576561	11825627	0.5531	0.5314	0.5531	0.5531	70	0	342	1249066	0.3476	both_correct=87;none_correct=118;one_correct=96;true_haplotype_absent=41
+sim.5	305	761	11009044	12544289	10710785	12157149	10576561	11828973	0.5248	0.5031	0.5248	0.5248	58	0	363	1252412	0.3201	both_correct=103;none_correct=117;one_correct=98;true_haplotype_absent=45
+sim.10	305	761	11009044	12544289	10710785	12157149	10576561	11829324	0.5900	0.5665	0.5900	0.5900	71	0	366	1252763	0.3679	both_correct=112;none_correct=114;one_correct=93;true_haplotype_absent=47
+sim.30	305	761	11009044	12544289	10710785	12157149	10622159	11875234	0.5550	0.5299	0.5550	0.5550	70	0	368	1253075	0.3174	both_correct=114;none_correct=108;one_correct=98;true_haplotype_absent=48
+sra.AIS	305	761	11009044	12544289	10710785	12157149	10630821	11879607	0.8173	0.7803	0.8173	0.8173	45	0	378	1248786	0.4651	both_correct=128;none_correct=74;one_correct=72;true_haplotype_absent=104
+pos.AIS.10	305	761	11009044	12544289	10710785	12157149	10630821	11832099	0.8987	0.8614	0.8987	0.8987	42	0	349	1201278	0.5311	both_correct=135;none_correct=67;one_correct=60;true_haplotype_absent=87
+pos.AIS.30	305	761	11009044	12544289	10710785	12157149	10630821	11832402	0.9045	0.8711	0.9045	0.9045	45	0	350	1201581	0.5752	both_correct=140;none_correct=64;one_correct=59;true_haplotype_absent=87
+pos.S288C.10	305	761	11009044	12544289	10710785	12157149	10710744	12155862	0.9979	0.9402	0.9979	0.9979	2	0	395	1445118	0.5127	both_correct=208;none_correct=88;one_correct=97;true_haplotype_absent=2
+pos.S288C.30	305	761	11009044	12544289	10710785	12157149	10710744	12155862	0.9979	0.9413	0.9979	0.9979	3	0	395	1445118	0.5221	both_correct=216;none_correct=84;one_correct=93;true_haplotype_absent=2

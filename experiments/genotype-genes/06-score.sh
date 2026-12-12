@@ -31,21 +31,27 @@ for s in $SAMPLES; do
   log "impg graph path $s: $(tail -1 "$O/mosaic/impg_graph.$s.log")"
   python3 -I "$S/graph_to_mosaic.py" "$W/graph/$SET" "$BED" "$s" cos_ln > "$O/mosaic/impg_graph_ln.$s.tsv" 2> "$O/mosaic/impg_graph_ln.$s.log"
   log "impg graph path, length-normalized $s: $(tail -1 "$O/mosaic/impg_graph_ln.$s.log")"
+  python3 -I "$S/graph_to_mosaic.py" "$W/graph/$SET" "$BED" "$s" cos_wq > "$O/mosaic/impg_graph_wq.$s.tsv" 2> "$O/mosaic/impg_graph_wq.$s.log"
+  log "impg graph path, impg 51866e0 weight-queries and target path $s: $(tail -1 "$O/mosaic/impg_graph_wq.$s.log")"
 done
+# mosaic of tool T for sample S
+mos() { case $1 in placeholder) echo "$O/mosaic/placeholder.tsv";; impg_new) echo "$W/impg/$SET.new.51866e0/$2.mosaic.tsv";; impg_new_0e25462) echo "$W/impg/$SET.new/$2.mosaic.tsv";;
+  impg_old) echo "$W/impg/$SET.old/$2.mosaic.tsv";; impg_graph|impg_graph_ln|impg_graph_wq|cosigt) echo "$O/mosaic/$1.$2.tsv";; esac; }
+IMPG_TOOLS="impg_new impg_new_0e25462 impg_old impg_graph impg_graph_ln impg_graph_wq"
 # placeholder: every region called S288C#0/S288C#0, scored only to learn which regions are scorable (both true haplotypes
 # have a homologous interval), independently of any tool's call
 awk -F'\t' -v OFS='\t' '{w = "S288C#0#" $1; for (p = 0; p < 2; p++) print p, $1 "_" $2 "_" $3, w, $2, $3, w, $2, $3, "+"}' "$BED" > "$O/mosaic/placeholder.tsv"
-for t in placeholder impg_new impg_old impg_graph impg_graph_ln cosigt; do
+for t in placeholder $IMPG_TOOLS cosigt; do
   spec=""
   for s in $SAMPLES; do
-    case $t in placeholder) m=$O/mosaic/placeholder.tsv;; impg_new) m=$W/impg/$SET.new/$s.mosaic.tsv;; impg_old) m=$W/impg/$SET.old/$s.mosaic.tsv;; impg_graph) m=$O/mosaic/impg_graph.$s.tsv;; impg_graph_ln) m=$O/mosaic/impg_graph_ln.$s.tsv;; cosigt) m=$O/mosaic/cosigt.$s.tsv;; esac
+    m=$(mos $t $s)
     [ -s "$m" ] || { log "empty mosaic $m"; exit 1; }
     spec+="$s=$m=$(truth_of "$s") "
   done
   timed "$O/steps.tsv" "scoreA.$t" taskset -c "$CORES" python3 -I "$G/scripts/genotype_score.py" "$IMPG" "$Y/eval/aln/alignments.paf" "$Y/eval/eval.impg" "$Y/eval.fa" "$Y/panel.haplotypes.txt" "$O/A.$t" "$spec" > "$O/A.$t.log" 2>&1
 done
 # 3. agreement
-for t in impg_new impg_old impg_graph impg_graph_ln; do
+for t in $IMPG_TOOLS; do
   python3 -I "$G/scripts/agreement.py" "$t" "$O/A.$t/windows.tsv" cosigt "$O/A.cosigt/windows.tsv" "$O/agreement.$t.tsv" > "$O/agreement.$t.summary.tsv" 2> "$O/agreement.$t.log"
   log "agreement $t vs COSIGT: $(cat "$O/agreement.$t.log")"
 done
@@ -60,7 +66,7 @@ cut -f1-3 "$BED" | while IFS=$'\t' read -r c s e; do
 done
 log "flipped truth FASTAs: $(ls "$Q"/flipped/*.flipped.fasta | wc -l) of $(wc -l < "$BED") regions"
 spec=""
-for s in $SAMPLES; do spec+="cosigt=$s=cosigt:$M/geno/results impg_new=$s=$W/impg/$SET.new/$s.mosaic.tsv impg_old=$s=$W/impg/$SET.old/$s.mosaic.tsv impg_graph=$s=$O/mosaic/impg_graph.$s.tsv impg_graph_ln=$s=$O/mosaic/impg_graph_ln.$s.tsv "; done
+for s in $SAMPLES; do spec+="cosigt=$s=cosigt:$M/geno/results "; for t in $IMPG_TOOLS; do spec+="$t=$s=$(mos $t $s) "; done; done
 timed "$O/steps.tsv" B.prepare python3 -I "$G/scripts/cosigt_qv.py" prepare "$Q/flipped" "$M/geno/results" "$BED" "$PFA" "$Q" $spec 2> "$Q/prepare.log"
 grep -E "regions kept|distinct sequences" "$Q/prepare.log" | cut -c1-2000 >&2
 N=$(taskset -c "$CORES" nproc)

@@ -19,7 +19,9 @@ import collections, csv, os, statistics, sys
 
 W, SET, out = sys.argv[1:4]
 O = f'{W}/score/{SET}'
-TOOLS = ['impg_new', 'impg_old', 'impg_graph', 'impg_graph_ln', 'cosigt']
+# impg_new: genotype-infer with impg main 51866e0 defaults (#426 candidate rule); impg_new_0e25462 and impg_old: 0e25462;
+# impg_graph, impg_graph_ln: graph path with d98a430; impg_graph_wq: same graphs and GAFs, genotype steps with 51866e0
+TOOLS = ['impg_new', 'impg_new_0e25462', 'impg_old', 'impg_graph', 'impg_graph_ln', 'impg_graph_wq', 'cosigt']
 bed = [l.rstrip('\n').split('\t') for l in open(f'{W}/regions/{SET}.refined.bed')]
 key = lambda c, s, e: f'S288C#0#{c}:{s}-{e}'
 regions = {key(*r[:3]): r for r in bed}
@@ -64,7 +66,7 @@ with open(f'{out}.regions.tsv', 'w') as o:
 with open(f'{out}.agreement.tsv', 'w') as o:
     o.write('sample\timpg\tsubset\tregions\tboth\tonly_impg\tonly_cosigt\tneither\n')
     for s in samples:
-        for t in ('impg_new', 'impg_old', 'impg_graph', 'impg_graph_ln'):
+        for t in TOOLS[:-1]:
             for sub, keep in [('all_scorable', scorable[s] & set(regions)), ('cosigt_built', scorable[s] & built)] + [(n, scorable[s] & k) for n, k in EXTRA]:
                 c = collections.Counter()
                 for w in keep:

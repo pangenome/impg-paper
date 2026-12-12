@@ -26,6 +26,9 @@ COSIGT: master 4b345e6 with the kfilt patch of experiments/genotype-cosigt, same
 | `12-input-check.sh` | The region graph from PAF or TPA, FASTA or AGC (ragc), byte for byte |
 | `lists.py`, `lists/` | The three published gene sets and the subsets of the all-gene regions they select |
 | `06-score.sh`, `tables.py` | Score A (genotype_score.py), per-region agreement, score B (COSIGT-defined QV, cosigt_qv.py), report tables |
+| `19-graph-main.sh` | Third path, genotype steps only, with impg main 51866e0: project with `--weight-queries` and length-normalized coverage, genotype cos with `--target-path`, on the d98a430 graphs and GAFs |
+| `20-cosigt-case.sh`, `cosigt_case.py` | One COSIGT call rebuilt with COSIGT's own inputs and containers, keeping the files Snakemake deletes, and the vectors behind the cosine |
+| `cosigt_isolated.py` | Per COSIGT region graph and path, the fraction of the path's bp on nodes shared with another path |
 
 ## Refine on SYNG and on the PAF, impg e05ef8f (#412)
 
@@ -90,6 +93,8 @@ The complex set above (111 regions, 165 genes) was built by us: it is the tuning
 
 ## Results on the 1,053 all-gene regions (scored 2026-12-12, after the sets above were fixed)
 
+This section reports the first scoring, with impg 0e25462 for genotype-infer and d98a430 for the graph path; in the tables, `impg_new` of this section is now `impg_new_0e25462`. The next section has the rerun with impg main 51866e0.
+
 Tools: `impg_new` and `impg_old` are impg genotype-infer 0e25462 on the SYNG k=63 packs (new and old defaults); `impg_graph` and `impg_graph_ln` are the third path (impg d98a430: query -o gfa on the FastGA PAF, COSIGT's read recruitment, bwa-mem2 and gfainject, impg project, impg genotype cos on the whole region graph with raw or `--graph-contribution-model length-normalized` coverage); `cosigt` is COSIGT 4b345e6.
 Score A (genotype_score.py) counts a region `both_correct` when both called haplotypes are the true ones within tolerance; scorable regions exclude `true_haplotype_absent`.
 v1 is the both_correct bp fraction of the called scorable regions; v2 is the same over all scorable regions, with a no-call counted as wrong.
@@ -146,6 +151,45 @@ The first 4 genotyping shards ran about 12:10 h each at about 146 steps per hour
 
 Complex set (111 regions, built by us: tuning set of the rule agent only, not a main result), v2: sim.30 impg_new 0.276, impg_old 0.349, impg_graph 0.237, impg_graph_ln 0.304, cosigt 0.355; pos.AIS.30 0.586, 0.723, 0.364, 0.544, 0.630; pos.S288C.30 0.549, 0.971, 0.319, 0.605, 0.450 (`tables/complex.*.tsv`, per gene `tables/complex.genes.tsv`).
 
+## Rerun with impg main 51866e0 (2026-12-12)
+
+The coordinator asked on 2026-12-12 to rescore with impg main after #420, #421, #422, #423 and #426.
+`impg_new` is now genotype-infer with the defaults of main 51866e0 (#426 candidate rule; `impg/<set>.new.51866e0`), and `impg_graph_wq` is the third path with the same d98a430 region graphs and GAFs, and only `impg project --graph-contribution-model length-normalized --weight-queries` and `impg genotype cos --graph --graph-contribution-model length-normalized --target-path <S288C#0 P-line>` rerun with 51866e0 (`19-graph-main.sh`), the settings closest to COSIGT's `gafpack --len-scale --weight-queries`.
+`impg_old` (0e25462, old defaults) and the other columns are unchanged.
+
+Score A v2 on all 1,053 regions (both_correct / called scorable, then v2):
+
+| sample | impg_new 51866e0 | impg_new 0e25462 | impg_old | impg_graph_ln | impg_graph_wq 51866e0 | cosigt |
+|---|---|---|---|---|---|---|
+| sim.2 | 571/1025 0.555 | 551/1024 0.529 | 570/1016 0.555 | 602/1026 0.580 | 582/1026 0.562 | 614/1010 0.597 |
+| sim.5 | 601/1025 0.584 | 581/1024 0.558 | 599/1017 0.582 | 592/1026 0.571 | 604/1026 0.582 | 619/1010 0.600 |
+| sim.10 | 599/1025 0.581 | 579/1024 0.555 | 597/1017 0.580 | 611/1026 0.589 | 604/1026 0.583 | 623/1010 0.605 |
+| sim.30 | 610/1025 0.593 | 592/1024 0.568 | 613/1017 0.597 | 624/1026 0.602 | 631/1026 0.609 | 631/1010 0.612 |
+| sra.AIS | 750/958 0.782 | 723/958 0.745 | 731/954 0.762 | 670/958 0.693 | 715/958 0.739 | 714/949 0.740 |
+| pos.AIS.10 | 857/957 0.894 | 823/956 0.848 | 831/938 0.866 | 751/958 0.775 | 852/958 0.880 | 820/949 0.850 |
+| pos.AIS.30 | 865/957 0.902 | 834/956 0.859 | 839/939 0.874 | 757/958 0.781 | 869/958 0.899 | 821/949 0.851 |
+| pos.S288C.10 | 1049/1052 0.996 | 982/1053 0.917 | 1040/1053 0.988 | 757/1053 0.711 | 1041/1053 0.988 | 962/1031 0.903 |
+| pos.S288C.30 | 1049/1052 0.996 | 987/1053 0.922 | 1041/1053 0.989 | 769/1053 0.723 | 1046/1053 0.993 | 959/1031 0.899 |
+
+Score A v2 per published set, impg_new 51866e0 / impg_graph_wq 51866e0 / cosigt: ygob_v1 sim.30 0.616 / 0.625 / 0.638, pos.AIS.30 0.909 / 0.911 / 0.862, pos.S288C.30 0.999 / 0.994 / 0.920; peter2018 sim.30 0.567 / 0.571 / 0.575, pos.AIS.30 0.886 / 0.845 / 0.807, pos.S288C.30 0.994 / 0.992 / 0.867; yue2017 sim.30 0.131 / 0.071 / 0.083, pos.AIS.30 0.667 / 0.175 / 0.210, pos.S288C.30 0.980 / 1.000 / 0.580.
+On the 22 regions COSIGT cannot build, both_correct / scorable for impg_new 51866e0 and impg_graph_wq: sim.30 1/16 and 1/16, pos.AIS.30 5/9 and 2/9, pos.S288C.30 19/22 and 22/22.
+Score B (bp fraction with QVfrac >= 0.8, regions common to all tools), impg_new 51866e0 / impg_graph_wq / cosigt: sim.30 (967 regions) 0.927 / 0.918 / 0.939, pos.AIS.30 (838) 0.965 / 0.924 / 0.951, pos.S288C.30 (1,031) 0.999 / 0.988 / 0.913.
+Agreement of impg_graph_wq with COSIGT on sim.30 (both / impg only / COSIGT only / neither): 595 / 36 / 36 / 359, against 423 / 51 / 208 / 344 for the d98a430 raw graph path.
+Complex set (tuning set of the rule agent only), v2 impg_new 51866e0 / impg_graph_wq / cosigt: sim.30 0.400 / 0.317 / 0.355, pos.AIS.30 0.890 / 0.607 / 0.630, pos.S288C.30 0.993 / 0.975 / 0.450.
+Time, all 1,053 regions and 9 samples: genotype-infer 51866e0 171.5 s wall on 16 threads (cores 64-79), peak RSS 362,692 KiB (0e25462: 1,039.4 s on 8 threads); graph genotype steps 51866e0 796.8 s (project) + 218.9 s (cos) summed over single-thread steps, 46 s wall on 32 lanes, peak RSS 75,584 KiB.
+
+## COSIGT at YBL100W-C in pos.S288C.30 (investigated 2026-12-12, user approval)
+
+Problem: COSIGT scores the true genotype S288C#0/S288C#0 at cosine 0.0722 and calls ABA#0/AIS#1 at 0.8107 (complex region S288C#0#chrII:24141-39141, pos.S288C.30, reads simulated from S288C).
+We rebuilt the call with COSIGT's own inputs and containers (`20-cosigt-case.sh`; 3,060 reads in the region, 0 unmapped reads, 9,900 GAF records) and got the same call and cosine to 16 digits.
+Cause: PGGB built the S288C#0 path as one node of 15,000 bp that no other path visits, because wfmash (`-s 5000 -p 90`) wrote 0 alignment records involving S288C#0 (15 records among the other 6 contigs).
+S288C#0 carries 5,964 bp that the other 6 contigs lack, at offsets 5893-11857 of the window, which align to R64 chrII:29638-35602, the Ty2 element YBLWTy2-1 (plus 376 bp at the tau LTR YBLCtau1); minimap2 -x asm5 aligns ABA#0 (8,570 bp) and AIS#1 (8,649 bp) to all 15,000 bp of S288C#0 with 8,539 and 8,613 matching bases, so the identity over the block is about 0.57, below wfmash's 90%.
+With one node, the S288C#0 path vector has one non-zero entry, so its cosine with the sample is the sample coverage on that node over the norm of the whole sample vector: 18.21 / 252.12 = 0.0722 (`cmd/cosigt/main.go` lines 35-73, `GetMagnitudeWeighted`, `GetDotProductWeighted`, `GetCosineSimilarityWeighted`; the reads that bwa-mem2 aligns equally well to S288C#0 and to the other contigs are split by `gafpack --weight-queries` and land on the 238 nodes the other paths share).
+The node mask removes 0 of 239 nodes, and 6 of 6 contigs pass the flank test, so neither the mask nor the flank filter is involved (`tables/cosigt-case.YBL100W-C.pos.S288C.30.txt`).
+The same cause in other regions (`cosigt_isolated.py`, `tables/cosigt-path-shared.<set>.tsv`): S288C#0 shares 0 bp with any other path in 31 of 95 complex and 34 of 1,031 all graphs COSIGT built, and in all 65 wfmash wrote 0 records involving S288C#0; the S288C#0 path is longer than the median other path by a median of 5,914 bp (complex) and 5,918 bp (all), the length of a Ty element.
+In pos.S288C.30, COSIGT gets both haplotypes right in 3 of 34 such all-set regions against 956 of 997 regions where S288C#0 shares nodes, and in 2 of 31 complex such regions against 53 of 64.
+Paths of other haplotypes are isolated too (all set: AIS#2 33, S288C#0 34, CIH#2 14, ABA#0 13, CIH#1 7, AIC#0 6, AIS#1 2 paths); in pos.AIS.30, COSIGT gets both right in 17 of 29 all-set regions with an isolated AIS path against 804 of 920 without.
+
 ## impg defects found on the graph path (reported, not worked around)
 
 1. `impg query` on a TPA with a FASTA that holds only part of the sequences panics at src/impg.rs:1246.
@@ -153,3 +197,5 @@ Complex set (111 regions, built by us: tuning set of the rule agent only, not a 
 3. `impg genotype cos --graph` refuses a target path whose name contains `:start-end`; with an explicit interval it cuts every candidate path to the target's offsets (AIS#1 path of 23,100 bp scored on 0-15000). We therefore score the whole graph without `--target-path`.
 4. `impg genotype cos` has no counterpart of gafpack `--weight-queries`.
 5. `impg genotype cos` stops with "sample graph pack has zero coverage" when no read aligns to the region graph; we record a no-call (7 region-sample pairs in the all set).
+
+Status on main 51866e0: 1 fixed by #420, 2 by #423, 3 by #421, 4 by #422; 5 is open. COSIGT in the same case writes a call with cosine 0 (`cmd/cosigt/main.go` lines 66-73 return 0 for a zero magnitude, lines 483-495 order ties by name, line 278 writes the first row): sim.2, sim.5, sim.10 and sim.30 at NFT1 (chrXI:649919-659919) get ABA#0#chrXI:649604-659605 twice at cosine 0, the only 4 cosine-0 calls among COSIGT's 9,279 (not scorable, the true haplotype is absent).

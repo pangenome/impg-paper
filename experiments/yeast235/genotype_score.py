@@ -11,7 +11,9 @@ Queries pass --min-transitive-len 1, because mosaic windows can be shorter than 
 A mosaic row (phase, window, path, path interval) is correct for t when its haplotype h has identity(t, h) >=
 best(t) - 0.001 and its path interval overlaps an interval of W in h (homologous position). A window is correct when
 the rows of phase 0 are all correct for one true haplotype and the rows of phase 1 for the other. Windows where a true
-haplotype has no interval are not scored. Writes OUT_DIR/identity.tsv, rows.tsv, windows.tsv, summary.tsv."""
+haplotype has no interval are not scored. Windows that genotype-infer wrote as NO_CALL in SAMPLE.calls.tsv (next to
+MOSAIC.tsv) are scored as no_call, so the scored bp are all bp of all windows. Writes OUT_DIR/identity.tsv, rows.tsv,
+windows.tsv, summary.tsv."""
 import collections, concurrent.futures, os, subprocess, sys, tempfile, time
 
 TOL = 0.001
@@ -30,9 +32,15 @@ for sample, mosaic, ts in specs:
         if l.startswith('#'): continue
         f = l.rstrip('\n').split('\t'); w = (f[2], int(f[3]), int(f[4]))
         rows[w][f[0]].append((f[5], int(f[6]), int(f[7]))); part[w] = f[1]
-    mos[sample] = (rows, part, ts.split(','))
-windows = sorted({w for rows, _, _ in mos.values() for w in rows})
-log(f'{len(windows)} typed windows in the mosaics')
+    calls, nocall = mosaic.removesuffix('.mosaic.tsv') + '.calls.tsv', {}
+    for l in open(calls):
+        f = l.rstrip('\n').split('\t')
+        if not l.startswith('#') and f[-1].startswith('NO_CALL'): nocall[(f[2], int(f[3]), int(f[4]))] = f[1]
+    if set(nocall) & set(rows): sys.exit(f'{sample}: {len(set(nocall) & set(rows))} NO_CALL windows of {calls} also have mosaic rows')
+    log(f'{sample}: {len(rows)} windows with mosaic rows, {len(nocall)} NO_CALL windows ({sum(e - s for _, s, e in nocall)} bp) in {calls}')
+    mos[sample] = (rows, part, ts.split(','), nocall)
+windows = sorted({w for rows, _, _, nc in mos.values() for w in list(rows) + list(nc)})
+log(f'{len(windows)} windows in the mosaics and NO_CALL rows')
 
 def run(args, absent_ok=False):
     r = subprocess.run([impg] + args + ['-a', paf, '-i', idx, '--sequence-files', fa, '--min-transitive-len', '1', '-t', '2', '-v', '0'], capture_output=True, text=True)
@@ -71,12 +79,12 @@ with open(f'{out}/identity.tsv', 'w') as o:
         for t, d in ident.items():
             o.write(f'{c}:{s}-{e}\t{t}\t' + '\t'.join(f'{d[h]:.5f}' for h in panel) + f'\t{max(d.values()):.5f}\n')
 
-STATUS = ('both_correct', 'one_correct', 'none_correct', 'not_two_phases')
+STATUS = ('both_correct', 'one_correct', 'none_correct', 'not_two_phases', 'no_call')
 summ = []
 with open(f'{out}/rows.tsv', 'w') as orow, open(f'{out}/windows.tsv', 'w') as ow:
     orow.write('sample\tpartition\tphase\twindow\tpath\tpath_start\tpath_end\thaplotype\tok_true1\tok_true2\n')
     ow.write('sample\tpartition\twindow\twindow_bp\tstatus\tphase0\tphase1\n')
-    for sample, (rows, part, T) in mos.items():
+    for sample, (rows, part, T, nocall) in mos.items():
         n, bp = collections.Counter(), collections.Counter()
         for w, phases in rows.items():
             proj, ident = res[w]; c, s, e = w; L = e - s
@@ -99,12 +107,17 @@ with open(f'{out}/rows.tsv', 'w') as orow, open(f'{out}/windows.tsv', 'w') as ow
                 status = 'both_correct' if a or b else 'one_correct' if one else 'none_correct'
             n[status] += 1; bp[status] += L
             ow.write(f"{sample}\t{part[w]}\t{c}:{s}-{e}\t{L}\t{status}\t{','.join(sorted({hap(r[0]) for r in phases.get('0', [])}))}\t{','.join(sorted({hap(r[0]) for r in phases.get('1', [])}))}\n")
+        for w, pt in nocall.items():
+            ident, (c, s, e) = res[w][1], w
+            status = 'true_haplotype_absent' if any(t not in ident for t in T) else 'no_call'
+            n[status] += 1; bp[status] += e - s
+            ow.write(f"{sample}\t{pt}\t{c}:{s}-{e}\t{e - s}\t{status}\t\t\n")
         scored, sbp = sum(n[k] for k in STATUS), sum(bp[k] for k in STATUS)
         summ.append([sample, ','.join(T), len(rows), n['true_haplotype_absent'], bp['true_haplotype_absent'], scored, n['both_correct'], n['one_correct'],
-                     n['none_correct'], n['not_two_phases'], sbp, bp['both_correct'], f"{bp['both_correct'] / sbp:.4f}" if sbp else 'NA'])
+                     n['none_correct'], n['not_two_phases'], n['no_call'], sbp, bp['both_correct'], f"{bp['both_correct'] / sbp:.4f}" if sbp else 'NA'])
         log(f'{sample}: windows {dict(n)}; bp {dict(bp)}')
 with open(f'{out}/summary.tsv', 'w') as o:
     o.write('sample\ttrue_haplotypes\twindows_called\twindows_true_absent\tbp_true_absent\twindows_scored\tboth_correct\tone_correct\tnone_correct\t'
-            'not_two_phases\tscored_bp\tboth_correct_bp\tboth_correct_bp_fraction\n')
+            'not_two_phases\tno_call\tscored_bp\tboth_correct_bp\tboth_correct_bp_fraction\n')
     for r in summ: o.write('\t'.join(map(str, r)) + '\n')
 log('done')

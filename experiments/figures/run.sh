@@ -26,7 +26,7 @@ rsync -a --prune-empty-dirs --include='*/' \
   --include="/region/$REGION_INPUT/*.similarity.tsv" --include="/region/$REGION_INPUT/*.pca.tsv" \
   --include="/region/$REGION_INPUT/*.refine.tsv" --include="/region/$REGION_INPUT/*.refine.support.bed" \
   --include='/graph/*/partition.stats.tsv' --include='/graph/*/partitions.bed' --include='/graph/*/laced.check.tsv' \
-  --include='/graph/chrV/gfa.check.tsv' \
+  --include='/graph/chrV/gfa.check.tsv' --include='/graph/chrV/vcf_compare.tsv' --include='/graph/chrV/strict/strict.tsv' \
   --include='/genotype/score/summary.tsv' --include='/genotype/score/windows.tsv' \
   --include='/genotype/*.mosaic.tsv' --include='/genotype/*.readstats.tsv' \
   --include="/fig5/$FIG5_INPUT/depth.summary.txt" \

@@ -21,9 +21,6 @@ sed -i "s|os.path.dirname(os.path.abspath(__file__)), '..'|'$(cd "$HERE/.." && p
 [ "$(grep -c "'$(cd "$HERE/.." && pwd)', 'fig[23]-schema'" "$C/plot_figures.py")" = 2 ]
 sed -e "s|source \$ROOT/scripts/config.sh|source $CFG|" -e 's|^rsync -a |rsync -aL |' "$HERE/../figures/run.sh" > "$C/run.sh"
 [ "$(grep -c "source $CFG" "$C/run.sh")" = 2 ] && [ "$(grep -c '^rsync -aL ' "$C/run.sh")" = 4 ]
-# Fig. 3d reads graph/chrV/vcf_compare.tsv (impg chrV graph vs PGGB), which run.sh does not copy yet
-sed -i "s|  --include='/graph/chrV/gfa.check.tsv' \\\\|  --include='/graph/chrV/gfa.check.tsv' --include='/graph/chrV/vcf_compare.tsv' \\\\|" "$C/run.sh"
-[ "$(grep -c "include='/graph/chrV/vcf_compare.tsv'" "$C/run.sh")" = 1 ]
 OUT=$HERE/fig-new bash "$C/run.sh" yeast12nd
 for f in "$HERE"/fig-new/*.pdf; do pdftoppm -png -r 110 -singlefile "$f" "${f%.pdf}"; done
 ls -la "$HERE"/fig-new

@@ -302,16 +302,22 @@ sde = gsc[0, 2].subgridspec(2, 1, hspace=1.45)
 log(f"Fig. 3d: laced graph ({GRAPH_INPUT}) {lc['paths_equal']} of {lc['paths']} paths spell their sequence")
 if nfail: sys.exit(f'Fig. 3e: impg gfa2vcf has no VCF for {nfail} of {len(regs)} region graphs')
 VT = [('snv', 'SNV'), ('indel', 'indel'), ('other', 'other')]
-ax = fig.add_subplot(sde[0, 0]); letter(ax, 'd', x=-0.03, y=1.5)  # Fig. 3d: impg graph vs PGGB, VCF records on REF_HAP chrV by type
-vc = {r['type']: r for r in tsv(f'graph/{GRAPH_CHROM}/vcf_compare.tsv')}
-for i, (t, lab) in enumerate(VT):
-    a, sh, b = (int(vc[t][k]) for k in ('only_a', 'shared', 'only_b'))
+ax = fig.add_subplot(sde[0, 0]); letter(ax, 'd', x=-0.03, y=1.5)  # Fig. 3d: impg graph vs PGGB on REF_HAP chrV, strict level (vcfwave)
+st = tsv(f'graph/{GRAPH_CHROM}/strict/strict.tsv', header=False)  # two tables, each with a 'level' header row
+hd = [k for k, r in enumerate(st) if r[0] == 'level'] + [len(st)]
+if len(hd) != 3: sys.exit(f'Fig. 3d: strict.tsv has {len(hd) - 1} header rows, expected 2')
+site = {(r[0], r[1]): dict(zip(st[hd[0]], r)) for r in st[hd[0] + 1:hd[1]]}
+hev = {(r[0], r[1]): dict(zip(st[hd[1]], r)) for r in st[hd[1] + 1:hd[2]]}
+VS = [('snv', 'SNV'), ('indel', 'indel')]
+for i, (t, lab) in enumerate(VS):
+    r = site[('strict', t)]; a, sh, b = (int(r[k]) for k in ('only_impg', 'shared', 'only_pggb'))
     for x0, w, c in ((0, a, SERIES[0]), (a, sh, GREY), (a + sh, b, SERIES[1])): ax.barh(i, w / 1e3, left=x0 / 1e3, height=0.6, color=c, linewidth=0)
-    log(f"Fig. 3d {GRAPH_CHROM} {t}: impg {vc[t]['a_records']} PGGB {vc[t]['b_records']} shared {sh} only impg {a} only PGGB {b}")
-ax.set_yticks(range(len(VT))); ax.set_yticklabels([l for _, l in VT]); ax.set_ylim(len(VT) - 0.5, -0.5)
-ax.set_xlabel(f'{GRAPH_CHROM} VCF records (thousands)', labelpad=1)
+    log(f"Fig. 3d {GRAPH_CHROM} strict {t}: impg {r['impg']} PGGB {r['pggb']} shared {sh} only impg {a} only PGGB {b}")
+prec = {tool: float(hev[(lv, 'indel')]['precision']) for tool, lv in (('impg', 'ti'), ('PGGB', 'tp'))}
+log(f"Fig. 3d indel precision against minimap2 asm20 calls (rtg vcfeval per haplotype): impg {prec['impg']:.4f} (ti), PGGB {prec['PGGB']:.4f} (tp)")
+ax.set_yticks(range(len(VS))); ax.set_yticklabels([l for _, l in VS]); ax.set_ylim(len(VS) - 0.5, -0.5)
+ax.set_xlabel(f"{GRAPH_CHROM} VCF records (thousands)\nindel precision vs minimap2: impg {prec['impg']:.2f}, PGGB {prec['PGGB']:.2f}", labelpad=1)
 ax.set_title('impg graph vs PGGB', loc='left', pad=11)
-log(f"Fig. 3d {GRAPH_CHROM} all: impg {vc['all']['a_records']} PGGB {vc['all']['b_records']} shared {vc['all']['shared']}")
 ax.legend(handles=[Patch(color=SERIES[0], label='impg only'), Patch(color=GREY, label='shared'), Patch(color=SERIES[1], label='PGGB only')],
           loc='lower left', bbox_to_anchor=(0, 1.0), ncol=3, frameon=False, fontsize=5.5, handlelength=0.8, columnspacing=0.8, handletextpad=0.3, borderaxespad=0.1)
 ax = fig.add_subplot(sde[1, 0]); letter(ax, 'e', x=-0.03, y=1.5)  # Fig. 3e: impg gfa2vcf records of each Fig. 2 region graph
@@ -338,7 +344,8 @@ fig = plt.figure(figsize=(W, 3.0))
 gs = fig.add_gridspec(1, 3, width_ratios=[1.05, 2.4, 0.95], left=0.07, right=0.99, top=0.8, bottom=0.25, wspace=0.3)
 ax = fig.add_subplot(gs[0, 0])
 samples = sorted((s for s in summ if s.startswith('sim.')), key=lambda s: int(s.split('.')[1])) + [GENOTYPE_SAMPLE]
-cols = [('both_correct', SEQ(0.85), 'both correct'), ('one_correct', SEQ(0.45), 'one correct'), ('none_correct', '#d9d9d9', 'none correct')]
+cols = [('both_correct', SEQ(0.85), 'both correct'), ('one_correct', SEQ(0.45), 'one correct'), ('none_correct', '#d9d9d9', 'none correct'),
+        ('not_two_phases', '#ababab', 'one phase'), ('no_call', '#ffffff', 'no call')]  # every scored status of genotype_score.py
 wbp = collections.defaultdict(collections.Counter)
 for w in tsv('genotype/score/windows.tsv'): wbp[w['sample']][w['status']] += int(w['window_bp'])
 for k, sname in enumerate(samples):
@@ -346,17 +353,18 @@ for k, sname in enumerate(samples):
     if sc != int(r['scored_bp']) or wbp[sname]['both_correct'] != int(r['both_correct_bp']):
         sys.exit(f"{sname}: windows.tsv gives {sc} scored bp and {wbp[sname]['both_correct']} both-correct bp, summary.tsv {r['scored_bp']} and {r['both_correct_bp']}")
     for key, c, _ in cols:
-        v = wbp[sname][key] / sc; ax.bar(k, v, bottom=base, color=c, width=0.7, edgecolor='white', linewidth=0.5); base += v
+        v = wbp[sname][key] / sc; ax.bar(k, v, bottom=base, color=c, width=0.7, edgecolor='white' if key != 'no_call' else '#999999', linewidth=0.5, hatch='////' if key == 'no_call' else None); base += v
     ax.text(k, 1.02, f"{wbp[sname]['both_correct'] / sc:.2f}", ha='center', fontsize=6)
     log(f"Fig. 4a {sname}: {depth_x(sname):.1f}X, scored bp {sc}: both {wbp[sname]['both_correct']} ({wbp[sname]['both_correct'] / sc:.4f}), "
-        f"one {wbp[sname]['one_correct']} ({wbp[sname]['one_correct'] / sc:.4f}), none {wbp[sname]['none_correct']} ({wbp[sname]['none_correct'] / sc:.4f})")
+        f"one {wbp[sname]['one_correct']} ({wbp[sname]['one_correct'] / sc:.4f}), none {wbp[sname]['none_correct']} ({wbp[sname]['none_correct'] / sc:.4f}), "
+        f"one phase {wbp[sname]['not_two_phases']}, no call {wbp[sname]['no_call']} ({wbp[sname]['no_call'] / sc:.4f})")
 ax.set_xticks(range(len(samples)))
 ax.set_xticklabels([f"{depth_x(s):.0f}X" for s in samples[:-1]] + [f"{GENOTYPE_SAMPLE.split('.')[1]}\n{depth_x(GENOTYPE_SAMPLE):.0f}X"])
 ax.axvline(len(samples) - 1.5, color='#bbbbbb', linewidth=0.5)
-ax.set_ylim(0, 1.1); ax.set_ylabel('fraction of scored bp'); ax.set_xlabel('read depth')
+ax.set_ylim(0, 1.1); ax.set_ylabel('fraction of window bp'); ax.set_xlabel('read depth')
 truth = summ[samples[0]]['true_haplotypes'].split(',')[0].split('#')[0]
 ax.set_title(f'simulated ({truth} left out) | public;\nnumber: both correct', loc='left')
-ax.legend(handles=[Patch(color=c, label=l) for _, c, l in cols], loc='upper left', bbox_to_anchor=(-0.25, -0.25), ncol=2, frameon=False, handlelength=0.8, columnspacing=0.6)
+ax.legend(handles=[Patch(facecolor=c, edgecolor='#999999' if key == 'no_call' else c, hatch='////' if key == 'no_call' else None, label=l) for key, c, l in cols], loc='upper left', bbox_to_anchor=(-0.25, -0.25), ncol=2, frameon=False, handlelength=0.8, columnspacing=0.6)
 letter(ax, 'a', x=-0.25)
 ax = fig.add_subplot(gs[0, 1])
 mos = tsv(f'genotype/{GENOTYPE_SAMPLE}.mosaic.tsv', header=False)  # the column header starts with '#'

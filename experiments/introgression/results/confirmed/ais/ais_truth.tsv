@@ -1,0 +1,4 @@
+contig	start	end	donor	source
+AIS#2#chrVI	0	285396	Sk	ScRAP text and Fig. 4e, whole chromosome
+AIS#1#chrIV	0	44245	Sk	ScRAP Fig. 4e, left of the breakpoint window
+AIS#2#chrVII	40965	1118811	Sk	ScRAP Fig. 4e, right of the breakpoint window

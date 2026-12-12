@@ -1,0 +1,10 @@
+[2026-12-12 08:58:55 MST] R64 chrIV: 7 primary records on AIS#1#chrIV, strands +-
+[2026-12-12 08:58:55 MST] R64 chrIV 42483-47987 -> AIS#1#chrIV 44245-50000 (start: gap, last aligned base 42238; end: covered)
+[2026-12-12 08:58:55 MST] S288C0 chrIV: 15 primary records on AIS#1#chrIV, strands +-
+[2026-12-12 08:58:55 MST] S288C0 chrIV 42483-47987 -> AIS#1#chrIV 44245-50061 (start: gap, last aligned base 42177; end: covered)
+[2026-12-12 08:58:55 MST] R64 chrVII: 208 primary records on AIS#2#chrVII, strands +-
+[2026-12-12 08:58:55 MST] R64 chrVII 22320-27840 -> AIS#2#chrVII 34455-40965 (start: covered; end: gap, first aligned base 28804)
+[2026-12-12 08:58:55 MST] S288C0 chrVII: 207 primary records on AIS#2#chrVII, strands +-
+[2026-12-12 08:58:55 MST] S288C0 chrVII 22320-27840 -> AIS#2#chrVII 28354-40965 (start: covered; end: gap, first aligned base 28970)
+[2026-12-12 08:58:55 MST] AIS#1#chrIV: zone 44245-50061, truth 0-44245 (44245 bp)
+[2026-12-12 08:58:55 MST] AIS#2#chrVII: zone 28354-40965, truth 40965-1118811 (1077846 bp)

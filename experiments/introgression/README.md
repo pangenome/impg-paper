@@ -544,3 +544,13 @@ Confirmed intervals (`results/confirmed/confirmed.tsv`):
 | AVB | 42 of 79 | 401,355 of 490,951 | 37 | 89,596 | 18 | 18 | 1 |
 | CPG | 41 of 73 | 389,816 of 463,480 | 32 | 73,664 | 16 | 15 | 1 |
 | total | 173 of 300 | 1,708,668 of 1,983,113 | 127 | 274,445 | 65 | 59 | 3 |
+
+Part 1, AIS, set before scoring (2026-12-12):
+- Regions from ScRAP Fig. 4e and text: AIS#2 (ScRAP HP2, section "Which AIS haplotype is HP2") chrVI whole and chrVII from the chrVII breakpoint to the end; AIS#1 chrIV from the start to the chrIV breakpoint. Fig. 4e gives each breakpoint only as a window in S288C coordinates, chrIV 42,483-47,987 and chrVII 22,320-27,840, without saying which S288C assembly.
+- Lift: minimap2 -cx asm20 of R64 (SGD) and of S288C#0 (Yue 2017) chrIV and chrVII to AIS#1 chrIV and AIS#2 chrVII; each window end goes through the primary record that covers it. The breakpoint zone is the union of the two lifted windows. The truth region stops at the zone (chrIV: start to the zone start; chrVII: zone end to the contig end); the zone counts neither as truth nor as false call. This replaces `ais_expected.tsv`, whose ends came through a FastGA PAF.
+- Not in the truth: the S. kudriavzevii pieces that Fig. 4e draws inside the chrXII rDNA box (no coordinates) and the thin stripe near the chrVI left end.
+- Alignment: the ais panel (`opt/panels/ais`, 23 haplotypes: 9 S. cerevisiae, 11 S. paradoxus, 3 S. kudriavzevii) with the impg align default, hs11 and wfmash70, untangle -w 100 -n 0 of AIS#1 and AIS#2 with impg d98a430, as for the Alpechin queries.
+- Rule (a) for AIS: the same rule applied to each donor species independently (S. paradoxus windows: best S. paradoxus identity above the best out-of-clade S. cerevisiae identity; S. kudriavzevii windows: the same with S. kudriavzevii); the out-of-clade S. cerevisiae haplotypes are those whose clade in `clades.tsv` differs from AIS's ("02. Wine European 2"). Rule (b): the two frozen configurations of the Alpechin split, not re-tuned.
+- Scores per region: found (a S. kudriavzevii call overlaps it), bp recall (S. kudriavzevii call bp inside it over its bp), and false bp (call bp of any donor on AIS#1 and AIS#2 outside the regions and the breakpoint zones, interior and within 30 kb of a contig end).
+
+Scoring of Part 2: the 173 confirmed intervals scored with `33-runscore.py` on the kept segments of rule (a) and of the frozen rule (b) configurations already made for the 300 (`results/published/`), and `52-published-report.py` for missed intervals and identity classes; false bp are call bp outside the 173 confirmed intervals, so calls on the 127 unconfirmed intervals count as false.

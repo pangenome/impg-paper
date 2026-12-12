@@ -21,6 +21,9 @@ Baseline: impg main e1aad21. Inputs: yeast12 FastGA alignment as PAF and TPA, th
 | `05-ragc-build.sh`, `08-ragc-agc21.sh` | Defect (b), ragc side: build ragc-cli, `ragc listset`/`getset` on both archives compared with the FASTA |
 | `09-ragc-fixture.sh`, `ragc_fixture.py` | The 4,955-byte agc 2.1 archive of two samples used by the ragc test |
 | `10-ragc-ci.sh` | The ragc CI Test Suite job (test, fmt, clippy) on lambda01 |
+| `11-impg-tests.sh` | Runs the impg test targets a fix touches, at a commit |
+| `12-main-final.sh` | Reruns (a), (b), (c), (d) with one impg build |
+| `13-zero-coverage.sh` | Zero-coverage sample: `genotype cos --graph` (raw and length-normalized) and `genotype-infer` on sim.30 at chrXI:649919-659919 |
 
 Outputs: `results/before/` (impg main e1aad21, ragc ebfa5eb), `results/after/` (the fix branches), `results/main-final/` (impg main 3f941f2, after the merges of #420, #421, #422, by `12-main-final.sh`), `results/main-final/b.pr423-22059f6.tsv` (defect (b) with #423 rebased on 3f941f2).
 
@@ -120,3 +123,13 @@ https://github.com/AndreaGuarracino/ragc/pull/3 writes all samples through one w
 |---|---|---|
 | panel FASTA (7 haplotypes) | exit 1, 83 of 303 sequences missing | exit 0, 7 BED lines, md5 eca77fc3 |
 | full FASTA | exit 0 | exit 0, md5 eca77fc3 |
+
+Zero sample coverage: `genotype cos` stopped with "sample graph pack has zero coverage over candidate graph features" (`rank_candidates_with`, src/commands/genotype.rs:791 on 51866e0) when no read covers the candidates; genotype-genes has 7 such region-sample pairs, among them sim.30 at chrXI:649919-659919 (0 GAF records on the region graph).
+`genotype-infer` already turned that error into a NO_CALL row, but then stopped at the stitch ("no PASS local calls available to stitch into a mosaic", src/commands/infer.rs:1642) when no target had a PASS call.
+https://github.com/pangenome/impg/pull/431: `cos` writes `#no_call	zero coverage` and the row `1 cos 2 NA NA NA 0.000000 NA . . . .`, with one warning naming region and sample pack; `genotype-infer` keeps its NO_CALL row and writes an empty mosaic with a warning.
+
+| sim.30, chrXI:649919-659919 | main 51866e0 | #431 |
+|---|---|---|
+| `genotype cos --graph`, raw | exit 1 | exit 0, NO_CALL row |
+| `genotype cos --graph`, length-normalized | exit 1 | exit 0, NO_CALL row |
+| `genotype-infer --target-bed` (one target) | exit 1 after the NO_CALL row | exit 0, same NO_CALL row, empty mosaic |

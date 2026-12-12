@@ -1,0 +1,3 @@
+run	exit	last_stderr_line
+raw	0	[2026-12-12T19:01:37Z WARN  impg::commands::genotype] S288C#0#chrXI:649919-659919: sample /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/impg-genotype-fixes/zero-after/sim.30.raw.proj/sample.pack.tsv has zero coverage over the candidate features, NO_CALL
+length-normalized	0	[2026-12-12T19:01:37Z WARN  impg::commands::genotype] S288C#0#chrXI:649919-659919: sample /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/impg-genotype-fixes/zero-after/sim.30.length-normalized.proj/sample.pack.tsv has zero coverage over the candidate features, NO_CALL

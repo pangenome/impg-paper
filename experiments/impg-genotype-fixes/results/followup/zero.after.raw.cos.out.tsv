@@ -1,0 +1,18 @@
+#impg genotype cos
+#region	S288C#0#chrXI:649919-659919
+#method	cos
+#metric	cosine
+#alias	cosigt
+#feature_space	gfa-segment
+#graph_source	gfa
+#graph_id	gfa-fnv1a64:af2e3656db61e1e2
+#graph_feature_id_mode	segment-name
+#graph_contribution_model	raw
+#target_path	S288C#0#chrXI:649919-659919
+#ploidy	2
+#candidates	7
+#locus_features	309
+#pack_nonzero_nodes	0
+#rank	method	ploidy	similarity	qv	dot	sample_norm	genotype_norm	haplotypes	regions	candidate_anchors	candidate_span_fractions
+#no_call	zero coverage
+1	cos	2	NA	NA	NA	0.000000	NA	.	.	.	.

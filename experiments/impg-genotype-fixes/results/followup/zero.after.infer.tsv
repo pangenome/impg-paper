@@ -1,0 +1,11 @@
+#impg infer
+#evidence_backend	pack
+#read_walks	gaf
+#read_link_model	adjacent-candidate-walk-links;min_anchors=2;weight=1.000000;resync_bp=syncmer
+#score	cos
+#feature_space	syng-syncmer-node
+#targets	1
+#candidate_mode	Spanning
+#ploidy	2
+#rank	partition	chrom	start	end	method	ploidy	similarity	qv	haplotypes	regions	candidate_anchors	candidate_span_fractions	status
+1	0	S288C#0#chrXI	649919	659919	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features

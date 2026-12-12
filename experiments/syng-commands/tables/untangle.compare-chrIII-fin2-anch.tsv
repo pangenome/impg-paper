@@ -1,0 +1,4 @@
+cut points	fin2 52	anch 52	anch cuts within 0/100/1000 bp of a fin2 cut: 40/49/51 of 52, median distance 0
+rank-1 haplotype	fin2 vs anch	same on 326563 of 341580 bp (0.9560)
+rank-1 haplotype	fin2 vs paf	same on 161247 of 341580 bp (0.4721)
+rank-1 haplotype	anch vs paf	same on 164356 of 341580 bp (0.4812)

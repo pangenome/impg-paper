@@ -101,3 +101,14 @@ Cost: Rule 2c runs a second seed query on the region plus 50 kb on each side, so
 ## Limitation under Rule 1: paralog cost
 
 Without Rule 2, SYNG reports every paralog copy that chains colinearly. Similarity on the 20 regions with the final stack (#425 + depth + similarity) gives 80,810 pairs in 2:47 and 78.8 GB, against 1,291 pairs in 0:57 and 51.5 GB from the FastGA PAF. Depth over all of S288C agrees with the PAF on 11,529,421 of 12,242,942 bp (0.9417) in 1:58 and 5.2 GB.
+
+## -w auto cut points through the SYNG anchors (PR #429)
+
+Number moved: wall time of `untangle -w auto -m 1k -n 5` of S288C#0#chrIII on the SYNG index (tuned case), with all 17 S288C#0 chromosomes as holdout (`20-auto-anchors.sh`, 16 threads). Profile of main 8590983 on chrIII: cut points 1/2 (one-hop query of 210 target sequences, no CIGAR) 14.59 s, cut points 2/2 (realigning 484 records to project the target cuts) 15.85 s, scoring 3.01 s. We replaced only the realignment of step 2/2 with a CIGAR built from the chain anchors (new `ImpgIndex::query_placement`).
+
+| case | before | after | cut points 2/2 | rank-1 haplotype same as before | agreement with FastGA PAF, before / after |
+|---|---|---|---|---|---|
+| chrIII (tuned) | 34.51 s, 2.39 GB | 18.85 s, 0.63 GB | 15.85 s / 1.22 s | 326,563 of 341,580 bp (0.9560) | 0.4721 / 0.4812 |
+| 17 chromosomes (holdout) | 1:32.04, 6.93 GB | 0:53.53, 3.37 GB | 41.85 s / 3.80 s | 11,773,636 of 12,242,942 bp (0.9617) | 0.5588 / 0.5585 |
+
+On the holdout, 809 of the 983 new cut points lie within 100 bp of a cut point before (647 at the same position). The remaining time is step 1/2 (12-15 s), whose one-hop queries of whole target sequences return 26,784 records of which 26,334 go to non-query sequences.

@@ -1,0 +1,4 @@
+cut points	fin2 974	anch 983	anch cuts within 0/100/1000 bp of a fin2 cut: 647/809/964 of 983, median distance 0
+rank-1 haplotype	fin2 vs anch	same on 11773636 of 12242942 bp (0.9617)
+rank-1 haplotype	fin2 vs paf	same on 6841003 of 12242942 bp (0.5588)
+rank-1 haplotype	anch vs paf	same on 6837545 of 12242942 bp (0.5585)

@@ -10,6 +10,7 @@ Work directory: `lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/gen
 
 | Script | What it does |
 |---|---|
+| `00-regions.sh` | Region BEDs: `all.bed` = the 284 S288C#0 windows (chrMT left out) that impg d98a430 genotype-infer called for sim.30, `first.bed` = CUP1 and chrII:500155-600177 |
 | `01-positive-control.sh` | Reads simulated from panel haplotypes (AIS#1+AIS#2, and S288C#0 twice) at 10X and 30X, the 08-genotype.sh pipeline and score |
 | `02-cos-recompute.sh`, `cos_recompute.py` | Dumps impg's per-window cosine evidence (`impg genotype cos --emit-report`) and recomputes the call in four modes: `raw` (as impg), `rep` (repeat nodes masked), `anc` (low-anchor candidates dropped), `rep_anc` |
 | `05-ceiling-tiles.sh`, `ceiling.py`, `split_by_mosaic.py` | Per-window ceiling for BBF: identity of the best panel haplotype, haplotypes within the 0.001 tolerance, mosaic of panel haplotypes inside the window (10 kb tiles) |
@@ -121,6 +122,14 @@ In CUP1 (chrVIII:213042-233213, 20171 bp) COSIGT's BBF call CIH#1/CIH#1 scores 0
 
 ### COSIGT vs impg
 
+The 284 regions (`00-regions.sh`) are impg's own genotyping windows.
+impg genotype-infer turns each of the 124 partitions of partitions.ref-first.bed into windows from the rows on the contig of its first row (the longest S288C#0 row when the partition has one), merging rows that touch and naming separate blocks `<partition>#part<i>`; 113 partitions start with an S288C#0 row, which gives 289 S288C#0 windows, 2 of them on chrMT.
+The other 446 of the 735 S288C#0 rows lie on another S288C#0 contig than the first row of their partition and give no window.
+all.bed keeps the 284 windows with a d98a430 sim.30 call, after leaving out chrMT; the 3 windows without a sim.30 call are chrIV:1030749-1030770 (21 bp), chrX:459749-459769 (20 bp) and chrXV:3177-10984 (7807 bp).
+Lengths: 63 to 130507 bp, median 30817.5 bp (the two middle values are 30665 and 30970), 44 under 10 kb.
+The PR has no sim.30 call in 4 of them (chrII:347893-348196, chrII:643903-644295, chrIII:317822-320275, chrVII:1004347-1004650), the windows are the same.
+CUP1 (chrVIII:213042-233213) is in first.bed only: in all.bed it lies inside the window chrVIII:200167-248365 (partition 47).
+
 First run, 2 regions x 9 samples, COSIGT wall 2:00.64 (h:mm:ss), peak RSS 2398208 KiB (largest rule pggb_construct on chrII, 826.73 MB), sum of per-rule wall times 516.74 s.
 impg genotype-infer per region: 0.58 to 3.98 s wall and 105088 to 120504 KiB peak RSS (genome-wide read mapping, once per sample, is extra: map pack 1.28 s and map gaf 1.38 s for sim.30, 9.48 s and 9.33 s for sra.AIS).
 COSIGT input alignment with bwa-mem2 (whole genome, once per sample): index 9.08 s, sim.2 2.60 s, sim.30 23.01 s, sra.AIS 79.86 s.
@@ -137,4 +146,4 @@ COSIGT input alignment with bwa-mem2 (whole genome, once per sample): index 9.08
 | CUP1 | pos.S288C.10/30 | both_correct | no call | both_correct |
 
 All 284 regions x 9 samples (`cosigt-runs/all/`): attempt 1 ran 2:09:56 (peak RSS 2406400 KiB) and stopped at 5621 of 18867 steps, because bedtools_getfasta wrote an empty FASTA for two regions where no assembly spans both 1 kb flanks (chrIX:9787-100178, 90391 bp; chrII:347893-348196, 303 bp, shorter than the two flanks) and samtools faidx exited 1 ("File truncated at line 1").
-Attempt 2 resumes with `--keep-going` (13246 steps left) and leaves such regions without a COSIGT call; `10-compare-all.sh` then scores COSIGT and compares it per window with impg d98a430 and the PR (genome-wide mosaics; 280 of the 284 regions are impg windows).
+Attempt 2 resumes with `--keep-going` (13246 steps left) and leaves such regions without a COSIGT call; `10-compare-all.sh` then scores COSIGT and compares it per window with impg d98a430 and the PR (genome-wide mosaics; the PR has a sim.30 call in 280 of the 284 regions).

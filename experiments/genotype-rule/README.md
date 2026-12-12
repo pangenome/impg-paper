@@ -228,3 +228,29 @@ Decision (coordinator, from the user, 2026-12-12: "do the best thing, do not che
 Untested idea, not run: a copy-level rule. A syncmer would be ambiguous only when it lies in two different copies of one haplotype after `spanning_copies` chains the hits, so a tandem duplication would stay one copy and keep its anchors. It would need a fresh holdout.
 
 Merged 2026-12-12 10:42 MST after green CI on ubuntu-latest, ubuntu-24.04-arm and macos-latest at head 472b40c: merge commit e3c79a0 on pangenome/impg main.
+
+### 1,053 all-gene regions, with COSIGT and QV (scored 2026-12-12 11:49 MST, `tables/all.holdout.tsv`)
+
+We scored after genotype-genes ended its scoring ("end score all" at 11:47 MST). The impg mosaics are those of the single run above, and score A of all three impg settings is identical to `tables/all.holdoutA.tsv`. COSIGT's QV equals genotype-genes' own `score/all/B/qv_summary.tsv`.
+Each cell gives four numbers:
+- both_correct regions
+- regions scored (in brackets)
+- score A bp fraction
+- QV bp fraction with QVfrac >= 0.8 (QV regions in brackets)
+
+| sample | old | #406 | new (path_unique) | COSIGT |
+|---|---|---|---|---|
+| sim.2 | 570 (1016), 0.5602, 0.9229 (966) | 551 (1024), 0.5297, 0.8838 (972) | 571 (1025), 0.5560, 0.9099 (971) | 614 (1010), 0.6055, 0.9347 (972) |
+| sim.5 | 599 (1017), 0.5874, 0.9289 (967) | 581 (1024), 0.5591, 0.8946 (972) | 601 (1025), 0.5844, 0.9198 (971) | 619 (1010), 0.6089, 0.9342 (972) |
+| sim.10 | 597 (1017), 0.5850, 0.9324 (967) | 579 (1024), 0.5563, 0.8976 (972) | 599 (1025), 0.5815, 0.9198 (971) | 623 (1010), 0.6146, 0.9352 (972) |
+| sim.30 | 613 (1017), 0.6020, 0.9339 (967) | 592 (1024), 0.5689, 0.9050 (972) | 610 (1025), 0.5933, 0.9267 (971) | 631 (1010), 0.6210, 0.9382 (972) |
+| sra.AIS | 731 (954), 0.7655, 0.9107 (843) | 723 (958), 0.7453, 0.8813 (845) | 750 (958), 0.7820, 0.9161 (845) | 714 (949), 0.7471, 0.8955 (845) |
+| pos.AIS.10 | 831 (938), 0.8837, 0.9620 (838) | 823 (956), 0.8501, 0.9211 (844) | 857 (957), 0.8945, 0.9640 (844) | 820 (949), 0.8581, 0.9452 (845) |
+| pos.AIS.30 | 839 (939), 0.8910, 0.9620 (838) | 834 (956), 0.8606, 0.9206 (844) | 865 (957), 0.9025, 0.9640 (844) | 821 (949), 0.8586, 0.9475 (845) |
+| pos.S288C.10 | 1040 (1053), 0.9881, 0.9944 (1031) | 982 (1053), 0.9169, 0.9184 (1031) | 1049 (1052), 0.9973, 0.9967 (1031) | 962 (1031), 0.9212, 0.9156 (1031) |
+| pos.S288C.30 | 1041 (1053), 0.9890, 0.9953 (1031) | 987 (1053), 0.9224, 0.9208 (1031) | 1049 (1052), 0.9973, 0.9991 (1031) | 959 (1031), 0.9170, 0.9128 (1031) |
+
+- New against old: the AIS and S288C samples gain in both scores. sra.AIS has 750 regions against 731 (QV 0.9161 against 0.9107), and pos.S288C.30 has 1049 against 1041 (QV 0.9991 against 0.9953).
+- On BBF the new rule loses QV in all four depths, for example sim.30 0.9267 against 0.9339 and sim.2 0.9099 against 0.9229. Its both_correct count is within 3 regions of the old rule: sim.30 610 against 613.
+- COSIGT beats every impg setting on BBF, for example sim.30 631 regions against 610 (new) and 613 (old), QV 0.9382 against 0.9267 (new) and 0.9339 (old).
+- On the AIS and S288C samples the new rule beats COSIGT, for example sra.AIS 750 against 714 and pos.S288C.30 1049 against 959.

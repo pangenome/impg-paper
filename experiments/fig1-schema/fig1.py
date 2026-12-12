@@ -15,7 +15,7 @@ def chip(x, y, s):
 
 # layout: the same margin PAD on all four sides
 PAD, CAP = 16, 13                      # margin, cap height of the column headings
-IX, IW, KX, KW, AX, AW = PAD, 240, 296, 344, 686, 394
+IX, IW, KX, KW, AX, AW = PAD, 240, 299, 344, 686, 394  # 43 px between inputs and kernel and between kernel and applications
 W = AX + AW + PAD
 HY, Y0, GAP, N = PAD + CAP, PAD + CAP + 13, 8, 7
 TH = 74  # compact tiles: PHR and introgression share one tile
@@ -36,45 +36,82 @@ def panel(top, title, chips):
     return out
 t = tops[0]
 b += panel(t, "Sequences", ["FASTA", "AGC"])
-for i, (n, w) in enumerate(zip("ABCDE", (190, 168, 182, 156, 176))):
-    b += [T(IX + 24, t + 55 + i * 19, n, "mono b", "middle"), R(IX + 34, t + 43 + i * 19, w, 14, "seq", 2)]
+SEQW = dict(zip("ABCDEFGHIJ", (190, 146, 178, 122, 162, 127, 116, 131, 113, 105)))  # sequence lengths, drawn at SK px per unit and BT px high in every panel
+SK, BT = 0.47, 12
+for i, n in enumerate(SEQW):  # two columns, A-E and F-J
+    x = IX + (24 if i < 5 else 134)
+    b += [T(x, t + 52.5 + i % 5 * 18, n, "mono b", "middle"), R(x + 10, t + 40 + i % 5 * 18, SK * SEQW[n], BT, "seq", 2)]  # letter baseline = bar centre + 6.5 (half the cap height)
 t = tops[1]
 b += panel(t, "Pairwise alignments", ["PAF", "1ALN", "TPA"])
-b += [R(IX + 16, t + 44, 208, 16, "seq", 2), PG([(IX + 44, t + 60), (IX + 208, t + 60), (IX + 224, t + 112), (IX + 30, t + 112)], "alnb"), R(IX + 16, t + 112, 208, 16, "seq", 2)]
+b += [R(IX + 16, t + 44, 208, BT, "seq", 2), PG([(IX + 44, t + 56), (IX + 208, t + 56), (IX + 224, t + 112), (IX + 30, t + 112)], "alnb"), R(IX + 16, t + 112, 208, BT, "seq", 2)]  # bars 12 px high in all three input panels
 t = tops[2]
 b += panel(t, "Syncmer graph", ["SYNG"])
-nodes = [(IX + 28 + dx, t + 86 + dy) for dx, dy in [(0, 0), (46, 0), (92, -30), (92, 30), (138, 0), (184, 0)]]
-for a, c, cl in [(0, 1, "pa"), (1, 2, "pa"), (2, 4, "pa"), (4, 5, "pa"), (1, 3, "pb"), (3, 4, "pb")]:
-    b.append(L(nodes[a][0] + 11, nodes[a][1], nodes[c][0] - 11, nodes[c][1], cl))
-b += [R(cx - 11, cy - 11, 22, 22, "k", 3) for cx, cy in nodes]
+# sequences are paths of syncmers (circles); a thin line joins the same syncmer in two sequences. Two columns, as in Sequences:
+# left, B lacks a stretch of A, so it skips the two syncmers that overlap it (x 16-51) and its later ones shift left by the A-B length difference;
+# right, only pairs that also align in the kernel (D-H, D-I): I carries the middle of D reversed, so the two middle links cross
+DL = SK * (SEQW["A"] - SEQW["B"])
+pos = {"A": [8, 24, 40, 56, 72], "H": [6, 20, 34, 47], "D": [6, 20, 34, 47]}
+pos["C"] = [p for p in pos["A"] if p < SEQW["C"] * SK - 6]
+pos["B"] = [p if p < 16 else p - DL for p in pos["A"] if not 16 <= p < 51]
+pos["I"] = [6, 34, 20, 47]  # I's syncmers listed in D's order: the 2nd and 3rd swap places
+cols = [(IX + 24, {"A": t + 46, "C": t + 72, "B": t + 98}, [("A", "C", pos["C"], pos["C"]), ("C", "B", [p for p in pos["C"] if not 16 <= p < 51], pos["B"])]),
+        (IX + 134, {"H": t + 46, "D": t + 72, "I": t + 98}, [("H", "D", pos["H"], pos["D"]), ("D", "I", pos["D"], pos["I"])])]
+for lx, rows, links in cols:
+    X = lambda p: lx + 10 + p
+    for u, v, pu, pv in links:
+        b += [L(X(a_), rows[u] + 6, X(c_), rows[v] + 6, "lnk") for a_, c_ in zip(pu, pv)]
+    for n, y in rows.items():
+        b += [T(lx, y + 12.5, n, "mono b", "middle"), R(lx + 10, y, SEQW[n] * SK, BT, "seq", 2)]
+        b += [f'<circle cx="{X(p)}" cy="{y + 6}" r="4.5" class="sync"/>' for p in pos[n]]
 # ---- kernel ----
 ky, KH, kc = Y0, BOT - Y0, KX + KW / 2
 for top in tops:
     ys = top + IH / 2
-    b.append(P(f"M{IX + IW + 2},{ys} L{KX},{ys}"))
+    b.append(P(f"M{IX + IW + 0.5},{ys} L{KX - 1.5},{ys}"))  # from the panel border to the outer edge of the 2.5-px kernel border
 b += [T(kc, HY, "Kernel", "h", "middle"), R(KX, ky, KW, KH, "kernel", 12),
       T(KX + 16, ky + 27, "Region projection", "tt"),
       T(KX + 16, ky + 52, "project a region across sequences", "s15"),
       T(KX + 16, ky + 77, "query", "mono s15 cmd")]
-x0, bw = KX + 36, 214
-ys_ = [ky + 98 + i * (KH - 98 - 30) / 4 for i in range(5)]
-hits = [(107, 158), (61, 168), (80, 171), (46, 184), (88, 161)]
-for i, (n, y) in enumerate(zip("ABCDE", ys_)):
-    b += [T(x0 - 14, y + 13, n, "mono b", "middle"), R(x0, y, bw, 16, "seq", 2), R(x0 + hits[i][0], y, hits[i][1] - hits[i][0], 16, "k", 2)]
-    if i:
-        (p0, p1), (q0, q1), top = hits[i - 1], hits[i], ys_[i - 1] + 16
-        b += [PG([(x0 + max(0, p0 - 35), top), (x0 + min(bw, p1 + 35), top), (x0 + min(bw, q1 + 35), y), (x0 + max(0, q0 - 35), y)], "alnb"),
-              L(x0 + p0, top, x0 + q0, y, "kd"), L(x0 + p1, top, x0 + q1, y, "kd")]
-hx = KX + KW - 46
-mids = [(ys_[i] + 16 + ys_[i + 1]) / 2 for i in range(4)]
-for k in (1, 2):
-    b.append(T(hx, mids[k] + 5, "hop", "s14", "middle"))
-for k in (0, 3):
-    b += [T(hx, mids[k] - 4, "transitive", "s14", "middle"), T(hx, mids[k] + 16, "hop", "s14", "middle")]
-b += [R(x0 + hits[2][0], ys_[2] - 2, hits[2][1] - hits[2][0], 20, "start", 3), T(hx, ys_[2] + 4, "input", "s14 b", "middle"), T(hx, ys_[2] + 24, "region", "s14 b", "middle")]
+# all-vs-all: five sequences A-E on a pentagon, one band between the homologous regions of every pair (10 bands);
+# the input region is on A. From C the query reaches F and G and from D it reaches H and I (second hop, the first transitive one), from G it reaches J (third hop).
+import math
+def seq(n, gx, gy, r, deg, length, reg):  # a bar at radius r from its group centre, facing it
+    th = math.radians(deg)
+    return dict(n=n, c=(gx + r * math.cos(th), gy + r * math.sin(th)), nv=(math.cos(th), math.sin(th)), tv=(-math.sin(th), math.cos(th)), L=length, reg=reg)
+def pt(q, s_, r_): return (round(q["c"][0] + r_ * q["nv"][0] + s_ * q["tv"][0], 1), round(q["c"][1] + r_ * q["nv"][1] + s_ * q["tv"][1], 1))
+def quad(q, s0, s1, pad=0): return [pt(q, s0, -BT / 2 - pad), pt(q, s1, -BT / 2 - pad), pt(q, s1, BT / 2 + pad), pt(q, s0, BT / 2 + pad)]
+def edge(q, o):  # the long edge of q's region that faces sequence o
+    e = [[pt(q, s_, r_) for s_ in q["reg"]] for r_ in (-BT / 2, BT / 2)]
+    return min(e, key=lambda e2: math.dist(((e2[0][0] + e2[1][0]) / 2, (e2[0][1] + e2[1][1]) / 2), o["c"]))
+def band(q, o, cl, dashed):
+    p4 = edge(q, o) + edge(o, q)
+    ccx, ccy = sum(x for x, _ in p4) / 4, sum(y for _, y in p4) / 4
+    hull = sorted(p4, key=lambda v: math.atan2(v[1] - ccy, v[0] - ccx))
+    out = [PG(hull, cl)]
+    if dashed: out += [L(*u, *v, dashed) for u, v in zip(hull, hull[1:] + hull[:1]) if (u in p4[:2]) != (v in p4[:2])]
+    return out
+c1x, c1y, RR = kc, ky + 205, 108
+pent = [seq(n, c1x, c1y, RR, -90 + 72 * k, SK * w, r) for k, (n, w, r) in enumerate(zip("ABCDE", SEQW.values(), [(-19, 19), (-27, -5), (3, 31), (-24, 26), (-5, 9)]))]
+cx2, cy2 = pent[2]["c"]  # F and G fan out below C, facing it
+tri = [seq("F", cx2, cy2, 152, 106, SK * SEQW["F"], (-21, 12)), seq("G", cx2, cy2, 152, 70, SK * SEQW["G"], (-9, 19))]
+tri.append(seq("J", *tri[1]["c"], 78, 85, SK * SEQW["J"], (-24, 3)))  # J below G, facing it
+tri += [seq("H", *pent[3]["c"], 128, 122, SK * SEQW["H"], (-7, 17)), seq("I", *pent[3]["c"], 128, 86, SK * SEQW["I"], (-19, 5))]  # H and I below D, facing it
+for k in range(5):
+    for m in range(k + 1, 5):
+        b += band(pent[k], pent[m], "hop1" if k == 0 else "alnb", "kd" if k == 0 else None)
+b += band(pent[2], tri[0], "hop2", "kd2") + band(pent[2], tri[1], "hop2", "kd2") + band(tri[1], tri[2], "hop3", "kd3") + band(pent[3], tri[3], "hop2", "kd2") + band(pent[3], tri[4], "hop2", "kd2")
+for q in pent + tri:
+    b += [PG(quad(q, -q["L"] / 2, q["L"] / 2), "seq"), PG(quad(q, *q["reg"]), "k")]
+    lx, ly = pt(q, q["L"] / 2 + 14, 0) if q["n"] in "GD" else pt(q, 0, BT / 2 + 20)
+    b.append(T(lx, ly + 7, q["n"], "mono b", "middle"))
+b += [PG(quad(pent[0], pent[0]["reg"][0] - 2, pent[0]["reg"][1] + 2, 2), "start"), T(kc + pent[0]["L"] / 2 + 10, c1y - RR + 6, "input region", "s14 b")]
+# legend, bottom left
+for i, (cl, lab) in enumerate([("hop1", "first hop"), ("hop2", "second hop (transitive)"), ("hop3", "third hop (transitive)")]):
+    yl = ky + KH - 87 + i * 25
+    b += [R(KX + 20, yl, 34, 14, cl, 2), T(KX + 62, yl + 13, lab, "s14")]
 # ---- applications ----
 apps = [
-    ("Graph building", "local graph and variants", "query→graph→gfa2vcf", "graph"),
+    ("Graph building", "local graph and variants", "graph→gfa2vcf", "graph"),
     ("Partitioning", "split and lace regions", "partition→lace", "part"),
     ("Genotyping", "call haplotype pairs", "map→genotype", "geno"),
     ("Similarity", "region identity and PCA", "similarity", "sim"),
@@ -152,11 +189,11 @@ for i, (t, d, cmd, kind) in enumerate(apps):
         b += [PG([(gx + l, gy + 14), (gx + r_, gy + 14), (gx + r_, gy + 25), (gx + l, gy + 25)], "band2") for l, r_ in ((44, 58), (78, 92))]
         b.append(f'<polygon points="{gx+58},{gy+33} {gx+78},{gy+33} {gx+70},{gy+44} {gx+50},{gy+44}" class="path" style="fill-opacity:.25"/>')
     elif kind == "ref":
-        b += [R(gx - 20, gy + 4, 110, 8, "seq", 2), R(gx - 2, gy + 4, 78, 8, "halo", 2), R(gx + 20, gy + 4, 30, 8, "k", 2), R(gx + 20, gy + 2.5, 30, 11, "start sm", 2.5)]
-        b += [L(gx - 2, gy - 2, gx - 2, gy + 53, "kd"), L(gx + 76, gy - 2, gx + 76, gy + 53, "kd")]
-        for r, segs in enumerate([[(0, 110)], [(0, 24), (34, 110)], [(0, 110)]]):
+        b += [R(gx - 20, gy + 4, 110, 8, "seq", 2), R(gx - 2, gy + 4, 78, 8, "halo", 2), R(gx + 20, gy + 4, 30, 8, "k", 2)]
+        for r, segs in enumerate([[(0, 34), (46, 110)], [(0, 64), (76, 110)], [(0, 36), (44, 110)]]):  # SV gaps under the input region ends (x 40, 70), none at the refined ends (x 18, 96)
             for x0, x1 in segs:
                 b.append(R(gx - 20 + x0, gy + 20 + r * 11, x1 - x0, 6, "seq", 2))
+        b += [L(gx - 2, gy - 2, gx - 2, gy + 53, "kd"), L(gx + 76, gy - 2, gx + 76, gy + 53, "kd")]
     else:
         nd = [(-22, 24, 12), (-6, 24, 10), (12, 6, 26), (20, 42, 8), (46, 24, 12), (64, 24, 26)]
         for a, c in [(0, 1), (1, 2), (1, 3), (2, 4), (3, 4), (4, 5)]:
@@ -171,7 +208,7 @@ for i, (t, d, cmd, kind) in enumerate(apps):
             b.append(f'<polyline points="{" ".join(pts)}" class="{cls} thin"/>')
     b.append("</g>")
     ym, x = Y0 + i * (TH + GAP) + TH / 2, KX + KW
-    b.append(P(f"M{x},{ym} L{AX},{ym}"))
+    b.append(P(f"M{x + 1.25},{ym} L{AX - 0.5},{ym}"))  # same length as the input arrows: kernel border to application border
 fig = (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Draft Figure 1: inputs, impg query kernel and seven applications">'
        f'<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5563"/></marker></defs>'
        + "".join(b) + "</svg>")
@@ -224,10 +261,10 @@ th{{font-weight:600;color:var(--mut)}}
 .panel{{fill:#fff;stroke:#cfd6de}}.app{{fill:#fff;stroke:#cfd6de}}.tbdbox{{stroke-dasharray:5 4;stroke:#8a94a1}}
 .start{{fill:none;stroke:#141b23;stroke-width:2.5}}.halo{{fill:#f0b49c}}.sm{{stroke-width:2.1}}.kernel{{fill:#fff;stroke:#c9481a;stroke-width:2.5}}
 .seq{{fill:#c7cfd8}}.k{{fill:#c9481a}}.k2{{fill:#c9481a;fill-opacity:.6}}.k3{{fill:#c9481a;fill-opacity:.3}}.off{{fill:#fff;stroke:#8a94a1}}
-.paper .alnb{{fill:#141b23;fill-opacity:.07}}.band3{{fill:none;stroke:#c9481a;stroke-opacity:.18;stroke-width:18}}.band2{{fill:#c9481a;fill-opacity:.15}}
+.paper .alnb{{fill:#141b23;fill-opacity:.07}}.paper .sync{{fill:#fff;stroke:#c9481a;stroke-width:2}}.paper .hop1{{fill:#c9481a;fill-opacity:.2}}.paper .hop2{{fill:#d9a400;fill-opacity:.3}}.paper .hop3{{fill:#3d8a4f;fill-opacity:.2}}.kd2{{stroke:#b08500;stroke-width:1.2;stroke-dasharray:4 3;fill:none}}.kd3{{stroke:#3d8a4f;stroke-width:1.2;stroke-dasharray:4 3;fill:none}}.band3{{fill:none;stroke:#c9481a;stroke-opacity:.18;stroke-width:18}}.band2{{fill:#c9481a;fill-opacity:.15}}
 .chip{{fill:#fff;stroke:#8a94a1}}
 .arr{{stroke:#4a5563;stroke-width:1.5;fill:none;marker-end:url(#ah)}}
-.pa{{stroke:#4a5563;stroke-width:2;fill:none}}.pb{{stroke:#4a5563;stroke-width:2;stroke-dasharray:5 3;fill:none}}.wt{{fill:#fff}}.paper .wtx{{fill:#fff;font-weight:600}}.paper .s8{{font-size:12.5px}}.thin{{stroke-width:1.2}}.lnk2{{stroke:#111;stroke-width:2}}.lnk{{stroke:#4a5563;stroke-width:1.2;fill:none}}.path{{fill:#4a5563}}.kd{{stroke:#c9481a;stroke-width:1.2;stroke-dasharray:4 3;fill:none}}.ax{{stroke:#8a94a1;stroke-width:1.2}}
+.pa{{stroke:#4a5563;stroke-width:2;fill:none}}.pb{{stroke:#4a5563;stroke-width:2;stroke-dasharray:5 3;fill:none}}.wt{{fill:#fff}}.paper .wtx{{fill:#fff;font-weight:600}}.paper .s8{{font-size:12.5px}}.thin{{stroke-width:1.2}}.lnk2{{stroke:#111;stroke-width:2}}.lnk{{stroke:#4a5563;stroke-width:1.2;fill:none}}.path{{fill:#4a5563}}.kd{{stroke:#c9481a;stroke-width:1.2;stroke-dasharray:4 3;fill:none}}.ax{{stroke:#8a94a1;stroke-width:1.2}}.arcg{{stroke:#8a94a1;stroke-width:1.3;fill:none}}.arck{{stroke:#c9481a;stroke-width:2;fill:none}}
 @media(max-width:600px){{table{{font-size:13px}}th:nth-child(3),td:nth-child(3){{display:none}}}}
 </style></head><body>
 <div class="band">

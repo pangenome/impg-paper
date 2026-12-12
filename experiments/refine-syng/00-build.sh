@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Build impg main ($MAIN, from GitHub) as base, and main + the branch feat/refine-syng (from a git bundle made on the laptop) as fix.
 # Also builds impg main $NOW (refine on .syng merged, #410) as main, and main + fix/refine-merge-homolog-axis (from a bundle) as merge.
-# Usage: 00-build.sh <base|fix|main|merge>   (fix expects $W/impg-refine-syng.bundle, merge $W/impg-refine-merge.bundle)
+# Also builds impg main $MERGED (#412) as seq, and main + feat/refine-joint-flanks (from a bundle) as joint.
+# Usage: 00-build.sh <base|fix|main|merge|seq|joint>   (fix expects $W/impg-refine-syng.bundle, merge $W/impg-refine-merge.bundle, joint $W/impg-refine-joint.bundle)
 set -euxo pipefail
 source "$(dirname "$0")/config.sh"
 source $B/ci-tmp/env.sh
@@ -15,6 +16,8 @@ case $name in
   fix) git -C $R fetch -q $W/impg-refine-syng.bundle "+refs/heads/feat/refine-syng:refs/heads/fix"; ref=fix ;;
   main) ref=$NOW ;;
   merge) git -C $R fetch -q $W/impg-refine-merge.bundle "+refs/heads/fix/refine-merge-homolog-axis:refs/heads/merge"; ref=merge ;;
+  seq) ref=$MERGED ;;
+  joint) git -C $R fetch -q $W/impg-refine-joint.bundle "+refs/heads/feat/refine-joint-flanks:refs/heads/joint"; ref=joint ;;
 esac
 git -C $R checkout -q --detach $ref
 git -C $R submodule update -q --init --recursive

@@ -1,0 +1,12 @@
+syng	Evaluated 98 of 98 flank pairs for region S288C#0#chrVII:1065456-1083832
+syng	Evaluated 13 of 63 flank pairs for region S288C#0#chrXV:154483-166726
+syng	Evaluated 6 of 48 flank pairs for region S288C#0#chrII:555309-566967
+syng	Evaluated 63 of 63 flank pairs for region S288C#0#chrVII:877544-890293
+syng	Evaluated 17 of 48 flank pairs for region S288C#0#chrIII:137913-149493
+syng	Evaluated 168 of 168 flank pairs for region S288C#0#chrXII:464291-486338
+syng	Evaluated 3 of 3 flank pairs for region S288C#0#chrVI:54092-56032
+syng	Evaluated 63 of 63 flank pairs for region S288C#0#chrXII:469291-481338
+syng	Evaluated 2 of 143 flank pairs for region S288C#0#chrVIII:213042-233213
+syng	Evaluated 48 of 48 flank pairs for region S288C#0#chrIII:91467-102883
+syng	Evaluated 48 of 48 flank pairs for region S288C#0#chrVI:49092-61032
+syng	Evaluated 35 of 35 flank pairs for region S288C#0#chrVII:1070456-1078832

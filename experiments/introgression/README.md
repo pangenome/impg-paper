@@ -502,3 +502,27 @@ Heterozygous intervals (`published_heterozygous.tsv`, scored apart): DBVPG6765 c
 Note: `lift.log.txt`, `identity.log.txt` and `rulea.log.txt` hold the lines of a first run that stopped at the heterozygous scoring (division by zero in `33-runscore.py` for a haplotype without intervals) and of the complete run.
 
 The strict-marker runs and the D'Angiolo-marker runs are built by us. Their tables are now labelled `supp_built_by_us_*` in `results/final/`.
+
+### Confirmed truth: D'Angiolo intervals confirmed by Peter et al. 2018, plus the AIS S. kudriavzevii introgressions (2026-12-12)
+
+Goal set by the user on 2026-12-12: the truth holds only introgressions already confirmed in other published works, so that we are sure they are in the assemblies.
+
+Part 1: the AIS S. kudriavzevii introgressions confirmed by ScRAP (O'Donnell et al. 2023, text and Fig. 4e) on the same assemblies: chrVI whole and chrVII nearly whole on one homolog, the left end of chrIV on the other (the positive control of the section "Positive controls on known Alpechin introgressions").
+
+Part 2: the D'Angiolo 2020 per-strain homozygous S. paradoxus intervals (MOESM7, the 300 intervals of the section above) that Peter et al. 2018 (Nature, doi 10.1038/s41586-018-0030-5) confirm in the same strain.
+
+Peter et al. 2018 data (read 2026-12-12; Methods "Detection of non-reference material", "Pangenome definition", "Pangenome CNVs", "Inference of pangenome origin", and Data availability):
+- Supplementary Table 3 (MOESM3, "Variable ORFs overview"): 2,855 variable pangenome ORFs with "Origin assignment" (Introgression 913) and "Origin (closest hit)"; 885 introgressed ORFs have S. paradoxus as closest hit.
+- genesMatrix_PresenceAbsence.tab.gz (Data availability, http://1002genomes.u-strasbg.fr/files/): presence (1) or absence (0) of each of the 7,796 pangenome ORFs in each of the 1,011 isolates, from read mapping (BWA, samtools -q 20 -F 260). Joined to Table S3 by pangenome ORF ID (all 2,855 rows found).
+- allORFs_pangenome.fasta.gz (Data availability): the ORF sequences.
+- Definition: introgressed ORFs are non-reference ORFs (assembly sequence not aligned to S288C R64-1-1 at more than 95% identity, annotated, collapsed at 95% identity over 75% of the shorter ORF) whose BLASTN best hits trace them to another species.
+- Strain names: Table S1 standardized names AHL (CBS3081), AIE (CBS2910), AVB (CECT10266), CPG (1560), all "2. Alpechin".
+- Introgressed S. paradoxus ORFs present: AHL 279, AIE 256, AVB 249, CPG 241 (11 of the 885 are NA in each strain).
+
+Confirmation rule (one rule, no threshold of ours), committed before any scoring:
+- A D'Angiolo homozygous S. paradoxus interval of strain X is confirmed when at least one ORF that Peter lists as introgressed from S. paradoxus (Table S3) and present in X (matrix value 1) lies fully inside the interval.
+- ORF position: the primary alignment of Peter's ORF sequence (allORFs_pangenome.fasta) to DBVPG6765#0 by minimap2 -cx asm20 (the coordinates of the D'Angiolo intervals). We use the sequence and not the S288C ortholog name because 241 of the 885 ORFs have no S288C ortholog name in Table S3.
+- For information only, we also count the intervals that such an ORF overlaps by at least 1 bp; scoring uses full containment.
+- The confirmed intervals keep their D'Angiolo coordinates and their lift to the haplotypes (section above); nothing else changes.
+
+Scoring on the confirmed set: impg untangle -w 100 of the impg align default, rule (a) and the frozen rule (b) configurations of the section above (not re-tuned), next to hs11 and wfmash70.

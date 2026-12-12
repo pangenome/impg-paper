@@ -57,3 +57,13 @@ Rule 2s, synteny. A copy is orthologous when it lies on the target sequence and 
 In the query's own haplotype the copy in place is the query itself, not a homolog, so that haplotype has no ortholog to prefer and its other copies are all kept.
 
 Pass criterion (user, 2026-12-12): against both alignments (FastGA 1:1 and wfmash), Rule 1 + Rule 2s must add no PAF-only interval relative to Rule 1 alone, on the complex and all gene regions (holdout), and it should reduce SYNG-only intervals.
+
+## Rule 2c, chain 1:1, replaces Rule 2s before it was scored (coordinator and user, 2026-12-12)
+
+Rule 2s above was never scored. The coordinator asked for one definition shared with the SweepGA chain 1:1 that the user approved for FastGA (experiments/hapseeds README, impg-paper 57ae355), so SYNG and FastGA keep the same copies. Rule 2c:
+- Chain: anchors between the query sequence and one target sequence, same strand, increasing on both, with gaps of at most 50 kb on each (SweepGA `--scaffold-jump` default) and a span of at least 10 kb (`--scaffold-mass` default). For SYNG we build these chains on the query region extended by 50 kb on each side (clipped to the sequence), so that a copy is judged by its syntenic block, not only by the query bases: a chain member within the region has its neighbour within 50 kb by definition.
+- Competition: per target haplotype (PanSN `sample#haplotype`), the chains compete 1:1 on both axes across all its sequences with SweepGA's `plane_sweep_both` (one per query position, one per target position, overlap threshold 0.5, the `--scaffold-overlap` default), scored as SweepGA does: identity x ln(query span), identity = exact-match bp of the anchors / query span. Target positions of different sequences never overlap.
+- A homolog that the query returns (Rule 1 chain in the region) is kept when it shares an anchor with a winning chain, dropped when it overlaps a winning chain on the query axis or on the target axis without being part of it (any overlap), and kept as today when no winning chain overlaps it.
+- Own haplotype: the same 1:1 applies; the query's own copy in place always counts as a winning chain.
+Difference from SweepGA, by design: the unit is one query region (plus its 50 kb flanks), not the whole genome pair, because SYNG answers queries; a copy that wins only outside the extended region is not seen.
+Pass criterion unchanged: no PAF-only interval added against FastGA 1:1 and wfmash relative to Rule 1 alone, on the complex and all gene regions; fewer SYNG-only intervals.

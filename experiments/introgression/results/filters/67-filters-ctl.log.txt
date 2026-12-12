@@ -1,0 +1,196 @@
+++ dirname scripts/67-filters.sh
++ source scripts/07-ctl-config.sh
++++ hostname -s
+++ '[' lambda01 = lambda01 ']'
+++ ROOT=/mnt/nvme3n1/guarracino/impg-paper/yeast235
+++ W=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl
+++ S=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts
+++ IMPG=/mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg
+++ FA_ALL=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.fa
+++ SP_ALL=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.species.tsv
+++ GFF=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ref/sgd/saccharomyces_cerevisiae.gff.gz
+++ Y12=/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/fig5
+++ Y12FA=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/yeast12.fa
+++ TOOLS=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin
+++ export PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ T=32
+++ PY=/usr/bin/python3
+++ ALPECHIN='AHL#0 AIE#0 AVB#0 CPG_1a#0'
+++ export TZ=MST7
+++ TZ=MST7
+++ export TMPDIR=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
+++ TMPDIR=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
+++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
++ panel=ctl
++ H=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/chain11
++ SW_TODAY=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/chain11/sweepga/target/release/sweepga
++ SW_CHAIN=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/chain11/target-fix/release/sweepga
++ P=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl
++ R=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/raw/ctl
++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/raw/ctl
++ '[' ctl = ctl ']'
++ Q='AHL#0 AIE#0 AVB#0 CPG_1a#0'
++ DEF=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/def/aln/alignments.paf
++ log 'start: panel ctl, queries AHL#0 AIE#0 AVB#0 CPG_1a#0'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:57:46 MST] start: panel ctl, queries AHL#0 AIE#0 AVB#0 CPG_1a#0'
+[2026-12-12 09:57:46 MST] start: panel ctl, queries AHL#0 AIE#0 AVB#0 CPG_1a#0
++ /usr/bin/time -v -o /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/raw/ctl/align.time /mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-6546e0a/target/release/impg align --sequence-files /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa --format paf --no-filter --sparsify none -o /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/raw/ctl/aln --temp-dir /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp -t 32 -v 2
++ RAW=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/raw/ctl/aln/alignments.paf
+++ wc -l
++ log 'raw PAF: 595605 records'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 10:01:27 MST] raw PAF: 595605 records'
+[2026-12-12 10:01:27 MST] raw PAF: 595605 records
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/chain11/sweepga/target/release/sweepga /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/raw/ctl/aln/alignments.paf --num-mappings 1:1 -t 32
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/chain11/target-fix/release/sweepga /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/raw/ctl/aln/alignments.paf --num-mappings 1:1 -t 32
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/hapseeds/chain11/sweepga/target/release/sweepga /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/raw/ctl/aln/alignments.paf --num-mappings many:many -t 32
++ for f in today chain11 mm
+++ wc -l
++ log 'today: 300573 records'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 10:02:40 MST] today: 300573 records'
+[2026-12-12 10:02:40 MST] today: 300573 records
++ for f in today chain11 mm
+++ wc -l
++ log 'chain11: 311149 records'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 10:02:41 MST] chain11: 311149 records'
+[2026-12-12 10:02:41 MST] chain11: 311149 records
++ for f in today chain11 mm
+++ wc -l
++ log 'mm: 369821 records'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 10:02:41 MST] mm: 369821 records'
+[2026-12-12 10:02:41 MST] mm: 369821 records
+++ cut -f1-12 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/raw/ctl/today.paf
+++ sort
+++ md5sum
+++ cut -c1-32
++ a=fe428a249221507d444a86d4e4f8aa71
+++ cut -f1-12 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/def/aln/alignments.paf
+++ sort
+++ md5sum
+++ cut -c1-32
++ b=fe428a249221507d444a86d4e4f8aa71
+++ wc -l
++ log 'today first 12 columns md5 fe428a249221507d444a86d4e4f8aa71, default PAF fe428a249221507d444a86d4e4f8aa71 (300573 records)'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 10:02:48 MST] today first 12 columns md5 fe428a249221507d444a86d4e4f8aa71, default PAF fe428a249221507d444a86d4e4f8aa71 (300573 records)'
+[2026-12-12 10:02:48 MST] today first 12 columns md5 fe428a249221507d444a86d4e4f8aa71, default PAF fe428a249221507d444a86d4e4f8aa71 (300573 records)
++ '[' fe428a249221507d444a86d4e4f8aa71 = fe428a249221507d444a86d4e4f8aa71 ']'
++ for v in chain11 mm
++ '[' ctl = ctl ']'
++ D=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11
++ O=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/untangle/ctl/w100/untangle
++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/untangle/ctl/w100/untangle /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/aln
++ cp /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/raw/ctl/chain11.paf /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/aln/alignments.paf
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg index -a /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/aln/alignments.paf -i /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/ctl.impg -t 32
++ cut -f1,6 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/aln/alignments.paf
++ tr '\t' '\n'
++ sort -u
++ for h in $Q
++ n=AHL-0
++ grep '^AHL#0#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/indexed.txt
++ grep -v '^AHL#0#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/indexed.txt
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg untangle -a /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/aln/alignments.paf -i /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/ctl.impg --sequence-files /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa -Q /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/untangle/ctl/w100/untangle/AHL-0.q.txt -R /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/untangle/ctl/w100/untangle/AHL-0.r.txt -w 100 -n 0 -t 32
+++ wc -l
+++ grep -vc '^#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/untangle/ctl/w100/untangle/AHL-0.bedpe
++ log 'chain11 AHL#0: 342 targets, 2228537 BEDPE rows'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 10:03:09 MST] chain11 AHL#0: 342 targets, 2228537 BEDPE rows'
+[2026-12-12 10:03:09 MST] chain11 AHL#0: 342 targets, 2228537 BEDPE rows
++ for h in $Q
++ n=AIE-0
++ grep '^AIE#0#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/indexed.txt
++ grep -v '^AIE#0#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/indexed.txt
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg untangle -a /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/aln/alignments.paf -i /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/ctl.impg --sequence-files /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa -Q /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/untangle/ctl/w100/untangle/AIE-0.q.txt -R /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/untangle/ctl/w100/untangle/AIE-0.r.txt -w 100 -n 0 -t 32
+++ wc -l
+++ grep -vc '^#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/untangle/ctl/w100/untangle/AIE-0.bedpe
++ log 'chain11 AIE#0: 342 targets, 2227569 BEDPE rows'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 10:03:28 MST] chain11 AIE#0: 342 targets, 2227569 BEDPE rows'
+[2026-12-12 10:03:28 MST] chain11 AIE#0: 342 targets, 2227569 BEDPE rows
++ for h in $Q
++ n=AVB-0
++ grep '^AVB#0#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/indexed.txt
++ grep -v '^AVB#0#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/indexed.txt
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg untangle -a /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/aln/alignments.paf -i /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/ctl.impg --sequence-files /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa -Q /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/untangle/ctl/w100/untangle/AVB-0.q.txt -R /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/untangle/ctl/w100/untangle/AVB-0.r.txt -w 100 -n 0 -t 32
+++ wc -l
+++ grep -vc '^#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/untangle/ctl/w100/untangle/AVB-0.bedpe
++ log 'chain11 AVB#0: 342 targets, 2229893 BEDPE rows'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 10:03:44 MST] chain11 AVB#0: 342 targets, 2229893 BEDPE rows'
+[2026-12-12 10:03:44 MST] chain11 AVB#0: 342 targets, 2229893 BEDPE rows
++ for h in $Q
++ n=CPG_1a-0
++ grep '^CPG_1a#0#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/indexed.txt
++ grep -v '^CPG_1a#0#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/indexed.txt
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg untangle -a /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/aln/alignments.paf -i /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/ctl.impg --sequence-files /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa -Q /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/untangle/ctl/w100/untangle/CPG_1a-0.q.txt -R /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/untangle/ctl/w100/untangle/CPG_1a-0.r.txt -w 100 -n 0 -t 32
+++ wc -l
+++ grep -vc '^#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/chain11/untangle/ctl/w100/untangle/CPG_1a-0.bedpe
++ log 'chain11 CPG_1a#0: 342 targets, 2239624 BEDPE rows'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 10:04:03 MST] chain11 CPG_1a#0: 342 targets, 2239624 BEDPE rows'
+[2026-12-12 10:04:03 MST] chain11 CPG_1a#0: 342 targets, 2239624 BEDPE rows
++ '[' ctl = ais ']'
++ for v in chain11 mm
++ '[' ctl = ctl ']'
++ D=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm
++ O=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/untangle/ctl/w100/untangle
++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/untangle/ctl/w100/untangle /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/aln
++ cp /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/raw/ctl/mm.paf /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/aln/alignments.paf
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg index -a /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/aln/alignments.paf -i /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/ctl.impg -t 32
++ cut -f1,6 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/aln/alignments.paf
++ tr '\t' '\n'
++ sort -u
++ for h in $Q
++ n=AHL-0
++ grep '^AHL#0#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/indexed.txt
++ grep -v '^AHL#0#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/indexed.txt
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg untangle -a /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/aln/alignments.paf -i /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/ctl.impg --sequence-files /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa -Q /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/untangle/ctl/w100/untangle/AHL-0.q.txt -R /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/untangle/ctl/w100/untangle/AHL-0.r.txt -w 100 -n 0 -t 32
+++ wc -l
+++ grep -vc '^#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/untangle/ctl/w100/untangle/AHL-0.bedpe
++ log 'mm AHL#0: 342 targets, 2329612 BEDPE rows'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 10:04:31 MST] mm AHL#0: 342 targets, 2329612 BEDPE rows'
+[2026-12-12 10:04:31 MST] mm AHL#0: 342 targets, 2329612 BEDPE rows
++ for h in $Q
++ n=AIE-0
++ grep '^AIE#0#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/indexed.txt
++ grep -v '^AIE#0#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/indexed.txt
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg untangle -a /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/aln/alignments.paf -i /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/ctl.impg --sequence-files /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa -Q /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/untangle/ctl/w100/untangle/AIE-0.q.txt -R /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/untangle/ctl/w100/untangle/AIE-0.r.txt -w 100 -n 0 -t 32
+++ wc -l
+++ grep -vc '^#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/untangle/ctl/w100/untangle/AIE-0.bedpe
++ log 'mm AIE#0: 342 targets, 2315304 BEDPE rows'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 10:04:47 MST] mm AIE#0: 342 targets, 2315304 BEDPE rows'
+[2026-12-12 10:04:47 MST] mm AIE#0: 342 targets, 2315304 BEDPE rows
++ for h in $Q
++ n=AVB-0
++ grep '^AVB#0#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/indexed.txt
++ grep -v '^AVB#0#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/indexed.txt
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg untangle -a /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/aln/alignments.paf -i /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/ctl.impg --sequence-files /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa -Q /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/untangle/ctl/w100/untangle/AVB-0.q.txt -R /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/untangle/ctl/w100/untangle/AVB-0.r.txt -w 100 -n 0 -t 32
+++ wc -l
+++ grep -vc '^#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/untangle/ctl/w100/untangle/AVB-0.bedpe
++ log 'mm AVB#0: 342 targets, 2308316 BEDPE rows'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 10:05:07 MST] mm AVB#0: 342 targets, 2308316 BEDPE rows'
+[2026-12-12 10:05:07 MST] mm AVB#0: 342 targets, 2308316 BEDPE rows
++ for h in $Q
++ n=CPG_1a-0
++ grep '^CPG_1a#0#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/indexed.txt
++ grep -v '^CPG_1a#0#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/indexed.txt
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg untangle -a /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/aln/alignments.paf -i /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/ctl.impg --sequence-files /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa -Q /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/untangle/ctl/w100/untangle/CPG_1a-0.q.txt -R /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/untangle/ctl/w100/untangle/CPG_1a-0.r.txt -w 100 -n 0 -t 32
+++ wc -l
+++ grep -vc '^#' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/mm/untangle/ctl/w100/untangle/CPG_1a-0.bedpe
++ log 'mm CPG_1a#0: 342 targets, 2346682 BEDPE rows'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 10:05:26 MST] mm CPG_1a#0: 342 targets, 2346682 BEDPE rows'
+[2026-12-12 10:05:26 MST] mm CPG_1a#0: 342 targets, 2346682 BEDPE rows
++ '[' ctl = ais ']'
++ log end
+++ date '+%F %T %Z'
++ echo '[2026-12-12 10:05:26 MST] end'
+[2026-12-12 10:05:26 MST] end

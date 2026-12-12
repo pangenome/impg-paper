@@ -631,3 +631,16 @@ Ladder results (run 2026-12-12 09:19 to 09:22 MST, after the plan was committed 
 | today, impg default 1:1 (`hapseeds/chain11/today.paf`) | 110,904 | 3 of 3 | 0.9631 | 97,562 | 27,276 |
 | 1:1 on chains (`hapseeds/chain11/chain.paf`) | 114,768 | 3 of 3 | 0.9711 | 126,262 | 65,026 |
 | many:many with haplotype seeds (`hapseeds/mal1/mm/alignments.paf`) | 132,559 | 3 of 3 | 0.9751 | 190,562 | 73,054 |
+
+### Filter comparison on the main panels with rule (c) (request of the sweepga chain-filter agent, 2026-12-12 09:57 to 10:06 MST)
+
+`67-filters.sh ctl|ais`: one unfiltered FastGA -H -f2 alignment per panel (impg 6546e0a `--no-filter --sparsify none`; ctl 595,605 records, ais 701,694), filtered by sweepga 59ecb30 `--num-mappings 1:1` (today), sweepga target-fix `--num-mappings 1:1` (1:1 on chains) and sweepga 59ecb30 `--num-mappings many:many`. Today's output equals the impg align default PAF in the first 12 columns on both panels (md5 of the sorted columns identical, 300,573 and 352,611 records), so the default rows are the default runs above. Then index and untangle -w 100 -n 0 (impg d98a430), rule (c) and the same scorers (`62-ladder.sh`; scores in `results/filters/` and `results/ladder/`).
+
+| filter | records ctl / ais | 173 confirmed: found, recall, false interior / end bp | 300 D'Angiolo: found, recall, false interior / end bp | AIS: found, recall, false interior / end bp |
+|---|---|---|---|---|
+| today 1:1 (default) | 300,573 / 352,611 | 173, 0.9721, 495,004 / 471,415 | 298, 0.9678, 302,335 / 423,164 | 3, 0.9628, 168,500 / 40,298 |
+| 1:1 on chains | 311,149 / 365,075 | 173, 0.9721, 539,251 / 556,969 | 298, 0.9678, 346,582 / 508,718 | 3, 0.9714, 241,000 / 67,500 |
+| many:many | 369,821 / 435,243 | 173, 0.9736, 508,504 / 713,113 | 298, 0.9690, 315,835 / 664,862 | 3, 0.9748, 208,200 / 77,097 |
+
+- On the 173, today and chain have the same S. paradoxus bp inside the intervals (1,643,961 bp; many:many 1,646,461), while chain adds 134,553 bp of S. paradoxus calls elsewhere (2,726,681 against 2,592,128 bp).
+- AIS false bp, yeast12 against the ais panel (default, rule (c)): 97,562 / 27,276 against 168,500 / 40,298. The difference is in S. paradoxus calls, 44,738 bp on yeast12 against 134,398 bp on the ais panel (S. kudriavzevii false calls 80,100 against 74,400 bp). The ais panel has 11 S. paradoxus haplotypes, yeast12 has 2; the largest block is 56,000 bp of S. paradoxus calls on AIS#1 chrXII in the ais panel. We did not separate the panel from the alignment run.

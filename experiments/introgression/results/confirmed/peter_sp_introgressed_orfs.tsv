@@ -1,0 +1,886 @@
+pangenome_id	annotation_name	sgd_ortholog	origin_assignment	origin_closest_hit	length
+58	58-augustus_masked-11091-BAF_6	YDR510W	Introgression	S. paradoxus	306
+60	60-augustus_masked-11172-CPM_4	YHR207C	Introgression	S. paradoxus	1419
+61	61-augustus_masked-11216-CPN_4		Introgression	S. paradoxus	942
+62	62-augustus_masked-11537-CPG_1	YFL021W	Introgression	S. paradoxus	1395
+63	63-augustus_masked-11538-CPG_1	YFL014W	Introgression	S. paradoxus	330
+64	64-augustus_masked-11538-CPG_1	YFL018C	Introgression	S. paradoxus	1500
+65	65-augustus_masked-11538-CPG_1	YFL017C	Introgression	S. paradoxus	480
+66	66-augustus_masked-11538-CPG_1	YFL016C	Introgression	S. paradoxus	1533
+80	80-augustus_masked-12142-CPK_4		Introgression	S. paradoxus	1134
+85	85-augustus_masked-12217-ALI_5		Introgression	S. paradoxus	843
+91	91-augustus_masked-1266-AHB_2	YCR004C	Introgression	S. paradoxus	750
+92	92-augustus_masked-1266-AHB_2	YCR002C	Introgression	S. paradoxus	969
+93	93-augustus_masked-1266-AHB_2	YCR005C	Introgression	S. paradoxus	1383
+95	95-augustus_masked-1364-CFF_4	YCL001W	Introgression	S. paradoxus	567
+96	96-augustus_masked-1372-CFF_4		Introgression	S. paradoxus	543
+97	97-augustus_masked-1375-CFF_4	YIL164C	Introgression	S. paradoxus	969
+98	98-augustus_masked-1375-CFF_4	YIL166C	Introgression	S. paradoxus	1629
+99	99-augustus_masked-1375-CFF_4	YIL161W	Introgression	S. paradoxus	738
+100	100-augustus_masked-1375-CFF_4	YIL162W	Introgression	S. paradoxus	1599
+101	101-augustus_masked-1375-CFF_4		Introgression	S. paradoxus	1011
+102	102-augustus_masked-1433-AAT_3		Introgression	S. paradoxus	2352
+108	108-augustus_masked-1649-AIE_1	YER065C	Introgression	S. paradoxus	1674
+109	109-augustus_masked-1649-AIE_1	YER064C	Introgression	S. paradoxus	1518
+110	110-augustus_masked-1649-AIE_1	YER062C	Introgression	S. paradoxus	753
+111	111-augustus_masked-1649-AIE_1	YER061C	Introgression	S. paradoxus	1329
+112	112-augustus_masked-1649-AIE_1		Introgression	S. paradoxus	516
+113	113-augustus_masked-1649-AIE_1	YER063W	Introgression	S. paradoxus	651
+114	114-augustus_masked-1654-AIE_1	YGL041W-A	Introgression	S. paradoxus	465
+115	115-augustus_masked-1654-AIE_1	YGL040C	Introgression	S. paradoxus	1029
+116	116-augustus_masked-1659-AIE_1	YEL071W	Introgression	S. paradoxus	1491
+117	117-augustus_masked-1659-AIE_1		Introgression	S. paradoxus	615
+118	118-augustus_masked-1661-AIE_1	YDR531W	Introgression	S. paradoxus	1080
+119	119-augustus_masked-1663-AIE_1		Introgression	S. paradoxus	357
+120	120-augustus_masked-1671-AIE_1	YIL013C	Introgression	S. paradoxus	4239
+121	121-augustus_masked-1683-AIE_1	YMR179W	Introgression	S. paradoxus	2280
+122	122-augustus_masked-1684-AIE_1		Introgression	S. paradoxus	570
+123	123-augustus_masked-1685-AIE_1		Introgression	S. paradoxus	642
+124	124-augustus_masked-1688-AIE_1	YJR107W	Introgression	S. paradoxus	1062
+125	125-augustus_masked-1689-AIE_1	YJR153W	Introgression	S. paradoxus	1086
+126	126-augustus_masked-1689-AIE_1		Introgression	S. paradoxus	3054
+127	127-augustus_masked-1689-AIE_1		Introgression	S. paradoxus	696
+128	128-augustus_masked-1697-AIE_1	YDL240W	Introgression	S. paradoxus	3054
+129	129-augustus_masked-1697-AIE_1	YDL235C	Introgression	S. paradoxus	504
+130	130-augustus_masked-1697-AIE_1	YDL238C	Introgression	S. paradoxus	1458
+131	131-augustus_masked-1697-AIE_1	YDL239C	Introgression	S. paradoxus	2379
+132	132-augustus_masked-1697-AIE_1		Introgression	S. paradoxus	1131
+133	133-augustus_masked-1698-AIE_1		Introgression	S. paradoxus	375
+134	134-augustus_masked-1700-AIE_1	YPR156C	Introgression	S. paradoxus	1869
+135	135-augustus_masked-1700-AIE_1	YPR155C	Introgression	S. paradoxus	1851
+136	136-augustus_masked-1700-AIE_1	YPR152C	Introgression	S. paradoxus	1365
+137	137-augustus_masked-1700-AIE_1	YPR151C	Introgression	S. paradoxus	615
+138	138-augustus_masked-1700-AIE_1	YPR148C	Introgression	S. paradoxus	1287
+139	139-augustus_masked-1700-AIE_1	YPR147C	Introgression	S. paradoxus	915
+140	140-augustus_masked-1700-AIE_1	YPR143W	Introgression	S. paradoxus	744
+141	141-augustus_masked-1706-AIE_1	YDR346C	Introgression	S. paradoxus	1452
+147	147-augustus_masked-1985-AID_2		Introgression	S. paradoxus	4689
+156	156-augustus_masked-2151-BRV_4	YLR461W	Introgression	S. paradoxus	363
+157	157-augustus_masked-2154-BRV_4	YBR295W	Introgression	S. paradoxus	3828
+158	158-augustus_masked-2154-BRV_4	YBR297W	Introgression	S. paradoxus	1407
+169	169-augustus_masked-2392-BTV_5		Introgression	S. paradoxus	801
+170	170-augustus_masked-2392-BTV_5	YFR055W	Introgression	S. paradoxus	1206
+176	176-augustus_masked-2799-CPI_4	YAR042W	Introgression	S. paradoxus	3594
+177	177-augustus_masked-2802-CPI_4	YOL137W	Introgression	S. paradoxus	1590
+178	178-augustus_masked-2804-CPI_4	YNL256W	Introgression	S. paradoxus	2475
+179	179-augustus_masked-2806-CPI_4	YHR208W	Introgression	S. paradoxus	1182
+180	180-augustus_masked-2809-CPI_4	YHR182W	Introgression	S. paradoxus	2364
+181	181-augustus_masked-2810-CPI_4		Introgression	S. paradoxus	480
+182	182-augustus_masked-2811-CPI_4	YNR063W	Introgression	S. paradoxus	1836
+183	183-augustus_masked-2811-CPI_4		Introgression	S. paradoxus	543
+184	184-augustus_masked-2814-CPI_4	YHL012W	Introgression	S. paradoxus	1482
+185	185-augustus_masked-2814-CPI_4	YHL014C	Introgression	S. paradoxus	1218
+186	186-augustus_masked-2814-CPI_4	YHL013C	Introgression	S. paradoxus	930
+187	187-augustus_masked-2814-CPI_4	YHL011C	Introgression	S. paradoxus	963
+188	188-augustus_masked-2814-CPI_4	YHL010C	Introgression	S. paradoxus	1758
+189	189-augustus_masked-2814-CPI_4	YHL009C	Introgression	S. paradoxus	1023
+192	192-augustus_masked-2854-CPI_4	YOL152W	Introgression	S. paradoxus	1860
+193	193-augustus_masked-2860-CPI_4	YBR294W	Introgression	S. paradoxus	2595
+194	194-augustus_masked-2860-CPI_4	YBR293W	Introgression	S. paradoxus	1686
+195	195-augustus_masked-2861-CPI_4	YNL181W	Introgression	S. paradoxus	1221
+196	196-augustus_masked-2861-CPI_4	YNL196C	Introgression	S. paradoxus	906
+197	197-augustus_masked-2861-CPI_4	YNL195C	Introgression	S. paradoxus	786
+198	198-augustus_masked-2861-CPI_4	YNL194C	Introgression	S. paradoxus	672
+199	199-augustus_masked-2861-CPI_4	YNL185C	Introgression	S. paradoxus	480
+200	200-augustus_masked-2861-CPI_4	YNL183C	Introgression	S. paradoxus	2373
+202	202-augustus_masked-2866-CPI_4	YHR179W	Introgression	S. paradoxus	1203
+206	206-augustus_masked-3085-AHL_3	YLR459W	Introgression	S. paradoxus	1185
+207	207-augustus_masked-3085-AHL_3	YLR456W	Introgression	S. paradoxus	615
+208	208-augustus_masked-3088-AHL_3	YDR051C	Introgression	S. paradoxus	1005
+210	210-augustus_masked-3103-AHL_3	YDR262W	Introgression	S. paradoxus	816
+211	211-augustus_masked-3105-AHL_3	YKL222C	Introgression	S. paradoxus	2115
+212	212-augustus_masked-3105-AHL_3	YKL220C	Introgression	S. paradoxus	2136
+224	224-augustus_masked-365-YDJ		Introgression	S. paradoxus	930
+227	227-augustus_masked-3919-CCQ_1		Introgression	S. paradoxus	882
+233	233-augustus_masked-4747-CNV_4		Introgression	S. paradoxus	1641
+234	234-augustus_masked-4747-CNV_4		Introgression	S. paradoxus	1935
+235	235-augustus_masked-4747-CNV_4		Introgression	S. paradoxus	867
+236	236-augustus_masked-4748-CNV_4		Introgression	S. paradoxus	1092
+241	241-augustus_masked-4866-BCP_8	YJR160C,YDL247W	Introgression	S. paradoxus	1836
+243	243-augustus_masked-4867-BCP_8		Introgression	S. paradoxus	384
+253	253-augustus_masked-5248-CIL_2	YIL159W	Introgression	S. paradoxus	4110
+254	254-augustus_masked-5425-CDT_2	YEL063C	Introgression	S. paradoxus	1773
+255	255-augustus_masked-5427-CDT_2	YER164W	Introgression	S. paradoxus	4407
+256	256-augustus_masked-5427-CDT_2	YER161C	Introgression	S. paradoxus	1002
+257	257-augustus_masked-5427-CDT_2	YER163C	Introgression	S. paradoxus	699
+258	258-augustus_masked-5430-CDT_2	YDR520C	Introgression	S. paradoxus	2319
+259	259-augustus_masked-5430-CDT_2	YDR524C	Introgression	S. paradoxus	1449
+261	261-augustus_masked-5430-CDT_2	YDR518W	Introgression	S. paradoxus	1554
+262	262-augustus_masked-5430-CDT_2	YDR519W	Introgression	S. paradoxus	408
+263	263-augustus_masked-5432-CDT_2		Introgression	S. paradoxus	1212
+264	264-augustus_masked-5482-AQA_4	YDR007W	Introgression	S. paradoxus	675
+265	265-augustus_masked-5486-AQA_4	YMR034C	Introgression	S. paradoxus	1035
+268	268-augustus_masked-5488-AQA_4	YDR004W	Introgression	S. paradoxus	1347
+269	269-augustus_masked-5488-AQA_4	YDR002W	Introgression	S. paradoxus	606
+270	270-augustus_masked-5489-AQA_4	YDL001W	Introgression	S. paradoxus	1293
+271	271-augustus_masked-5495-AQA_4	YMR041C	Introgression	S. paradoxus	1077
+272	272-augustus_masked-5495-AQA_4	YMR038C	Introgression	S. paradoxus	750
+273	273-augustus_masked-5495-AQA_4	YMR036C	Introgression	S. paradoxus	1659
+274	274-augustus_masked-5497-AQA_4	YOL083W	Introgression	S. paradoxus	1218
+280	280-augustus_masked-6407-CDN_4	YDL037C	Introgression	S. paradoxus	561
+286	286-augustus_masked-6649-CPA_4		Introgression	S. paradoxus	1431
+287	287-augustus_masked-6649-CPA_4		Introgression	S. paradoxus	969
+289	289-augustus_masked-6667-CPA_4	YHL008C	Introgression	S. paradoxus	1899
+290	290-augustus_masked-6668-CPA_4	YOL129W	Introgression	S. paradoxus	555
+291	291-augustus_masked-6738-ATQ_7	YKR046C	Introgression	S. paradoxus	852
+292	292-augustus_masked-6738-ATQ_7	YKR045C	Introgression	S. paradoxus	543
+293	293-augustus_masked-6738-ATQ_7	YKR042W	Introgression	S. paradoxus	1083
+294	294-augustus_masked-6739-ATQ_7	YLR454W	Introgression	S. paradoxus	7740
+313	313-augustus_masked-752-BKQ_2	YOL159C	Introgression	S. paradoxus	516
+316	316-augustus_masked-7604-CPQ_4	YDR103W	Introgression	S. paradoxus	2745
+318	318-augustus_masked-7605-CPQ_4	YNL268W	Introgression	S. paradoxus	1836
+319	319-augustus_masked-7606-CPQ_4	YHL029C	Introgression	S. paradoxus	2040
+320	320-augustus_masked-7607-CPQ_4	YPR108W	Introgression	S. paradoxus	1290
+321	321-augustus_masked-7608-CPQ_4	YNL254C	Introgression	S. paradoxus	1203
+322	322-augustus_masked-7610-CPQ_4	YDR109C	Introgression	S. paradoxus	2172
+323	323-augustus_masked-7610-CPQ_4	YDR108W	Introgression	S. paradoxus	2097
+324	324-augustus_masked-7614-CPQ_4	YDR071C	Introgression	S. paradoxus	576
+325	325-augustus_masked-7614-CPQ_4	YDR070C	Introgression	S. paradoxus	282
+326	326-augustus_masked-7614-CPQ_4	YDR069C	Introgression	S. paradoxus	2781
+327	327-augustus_masked-7614-CPQ_4	YDR067C	Introgression	S. paradoxus	675
+328	328-augustus_masked-7614-CPQ_4	YDR076W	Introgression	S. paradoxus	1221
+329	329-augustus_masked-7614-CPQ_4	YDR075W	Introgression	S. paradoxus	924
+330	330-augustus_masked-7614-CPQ_4	YDR074W	Introgression	S. paradoxus	2691
+331	331-augustus_masked-7614-CPQ_4	YDR063W	Introgression	S. paradoxus	450
+332	332-augustus_masked-7614-CPQ_4	YDR061W	Introgression	S. paradoxus	1620
+333	333-augustus_masked-7614-CPQ_4	YDR060W	Introgression	S. paradoxus	3066
+334	334-augustus_masked-7615-CPQ_4	YAL055W	Introgression	S. paradoxus	540
+336	336-augustus_masked-7617-CPQ_4	YDR081C	Introgression	S. paradoxus	2838
+337	337-augustus_masked-7617-CPQ_4	YDR084C	Introgression	S. paradoxus	600
+338	338-augustus_masked-7617-CPQ_4	YDR085C	Introgression	S. paradoxus	1863
+339	339-augustus_masked-7617-CPQ_4	YDR087C	Introgression	S. paradoxus	843
+340	340-augustus_masked-7617-CPQ_4	YDR090C	Introgression	S. paradoxus	933
+341	341-augustus_masked-7617-CPQ_4	YDR091C	Introgression	S. paradoxus	1827
+343	343-augustus_masked-772-BSG_4		Introgression	S. paradoxus	384
+346	346-augustus_masked-779-BSG_4	YMR289W	Introgression	S. paradoxus	1752
+358	358-augustus_masked-8488-AQD_4	YOL082W	Introgression	S. paradoxus	1248
+359	359-augustus_masked-8489-AQD_4	YLR081W	Introgression	S. paradoxus	1725
+365	365-augustus_masked-8812-CQS_4	YGL096W	Introgression	S. paradoxus	828
+368	368-augustus_masked-8846-CQS_4		Introgression	S. paradoxus	498
+381	381-augustus_masked-9671-CGD_5		Introgression	S. paradoxus	1311
+382	382-augustus_masked-969-AFD_4		Introgression	S. paradoxus	543
+383	383-augustus_masked-969-AFD_4	YAR028W	Introgression	S. paradoxus	705
+384	384-augustus_masked-986-AFD_4		Introgression	S. paradoxus	1617
+385	385-augustus_masked-9880-CPR_4	YGL025C	Introgression	S. paradoxus	1176
+387	387-augustus_masked-9885-CPR_4	YGL012W	Introgression	S. paradoxus	1422
+388	388-augustus_masked-9889-CPR_4	YFL022C	Introgression	S. paradoxus	1512
+389	389-augustus_masked-9889-CPR_4		Introgression	S. paradoxus	711
+390	390-augustus_masked-9892-CPR_4	YGL006W	Introgression	S. paradoxus	3525
+391	391-augustus_masked-9892-CPR_4	YGR002C	Introgression	S. paradoxus	1428
+392	392-augustus_masked-9892-CPR_4	YGR003W	Introgression	S. paradoxus	2235
+393	393-augustus_masked-9892-CPR_4	YGR006W	Introgression	S. paradoxus	759
+394	394-augustus_masked-9892-CPR_4	YGR007W	Introgression	S. paradoxus	972
+395	395-augustus_masked-9892-CPR_4	YGR010W	Introgression	S. paradoxus	1188
+396	396-augustus_masked-9894-CPR_4	YLL055W	Introgression	S. paradoxus	1596
+397	397-augustus_masked-9894-CPR_4		Introgression	S. paradoxus	870
+398	398-augustus_masked-990-AFD_4	YDR538W	Introgression	S. paradoxus	729
+399	399-augustus_masked-990-AFD_4	YDR539W	Introgression	S. paradoxus	1512
+400	400-augustus_masked-990-AFD_4	YDR541C	Introgression	S. paradoxus	1035
+401	401-augustus_masked-9901-CPR_4	YGL027C	Introgression	S. paradoxus	1794
+402	402-augustus_masked-9901-CPR_4	YGL035C	Introgression	S. paradoxus	1521
+403	403-augustus_masked-9901-CPR_4	YGL029W	Introgression	S. paradoxus	363
+404	404-augustus_masked-9902-CPR_4	YNL208W	Introgression	S. paradoxus	600
+405	405-augustus_masked-9902-CPR_4	YNL206C	Introgression	S. paradoxus	1464
+406	406-augustus_masked-9902-CPR_4	YNL204C	Introgression	S. paradoxus	696
+407	407-augustus_masked-9902-CPR_4	YNL200C	Introgression	S. paradoxus	741
+408	408-augustus_masked-9905-CPR_4	YNL223W	Introgression	S. paradoxus	1458
+409	409-augustus_masked-9905-CPR_4	YNL224C	Introgression	S. paradoxus	2319
+410	410-augustus_masked-9906-CPR_4	YGR020C	Introgression	S. paradoxus	357
+411	411-augustus_masked-9907-CPR_4	YGR026W	Introgression	S. paradoxus	837
+412	412-augustus_masked-9907-CPR_4	YGR024C	Introgression	S. paradoxus	714
+413	413-augustus_masked-9908-CPR_4	YGR031W	Introgression	S. paradoxus	906
+414	414-augustus_masked-9908-CPR_4	YGR030C	Introgression	S. paradoxus	477
+416	416-augustus_masked-9908-CPR_4	YGR036C	Introgression	S. paradoxus	720
+417	417-augustus_masked-9909-CPR_4	YGR048W	Introgression	S. paradoxus	1086
+418	418-augustus_masked-9909-CPR_4	YGR049W	Introgression	S. paradoxus	564
+419	419-augustus_masked-9909-CPR_4	YGR052W	Introgression	S. paradoxus	1110
+420	420-augustus_masked-9909-CPR_4	YGR054W	Introgression	S. paradoxus	1932
+421	421-augustus_masked-9909-CPR_4	YGR058W	Introgression	S. paradoxus	1008
+441	441-maker-12217-ALI_5		Introgression	S. paradoxus	207
+446	446-maker-1364-CFF_4	YCL002C	Introgression	S. paradoxus	792
+451	451-maker-1652-AIE_1		Introgression	S. paradoxus	813
+454	454-maker-1706-AIE_1		Introgression	S. paradoxus	1383
+472	472-maker-2796-CPI_4	YBR186W	Introgression	S. paradoxus	1695
+473	473-maker-2803-CPI_4		Introgression	S. paradoxus	462
+474	474-maker-2815-CPI_4		Introgression	S. paradoxus	171
+475	475-maker-2817-CPI_4		Introgression	S. paradoxus	2199
+476	476-maker-2831-CPI_4		Introgression	S. paradoxus	921
+478	478-maker-2861-CPI_4		Introgression	S. paradoxus	2448
+496	496-maker-378-YDJ		Introgression	S. paradoxus	1371
+510	510-maker-5430-CDT_2	YDR522C	Introgression	S. paradoxus	2967
+511	511-maker-5486-AQA_4	YMR033W	Introgression	S. paradoxus	1404
+516	516-maker-6413-CDN_4		Introgression	S. paradoxus	339
+519	519-maker-6662-CPA_4	YBR078W	Introgression	S. paradoxus	1287
+522	522-maker-7605-CPQ_4	YNL265C	Introgression	S. paradoxus	894
+530	530-maker-8850-CQS_4		Introgression	S. paradoxus	240
+534	534-maker-963-AFD_4	YAR033W	Introgression	S. paradoxus	840
+535	535-maker-969-AFD_4		Introgression	S. paradoxus	459
+536	536-maker-970-AFD_4		Introgression	S. paradoxus	1410
+538	538-maker-988-AFD_4		Introgression	S. paradoxus	189
+539	539-maker-9892-CPR_4	YGR001C	Introgression	S. paradoxus	753
+540	540-maker-9894-CPR_4		Introgression	S. paradoxus	351
+541	541-maker-9901-CPR_4	YGL033W	Introgression	S. paradoxus	759
+542	542-maker-9908-CPR_4	YGR029W	Introgression	S. paradoxus	552
+543	543-maker-9909-CPR_4	YGR050C	Introgression	S. paradoxus	270
+563	563-snap_masked-11216-CPN_4	YJL210W	Introgression	S. paradoxus	816
+564	564-snap_masked-11538-CPG_1	YFL017W-A	Introgression	S. paradoxus	234
+572	572-snap_masked-12142-CPK_4		Introgression	S. paradoxus	954
+580	580-snap_masked-1649-AIE_1		Introgression	S. paradoxus	762
+581	581-snap_masked-1653-AIE_1		Introgression	S. paradoxus	249
+582	582-snap_masked-1665-AIE_1	YIL102C,YIL014C-A	Introgression	S. paradoxus	207
+583	583-snap_masked-1698-AIE_1		Introgression	S. paradoxus	330
+585	585-snap_masked-1700-AIE_1	YPR145C	Introgression	S. paradoxus	237
+599	599-snap_masked-2798-CPI_4		Introgression	S. paradoxus	297
+601	601-snap_masked-2806-CPI_4		Introgression	S. paradoxus	678
+602	602-snap_masked-2816-CPI_4		Introgression	S. paradoxus	327
+606	606-snap_masked-2851-CPI_4		Introgression	S. paradoxus	1605
+613	613-snap_masked-3084-AHL_3	YDL007C-A	Introgression	S. paradoxus	258
+614	614-snap_masked-3088-AHL_3	YDR057W	Introgression	S. paradoxus	1359
+622	622-snap_masked-3685-BTA_5		Introgression	S. paradoxus	318
+628	628-snap_masked-4220-BCN_8		Introgression	S. paradoxus	369
+631	631-snap_masked-4255-BCN_8		Introgression	S. paradoxus	603
+632	632-snap_masked-4255-BCN_8	YNR071C	Introgression	S. paradoxus	795
+652	652-snap_masked-5425-CDT_2	YEL068C	Introgression	S. paradoxus	333
+654	654-snap_masked-5487-AQA_4		Introgression	S. paradoxus	306
+655	655-snap_masked-5495-AQA_4	YMR035W	Introgression	S. paradoxus	534
+656	656-snap_masked-5627-CKN_4		Introgression	S. paradoxus	612
+661	661-snap_masked-6415-CDN_4		Introgression	S. paradoxus	267
+663	663-snap_masked-6649-CPA_4		Introgression	S. paradoxus	465
+666	666-snap_masked-6650-CPA_4		Introgression	S. paradoxus	378
+667	667-snap_masked-6650-CPA_4	YFL052W	Introgression	S. paradoxus	1401
+678	678-snap_masked-7599-CPQ_4		Introgression	S. paradoxus	411
+679	679-snap_masked-7614-CPQ_4	YDR073W	Introgression	S. paradoxus	462
+690	690-snap_masked-963-AFD_4		Introgression	S. paradoxus	210
+692	692-snap_masked-971-AFD_4	YOL159C	Introgression	S. paradoxus	483
+693	693-snap_masked-9884-CPR_4		Introgression	S. paradoxus	498
+694	694-snap_masked-9885-CPR_4	YGL010W	Introgression	S. paradoxus	525
+695	695-snap_masked-9891-CPR_4	YGL015C	Introgression	S. paradoxus	393
+696	696-snap_masked-9892-CPR_4	YGL003C	Introgression	S. paradoxus	1701
+697	697-snap_masked-9894-CPR_4	YLL049W	Introgression	S. paradoxus	540
+698	698-snap_masked-9901-CPR_4	YGL032C	Introgression	S. paradoxus	201
+699	699-snap_masked-9902-CPR_4	YNL202W	Introgression	S. paradoxus	996
+700	700-snap_masked-9906-CPR_4		Introgression	S. paradoxus	1674
+701	701-snap_masked-9909-CPR_4	YGR044C	Introgression	S. paradoxus	984
+725	725-augustus_masked-CPQ_4-15294	YDR099W	Introgression	S. paradoxus	798
+726	726-augustus_masked-CPQ_4-15294	YDR097C	Introgression	S. paradoxus	3732
+727	727-augustus_masked-CPQ_4-15294	YDR098C	Introgression	S. paradoxus	753
+728	728-augustus_masked-CPK_4-16846		Introgression	S. paradoxus	1473
+730	730-augustus_masked-CPN_4-15569	YPR152C	Introgression	S. paradoxus	1374
+731	731-augustus_masked-CPI_4-15898		Introgression	S. paradoxus	1515
+733	733-augustus_masked-CPK_4-16846	YDR212W	Introgression	S. paradoxus	1680
+734	734-augustus_masked-AIE_1-5050		Introgression	S. paradoxus	1005
+735	735-augustus_masked-AIE_1-5050	YDR341C	Introgression	S. paradoxus	1824
+736	736-augustus_masked-AIE_1-5050	YDR339C	Introgression	S. paradoxus	570
+737	737-augustus_masked-AIE_1-5050	YDR338C	Introgression	S. paradoxus	2088
+738	738-augustus_masked-AIE_1-5050	YDR337W	Introgression	S. paradoxus	861
+739	739-augustus_masked-AIE_1-5050	YDR336W	Introgression	S. paradoxus	954
+740	740-augustus_masked-AIE_1-5050	YDR335W	Introgression	S. paradoxus	3675
+742	742-augustus_masked-YBR-7232	YAL067C	Introgression	S. paradoxus	1794
+743	743-augustus_masked-AQA_4-7171	YIL144W	Introgression	S. paradoxus	1794
+744	744-augustus_masked-CPR_4-17586	YIL068C	Introgression	S. paradoxus	1935
+745	745-augustus_masked-YBR-7232	YAL062W	Introgression	S. paradoxus	1374
+746	746-augustus_masked-YBR-7232		Introgression	S. paradoxus	495
+747	747-augustus_masked-CQS_4-6447	YLR258W	Introgression	S. paradoxus	2118
+749	749-augustus_masked-YDM-5142		Introgression	S. paradoxus	1962
+750	750-augustus_masked-YDM-5142		Introgression	S. paradoxus	1017
+752	752-augustus_masked-BKC_1-8603		Introgression	S. paradoxus	873
+754	754-augustus_masked-AHM_1-7103		Introgression	S. paradoxus	1134
+755	755-augustus_masked-AHM_1-7103	YHR049W	Introgression	S. paradoxus	1731
+756	756-augustus_masked-AHM_1-7103	YHR051W	Introgression	S. paradoxus	1779
+757	757-augustus_masked-AHM_1-7103	YHR056C	Introgression	S. paradoxus	2796
+758	758-augustus_masked-CPN_4-15699	YGL023C	Introgression	S. paradoxus	1908
+759	759-augustus_masked-CPN_4-15699	YGL026C	Introgression	S. paradoxus	2124
+760	760-augustus_masked-CPN_4-15699	YGL028C	Introgression	S. paradoxus	1593
+761	761-augustus_masked-CPN_4-15699	YGL021W	Introgression	S. paradoxus	1944
+762	762-augustus_masked-CPN_4-15699	YGL022W	Introgression	S. paradoxus	2265
+763	763-augustus_masked-CDT_2-5331	YLR085C	Introgression	S. paradoxus	1317
+764	764-augustus_masked-CDT_2-5331	YLR084C	Introgression	S. paradoxus	3660
+765	765-augustus_masked-CDT_2-5331	YLR083C	Introgression	S. paradoxus	1992
+766	766-augustus_masked-CDT_2-5331	YLR082C	Introgression	S. paradoxus	1179
+767	767-augustus_masked-CDT_2-5331	YLR080W	Introgression	S. paradoxus	1263
+772	772-augustus_masked-AHA_2-9651		Introgression	S. paradoxus	1020
+773	773-augustus_masked-CPB_4_C4VAEACXX.IND41b-15669		Introgression	S. paradoxus	1677
+778	778-augustus_masked-CPQ_4-15250	YDR058C	Introgression	S. paradoxus	981
+779	779-augustus_masked-CPQ_4-15250	YDR056C	Introgression	S. paradoxus	618
+780	780-augustus_masked-CPQ_4-15250	YDR062W	Introgression	S. paradoxus	1686
+781	781-augustus_masked-BBM_6-7237	YNR062C	Introgression	S. paradoxus	1260
+782	782-augustus_masked-BBM_6-7237	YNR061C	Introgression	S. paradoxus	696
+783	783-augustus_masked-BBM_6-7237	YNR060W	Introgression	S. paradoxus	2160
+784	784-augustus_masked-CPM_4-14712	YHR032W	Introgression	S. paradoxus	1854
+786	786-augustus_masked-AQA_4-7230	YFR015C	Introgression	S. paradoxus	2124
+789	789-augustus_masked-CPM_4-14662	YHL022C	Introgression	S. paradoxus	864
+792	792-augustus_masked-AVB_8-8054	YER017C	Introgression	S. paradoxus	2196
+793	793-augustus_masked-CPI_4-15676	YHL007C	Introgression	S. paradoxus	2358
+794	794-augustus_masked-CPA_4-16604		Introgression	S. paradoxus	2274
+795	795-augustus_masked-YAE-4456		Introgression	S. paradoxus	717
+796	796-augustus_masked-YAE-4456	YDR052C	Introgression	S. paradoxus	2103
+797	797-augustus_masked-YAE-4456	YDR054C	Introgression	S. paradoxus	894
+799	799-augustus_masked-AQD_4-6774	YER073W	Introgression	S. paradoxus	1563
+802	802-augustus_masked-CPA_4-16362	YJR129C	Introgression	S. paradoxus	1020
+803	803-augustus_masked-ATQ_7-5187	YDL157C	Introgression	S. paradoxus	354
+804	804-augustus_masked-ATQ_7-5187	YDL160C	Introgression	S. paradoxus	1521
+805	805-augustus_masked-ATQ_7-5187	YDL164C	Introgression	S. paradoxus	2268
+806	806-augustus_masked-ATQ_7-5187	YDL166C	Introgression	S. paradoxus	594
+807	807-augustus_masked-ATQ_7-5187	YDL167C	Introgression	S. paradoxus	2118
+808	808-augustus_masked-ATQ_7-5187	YDL161W	Introgression	S. paradoxus	1374
+809	809-augustus_masked-ATQ_7-5187	YDL165W	Introgression	S. paradoxus	576
+810	810-augustus_masked-CQS_4-6444	YMR107W	Introgression	S. paradoxus	348
+812	812-augustus_masked-ABM_5-4619	YOR344C	Introgression	S. paradoxus	876
+813	813-augustus_masked-ABM_5-4619	YOR342C	Introgression	S. paradoxus	960
+814	814-augustus_masked-ABM_5-4619	YOR341W	Introgression	S. paradoxus	4998
+815	815-augustus_masked-CPR_4-17880	YNL207W	Introgression	S. paradoxus	1278
+816	816-augustus_masked-CPR_4-17880	YNL201C	Introgression	S. paradoxus	2577
+817	817-augustus_masked-CPR_4-17880	YNL199C	Introgression	S. paradoxus	1605
+818	818-augustus_masked-CPR_4-17880	YNL197C	Introgression	S. paradoxus	1995
+819	819-augustus_masked-CPR_4-17880	YNL182C	Introgression	S. paradoxus	1668
+820	820-augustus_masked-CPR_4-17880	YNL180C	Introgression	S. paradoxus	996
+821	821-augustus_masked-CPR_4-17880	YNL193W	Introgression	S. paradoxus	1677
+822	822-augustus_masked-CPR_4-17880	YNL191W	Introgression	S. paradoxus	1074
+823	823-augustus_masked-CPR_4-17880	YNL189W	Introgression	S. paradoxus	1629
+824	824-augustus_masked-CPR_4-17880	YNL186W	Introgression	S. paradoxus	2343
+825	825-augustus_masked-YCL-7822	YOL147C	Introgression	S. paradoxus	711
+826	826-augustus_masked-YCL-7822	YOL148C	Introgression	S. paradoxus	1809
+827	827-augustus_masked-YCL-7822	YOL146W	Introgression	S. paradoxus	579
+828	828-augustus_masked-YCL-7822	YOL149W	Introgression	S. paradoxus	696
+829	829-augustus_masked-YCL-7822	YOL151W	Introgression	S. paradoxus	1029
+830	830-augustus_masked-BBM_6-7257		Introgression	S. paradoxus	1350
+832	832-augustus_masked-BBM_6-7257		Introgression	S. paradoxus	546
+834	834-augustus_masked-CPL_4-15597	YBR079C	Introgression	S. paradoxus	2871
+835	835-augustus_masked-CPL_4-15597	YBR077C	Introgression	S. paradoxus	489
+837	837-augustus_masked-AMA_5-10173	YIL102C,YIL014C-A	Introgression	S. paradoxus	273
+840	840-augustus_masked-CPM_4-14459	YHR034C	Introgression	S. paradoxus	1023
+841	841-augustus_masked-BBM_6-7255		Introgression	S. paradoxus	1854
+842	842-augustus_masked-BBM_6-7255	YJL087C	Introgression	S. paradoxus	2484
+843	843-augustus_masked-BBM_6-7255	YJL090C	Introgression	S. paradoxus	2292
+844	844-augustus_masked-BBM_6-7255	YJL085W	Introgression	S. paradoxus	1872
+845	845-augustus_masked-BBM_6-7255	YJL088W	Introgression	S. paradoxus	1017
+846	846-augustus_masked-BBM_6-7255	YJL089W	Introgression	S. paradoxus	2490
+848	848-augustus_masked-CCQ_1-5470	YCR102C	Introgression	S. paradoxus	1131
+849	849-augustus_masked-CCQ_1-5470		Introgression	S. paradoxus	360
+851	851-augustus_masked-CGD_5-5430	YGL043W	Introgression	S. paradoxus	930
+852	852-augustus_masked-CGD_5-5430	YGL039W	Introgression	S. paradoxus	1047
+853	853-augustus_masked-CGD_5-5430	YGL036W	Introgression	S. paradoxus	2703
+854	854-augustus_masked-CGD_5-5430	YGL038C	Introgression	S. paradoxus	1443
+855	855-augustus_masked-CGD_5-5430	YGL037C	Introgression	S. paradoxus	651
+856	856-augustus_masked-CPA_4-16966	YHR003C	Introgression	S. paradoxus	960
+858	858-augustus_masked-CPN_4-15612	YGL002W	Introgression	S. paradoxus	651
+859	859-augustus_masked-CPN_4-15612	YGR016W	Introgression	S. paradoxus	573
+860	860-augustus_masked-CPN_4-15612	YGR017W	Introgression	S. paradoxus	888
+861	861-augustus_masked-CPN_4-15612		Introgression	S. paradoxus	774
+862	862-augustus_masked-CPN_4-15612	YGL005C	Introgression	S. paradoxus	840
+863	863-augustus_masked-CPN_4-15612	YGL004C	Introgression	S. paradoxus	1254
+864	864-augustus_masked-CPN_4-15612	YGL001C	Introgression	S. paradoxus	1050
+865	865-augustus_masked-CPN_4-15612	YGR005C	Introgression	S. paradoxus	1203
+866	866-augustus_masked-CPN_4-15612	YGR008C	Introgression	S. paradoxus	255
+867	867-augustus_masked-CPN_4-15612	YGR009C	Introgression	S. paradoxus	1956
+868	868-augustus_masked-CPN_4-15612	YGR015C	Introgression	S. paradoxus	996
+869	869-augustus_masked-CPN_4-15612	YGR004W	Introgression	S. paradoxus	1386
+870	870-augustus_masked-CPN_4-15612	YGR012W	Introgression	S. paradoxus	1182
+871	871-augustus_masked-CPN_4-15612		Introgression	S. paradoxus	3801
+872	872-augustus_masked-CGE_5-5752	YJL016W	Introgression	S. paradoxus	1686
+873	873-augustus_masked-YCC-11519		Introgression	S. paradoxus	609
+874	874-augustus_masked-YCC-11519	YAR071W,YHR215W	Introgression	S. paradoxus	1404
+875	875-augustus_masked-YCC-11519		Introgression	S. paradoxus	1041
+876	876-augustus_masked-YCC-11519		Introgression	S. paradoxus	1314
+877	877-augustus_masked-YCC-11519	YPR201W	Introgression	S. paradoxus	1167
+878	878-augustus_masked-AVB_8-7811	YER169W	Introgression	S. paradoxus	2391
+879	879-augustus_masked-AVB_8-7811	YER171W	Introgression	S. paradoxus	2331
+880	880-augustus_masked-AVB_8-7811	YER168C	Introgression	S. paradoxus	1614
+881	881-augustus_masked-AVB_8-7811		Introgression	S. paradoxus	3450
+888	888-augustus_masked-AVB_8-8057	YER076C	Introgression	S. paradoxus	909
+889	889-augustus_masked-CPM_4-14876	YNL267W	Introgression	S. paradoxus	3192
+890	890-augustus_masked-CPM_4-14876	YNL264C	Introgression	S. paradoxus	1053
+891	891-augustus_masked-CPM_4-14876	YNL263C	Introgression	S. paradoxus	945
+892	892-augustus_masked-AIE_1-5069	YKR039W	Introgression	S. paradoxus	1809
+893	893-augustus_masked-AIE_1-5069	YKR041W	Introgression	S. paradoxus	759
+894	894-augustus_masked-AIE_1-5069	YKR044W	Introgression	S. paradoxus	1332
+895	895-augustus_masked-AIE_1-5069	YKR038C	Introgression	S. paradoxus	1161
+896	896-augustus_masked-AIE_1-5069	YKR043C	Introgression	S. paradoxus	816
+898	898-augustus_masked-CPN_4-15085		Introgression	S. paradoxus	387
+899	899-augustus_masked-CPN_4-15085		Introgression	S. paradoxus	1308
+900	900-augustus_masked-CPN_4-15553	YHR209W	Introgression	S. paradoxus	879
+901	901-augustus_masked-CPN_4-15553	YHR210C	Introgression	S. paradoxus	1026
+909	909-augustus_masked-AHL_3-7778		Introgression	S. paradoxus	1032
+910	910-augustus_masked-YDM-5301	YMR008C	Introgression	S. paradoxus	1632
+911	911-augustus_masked-CPN_4-15139	YGR250C	Introgression	S. paradoxus	1605
+915	915-augustus_masked-AQA_4-7308	YBR076W	Introgression	S. paradoxus	1065
+919	919-augustus_masked-AHL_3-7762	YIR017C	Introgression	S. paradoxus	501
+920	920-augustus_masked-AHL_3-7762	YIR013C	Introgression	S. paradoxus	366
+921	921-augustus_masked-AHL_3-7762	YIR011C	Introgression	S. paradoxus	957
+922	922-augustus_masked-AHL_3-7762	YIR018W	Introgression	S. paradoxus	738
+923	923-augustus_masked-AHL_3-7762	YIR016W	Introgression	S. paradoxus	777
+925	925-augustus_masked-AHM_1-7114	YDR348C	Introgression	S. paradoxus	1497
+926	926-augustus_masked-AHM_1-7114		Introgression	S. paradoxus	576
+927	927-augustus_masked-AHM_1-7114	YDR347W	Introgression	S. paradoxus	966
+928	928-augustus_masked-YDM-5008	YLR193C	Introgression	S. paradoxus	528
+929	929-augustus_masked-YDM-5008	YLR194C	Introgression	S. paradoxus	768
+931	931-augustus_masked-CQS_4-6447	YLR257W	Introgression	S. paradoxus	966
+932	932-augustus_masked-BAP_7-7168		Introgression	S. paradoxus	1134
+939	939-augustus_masked-AQD_4-6616	YOL084W	Introgression	S. paradoxus	3000
+948	948-augustus_masked-AID_2-6456	YMR178W	Introgression	S. paradoxus	825
+949	949-augustus_masked-AID_2-6456	YMR180C	Introgression	S. paradoxus	963
+950	950-augustus_masked-AID_2-6456	YMR181C	Introgression	S. paradoxus	462
+952	952-augustus_masked-APG_4-6739	YLR462W	Introgression	S. paradoxus	510
+954	954-augustus_masked-AID_2-6449	YOL100W	Introgression	S. paradoxus	3249
+955	955-augustus_masked-AID_2-6449	YOL098C	Introgression	S. paradoxus	3114
+956	956-augustus_masked-AID_2-6449	YOL097C	Introgression	S. paradoxus	1299
+957	957-augustus_masked-CGE_5-5798	YIL014W	Introgression	S. paradoxus	1893
+958	958-augustus_masked-CGE_5-5798	YIL010W	Introgression	S. paradoxus	648
+959	959-augustus_masked-ABM_5-4457	YDR524C-B	Introgression	S. paradoxus	207
+960	960-augustus_masked-ABM_5-4457	YDR529C	Introgression	S. paradoxus	384
+961	961-augustus_masked-ABM_5-4457	YDR530C	Introgression	S. paradoxus	978
+962	962-augustus_masked-ABM_5-4457	YDR533C	Introgression	S. paradoxus	714
+963	963-augustus_masked-ABM_5-4457		Introgression	S. paradoxus	1167
+964	964-augustus_masked-ABM_5-4457	YDR527W	Introgression	S. paradoxus	1296
+965	965-augustus_masked-ABM_5-4457	YDR528W	Introgression	S. paradoxus	1266
+967	967-augustus_masked-BBM_6-7211	YJL143W	Introgression	S. paradoxus	471
+968	968-augustus_masked-BBM_6-7211		Introgression	S. paradoxus	639
+969	969-augustus_masked-BBM_6-7237		Introgression	S. paradoxus	1416
+971	971-augustus_masked-BBM_6-6977	YJR125C	Introgression	S. paradoxus	1230
+972	972-augustus_masked-BBM_6-6977	YJR124C	Introgression	S. paradoxus	1350
+974	974-augustus_masked-YBR-7258	YER008C	Introgression	S. paradoxus	3993
+975	975-augustus_masked-YBR-7258	YER010C	Introgression	S. paradoxus	705
+980	980-augustus_masked-BCD_8-12448	YGL257C	Introgression	S. paradoxus	1680
+983	983-augustus_masked-BCD_8-12448	YGL255W	Introgression	S. paradoxus	1119
+984	984-augustus_masked-CPA_4-16622		Introgression	S. paradoxus	666
+988	988-augustus_masked-CPR_4-17842	YBL032W	Introgression	S. paradoxus	1140
+989	989-augustus_masked-BQN_4-5641	YOL156W,YJL219W	Introgression	S. paradoxus	1698
+990	990-augustus_masked-BQN_4-5641	YIL160C	Introgression	S. paradoxus	1254
+991	991-augustus_masked-BQN_4-5641	YIL169C	Introgression	S. paradoxus	2571
+992	992-augustus_masked-ABM_5-4637	YGL054C	Introgression	S. paradoxus	417
+993	993-augustus_masked-AIE_1-5046	YBR067C	Introgression	S. paradoxus	585
+994	994-augustus_masked-AIE_1-5046	YBR066C	Introgression	S. paradoxus	663
+995	995-augustus_masked-AIE_1-5046	YBR063C	Introgression	S. paradoxus	1221
+996	996-augustus_masked-AIE_1-5046	YBR061C	Introgression	S. paradoxus	933
+997	997-augustus_masked-AIE_1-5046		Introgression	S. paradoxus	969
+998	998-augustus_masked-BBM_6-7272	YHR008C	Introgression	S. paradoxus	702
+1000	1000-augustus_masked-CGE_5-5812	YOR081C	Introgression	S. paradoxus	1899
+1001	1001-augustus_masked-CGE_5-5812	YOR084W	Introgression	S. paradoxus	969
+1002	1002-augustus_masked-CGE_5-5812	YOR083W	Introgression	S. paradoxus	882
+1008	1008-augustus_masked-AID_2-6438	YEL072W	Introgression	S. paradoxus	696
+1009	1009-augustus_masked-AID_2-6438	YNR074C	Introgression	S. paradoxus	1137
+1010	1010-augustus_masked-AID_2-6438	YNR075W	Introgression	S. paradoxus	1143
+1013	1013-augustus_masked-AID_2-6438	YEL066W	Introgression	S. paradoxus	567
+1014	1014-augustus_masked-AID_2-6438	YEL065W	Introgression	S. paradoxus	1887
+1015	1015-augustus_masked-AID_2-6438	YEL062W	Introgression	S. paradoxus	1848
+1016	1016-augustus_masked-AID_2-6438	YEL069C	Introgression	S. paradoxus	1374
+1017	1017-augustus_masked-AID_2-6438		Introgression	S. paradoxus	300
+1018	1018-augustus_masked-AID_2-6438	YEL064C	Introgression	S. paradoxus	1452
+1025	1025-augustus_masked-CPQ_4-15294	YDR082W	Introgression	S. paradoxus	1482
+1026	1026-augustus_masked-CPQ_4-15294	YDR083W	Introgression	S. paradoxus	1176
+1027	1027-augustus_masked-CPQ_4-15294	YDR089W	Introgression	S. paradoxus	2607
+1028	1028-augustus_masked-CPQ_4-15294	YDR093W	Introgression	S. paradoxus	4842
+1029	1029-augustus_masked-CPQ_4-15294	YDR096W	Introgression	S. paradoxus	1911
+1030	1030-augustus_masked-CPQ_4-15294	YDR086C	Introgression	S. paradoxus	243
+1031	1031-augustus_masked-CPQ_4-15294	YDR088C	Introgression	S. paradoxus	1149
+1034	1034-augustus_masked-CPM_4-14876	YNL257C	Introgression	S. paradoxus	3693
+1036	1036-augustus_masked-CNP_1-20000		Introgression	S. paradoxus	1374
+1037	1037-augustus_masked-CNP_1-20000	YNL333W,YFL059W	Introgression	S. paradoxus	897
+1038	1038-augustus_masked-CNP_1-20000		Introgression	S. paradoxus	1836
+1039	1039-augustus_masked-CNP_1-20000	YJL213W	Introgression	S. paradoxus	1326
+1041	1041-augustus_masked-AQD_4-6895		Introgression	S. paradoxus	1494
+1042	1042-augustus_masked-AQD_4-6895	YJL168C	Introgression	S. paradoxus	2202
+1043	1043-augustus_masked-AQD_4-6895	YJL170C	Introgression	S. paradoxus	645
+1044	1044-augustus_masked-AQD_4-6895	YJL171C	Introgression	S. paradoxus	1191
+1045	1045-augustus_masked-AQD_4-6895	YJL166W	Introgression	S. paradoxus	285
+1046	1046-augustus_masked-AQD_4-6895	YJL167W	Introgression	S. paradoxus	1059
+1047	1047-augustus_masked-AQD_4-6895		Introgression	S. paradoxus	912
+1048	1048-augustus_masked-CQS_4-6442	YBR154C	Introgression	S. paradoxus	648
+1049	1049-augustus_masked-CQS_4-6442	YBR150C	Introgression	S. paradoxus	3252
+1050	1050-augustus_masked-CQS_4-6442	YBR155W	Introgression	S. paradoxus	960
+1051	1051-augustus_masked-CQS_4-6442	YBR153W	Introgression	S. paradoxus	735
+1052	1052-augustus_masked-CQS_4-6442	YBR152W	Introgression	S. paradoxus	855
+1053	1053-augustus_masked-CQS_4-6442	YBR151W	Introgression	S. paradoxus	951
+1054	1054-augustus_masked-BRK_4-4772	YDL013W	Introgression	S. paradoxus	1848
+1055	1055-augustus_masked-BRK_4-4772	YDL010W	Introgression	S. paradoxus	696
+1056	1056-augustus_masked-BRK_4-4772	YDL008W	Introgression	S. paradoxus	498
+1057	1057-augustus_masked-BRK_4-4772	YDL007W	Introgression	S. paradoxus	987
+1058	1058-augustus_masked-AHF_3-9619		Introgression	S. paradoxus	567
+1059	1059-augustus_masked-AHF_3-9619	YIR042C	Introgression	S. paradoxus	711
+1072	1072-augustus_masked-CPA_4-16548	YBR199W	Introgression	S. paradoxus	975
+1074	1074-augustus_masked-BMV_2-11488		Introgression	S. paradoxus	696
+1076	1076-augustus_masked-AHL_3-7997	YBR039W	Introgression	S. paradoxus	843
+1077	1077-augustus_masked-AHL_3-7997	YBR040W	Introgression	S. paradoxus	897
+1078	1078-augustus_masked-AHL_3-7997	YBR041W	Introgression	S. paradoxus	2010
+1079	1079-augustus_masked-AHL_3-7997	YBR042C	Introgression	S. paradoxus	1197
+1080	1080-augustus_masked-AHL_3-7997	YBR043C	Introgression	S. paradoxus	2070
+1081	1081-augustus_masked-ALI_5-15120		Introgression	S. paradoxus	357
+1082	1082-augustus_masked-ALI_5-15120	YGR286C	Introgression	S. paradoxus	1128
+1084	1084-augustus_masked-BEE_6-12017		Introgression	S. paradoxus	975
+1087	1087-augustus_masked-CDT_2-5278		Introgression	S. paradoxus	288
+1088	1088-augustus_masked-CDT_2-5278	YMR123W	Introgression	S. paradoxus	369
+1089	1089-augustus_masked-CDT_2-5278	YMR124W	Introgression	S. paradoxus	2817
+1090	1090-augustus_masked-CDT_2-5278		Introgression	S. paradoxus	468
+1091	1091-augustus_masked-AIE_1-5054	YJR158W,YDL245C	Introgression	S. paradoxus	1704
+1092	1092-augustus_masked-AIE_1-5054	YDL246C	Introgression	S. paradoxus	1074
+1093	1093-augustus_masked-AIE_1-5054	YDL236W	Introgression	S. paradoxus	933
+1094	1094-augustus_masked-AIE_1-5054	YDL237W	Introgression	S. paradoxus	1173
+1096	1096-augustus_masked-AQA_4-7086	YJL158C	Introgression	S. paradoxus	693
+1097	1097-augustus_masked-AQA_4-7086	YJL157C	Introgression	S. paradoxus	2493
+1098	1098-augustus_masked-CQS_4-6414	YOR163W	Introgression	S. paradoxus	567
+1099	1099-augustus_masked-CQS_4-6414	YOR161C	Introgression	S. paradoxus	1566
+1101	1101-augustus_masked-CQS_4-6414	YOR164C	Introgression	S. paradoxus	939
+1106	1106-augustus_masked-CPL_4-15634		Introgression	S. paradoxus	795
+1107	1107-augustus_masked-AFA_4-7928		Introgression	S. paradoxus	309
+1108	1108-augustus_masked-CPN_4-15722	YGR021W	Introgression	S. paradoxus	873
+1110	1110-augustus_masked-YAE-4724	YFL055W	Introgression	S. paradoxus	1677
+1113	1113-augustus_masked-CPN_4-15722	YGR056W	Introgression	S. paradoxus	2457
+1114	1114-augustus_masked-CPN_4-15722	YGR059W	Introgression	S. paradoxus	1536
+1115	1115-augustus_masked-CPN_4-15722	YGR057C	Introgression	S. paradoxus	723
+1117	1117-augustus_masked-CPR_4-17369	YGL011C	Introgression	S. paradoxus	759
+1118	1118-augustus_masked-CPR_4-17369	YGL009C	Introgression	S. paradoxus	2340
+1119	1119-augustus_masked-CPN_4-15176	YNL177C	Introgression	S. paradoxus	927
+1120	1120-augustus_masked-CPN_4-15176	YNL176C	Introgression	S. paradoxus	1944
+1121	1121-augustus_masked-CPN_4-15176	YNL175C	Introgression	S. paradoxus	1212
+1122	1122-augustus_masked-CPN_4-15176	YNL173C	Introgression	S. paradoxus	1110
+1123	1123-augustus_masked-CPR_4-17651	YGL014W	Introgression	S. paradoxus	2655
+1124	1124-augustus_masked-CPI_4-15424	YOL136C	Introgression	S. paradoxus	1194
+1125	1125-augustus_masked-BBM_6-7238		Introgression	S. paradoxus	600
+1131	1131-augustus_masked-CPA_4-16706		Introgression	S. paradoxus	867
+1133	1133-augustus_masked-CGE_5-5798	YIL122W	Introgression	S. paradoxus	1056
+1134	1134-augustus_masked-CGE_5-5798	YIL120W	Introgression	S. paradoxus	1692
+1135	1135-augustus_masked-CGE_5-5798	YIL119C	Introgression	S. paradoxus	1089
+1137	1137-augustus_masked-CQS_4-6376		Introgression	S. paradoxus	702
+1138	1138-augustus_masked-CPL_4-15430		Introgression	S. paradoxus	552
+1139	1139-augustus_masked-CPL_4-15430		Introgression	S. paradoxus	1404
+1140	1140-augustus_masked-CPL_4-15430	YPR106W	Introgression	S. paradoxus	1332
+1141	1141-augustus_masked-AVB_8-8060	YML082W	Introgression	S. paradoxus	1836
+1142	1142-augustus_masked-AVB_8-8060	YML086C	Introgression	S. paradoxus	1164
+1143	1143-augustus_masked-AVB_8-8060	YML083C	Introgression	S. paradoxus	1275
+1145	1145-augustus_masked-ASV_1-19156		Introgression	S. paradoxus	690
+1150	1150-augustus_masked-AHM_1-7118	YCR073C	Introgression	S. paradoxus	3993
+1151	1151-augustus_masked-AHM_1-7118	YCR072C	Introgression	S. paradoxus	1548
+1152	1152-augustus_masked-AHM_1-7118	YCR073W-A	Introgression	S. paradoxus	939
+1153	1153-augustus_masked-CQS_4-6133		Introgression	S. paradoxus	1164
+1155	1155-augustus_masked-CGD_5-5436	YBR007C	Introgression	S. paradoxus	2214
+1156	1156-augustus_masked-CGD_5-5436	YBR008C	Introgression	S. paradoxus	1647
+1157	1157-augustus_masked-ABP_6-5400	YCL004W	Introgression	S. paradoxus	1566
+1158	1158-augustus_masked-ABP_6-5400		Introgression	S. paradoxus	1161
+1159	1159-augustus_masked-ABP_6-5400	YCR003W	Introgression	S. paradoxus	552
+1160	1160-augustus_masked-ABP_6-5400	YCR009C	Introgression	S. paradoxus	798
+1161	1161-augustus_masked-ABP_6-5400	YCR010C	Introgression	S. paradoxus	852
+1162	1162-augustus_masked-YAW-6840	YKL094W	Introgression	S. paradoxus	942
+1163	1163-augustus_masked-YAW-6840	YKL095W	Introgression	S. paradoxus	837
+1164	1164-augustus_masked-YAW-6840	YKL096W	Introgression	S. paradoxus	693
+1165	1165-augustus_masked-YAW-6840	YKL096W-A	Introgression	S. paradoxus	279
+1167	1167-augustus_masked-CQS_4-6124	YIR018W	Introgression	S. paradoxus	738
+1168	1168-augustus_masked-CQS_4-6124		Introgression	S. paradoxus	1506
+1169	1169-augustus_masked-CPR_4-17889	YGR038W	Introgression	S. paradoxus	669
+1170	1170-augustus_masked-CPR_4-17889	YGR040W	Introgression	S. paradoxus	1107
+1171	1171-augustus_masked-CPR_4-17889		Introgression	S. paradoxus	2340
+1172	1172-augustus_masked-CPR_4-17889	YGR046W	Introgression	S. paradoxus	1158
+1173	1173-augustus_masked-CPR_4-17889	YGR055W	Introgression	S. paradoxus	1725
+1174	1174-augustus_masked-CPR_4-17889	YGR043C	Introgression	S. paradoxus	1002
+1175	1175-augustus_masked-CPR_4-17889	YGR047C	Introgression	S. paradoxus	3072
+1176	1176-augustus_masked-CPR_4-17889	YGR053C	Introgression	S. paradoxus	852
+1177	1177-augustus_masked-AVB_8-7958	YAL036C	Introgression	S. paradoxus	1110
+1178	1178-augustus_masked-AVB_8-7958		Introgression	S. paradoxus	528
+1179	1179-augustus_masked-AVB_8-7958	YAL035W	Introgression	S. paradoxus	2973
+1180	1180-augustus_masked-AQA_4-7249	YDL002C	Introgression	S. paradoxus	612
+1182	1182-augustus_masked-ALI_5-15258	YGR289C	Introgression	S. paradoxus	1848
+1183	1183-augustus_masked-ALI_5-15258		Introgression	S. paradoxus	1596
+1184	1184-augustus_masked-ALI_5-15258	YJL216C	Introgression	S. paradoxus	1746
+1188	1188-augustus_masked-AHF_3-9612	YNL335W,YFL061W	Introgression	S. paradoxus	678
+1189	1189-augustus_masked-AHF_3-9612	YFL060C,YNL334C	Introgression	S. paradoxus	687
+1190	1190-augustus_masked-AHL_3-8001	YFL033C	Introgression	S. paradoxus	5289
+1192	1192-augustus_masked-CPI_4-15732	YJR060W	Introgression	S. paradoxus	1050
+1193	1193-augustus_masked-CPI_4-15732		Introgression	S. paradoxus	1713
+1196	1196-augustus_masked-AVB_8-8059	YBR046C	Introgression	S. paradoxus	1005
+1197	1197-augustus_masked-AVB_8-8059	YBR047W	Introgression	S. paradoxus	528
+1198	1198-augustus_masked-BTG_3-6441	YBR180W	Introgression	S. paradoxus	1719
+1202	1202-augustus_masked-AHF_3-9612		Introgression	S. paradoxus	1266
+1204	1204-augustus_masked-CPA_4-16639	YJR064W	Introgression	S. paradoxus	1689
+1207	1207-augustus_masked-BIF_1-6636	YIL156W	Introgression	S. paradoxus	3204
+1208	1208-augustus_masked-BIF_1-6636	YIL155C	Introgression	S. paradoxus	1950
+1213	1213-augustus_masked-BRK_4-4809		Introgression	S. paradoxus	1131
+1216	1216-augustus_masked-BRK_4-4809	YJR152W	Introgression	S. paradoxus	1632
+1217	1217-augustus_masked-BRK_4-4809		Introgression	S. paradoxus	510
+1219	1219-augustus_masked-YBR-7284	YGL019W	Introgression	S. paradoxus	702
+1220	1220-augustus_masked-YBR-7284	YGL020C	Introgression	S. paradoxus	708
+1221	1221-augustus_masked-AQA_4-6966		Introgression	S. paradoxus	1539
+1222	1222-augustus_masked-AQA_4-6966	YLR451W	Introgression	S. paradoxus	2664
+1223	1223-augustus_masked-AQA_4-6966	YLR455W	Introgression	S. paradoxus	915
+1224	1224-augustus_masked-AQA_4-6966	YLR452C	Introgression	S. paradoxus	2097
+1225	1225-augustus_masked-AQA_4-6966	YLR453C	Introgression	S. paradoxus	1188
+1226	1226-augustus_masked-AQA_4-6966	YLR457C	Introgression	S. paradoxus	960
+1227	1227-augustus_masked-CPM_4-14363	YBR034C	Introgression	S. paradoxus	1047
+1228	1228-augustus_masked-CPM_4-14363	YBR035C	Introgression	S. paradoxus	687
+1229	1229-augustus_masked-CPM_4-14363	YBR036C	Introgression	S. paradoxus	1233
+1231	1231-augustus_masked-AHL_3-7961	YDR034C	Introgression	S. paradoxus	2337
+1232	1232-augustus_masked-AHL_3-7961		Introgression	S. paradoxus	492
+1233	1233-augustus_masked-CGD_5-5439	YDL049C	Introgression	S. paradoxus	807
+1234	1234-augustus_masked-CGD_5-5439	YDL051W	Introgression	S. paradoxus	828
+1236	1236-augustus_masked-CDE_2-5632	YDR511W	Introgression	S. paradoxus	297
+1239	1239-augustus_masked-CPA_4-16664	YBR037C	Introgression	S. paradoxus	945
+1244	1244-augustus_masked-CGD_5-5416	YPR144C	Introgression	S. paradoxus	1659
+1245	1245-augustus_masked-CGD_5-5416	YPR154W	Introgression	S. paradoxus	633
+1246	1246-augustus_masked-CGD_5-5416	YPR149W	Introgression	S. paradoxus	522
+1247	1247-augustus_masked-CGD_5-5416	YPR145W	Introgression	S. paradoxus	1719
+1249	1249-augustus_masked-CPN_4-15474		Introgression	S. paradoxus	945
+1252	1252-augustus_masked-CDT_2-5272	YDR227W	Introgression	S. paradoxus	3972
+1253	1253-augustus_masked-CDT_2-5272	YDR226W	Introgression	S. paradoxus	669
+1254	1254-augustus_masked-CGD_5-5246		Introgression	S. paradoxus	1173
+1255	1255-augustus_masked-CGD_5-5246	YDR399W	Introgression	S. paradoxus	666
+1256	1256-augustus_masked-CGD_5-5246	YDR400W	Introgression	S. paradoxus	1023
+1257	1257-augustus_masked-CGD_5-5246	YDR402C	Introgression	S. paradoxus	1284
+1258	1258-augustus_masked-CPQ_4-15021	YHL030W	Introgression	S. paradoxus	5607
+1259	1259-augustus_masked-CPQ_4-15021		Introgression	S. paradoxus	1878
+1260	1260-augustus_masked-CPQ_4-15021	YHL027W	Introgression	S. paradoxus	1881
+1261	1261-augustus_masked-CPQ_4-15021	YHL025W	Introgression	S. paradoxus	993
+1262	1262-augustus_masked-CPQ_4-15021	YHL024W	Introgression	S. paradoxus	2118
+1263	1263-augustus_masked-CPQ_4-15021	YHL026C	Introgression	S. paradoxus	948
+1264	1264-augustus_masked-AID_2-6415	YJR092W	Introgression	S. paradoxus	1650
+1265	1265-augustus_masked-AID_2-6415	YJR090C	Introgression	S. paradoxus	1020
+1266	1266-augustus_masked-AID_2-6415	YJR091C	Introgression	S. paradoxus	1920
+1267	1267-augustus_masked-CPN_4-15474	YNL221C	Introgression	S. paradoxus	2628
+1268	1268-augustus_masked-CPN_4-15474		Introgression	S. paradoxus	669
+1270	1270-augustus_masked-AHL_3-7774	YPL032C	Introgression	S. paradoxus	1995
+1271	1271-augustus_masked-AHL_3-7774	YPL030W	Introgression	S. paradoxus	1155
+1272	1272-augustus_masked-CPG_1-7611	YDL073W	Introgression	S. paradoxus	2961
+1273	1273-augustus_masked-CPG_1-7611	YDL072C	Introgression	S. paradoxus	612
+1274	1274-augustus_masked-AIE_1-4858	YGL050W	Introgression	S. paradoxus	822
+1276	1276-augustus_masked-CPR_4-17794	YLL054C	Introgression	S. paradoxus	2523
+1277	1277-augustus_masked-CPR_4-17794	YLL051C	Introgression	S. paradoxus	2139
+1278	1278-augustus_masked-CPR_4-17794	YLL050C	Introgression	S. paradoxus	435
+1279	1279-augustus_masked-CPR_4-17794	YLL048C	Introgression	S. paradoxus	4986
+1280	1280-augustus_masked-BBM_6-7272	YHL018W	Introgression	S. paradoxus	363
+1281	1281-augustus_masked-BBM_6-7272	YHL020C	Introgression	S. paradoxus	1011
+1282	1282-augustus_masked-BBM_6-7272	YHL019C	Introgression	S. paradoxus	1824
+1287	1287-augustus_masked-CPQ_4-15165	YDR107C	Introgression	S. paradoxus	2073
+1288	1288-augustus_masked-CPQ_4-15165	YDR105C	Introgression	S. paradoxus	1425
+1289	1289-augustus_masked-CPQ_4-15165	YDR104C	Introgression	S. paradoxus	3741
+1290	1290-augustus_masked-CPQ_4-15165	YDR101C	Introgression	S. paradoxus	1782
+1291	1291-augustus_masked-CPQ_4-15165		Introgression	S. paradoxus	948
+1292	1292-augustus_masked-CPQ_4-15165	YDR106W	Introgression	S. paradoxus	855
+1293	1293-augustus_masked-AVB_8-8023	YIL050W	Introgression	S. paradoxus	858
+1294	1294-augustus_masked-AVB_8-8023	YIL051C	Introgression	S. paradoxus	438
+1298	1298-augustus_masked-AQA_4-7348	YIL047C	Introgression	S. paradoxus	2253
+1299	1299-augustus_masked-AQA_4-7348	YIL046W	Introgression	S. paradoxus	1863
+1301	1301-augustus_masked-CQS_4-6075	YML005W	Introgression	S. paradoxus	1374
+1302	1302-augustus_masked-CQS_4-6075	YML004C	Introgression	S. paradoxus	981
+1307	1307-augustus_masked-AHL_3-8025	YHR085W	Introgression	S. paradoxus	2151
+1308	1308-augustus_masked-AHL_3-8025	YHR084W	Introgression	S. paradoxus	1155
+1311	1311-augustus_masked-CPL_4-15232	YDR390C	Introgression	S. paradoxus	1911
+1312	1312-augustus_masked-CPR_4-17189		Introgression	S. paradoxus	663
+1313	1313-augustus_masked-CPR_4-17852		Introgression	S. paradoxus	561
+1315	1315-augustus_masked-CPA_4-16589		Introgression	S. paradoxus	840
+1316	1316-augustus_masked-CPA_4-16589	YOR176W	Introgression	S. paradoxus	1182
+1317	1317-augustus_masked-YBK-6315		Introgression	S. paradoxus	1464
+1322	1322-augustus_masked-CPR_4-17852	YOL154W	Introgression	S. paradoxus	750
+1323	1323-augustus_masked-CPR_4-17852		Introgression	S. paradoxus	1704
+1324	1324-augustus_masked-AHM_1-6883		Introgression	S. paradoxus	264
+1326	1326-augustus_masked-AID_2-6383	YAL039C	Introgression	S. paradoxus	813
+1328	1328-augustus_masked-AVB_8-7945	YHR133C	Introgression	S. paradoxus	1299
+1329	1329-augustus_masked-CPI_4-15337	YBR187W	Introgression	S. paradoxus	813
+1330	1330-augustus_masked-CPI_4-15337	YBR188C	Introgression	S. paradoxus	423
+1331	1331-augustus_masked-CPG_1-7609	YFR053C	Introgression	S. paradoxus	1458
+1332	1332-augustus_masked-CPG_1-7609	YFR051C	Introgression	S. paradoxus	1641
+1333	1333-augustus_masked-CPG_1-7609	YFR050C	Introgression	S. paradoxus	801
+1334	1334-augustus_masked-CPG_1-7609	YFR055W	Introgression	S. paradoxus	1203
+1335	1335-augustus_masked-CPG_1-7609	YFR052W	Introgression	S. paradoxus	825
+1336	1336-augustus_masked-CPQ_4-14811		Introgression	S. paradoxus	1701
+1337	1337-augustus_masked-CPQ_4-14811	YBL078C	Introgression	S. paradoxus	354
+1338	1338-augustus_masked-CPK_4-16409	YDR391C	Introgression	S. paradoxus	699
+1339	1339-augustus_masked-CPK_4-16409	YDR392W	Introgression	S. paradoxus	1014
+1340	1340-augustus_masked-AVB_8-7811		Introgression	S. paradoxus	498
+1342	1342-augustus_masked-CDT_2-5098		Introgression	S. paradoxus	1407
+1343	1343-augustus_masked-AVB_8-7935	YMR216C	Introgression	S. paradoxus	1689
+1345	1345-augustus_masked-CPQ_4-15150	YBL075C	Introgression	S. paradoxus	1950
+1346	1346-augustus_masked-CPQ_4-15150	YBL074C	Introgression	S. paradoxus	1068
+1347	1347-augustus_masked-CPM_4-14657	YGL237C	Introgression	S. paradoxus	774
+1348	1348-augustus_masked-CPM_4-14657	YGL236C	Introgression	S. paradoxus	2010
+1349	1349-augustus_masked-BBM_6-7257	YFL053W	Introgression	S. paradoxus	1776
+1351	1351-augustus_masked-BBM_6-7257		Introgression	S. paradoxus	1905
+1354	1354-augustus_masked-CPK_4-16612		Introgression	S. paradoxus	1434
+1355	1355-augustus_masked-CPK_4-16612	YGR236C	Introgression	S. paradoxus	288
+1356	1356-augustus_masked-CPK_4-16612	YGR235C	Introgression	S. paradoxus	702
+1357	1357-augustus_masked-CPQ_4-15250	YDR072C	Introgression	S. paradoxus	1584
+1358	1358-augustus_masked-CPQ_4-15250	YDR068W	Introgression	S. paradoxus	918
+1359	1359-augustus_masked-CPQ_4-15250	YDR065W	Introgression	S. paradoxus	1116
+1360	1360-augustus_masked-CPQ_4-15250	YDR066C	Introgression	S. paradoxus	594
+1361	1361-augustus_masked-CPQ_4-15250		Introgression	S. paradoxus	300
+1363	1363-augustus_masked-CDT_2-5317	YER059W	Introgression	S. paradoxus	1125
+1364	1364-augustus_masked-CDT_2-5317	YER067W	Introgression	S. paradoxus	486
+1365	1365-augustus_masked-CQS_4-6444	YMR106C	Introgression	S. paradoxus	1881
+1366	1366-augustus_masked-CQS_4-6444		Introgression	S. paradoxus	954
+1368	1368-augustus_masked-YDM-4987	YMR132C	Introgression	S. paradoxus	489
+1376	1376-augustus_masked-BNB_4-11356	YOL122C	Introgression	S. paradoxus	1746
+1377	1377-augustus_masked-CDT_2-5315	YDR441C	Introgression	S. paradoxus	546
+1378	1378-augustus_masked-YDM-5288		Introgression	S. paradoxus	918
+1379	1379-augustus_masked-AQA_4-7239	YDR006C	Introgression	S. paradoxus	2706
+1380	1380-augustus_masked-AQA_4-7239	YDR001C	Introgression	S. paradoxus	2223
+1381	1381-augustus_masked-AQA_4-7239	YDR011W	Introgression	S. paradoxus	4131
+1382	1382-augustus_masked-AQA_4-7239	YDR009W	Introgression	S. paradoxus	1563
+1383	1383-augustus_masked-AQA_4-7239	YDR003W	Introgression	S. paradoxus	633
+1384	1384-augustus_masked-CDT_2-5272	YDR223W	Introgression	S. paradoxus	1506
+1385	1385-augustus_masked-CDT_2-5272	YDR222W	Introgression	S. paradoxus	945
+1386	1386-augustus_masked-CPN_4-15370	YNL229C	Introgression	S. paradoxus	1062
+1387	1387-augustus_masked-CPN_4-15370		Introgression	S. paradoxus	921
+1392	1392-augustus_masked-CGD_5-5418	YMR039C	Introgression	S. paradoxus	882
+1393	1393-augustus_masked-CGD_5-5418	YMR037C	Introgression	S. paradoxus	2118
+1402	1402-augustus_masked-BBM_6-7261	YOR140W	Introgression	S. paradoxus	2295
+1404	1404-augustus_masked-AID_2-6352	YDL017W	Introgression	S. paradoxus	1524
+1405	1405-augustus_masked-CQS_4-6442	YBR296C	Introgression	S. paradoxus	1725
+1406	1406-augustus_masked-AQA_4-7358	YDR251W	Introgression	S. paradoxus	1911
+1407	1407-augustus_masked-CGD_5-5424	YKL221W	Introgression	S. paradoxus	1422
+1409	1409-augustus_masked-CPN_4-15749		Introgression	S. paradoxus	1056
+1410	1410-augustus_masked-CPN_4-15749		Introgression	S. paradoxus	804
+1412	1412-augustus_masked-CPN_4-15749		Introgression	S. paradoxus	495
+1413	1413-augustus_masked-AID_2-6220	YJR104C	Introgression	S. paradoxus	1860
+1414	1414-augustus_masked-AID_2-6220	YJR105W	Introgression	S. paradoxus	810
+1415	1415-augustus_masked-BBM_6-6977	YJR122W	Introgression	S. paradoxus	1494
+1416	1416-augustus_masked-BBM_6-6977		Introgression	S. paradoxus	756
+1417	1417-augustus_masked-CPG_1-7550	YFL011W	Introgression	S. paradoxus	1641
+1418	1418-augustus_masked-CPG_1-7550	YFL013C	Introgression	S. paradoxus	2094
+1419	1419-augustus_masked-CPG_1-7550	YFL010C	Introgression	S. paradoxus	612
+1421	1421-augustus_masked-CPQ_4-15088	YAL048C	Introgression	S. paradoxus	1353
+1422	1422-augustus_masked-CPR_4-17889	YGR028W	Introgression	S. paradoxus	1089
+1423	1423-augustus_masked-CPR_4-17889	YGR032W	Introgression	S. paradoxus	5688
+1424	1424-augustus_masked-CPR_4-17889	YGR033C	Introgression	S. paradoxus	738
+1426	1426-augustus_masked-AHL_3-8012	YDR263C	Introgression	S. paradoxus	1293
+1427	1427-augustus_masked-AHL_3-8012	YDR260C	Introgression	S. paradoxus	513
+1428	1428-augustus_masked-AHL_3-8012	YDR258C	Introgression	S. paradoxus	3459
+1429	1429-augustus_masked-AHL_3-8012	YDR257C	Introgression	S. paradoxus	1518
+1430	1430-augustus_masked-CPQ_4-15272	YAL062W	Introgression	S. paradoxus	1374
+1431	1431-augustus_masked-CPQ_4-15272	YAL061W	Introgression	S. paradoxus	1254
+1432	1432-augustus_masked-CPQ_4-15272	YAL059W	Introgression	S. paradoxus	567
+1433	1433-augustus_masked-CPQ_4-15272	YAL058W	Introgression	S. paradoxus	1506
+1434	1434-augustus_masked-CPQ_4-15272	YAL056W	Introgression	S. paradoxus	2661
+1438	1438-maker-YBR-7232		Introgression	S. paradoxus	261
+1439	1439-maker-AHM_1-7103		Introgression	S. paradoxus	1503
+1440	1440-maker-AHM_1-7103	YHR097C	Introgression	S. paradoxus	1107
+1446	1446-maker-CDM_4-7429		Introgression	S. paradoxus	210
+1447	1447-maker-CPQ_4-15250	YDR059C	Introgression	S. paradoxus	447
+1448	1448-maker-BBM_6-7237		Introgression	S. paradoxus	2151
+1456	1456-maker-ATQ_7-5187		Introgression	S. paradoxus	261
+1458	1458-maker-CPL_4-15597	YBR074W	Introgression	S. paradoxus	2937
+1460	1460-maker-AMA_5-10173		Introgression	S. paradoxus	216
+1461	1461-maker-AMA_5-10173	YAR027W	Introgression	S. paradoxus	987
+1462	1462-maker-CPM_4-14876	YNL270C	Introgression	S. paradoxus	1758
+1467	1467-maker-ABM_5-4633	YLR078C	Introgression	S. paradoxus	588
+1471	1471-maker-CGE_5-5798		Introgression	S. paradoxus	456
+1475	1475-maker-AIE_1-5046	YBR062C	Introgression	S. paradoxus	546
+1476	1476-maker-AID_2-6438		Introgression	S. paradoxus	444
+1480	1480-maker-CPQ_4-15294	YDR092W	Introgression	S. paradoxus	462
+1482	1482-maker-BRK_4-4772	YDL012C	Introgression	S. paradoxus	327
+1492	1492-maker-BEE_6-12017		Introgression	S. paradoxus	1557
+1494	1494-maker-BEE_6-12017		Introgression	S. paradoxus	939
+1497	1497-maker-CDN_4-6216		Introgression	S. paradoxus	2022
+1498	1498-maker-CDN_4-6216		Introgression	S. paradoxus	216
+1508	1508-maker-AVB_8-8060	YML085C	Introgression	S. paradoxus	1344
+1511	1511-maker-ABP_6-5400		Introgression	S. paradoxus	2100
+1512	1512-maker-ABP_6-5400	YCL005W-A	Introgression	S. paradoxus	222
+1513	1513-maker-ABP_6-5400		Introgression	S. paradoxus	405
+1515	1515-maker-CPR_4-17889		Introgression	S. paradoxus	351
+1531	1531-maker-CGD_5-5416	YPR153W	Introgression	S. paradoxus	423
+1546	1546-maker-CPG_1-7609		Introgression	S. paradoxus	4275
+1548	1548-maker-CPL_4-15494		Introgression	S. paradoxus	2793
+1549	1549-maker-CDT_2-5317		Introgression	S. paradoxus	420
+1552	1552-maker-AQA_4-7239	YDR005C	Introgression	S. paradoxus	1188
+1553	1553-maker-CGD_5-5418	YMR043W	Introgression	S. paradoxus	1329
+1556	1556-maker-AVB_8-8045		Introgression	S. paradoxus	3120
+1565	1565-maker-AQA_4-7358		Introgression	S. paradoxus	753
+1566	1566-maker-AQD_4-6575	YDR046C	Introgression	S. paradoxus	1791
+1568	1568-maker-AHL_3-8012	YDR261C	Introgression	S. paradoxus	1692
+1570	1570-maker-CPQ_4-15272		Introgression	S. paradoxus	1965
+1573	1573-snap_masked-CPK_4-16846		Introgression	S. paradoxus	1002
+1574	1574-snap_masked-AIE_1-5050		Introgression	S. paradoxus	2376
+1575	1575-snap_masked-BBM_6-7010	YML081C-A	Introgression	S. paradoxus	180
+1576	1576-snap_masked-BBM_6-7010		Introgression	S. paradoxus	609
+1578	1578-snap_masked-CQS_4-6447		Introgression	S. paradoxus	297
+1580	1580-snap_masked-CDT_2-5211	YOR380W	Introgression	S. paradoxus	1107
+1581	1581-snap_masked-CDT_2-5211	YOR378W	Introgression	S. paradoxus	1452
+1582	1582-snap_masked-CDT_2-5331		Introgression	S. paradoxus	459
+1589	1589-snap_masked-BVG_4-25625		Introgression	S. paradoxus	1053
+1590	1590-snap_masked-CPQ_4-15250		Introgression	S. paradoxus	615
+1592	1592-snap_masked-YCL-7822		Introgression	S. paradoxus	936
+1596	1596-snap_masked-CPM_4-14907		Introgression	S. paradoxus	759
+1597	1597-snap_masked-ATQ_7-5187	YDL160C-A	Introgression	S. paradoxus	243
+1598	1598-snap_masked-AVB_8-8024		Introgression	S. paradoxus	606
+1605	1605-snap_masked-CPL_4-15597		Introgression	S. paradoxus	1398
+1608	1608-snap_masked-AIE_1-5035	YFR009W	Introgression	S. paradoxus	1944
+1609	1609-snap_masked-CPG_1-7486	YLR387C	Introgression	S. paradoxus	1317
+1611	1611-snap_masked-CCQ_1-5470		Introgression	S. paradoxus	180
+1612	1612-snap_masked-CCQ_1-5470		Introgression	S. paradoxus	309
+1613	1613-snap_masked-CPA_4-16966	YHR002W	Introgression	S. paradoxus	852
+1615	1615-snap_masked-CPN_4-15612	YGR013W	Introgression	S. paradoxus	1863
+1617	1617-snap_masked-AVB_8-7764	YLR118C	Introgression	S. paradoxus	480
+1624	1624-snap_masked-AHL_3-7762	YIR015W	Introgression	S. paradoxus	435
+1625	1625-snap_masked-AHL_3-7762	YIR014W	Introgression	S. paradoxus	729
+1626	1626-snap_masked-AHL_3-7762	YIR012W	Introgression	S. paradoxus	1365
+1627	1627-snap_masked-AQD_4-6879		Introgression	S. paradoxus	369
+1630	1630-snap_masked-BBM_6-7046		Introgression	S. paradoxus	1476
+1632	1632-snap_masked-AID_2-6456		Introgression	S. paradoxus	339
+1633	1633-snap_masked-AID_2-6456	YMR176W	Introgression	S. paradoxus	2733
+1634	1634-snap_masked-AID_2-6456	YMR177W	Introgression	S. paradoxus	1530
+1635	1635-snap_masked-CPL_4-15567	YHR181W	Introgression	S. paradoxus	687
+1636	1636-snap_masked-AID_2-6449		Introgression	S. paradoxus	462
+1637	1637-snap_masked-ABM_5-4457		Introgression	S. paradoxus	261
+1638	1638-snap_masked-ABM_5-4457	YDR532C	Introgression	S. paradoxus	1158
+1641	1641-snap_masked-YBR-7258		Introgression	S. paradoxus	237
+1642	1642-snap_masked-BCD_8-12448	YGL254W	Introgression	S. paradoxus	933
+1644	1644-snap_masked-BQN_4-5641		Introgression	S. paradoxus	330
+1645	1645-snap_masked-CPK_4-16853		Introgression	S. paradoxus	975
+1646	1646-snap_masked-AIE_1-5046	YBR065C	Introgression	S. paradoxus	1098
+1648	1648-snap_masked-CGE_5-5812	YOR085W	Introgression	S. paradoxus	1053
+1658	1658-snap_masked-CNP_1-20000		Introgression	S. paradoxus	252
+1660	1660-snap_masked-BCB_3-14860		Introgression	S. paradoxus	264
+1673	1673-snap_masked-AQA_4-7086		Introgression	S. paradoxus	1296
+1675	1675-snap_masked-AQD_4-6814		Introgression	S. paradoxus	1032
+1679	1679-snap_masked-CPI_4-15424	YOL138C	Introgression	S. paradoxus	3996
+1683	1683-snap_masked-CPL_4-15430		Introgression	S. paradoxus	354
+1686	1686-snap_masked-ABP_6-5400	YCL005W	Introgression	S. paradoxus	771
+1687	1687-snap_masked-ABP_6-5400	YCR008W	Introgression	S. paradoxus	1812
+1689	1689-snap_masked-AVB_8-7958		Introgression	S. paradoxus	207
+1690	1690-snap_masked-AVB_8-7958	YAL037W	Introgression	S. paradoxus	537
+1691	1691-snap_masked-ALI_5-15258		Introgression	S. paradoxus	381
+1696	1696-snap_masked-BIF_1-6636	YIL156W-B	Introgression	S. paradoxus	213
+1700	1700-snap_masked-CGD_5-5439	YDL048C	Introgression	S. paradoxus	1428
+1704	1704-snap_masked-CPD_4-13463		Introgression	S. paradoxus	1119
+1710	1710-snap_masked-AHL_3-7774	YPL031C	Introgression	S. paradoxus	918
+1711	1711-snap_masked-AIE_1-4858		Introgression	S. paradoxus	1428
+1712	1712-snap_masked-BBM_6-7272	YHL017W	Introgression	S. paradoxus	1320
+1713	1713-snap_masked-CPQ_4-15165	YDR100W	Introgression	S. paradoxus	432
+1719	1719-snap_masked-CPR_4-17494		Introgression	S. paradoxus	1188
+1720	1720-snap_masked-CPL_4-15232	YDR389W	Introgression	S. paradoxus	1437
+1726	1726-snap_masked-AVB_8-7945	YHR132W-A	Introgression	S. paradoxus	483
+1728	1728-snap_masked-CPG_1-7609	YFR049W	Introgression	S. paradoxus	372
+1732	1732-snap_masked-BRK_4-4801		Introgression	S. paradoxus	411
+1733	1733-snap_masked-CPK_4-16409	YDR393W	Introgression	S. paradoxus	1371
+1737	1737-snap_masked-AVB_8-7935	YMR215W	Introgression	S. paradoxus	1560
+1743	1743-snap_masked-CPA_4-16842		Introgression	S. paradoxus	480
+1744	1744-snap_masked-CGD_5-5433		Introgression	S. paradoxus	321
+1747	1747-snap_masked-BNB_4-11356	YOL123W	Introgression	S. paradoxus	1326
+1748	1748-snap_masked-CDT_2-5315	YDR440W	Introgression	S. paradoxus	1755
+1750	1750-snap_masked-CPN_4-15370		Introgression	S. paradoxus	747
+1753	1753-snap_masked-CPN_4-15564		Introgression	S. paradoxus	207
+1754	1754-snap_masked-CGD_5-5418	YMR040W	Introgression	S. paradoxus	438
+1758	1758-snap_masked-BBM_6-7261		Introgression	S. paradoxus	411
+1759	1759-snap_masked-CQS_4-6442		Introgression	S. paradoxus	231
+1761	1761-snap_masked-CGD_5-5424	YKL219W	Introgression	S. paradoxus	987
+1763	1763-snap_masked-CPN_4-15749		Introgression	S. paradoxus	921
+1764	1764-snap_masked-CPG_1-7550	YFL012W	Introgression	S. paradoxus	468
+1765	1765-snap_masked-CPQ_4-15088	YAL047C	Introgression	S. paradoxus	1725
+1863	1863-YAR047C		Introgression	S. paradoxus	321
+1993	1993-YBR012C		Introgression	S. paradoxus	420
+2728	2728-YDR036C		Introgression	S. paradoxus	1503
+2729	2729-YDR037W		Introgression	S. paradoxus	1776
+2730	2730-YDR038C_NumOfGenes_3		Introgression	S. paradoxus	3276
+3215	3215-YDR524W-C		Introgression	S. paradoxus	90
+3250	3250-YEL017C-A		Introgression	S. paradoxus	132
+3306	3306-YEL072W		Introgression	S. paradoxus	696
+3309	3309-YEL075W-A_NumOfGenes_2		Introgression	S. paradoxus	612
+3517	3517-YER186C_NumOfGenes_2		Introgression	S. paradoxus	921
+3518	3518-YER187W		Introgression	S. paradoxus	426
+4077	4077-YGR176W		Introgression	S. paradoxus	348
+4440	4440-YHR180W		Introgression	S. paradoxus	492
+4442	4442-YHR181W		Introgression	S. paradoxus	687
+5459	5459-YLL062C		Introgression	S. paradoxus	975
+5460	5460-YLL063C		Introgression	S. paradoxus	1425
+5611	5611-YLR149C-A		Introgression	S. paradoxus	87
+5919	5919-YLR467W_NumOfGenes_63		Introgression	S. paradoxus	5391
+6715	6715-YNL331C_NumOfGenes_2		Introgression	S. paradoxus	1131
+6883	6883-YOL086C		Introgression	S. paradoxus	1047
+7143	7143-YOR182C		Introgression	S. paradoxus	603
+7816	7816-YPR199C_NumOfGenes_2		Introgression	S. paradoxus	885
+7818	7818-YPR201W_NumOfGenes_2		Introgression	S. paradoxus	1215

@@ -1,0 +1,10 @@
+[2026-12-12 08:52:50 MST] 885 ORFs, 728 with a primary alignment, 157 without; 25 with a secondary or supplementary alignment
+[2026-12-12 08:52:50 MST] primary mapq: min 0.000, 5% 47.000, median 60.000, max 60.000; mapq 0: 10, < 5: 16, 60: 685
+[2026-12-12 08:52:50 MST] primary identity (matches / block length): min 0.683, 5% 0.854, median 0.902, max 1.000
+[2026-12-12 08:52:50 MST] primary query coverage: min 0.155, 5% 0.812, median 0.996, max 1.000
+[2026-12-12 08:52:50 MST] primary chromosome against the S288C ortholog's: {'same': 571, 'no S288C systematic name': 145, 'different': 12}
+[2026-12-12 08:52:51 MST] AHL: 49 of 77 intervals confirmed (485363 of 542653 bp); overlapped by an ORF 64; shorter than the shortest present ORF (87 bp) 1; unconfirmed: 28, of which shorter than that ORF 1, overlapped but not containing 15, 57290 bp
+[2026-12-12 08:52:51 MST] AIE: 41 of 71 intervals confirmed (432134 of 486029 bp); overlapped by an ORF 53; shorter than the shortest present ORF (87 bp) 0; unconfirmed: 30, of which shorter than that ORF 0, overlapped but not containing 12, 53895 bp
+[2026-12-12 08:52:51 MST] AVB: 42 of 79 intervals confirmed (401355 of 490951 bp); overlapped by an ORF 61; shorter than the shortest present ORF (87 bp) 1; unconfirmed: 37, of which shorter than that ORF 1, overlapped but not containing 19, 89596 bp
+[2026-12-12 08:52:51 MST] CPG_1a: 41 of 73 intervals confirmed (389816 of 463480 bp); overlapped by an ORF 57; shorter than the shortest present ORF (87 bp) 1; unconfirmed: 32, of which shorter than that ORF 1, overlapped but not containing 16, 73664 bp
+[2026-12-12 08:52:51 MST] wrote opt/published/peter2018/confirmed.tsv

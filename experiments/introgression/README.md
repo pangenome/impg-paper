@@ -526,3 +526,21 @@ Confirmation rule (one rule, no threshold of ours), committed before any scoring
 - The confirmed intervals keep their D'Angiolo coordinates and their lift to the haplotypes (section above); nothing else changes.
 
 Scoring on the confirmed set: impg untangle -w 100 of the impg align default, rule (a) and the frozen rule (b) configurations of the section above (not re-tuned), next to hs11 and wfmash70.
+
+Independence (checked 2026-12-12, before scoring): D'Angiolo et al. 2020 write "Genome sequences of the Alpechins used in this study were previously reported" (their reference 5, Peter et al. 2018), and their Data availability gives "Re-analysed sequencing data are available as part of the project ERP014555", which is Peter's project. Their new BioProject PRJNA594913 (72 runs, ENA) holds only living ancestor derivatives and AQA spore pools, no AHL, AIE, AVB or CPG. In ERP014555 the four strains have one Illumina HiSeq 2000 run each: AHL (CBS3081) ERR1309499, AIE (CBS2910) ERR1308671, AVB (CECT10266) ERR1308690, CPG (1560) ERR1309075 (`results/confirmed/peter2018_runs_4strains.tsv`). D'Angiolo's supplementary tables at hand do not list per-strain run accessions, so we infer from their text and their new BioProject that they used these same runs. Therefore Peter's ORFs confirm the D'Angiolo intervals with a different method (non-reference ORF annotation of short-read assemblies and BLAST origin, against marker runs from reads mapped to DBVPG6765) on the same reads, not with independent data. Neither confirms that the ScRAP assemblies (possibly different isolates, CPG_1a a spore of CPG) carry the introgression.
+
+ORF placement (`54-peter-confirm.py`, minimap2 2.28-r1209 -cx asm20, `results/confirmed/`):
+- 728 of the 885 introgressed S. paradoxus ORFs have a primary alignment to DBVPG6765#0, 157 have none (they cannot confirm any interval). 25 have a secondary or supplementary alignment.
+- Primary mapq: median 60, 5th percentile 47, 685 at 60, 16 below 5, 10 at 0. Identity (matches over block length): median 0.902, 5th percentile 0.854, range 0.683 to 1.000. Query coverage: median 0.996, 5th percentile 0.812.
+- Chromosome of the primary alignment against the S288C ortholog's (from the systematic name): same 571, different 12, no systematic name 145.
+- No threshold is applied to these values (the rule has none).
+
+Confirmed intervals (`results/confirmed/confirmed.tsv`):
+
+| strain | confirmed | confirmed bp | unconfirmed | unconfirmed bp | no placed ORF overlaps | overlapped, no ORF fully inside | shorter than the shortest ORF (87 bp) |
+|---|---|---|---|---|---|---|---|
+| AHL | 49 of 77 | 485,363 of 542,653 | 28 | 57,290 | 13 | 14 | 1 |
+| AIE | 41 of 71 | 432,134 of 486,029 | 30 | 53,895 | 18 | 12 | 0 |
+| AVB | 42 of 79 | 401,355 of 490,951 | 37 | 89,596 | 18 | 18 | 1 |
+| CPG | 41 of 73 | 389,816 of 463,480 | 32 | 73,664 | 16 | 15 | 1 |
+| total | 173 of 300 | 1,708,668 of 1,983,113 | 127 | 274,445 | 65 | 59 | 3 |

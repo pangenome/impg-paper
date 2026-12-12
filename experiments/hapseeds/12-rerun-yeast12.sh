@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Re-run the yeast235 steps on yeast12 with the new impg FastGA default (haplotype seeds -H -f2, 1:1), under the label
 # yeast12nd (or $LABEL), so the old yeast12 outputs stay for the comparison. Usage: [LABEL=...] 12-rerun-yeast12.sh SHA STEP...   (on lambda01)
-# STEP: build | align (02, FastGA paf, 1aln, tpa) | index (03) | 05 | 06 | 07 | eval (08 step 5 only: truth alignment with
+# STEP: build | align (02, FastGA paf, 1aln, tpa) | index (03) | 05 | 06 | 07 | 08 | eval (08 step 5 only: truth alignment with
 # the new impg; index and score with the old impg d98a430 on the old calls, so only the truth alignment changes).
 # The yeast235 scripts run from a copy ($S/scripts-SHA7, from lambda01:$ROOT/scripts, the copy that made the old outputs)
 # whose config.sh points IMPG at $S/impg-SHA7, built with ci-tmp/env.sh. Inputs, SYNG index and wfmash alignments of
@@ -36,7 +36,7 @@ for step in "$@"; do
       for fmt in paf 1aln tpa; do "$SC/02-align.sh" "$ROOT/input/$L.fa" $L fastga none $fmt; stamp "$ROOT/align/$L/fastga/none/$fmt" align; done ;;
     index)
       "$SC/03-index.sh" $L; stamp "$ROOT/analysis/$L" index ;;
-    05|06|07)
+    05|06|07|08)
       s=$(basename "$SC"/$step-*.sh .sh)
       (source "$SC/config.sh"; timed "$ROOT/analysis/$L/scripts.tsv" "$s.$S7" "$SC/$s.sh" $L) && rc=0 || rc=$?
       stamp "$ROOT/analysis/$L" "$s exit $rc"; log "$s exit $rc"; [ $rc = 0 ] ;;

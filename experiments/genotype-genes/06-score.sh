@@ -36,7 +36,7 @@ for s in $SAMPLES; do
 done
 # mosaic of tool T for sample S
 mos() { case $1 in placeholder) echo "$O/mosaic/placeholder.tsv";; impg_new) echo "$W/impg/$SET.new.51866e0/$2.mosaic.tsv";; impg_new_0e25462) echo "$W/impg/$SET.new/$2.mosaic.tsv";;
-  impg_old) echo "$W/impg/$SET.old/$2.mosaic.tsv";; impg_graph|impg_graph_ln|impg_graph_wq|cosigt) echo "$O/mosaic/$1.$2.tsv";; esac; }
+  impg_old) echo "$W/impg/$SET.old.51866e0/$2.mosaic.tsv";; impg_graph|impg_graph_ln|impg_graph_wq|cosigt) echo "$O/mosaic/$1.$2.tsv";; esac; }
 IMPG_TOOLS="impg_new impg_new_0e25462 impg_old impg_graph impg_graph_ln impg_graph_wq"
 # placeholder: every region called S288C#0/S288C#0, scored only to learn which regions are scorable (both true haplotypes
 # have a homologous interval), independently of any tool's call

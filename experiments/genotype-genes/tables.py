@@ -19,7 +19,7 @@ import collections, csv, os, statistics, sys
 
 W, SET, out = sys.argv[1:4]
 O = f'{W}/score/{SET}'
-# impg_new: genotype-infer with impg main 51866e0 defaults (#426 candidate rule); impg_new_0e25462 and impg_old: 0e25462;
+# impg_new and impg_old: genotype-infer with impg main 51866e0, its defaults (#426 rule) and span 0.8, ratio 0; impg_new_0e25462: 0e25462;
 # impg_graph, impg_graph_ln: graph path with d98a430; impg_graph_wq: same graphs and GAFs, genotype steps with 51866e0
 TOOLS = ['impg_new', 'impg_new_0e25462', 'impg_old', 'impg_graph', 'impg_graph_ln', 'impg_graph_wq', 'cosigt']
 bed = [l.rstrip('\n').split('\t') for l in open(f'{W}/regions/{SET}.refined.bed')]

@@ -155,27 +155,29 @@ Complex set (111 regions, built by us: tuning set of the rule agent only, not a 
 
 The coordinator asked on 2026-12-12 to rescore with impg main after #420, #421, #422, #423 and #426.
 `impg_new` is now genotype-infer with the defaults of main 51866e0 (#426 candidate rule; `impg/<set>.new.51866e0`), and `impg_graph_wq` is the third path with the same d98a430 region graphs and GAFs, and only `impg project --graph-contribution-model length-normalized --weight-queries` and `impg genotype cos --graph --graph-contribution-model length-normalized --target-path <S288C#0 P-line>` rerun with 51866e0 (`19-graph-main.sh`), the settings closest to COSIGT's `gafpack --len-scale --weight-queries`.
-`impg_old` (0e25462, old defaults) and the other columns are unchanged.
+`impg_old` (span 0.8, anchor ratio 0) was then rerun with 51866e0 too (`impg/<set>.old.51866e0`), so impg_new and impg_old come from one commit; `impg_new_0e25462` and the d98a430 graph columns are unchanged.
 
 Score A v2 on all 1,053 regions (both_correct / called scorable, then v2):
 
-| sample | impg_new 51866e0 | impg_new 0e25462 | impg_old | impg_graph_ln | impg_graph_wq 51866e0 | cosigt |
+| sample | impg_new 51866e0 | impg_new 0e25462 | impg_old 51866e0 | impg_graph_ln | impg_graph_wq 51866e0 | cosigt |
 |---|---|---|---|---|---|---|
-| sim.2 | 571/1025 0.555 | 551/1024 0.529 | 570/1016 0.555 | 602/1026 0.580 | 582/1026 0.562 | 614/1010 0.597 |
-| sim.5 | 601/1025 0.584 | 581/1024 0.558 | 599/1017 0.582 | 592/1026 0.571 | 604/1026 0.582 | 619/1010 0.600 |
-| sim.10 | 599/1025 0.581 | 579/1024 0.555 | 597/1017 0.580 | 611/1026 0.589 | 604/1026 0.583 | 623/1010 0.605 |
-| sim.30 | 610/1025 0.593 | 592/1024 0.568 | 613/1017 0.597 | 624/1026 0.602 | 631/1026 0.609 | 631/1010 0.612 |
-| sra.AIS | 750/958 0.782 | 723/958 0.745 | 731/954 0.762 | 670/958 0.693 | 715/958 0.739 | 714/949 0.740 |
-| pos.AIS.10 | 857/957 0.894 | 823/956 0.848 | 831/938 0.866 | 751/958 0.775 | 852/958 0.880 | 820/949 0.850 |
-| pos.AIS.30 | 865/957 0.902 | 834/956 0.859 | 839/939 0.874 | 757/958 0.781 | 869/958 0.899 | 821/949 0.851 |
-| pos.S288C.10 | 1049/1052 0.996 | 982/1053 0.917 | 1040/1053 0.988 | 757/1053 0.711 | 1041/1053 0.988 | 962/1031 0.903 |
-| pos.S288C.30 | 1049/1052 0.996 | 987/1053 0.922 | 1041/1053 0.989 | 769/1053 0.723 | 1046/1053 0.993 | 959/1031 0.899 |
+| sim.2 | 571/1025 0.555 | 551/1024 0.529 | 571/1010 0.556 | 602/1026 0.580 | 582/1026 0.562 | 614/1010 0.597 |
+| sim.5 | 601/1025 0.584 | 581/1024 0.558 | 601/1012 0.584 | 592/1026 0.571 | 604/1026 0.582 | 619/1010 0.600 |
+| sim.10 | 599/1025 0.581 | 579/1024 0.555 | 597/1012 0.580 | 611/1026 0.589 | 604/1026 0.583 | 623/1010 0.605 |
+| sim.30 | 610/1025 0.593 | 592/1024 0.568 | 613/1012 0.597 | 624/1026 0.602 | 631/1026 0.609 | 631/1010 0.612 |
+| sra.AIS | 750/958 0.782 | 723/958 0.745 | 727/948 0.758 | 670/958 0.693 | 715/958 0.739 | 714/949 0.740 |
+| pos.AIS.10 | 857/957 0.894 | 823/956 0.848 | 826/933 0.860 | 751/958 0.775 | 852/958 0.880 | 820/949 0.850 |
+| pos.AIS.30 | 865/957 0.902 | 834/956 0.859 | 834/935 0.869 | 757/958 0.781 | 869/958 0.899 | 821/949 0.851 |
+| pos.S288C.10 | 1049/1052 0.996 | 982/1053 0.917 | 1037/1040 0.985 | 757/1053 0.711 | 1041/1053 0.988 | 962/1031 0.903 |
+| pos.S288C.30 | 1049/1052 0.996 | 987/1053 0.922 | 1038/1040 0.986 | 769/1053 0.723 | 1046/1053 0.993 | 959/1031 0.899 |
 
 Score A v2 per published set, impg_new 51866e0 / impg_graph_wq 51866e0 / cosigt: ygob_v1 sim.30 0.616 / 0.625 / 0.638, pos.AIS.30 0.909 / 0.911 / 0.862, pos.S288C.30 0.999 / 0.994 / 0.920; peter2018 sim.30 0.567 / 0.571 / 0.575, pos.AIS.30 0.886 / 0.845 / 0.807, pos.S288C.30 0.994 / 0.992 / 0.867; yue2017 sim.30 0.131 / 0.071 / 0.083, pos.AIS.30 0.667 / 0.175 / 0.210, pos.S288C.30 0.980 / 1.000 / 0.580.
 On the 22 regions COSIGT cannot build, both_correct / scorable for impg_new 51866e0 and impg_graph_wq: sim.30 1/16 and 1/16, pos.AIS.30 5/9 and 2/9, pos.S288C.30 19/22 and 22/22.
 Score B (bp fraction with QVfrac >= 0.8, regions common to all tools), impg_new 51866e0 / impg_graph_wq / cosigt: sim.30 (967 regions) 0.927 / 0.918 / 0.939, pos.AIS.30 (838) 0.965 / 0.924 / 0.951, pos.S288C.30 (1,031) 0.999 / 0.988 / 0.913.
 Agreement of impg_graph_wq with COSIGT on sim.30 (both / impg only / COSIGT only / neither): 595 / 36 / 36 / 359, against 423 / 51 / 208 / 344 for the d98a430 raw graph path.
+We report COSIGT on all regions as it is, with no region removed after seeing the results (user, 2026-12-12): S288C#0 is unaligned in 34 of the 1,031 all-set graphs COSIGT built, where COSIGT gets both haplotypes right in pos.S288C.30 in 3 of 34 regions against 956 of 997 elsewhere, because PGGB with wfmash `-p 90` leaves a path carrying an extra Ty element of about 5.9 kb as its own nodes; other haplotypes are unaligned too (AIS#2 33, ABA#0 13, CIH#2 14, CIH#1 7, AIC#0 6, AIS#1 2 graphs; next section).
 Complex set (tuning set of the rule agent only), v2 impg_new 51866e0 / impg_graph_wq / cosigt: sim.30 0.400 / 0.317 / 0.355, pos.AIS.30 0.890 / 0.607 / 0.630, pos.S288C.30 0.993 / 0.975 / 0.450.
+With impg_old on 51866e0, v2 is 0.556, 0.584, 0.580, 0.597 (sim.2 to sim.30), 0.758 (sra.AIS), 0.860 and 0.869 (pos.AIS), 0.985 and 0.986 (pos.S288C), against 0.555, 0.584, 0.581, 0.593, 0.782, 0.894, 0.902, 0.996, 0.996 for impg_new; per set, impg_old v2 on pos.AIS.30 is ygob_v1 0.889, peter2018 0.841, yue2017 0.333, and on the 22 regions COSIGT cannot build it gets 1 of 9 (pos.AIS.30) and 16 of 22 (pos.S288C.30); score B for impg_old: sim.30 0.937, pos.AIS.30 0.962, pos.S288C.30 0.999; complex v2: sim.30 0.314, pos.AIS.30 0.679, pos.S288C.30 0.900. genotype-infer old defaults 51866e0: 165.1 s wall on 16 threads, peak RSS 353,992 KiB.
 Time, all 1,053 regions and 9 samples: genotype-infer 51866e0 171.5 s wall on 16 threads (cores 64-79), peak RSS 362,692 KiB (0e25462: 1,039.4 s on 8 threads); graph genotype steps 51866e0 796.8 s (project) + 218.9 s (cos) summed over single-thread steps, 46 s wall on 32 lanes, peak RSS 75,584 KiB.
 
 ## COSIGT at YBL100W-C in pos.S288C.30 (investigated 2026-12-12, user approval)

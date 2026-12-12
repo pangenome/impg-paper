@@ -1,0 +1,61 @@
+++ dirname scripts/62-ladder.sh
++ source scripts/07-ctl-config.sh
++++ hostname -s
+++ '[' lambda01 = lambda01 ']'
+++ ROOT=/mnt/nvme3n1/guarracino/impg-paper/yeast235
+++ W=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl
+++ S=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts
+++ IMPG=/mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg
+++ FA_ALL=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.fa
+++ SP_ALL=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.species.tsv
+++ GFF=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ref/sgd/saccharomyces_cerevisiae.gff.gz
+++ Y12=/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/fig5
+++ Y12FA=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/yeast12.fa
+++ TOOLS=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin
+++ export PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ T=32
+++ PY=/usr/bin/python3
+++ ALPECHIN='AHL#0 AIE#0 AVB#0 CPG_1a#0'
+++ export TZ=MST7
+++ TZ=MST7
+++ export TMPDIR=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
+++ TMPDIR=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
+++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
++ v=wfmash70
++ panel=ctl
++ name=c_margin05
++ cfg=clade,jaccard,best,none,0.05,0,0
++ O=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt
++ L=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ladder
++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ladder
++ n=c_margin05_wfmash70_ctl
++ log 'start: ladder c_margin05_wfmash70_ctl (clade,jaccard,best,none,0.05,0,0)'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:19:39 MST] start: ladder c_margin05_wfmash70_ctl (clade,jaccard,best,none,0.05,0,0)'
+[2026-12-12 09:19:39 MST] start: ladder c_margin05_wfmash70_ctl (clade,jaccard,best,none,0.05,0,0)
++ '[' ctl = ctl ']'
++ P=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl
++ U=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/untangle/ctl/w100/untangle
++ Q=AHL#0,AIE#0,AVB#0,CPG_1a#0
++ T=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_hom.tsv
++ AIST=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/ais_expected.tsv
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/17-opt-grid.py --panel ctl --untangle /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/untangle/ctl/w100/untangle --untangle-name c_margin05_wfmash70_ctl --species /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.species.tsv --fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa.fai --clades /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/clades.tsv --projection /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/recall.projection.tsv --ais /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/ais_expected.tsv --endcalls /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/endcalls.tsv --runs /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_hom.tsv --queries AHL#0,AIE#0,AVB#0,CPG_1a#0 --minlens 0,250 --margins 0.0,0.05 --out /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ladder/c_margin05_wfmash70_ctl.grid.tsv --dump clade,jaccard,best,none,0.05,0,0
+++ wc -l
++ log 'c_margin05_wfmash70_ctl: 1533 kept segments'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:21:09 MST] c_margin05_wfmash70_ctl: 1533 kept segments'
+[2026-12-12 09:21:09 MST] c_margin05_wfmash70_ctl: 1533 kept segments
++ '[' ctl = ctl ']'
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/33-runscore.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/confirmed/intervals_hom.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa.fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ladder/c_margin05_wfmash70_ctl.confirmed.missed.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ladder/c_margin05_wfmash70_ctl.kept.tsv
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/33-runscore.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/intervals_hom.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ctl/ctl.fa.fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ladder/c_margin05_wfmash70_ctl.d300.missed.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ladder/c_margin05_wfmash70_ctl.kept.tsv
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ladder/c_margin05_wfmash70_ctl.confirmed.score.tsv
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ladder/c_margin05_wfmash70_ctl.d300.score.tsv
++ log 'c_margin05_wfmash70_ctl confirmed: all4	173	173	1691094	0.9507	458340	654036; 300: all4	293	300	1947664	0.9367	279530	616042'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:21:09 MST] c_margin05_wfmash70_ctl confirmed: all4	173	173	1691094	0.9507	458340	654036; 300: all4	293	300	1947664	0.9367	279530	616042'
+[2026-12-12 09:21:09 MST] c_margin05_wfmash70_ctl confirmed: all4	173	173	1691094	0.9507	458340	654036; 300: all4	293	300	1947664	0.9367	279530	616042
++ log end
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:21:09 MST] end'
+[2026-12-12 09:21:09 MST] end

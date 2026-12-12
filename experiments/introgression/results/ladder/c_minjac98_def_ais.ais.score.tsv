@@ -1,0 +1,5 @@
+label	region	region_bp	found	sk_bp_inside	recall	false_interior_bp	false_end30kb_bp
+c_minjac98_def_ais	AIS#2#chrVI:0-285396	285396	yes	255900	0.8966		
+c_minjac98_def_ais	AIS#1#chrIV:0-44245	44245	yes	40345	0.9119		
+c_minjac98_def_ais	AIS#2#chrVII:40965-1118811	1077846	yes	1000035	0.9278		
+c_minjac98_def_ais	all	1407487	3 of 3	1296280	0.9210	97400	6019

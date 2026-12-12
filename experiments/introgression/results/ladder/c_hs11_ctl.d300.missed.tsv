@@ -1,0 +1,3 @@
+haplotype	hap_contig	hap_start	hap_end	length	sp_markers	dbvpg_contig	dbvpg_start	dbvpg_end	segments
+AVB	AVB#0#chrXII_chrVII	874400	874981	581	NA	DBVPG6765#0#chrVII	39787	40368	-
+CPG_1a	CPG_1a#0#chrVII	38912	39493	581	NA	DBVPG6765#0#chrVII	39787	40368	-

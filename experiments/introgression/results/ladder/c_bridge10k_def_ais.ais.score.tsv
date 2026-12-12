@@ -1,0 +1,5 @@
+label	region	region_bp	found	sk_bp_inside	recall	false_interior_bp	false_end30kb_bp
+c_bridge10k_def_ais	AIS#2#chrVI:0-285396	285396	yes	274800	0.9629		
+c_bridge10k_def_ais	AIS#1#chrIV:0-44245	44245	yes	43645	0.9864		
+c_bridge10k_def_ais	AIS#2#chrVII:40965-1118811	1077846	yes	1042635	0.9673		
+c_bridge10k_def_ais	all	1407487	3 of 3	1361080	0.9670	168500	55998

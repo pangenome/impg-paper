@@ -593,3 +593,23 @@ Rule (c): each 100 bp untangle window gets the species of its single most simila
 - Rule (c) is the configuration `clade,jaccard,best,none,0.0,0,0` of `17-opt-grid.py --dump` (mode clade, metric Jaccard, S. cerevisiae reference best, no minimum donor score, margin 0, bridge 0, minimum length 0). With margin 0 a window is a donor exactly when its rank-1 target is not S. cerevisiae, and S. cerevisiae otherwise, so no window is ambiguous; bridge 0 merges only windows that touch. We added `--margins` to `17-opt-grid.py` for margin 0 (the default grid is unchanged).
 
 Ladder: rule (b) is rule (c) plus four parts, frozen in the Alpechin split before truth A existed: split1 = minimum donor Jaccard 0.98, margin 0.05, bridge 10 kb, minimum length 0; split2 = minimum donor identity 0.98, margin 0.05, bridge 10 kb, minimum length 250. We score rule (c), rule (c) plus each part alone (minimum Jaccard 0.98, minimum identity 0.98, margin 0.05, bridge 10 kb, minimum length 250), and the two rule (b) configurations, with the default, hs11 and wfmash70 alignments, on truth A (confirmed set with `33-runscore.py`, AIS with `58-ais-score.py`) and on the 300 D'Angiolo intervals. Nothing is tuned on truth A: the part values are those of rule (b). The recommendation is the configuration with the fewest parts that finds 173 of 173 and 3 of 3 with every alignment; among those with the same number of parts, the fewer false bp on truth A.
+
+Ladder results (run 2026-12-12 09:19 to 09:22 MST, after the plan was committed in ae7b234; `62-ladder.sh`, `ladder_configs.tsv`, `results/ladder/`, summary `results/ladder/ladder_summary.tsv`). Each configuration is applied to all four Alpechin haplotypes (no held-out split), so the rule (b) rows here differ from the held-out rows of the main table. The rule (b) kept segments of this run are byte-identical to the earlier dumps (10 of 10 compared), so `--margins` changed nothing else. Found / bp recall / false bp interior and within 30 kb of a contig end; impg align default:
+
+| configuration | parts | 173 confirmed | 300 D'Angiolo | AIS |
+|---|---|---|---|---|
+| c | 0 | 173, 0.9721, 495,004 / 471,415 | 298, 0.9678, 302,335 / 423,164 | 3, 0.9628, 168,500 / 40,298 |
+| c + minimum Jaccard 0.98 | 1 | 173, 0.9094, 382,427 / 286,094 | 289, 0.8835, 234,014 / 251,688 | 3, 0.9210, 97,400 / 6,019 |
+| c + minimum identity 0.98 | 1 | 173, 0.9352, 395,045 / 305,677 | 292, 0.9095, 241,527 / 269,280 | 3, 0.9434, 107,000 / 7,919 |
+| c + margin 0.05 | 1 | 173, 0.9454, 336,012 / 401,388 | 292, 0.9315, 157,754 / 364,137 | 3, 0.9608, 142,500 / 35,298 |
+| c + bridge 10 kb | 1 | 173, 0.9854, 505,904 / 568,615 | 298, 0.9794, 313,235 / 520,164 | 3, 0.9670, 168,500 / 55,998 |
+| c + minimum length 250 | 1 | 173, 0.9711, 376,392 / 444,763 | 290, 0.9644, 186,167 / 398,912 | 3, 0.9626, 141,800 / 35,487 |
+| b split1 | 3 | 173, 0.9731, 268,549 / 298,616 | 286, 0.9422, 116,653 / 261,087 | 3, 0.9609, 136,700 / 10,919 |
+| b split2 | 4 | 173, 0.9772, 288,472 / 327,808 | 279, 0.9547, 121,020 / 288,382 | 3, 0.9636, 142,000 / 18,900 |
+
+- hs11 and wfmash70 rows are in `results/ladder/ladder_summary.tsv`. Every configuration finds 173 of 173 with all three alignments and 3 of 3 AIS regions with the default and hs11 (wfmash70 AIS is still aligning; `63-chain-ladder-wfmash.sh` scores it).
+- Rule (c), hs11: 173, 0.9735, 530,504 / 545,811; 298 of 300; AIS 3, 0.9632, 76,200 / 58,190. Rule (c), wfmash70: 173, 0.9763, 633,153 / 792,146; 298 of 300.
+- Rule (c) misses 2 of 300 with every alignment: the same 581 bp interval, DBVPG6765 chrVII 39,787-40,368, in AVB and CPG_1a, where the assemblies are S. cerevisiae-closer (median identity 1.0000 to S. cerevisiae against 0.9600 to S. paradoxus, `results/final/supp_dangiolo300_missed.tsv`). It is not in the confirmed set.
+- Rule (c) on AIS has 168,500 false interior bp (default) against 990,623 for rule (a): one label per window removes the double calls.
+- What each part of rule (b) does, relative to rule (c), default: every part keeps 173 of 173 and 3 of 3. Minimum Jaccard or identity 0.98 lowers false bp most (confirmed interior 495,004 to 382,427 and 395,045) but lowers recall (0.9721 to 0.9094 and 0.9352) and loses 300-set intervals (298 to 289 and 292). Margin 0.05 lowers confirmed interior false bp to 336,012, recall 0.9454, 292 of 300. Bridge 10 kb raises recall to 0.9854 and raises false bp (505,904 / 568,615). Minimum length 250 lowers confirmed interior false bp to 376,392 at recall 0.9711, 290 of 300. Rule (b) with all its parts has the fewest false bp (268,549 / 298,616 confirmed) and the lowest 300-set count (286 and 279).
+- Smallest rule that finds 173 of 173 and 3 of 3: rule (c), with no parts.

@@ -1,0 +1,61 @@
+++ dirname scripts/62-ladder.sh
++ source scripts/07-ctl-config.sh
++++ hostname -s
+++ '[' lambda01 = lambda01 ']'
+++ ROOT=/mnt/nvme3n1/guarracino/impg-paper/yeast235
+++ W=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl
+++ S=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts
+++ IMPG=/mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg
+++ FA_ALL=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.fa
+++ SP_ALL=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.species.tsv
+++ GFF=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ref/sgd/saccharomyces_cerevisiae.gff.gz
+++ Y12=/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/fig5
+++ Y12FA=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/yeast12.fa
+++ TOOLS=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin
+++ export PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ T=32
+++ PY=/usr/bin/python3
+++ ALPECHIN='AHL#0 AIE#0 AVB#0 CPG_1a#0'
+++ export TZ=MST7
+++ TZ=MST7
+++ export TMPDIR=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
+++ TMPDIR=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
+++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
++ v=hs11
++ panel=ais
++ name=c_minjac98
++ cfg=clade,jaccard,best,jaccard:0.98,0.0,0,0
++ O=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt
++ L=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ladder
++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ladder
++ n=c_minjac98_hs11_ais
++ log 'start: ladder c_minjac98_hs11_ais (clade,jaccard,best,jaccard:0.98,0.0,0,0)'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:21:04 MST] start: ladder c_minjac98_hs11_ais (clade,jaccard,best,jaccard:0.98,0.0,0,0)'
+[2026-12-12 09:21:04 MST] start: ladder c_minjac98_hs11_ais (clade,jaccard,best,jaccard:0.98,0.0,0,0)
++ '[' ais = ctl ']'
++ P=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais
++ U=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/hs11/ais/untangle/w100/untangle
++ Q=AIS#1,AIS#2
++ T=
++ AIST=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_truth.tsv
+++ cat /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/hs11/ais/55.done
++ '[' 0 = 0 ']'
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/17-opt-grid.py --panel ais --untangle /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/hs11/ais/untangle/w100/untangle --untangle-name c_minjac98_hs11_ais --species /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.species.tsv --fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.fa.fai --clades /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/clades.tsv --projection /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/recall.projection.tsv --ais /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_truth.tsv --endcalls /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/endcalls.tsv --queries AIS#1,AIS#2 --minlens 0,250 --margins 0.0,0.05 --out /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ladder/c_minjac98_hs11_ais.grid.tsv --dump clade,jaccard,best,jaccard:0.98,0.0,0,0
+++ wc -l
++ log 'c_minjac98_hs11_ais: 660 kept segments'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:21:49 MST] c_minjac98_hs11_ais: 660 kept segments'
+[2026-12-12 09:21:49 MST] c_minjac98_hs11_ais: 660 kept segments
++ '[' ais = ctl ']'
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/58-ais-score.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_truth.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_zones.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.fa.fai c_minjac98_hs11_ais /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ladder/c_minjac98_hs11_ais.kept.tsv
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ladder/c_minjac98_hs11_ais.ais.score.tsv
++ log 'c_minjac98_hs11_ais AIS: c_minjac98_hs11_ais	all	1407487	3 of 3	1296680	0.9213	47300	5915'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:21:49 MST] c_minjac98_hs11_ais AIS: c_minjac98_hs11_ais	all	1407487	3 of 3	1296680	0.9213	47300	5915'
+[2026-12-12 09:21:49 MST] c_minjac98_hs11_ais AIS: c_minjac98_hs11_ais	all	1407487	3 of 3	1296680	0.9213	47300	5915
++ log end
+++ date '+%F %T %Z'
++ echo '[2026-12-12 09:21:49 MST] end'
+[2026-12-12 09:21:49 MST] end

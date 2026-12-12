@@ -1,0 +1,5 @@
+label	region	region_bp	found	sk_bp_inside	recall	false_interior_bp	false_end30kb_bp
+b_split1_hs11_ais	AIS#2#chrVI:0-285396	285396	yes	270500	0.9478		
+b_split1_hs11_ais	AIS#1#chrIV:0-44245	44245	yes	42145	0.9525		
+b_split1_hs11_ais	AIS#2#chrVII:40965-1118811	1077846	yes	1040235	0.9651		
+b_split1_hs11_ais	all	1407487	3 of 3	1352880	0.9612	71800	9915

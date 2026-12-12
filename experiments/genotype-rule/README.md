@@ -158,3 +158,50 @@ The rule is `path_unique` with span 0.3 and ratio 0.02 left at the #406 values. 
 - Neither number moves, so the diff stays one rule.
 
 Holdouts: the 1,053 all-gene regions and the 284 partition regions (273 COSIGT can type). Each runs once with the old rule, the #406 rule and the frozen rule, side by side with COSIGT.
+
+## Holdouts, run once after the freeze (2026-12-12 MST)
+
+### 284 partition regions, 273 that COSIGT can type (`08-part.sh`, `part_summary.py`, `tables/part.holdout.tsv`)
+
+Each cell gives score A both_correct bp fraction over the 273 regions (both_correct regions in brackets), then the QV bp fraction with QVfrac >= 0.8.
+The old and #406 columns of main e1aad21 equal the genotype-cosigt README table in every cell (0.7803 and 0.8102 on sra.AIS), and so does COSIGT.
+
+| sample | COSIGT | old | #406 | path_unique (frozen) |
+|---|---|---|---|---|
+| sim.2 | 0.4819 (137), 0.9361 | 0.5417 (140), 0.9169 | 0.5478 (142), 0.8939 | 0.5443 (139), 0.8939 |
+| sim.5 | 0.5068 (144), 0.9331 | 0.5458 (145), 0.9209 | 0.5208 (142), 0.9255 | 0.5167 (141), 0.9155 |
+| sim.10 | 0.5316 (150), 0.9485 | 0.5786 (156), 0.9390 | 0.5779 (155), 0.9299 | 0.5796 (156), 0.9271 |
+| sim.30 | 0.5408 (151), 0.9413 | 0.5573 (151), 0.9371 | 0.5579 (152), 0.9205 | 0.5579 (152), 0.9202 |
+| sra.AIS | 0.7258 (186), 0.8055 | 0.7803 (194), 0.8396 | 0.8102 (200), 0.8451 | 0.8107 (202), 0.8457 |
+| pos.AIS.10 | 0.8069 (219), 0.9728 | 0.8608 (224), 0.9819 | 0.8900 (229), 0.9873 | 0.8904 (231), 0.9880 |
+| pos.AIS.30 | 0.8093 (219), 0.9671 | 0.8659 (227), 0.9881 | 0.8958 (233), 0.9935 | 0.8963 (235), 0.9942 |
+| pos.S288C.10 | 0.9945 (271), 0.9891 | 0.9956 (271), 0.9941 | 0.9995 (271), 0.9980 | 1.0000 (273), 1.0000 |
+| pos.S288C.30 | 0.9951 (272), 0.9898 | 0.9956 (271), 0.9941 | 0.9995 (271), 0.9980 | 1.0000 (273), 1.0000 |
+
+The frozen rule keeps the sra.AIS gain: 0.8107 (202 regions) against 0.8102 (200) with #406 and 0.7803 (194) with the old rule.
+Losses against #406:
+- sim.2: 0.5443 (139) against 0.5478 (142).
+- sim.5: 0.5167 (141) against 0.5208 (142), and against 0.5458 (145) with the old rule. The QV fraction is 0.9155 against 0.9255 (#406) and 0.9209 (old).
+- sim.10 QV: 0.9271 against 0.9299.
+- sim.30 QV: 0.9202 against 0.9205.
+
+### 1,053 all-gene regions, score A (`tables/all.holdoutA.tsv`)
+
+Each cell gives both_correct regions (regions scored in brackets) and the both_correct bp fraction of the scored regions.
+COSIGT and the QV wait for genotype-genes' COSIGT run on this set, which is still running.
+
+| sample | old | #406 | path_unique (frozen) |
+|---|---|---|---|
+| sim.2 | 570 (1016), 0.5602 | 551 (1024), 0.5297 | 571 (1025), 0.5560 |
+| sim.5 | 599 (1017), 0.5874 | 581 (1024), 0.5591 | 601 (1025), 0.5844 |
+| sim.10 | 597 (1017), 0.5850 | 579 (1024), 0.5563 | 599 (1025), 0.5815 |
+| sim.30 | 613 (1017), 0.6020 | 592 (1024), 0.5689 | 610 (1025), 0.5933 |
+| sra.AIS | 731 (954), 0.7655 | 723 (958), 0.7453 | 750 (958), 0.7820 |
+| pos.AIS.10 | 831 (938), 0.8837 | 823 (956), 0.8501 | 857 (957), 0.8945 |
+| pos.AIS.30 | 839 (939), 0.8910 | 834 (956), 0.8606 | 865 (957), 0.9025 |
+| pos.S288C.10 | 1040 (1053), 0.9881 | 982 (1053), 0.9169 | 1049 (1052), 0.9973 |
+| pos.S288C.30 | 1041 (1053), 0.9890 | 987 (1053), 0.9224 | 1049 (1052), 0.9973 |
+
+Loss against the old rule: sim.30 has 610 both_correct regions against 613.
+
+PR: pangenome/impg#426 (branch fix/genotype-candidate-rule on main e1aad21, commit 283d7fa), with the same calls as the frozen `pu` on the 111 complex genes in all 9 samples.

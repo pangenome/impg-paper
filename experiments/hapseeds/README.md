@@ -74,6 +74,31 @@ Batches help unevenly: with `--batch-bytes 25M` the 3 S. kudriavzevii haplotypes
 The middle way is haplotype seeds with a lower per-haplotype frequency: `-H -f2` + 1:1 (hapf2_mm11) covers 10,094,380-10,117,202 bp (99.7% of hapseeds_mm11), with S. kudriavzevii depth 2.49 vs 2.50 of 3, same-chromosome fractions 0.9956 / 0.9982 / 0.9994 vs 0.9953 / 0.9981 / 0.9994, off-chromosome 621 records / 3,039,613 bp vs 624 / 3,277,350, chrV shared by all 12 28.1% vs 28.3%, at a median 992 vs 1,595 CPU s, 2.3 vs 3.4 GB peak RSS and 74 vs 121 s wall (3 replicates each; default 247 CPU s, 1.2 GB, 32 s).
 `-H -f1` gives an empty PAF (FastGA writes 0 records) and impg align exits 0 anyway; impg depth then exits 1.
 
+## hapf2_mm11 as the impg default (user, 2026-12-11)
+The user approved hapf2_mm11 (`-H -f2` + 1:1) as the impg FastGA default, on the condition that at 96 haplotypes it costs at most 4 times the default.
+`06-scaling.sh` aligns nested subsets of scrap135-outgroups.fa (the 12 yeast12 haplotypes plus the first N-12 of the other 164 in a fixed random order) on CPUs 96-127, and `scaling_fit.py` fits cost = a * N^b on log-log (N = 12: median of 3 runs on yeast12 from `cand_timing.tsv`; N = 24, 48, 96: 1 run each), then predicts N = 176.
+At N = 96, hapf2_mm11 took 46,597 CPU s (user + sys) and the default 17,522, so 2.66 times (user alone: 44,235 vs 12,013 s, 3.68 times); wall 4,142 vs 1,488 s; peak RSS 27.6 vs 12.3 GB.
+The host was shared (1-minute load average 134 to 285 at the starts), so wall and sys time carry noise: the default at 96 spent 5,508 s in sys, 31% of its CPU.
+
+| config | cost | N=12 | N=24 | N=48 | N=96 | exponent b | R^2 (log-log) | predicted N=176 |
+|---|---|---|---|---|---|---|---|---|
+| default | wall s | 31.7 | 101.7 | 347.5 | 1,488.3 | 1.84 | 0.997 | 4,200 |
+| default | CPU s | 246.8 | 924.5 | 3,553.9 | 17,521.5 | 2.04 | 0.998 | 55,677 |
+| default | peak RSS GB | 1.2 | 3.2 | 7.0 | 12.3 | 1.12 | 0.987 | 26.9 |
+| hapf2_mm11 | wall s | 74.4 | 294.0 | 968.0 | 4,142.0 | 1.91 | 0.999 | 12,652 |
+| hapf2_mm11 | CPU s | 992.3 | 3,413.7 | 10,771.1 | 46,597.4 | 1.83 | 0.997 | 130,902 |
+| hapf2_mm11 | peak RSS GB | 2.3 | 6.0 | 14.5 | 27.6 | 1.21 | 0.992 | 62.8 |
+
+For the 176 haplotypes of scrap135-outgroups, the fit predicts 3.5 h wall at 32 threads, 36 CPU hours and 63 GB peak RSS with hapf2_mm11 (default: 1.2 h, 15 CPU hours, 27 GB); 176 is 1.8 times the largest N we ran.
+
+impg PRs:
+- pangenome/impg#408: `--fastga-frequency` below 2 with haplotype seeds is an error (FastGA `-H -f1` keeps no seed and wrote an empty PAF with exit 0). Test `align_haplotype_seeds_frequency_1_is_an_error`. CI green on ubuntu, ubuntu arm and macOS, merged as 7cd215b.
+- pangenome/impg#413: with `--aligner fastga`, impg uses haplotype seeds at `--fastga-frequency 2` unless given, and `--num-mappings auto` (the new default) resolves to 1:1 with FastGA and many:many with wfmash. `--fastga-global-seeds --num-mappings many:many` gives the old behaviour. AlnOpts is shared, so the change also applies to `impg graph`, `query`/`partition -o gfa` and the library defaults. Crush bubble realignment (resolution.rs) keeps global seeds and its own per-bubble k-mer frequency, as before. `--format joblist` now writes `-H` (and the file once for a self pair, as fastga-rs does), which it dropped before. Test `align_fastga_defaults_to_haplotype_seeds`, and `align_joblist_frequency_counts_haplotypes` now passes `--fastga-global-seeds`. CI green on ubuntu, ubuntu arm and macOS, merged as 6546e0a.
+
+`09-newdefault.sh` checks the new default on yeast12 (CPUs 32-63, so its times are not comparable with the tables): with impg 35adb30 (the #413 head) and again with main 6546e0a, `impg align` with no seed flags gives `-H -f2` and 1:1, and a PAF byte-identical to hapf2_mm11 (md5 41444f7b, 110,904 records); `--fastga-global-seeds --num-mappings many:many` gives `-f12`, many:many and a PAF byte-identical to the old default (md5 bffd4bcf, 43,902 records).
+
+Not fixed, found by the joblist check: FastGA (fork 436bdeb) writing PAF to stdout exits 1 with "Cannot write overlap gather file" at -T32 on yeast12, with the old joblist line (`FastGA -f12 -T32 -l0 yeast12.fa yeast12.fa`) as well as the new one (`FastGA -f2 -H -T32 -l0 yeast12.fa`), and on chrV with `-f2 -H -T32 chrV.fa`. The new line also exits 1 at -T1 on yeast12 (`09-newdefault.sh`, which then stops; its log lines are in `results/newdefault.txt`). On chrV the lines pass at -T1 (`-f2 -H` gives 9,263 records), and with `-1:out.1aln`, the output impg uses, FastGA exits 0 on yeast12 (`-f12`) and on chrV (`-f2 -H`). Raising the open-file limit from 1,024 to 8,192 does not help. So `impg align --format joblist` on yeast12 gives FastGA lines that fail, with the old default as with the new one.
+
 ## Tables
 
 The candidate tables, with the Pareto front of coverage against CPU, are in `results/cand_tables.md`.

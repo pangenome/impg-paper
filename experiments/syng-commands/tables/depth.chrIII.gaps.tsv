@@ -1,0 +1,15 @@
+class	gaps	seconds	share	bp
+mostly indel (diff > shorter side)	259	738.0	0.979	4220847
+unequal, mostly alignable	502	15.0	0.020	1047067
+sides differ < 63 bp	23899	0.8	0.001	4695924
+# 10 slowest gaps: seconds, homolog side bp, range side bp
+10.32	60	34686
+10.17	28	34649
+9.29	597	35571
+9.10	912	35536
+8.94	22422	22868
+8.67	491	35117
+8.55	28	34649
+8.24	1087	35713
+8.07	1007	35633
+8.05	965	30091

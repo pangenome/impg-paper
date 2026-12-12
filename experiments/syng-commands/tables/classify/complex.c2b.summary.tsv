@@ -1,0 +1,9 @@
+reference	class	intervals	bp	extended_bp	median_identity	median_fraction_aligned
+fastga	same	574	5355324	490263	NA	NA
+fastga	SYNG only, other chromosome	2670	11355190	0	0.9750	0.8608
+fastga	SYNG only, same chromosome	229	1055672	0	0.9830	0.8366
+fastga	PAF only	177	707686	0	NA	NA
+wfmash	same	567	5306892	272494	NA	NA
+wfmash	SYNG only, other chromosome	2675	11402544	0	0.9750	0.8605
+wfmash	SYNG only, same chromosome	231	1056750	0	0.9831	0.8332
+wfmash	PAF only	141	950088	0	NA	NA

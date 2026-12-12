@@ -1,0 +1,27 @@
+set	interior_bp	end30kb_bp
+syng	375688	587369
+hs11	641045	558242
+syng_only	79197	228700
+hs11_only	344554	199573
+# largest false stretches called by syng only
+syng	CPG_1a#0#chrXIV	757000	769800	12800	end
+syng	AHL#0#chrIII	337700	349000	11300	end
+syng	AHL#0#chrXIV	764224	775400	11176	end
+syng	AIE#0#chrIII	302200	313000	10800	end
+syng	AHL#0#chrIV	12300	21200	8900	end
+syng	AVB#0#chrIV	6200	12500	6300	end
+syng	AHL#0#chrXI	14800	19800	5000	end
+syng	CPG_1a#0#chrXIII	934100	938800	4700	end
+syng	AHL#0#chrXI	42000	46500	4500	interior
+syng	CPG_1a#0#chrIII	327600	331900	4300	end
+# largest false stretches called by hs11 only
+hs11	AVB#0#chrXVI	9700	25900	16200	end
+hs11	AHL#0#chrIX	18700	30100	11400	end
+hs11	AIE#0#chrVIII	535900	544700	8800	end
+hs11	AVB#0#chrVI	1100	9800	8700	end
+hs11	AHL#0#chrXI	710100	718600	8500	end
+hs11	CPG_1a#0#chrVIII	525900	533400	7500	end
+hs11	AIE#0#chrXIII	919000	926200	7200	end
+hs11	CPG_1a#0#chrVII	413400	419500	6100	interior
+hs11	AHL#0#chrIII	318400	324500	6100	interior
+hs11	AHL#0#chrX	720989	727000	6011	interior

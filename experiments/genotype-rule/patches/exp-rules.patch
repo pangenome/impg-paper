@@ -1,0 +1,86 @@
+From 338d06e7e96f9b8bb0a95844eb5887974adf33ea Mon Sep 17 00:00:00 2001
+From: AndreaGuarracino <andreaguarracino@outlook.com>
+Date: Sat, 12 Dec 2026 08:24:44 -0700
+Subject: [PATCH] EXPERIMENT: env-var candidate rules (not for merge)
+
+---
+ src/commands/genotype.rs | 50 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+
+diff --git a/src/commands/genotype.rs b/src/commands/genotype.rs
+index 1013da5..537f8bf 100644
+--- a/src/commands/genotype.rs
++++ b/src/commands/genotype.rs
+@@ -76,12 +76,32 @@ fn unique_anchor_hits(hits: &[syng::HomologousIntervalWithAnchors]) -> PathHits
+             .and_modify(|site| site.1 &= site.0 == a.query_pos)
+             .or_insert((a.query_pos, true));
+     }
++    // EXPERIMENT (IMPG_EXP_PATH_UNIQUE=1): also drop anchors whose node lies at two places of one haplotype
++    let path_unique = std::env::var("IMPG_EXP_PATH_UNIQUE").is_ok_and(|v| v == "1");
++    let hap_of = |n: &str| {
++        sweepga::pansn::extract_pansn_key(n, sweepga::pansn::PanSnLevel::Haplotype)
++            .unwrap_or_else(|| n.to_string())
++    };
++    let mut places: FxHashMap<(u32, String), (u64, bool)> = FxHashMap::default();
++    if path_unique {
++        for hit in hits {
++            let hap = hap_of(&hit.genome);
++            for a in &hit.anchors {
++                places
++                    .entry((a.node_id, hap.clone()))
++                    .and_modify(|p| p.1 &= p.0 == a.target_pos)
++                    .or_insert((a.target_pos, true));
++            }
++        }
++    }
+     let mut by_path = PathHits::new();
+     for hit in hits {
++        let hap = hap_of(&hit.genome);
+         let unique: Vec<syng::Anchor> = hit
+             .anchors
+             .iter()
+             .filter(|a| sites[&a.node_id].1)
++            .filter(|a| !path_unique || places[&(a.node_id, hap.clone())].1)
+             .copied()
+             .collect();
+         if hit.end > hit.start && !unique.is_empty() {
+@@ -621,6 +641,36 @@ fn collect_syng_candidates(
+                     {
+                         continue;
+                     }
++                    // EXPERIMENT (IMPG_EXP_REF_AXIS=1): a copy of the target's own haplotype must overlap the region
++                    if std::env::var("IMPG_EXP_REF_AXIS").is_ok_and(|v| v == "1") {
++                        let key = |n: &str| {
++                            sweepga::pansn::extract_pansn_key(n, sweepga::pansn::PanSnLevel::Haplotype)
++                                .unwrap_or_else(|| n.to_string())
++                        };
++                        if key(&path_name) == key(target_name)
++                            && !(path_name == target_name
++                                && group.start < region_end
++                                && group.end > region_start)
++                        {
++                            continue;
++                        }
++                    }
++                    // EXPERIMENT (IMPG_EXP_FLANK_BP=N): anchors within N bp of both ends of the unique-anchor extent
++                    if let Ok(v) = std::env::var("IMPG_EXP_FLANK_BP") {
++                        let n: u64 = v.parse().expect("IMPG_EXP_FLANK_BP");
++                        let lo = group.anchors.iter().map(|a| a.query_pos).min().unwrap_or(u64::MAX);
++                        let hi = group.anchors.iter().map(|a| a.query_pos + syncmer_len).max().unwrap_or(0);
++                        if lo > reach_start + n || hi + n < reach_end {
++                            continue;
++                        }
++                    }
++                    // EXPERIMENT (IMPG_EXP_MAX_UNCOVERED=N): at most N bp of the extent outside the anchors
++                    if let Ok(v) = std::env::var("IMPG_EXP_MAX_UNCOVERED") {
++                        let n: f64 = v.parse().expect("IMPG_EXP_MAX_UNCOVERED");
++                        if (1.0 - query_span_fraction) * (reach_end - reach_start) as f64 > n {
++                            continue;
++                        }
++                    }
+                     let features =
+                         syng_candidate_features(syng_index, &path_name, group.start, group.end)?;
+                     if features.unoriented.is_empty() {
+-- 
+2.48.1
+

@@ -1,0 +1,8 @@
+[package]
+name = "sortprof"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+gfasort = { path = "/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/partfix/gfasort/src-det", default-features = false }
+[profile.release]
+debug = 1

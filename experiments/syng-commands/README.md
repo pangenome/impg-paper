@@ -1,0 +1,47 @@
+# syng-commands
+
+Question: can `impg untangle`, `impg depth` and `impg similarity` take a SYNG index (`.syng`) as input, like `impg query`, and how do their results compare with the same commands on FastGA alignments?
+
+Before (impg main 58263f5, 2026-12-11), all three exited 1 with `Unsupported alignment format` on a `.syng` (experiments/refine-syng, `tables/reproduce.base.tsv` there).
+The change adds an `ImpgIndex` adapter over the one-hop SYNG query of `impg query` (seeds, chains, edge realignment), `src/syng_one_hop.rs`:
+- untangle (PR #414): each homolog is realigned to the span of the segment it covers with BiWFA between the chain's syncmer anchors (63 bp exact matches), which gives the CIGAR that untangle scores.
+- depth (PR #418): a raw alignment record is a piece of a chain, realigned and cut at each indel of 63 bp or more; `-x --use-BFS` uses the SYNG transitive query, which now returns the hop that reached each homolog.
+- similarity: the homologs of the one-hop query (and of the transitive query with `-x`) give the sequences that similarity compares.
+
+All runs are on lambda01 in `/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-commands` (W), built with `yeast235/ci-tmp/env.sh`; scripts are copied to `W/scripts`.
+Inputs: the SYNG index of the 7 S. cerevisiae haplotypes of yeast12 (`syng/yeast12-cer/yeast12-cer.syng`, 5 samples ABA, AIC, AIS, CIH, S288C) with the FastGA all-vs-all PAF of yeast12 (`align/yeast12/fastga/none/paf`) restricted to the same haplotypes, and the introgression control panel (ctl, 21 haplotypes, `ci-tmp/introgression-ctl`) with its SYNG index (`W/syng/ctl/ctl.syng`, 13.98 s, 478,568 kB) and its hs11 PAF (FastGA with haplotype seeds and `--num-mappings 1:1`, the paper's alignment for introgression).
+Every SYNG query uses `--syng-max-chain-gap 30000`, as every SYNG query of the paper.
+
+## Scripts, in run order
+
+| script | what it does |
+|---|---|
+| `config.sh` | paths, `--syng-max-chain-gap 30000`, threads and cores (set from the idle cores at run time) |
+| `00-build.sh` | builds a branch from a git bundle, in a copy of the refine-syng clone of main |
+| `01-ctl-syng.sh` | SYNG index of the ctl panel |
+| `02-test.sh` | rustfmt on the changed files, the SYNG integration tests, the unit tests of the touched modules, clippy (no warning in a changed file) |
+| `03-untangle.sh` | untangle `-w 100 -n 0` of the 4 Alpechin queries on the ctl SYNG index, then the paper call rule and the run scores against the strict and the D'Angiolo-marker truth (scripts of experiments/introgression) |
+| `04-untangle-diff.py` | false call bp of SYNG and hs11, interior and within 30 kb of a contig end, and the largest stretches each calls alone |
+| `05-depth.sh`, `05-depth-compare.py` | depth over the 17 S288C#0 chromosomes, SYNG and PAF, per-base agreement |
+| `06-similarity.sh`, `06-similarity-compare.py` | similarity `--gfa-engine poa -d 100` on the 20 regions of experiments/refine-syng, SYNG and PAF |
+| `07-untangle-auto.sh` | untangle `-w auto -m 1k -n 5` of the 17 S288C#0 chromosomes, SYNG and PAF |
+| `08-transitive-same.sh` | `impg query -x` on SYNG, main against the branch (must be identical), then depth `-x --use-BFS` and similarity `-x` |
+| `09-untangle-time.sh` | untangle of each Alpechin query on hs11 and on SYNG back to back on the same cores; both outputs must equal the earlier runs |
+| `10-untangle-windows.py` | the call-rule inputs per window of the runs SYNG misses, for both inputs |
+| `11-untangle-perseq.sh` | SYNG untangle of one query, one sequence at a time |
+| `12-similarity-perregion.sh` | similarity one region at a time, SYNG and PAF: intervals and bp fed to the POA, longest interval, time and peak memory |
+| `13-gap-prof.sh` | depth and untangle `-w auto` over S288C#0#chrIII with a profiling build (local branch prof/gap-timing, never pushed) that logs each WFA gap, then time per gap class |
+
+## Which homologs SYNG reports: two rules, fixed before scoring (2026-12-12)
+
+Problem: SYNG returns homologs that an aligner does not, and they make every downstream command slow and big.
+Example 1: the 22,047 bp query ASP3 (S288C#0#chrXII:464,291-486,338) gets a 148,377 bp homolog in AIS#1, because its chain hops along a tandem array with a 9.08 kb period (one 2 kb window of the query hits 31 copies in AIS#1). The FastGA PAF gives 2,533 bp.
+Example 2: the query LEU2 (S288C#0#chrIII:91,467-102,883) gets 282 homologs, 262 of them on other chromosomes, all hit by its first 5 kb. The FastGA PAF gives 7, all on chrIII.
+
+Rule 1, colinearity (one chain is one alignment). A chain may bridge an anchor-free stretch up to its chain gap G, the value SYNG already uses to join anchors (`min(max(query length + slop, 3 x budget, 63), --syng-max-chain-gap)`). So a chain cannot explain more net insertion or deletion than one such gap: along the chain, the diagonal (homolog position minus query position, mirrored on the reverse strand) must stay within G of the diagonal where the chain piece starts. We split the chain at the anchor that leaves this band, and each piece is a chain of its own, filtered by the existing minimum anchor count. G is not a new parameter.
+
+Rule 2, one copy per haplotype (orthology). In one haplotype (PanSN `sample#haplotype`), a query base has one orthologous copy, the one with the most exact-match support. Chains to the same haplotype compete on the query axis, across all its sequences, with SweepGA's query-axis plane sweep (the wfmash algorithm, one mapping kept per position, the existing overlap threshold 0.95), scored by the bases its anchors cover. A chain that is best at no query position is dropped. A copy that covers query bases no better chain covers stays, so a paralog is kept where the orthologous copy is missing.
+
+Expected losses, to measure and report: Rule 2 removes true extra copies in one haplotype (tandem and segmental duplications, CNV alleles), and Rule 1 splits homologs that carry net indels larger than G.
+
+References not built by SYNG, all scored with both numbers: the FastGA PAF on the 20 regions (intervals, bp, bp overlap), untangle on the ctl panel against the published D'Angiolo intervals (`introgression-ctl/opt/published/intervals_hom.tsv`, scorer `33-runscore.py`, call rule (a) of `49-rule-a.py` and the hs11 rule), genotype refine on the gene regions (SYNG against PAF), and the costs (similarity ASP3 memory, LEU2 time, depth and `-w auto` on chrIII).

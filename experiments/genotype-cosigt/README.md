@@ -179,3 +179,28 @@ impg new against COSIGT, per region (`results/agreement.new.summary.tsv`, region
 - pos.AIS.30: both 216, only impg 17 (951,473 bp), only COSIGT 3 (41,048 bp), neither 37 (1,056,246 bp).
 - pos.S288C.30: both 270, only impg 1 (chrXII:448879-500169, COSIGT ABA#0/ABA#0), only COSIGT 2 (5,161 bp; chrIII:223472-226180, impg AIS#1/S288C#0), neither 0.
 
+### Four tools on the 284 regions, QV as COSIGT computes it (2026-12-11 21:29 MST)
+
+Truth graphs: COSIGT `TARGET=graph` on four.bed with BBF#1 and BBF#2 added to the panel (`cosigt-runs/truth-four`, 1:54:41 wall, peak RSS 990844 KiB), built for the same 273 regions as the genotyping graphs.
+The QV is computed where COSIGT's benchmark computes it: the truth sample must have exactly 2 paths in the region graph.
+AIS has 2 paths in 202 of the 273 regions (1 path in 65, 0 in 6); BBF in 250 (1 in 12, 0 in 10, 3 in 1); S288C has its single reference path in all 273, used twice.
+So the AIS samples are scored on 202 regions, the BBF samples on 250 and the S288C positive controls on 273, the same regions for all four tools.
+The 65 AIS regions with one path include chrII:700167-813597, where impg new is right and COSIGT is not by score A: a haplotype whose alignment does not span both 1 kb flanks as one block has no path, and COSIGT's QV skips the region.
+impg phases whose called interval overlaps no graph path of the same contig are scored with the called sequence itself: per sample 20 to 22 regions for d98a430 on BBF, 13 for old, 16 to 18 for new, 3 to 17 on the positive controls (counts in the `fourway-qv.log` lines `pred_outside_graph`).
+
+Per sample: median QVpred of the called haplotypes, median QVmax (best panel path per true haplotype, the same for all tools), bp fraction of regions with QVfrac >= 0.8 (`results/qv.summary.tsv`, per region `results/qv.regions.tsv`).
+
+| Sample (regions) | QVmax | impg d98a430 | impg old | impg new | COSIGT |
+|---|---|---|---|---|---|
+| sim.2 (250) | 23.62 | 22.49, 0.8100 | 22.93, 0.9169 | 22.94, 0.8939 | 23.00, 0.9361 |
+| sim.5 (250) | 23.62 | 22.57, 0.8202 | 22.91, 0.9209 | 22.89, 0.9255 | 23.03, 0.9331 |
+| sim.10 (250) | 23.62 | 22.54, 0.8204 | 23.02, 0.9390 | 22.98, 0.9299 | 23.02, 0.9485 |
+| sim.30 (250) | 23.62 | 22.51, 0.8165 | 22.98, 0.9371 | 22.96, 0.9205 | 23.07, 0.9413 |
+| sra.AIS (202) | 48.00 | 46.62, 0.7503 | 47.03, 0.8396 | 47.04, 0.8451 | 46.72, 0.8055 |
+| pos.AIS.10 (202) | 48.00 | 47.06, 0.8404 | 47.81, 0.9819 | 47.83, 0.9873 | 47.15, 0.9728 |
+| pos.AIS.30 (202) | 48.00 | 47.07, 0.8489 | 47.87, 0.9881 | 47.87, 0.9935 | 47.41, 0.9671 |
+| pos.S288C.10 (273) | 48.00 | 47.02, 0.7835 | 47.99, 0.9941 | 48.00, 0.9980 | 47.97, 0.9891 |
+| pos.S288C.30 (273) | 48.00 | 47.02, 0.7805 | 47.99, 0.9941 | 48.00, 0.9980 | 47.97, 0.9898 |
+
+COSIGT wall time on the 284 regions x 9 samples: 2:09:56 (attempt 1) plus 5:25:21 (attempt 2, resumed), peak RSS 2406400 KiB; impg 0e25462 genome-wide genotype-infer 5.27 s (sim.2) to 30.47 s (sra.AIS) per sample, peak RSS 351096 to 369864 KiB (read mapping not included in either).
+

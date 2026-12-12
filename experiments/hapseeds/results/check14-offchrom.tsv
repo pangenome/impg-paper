@@ -1,0 +1,6 @@
+old	CR85#0	S288C_chrV_bp_via_chrV=63266	via_other_chromosomes=0	only_via_other=0	any=63266
+old	IFO1802#0	S288C_chrV_bp_via_chrV=71039	via_other_chromosomes=0	only_via_other=0	any=71039
+old	ZP591#0	S288C_chrV_bp_via_chrV=63266	via_other_chromosomes=0	only_via_other=0	any=63266
+new	CR85#0	S288C_chrV_bp_via_chrV=458837	via_other_chromosomes=0	only_via_other=0	any=458837
+new	IFO1802#0	S288C_chrV_bp_via_chrV=460807	via_other_chromosomes=0	only_via_other=0	any=460807
+new	ZP591#0	S288C_chrV_bp_via_chrV=460751	via_other_chromosomes=0	only_via_other=0	any=460751

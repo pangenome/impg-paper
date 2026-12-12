@@ -1,0 +1,5 @@
+label	region	region_bp	found	sk_bp_inside	recall	false_interior_bp	false_end30kb_bp
+rulea_wfmash70	AIS#2#chrVI:0-285396	285396	yes	273200	0.9573		
+rulea_wfmash70	AIS#1#chrIV:0-44245	44245	yes	44145	0.9977		
+rulea_wfmash70	AIS#2#chrVII:40965-1118811	1077846	yes	1043435	0.9681		
+rulea_wfmash70	all	1407487	3 of 3	1360780	0.9668	1078476	180568

@@ -1,0 +1,895 @@
+++ dirname scripts/61-chain-ais-wfmash.sh
++ source scripts/07-ctl-config.sh
++++ hostname -s
+++ '[' lambda01 = lambda01 ']'
+++ ROOT=/mnt/nvme3n1/guarracino/impg-paper/yeast235
+++ W=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl
+++ S=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts
+++ IMPG=/mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg
+++ FA_ALL=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.fa
+++ SP_ALL=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.species.tsv
+++ GFF=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ref/sgd/saccharomyces_cerevisiae.gff.gz
+++ Y12=/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/fig5
+++ Y12FA=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/yeast12.fa
+++ TOOLS=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin
+++ export PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ T=32
+++ PY=/usr/bin/python3
+++ ALPECHIN='AHL#0 AIE#0 AVB#0 CPG_1a#0'
+++ export TZ=MST7
+++ TZ=MST7
+++ export TMPDIR=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
+++ TMPDIR=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
+++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
++ F=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
++ sleep 60
++ '[' '!' -s /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done ']'
+++ cat /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done
++ log '55-ais-align.sh wfmash70 status 0'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 15:42:50 MST] 55-ais-align.sh wfmash70 status 0'
+[2026-12-12 15:42:50 MST] 55-ais-align.sh wfmash70 status 0
+++ cat /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done
++ '[' 0 = 0 ']'
++ /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/59-ais-score.sh wfmash70
+++ dirname /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/59-ais-score.sh
++ source /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/07-ctl-config.sh
++++ hostname -s
+++ '[' lambda01 = lambda01 ']'
+++ ROOT=/mnt/nvme3n1/guarracino/impg-paper/yeast235
+++ W=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl
+++ S=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts
+++ IMPG=/mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-d98a430/target/release/impg
+++ FA_ALL=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.fa
+++ SP_ALL=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.species.tsv
+++ GFF=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ref/sgd/saccharomyces_cerevisiae.gff.gz
+++ Y12=/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/fig5
+++ Y12FA=/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/yeast12.fa
+++ TOOLS=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin
+++ export PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ T=32
+++ PY=/usr/bin/python3
+++ ALPECHIN='AHL#0 AIE#0 AVB#0 CPG_1a#0'
+++ export TZ=MST7
+++ TZ=MST7
+++ export TMPDIR=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
+++ TMPDIR=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
+++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/tmp
++ v=wfmash70
++ O=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt
++ P=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais
++ A=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais
++ U=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/untangle/w100/untangle
+++ cat /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/55.done
++ '[' 0 = 0 ']'
++ mkdir -p /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/scores
++ log 'start: AIS scoring, variant wfmash70'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 15:42:50 MST] start: AIS scoring, variant wfmash70'
+[2026-12-12 15:42:50 MST] start: AIS scoring, variant wfmash70
++ DONORS=Sp,Sk
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/49-rule-a.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/untangle/w100/untangle /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.species.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/clades.tsv AIS#1 AIS#2
++ cat /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/rulea_wfmash70.log
+[2026-12-12 15:43:03 MST] AIS#1 Sp: 2472752 BEDPE rows, 119388 windows with a donor or out-of-clade S. cerevisiae row, 1540 donor windows, 451 calls, 153563 bp
+[2026-12-12 15:43:08 MST] AIS#1 Sk: 2472752 BEDPE rows, 119192 windows with a donor or out-of-clade S. cerevisiae row, 1546 donor windows, 216 calls, 154600 bp
+[2026-12-12 15:43:25 MST] AIS#2 Sp: 2344661 BEDPE rows, 112338 windows with a donor or out-of-clade S. cerevisiae row, 9281 donor windows, 3014 calls, 928001 bp
+[2026-12-12 15:43:29 MST] AIS#2 Sk: 2344661 BEDPE rows, 113126 windows with a donor or out-of-clade S. cerevisiae row, 13957 donor windows, 305 calls, 1395700 bp
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/58-ais-score.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_truth.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_zones.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.fa.fai rulea_wfmash70 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/rulea_wfmash70.kept.tsv
++ for sp in split1 split2
+++ awk '-F\t' -v s=split1 '$1==s && $11=="tune"{print $4","$5","$6","$7","$8","$9","$10}' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ruleb_selected.tsv
++ cfg=clade,jaccard,best,jaccard:0.98,0.05,10000,0
++ '[' -n clade,jaccard,best,jaccard:0.98,0.05,10000,0 ']'
++ n=ruleb_split1_wfmash70
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/17-opt-grid.py --panel ais --untangle /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/untangle/w100/untangle --untangle-name ruleb_split1_wfmash70 --species /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.species.tsv --fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.fa.fai --clades /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/clades.tsv --projection /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/recall.projection.tsv --ais /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_truth.tsv --endcalls /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/endcalls.tsv --queries AIS#1,AIS#2 --minlens 0,250,500,1000,2000,3000 --out /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ruleb_split1_wfmash70.grid.tsv --dump clade,jaccard,best,jaccard:0.98,0.05,10000,0
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/58-ais-score.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_truth.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_zones.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.fa.fai ruleb_split1_wfmash70 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ruleb_split1_wfmash70.kept.tsv
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/scores/ruleb_split1_wfmash70.tsv
++ log 'ruleb_split1_wfmash70 (clade,jaccard,best,jaccard:0.98,0.05,10000,0): ruleb_split1_wfmash70	all	1407487	3 of 3	1364080	0.9692	230600	62322'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 15:44:01 MST] ruleb_split1_wfmash70 (clade,jaccard,best,jaccard:0.98,0.05,10000,0): ruleb_split1_wfmash70	all	1407487	3 of 3	1364080	0.9692	230600	62322'
+[2026-12-12 15:44:01 MST] ruleb_split1_wfmash70 (clade,jaccard,best,jaccard:0.98,0.05,10000,0): ruleb_split1_wfmash70	all	1407487	3 of 3	1364080	0.9692	230600	62322
++ for sp in split1 split2
+++ awk '-F\t' -v s=split2 '$1==s && $11=="tune"{print $4","$5","$6","$7","$8","$9","$10}' /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ruleb_selected.tsv
++ cfg=clade,jaccard,best,identity:0.98,0.05,10000,250
++ '[' -n clade,jaccard,best,identity:0.98,0.05,10000,250 ']'
++ n=ruleb_split2_wfmash70
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/17-opt-grid.py --panel ais --untangle /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/detect/wfmash70/ais/untangle/w100/untangle --untangle-name ruleb_split2_wfmash70 --species /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.species.tsv --fai /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.fa.fai --clades /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/clades.tsv --projection /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/recall.projection.tsv --ais /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_truth.tsv --endcalls /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/endcalls.tsv --queries AIS#1,AIS#2 --minlens 0,250,500,1000,2000,3000 --out /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ruleb_split2_wfmash70.grid.tsv --dump clade,jaccard,best,identity:0.98,0.05,10000,250
++ /usr/bin/python3 -I /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/scripts/58-ais-score.py /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_truth.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ais_zones.tsv /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/panels/ais/ais.fa.fai ruleb_split2_wfmash70 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/ruleb_split2_wfmash70.kept.tsv
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/scores/ruleb_split2_wfmash70.tsv
++ log 'ruleb_split2_wfmash70 (clade,jaccard,best,identity:0.98,0.05,10000,250): ruleb_split2_wfmash70	all	1407487	3 of 3	1360880	0.9669	238800	67904'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 15:44:31 MST] ruleb_split2_wfmash70 (clade,jaccard,best,identity:0.98,0.05,10000,250): ruleb_split2_wfmash70	all	1407487	3 of 3	1360880	0.9669	238800	67904'
+[2026-12-12 15:44:31 MST] ruleb_split2_wfmash70 (clade,jaccard,best,identity:0.98,0.05,10000,250): ruleb_split2_wfmash70	all	1407487	3 of 3	1360880	0.9669	238800	67904
+++ tail -1 /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/published/ais/scores/rulea_wfmash70.tsv
++ log 'rulea_wfmash70: rulea_wfmash70	all	1407487	3 of 3	1360780	0.9668	1078476	180568'
+++ date '+%F %T %Z'
++ echo '[2026-12-12 15:44:31 MST] rulea_wfmash70: rulea_wfmash70	all	1407487	3 of 3	1360780	0.9668	1078476	180568'
+[2026-12-12 15:44:31 MST] rulea_wfmash70: rulea_wfmash70	all	1407487	3 of 3	1360780	0.9668	1078476	180568
++ log end
+++ date '+%F %T %Z'
++ echo '[2026-12-12 15:44:31 MST] end'
+[2026-12-12 15:44:31 MST] end
++ log end
+++ date '+%F %T %Z'
++ echo '[2026-12-12 15:44:31 MST] end'
+[2026-12-12 15:44:31 MST] end

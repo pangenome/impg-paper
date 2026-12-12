@@ -587,7 +587,7 @@ Results (run 2026-12-12 08:56 to 09:12 MST, after the rules were committed in ab
 | confirmed D'Angiolo | wfmash70 | a | 173 of 173 | 0.9720 | 491,876 | 702,035 |
 | confirmed D'Angiolo | wfmash70 | b held-out | 173 of 173 | 0.9656 | 261,206 | 454,314 |
 
-- Per strain and per region rows are in `results/final/supp_rules_ab_confirmed.tsv`. wfmash70 on AIS is still aligning (started 08:57 MST); its AIS rows will be added by `61-chain-ais-wfmash.sh` and `60-confirmed-final.py ... def hs11 wfmash70`.
+- Per strain and per region rows are in `results/final/supp_rules_ab_confirmed.tsv`. wfmash70 on AIS finished at 15:44 MST (align 6 h 36 min 19 s, 19.66 GB, 15,680 PAF records): rule (a) 3 of 3, recall 0.9668, false 1,078,476 / 180,568; rule (b) split1 3 of 3, 0.9692, 230,600 / 62,322; split2 3 of 3, 0.9669, 238,800 / 67,904.
 - On the confirmed set, the false bp include calls on the 127 unconfirmed D'Angiolo intervals.
 - Rule (a) on AIS: 829,911 of the 990,623 false interior bp (default) are S. paradoxus calls inside the S. kudriavzevii regions or breakpoint zones (hs11: 831,700 bp). Rule (a) compares each donor only with S. cerevisiae, and inside S. kudriavzevii sequence S. paradoxus is also closer than S. cerevisiae, so the same windows are called both. We keep the frozen rule and report this. The frozen rule (b) configurations take the rank-1 donor and call 2,611 bp of S. paradoxus there (default, split1).
 - AIS alignment, ais panel (23 haplotypes), lambda01 at load about 500 on 256 cores: default 5 min 21.26 s, 4.58 GB, 352,611 PAF records; hs11 8 min 22.80 s, 7.23 GB, 380,415 PAF records.
@@ -615,7 +615,7 @@ Ladder results (run 2026-12-12 09:19 to 09:22 MST, after the plan was committed 
 | b split1 | 3 | 173, 0.9731, 268,549 / 298,616 | 286, 0.9422, 116,653 / 261,087 | 3, 0.9609, 136,700 / 10,919 |
 | b split2 | 4 | 173, 0.9772, 288,472 / 327,808 | 279, 0.9547, 121,020 / 288,382 | 3, 0.9636, 142,000 / 18,900 |
 
-- hs11 and wfmash70 rows are in `results/ladder/ladder_summary.tsv`. Every configuration finds 173 of 173 with all three alignments and 3 of 3 AIS regions with the default and hs11 (wfmash70 AIS is still aligning; `63-chain-ladder-wfmash.sh` scores it).
+- hs11 and wfmash70 rows are in `results/ladder/ladder_summary.tsv`. Every configuration finds 173 of 173 with all three alignments and 3 of 3 AIS regions with all three alignments (wfmash70 AIS scored by `63-chain-ladder-wfmash.sh` at 15:44 MST: 3 of 3 for every configuration).
 - Rule (c), hs11: 173, 0.9735, 530,504 / 545,811; 298 of 300; AIS 3, 0.9632, 76,200 / 58,190. Rule (c), wfmash70: 173, 0.9763, 633,153 / 792,146; 298 of 300.
 - Rule (c) misses 2 of 300 with every alignment: the same 581 bp interval, DBVPG6765 chrVII 39,787-40,368, in AVB and CPG_1a, where the assemblies are S. cerevisiae-closer (median identity 1.0000 to S. cerevisiae against 0.9600 to S. paradoxus, `results/final/supp_dangiolo300_missed.tsv`). It is not in the confirmed set.
 - Rule (c) on AIS has 168,500 false interior bp (default) against 990,623 for rule (a): one label per window removes the double calls.
@@ -654,3 +654,13 @@ Two more filters (`68-filters-ban.sh`, 2026-12-12 10:07 to 10:15 MST, same unfil
 | 1:1 on chains | 311,149 / 365,075 | 173, 0.9721, 539,251 / 556,969 | 3, 0.9714, 241,000 / 67,500 | 74,000 (66,200 / 7,800) |
 | chainban | 301,603 / 354,315 | 173, 0.9721, 518,551 / 596,267 | 3, 0.9641, 199,900 / 82,750 | 72,300 (66,000 / 6,300) |
 | many:many | 369,821 / 435,243 | 173, 0.9736, 508,504 / 713,113 | 3, 0.9748, 208,200 / 77,097 | 60,300 (1,500 / 58,800) |
+
+### Final main table, rule (c), all three alignments (2026-12-12 15:48 MST)
+
+`results/final/main_confirmed.tsv` (`64-final-rulec.py results/ladder results/final/main_confirmed.tsv def hs11 wfmash70`). Found, bp recall, false bp interior / within 30 kb of a contig end.
+
+| alignment | 173 confirmed D'Angiolo | AIS (3 regions) |
+|---|---|---|
+| default | 173 of 173, 0.9721, 495,004 / 471,415 | 3 of 3, 0.9628, 168,500 / 40,298 |
+| hs11 | 173 of 173, 0.9735, 530,504 / 545,811 | 3 of 3, 0.9632, 76,200 / 58,190 |
+| wfmash70 | 173 of 173, 0.9763, 633,153 / 792,146 | 3 of 3, 0.9656, 212,100 / 139,985 |

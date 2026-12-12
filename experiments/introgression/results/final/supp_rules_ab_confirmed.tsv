@@ -23,6 +23,18 @@ AIS S. kudriavzevii (ScRAP)	hs11	b_split2	AIS#2#chrVI:0-285396	1	1	285396	0.9566
 AIS S. kudriavzevii (ScRAP)	hs11	b_split2	AIS#1#chrIV:0-44245	1	1	44245	0.9525		
 AIS S. kudriavzevii (ScRAP)	hs11	b_split2	AIS#2#chrVII:40965-1118811	1	1	1077846	0.9663		
 AIS S. kudriavzevii (ScRAP)	hs11	b_split2	AIS#1+AIS#2	3	3	1407487	0.9639	72000	20800
+AIS S. kudriavzevii (ScRAP)	wfmash70	a	AIS#2#chrVI:0-285396	1	1	285396	0.9573		
+AIS S. kudriavzevii (ScRAP)	wfmash70	a	AIS#1#chrIV:0-44245	1	1	44245	0.9977		
+AIS S. kudriavzevii (ScRAP)	wfmash70	a	AIS#2#chrVII:40965-1118811	1	1	1077846	0.9681		
+AIS S. kudriavzevii (ScRAP)	wfmash70	a	AIS#1+AIS#2	3	3	1407487	0.9668	1078476	180568
+AIS S. kudriavzevii (ScRAP)	wfmash70	b_split1	AIS#2#chrVI:0-285396	1	1	285396	0.9478		
+AIS S. kudriavzevii (ScRAP)	wfmash70	b_split1	AIS#1#chrIV:0-44245	1	1	44245	0.9706		
+AIS S. kudriavzevii (ScRAP)	wfmash70	b_split1	AIS#2#chrVII:40965-1118811	1	1	1077846	0.9748		
+AIS S. kudriavzevii (ScRAP)	wfmash70	b_split1	AIS#1+AIS#2	3	3	1407487	0.9692	230600	62322
+AIS S. kudriavzevii (ScRAP)	wfmash70	b_split2	AIS#2#chrVI:0-285396	1	1	285396	0.9513		
+AIS S. kudriavzevii (ScRAP)	wfmash70	b_split2	AIS#1#chrIV:0-44245	1	1	44245	0.9706		
+AIS S. kudriavzevii (ScRAP)	wfmash70	b_split2	AIS#2#chrVII:40965-1118811	1	1	1077846	0.9709		
+AIS S. kudriavzevii (ScRAP)	wfmash70	b_split2	AIS#1+AIS#2	3	3	1407487	0.9669	238800	67904
 D'Angiolo confirmed by Peter 2018	default	a	AHL	49	49	478740	0.9662	115533	95297
 D'Angiolo confirmed by Peter 2018	default	a	AIE	41	41	421243	0.9838	75239	92067
 D'Angiolo confirmed by Peter 2018	default	a	AVB	42	42	405363	0.9348	79829	133026
@@ -43,3 +55,13 @@ D'Angiolo confirmed by Peter 2018	hs11	b_heldout	AIE	41	41	421243	0.9852	51265	8
 D'Angiolo confirmed by Peter 2018	hs11	b_heldout	AVB	42	42	405363	0.9592	49447	113026
 D'Angiolo confirmed by Peter 2018	hs11	b_heldout	CPG_1a	41	41	385748	0.9733	82984	54059
 D'Angiolo confirmed by Peter 2018	hs11	b_heldout	all4	173	173	1691094	0.9709	267643	321308
+D'Angiolo confirmed by Peter 2018	wfmash70	a	AHL	49	49	478740	0.9677	146109	222860
+D'Angiolo confirmed by Peter 2018	wfmash70	a	AIE	41	41	421243	0.9857	116150	148246
+D'Angiolo confirmed by Peter 2018	wfmash70	a	AVB	42	42	405363	0.9526	107929	155536
+D'Angiolo confirmed by Peter 2018	wfmash70	a	CPG_1a	41	41	385748	0.9826	121688	175393
+D'Angiolo confirmed by Peter 2018	wfmash70	a	all4	173	173	1691094	0.9720	491876	702035
+D'Angiolo confirmed by Peter 2018	wfmash70	b_heldout	AHL	49	49	478740	0.9787	85047	140491
+D'Angiolo confirmed by Peter 2018	wfmash70	b_heldout	AIE	41	41	421243	0.9840	49954	96799
+D'Angiolo confirmed by Peter 2018	wfmash70	b_heldout	AVB	42	42	405363	0.9451	49447	112462
+D'Angiolo confirmed by Peter 2018	wfmash70	b_heldout	CPG_1a	41	41	385748	0.9506	76758	104562
+D'Angiolo confirmed by Peter 2018	wfmash70	b_heldout	all4	173	173	1691094	0.9656	261206	454314

@@ -32,10 +32,14 @@ Outputs: `results/before/` (impg main e1aad21, ragc ebfa5eb), `results/after/` (
 | defect | PR | state on 2026-12-12 | merge commit |
 |---|---|---|---|
 | (a) | https://github.com/pangenome/impg/pull/420 | merged 09:41 MST | 9a2a258074d68b25156fd9196da9362b4fd36ad3 |
-| (b) ragc | https://github.com/AndreaGuarracino/ragc/pull/1 | open, the fork runs no GitHub Actions | |
-| (b) impg | https://github.com/pangenome/impg/pull/423 | open, pins ragc 6917399, waits for ragc#1 | |
+| (b) ragc | https://github.com/AndreaGuarracino/ragc/pull/1 | merged 10:23 MST | 35284864e425678613f815c8a2edda9f5f06406b |
+| (b) impg | https://github.com/pangenome/impg/pull/423 | merged 11:34 MST, pins ragc 3528486 | 51866e077480fd467029648292a98ebfac4744c6 |
 | (c) | https://github.com/pangenome/impg/pull/421 | merged 08:53 MST | c3dc12126c78d87d7e6afa9d4b6d71d4c9d348f6 |
 | (d) | https://github.com/pangenome/impg/pull/422 | merged 09:59 MST | 3f941f26275b5d176929c680d30d17f5acf66b5d |
+| ragc CI | https://github.com/AndreaGuarracino/ragc/pull/2 | merged 10:20 MST | ab162bb781b77b7b815c0b70c75d679872c78007 |
+| ragc getset | https://github.com/AndreaGuarracino/ragc/pull/3 | merged 10:32 MST | 606ab0df16e7502bcaf3c5951372d00a9ec6560b |
+| (a) `--approximate` | https://github.com/pangenome/impg/pull/427 | merged 12:19 MST | c0955f478c4502ca3f1d0cdb2fd5a957fcfb9e0e |
+| zero coverage | https://github.com/pangenome/impg/pull/431 | merged 12:44 MST | a39d01a000bffced6966bb7da03012fc42a28822 |
 
 On main 3f941f2: (a) exits 1 with the error above, (c) gives S288C#0 + ABA#0 at 0.828083401 in all three runs, (d) differs from gafpack on 0 of 349,800 nonzero nodes, and (b) still fails (`collection-samples stream not found`) until #423 merges.
 With #423 rebased on 3f941f2 (22059f6), FASTA, ragc archive and agc 2.1 archive give the same GFA, md5 7d93e5d5, the md5 of main's FASTA run (main changed the GFA since e1aad21, whose md5 was cf6cfea2).
@@ -133,3 +137,5 @@ https://github.com/pangenome/impg/pull/431: `cos` writes `#no_call	zero coverage
 | `genotype cos --graph`, raw | exit 1 | exit 0, NO_CALL row |
 | `genotype cos --graph`, length-normalized | exit 1 | exit 0, NO_CALL row |
 | `genotype-infer --target-bed` (one target) | exit 1 after the NO_CALL row | exit 0, same NO_CALL row, empty mosaic |
+
+On impg main: (b) at 51866e0 gives GFA md5 7d93e5d5 from all three inputs (`results/followup/b.main-51866e0.tsv`); `--approximate` at c0955f4 exits 0 with the panel FASTA and the same BED as with the full FASTA (`results/followup/a.main-c0955f4.tsv`); zero coverage at a39d01a exits 0 for `cos` (both models) and `genotype-infer` (`results/followup/zero.main-a39d01a.cos.tsv`).

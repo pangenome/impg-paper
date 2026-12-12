@@ -5,19 +5,26 @@
 # trim: + -f REF: trims shared bases and left-aligns indels.
 # strict: vcfwave (WFA realignment of every ALT to REF, complex alleles split into SNVs and indels), then bcftools norm
 #   -f REF -m -any; PGGB keeps only top-level records (LV=0), whose alleles hold the whole haplotype, as PGGB itself
-#   does before vcfwave; impg (povu) writes only innermost sites, all kept.
+#   does before vcfwave; impg (povu bf2630b) writes only innermost sites, all kept; with povu#37 impg keeps LV=0 too.
 # (vcfwave on all PGGB levels is not run: parent records repeat their children and vcfwave wrote 400 MB before we stopped it.)
 set -euxo pipefail
 export TZ=MST7   # MST (UTC-7), the time zone of the laptop; octopus lacks the tzdata zone files
 D=${D:-/scratch/guarracino/tmp/impg-paper/indels}; X=$(dirname "$(readlink -f "$0")")
-export PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:$PATH
+TOOLS=${TOOLS:-/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin}; export PATH=$TOOLS:$PATH
+REFP=${REFP:-S288C#0#chrV}   # reference path of both VCFs
 T=${T:-24}
 log() { echo "[$(date '+%F %T %Z')] $*" >&2; }
 N=$D/norm; mkdir -p "$N"; cd "$N"
 log "start 01-normalize: D=$D, bcftools $(bcftools --version | head -1), vcfwave $(command -v vcfwave)"
-samtools faidx "$D/in/chrV.fa.gz" 'S288C#0#chrV' > ref.fa; samtools faidx ref.fa
+samtools faidx "$D/in/chrV.fa.gz" "$REFP" > ref.fa; samtools faidx ref.fa
 cp "$D/in/impg.vcf" impg.raw.vcf; cp "$D"/in/*.final.S288C.vcf pggb.raw.vcf
 bcftools view -i 'INFO/LV=0' pggb.raw.vcf -Ov -o pggb.lv0.raw.vcf
+# povu with enclosing sites (pangenome/povu#37, PS tag in the header) writes parents too: strict keeps its top level as for PGGB
+IMPG_STRICT_IN=impg.raw.vcf
+if grep -q '^##INFO=<ID=PS,' impg.raw.vcf; then
+  bcftools view -i 'INFO/LV=0' impg.raw.vcf -Ov -o impg.lv0.raw.vcf; IMPG_STRICT_IN=impg.lv0.raw.vcf
+fi
+log "impg strict input: $IMPG_STRICT_IN ($(grep -vc '^#' $IMPG_STRICT_IN) records)"
 for v in impg pggb pggb.lv0; do
   log "$v: $(grep -vc '^#' $v.raw.vcf) records"
   # every REF must match the reference: -c w lists each mismatch (and duplicate or REF-equal ALTs) as a warning
@@ -28,7 +35,8 @@ for v in impg pggb pggb.lv0; do
   bcftools norm -c w -f ref.fa -m -any $v.raw.vcf -Ou 2> $v.trim.log | bcftools sort -Ov -o $v.trim.vcf
   ls=(split trim)
   if [ $v != pggb ]; then
-    vcfwave -t $T --quiet $v.raw.vcf > $v.wave.vcf 2> $v.wave.log
+    in=$v.raw.vcf; [ $v = impg ] && in=$IMPG_STRICT_IN
+    vcfwave -t $T --quiet $in > $v.wave.vcf 2> $v.wave.log
     bcftools norm -c w -f ref.fa -m -any $v.wave.vcf -Ou 2> $v.strict.log | bcftools sort -Ov -o $v.strict.vcf
     ls+=(strict)
   fi

@@ -5,11 +5,12 @@
 set -euxo pipefail
 export TZ=MST7   # MST (UTC-7), the time zone of the laptop; octopus lacks the tzdata zone files
 D=${D:-/scratch/guarracino/tmp/impg-paper/indels}; X=$(dirname "$(readlink -f "$0")")
-export PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:$PATH
+TOOLS=${TOOLS:-/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin}; export PATH=$TOOLS:$PATH
+REFP=${REFP:-S288C#0#chrV}   # reference path of both VCFs
 log() { echo "[$(date '+%F %T %Z')] $*" >&2; }
 O=$D/truth; mkdir -p "$O"; cd "$O"
 log "start 02-truth: minimap2 $(minimap2 --version), reference $D/norm/ref.fa"
-cut -f1 "$D/in/chrV.fa.gz.fai" | grep -v '^S288C#0#' | cut -d'#' -f1,2 | sort -u > haplotypes.txt
+cut -f1 "$D/in/chrV.fa.gz.fai" | cut -d'#' -f1,2 | grep -vxF "${REFP%#*}" | sort -u > haplotypes.txt
 log "$(wc -l < haplotypes.txt) haplotypes: $(paste -sd' ' haplotypes.txt)"
 one() {
   set -euxo pipefail

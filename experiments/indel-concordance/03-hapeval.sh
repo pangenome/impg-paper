@@ -6,18 +6,20 @@
 set -euxo pipefail
 export TZ=MST7   # MST (UTC-7), the time zone of the laptop; octopus lacks the tzdata zone files
 D=${D:-/scratch/guarracino/tmp/impg-paper/indels}; X=$(dirname "$(readlink -f "$0")")
-export PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:$PATH
+TOOLS=${TOOLS:-/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin}; export PATH=$TOOLS:$PATH
+REFP=${REFP:-S288C#0#chrV}   # reference path of both VCFs
 log() { echo "[$(date '+%F %T %Z')] $*" >&2; }
 H=$D/hap; mkdir -p "$H"; cd "$H"
 log "start 03-hapeval: $(rtg version | head -1)"
-# GT phases: povu gives a sample one phase per path, in GFA P-line order; vg deconstruct -H '#' one per haplotype
+# GT phases: povu gives a sample one phase per path, in GFA P-line order; vg deconstruct -H '#' one per haplotype, in
+# haplotype order (checked on AIS and CIH: each phase shares the most sites with the same haplotype of impg)
 IMPG_PH=$(grep '^P' "$D/in/impg.gfa" | cut -f2 | awk -F'#' '{p[$1] = p[$1] (p[$1] ? "," : "") $1 "#" $2} END {for (s in p) printf "%s=%s;", s, p[s]}')
-PGGB_PH=${PGGB_PH:-AIS=AIS#1,AIS#2;CIH=CIH#1,CIH#2}
+PGGB_PH=${PGGB_PH:-$(grep '^P' "$(ls "$D"/in/*.final.gfa)" | cut -f2 | cut -d'#' -f1,2 | sort -u | awk -F'#' '{p[$1] = p[$1] (p[$1] ? "," : "") $1 "#" $2} END {for (s in p) printf "%s=%s;", s, p[s]}')}
 log "impg phases: $IMPG_PH"; log "PGGB phases: $PGGB_PH"
 python3 -I "$X/hapvcf.py" "$D/norm/impg.strict.vcf" "$IMPG_PH" impg | tee impg.hapcounts.tsv
 python3 -I "$X/hapvcf.py" "$D/norm/pggb.lv0.strict.vcf" "$PGGB_PH" pggb | tee pggb.hapcounts.tsv
-python3 -I "$X/gfacov.py" "$D/in/impg.gfa" 'S288C#0#chrV' 1000 impg.cov | tee impg.cov.tsv
-python3 -I "$X/gfacov.py" "$(ls "$D"/in/*.final.gfa)" 'S288C#0#chrV' 1000 pggb.cov | tee pggb.cov.tsv
+python3 -I "$X/gfacov.py" "$D/in/impg.gfa" "$REFP" 1000 impg.cov | tee impg.cov.tsv
+python3 -I "$X/gfacov.py" "$(ls "$D"/in/*.final.gfa)" "$REFP" 1000 pggb.cov | tee pggb.cov.tsv
 rm -rf ref.sdf; rtg format -o ref.sdf "$D/norm/ref.fa" > ref.sdf.log
 one() {
   set -euxo pipefail

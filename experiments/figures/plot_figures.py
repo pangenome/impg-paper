@@ -316,7 +316,8 @@ for i, (t, lab) in enumerate(VS):
 prec = {tool: float(hev[(lv, 'indel')]['precision']) for tool, lv in (('impg', 'ti'), ('PGGB', 'tp'))}
 log(f"Fig. 3d indel precision against minimap2 asm20 calls (rtg vcfeval per haplotype): impg {prec['impg']:.4f} (ti), PGGB {prec['PGGB']:.4f} (tp)")
 ax.set_yticks(range(len(VS))); ax.set_yticklabels([l for _, l in VS]); ax.set_ylim(len(VS) - 0.5, -0.5)
-ax.set_xlabel(f"{GRAPH_CHROM} VCF records (thousands)\nindel precision vs minimap2: impg {prec['impg']:.2f}, PGGB {prec['PGGB']:.2f}", labelpad=1)
+ax.set_xlabel(f'{GRAPH_CHROM} VCF records (thousands)', labelpad=1)
+ax.text(0.98, 0.25, f"indel precision vs minimap2:\nimpg {prec['impg']:.2f}, PGGB {prec['PGGB']:.2f}", transform=ax.transAxes, ha='right', va='center', fontsize=5.5, color=INK)
 ax.set_title('impg graph vs PGGB', loc='left', pad=11)
 ax.legend(handles=[Patch(color=SERIES[0], label='impg only'), Patch(color=GREY, label='shared'), Patch(color=SERIES[1], label='PGGB only')],
           loc='lower left', bbox_to_anchor=(0, 1.0), ncol=3, frameon=False, fontsize=5.5, handlelength=0.8, columnspacing=0.8, handletextpad=0.3, borderaxespad=0.1)
@@ -364,7 +365,7 @@ ax.axvline(len(samples) - 1.5, color='#bbbbbb', linewidth=0.5)
 ax.set_ylim(0, 1.1); ax.set_ylabel('fraction of window bp'); ax.set_xlabel('read depth')
 truth = summ[samples[0]]['true_haplotypes'].split(',')[0].split('#')[0]
 ax.set_title(f'simulated ({truth} left out) | public;\nnumber: both correct', loc='left')
-ax.legend(handles=[Patch(facecolor=c, edgecolor='#999999' if key == 'no_call' else c, hatch='////' if key == 'no_call' else None, label=l) for key, c, l in cols], loc='upper left', bbox_to_anchor=(-0.25, -0.25), ncol=2, frameon=False, handlelength=0.8, columnspacing=0.6)
+ax.legend(handles=[Patch(facecolor=c, edgecolor='#999999' if key == 'no_call' else c, hatch='////' if key == 'no_call' else None, label=l) for key, c, l in cols if any(wbp[x][key] for x in samples)], loc='upper left', bbox_to_anchor=(-0.25, -0.25), ncol=2, frameon=False, handlelength=0.8, columnspacing=0.6)
 letter(ax, 'a', x=-0.25)
 ax = fig.add_subplot(gs[0, 1])
 mos = tsv(f'genotype/{GENOTYPE_SAMPLE}.mosaic.tsv', header=False)  # the column header starts with '#'

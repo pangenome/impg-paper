@@ -13,6 +13,9 @@ echo "[$(date -Is)] start 15-figures: impg $SHA, config $CFG, copy $C, figures $
 ssh -n lambda01 "grep -q '^IMPG_COMMIT=$SHA' $CFG"
 mkdir -p "$C" "$HERE/fig-new"
 cp "$HERE"/../figures/*.py "$C/"
+# the schema PDFs of Fig. 2a and 3a are found next to experiments/figures, so point the copy there
+sed -i "s|os.path.dirname(os.path.abspath(__file__)), '..'|'$(cd "$HERE/.." && pwd)'|" "$C/plot_figures.py"
+[ "$(grep -c "'$(cd "$HERE/.." && pwd)', 'fig[23]-schema'" "$C/plot_figures.py")" = 2 ]
 sed -e "s|source \$ROOT/scripts/config.sh|source $CFG|" -e 's|^rsync -a |rsync -aL |' "$HERE/../figures/run.sh" > "$C/run.sh"
 [ "$(grep -c "source $CFG" "$C/run.sh")" = 2 ] && [ "$(grep -c '^rsync -aL ' "$C/run.sh")" = 4 ]
 OUT=$HERE/fig-new bash "$C/run.sh" yeast12nd

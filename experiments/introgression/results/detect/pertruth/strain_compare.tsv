@@ -3,11 +3,11 @@ AHL	run, dangiolo hom_sp	DBVPG6765#0#chrI	13784	22272	8488	534	hom_sp	1	13784
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrI	54809	56015	1206	99	hom_sp	1	54809
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrI	59213	63638	4425	408	hom_sp	1	59213
 AHL	run, dangiolo none	DBVPG6765#0#chrVIII	519907	520397	490	26	none	0	13000
-AHL	run, dangiolo none	DBVPG6765#0#chrVIII	530890	530949	59	10	none	0	2448
-AHL	run, dangiolo none	DBVPG6765#0#chrXIV	762694	763096	402	25	none	0	2014
-AHL	run, dangiolo none	DBVPG6765#0#chrVIII	532488	532984	496	21	none	0	413
-AHL	run, dangiolo none	DBVPG6765#0#chrI	1844	2237	393	12	none	0	1844
-AHL	run, dangiolo none	DBVPG6765#0#chrI	330	826	496	21	none	0	330
+AHL	run, dangiolo none	DBVPG6765#0#chrI	2135	2237	102	15	none	0	2135
+AHL	run, dangiolo none	DBVPG6765#0#chrXIV	762849	763096	247	22	none	0	2014
+AHL	run, dangiolo none	DBVPG6765#0#chrI	1379	1536	157	14	none	0	1379
+AHL	run, dangiolo none	DBVPG6765#0#chrI	1135	1184	49	12	none	0	1135
+AHL	run, dangiolo none	DBVPG6765#0#chrI	542	826	284	34	none	0	542
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrII	230437	234434	3997	327	hom_sp	1	230437
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrII	234613	238132	3519	190	hom_sp	1	234613
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrII	291603	300566	8963	940	hom_sp	1	291603
@@ -57,8 +57,7 @@ AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVI	236395	237746	1351	122	hom_sp	1	19690
 AHL	run, dangiolo none	DBVPG6765#0#chrVI	253610	255214	1604	17	none	0	2222
 AHL	run, dangiolo none	DBVPG6765#0#chrVI	255290	257026	1736	32	none	0	410
 AHL	run, dangiolo none	DBVPG6765#0#chrVII	6628	7048	420	25	none	0	6628
-AHL	run, dangiolo none	DBVPG6765#0#chrXV	1043543	1043760	217	14	none	0	76328
-AHL	run, dangiolo none	DBVPG6765#0#chrXV	1042859	1043058	199	18	none	0	77030
+AHL	run, dangiolo none	DBVPG6765#0#chrXV	1042859	1043328	469	27	none	0	76760
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVII	405568	411311	5743	465	hom_sp	1	405568
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVII	419883	433964	14081	1228	hom_sp	1	419883
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVII	455688	455755	67	10	hom_sp	1	455688
@@ -66,7 +65,7 @@ AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVII	455919	461834	5915	569	hom_sp	1	4559
 AHL	run, dangiolo none	DBVPG6765#0#chrVII	483236	483591	355	11	none	0	483236
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVII	573793	574908	1115	115	hom_sp	1	495328
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVII	852287	853007	720	94	hom_sp	1	217229
-AHL	run, dangiolo none	DBVPG6765#0#chrIX	414613	417103	2490	15	none	0	2718
+AHL	run, dangiolo none	DBVPG6765#0#chrIX	413954	417103	3149	20	none	0	2718
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVIII	40972	43205	2233	240	hom_sp	1	40972
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVIII	278562	295040	16478	1277	hom_sp	1	238357
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrVIII	355858	360227	4369	373	hom_sp	1	173170
@@ -97,10 +96,8 @@ AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	324173	344051	19878	2160	hom_sp	1	3
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	491988	501077	9089	803	hom_sp	1	411940
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	869440	870617	1177	74	hom_sp	1	42400
 AHL	run, dangiolo none	DBVPG6765#0#chrXIII	870793	872519	1726	57	none	1	40498
-AHL	run, dangiolo none	DBVPG6765#0#chrIV	17843	18208	365	15	none	0	17843
-AHL	run, dangiolo none	DBVPG6765#0#chrIV	18288	18831	543	32	none	0	18288
-AHL	run, dangiolo none	DBVPG6765#0#chrX	720983	721361	378	36	none	0	9596
-AHL	run, dangiolo none	DBVPG6765#0#chrX	720450	720810	360	25	none	0	10147
+AHL	run, dangiolo none	DBVPG6765#0#chrX	720983	721361	378	50	none	0	9596
+AHL	run, dangiolo none	DBVPG6765#0#chrIV	18288	18831	543	56	none	0	18288
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXIV	25504	30164	4660	15	hom_sp	0	25504
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXIV	221723	224021	2298	181	hom_sp	1	221723
 AHL	run, dangiolo none	DBVPG6765#0#chrXIV	731625	731940	315	11	none	0	33170
@@ -113,7 +110,8 @@ AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXV	145584	146494	910	101	hom_sp	1	145584
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXV	270686	272527	1841	220	hom_sp	1	270686
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXV	937500	950834	13334	904	hom_sp	1	169254
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXV	1022839	1024163	1324	117	hom_sp	1	95925
-AHL	run, dangiolo none	DBVPG6765#0#chrXI	9844	10272	428	15	none	0	9844
+AHL	run, dangiolo none	DBVPG6765#0#chrXI	10510	10673	163	10	none	0	10510
+AHL	run, dangiolo none	DBVPG6765#0#chrXI	10091	10272	181	11	none	0	10091
 AHL	run, dangiolo none	DBVPG6765#0#chrXVI	2926	5453	2527	20	none	0	2926
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXVI	330240	330984	744	100	hom_sp	1	330240
 AHL	run, dangiolo hom_sp	DBVPG6765#0#chrXVI	479284	484164	4880	488	hom_sp	1	436044
@@ -195,19 +193,17 @@ AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXV	145585	146512	927		Homozygous S. para
 AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXV	271054	272633	1579		Homozygous S. paradoxus	1	271054
 AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXV	937501	954118	16617		Homozygous S. paradoxus	1	165970
 AHL	dangiolo hom_sp, run	DBVPG6765#0#chrXV	1022840	1024193	1353		Homozygous S. paradoxus	1	95895
-AIE	run, dangiolo none	DBVPG6765#0#chrI	655	826	171	13	none	0	655
-AIE	run, dangiolo none	DBVPG6765#0#chrI	1925	2306	381	10	none	0	1925
-AIE	run, dangiolo none	DBVPG6765#0#chrVIII	532488	532632	144	12	none	0	765
-AIE	run, dangiolo none	DBVPG6765#0#chrVIII	531012	531393	381	10	none	0	2004
+AIE	run, dangiolo none	DBVPG6765#0#chrI	655	826	171	26	none	0	655
+AIE	run, dangiolo none	DBVPG6765#0#chrI	1135	1221	86	14	none	0	1135
+AIE	run, dangiolo none	DBVPG6765#0#chrI	2126	2237	111	16	none	0	2126
+AIE	run, dangiolo none	DBVPG6765#0#chrI	2469	2505	36	10	none	0	2469
 AIE	run, dangiolo none	DBVPG6765#0#chrVIII	519817	520262	445	21	none	0	13135
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrI	52537	61135	8598	575	hom_sp	1	52537
-AIE	run, dangiolo none	DBVPG6765#0#chrXIV	762661	763096	435	15	none	0	2014
-AIE	run, dangiolo none	DBVPG6765#0#chrXV	1159	1988	829	47	none	0	1159
-AIE	run, dangiolo none	DBVPG6765#0#chrXV	580	1048	468	32	none	0	580
-AIE	run, dangiolo none	DBVPG6765#0#chrXV	36	307	271	17	none	0	36
-AIE	run, dangiolo none	DBVPG6765#0#chrIII	324030	325049	1019	16	none	0	2240
-AIE	run, dangiolo none	DBVPG6765#0#chrXVI	2218	5453	3235	45	none	0	2218
-AIE	run, dangiolo none	DBVPG6765#0#chrXVI	217	1478	1261	16	none	0	217
+AIE	run, dangiolo none	DBVPG6765#0#chrXV	1547	1746	199	18	none	0	1547
+AIE	run, dangiolo none	DBVPG6765#0#chrXV	580	1384	804	52	none	0	580
+AIE	run, dangiolo none	DBVPG6765#0#chrXV	36	307	271	37	none	0	36
+AIE	run, dangiolo none	DBVPG6765#0#chrIII	324030	325049	1019	23	none	0	2240
+AIE	run, dangiolo none	DBVPG6765#0#chrXVI	217	1478	1261	41	none	0	217
 AIE	run, dangiolo none	DBVPG6765#0#chrII	375	1070	695	35	none	0	375
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrII	230437	234434	3997	327	hom_sp	1	230437
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrII	234613	238132	3519	268	hom_sp	1	234613
@@ -241,9 +237,8 @@ AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIX	312330	313004	674	61	hom_sp	1	106817
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrIX	313074	314715	1641	188	hom_sp	1	105106
 AIE	run, dangiolo none	DBVPG6765#0#chrIX	369866	370290	424	10	none	0	49531
 AIE	run, dangiolo none	DBVPG6765#0#chrIX	370382	371090	708	47	none	0	48731
-AIE	run, dangiolo none	DBVPG6765#0#chrV	20234	22214	1980	274	none	0	20234
-AIE	run, dangiolo none	DBVPG6765#0#chrV	22508	25241	2733	450	none	0	22508
-AIE	run, dangiolo hom_sp	DBVPG6765#0#chrV	27882	39491	11609	1471	hom_sp	1	27882
+AIE	run, dangiolo none	DBVPG6765#0#chrV	20234	21926	1692	347	none	0	20234
+AIE	run, dangiolo hom_sp	DBVPG6765#0#chrV	22508	39491	16983	1844	hom_sp	1	22508
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrV	179714	180748	1034	97	hom_sp	1	179714
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrV	182334	183511	1177	106	hom_sp	1	182334
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrV	183607	186074	2467	63	hom_sp	1	183607
@@ -258,8 +253,7 @@ AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVI	97331	104056	6725	556	hom_sp	1	97331
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVI	104403	105970	1567	152	hom_sp	1	104403
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVI	139056	141196	2140	183	hom_sp	1	116240
 AIE	run, dangiolo none	DBVPG6765#0#chrVI	253313	255064	1751	13	none	0	2372
-AIE	run, dangiolo none	DBVPG6765#0#chrXV	1043543	1043760	217	14	none	0	76328
-AIE	run, dangiolo none	DBVPG6765#0#chrXV	1042859	1043058	199	18	none	0	77030
+AIE	run, dangiolo none	DBVPG6765#0#chrXV	1042859	1043328	469	27	none	0	76760
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVII	405568	411311	5743	466	hom_sp	1	405568
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVII	419883	420025	142	11	hom_sp	1	419883
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrVII	420441	433964	13523	1157	hom_sp	1	420441
@@ -296,7 +290,7 @@ AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	595720	607968	12248	1526	hom_sp	1	3
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	862494	863226	732	71	hom_sp	1	49791
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	868549	870617	2068	143	hom_sp	1	42400
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	870793	872519	1726	57	hom_sp	1	40498
-AIE	run, dangiolo none	DBVPG6765#0#chrX	720983	721361	378	36	none	0	9596
+AIE	run, dangiolo none	DBVPG6765#0#chrX	720983	721361	378	35	none	0	9596
 AIE	run, dangiolo none	DBVPG6765#0#chrX	720450	720810	360	21	none	0	10147
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXIV	25504	30164	4660	12	hom_sp	0	25504
 AIE	run, dangiolo hom_sp	DBVPG6765#0#chrXIV	221723	224021	2298	181	hom_sp	1	221723
@@ -421,9 +415,8 @@ AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIX	303682	313004	9322	914	hom_sp	1	10681
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIX	313074	314715	1641	188	hom_sp	1	105106
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrIX	356081	357546	1465	143	hom_sp	1	62275
 AVB	run, dangiolo none	DBVPG6765#0#chrIX	369866	371090	1224	56	none	0	48731
-AVB	run, dangiolo none	DBVPG6765#0#chrV	20234	22214	1980	274	none	0	20234
-AVB	run, dangiolo none	DBVPG6765#0#chrV	22508	25241	2733	450	none	0	22508
-AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	27882	34418	6536	932	hom_sp	1	27882
+AVB	run, dangiolo none	DBVPG6765#0#chrV	20234	21926	1692	347	none	0	20234
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	22508	34418	11910	1305	hom_sp	1	22508
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	175279	183526	8247	733	hom_sp	1	175279
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	183607	186074	2467	63	hom_sp	1	183607
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrV	197336	199988	2652	289	hom_sp	1	197336
@@ -444,17 +437,14 @@ AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVI	235471	236051	580	50	hom_sp	1	21385
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVI	236395	237746	1351	122	hom_sp	1	19690
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVIII	278562	295040	16478	1277	hom_sp	1	238357
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVIII	445826	450055	4229	426	hom_sp	1	83342
-AVB	run, dangiolo none	DBVPG6765#0#chrXVI	919417	919986	569	25	none	0	222
-AVB	run, dangiolo none	DBVPG6765#0#chrXVI	918457	918831	374	14	none	0	1377
-AVB	run, dangiolo none	DBVPG6765#0#chrXII	1018475	1019592	1117	36	none	0	2594
-AVB	run, dangiolo none	DBVPG6765#0#chrIX	413954	415394	1440	41	none	0	4427
+AVB	run, dangiolo none	DBVPG6765#0#chrXVI	919417	919986	569	28	none	0	222
+AVB	run, dangiolo none	DBVPG6765#0#chrXVI	918457	918831	374	10	none	0	1377
+AVB	run, dangiolo none	DBVPG6765#0#chrIX	415955	417103	1148	31	none	0	2718
+AVB	run, dangiolo none	DBVPG6765#0#chrIX	413954	415164	1210	48	none	0	4657
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	1004102	1006299	2197	254	hom_sp	1	15887
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	999215	1000067	852	104	hom_sp	1	22119
-AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	989820	997887	8067	805	hom_sp	1	24299
-AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	982642	988844	6202	812	hom_sp	1	33342
-AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	981442	982607	1165	109	hom_sp	1	39579
-AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	980190	981376	1186	115	hom_sp	1	40810
-AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	852841	854738	1897	249	hom_sp	1	167448
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	980190	997887	17697	1838	hom_sp	1	24299
+AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	852841	854738	1897	238	hom_sp	1	167448
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVII	419883	433964	14081	1228	hom_sp	1	419883
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVII	455688	455755	67	10	hom_sp	1	455688
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrVII	455919	461834	5915	563	hom_sp	1	455919
@@ -484,13 +474,11 @@ AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	869440	870617	1177	74	hom_sp	1	4240
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	870793	872519	1726	57	hom_sp	1	40498
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	368080	381216	13136	715	hom_sp	1	368080
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXII	385842	386392	550	48	hom_sp	1	385842
-AVB	run, dangiolo none	DBVPG6765#0#chrXV	1042859	1043467	608	30	none	0	76621
-AVB	run, dangiolo none	DBVPG6765#0#chrXV	1043543	1043760	217	15	none	0	76328
+AVB	run, dangiolo none	DBVPG6765#0#chrXV	1042859	1043328	469	27	none	0	76760
+AVB	run, dangiolo none	DBVPG6765#0#chrXV	1043680	1043760	80	11	none	0	76328
 AVB	run, dangiolo none	DBVPG6765#0#chrVII	6628	7048	420	28	none	0	6628
-AVB	run, dangiolo none	DBVPG6765#0#chrIV	17843	18208	365	15	none	0	17843
-AVB	run, dangiolo none	DBVPG6765#0#chrIV	18288	18831	543	32	none	0	18288
-AVB	run, dangiolo none	DBVPG6765#0#chrX	720983	721361	378	36	none	0	9596
-AVB	run, dangiolo none	DBVPG6765#0#chrX	720450	720810	360	25	none	0	10147
+AVB	run, dangiolo none	DBVPG6765#0#chrX	720983	721361	378	50	none	0	9596
+AVB	run, dangiolo none	DBVPG6765#0#chrIV	18288	18831	543	56	none	0	18288
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXIV	25504	30164	4660	15	hom_sp	0	25504
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXIV	221723	224021	2298	181	hom_sp	1	221723
 AVB	run, dangiolo none	DBVPG6765#0#chrXIV	731625	731940	315	11	none	0	33170
@@ -500,7 +488,8 @@ AVB	run, dangiolo none	DBVPG6765#0#chrXV	12488	12670	182	10	none	0	12488
 AVB	run, dangiolo none	DBVPG6765#0#chrXV	18858	19426	568	61	none	0	18858
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXV	937500	950834	13334	903	hom_sp	1	169254
 AVB	run, dangiolo hom_sp	DBVPG6765#0#chrXV	1022839	1025582	2743	252	hom_sp	1	94506
-AVB	run, dangiolo none	DBVPG6765#0#chrXI	9844	10272	428	15	none	0	9844
+AVB	run, dangiolo none	DBVPG6765#0#chrXI	10510	10673	163	10	none	0	10510
+AVB	run, dangiolo none	DBVPG6765#0#chrXI	10091	10272	181	11	none	0	10091
 AVB	run, dangiolo none	DBVPG6765#0#chrXI	791	1177	386	31	none	0	791
 AVB	run, dangiolo none	DBVPG6765#0#chrXVI	136	1871	1735	27	none	0	136
 AVB	run, dangiolo none	DBVPG6765#0#chrXVI	2094	5171	3077	24	none	0	2094
@@ -583,12 +572,11 @@ AVB	dangiolo hom_sp, run	DBVPG6765#0#chrX	712976	714374	1398		Homozygous S. para
 AVB	dangiolo hom_sp, run	DBVPG6765#0#chrX	719177	720270	1093		Homozygous S. paradoxus	1	10687
 AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXV	937501	954118	16617		Homozygous S. paradoxus	1	165970
 AVB	dangiolo hom_sp, run	DBVPG6765#0#chrXV	1022840	1025603	2763		Homozygous S. paradoxus	1	94485
-CPG_1a	run, dangiolo none	DBVPG6765#0#chrI	330	826	496	22	none	0	330
-CPG_1a	run, dangiolo none	DBVPG6765#0#chrI	1844	2237	393	12	none	0	1844
-CPG_1a	run, dangiolo none	DBVPG6765#0#chrXIV	762661	763096	435	15	none	0	2014
-CPG_1a	run, dangiolo none	DBVPG6765#0#chrXIV	762378	762562	184	10	none	0	2548
-CPG_1a	run, dangiolo none	DBVPG6765#0#chrVIII	532488	532772	284	17	none	0	625
-CPG_1a	run, dangiolo none	DBVPG6765#0#chrVIII	531081	531474	393	12	none	0	1923
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrI	542	826	284	34	none	0	542
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrI	1135	1221	86	14	none	0	1135
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXIV	762849	763096	247	22	none	0	2014
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXIV	762694	762808	114	16	none	0	2302
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrVIII	520740	521006	266	11	none	0	12391
 CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrI	52537	63203	10666	762	hom_sp	1	52537
 CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrII	230437	234434	3997	327	hom_sp	1	230437
 CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrII	234613	238132	3519	268	hom_sp	1	234613
@@ -641,8 +629,7 @@ CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVI	230095	236051	5956	527	hom_sp	1	21
 CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVI	236395	237746	1351	122	hom_sp	1	19690
 CPG_1a	run, dangiolo none	DBVPG6765#0#chrVI	256150	257030	880	11	none	0	406
 CPG_1a	run, dangiolo none	DBVPG6765#0#chrVII	6628	7048	420	28	none	0	6628
-CPG_1a	run, dangiolo none	DBVPG6765#0#chrXV	1043543	1043760	217	14	none	0	76328
-CPG_1a	run, dangiolo none	DBVPG6765#0#chrXV	1042859	1043058	199	18	none	0	77030
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXV	1042859	1043328	469	27	none	0	76760
 CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVII	405568	407548	1980	146	hom_sp	1	405568
 CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVII	408595	411311	2716	319	hom_sp	1	408595
 CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrVII	419883	433964	14081	1229	hom_sp	1	419883
@@ -678,7 +665,8 @@ CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	491988	501077	9089	803	hom_sp	1	
 CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	862494	863226	732	71	hom_sp	1	49791
 CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	869440	870617	1177	74	hom_sp	1	42400
 CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXIII	870793	872519	1726	57	hom_sp	1	40498
-CPG_1a	run, dangiolo none	DBVPG6765#0#chrX	720450	721361	911	61	none	0	9596
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrX	720983	721361	378	35	none	0	9596
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrX	720450	720810	360	21	none	0	10147
 CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXIV	25504	30164	4660	15	hom_sp	0	25504
 CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXIV	221723	224021	2298	181	hom_sp	1	221723
 CPG_1a	run, dangiolo het	DBVPG6765#0#chrXIV	745738	749465	3727	388	het	1	15645
@@ -689,7 +677,8 @@ CPG_1a	run, dangiolo none	DBVPG6765#0#chrXV	12488	12670	182	10	none	0	12488
 CPG_1a	run, dangiolo none	DBVPG6765#0#chrXV	18858	19426	568	61	none	0	18858
 CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXV	572542	574982	2440	269	hom_sp	1	545106
 CPG_1a	run, dangiolo hom_sp	DBVPG6765#0#chrXV	1022839	1024100	1261	112	hom_sp	1	95988
-CPG_1a	run, dangiolo none	DBVPG6765#0#chrXI	9844	10272	428	15	none	0	9844
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXI	10510	10673	163	10	none	0	10510
+CPG_1a	run, dangiolo none	DBVPG6765#0#chrXI	10091	10272	181	11	none	0	10091
 CPG_1a	run, dangiolo none	DBVPG6765#0#chrXI	1246	1472	226	16	none	0	1246
 CPG_1a	run, dangiolo none	DBVPG6765#0#chrXI	480	928	448	18	none	0	480
 CPG_1a	run, dangiolo none	DBVPG6765#0#chrXVI	3007	5453	2446	12	none	0	3007

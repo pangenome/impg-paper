@@ -4,11 +4,16 @@ Marker: a DBVPG6765#0 position where the primary DBVPG6765#0 -> CBS432#0 record 
 with minimap2 asm20 in place of nucmer). At each marker, each Alpechin haplotype has state P (CBS432 base), C (DBVPG6765 base), O (other)
 or N (no primary record with mapq >= 5). Run rule (D'Angiolo 2020, Methods p. 19): blocks of P markers, P runs joined across fewer than
 10 C markers, kept with at least 10 P markers. Coordinates: DBVPG6765#0 and, through the first and last P marker, the haplotype.
-Usage: 31-pertruth.py OUT_DIR TABLE3 CARRIERS KEPT_BEST KEPT_W500 CTL_FAI  (writes OUT_DIR/*.tsv, log on stderr)"""
+Strict markers (MODE strict): positions where all 11 S. paradoxus haplotypes of the panel have the same base and DBVPG6765#0, S288C#0
+and CPI_1c#0 (every non-Alpechin S. cerevisiae of the panel) each have another base; P is then that S. paradoxus base.
+Usage: 31-pertruth.py OUT_DIR TABLE3 CARRIERS KEPT_BEST KEPT_W500 CTL_FAI [dangiolo|strict]  (writes OUT_DIR/*.tsv, log on stderr)"""
 import csv, re, sys, time
 from array import array
 from collections import defaultdict, Counter
 O, T3, CAR, KB, KW, FAI = sys.argv[1:7]
+MODE = sys.argv[7] if len(sys.argv) > 7 else "dangiolo"
+SPH = ["CBS432", "LL2011_012", "LL2012_001", "LL2012_016", "MSH604", "N44", "R23", "UFRJ50816", "UWOPS919171", "WX20", "YPS138"]
+SCO = ["S288C", "CPI_1c"]
 HAPS = ["AHL", "AIE", "AVB", "CPG_1a"]; DNAME = dict(zip(HAPS, ["AHL", "AIE", "AVB", "CPG"]))
 MINQ, MINRUN, MAXGAP, MAXDIST, END = 5, 10, 10, 5000, 30000
 log = lambda m: print(time.strftime("[%Y-%m-%d %H:%M:%S %Z] ") + m, file=sys.stderr, flush=True)
@@ -43,7 +48,7 @@ def load(h):
             tnames.append(t)
         ti = tnames.index(t)
         cs = [x[5:] for x in f[12:] if x.startswith("cs:Z:")][0]
-        qp, tp = (qs, ts) if st == "+" else (qe - 1, te - 1)
+        qp, tp = (qs if st == "+" else qe - 1), ts  # cs runs along the target forward strand
         dq = 1 if st == "+" else -1
         for op, val in re.findall(r"([:*+\-])([0-9]+|[a-z]+)", cs):
             if op == ":":
@@ -60,9 +65,24 @@ def load(h):
     log("%s: %d primary records with mapq >= %d used, %d primary below" % (h, len(recs), MINQ, low))
     return base, tid, tpos, tnames
 
-cb = load("CBS432")[0]
 ACGT = set(b"ACGT")
-markers = {c: [p for p in range(len(s)) if s[p] in ACGT and cb[c][p] in ACGT and cb[c][p] != s[p]] for c, s in seq.items()}
+log("marker mode %s" % MODE)
+if MODE == "dangiolo":
+    cb = load("CBS432")[0]
+    markers = {c: [p for p in range(len(s)) if s[p] in ACGT and cb[c][p] in ACGT and cb[c][p] != s[p]] for c, s in seq.items()}
+else:
+    spb = [load(h)[0] for h in SPH]
+    scb = [load(h)[0] for h in SCO]
+    cb, markers = {}, {}
+    for c, s in seq.items():
+        cb[c] = bytearray(len(s)); mk = []
+        for p in range(len(s)):
+            b = spb[0][c][p]
+            if b not in ACGT or s[p] == b or any(x[c][p] != b for x in spb[1:]):
+                continue
+            if all(x[c][p] in ACGT and x[c][p] != b for x in scb):
+                cb[c][p] = b; mk.append(p)
+        markers[c] = mk
 log("markers: %d on %d bp of DBVPG6765#0 aligned to CBS432#0" % (sum(map(len, markers.values())), sum(sum(1 for b in cb[c] if b) for c in cb)))
 
 t3 = list(csv.DictReader(open(T3), delimiter="\t"))

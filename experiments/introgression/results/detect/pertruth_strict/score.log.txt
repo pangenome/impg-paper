@@ -1,0 +1,13 @@
+[2026-12-11 18:59:20 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/runs/union2/hs_w100.kept.tsv: 1353 calls on the four Alpechin haplotypes
+[2026-12-11 18:59:20 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/runs/union2/w100.kept.tsv: 970 calls on the four Alpechin haplotypes
+[2026-12-11 18:59:20 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/runs/union2/nofilter_w100.kept.tsv: 1097 calls on the four Alpechin haplotypes
+[2026-12-11 18:59:20 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/runs/union2/hs_w250.kept.tsv: 534 calls on the four Alpechin haplotypes
+[2026-12-11 18:59:20 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/runs/union2/hs_w500.kept.tsv: 386 calls on the four Alpechin haplotypes
+[2026-12-11 18:59:21 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/runs/union2/hs_w1k.kept.tsv: 280 calls on the four Alpechin haplotypes
+[2026-12-11 18:59:21 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/runs/check/kept.tsv: 246 calls on the four Alpechin haplotypes
+[2026-12-11 18:59:21 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/runs/union2/hs_w100.kept.tsv: 1353 calls on the four Alpechin haplotypes
+[2026-12-11 18:59:21 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/runs/union2/hs_w250.kept.tsv: 534 calls on the four Alpechin haplotypes
+[2026-12-11 18:59:21 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/runs/union2/hs_w500.kept.tsv: 386 calls on the four Alpechin haplotypes
+[2026-12-11 18:59:21 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/runs/union2/hs_w1k.kept.tsv: 280 calls on the four Alpechin haplotypes
+[2026-12-11 18:59:21 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/runs/union2/w100.kept.tsv: 970 calls on the four Alpechin haplotypes
+[2026-12-11 18:59:21 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/runs/union2/nofilter_w100.kept.tsv: 1097 calls on the four Alpechin haplotypes

@@ -3,6 +3,8 @@
 #   hs:       FastGA with --fastga-haplotype-seeds (seeds per target haplotype)
 #   nofilter: FastGA with --no-filter (impg align otherwise keeps 179,114 of 280,167 FastGA records on ctl)
 #   wfmash70: wfmash with --map-pct-identity 70
+#   hs11:     FastGA with --fastga-haplotype-seeds --num-mappings 1:1
+#   wfmash70_11: wfmash with --map-pct-identity 70 --num-mappings 1:1
 # then impg index, impg untangle (-n 0) per S. cerevisiae query for the untangle configurations given, and 19-opt-grid-run.sh (panel ctl).
 # Usage: 25-detect-align.sh VARIANT [UNTANGLE_CONFIG...]   (default configurations: w1k w500 w2k)
 set -euxo pipefail
@@ -13,6 +15,8 @@ case $v in
   hs)       args="--aligner fastga --fastga-haplotype-seeds" ;;
   nofilter) args="--aligner fastga --no-filter" ;;
   wfmash70) args="--aligner wfmash --map-pct-identity 70" ;;
+  hs11)     args="--aligner fastga --fastga-haplotype-seeds --num-mappings 1:1" ;;
+  wfmash70_11) args="--aligner wfmash --map-pct-identity 70 --num-mappings 1:1" ;;
   *) echo "unknown variant $v" >&2; exit 1 ;;
 esac
 D=$W/opt/detect/$v

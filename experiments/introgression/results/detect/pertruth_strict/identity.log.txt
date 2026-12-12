@@ -1,0 +1,1 @@
+[2026-12-11 19:00:17 MST] /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/introgression-ctl/opt/pertruth_strict/runs.tsv: 298 runs, closer to: {'sp': 293, 'sc': 5}

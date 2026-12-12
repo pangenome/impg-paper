@@ -272,7 +272,8 @@ Method (`31-pertruth.sh`, `31-pertruth.py`, `32-strain-compare.py`, `results/det
 - Markers: DBVPG6765#0 (16 nuclear contigs) mapped with minimap2 asm20 to CBS432#0, mismatches in primary records with mapq >= 5: 1,140,295 markers on 10,331,415 aligned bp (D'Angiolo: 1,059,399 markers on 11,210,867 bp with nucmer).
 - The base of each Alpechin haplotype at each marker, from DBVPG6765#0 mapped the same way to the haplotype: S. paradoxus 45,124 (CPG_1a) to 53,288 (AHL), S. cerevisiae 1,080,921 to 1,090,820, no base 3,107 to 6,119.
 - Runs, D'Angiolo's rule, along the haplotype: S. paradoxus markers joined across fewer than 10 S. cerevisiae markers, kept with at least 10 S. paradoxus markers, split where consecutive markers are more than 5 kb apart in the haplotype (unaligned sequence such as the rDNA array).
-- Result: 119 runs (581,212 bp in DBVPG6765#0 coordinates) in AHL#0, 115 (531,660 bp) in AIE#0, 123 (505,827 bp) in AVB#0, 111 (514,739 bp) in CPG_1a#0, `runs.tsv`.
+- Result: 117 runs (580,108 bp in DBVPG6765#0 coordinates) in AHL#0, 111 (529,429 bp) in AIE#0, 118 (507,973 bp) in AVB#0, 111 (513,347 bp) in CPG_1a#0, 457 in total, `runs.tsv`.
+- Coordinate fix (2026-12-11, evening): the first version placed markers of reverse-strand records at wrong haplotype positions (the target position started at the record end instead of its start). Primary records with mapq >= 5 on the reverse strand cover 86,425 bp of AHL#0, 63,583 of AIE#0, 496,030 of AVB#0 (the chrVII_chrXII fusion) and 88,913 of CPG_1a#0. The fix changed 468 runs into 457. Every run-based number in this file comes from the fixed runs (`42-rescore.sh`). Marker states and segment classes did not change, because they live in DBVPG6765#0 coordinates.
 - D'Angiolo per-strain intervals: Extended Data Fig. 1a source data (MOESM7, FigS1a), 1,453 intervals in 17 strains and the living ancestor, `dangiolo2020_figS1a_perstrain.tsv`.
 
 Per-assembly truth against D'Angiolo (`strain_compare.tsv`):
@@ -286,62 +287,119 @@ Per-assembly truth against D'Angiolo (`strain_compare.tsv`):
 Callers against the per-assembly truth (`score.tsv`, `strain_compare.log.txt`; the highest bp recall configuration, then w500 clade jaccard best identity:0.90 0.02 10 kb 1 kb):
 - Table 3 segments present by markers and found by a kept S. paradoxus call: AHL 62 of 66, AIE 50 of 57, AVB 61 of 67, CPG_1a 57 of 64, union 85 of 94 (highest bp recall), and AHL 62, AIE 50, AVB 58, CPG_1a 55, union 82 of 94 (w500).
 - Present but not found by the highest bp recall configuration: the 8 short segments A011, A035, A041, A071, A075, A085, A088, A113 (135 to 582 bp) and A111 (AHL, 107 of 290 markers).
-- bp recall of the runs inside Table 3 segments, per haplotype: 0.9547, 0.9676, 0.9488, 0.9654 (highest bp recall), 0.9652, 0.9687, 0.9401, 0.9574 (w500).
-- Call bp outside every run, four haplotypes: 802,734 bp (highest bp recall) and 443,022 bp (w500), `score.tsv`. At 100 bp steps (803,300 and 444,000 bp), within 5 kb of a run 496,400 and 231,700 bp (segment ends extended by the 1 kb windows and the 10 kb bridge), 5 to 20 kb from a run 206,200 and 184,400 bp, far from a run but within 30 kb of a contig end 26,200 and 22,900 bp, and far from a run in the interior 74,500 and 5,000 bp.
-- The interior calls far from any run, highest bp recall configuration: 10 calls, 78,000 bp, of which AHL#0 chrXII 453,000-508,000 (55,000 bp) and AVB#0 chrXII_chrVII 483,000-492,000 (9,000 bp) have no DBVPG6765#0 alignment (rDNA array), and 8 calls of 1 to 3 kb.
+- bp recall of the runs inside Table 3 segments, per haplotype: 0.9547, 0.9679, 0.9698, 0.9654 (highest bp recall), 0.9652, 0.9690, 0.9633, 0.9574 (w500).
+- Call bp outside every run, four haplotypes: 787,535 bp (highest bp recall) and 427,119 bp (w500), `score.tsv`. At 100 bp steps for the highest bp recall configuration (788,100 bp), within 5 kb of a run 487,700 bp (segment ends extended by the 1 kb windows and the 10 kb bridge), 5 to 20 kb from a run 200,700 bp, far from a run but within 30 kb of a contig end 26,200 bp, and far from a run in the interior 73,500 bp.
+- The interior calls far from any run, highest bp recall configuration: 10 calls, 77,000 bp, of which AHL#0 chrXII 453,000-508,000 (55,000 bp) and AVB#0 chrXII_chrVII 483,000-492,000 (9,000 bp) have no DBVPG6765#0 alignment (rDNA array), and 8 calls of 1 to 3 kb.
 
 Runs outside the D'Angiolo per-strain intervals (task 4, `strain_compare.tsv`, kind "run, dangiolo none"):
-- 148 runs over the four haplotypes, 176,342 bp, median 496 bp (59 to 12,188 bp): 98 under 1 kb, 30 of 1 to 2 kb, 12 of 2 to 5 kb, 8 of 5 kb or more.
-- 120 of 148 (164,688 bp) lie within 30 kb of a DBVPG6765#0 contig end, the subtelomeres D'Angiolo excluded, for example chrX 19,092-26,492 (7,400 bp, 546 S. paradoxus markers) in AHL#0 and AVB#0. The other 28 runs are 11,654 bp in total.
-- The highest bp recall configuration overlaps 28 of the 148 (22 of the 50 of 1 kb or more), w500 overlaps 21.
+- 140 runs over the four haplotypes, 161,936 bp, median 469 bp (36 to 12,188 bp): 93 under 1 kb, 30 of 1 to 2 kb, 9 of 2 to 5 kb, 8 of 5 kb or more.
+- 115 of 140 (150,399 bp) lie within 30 kb of a DBVPG6765#0 contig end, the subtelomeres D'Angiolo excluded, for example chrX 19,092-26,492 (7,400 bp, 546 S. paradoxus markers) in AHL#0 and AVB#0. The other 25 runs are 11,537 bp in total.
+- The highest bp recall configuration overlaps 25 of the 140 (18 of the 47 of 1 kb or more), w500 overlaps 18 (15 of 47).
 
 ### Finding every marker run with impg untangle (2026-12-11)
 
-Question: does impg untangle find all 468 S. paradoxus marker runs of AHL#0, AIE#0, AVB#0 and CPG_1a#0 (`results/detect/pertruth/runs.tsv`, the per-assembly truth chosen by the user on 2026-12-11)?
-Example: the run AHL#0 chrI 209,578-210,068 (490 bp, 26 S. paradoxus markers) is never called, because in every 100 bp window untangle finds a S. cerevisiae target at identity 0.99 to 1.00 and the best S. paradoxus at 0.80 to 0.86, and its markers come from DBVPG6765#0 chrVIII 519,907-520,397, a subtelomeric paralog mapped onto chrI.
-Scores: runs found (a kept S. paradoxus call overlaps the run), bp recall (S. paradoxus call bp inside runs over 2,134,718 run bp), false bp (call bp of any donor outside every run, interior or within 30 kb of a contig end).
+Question: does impg untangle find all 457 S. paradoxus marker runs of AHL#0, AIE#0, AVB#0 and CPG_1a#0 (`results/detect/pertruth/runs.tsv`, the per-assembly truth chosen by the user on 2026-12-11)?
+Example: the run AHL#0 chrI 209,578-210,068 (490 bp, 26 S. paradoxus markers) is never called, because in every 100 bp window untangle finds DBVPG6765#0 at identity 0.99 to 1.00 and the best S. paradoxus at 0.80 to 0.86, and its markers come from DBVPG6765#0 chrVIII, a subtelomeric paralog mapped onto chrI.
+Scores: runs found (a kept S. paradoxus call overlaps the run), bp recall (S. paradoxus call bp inside runs over 2,138,269 run bp), false bp (call bp of any donor outside every run, interior or within 30 kb of a contig end).
+All numbers below come from the runs after the coordinate fix (`42-rescore.sh`). The numbers of the first version are in commit 91b1fff.
 
 Scripts:
-- `17-opt-grid.py --runs runs.tsv --minlens 0,250,500,1000,2000,3000`: the grid also scores the runs (columns runs_*). The highest bp recall configuration gives the same numbers in the grid and in `33-runscore.py` (317 of 468, 0.8973, 478,440 and 324,294 bp).
+- `17-opt-grid.py --runs runs.tsv --minlens 0,250,500,1000,2000,3000`: the grid also scores the runs (columns runs_*). The baseline configuration gives the same numbers in the grid and in `33-runscore.py` (314 of 457, 0.9030, 470,299 and 317,236 bp).
 - `33-runscore.py`: per haplotype runs found, bp recall, false bp, for one set of kept segments or the union of several.
 - `34-run-missed.py`: the cause of each missed run from the BEDPE windows over it and the all-pairs PAF (not_aligned, no_rows, no_sp, short, masked, margin) with the flags shorter_than_window and end30kb.
-- `35-runs-grid.sh`, `36-runs-summary.py`: the run-scored grid on the four Alpechin queries (13,440 configurations per untangle set) and its summary (`results/runs/summary/`). `CLADES=clades_nosc.tsv` puts S288C, DBVPG6765 and CPI_1c in the Alpechin clade, so that clade mode excludes every S. cerevisiae target (`results/runs/summary_nosc/`).
-- `37-variant-untangle.sh`: untangle -w 250 and -w 100 on the `--fastga-haplotype-seeds` (hs) and `--no-filter` alignments.
-- `38-union.sh`: kept segments of chosen configurations and the score of their union (`results/runs/union/`).
+- `35-runs-grid.sh`, `36-runs-summary.py`: the run-scored grid on the four Alpechin queries (13,440 configurations per untangle set) and its summary. `RUNS=FILE` scores against another truth.
+- `37-variant-untangle.sh`: untangle -w 500, 250 and 100 on an alignment variant of `25-detect-align.sh`.
+- `38-union.sh`: kept segments of chosen configurations and the score of their union.
+- `41-variant-runs.sh VARIANT`: one alignment variant end to end (alignment, untangle at -w 1k, 500, 250, 100, grids on both truths).
+- `42-rescore.sh`: rebuilds both truths and rescores every untangle set, the union 2 kept segments, the causes and the identities (`results/detect/pertruth/`, `results/detect/pertruth_strict/`, `results/runs/rsummary_pertruth*`).
 
-Causes of the 151 runs missed by the highest bp recall configuration (w1k_id80 clade identity k5 none 0.2 10 kb 1 kb, 317 of 468 found, `results/runs/causes.best_bp_w1k.tsv`):
-- masked, 86: a S. cerevisiae target is rank 1 in every window over the run, DBVPG6765#0 in 55, S288C#0 in 16, CPI_1c#0 in 15 (in clade mode the other Alpechin strains are excluded, and k5 has no fifth S. cerevisiae target, so the reference is 0). 70 of the 86 runs are shorter than the 1 kb window. Example: AHL#0 chrI 209,578-210,068 above.
-- no_sp, 57: windows exist but no S. paradoxus target, 56 of 57 within 30 kb of a contig end. The default FastGA PAF has no record between these runs and any S. paradoxus haplotype (0 of 57), the `--no-filter` PAF has one for 12 of 57, the `--fastga-haplotype-seeds` PAF for 53 of 57.
-- not_aligned, 8: no record of the haplotype contig over the run in the PAF, all 8 within 30 kb of a contig end, also absent in the hs PAF.
-- short and margin, 0: no run is missed because of the minimum length or the margin.
-- 113 of the 151 runs are shorter than 1 kb (median 445 bp), and 51 of the 151 come from markers of another DBVPG6765#0 chromosome (paralogous subtelomeric mapping, for example chrVIII markers on chrI).
-
-Attempt log (runs found of 468 and bp recall over the four haplotypes, false bp interior / end; best configuration of each attempt by runs found, then bp recall):
+Attempt log on the 457 runs (best configuration of each untangle set by runs found, then bp recall, `results/runs/rsummary_pertruth.txt`):
 
 | attempt | best configuration | runs found | bp recall | false int bp | false end bp | kept or dropped |
 |---|---|---|---|---|---|---|
-| baseline, FastGA, -w 1k (id80) | clade identity k5 none 0.2 10 kb 1 kb | 317 | 0.8973 | 478,440 | 324,294 | baseline |
-| -w 1k, other untangle options (-l, -j 0.5, -s, --unidirectional, --min-result-identity 0.90 or 0.95) | as above | 296 to 320 | 0.8592 to 0.8981 | 192,527 to 1,062,251 | 274,810 to 334,517 | dropped |
-| -w auto (-m 0 to 5k, adaptive cuts) | clade identity k5 none 0.2 10 kb 0 | 160 to 227 | 0.5461 to 0.6212 | 446,542 to 931,200 | 404,766 to 460,771 | dropped |
-| -w 2k, -w 5k | | 294, 233 | 0.8697, 0.7711 | 485,468, 512,542 | 354,201, 376,072 | dropped |
-| -w 500 | clade identity k5 none 0.2 10 kb 500 | 343 | 0.9256 | 455,132 | 357,274 | kept |
-| -w 250 | clade identity k5 none 0.2 10 kb 0 | 353 | 0.9375 | 336,560 | 361,055 | kept |
-| -w 100 | clade identity k5 none 0.2 10 kb 0 | 371 | 0.9480 | 521,348 | 380,504 | kept |
-| two-pass exclusion, -w 1k | clade identity k5 none 0.2 10 kb 1 kb | 318 | 0.8974 | 480,178 | 334,517 | dropped |
-| `--no-filter`, -w 100 | clade identity k5 none 0.2 5 kb 0 | 374 | 0.9457 | 484,283 | 405,050 | dropped (3 more runs than -w 100) |
-| `--fastga-haplotype-seeds`, -w 1k / 500 / 250 | | 340 / 371 / 383 | 0.9183 / 0.9484 / 0.9607 | 550,444 / 501,047 / 451,514 | 755,799 / 843,780 / 854,741 | kept |
-| `--fastga-haplotype-seeds`, -w 100 | clade identity k5 none 0.2 5 kb 0 | 405 | 0.9709 | 621,849 | 901,285 | best single configuration |
-| every S. cerevisiae target excluded (hs, -w 100), no min-donor | clade jaccard best none 0.2 10 kb 0 | 459 | 0.9947 | 42,274,385 | 3,420,963 | dropped: calls almost every aligned bp |
-| every S. cerevisiae target excluded (hs, -w 100), min-donor identity 0.98 | clade jaccard best identity:0.98 0.05 0 0 | 391 | 0.8975 | 1,207,222 | 477,523 | dropped |
-| union of -w 1k, 500, 250, 100 (FastGA) and hs -w 1k, 500 | the 6 best | 401 | 0.9770 | 981,492 | 906,713 | dropped for union 2 |
-| union of hs -w 100, 250, 500, 1k, FastGA -w 100 and `--no-filter` -w 100 | the 6 best | 412 | 0.9790 | 1,101,036 | 975,676 | highest recall |
-| union of hs -w 100, FastGA -w 100 and the min-donor 0.98 rule without S. cerevisiae targets | | 411 | 0.9759 | 1,482,442 | 970,552 | dropped |
+| baseline, FastGA, -w 1k (id80) | clade identity k5 none 0.2 10 kb 1 kb | 314 | 0.9030 | 470,299 | 317,236 | baseline |
+| FastGA -w 1k, -w 2k | | 315, 290 | 0.9030, 0.8741 | 472,037, 477,988 | 327,459, 349,316 | dropped |
+| FastGA -w 500 | clade identity k5 none 0.2 10 kb 500 | 333 | 0.9293 | 452,890 | 348,307 | kept |
+| FastGA -w 250 | clade identity k5 none 0.2 10 kb 0 | 343 | 0.9413 | 334,157 | 352,088 | kept |
+| FastGA -w 100 | clade identity k5 none 0.2 5 kb 0 | 365 | 0.9524 | 468,627 | 348,320 | kept |
+| `--no-filter`, -w 1k / 500 / 250 / 100 | | 316 / 338 / 346 / 366 | 0.9033 / 0.9322 / 0.9430 / 0.9528 | 453,034 / 439,517 / 315,392 / 475,264 | 340,868 / 365,933 / 371,490 / 395,373 | dropped (1 more run than FastGA at -w 100) |
+| `--fastga-haplotype-seeds` (hs), -w 1k / 500 / 250 | | 338 / 360 / 373 | 0.9257 / 0.9577 / 0.9704 | 541,605 / 493,305 / 443,163 | 745,433 / 828,417 / 838,882 | kept |
+| hs, -w 100 | clade identity k5 none 0.2 5 kb 0 | 400 | 0.9812 | 612,930 | 884,954 | best single configuration |
+| hs + `--num-mappings 1:1` (hs11), -w 1k / 500 / 250 | | 326 / 339 / 349 | 0.9090 / 0.9347 / 0.9455 | 620,091 / 595,898 / 461,140 | 540,815 / 538,020 / 527,911 | see below |
+| hs11, -w 100 | clade identity k5 none 0.2 10 kb 0 | 375 | 0.9559 | 649,869 | 536,563 | see below |
+| union 2: hs -w 100, 250, 500, 1k, FastGA -w 100, `--no-filter` -w 100 | the 6 best of the first version | 406 | 0.9857 | 1,098,163 | 960,893 | highest recall |
 
-Per haplotype, best single configuration (hs -w 100, clade identity k5 none 0.2 5 kb 0): AHL 104 of 119 (bp recall 0.9783), AIE 100 of 115 (0.9697), AVB 106 of 123 (0.9546), CPG_1a 95 of 111 (0.9802), against the baseline 84, 74, 85, 74 of the same totals. Union 2: 107, 101, 107, 97.
+Not rescored after the fix, all dropped in the first version: other untangle options at -w 1k (-l, -j 0.5, -s, --unidirectional, --min-result-identity), -w auto, -w 5k, two-pass exclusion, every S. cerevisiae target excluded, union 1 and the union with the min-donor rule.
 
-The 56 runs that union 2 still misses (`results/runs/causes.union2.tsv`, causes from the hs -w 100 windows and the hs PAF):
-- masked, 45, 35 of them within 30 kb of a contig end. The most frequent rank-1 target over the run is S288C#0 in 22, DBVPG6765#0 in 18, CPI_1c#0 in 5. Example: AHL#0 chrI 209,578-210,068, 100 bp windows 209,500-209,800 with DBVPG6765#0 at identity 0.990, 1.000, 1.000 and the best S. paradoxus at 0.800, 0.820, 0.861.
-- not_aligned, 8, and no_sp, 3, all within 30 kb of a contig end.
-- 21 of the 56 runs come from markers of another DBVPG6765#0 chromosome (paralogous mapping in subtelomeres), so they are not orthologous S. paradoxus sequence.
-- The 9 interior masked runs on the same chromosome (166 to 1,921 bp, 10 to 249 markers) have a non-Alpechin S. cerevisiae target as rank 1 in every window, for example AVB#0 chrVII_chrXII 429,613-431,534 (249 markers), where S288C#0 has identity 1.000, 0.990 and 1.000 in the first three 100 bp windows and the best S. paradoxus 0.900, 0.920 and 0.930, so S288C, DBVPG6765 or CPI_1c carry the same sequence and untangle has no S. paradoxus-specific signal there.
-- impg: no untangle behaviour causes a miss. The no_sp runs come from the alignments: the default `impg align` FastGA PAF has no S. paradoxus record over 57 of the 151 baseline misses, and `--fastga-haplotype-seeds` recovers 53 of them.
+Per haplotype, best single configuration (hs -w 100): AHL 105 of 117 (bp recall 0.9850), AIE 96 of 111 (0.9807), AVB 103 of 118 (0.9784), CPG_1a 96 of 111 (0.9802), against the baseline 84, 73, 83, 74 of the same totals. Union 2: 107, 97, 104, 98.
+
+Causes of the 143 runs missed by the baseline (`results/detect/pertruth/baseline.causes.tsv`):
+- masked, 78: a S. cerevisiae target is rank 1 in every window over the run, most often DBVPG6765#0 in 46, S288C#0 in 25, CPI_1c#0 in 7 (in clade mode the other Alpechin strains are excluded, and k5 has no fifth S. cerevisiae target, so the reference is 0). 68 of the 78 runs are shorter than the 1 kb window, 34 lie within 30 kb of a contig end.
+- no_sp, 65: windows exist but no S. paradoxus target, 64 of 65 within 30 kb of a contig end. With the hs alignment and -w 100 only 1 run of the 51 union-2 misses remains no_sp.
+- not_aligned, short and margin, 0.
+- 108 of the 143 runs are shorter than 1 kb (median 444 bp), and 42 of the 143 come from markers of another DBVPG6765#0 chromosome (paralogous subtelomeric mapping).
+
+The 51 runs that union 2 still misses (`results/detect/pertruth/union2.causes.tsv`, causes from the hs -w 100 windows and the hs PAF):
+- masked, 50, 44 of them within 30 kb of a contig end. The most frequent rank-1 target over the run is S288C#0 in 29, DBVPG6765#0 in 16, CPI_1c#0 in 5.
+- no_sp, 1, within 30 kb of a contig end.
+- 24 of the 51 runs come from markers of another DBVPG6765#0 chromosome.
+- The 6 interior masked runs are 166 to 583 bp with 10 to 61 markers. Example: AHL#0 chrXIV 738,653-738,968 (315 bp, 11 markers), where S288C#0 has identity 1.000 in the first three 100 bp windows and the best S. paradoxus 0.891 to 0.921, so S288C carries the same sequence and untangle has no S. paradoxus-specific signal there.
+- All 51 lose their support under strict markers (next section).
+- impg: no untangle behaviour causes a miss.
+
+### Are the marker runs truth artefacts? Strict markers (2026-12-11)
+
+Question: are the runs that impg misses real S. paradoxus sequence, or positions where only DBVPG6765 differs (a DBVPG6765-private allele that the D'Angiolo marker definition counts as S. paradoxus)?
+Example: AHL#0 chrXIV 738,653-738,968 (11 D'Angiolo markers) has S288C#0 at identity 1.000 against the best S. paradoxus at 0.89 to 0.92, so the "S. paradoxus" bases there are shared with S288C, and no strict marker supports the run.
+
+Method (`39-strict.sh`, `31-pertruth.py ... strict`, `40-run-identity.py`, `43-strict-lost.py`, `results/detect/pertruth_strict/`):
+- Strict marker: a DBVPG6765#0 position where all 11 S. paradoxus haplotypes (CBS432, LL2011_012, LL2012_001, LL2012_016, MSH604, N44, R23, UFRJ50816, UWOPS919171, WX20, YPS138, each mapped like CBS432) have the same base, and DBVPG6765#0, S288C#0 and CPI_1c#0 (the only non-Alpechin S. cerevisiae of the panel) each have another base.
+- Runs with the same D'Angiolo rule as above.
+- Limit: with 3 non-Alpechin S. cerevisiae, a real introgression shared by S288C or CPI_1c loses its markers, and a region that one of the 11 S. paradoxus assemblies does not cover loses them too.
+
+Result:
+- 775,071 strict markers, against 1,140,295 D'Angiolo markers.
+- Runs: AHL 78 (496,526 bp in DBVPG6765#0 coordinates), AIE 72 (454,577), AVB 78 (438,139), CPG_1a 70 (426,620), 298 in total, against 457.
+- D'Angiolo-marker runs overlapped by a strict run (so with at least 10 strict S. paradoxus markers): 308 of 457. The other 149 runs (193,849 bp) lie within 30 kb of a contig end in 106 cases and come from another DBVPG6765#0 chromosome in 36.
+- Misses without strict support: 117 of the 143 baseline misses, 57 of the 57 hs -w 100 misses, 51 of the 51 union-2 misses.
+
+D'Angiolo per-strain intervals under strict markers (`strain_compare.tsv`):
+- Homozygous S. paradoxus intervals with a strict run: AHL 72 of 77, AIE 66 of 71, AVB 71 of 79, CPG 65 of 73 (D'Angiolo markers: 77, 70, 78, 72).
+- Strict runs outside their intervals: 14 runs, 23,017 bp (D'Angiolo markers: 140 runs, 161,936 bp).
+- Table 3 segment by haplotype: carrier and absent 21 (D'Angiolo markers: 4), for example A006 in AIE (0 strict S. paradoxus, 359 strict S. cerevisiae markers).
+- Why the 26 interval-haplotype pairs (11 distinct intervals) lose strict support (`strict_lost.tsv`, 2,172 D'Angiolo markers inside them): one of the other 10 S. paradoxus haplotypes has no base 1,322, the 11 S. paradoxus disagree 293, S288C#0 or CPI_1c#0 has no base 186, CPI_1c#0 has the S. paradoxus base 207, S288C#0 has it 57, strict 107. So the strict truth loses these intervals mostly because a S. paradoxus assembly does not align there, not because S. cerevisiae shares the allele.
+
+Callers against the strict runs (`results/runs/rsummary_pertruth_strict.txt`, best configuration per set; `results/detect/pertruth_strict/*.score.tsv` for the baseline and union 2):
+
+| set | runs found of 298 | bp recall | false int bp | false end bp |
+|---|---|---|---|---|
+| baseline (FastGA -w 1k id80) | 274 | 0.9693 | 565,646 | 411,435 |
+| FastGA -w 100 | 298 | 0.9976 | 552,958 | 468,614 |
+| `--no-filter` -w 100 | 298 | 0.9976 | 518,473 | 502,581 |
+| hs -w 100 | 298 | 0.9970 | 728,248 | 1,076,676 |
+| hs11 -w 100 | 298 | 0.9974 | 641,045 | 558,242 |
+| union 2 | 298 | 0.9995 | 1,217,003 | 1,154,166 |
+
+At -w 250 every set finds 294 of 298, at -w 500 286, at -w 1k 272 to 274.
+False bp grow against the strict truth because 149 runs no longer count as truth.
+
+Identity per run (`40-run-identity.py`, `identity.tsv`): the median over the 100 bp windows of the hs -w 100 untangle of the best non-Alpechin S. cerevisiae identity against the best S. paradoxus identity.
+- D'Angiolo-marker runs: closer to S. paradoxus 330, closer to S. cerevisiae 104, tie 23, of 457.
+- Strict runs: closer to S. paradoxus 293, closer to S. cerevisiae 5, of 298.
+- D'Angiolo-marker runs by identity class and strict support: S. cerevisiae closer 104 (95 without strict support), S. paradoxus closer 330 (295 with strict support), tie 23 (19 without).
+
+### One-to-one filter on the all-pairs alignment (2026-12-11)
+
+Question: does `--num-mappings 1:1` remove the false calls near contig ends of the hs alignment without losing true runs?
+Example: hs -w 100 calls 884,954 bp within 30 kb of a contig end outside every run, hs11 -w 100 calls 536,563 bp.
+
+Variants in `25-detect-align.sh`: hs11 (`--aligner fastga --fastga-haplotype-seeds --num-mappings 1:1`) and wfmash70_11 (`--aligner wfmash --map-pct-identity 70 --num-mappings 1:1`), each through `41-variant-runs.sh`.
+
+hs11 against hs:
+- Alignment: 5 min 39.66 s and 6.44 GB for hs11, 5 min 18.82 s and 6.39 GB for hs, 324,834 and 733,533 PAF records. No crash.
+- D'Angiolo-marker runs, -w 100: 375 against 400 of 457 found, false end bp 536,563 against 884,954, false interior bp 649,869 against 612,930.
+- The 36 runs that hs -w 100 finds and hs11 -w 100 misses: 0 with strict support, 35 within 30 kb of a contig end, closer to S. cerevisiae 24, tie 10, closer to S. paradoxus 2 (`38-union.sh` dump in opt/runs/hs11cmp on lambda01). hs11 finds 11 runs that hs misses.
+- Strict runs, -w 100: 298 of 298 for both, false end bp 558,242 against 1,076,676, false interior bp 641,045 against 728,248.
+- So the 1:1 filter removes 518,434 false end bp against the strict truth and loses no strict run. The runs it loses are the ones without strict support.
+
+wfmash70 (`--aligner wfmash --map-pct-identity 70`) and wfmash70_11: running on lambda01, results to come.

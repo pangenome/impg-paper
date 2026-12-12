@@ -1,0 +1,2 @@
+[2026-12-11 18:50:44 MST] masked: 44 interior, 34 within 30 kb of an end; example AHL AHL#0#chrI:209578-210068 (490 bp, 26 S. paradoxus markers): 209000-210000 r1 DBVPG6765#0 0.810/0.927 best Sp 0.689/0.812 ref 0.000; 210000-211000 r1 DBVPG6765#0 0.840/0.981 best Sp 0.077/0.821 ref 0.000
+[2026-12-11 18:50:44 MST] no_sp: 1 interior, 64 within 30 kb of an end; example AHL AHL#0#chrI:221100-221215 (115 bp, 15 S. paradoxus markers): 221000-222000 r1 DBVPG6765#0 0.913/0.951 best Sp none ref 0.000

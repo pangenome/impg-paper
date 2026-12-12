@@ -1,0 +1,34 @@
+[2026-12-11 18:40:18 MST] parameters: mapq >= 5, run >= 10 S. paradoxus markers, joined across < 10 S. cerevisiae markers, split where consecutive markers are > 5000 bp apart in the haplotype, end zone 30000 bp
+[2026-12-11 18:40:18 MST] DBVPG6765#0: 16 contigs, 11813188 bp
+[2026-12-11 18:40:18 MST] marker mode strict
+[2026-12-11 18:40:23 MST] CBS432: 952 primary records with mapq >= 5 used, 6 primary below
+[2026-12-11 18:40:27 MST] LL2011_012: 1042 primary records with mapq >= 5 used, 4 primary below
+[2026-12-11 18:40:31 MST] LL2012_001: 956 primary records with mapq >= 5 used, 8 primary below
+[2026-12-11 18:40:36 MST] LL2012_016: 1026 primary records with mapq >= 5 used, 8 primary below
+[2026-12-11 18:40:40 MST] MSH604: 1047 primary records with mapq >= 5 used, 1 primary below
+[2026-12-11 18:40:44 MST] N44: 938 primary records with mapq >= 5 used, 8 primary below
+[2026-12-11 18:40:48 MST] R23: 1058 primary records with mapq >= 5 used, 11 primary below
+[2026-12-11 18:40:52 MST] UFRJ50816: 1028 primary records with mapq >= 5 used, 10 primary below
+[2026-12-11 18:40:56 MST] UWOPS919171: 1002 primary records with mapq >= 5 used, 22 primary below
+[2026-12-11 18:40:59 MST] WX20: 1029 primary records with mapq >= 5 used, 7 primary below
+[2026-12-11 18:41:03 MST] YPS138: 1050 primary records with mapq >= 5 used, 4 primary below
+[2026-12-11 18:41:07 MST] S288C: 70 primary records with mapq >= 5 used, 3 primary below
+[2026-12-11 18:41:10 MST] CPI_1c: 105 primary records with mapq >= 5 used, 1 primary below
+[2026-12-11 18:41:15 MST] markers: 775071 on 775071 bp of DBVPG6765#0 aligned to CBS432#0
+[2026-12-11 18:41:18 MST] AHL: 112 primary records with mapq >= 5 used, 4 primary below
+[2026-12-11 18:41:18 MST] AHL: marker states {'P': 31534, 'C': 742142, 'O': 653, 'N': 742}
+[2026-12-11 18:41:19 MST] AHL: 78 S. paradoxus runs, 496526 bp in DBVPG6765#0 coordinates
+[2026-12-11 18:41:22 MST] AIE: 117 primary records with mapq >= 5 used, 2 primary below
+[2026-12-11 18:41:23 MST] AIE: marker states {'C': 743330, 'O': 665, 'P': 29879, 'N': 1197}
+[2026-12-11 18:41:23 MST] AIE: 72 S. paradoxus runs, 454577 bp in DBVPG6765#0 coordinates
+[2026-12-11 18:41:26 MST] AVB: 118 primary records with mapq >= 5 used, 2 primary below
+[2026-12-11 18:41:27 MST] AVB: marker states {'C': 743155, 'O': 687, 'N': 1770, 'P': 29459}
+[2026-12-11 18:41:27 MST] AVB: 78 S. paradoxus runs, 438139 bp in DBVPG6765#0 coordinates
+[2026-12-11 18:41:31 MST] CPG_1a: 105 primary records with mapq >= 5 used, 1 primary below
+[2026-12-11 18:41:31 MST] CPG_1a: marker states {'C': 746979, 'O': 657, 'P': 26920, 'N': 515}
+[2026-12-11 18:41:32 MST] CPG_1a: 70 S. paradoxus runs, 426620 bp in DBVPG6765#0 coordinates
+[2026-12-11 18:41:34 MST] segment x haplotype: carrier, absent 21, example A006 AIE (9224 bp, carriers ABM;AHL;AHM;AID;AIE;AQA;AQD;ATQ;AVB;BRK;CDT;CGD;CGE;YAE;YBR): 0 S. paradoxus, 359 S. cerevisiae markers, present 0 bp
+[2026-12-11 18:41:34 MST] segment x haplotype: carrier, present 235, example A001 AHL (15964 bp, carriers AHL;AQA;AQD;ATQ;BRK;YBR): 155 S. paradoxus, 893 S. cerevisiae markers, present 2597 bp
+[2026-12-11 18:41:34 MST] segment x haplotype: non-carrier, absent 198, example A001 AIE (15964 bp, carriers AHL;AQA;AQD;ATQ;BRK;YBR): 0 S. paradoxus, 1046 S. cerevisiae markers, present 0 bp
+[2026-12-11 18:41:34 MST] segment x haplotype: non-carrier, present 2, example A020 AIE (10692 bp, carriers ABM;AHL;AHM;AID;AQA;AQD;ATQ;AVB;BRK;CDT;CGD;CGE;CPG;YAE;YBR;): 229 S. paradoxus, 133 S. cerevisiae markers, present 3551 bp
+[2026-12-11 18:41:34 MST] wrote runs.tsv, segments.tsv, score.tsv

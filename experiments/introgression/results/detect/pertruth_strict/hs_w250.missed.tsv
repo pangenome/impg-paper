@@ -1,0 +1,5 @@
+haplotype	hap_contig	hap_start	hap_end	length	sp_markers	dbvpg_contig	dbvpg_start	dbvpg_end	segments
+AIE	AIE#0#chrXIV	36670	37157	487	17	DBVPG6765#0#chrX	720497	720984	-
+AVB	AVB#0#chrXIV	9804	10291	487	17	DBVPG6765#0#chrX	720497	720984	-
+CPG_1a	CPG_1a#0#chrX	147888	148044	156	15	DBVPG6765#0#chrX	148032	148188	A075
+CPG_1a	CPG_1a#0#chrXIV	10106	10593	487	17	DBVPG6765#0#chrX	720497	720984	-

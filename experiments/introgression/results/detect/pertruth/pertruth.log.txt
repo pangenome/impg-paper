@@ -1,21 +1,22 @@
-[2026-12-11 16:36:33 MST] parameters: mapq >= 5, run >= 10 S. paradoxus markers, joined across < 10 S. cerevisiae markers, split where consecutive markers are > 5000 bp apart in the haplotype, end zone 30000 bp
-[2026-12-11 16:36:34 MST] DBVPG6765#0: 16 contigs, 11813188 bp
-[2026-12-11 16:36:38 MST] CBS432: 952 primary records with mapq >= 5 used, 6 primary below
-[2026-12-11 16:36:41 MST] markers: 1140295 on 10331415 bp of DBVPG6765#0 aligned to CBS432#0
-[2026-12-11 16:36:44 MST] AHL: 112 primary records with mapq >= 5 used, 4 primary below
-[2026-12-11 16:36:45 MST] AHL: marker states {'P': 53288, 'C': 1080921, 'O': 1278, 'N': 4808}
-[2026-12-11 16:36:47 MST] AHL: 119 S. paradoxus runs, 581212 bp in DBVPG6765#0 coordinates
-[2026-12-11 16:36:51 MST] AIE: 117 primary records with mapq >= 5 used, 2 primary below
-[2026-12-11 16:36:52 MST] AIE: marker states {'P': 50235, 'C': 1084508, 'O': 1260, 'N': 4292}
-[2026-12-11 16:36:53 MST] AIE: 115 S. paradoxus runs, 531660 bp in DBVPG6765#0 coordinates
-[2026-12-11 16:36:58 MST] AVB: 118 primary records with mapq >= 5 used, 2 primary below
-[2026-12-11 16:36:59 MST] AVB: marker states {'P': 48571, 'C': 1084260, 'O': 1345, 'N': 6119}
-[2026-12-11 16:37:00 MST] AVB: 123 S. paradoxus runs, 505827 bp in DBVPG6765#0 coordinates
-[2026-12-11 16:37:04 MST] CPG_1a: 105 primary records with mapq >= 5 used, 1 primary below
-[2026-12-11 16:37:05 MST] CPG_1a: marker states {'P': 45124, 'C': 1090820, 'O': 1244, 'N': 3107}
-[2026-12-11 16:37:06 MST] CPG_1a: 111 S. paradoxus runs, 514739 bp in DBVPG6765#0 coordinates
-[2026-12-11 16:37:09 MST] segment x haplotype: carrier, absent 4, example A050 AVB (580 bp, carriers ABM;AHM;AVB;CPG): 8 S. paradoxus, 24 S. cerevisiae markers, present 0 bp
-[2026-12-11 16:37:09 MST] segment x haplotype: carrier, present 252, example A001 AHL (15964 bp, carriers AHL;AQA;AQD;ATQ;BRK;YBR): 425 S. paradoxus, 1328 S. cerevisiae markers, present 4058 bp
-[2026-12-11 16:37:09 MST] segment x haplotype: non-carrier, absent 198, example A001 AIE (15964 bp, carriers AHL;AQA;AQD;ATQ;BRK;YBR): 9 S. paradoxus, 1743 S. cerevisiae markers, present 0 bp
-[2026-12-11 16:37:09 MST] segment x haplotype: non-carrier, present 2, example A020 AIE (10692 bp, carriers ABM;AHL;AHM;AID;AQA;AQD;ATQ;AVB;BRK;CDT;CGD;CGE;CPG;YAE;YBR;): 300 S. paradoxus, 228 S. cerevisiae markers, present 6204 bp
-[2026-12-11 16:37:09 MST] wrote runs.tsv, segments.tsv, score.tsv
+[2026-12-11 18:39:15 MST] parameters: mapq >= 5, run >= 10 S. paradoxus markers, joined across < 10 S. cerevisiae markers, split where consecutive markers are > 5000 bp apart in the haplotype, end zone 30000 bp
+[2026-12-11 18:39:15 MST] DBVPG6765#0: 16 contigs, 11813188 bp
+[2026-12-11 18:39:15 MST] marker mode dangiolo
+[2026-12-11 18:39:19 MST] CBS432: 952 primary records with mapq >= 5 used, 6 primary below
+[2026-12-11 18:39:22 MST] markers: 1140295 on 10331415 bp of DBVPG6765#0 aligned to CBS432#0
+[2026-12-11 18:39:25 MST] AHL: 112 primary records with mapq >= 5 used, 4 primary below
+[2026-12-11 18:39:26 MST] AHL: marker states {'P': 53288, 'C': 1080921, 'O': 1278, 'N': 4808}
+[2026-12-11 18:39:27 MST] AHL: 117 S. paradoxus runs, 580108 bp in DBVPG6765#0 coordinates
+[2026-12-11 18:39:30 MST] AIE: 117 primary records with mapq >= 5 used, 2 primary below
+[2026-12-11 18:39:30 MST] AIE: marker states {'P': 50235, 'C': 1084508, 'O': 1260, 'N': 4292}
+[2026-12-11 18:39:32 MST] AIE: 111 S. paradoxus runs, 529429 bp in DBVPG6765#0 coordinates
+[2026-12-11 18:39:34 MST] AVB: 118 primary records with mapq >= 5 used, 2 primary below
+[2026-12-11 18:39:35 MST] AVB: marker states {'P': 48571, 'C': 1084260, 'O': 1345, 'N': 6119}
+[2026-12-11 18:39:36 MST] AVB: 118 S. paradoxus runs, 507973 bp in DBVPG6765#0 coordinates
+[2026-12-11 18:39:39 MST] CPG_1a: 105 primary records with mapq >= 5 used, 1 primary below
+[2026-12-11 18:39:39 MST] CPG_1a: marker states {'P': 45124, 'C': 1090820, 'O': 1244, 'N': 3107}
+[2026-12-11 18:39:40 MST] CPG_1a: 111 S. paradoxus runs, 513347 bp in DBVPG6765#0 coordinates
+[2026-12-11 18:39:43 MST] segment x haplotype: carrier, absent 4, example A050 AVB (580 bp, carriers ABM;AHM;AVB;CPG): 8 S. paradoxus, 24 S. cerevisiae markers, present 0 bp
+[2026-12-11 18:39:43 MST] segment x haplotype: carrier, present 252, example A001 AHL (15964 bp, carriers AHL;AQA;AQD;ATQ;BRK;YBR): 425 S. paradoxus, 1328 S. cerevisiae markers, present 4058 bp
+[2026-12-11 18:39:43 MST] segment x haplotype: non-carrier, absent 198, example A001 AIE (15964 bp, carriers AHL;AQA;AQD;ATQ;BRK;YBR): 9 S. paradoxus, 1743 S. cerevisiae markers, present 0 bp
+[2026-12-11 18:39:43 MST] segment x haplotype: non-carrier, present 2, example A020 AIE (10692 bp, carriers ABM;AHL;AHM;AID;AQA;AQD;ATQ;AVB;BRK;CDT;CGD;CGE;CPG;YAE;YBR;): 300 S. paradoxus, 228 S. cerevisiae markers, present 6204 bp
+[2026-12-11 18:39:43 MST] wrote runs.tsv, segments.tsv, score.tsv

@@ -1,0 +1,1 @@
+[2026-12-11 18:59:34 MST] masked: 21 interior, 3 within 30 kb of an end; example AHL AHL#0#chrX:99695-100155 (460 bp, 34 S. paradoxus markers): 99000-100000 r1 CPI_1c#0 0.908/0.950 best Sp 0.807/0.889 ref 0.000; 100000-101000 r1 DBVPG6765#0 0.967/0.983 best Sp 0.860/0.921 ref 0.000

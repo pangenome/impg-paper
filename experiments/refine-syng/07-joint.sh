@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Refine edge search: impg main $MERGED (seq: left edge alone, then right edge alone, then left again)
-# vs main + feat/refine-joint-flanks (joint: every (left, right) pair of the step grid), on the 20 regions of out/regions.bed.
+# vs main $JOINTC (#415, joint: every (left, right) pair of the step grid), on the 20 regions of out/regions.bed.
 # For each build: refine on SYNG, paf.cer and paf.all (-d 10k, --pansn-mode haplotype), 3 repeats each:
 # the repeats must give byte-identical outputs (the joint search skips pairs in parallel), the time is the median of 3.
 # Then compare.py joins seq and joint per input.

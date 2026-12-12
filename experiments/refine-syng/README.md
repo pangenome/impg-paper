@@ -22,7 +22,8 @@ Inputs: the SYNG index of the 7 S. cerevisiae haplotypes of yeast12 (`syng/yeast
 | `04-edges.sh` | refine without extension on each whole region, its first 2 kb and its last 2 kb, on SYNG and `paf.cer`, to find which edge a haplotype misses |
 | `05-test.sh` | the branch's new test, the refine and syng_transitive unit tests, clippy (`05-test.sh merge` for the merge-rule branch, `05-test.sh joint` for the joint-search branch, with its toy PAF on both builds) |
 | `06-merge.sh` | refine merge rule: impg main 58263f5 (`main`) vs main plus `fix/refine-merge-homolog-axis` (`merge`), on the 20 regions, SYNG (with `-d 10k` and with `--no-merge`), `paf.cer` and `paf.all` |
-| `07-joint.sh` | refine edge search: impg main e05ef8f (`seq`) vs main plus `feat/refine-joint-flanks` (`joint`), on the 20 regions, SYNG, `paf.cer` and `paf.all`, 3 repeats each plus one debug run for the pair counts |
+| `07-joint.sh` | refine edge search: impg main 06b0462 (`seq`, #414) vs main 6ac82b0 (`joint`, #415; first run: e05ef8f vs the branch cada6d7), on the 20 regions, SYNG, `paf.cer` and `paf.all`, 3 repeats each plus one debug run for the pair counts |
+| `rebuild-rerun.sh` | rebuilds `seq` and `joint` at the commits of `config.sh` and re-runs `07-joint.sh` |
 | `launch.sh` | runs a script in the background on lambda01, with its exit code in `logs/<name>.done` |
 
 ## Results (2026-12-11, impg main e2283cd1 and fix 7618b815)
@@ -94,7 +95,7 @@ Without extension, PAF MAL1.core support goes from 2 (ABA#0, AIS#1) to 0, and MA
 
 On SYNG, ABA#0 still spans the refined MAL1.core window with one range of 36,639 bp: `impg query -d 10k` returns ABA#0#chrVII:1072415-1109054 as one chain, `--no-merge` as two pieces 19,908 bp apart, because the SYNG chain gap grows with `-d` and the region length up to `--syng-max-chain-gap` 30000; refine's merge rule does not take part.
 
-## Joint edge search (2026-12-11, impg main e05ef8f and joint cada6d7; rebased on main 06b0462 as 3f23026, merged as 6ac82b0 in pangenome/impg#415)
+## Joint edge search (2026-12-11, impg main 06b0462 and 6ac82b0, pangenome/impg#415)
 
 Problem: refine searched one edge at a time (left edge alone, then right edge with the best left fixed, then left again with the best right fixed), keeping a step only if it gained support, so it missed windows that need both edges moved.
 Example: MAL1 (S288C#0#chrVII:1065456-1083832) on SYNG stayed at support 0 with no extension, while main before #412 counted 2 on the window extended 1 kb left and 3 kb right, and #412 counts 1 (AIC#0) on that window.
@@ -103,22 +104,23 @@ The fix (impg branch `feat/refine-joint-flanks`, `src/commands/refine.rs`) evalu
 Once a pair reaches the maximum possible support, pairs with a larger total extension are skipped, since they cannot win; the outputs of 3 repeats were byte-identical for every run.
 Each pair is still one query of its own window, not a slice of one query on the widest window: on SYNG the query of a window depends on its length (chain gap and minimum anchor count scale with it, point 2 above) and an edge counts only when the realignment reaches it, and on the PAF the homolog coordinates of a record are clipped to the window and used by the merge rule of #412, so a slice of the widest query would not give the support of the window queried alone.
 
-Refine on the 20 regions (`tables/joint.compare.syng.tsv`, `tables/joint.compare.paf.cer.tsv`, `tables/joint.compare.paf.all.tsv`): `paf.cer` and `paf.all` give byte-identical tables and support BEDs with seq and joint; SYNG changes in 2 regions, the other 18 are identical:
+Refine on the 20 regions (`tables/joint.compare.syng.tsv`, `tables/joint.compare.paf.cer.tsv`, `tables/joint.compare.paf.all.tsv`): `paf.cer` and `paf.all` give byte-identical tables and support BEDs with seq and joint; SYNG changes in 2 regions, the other 18 are identical.
+The first run (main e05ef8f vs the branch cada6d7, before #414 was merged; `out/joint-e05ef8f` on lambda01, `tables/joint.runs.e05ef8f.tsv`) gave byte-identical refine tables and support BEDs for all 6 runs, so #414 changes no refine output on these regions.
 
 | region | input region (S288C#0) | SYNG seq window (left, right), support | SYNG joint window (left, right), support | why |
 |---|---|---|---|---|
 | MAL1 | chrVII:1065456-1083832 | 1065456-1083832 (-0, +0), 0 → 0 | 1064456-1085832 (-1000, +2000), 0 → 1 (AIC#0#chrVII:1045682-1065509) | needs both edges moved; 1 kb left and 2 kb right is the smallest total with support 1 |
 | PGK1 | chrIII:137913-149493 | 132913-149493 (-5000, +0), 5 → 6 | 137913-150493 (-0, +1000), 5 → 6 | the left pass reached the maximum 6 at 5 kb and the search stopped there; 1 kb on the right alone also gives 6 |
 
-Time for the 20 regions on lambda01, median of 3 repeats on cores 0-31 with `-t 32`, load average 297 to 329 on 256 cores during the runs (`tables/joint.runs.tsv`):
+Time for the 20 regions on lambda01, median of 3 repeats on cores 0-31 with `-t 32`, load average 228 to 290 on 256 cores during the runs (`tables/joint.runs.tsv`; the first run, at load 297 to 329, gave SYNG 7.58 s and 17.29 s wall, 37.93 s and 167.07 s user):
 
 | input | seq wall s | joint wall s | seq user s | joint user s |
 |---|---|---|---|---|
-| SYNG | 7.58 | 17.29 | 37.93 | 167.07 |
-| paf.cer | 0.07 | 0.07 | 0.06 | 0.09 |
-| paf.all | 0.06 | 0.10 | 0.11 | 0.32 |
+| SYNG | 4.69 | 11.19 | 33.38 | 178.49 |
+| paf.cer | 0.02 | 0.02 | 0.05 | 0.09 |
+| paf.all | 0.02 | 0.03 | 0.12 | 0.31 |
 
-The joint search evaluated 564 of 828 (left, right) pairs on SYNG (12 regions searched, 8 already at the maximum before refine), 547 of 666 on `paf.cer` (8 regions) and 1746 of 1746 on `paf.all` (20 regions; no region starts at the maximum support) (`tables/joint.*.pairs.txt`).
+The joint search evaluated 603 of 828 (left, right) pairs on SYNG (564 in the first run: which pairs start before another pair reaches the maximum depends on thread timing, so the count varies between runs while the outputs do not) (12 regions searched, 8 already at the maximum before refine), 547 of 666 on `paf.cer` (8 regions) and 1746 of 1746 on `paf.all` (20 regions; no region starts at the maximum support) (`tables/joint.*.pairs.txt`).
 The pair count grows with the square of the steps per side: n steps per side give n² pairs instead of at most about 3n, e.g. 11 steps (a 20 kb region at 1 kb steps) give 120 pairs.
 Tests (`05-test.sh joint`): the new `test_refine_joint_flanks` (three PAF records with gaps inside both edges of T:3000-7000; e05ef8f gives T:3000-7000 support 0, joint T:2000-8000 support 1), the refine and syng_transitive unit tests, the SYNG refine and query tests, `test_refine_approximate` pass; clippy reports no warning in the changed files.
 

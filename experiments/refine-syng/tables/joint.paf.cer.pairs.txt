@@ -1,8 +1,8 @@
-paf.cer	Evaluated 168 of 168 flank pairs for region S288C#0#chrXII:464291-486338
+paf.cer	Evaluated 35 of 35 flank pairs for region S288C#0#chrVII:1070456-1078832
 paf.cer	Evaluated 24 of 143 flank pairs for region S288C#0#chrVIII:213042-233213
-paf.cer	Evaluated 48 of 48 flank pairs for region S288C#0#chrIII:91467-102883
-paf.cer	Evaluated 98 of 98 flank pairs for region S288C#0#chrVII:1065456-1083832
 paf.cer	Evaluated 48 of 48 flank pairs for region S288C#0#chrVI:49092-61032
 paf.cer	Evaluated 63 of 63 flank pairs for region S288C#0#chrXII:469291-481338
+paf.cer	Evaluated 48 of 48 flank pairs for region S288C#0#chrIII:91467-102883
+paf.cer	Evaluated 98 of 98 flank pairs for region S288C#0#chrVII:1065456-1083832
 paf.cer	Evaluated 63 of 63 flank pairs for region S288C#0#chrVII:877544-890293
-paf.cer	Evaluated 35 of 35 flank pairs for region S288C#0#chrVII:1070456-1078832
+paf.cer	Evaluated 168 of 168 flank pairs for region S288C#0#chrXII:464291-486338

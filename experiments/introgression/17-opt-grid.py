@@ -14,7 +14,7 @@ Scores (bp of kept segment spans, start to end, as 11-ctl-recall.py):
   split into end (within 30 kb of a contig end) and interior.
   AIS: recall = S. kudriavzevii bp inside ais_expected.tsv / expected bp; false = every other kept bp.
   End calls: kept bp overlapping the three regions of endcalls.tsv; other = kept bp elsewhere on those queries."""
-import argparse, collections, itertools, statistics, sys, time
+import argparse, collections, csv, itertools, statistics, sys, time
 import numpy as np
 
 END = 30000
@@ -166,8 +166,17 @@ def main():
     ap.add_argument("--dump", default=None)
     ap.add_argument("--queries", default=None, help="comma-separated query haplotypes (default: by panel)")
     ap.add_argument("--mask", default=None, help="BED: score only windows lying inside these intervals (targeted alignments)")
+    ap.add_argument("--runs", default=None, help="31-pertruth.py runs.tsv: also score the Alpechin queries against these marker runs")
+    ap.add_argument("--minlens", default=None, help="comma-separated minimum segment lengths (default: %s)" % GRID["minlen"])
     o = ap.parse_args()
     log("start: %s" % vars(o))
+    if o.minlens:
+        GRID["minlen"] = [int(x) for x in o.minlens.split(",")]
+    runs = collections.defaultdict(list)  # query -> (hap contig, start, end)
+    if o.runs:
+        for r in csv.DictReader(open(o.runs), delimiter="\t"):
+            runs[r["haplotype"] + "#0"].append((r["hap_contig"], int(r["hap_start"]), int(r["hap_end"])))
+        log("runs %s: %s" % (o.runs, ", ".join("%s %d" % (q, len(v)) for q, v in sorted(runs.items()))))
     species = {}
     for l in open(o.species):
         h, s = l.rstrip("\n").split("\t")
@@ -236,6 +245,15 @@ def main():
         Q[q]["pc"], Q[q]["pa"], Q[q]["pb"] = pc, np.array([t[1] for t in truth[q]], dtype=np.int64), np.array([t[2] for t in truth[q]], dtype=np.int64)
         if (pc < 0).any():
             log("%s: %d truth intervals on contigs without windows" % (q, int((pc < 0).sum())))
+        if q in runs:
+            rv = {c: [(a, b) for cc, a, b in runs[q] if cc == c] for c in cs}
+            rz = {c: [(max(a, za), min(b, zb)) for a, b in merge(rv[c]) for za, zb in merge(zone[c]) if min(b, zb) > max(a, za)] for c in cs}
+            rc = np.array([cs.index(c) if c in cs else -1 for c, a, b in runs[q]], dtype=np.int64)
+            Q[q].update(cov_r=[Cov(rv[c]) for c in cs], cov_rz=[Cov(rz[c]) for c in cs], rc=rc,
+                        ra=np.array([x[1] for x in runs[q]], dtype=np.int64), rb=np.array([x[2] for x in runs[q]], dtype=np.int64),
+                        rbp=sum(b - a for v in rv.values() for a, b in merge(v)) + sum(b - a for c, a, b in runs[q] if c not in cs))
+            if (rc < 0).any():
+                log("%s: %d runs on contigs without windows" % (q, int((rc < 0).sum())))
 
     def score_query(q, cid, s, e, d):
         """Per-query scores of kept segments (contig index, start, end, donor code)."""
@@ -264,6 +282,21 @@ def main():
                 k = z["pc"] == c
                 ov[k] = cv(z["pb"][k]) - cv(z["pa"][k])
             r["ov"], r["pl"] = ov, z["pb"] - z["pa"]
+        if q in runs:
+            sp = d == dcode["Sp"]
+            inr, inrz, zz, rec = 0, 0, 0, 0
+            found = np.zeros(len(z["rc"]), dtype=bool)
+            for c in np.unique(cid):
+                m = cid == c
+                inr += int((z["cov_r"][c](e[m]) - z["cov_r"][c](s[m])).sum())
+                inrz += int((z["cov_rz"][c](e[m]) - z["cov_rz"][c](s[m])).sum())
+                zz += int((z["cov_z"][c](e[m]) - z["cov_z"][c](s[m])).sum())
+                ms = m & sp
+                rec += int((z["cov_r"][c](e[ms]) - z["cov_r"][c](s[ms])).sum())
+                cv = Cov(list(zip(s[ms].tolist(), e[ms].tolist())), disjoint=True)
+                k = z["rc"] == c
+                found[k] = (cv(z["rb"][k]) - cv(z["ra"][k])) > 0
+            r.update(run_found=int(found.sum()), run_rec=rec, run_out_end=zz - inrz, run_out_int=tot - inr - (zz - inrz))
         return r
 
     def set_scores(prefix, R, qs):
@@ -322,6 +355,15 @@ def main():
                             row.update(set_scores("tune_", R, TUNE))
                             row.update(set_scores("hold_", R, HOLD))
                             row.update(set_scores("all4_", R, TUNE + HOLD))
+                            if runs:
+                                A = TUNE + HOLD
+                                row["runs_found"] = sum(R[q]["run_found"] for q in A)
+                                row["runs_n"] = sum(len(Q[q]["rc"]) for q in A)
+                                row["runs_bp_recall"] = round(sum(R[q]["run_rec"] for q in A) / sum(Q[q]["rbp"] for q in A), 4)
+                                row["runs_false_int_bp"] = sum(R[q]["run_out_int"] for q in A)
+                                row["runs_false_end_bp"] = sum(R[q]["run_out_end"] for q in A)
+                                for q in A:
+                                    row["runs_found_" + q.split("#")[0]] = R[q]["run_found"]
                             if "S288C#0" in R:
                                 row["ctl_ref_kept_bp"] = sum(R[q]["kept"] for q in ("S288C#0", "DBVPG6765#0"))
                                 row["ctl_CPI_kept_bp"] = R["CPI_1c#0"]["kept"]

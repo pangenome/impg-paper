@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Normalize the impg (povu) and PGGB (vg deconstruct) chrV VCFs of yeast12nd at three levels and compare them by type.
+# Usage: 01-normalize.sh   (on octopus02; inputs copied from lambda01 to $D/in by 00-fetch.sh)
+# split: bcftools norm -m -any, as yeast235/06-graph.sh did (the 2026-12-12 vcf_compare.tsv).
+# trim: + -f REF: trims shared bases and left-aligns indels.
+# strict: vcfwave (WFA realignment of every ALT to REF, complex alleles split into SNVs and indels), then bcftools norm
+#   -f REF -m -any; PGGB keeps only top-level records (LV=0), whose alleles hold the whole haplotype, as PGGB itself
+#   does before vcfwave; impg (povu) writes only innermost sites, all kept.
+# (vcfwave on all PGGB levels is not run: parent records repeat their children and vcfwave wrote 400 MB before we stopped it.)
+set -euxo pipefail
+export TZ=MST7   # MST (UTC-7), the time zone of the laptop; octopus lacks the tzdata zone files
+D=${D:-/scratch/guarracino/tmp/impg-paper/indels}; X=$(dirname "$(readlink -f "$0")")
+export PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:$PATH
+T=${T:-24}
+log() { echo "[$(date '+%F %T %Z')] $*" >&2; }
+N=$D/norm; mkdir -p "$N"; cd "$N"
+log "start 01-normalize: D=$D, bcftools $(bcftools --version | head -1), vcfwave $(command -v vcfwave)"
+samtools faidx "$D/in/chrV.fa.gz" 'S288C#0#chrV' > ref.fa; samtools faidx ref.fa
+cp "$D/in/impg.vcf" impg.raw.vcf; cp "$D"/in/*.final.S288C.vcf pggb.raw.vcf
+bcftools view -i 'INFO/LV=0' pggb.raw.vcf -Ov -o pggb.lv0.raw.vcf
+for v in impg pggb pggb.lv0; do
+  log "$v: $(grep -vc '^#' $v.raw.vcf) records"
+  # every REF must match the reference: -c w lists each mismatch (and duplicate or REF-equal ALTs) as a warning
+  bcftools norm -c w -f ref.fa $v.raw.vcf -Ov -o /dev/null 2> $v.refcheck.log
+  log "$v REF check: $(awk '/REF_MISMATCH|mismatch/ {n++} END {print n + 0}' $v.refcheck.log) REF mismatches; other warnings: $(awk '!/REF_MISMATCH|mismatch|^Lines/' $v.refcheck.log | cut -c1-60 | sort | uniq -c | head -20)"
+  grep -q 'REF_MISMATCH\|mismatch' $v.refcheck.log && { log "$v: REF mismatches, see $N/$v.refcheck.log"; exit 1; }
+  bcftools norm -m -any $v.raw.vcf -Ov -o $v.split.vcf 2> $v.split.log
+  bcftools norm -c w -f ref.fa -m -any $v.raw.vcf -Ou 2> $v.trim.log | bcftools sort -Ov -o $v.trim.vcf
+  ls=(split trim)
+  if [ $v != pggb ]; then
+    vcfwave -t $T --quiet $v.raw.vcf > $v.wave.vcf 2> $v.wave.log
+    bcftools norm -c w -f ref.fa -m -any $v.wave.vcf -Ou 2> $v.strict.log | bcftools sort -Ov -o $v.strict.vcf
+    ls+=(strict)
+  fi
+  for l in "${ls[@]}"; do log "$v $l: $(grep -vc '^#' $v.$l.vcf) records; $(tail -1 $v.$l.log 2>/dev/null)"; done
+done
+for l in split trim strict; do
+  p=pggb; [ $l = strict ] && p=pggb.lv0
+  log "compare $l: impg.$l vs $p.$l"
+  python3 -I "$X/compare.py" impg.$l.vcf $p.$l.vcf cmp.$l
+done
+python3 -I "$X/../yeast235/vcf_compare.py" impg.split.vcf pggb.split.vcf > cmp.split.vcf_compare.tsv
+log "end 01-normalize"

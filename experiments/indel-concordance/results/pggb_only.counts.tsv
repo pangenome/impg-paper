@@ -1,0 +1,11 @@
+class	size_1	size_2-5	size_6-20	size_21-50	size_>50	total
+representation (vcfeval equivalent)	210	201	51	10	194	666
+representation (same indel shifted)	48	13	4	0	1	66
+real: other tool aligns here, misses it	93	82	51	8	20	254
+real: other tool writes a long allele here	1	0	1	0	2	4
+real: other tool does not align here	0	2	0	0	0	2
+not in minimap2: gap pair in this tool	108	58	36	8	399	609
+not in minimap2: other	39	36	25	8	237	345
+no minimap2 alignment: other tool aligns here	125	104	38	3	246	516
+no minimap2 alignment: other tool does not align here	26	19	6	0	75	126
+total	650	515	212	37	1174	2588

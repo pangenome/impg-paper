@@ -1,0 +1,11 @@
+ABA#0	alignments 7	single_bp 561429	multi_bp 2858	variants 3334	kept 3052	{'snv': 2783, 'ins': 128, 'del': 141}
+AIC#0	alignments 5	single_bp 554594	multi_bp 1211	variants 2403	kept 2247	{'snv': 2036, 'ins': 95, 'del': 116}
+AIS#1	alignments 5	single_bp 516466	multi_bp 6625	variants 2319	kept 2092	{'snv': 1915, 'del': 106, 'ins': 71}
+AIS#2	alignments 7	single_bp 553941	multi_bp 6630	variants 2898	kept 2675	{'ins': 114, 'snv': 2426, 'del': 135}
+CBS432#0	alignments 54	single_bp 492404	multi_bp 0	variants 54158	kept 54158	{'snv': 51843, 'del': 1116, 'ins': 1199}
+CIH#1	alignments 11	single_bp 550694	multi_bp 7605	variants 4282	kept 3501	{'snv': 3175, 'del': 169, 'ins': 157}
+CIH#2	alignments 18	single_bp 518371	multi_bp 7095	variants 3901	kept 3172	{'snv': 2929, 'del': 123, 'ins': 120}
+CR85#0	alignments 99	single_bp 219502	multi_bp 2971	variants 35046	kept 34247	{'snv': 33401, 'ins': 409, 'del': 437}
+IFO1802#0	alignments 95	single_bp 217452	multi_bp 1970	variants 34259	kept 33734	{'del': 435, 'snv': 32889, 'ins': 410}
+YPS138#0	alignments 60	single_bp 475252	multi_bp 381	variants 55501	kept 55442	{'snv': 53072, 'ins': 1199, 'del': 1171}
+ZP591#0	alignments 101	single_bp 226300	multi_bp 3690	variants 36452	kept 35468	{'snv': 34573, 'ins': 437, 'del': 458}

@@ -1,0 +1,84 @@
+# indel-concordance
+
+Why do impg and PGGB disagree on indels on yeast12nd chrV?
+On 2026-12-12 `vcf_compare.tsv` (lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12nd/graph/chrV/) shared 546 indels between 10,313 impg indel records and 3,436 PGGB indel records, while SNVs shared 45,505 of 59,214 and 63,445.
+We test whether the gap comes from how the variants are written, from the impg graph, or from `impg gfa2vcf` (povu).
+
+## Inputs
+
+impg graph and VCF: impg 14b4840 `impg graph` (FastGA, transitive closure, impg smoothing, gfaffix), then `impg gfa2vcf -r S288C#0#chrV` (povu bf2630b, native Rust writer `povu-rs/src/native_gfa.rs`).
+PGGB graph and VCF: PGGB 0.7.2 `-n 12 -p 75`, `vg deconstruct -P S288C -H # -e -a` (all nesting levels, LV and PS tags, no vcfbub and no vcfwave).
+Both VCFs are on the path S288C#0#chrV (583,092 bp), and both have every REF equal to the reference (`bcftools norm -c w`).
+`yeast235/06-graph.sh` made `vcf_compare.tsv` with `bcftools norm -m -any` only (no `-f`, so no trimming and no left-alignment) and `yeast235/vcf_compare.py`, whose "indel" is any record with a 1-bp REF or ALT.
+
+## Scripts (run on octopus02, scratch /scratch/guarracino/tmp/impg-paper/indels/)
+
+`00-fetch.sh` copies the inputs from lambda01.
+`01-normalize.sh` writes three levels: split (as 06-graph.sh), trim (`bcftools norm -f ref -m -any`, trims and left-aligns), strict (`vcfwave`, then `bcftools norm -f ref -m -any`, PGGB top-level records LV=0 only).
+`compare.py` compares sites by (POS, REF, ALT) and types a record as indel only in the anchored form (shared first base, one side 1 bp).
+`02-truth.sh` aligns every haplotype's chrV contigs to S288C chrV with minimap2 `-x asm20` (used by neither graph pipeline) and writes SNVs and indels with `cs2vcf.py`, inside the reference intervals covered by exactly one alignment.
+`03-hapeval.sh` splits each VCF into 11 haploid VCFs (`hapvcf.py`), computes where each graph aligns each haplotype to S288C (`gfacov.py`), and runs `rtg vcfeval --squash-ploidy` per haplotype: pi (PGGB baseline, impg calls), ti and tp (minimap2 baseline, impg or PGGB calls, inside the intervals all three cover), tif and tpf (inside the intervals the tool and minimap2 cover).
+`04-classify.sh` classifies every indel found by one tool only (`classify.py`), prints random examples (`examples.py`, seed 20261212), checks that every impg allele spells its AT walk (`atcheck.py`) and counts the povu behaviours below (`overlaps.py`, `bugimpact.py`).
+`05-povu-repro.sh` reproduces two povu behaviours on 3-path graphs.
+
+## Results
+
+Site-level comparison, impg records, PGGB records, shared (results/cmp.*.tsv):
+
+| level | SNV impg | SNV PGGB | SNV shared | indel impg | indel PGGB | indel shared |
+|---|---|---|---|---|---|---|
+| 06-graph.sh (vcf_compare.py typing) | 59,214 | 63,445 | 45,505 | 10,313 | 3,436 | 546 |
+| split, anchored-indel typing | 59,214 | 63,445 | 45,505 | 7,388 | 3,436 | 546 |
+| trim (left-aligned, trimmed) | 59,744 | 71,982 | 51,837 | 14,967 | 4,448 | 2,376 |
+| strict (vcfwave, PGGB LV=0) | 61,954 | 54,764 | 42,349 | 15,493 | 3,809 | 1,221 |
+
+2,925 of the 10,313 impg "indels" of vcf_compare.py are unanchored complex records such as T>CA, which povu writes when a bubble's REF and ALT walks both hold nodes.
+Trimming and left-alignment raise shared indels from 546 to 2,376, but impg still has 14,967 indel records against 4,448.
+
+Haplotype-aware comparison summed over 11 haplotypes (results/eval.summary.tsv):
+
+| comparison | type | call TP | FP | precision | baseline TP | FN | recall |
+|---|---|---|---|---|---|---|---|
+| impg vs PGGB | SNV | 112,243 | 35,526 | 0.7596 | 112,016 | 34,635 | 0.7638 |
+| impg vs PGGB | indel | 13,539 | 16,983 | 0.4436 | 4,006 | 3,200 | 0.5559 |
+| impg vs minimap2 | SNV | 123,296 | 7,973 | 0.9393 | 158,061 | 52,976 | 0.7490 |
+| PGGB vs minimap2 | SNV | 124,999 | 105 | 0.9992 | 180,433 | 30,604 | 0.8550 |
+| impg vs minimap2 | indel | 18,245 | 4,647 | 0.7970 | 5,451 | 2,679 | 0.6705 |
+| PGGB vs minimap2 | indel | 5,185 | 264 | 0.9516 | 6,193 | 1,937 | 0.7617 |
+
+impg writes 18,245 indel records that vcfeval matches to 5,451 minimap2 indels, 3.3 records per indel, while PGGB writes 5,185 for 6,193.
+The impg graph aligns more of every haplotype to S288C (results/impg.cov.tsv, results/pggb.cov.tsv), for example CR85 435,890 bp in impg and 375,235 bp in PGGB, CBS432 547,127 bp and 502,182 bp.
+
+Classes of the 14,272 impg-only and 2,588 PGGB-only indels (strict level, results/impg_only.counts.tsv, results/pggb_only.counts.tsv):
+
+| class | impg-only | PGGB-only |
+|---|---|---|
+| representation: vcfeval finds the same haplotype sequence in the other VCF | 4,729 | 666 |
+| representation: the other tool has the same indel within 10 bp | 59 | 66 |
+| real (minimap2 has it): the other tool aligns the haplotype here and misses it | 63 | 254 |
+| real: the other tool writes this region as one allele longer than 50 bp | 1,032 | 4 |
+| real: the other graph does not align the haplotype here | 105 | 2 |
+| not in minimap2, with an opposite indel within 10 bp in the same tool (gap pair) | 3,380 | 609 |
+| not in minimap2, other | 759 | 345 |
+| no unique minimap2 alignment here, other graph aligns the haplotype | 1,829 | 516 |
+| no unique minimap2 alignment here, other graph does not align the haplotype | 2,253 | 126 |
+| no haplotype VCF carries it (CIH phase conflicts, vcfwave genotypes) | 63 | 0 |
+
+2,579 of the 3,380 impg gap pairs give the same haplotype sequence as minimap2 (vcfeval TP in tif): the impg graph aligns a cluster of mismatches as an insertion plus a deletion, mostly in S. paradoxus (CBS432 and YPS138).
+
+## Two povu behaviours (povu bf2630b, povu-rs/src/native_gfa.rs)
+
+Only innermost sites are written: `flubble_calls` loops over `leaf_site_keys` (lines 528 and 547), and a haplotype that goes around a site through a larger bubble gets '.' (line 571).
+In results/povu-repro.txt (nested.gfa) haplotype B deletes CGT around haplotype A's SNV, and povu writes only the SNV record with B as '.', so B's deletion is lost.
+`leaf_site_keys` (lines 1107 to 1116) treats a site as a leaf when no other site lies strictly inside it, so two sites that share a boundary node are both leaves.
+In results/povu-repro.txt (shared.gfa) haplotype A inserts T after node 1 and haplotype B deletes C, povu writes sites >1>2 and >1>3, and A carries its 1-bp insertion in both records.
+In the chrV VCF 16,737 of 205,996 haplotype ALT records of impg overlap another ALT record of the same haplotype (results/impg.raw.overlaps.tsv), and 0 of 151,479 in PGGB LV=0.
+These overlaps touch 1,073 of 14,272 impg-only indels, and the missing genotypes touch 79 of 2,588 PGGB-only indels (results/bugimpact.txt).
+povu also writes one GT phase per path in GFA order (CIH has 11 phases, AIS lists AIS#2 first), and 2 records have an ALT equal to REF (two walks with one sequence).
+Every impg allele spells its AT walk (results/atcheck.txt), so povu writes the sequences of the graph correctly.
+
+## Limits
+
+minimap2 asm20 aligns only 217,452 to 226,300 bp of the S. kudriavzevii and CR85 haplotypes, so 4,082 impg-only indels have no independent check.
+"Aligns the haplotype here" uses shared nodes with gaps up to 1 kb merged, so it overstates coverage in fragmented regions.
+vcfeval skips alleles longer than 1,000 bp (117 to 134 PGGB records per divergent haplotype).

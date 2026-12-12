@@ -1,0 +1,12 @@
+in/impg.vcf: 79510 records, alleles equal to their walk 166945, proper suffix 1779, different 0
+in/chrV.fa.gz.d43b9fa.11fba48.719d4a5.smooth.final.S288C.vcf: 75321 records, alleles equal to their walk 0, proper suffix 34214, different 132116
+  POS 7 allele CAC AT >6>7>8>9 spells CACACCA
+  POS 7 allele CC AT >6>8>9 spells CACCCA
+  POS 11 allele ACCA AT >9>10>11>12 spells CACCACAC
+  POS 11 allele ACC AT >9>10>12 spells CACCCAC
+  POS 11 allele A AT >9>12 spells CACAC
+  POS 18 allele C AT >12>14>15 spells CACCCACA
+  POS 22 allele AC AT >15>16>18 spells CACACCACA
+  POS 27 allele AC AT >18>19>21 spells CACACCCACA
+  POS 27 allele ACACCCA AT >18>19>20>21 spells CACACACCCACCACA
+  POS 33 allele A AT >21>24 spells CCACACCACACC

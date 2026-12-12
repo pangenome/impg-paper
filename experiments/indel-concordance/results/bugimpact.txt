@@ -1,0 +1,21 @@
+double (impg-only): 1073 of 14272 indels
+  no minimap2 alignment: other tool aligns here	115 of 1829
+  representation (same indel shifted)	4 of 59
+  not in minimap2: other	80 of 759
+  no minimap2 alignment: other tool does not align here	105 of 2253
+  representation (vcfeval equivalent)	354 of 4729
+  not in minimap2: gap pair in this tool	294 of 3380
+  real: other tool does not align here	15 of 105
+  real: other tool writes a long allele here	98 of 1032
+  real: other tool aligns here, misses it	8 of 63
+  not in any haplotype	0 of 63
+missing (PGGB-only): 79 of 2588 indels
+  no minimap2 alignment: other tool does not align here	4 of 126
+  not in minimap2: other	4 of 345
+  no minimap2 alignment: other tool aligns here	27 of 516
+  representation (same indel shifted)	1 of 66
+  not in minimap2: gap pair in this tool	18 of 609
+  real: other tool aligns here, misses it	10 of 254
+  representation (vcfeval equivalent)	15 of 666
+  real: other tool writes a long allele here	0 of 4
+  real: other tool does not align here	0 of 2

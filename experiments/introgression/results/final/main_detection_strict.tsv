@@ -1,0 +1,11 @@
+truth	caller	haplotype	runs	runs_found	run_bp	bp_recall	false_interior_bp	false_end30kb_bp
+strict	hs11_w100	AHL	78	78	486358	0.9969	174735	143029
+strict	hs11_w100	AIE	72	72	450751	0.9983	170598	114935
+strict	hs11_w100	AVB	78	78	442174	0.9967	108643	173958
+strict	hs11_w100	CPG_1a	70	70	417102	0.9977	187069	126320
+strict	hs11_w100	all4	298	298	1796385	0.9974	641045	558242
+strict	baseline_fastga_w1k	AHL	78	74	486358	0.9645	204002	127890
+strict	baseline_fastga_w1k	AIE	72	66	450751	0.9740	117641	77973
+strict	baseline_fastga_w1k	AVB	78	72	442174	0.9708	126966	112471
+strict	baseline_fastga_w1k	CPG_1a	70	62	417102	0.9681	117037	93101
+strict	baseline_fastga_w1k	all4	298	274	1796385	0.9693	565646	411435

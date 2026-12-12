@@ -1,0 +1,5 @@
+haplotype	strict_runs	strict_run_bp_dbvpg	dangiolo_runs	dangiolo_run_bp_dbvpg	dangiolo_runs_with_strict_run	dangiolo_hom_sp_intervals	intervals_with_strict_run	intervals_with_dangiolo_run	strict_runs_outside_intervals	dangiolo_runs_outside_intervals
+AHL	78	496526	117	580108	81	77	72	77	4	36
+AIE	72	454577	111	529429	75	71	66	70	4	35
+AVB	78	438139	118	507973	81	79	71	78	3	33
+CPG_1a	70	426620	111	513347	71	73	65	72	3	36

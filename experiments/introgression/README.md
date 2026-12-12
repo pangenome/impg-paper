@@ -403,3 +403,17 @@ hs11 against hs:
 - So the 1:1 filter removes 518,434 false end bp against the strict truth and loses no strict run. The runs it loses are the ones without strict support.
 
 wfmash70 (`--aligner wfmash --map-pct-identity 70`) and wfmash70_11: running on lambda01, results to come.
+
+### Paper choices (user, 2026-12-11)
+
+- Truth: the main text uses the strict-marker runs (298 runs, `results/detect/pertruth_strict/runs.tsv`). The supplement gives the D'Angiolo-marker runs (457 runs, `results/detect/pertruth/runs.tsv`) and the 26 D'Angiolo interval-haplotype pairs without a strict run, with the reason for each.
+- Detection: hs11 -w 100, that is `impg align --aligner fastga --fastga-haplotype-seeds --num-mappings 1:1`, untangle -w 100, call rule clade identity k5 identity:0.9 0.2 5 kb 0 (the best configuration of hs11 -w 100 against the strict runs).
+- The `impg align` default is moving to haplotype seeds with -f2 plus 1:1 (impg PR in progress). Once it merges, we re-run detection with the new default and compare it with hs11 -w 100. wfmash70 and wfmash70_11 also get compared with hs11 -w 100 when they finish.
+
+Final tables (`44-final-tables.py results`, `results/final/`):
+- `main_detection_strict.tsv`: hs11 -w 100 and the baseline (FastGA -w 1k id80) per haplotype against the strict runs. hs11 -w 100 finds 298 of 298 runs (AHL 78 of 78, AIE 72 of 72, AVB 78 of 78, CPG_1a 70 of 70), bp recall 0.9974, false bp 641,045 interior and 558,242 within 30 kb of a contig end. The baseline finds 274 of 298, bp recall 0.9693, false bp 565,646 and 411,435.
+- `supp_detection_dangiolo.tsv`: the same two callers against the D'Angiolo-marker runs. hs11 -w 100 with the call rule above finds 371 of 457, bp recall 0.9544, false bp 526,260 and 422,782. The baseline finds 314 of 457.
+- `supp_truths.tsv`: the two truths per haplotype: runs, run bp, D'Angiolo-marker runs with a strict run, D'Angiolo homozygous S. paradoxus intervals with a run, runs outside the intervals.
+- `supp_lost_intervals.tsv`: the 26 interval-haplotype pairs (11 distinct intervals), the Table 3 segments they overlap, the D'Angiolo markers inside split by the first strict condition that fails, and the main reason: an S. paradoxus haplotype has no aligned base 15, fewer than 10 strict S. paradoxus markers in the haplotype 5, the 11 S. paradoxus haplotypes disagree 4, CPI_1c has the S. paradoxus base 2.
+- `supp_all_sets.tsv`: every alignment variant and window, best configuration per untangle set, against both truths.
+- The kept segments and per-run misses of the chosen configuration: `results/runs/final/`.

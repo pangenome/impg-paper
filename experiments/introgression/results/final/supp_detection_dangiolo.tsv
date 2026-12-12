@@ -1,0 +1,11 @@
+truth	caller	haplotype	runs	runs_found	run_bp	bp_recall	false_interior_bp	false_end30kb_bp
+dangiolo	hs11_w100	AHL	117	95	580912	0.9496	138345	112647
+dangiolo	hs11_w100	AIE	111	88	528913	0.9578	137016	90788
+dangiolo	hs11_w100	AVB	118	99	518026	0.9584	97148	129651
+dangiolo	hs11_w100	CPG_1a	111	89	510418	0.9523	153751	89696
+dangiolo	hs11_w100	all4	457	371	2138269	0.9544	526260	422782
+dangiolo	baseline_fastga_w1k	AHL	117	84	580912	0.8936	174244	107627
+dangiolo	baseline_fastga_w1k	AIE	111	73	528913	0.9197	91951	56261
+dangiolo	baseline_fastga_w1k	AVB	118	83	518026	0.9072	117033	81707
+dangiolo	baseline_fastga_w1k	CPG_1a	111	74	510418	0.8918	87071	71641
+dangiolo	baseline_fastga_w1k	all4	457	314	2138269	0.9030	470299	317236

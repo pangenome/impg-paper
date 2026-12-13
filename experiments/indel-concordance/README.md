@@ -126,3 +126,36 @@ Removing INFO is not a fix: without INFO the 135,728 record takes 5.71 GB and vc
 Risk for `yeast235/06-graph.sh` part b: it compares chrV only, impg graph vs PGGB on the chrV contigs of every haplotype of the subset, through `strict-compare.sh`.
 On `yeast12` this is the setting measured here (largest record 43 GB).
 On `scrap135-outgroups` (176 haplotypes) a top-level record can hold up to 175 ALT alleles instead of at most 10, and both the output records per input record and the INFO size grow with the ALT count, so the peak can be far above 43 GB. We have not measured it: the chrV VCF of that set does not exist on octopus02, and lambda01 RAM is not checked here.
+
+## vcflib b6f022c against b118a9b (2026-12-13, `11-build-vcflib.sh`, `12-vcfwave-run.sh`, results/vcflib-versions/)
+
+Every strict run before 2026-12-13 used the guix vcfwave of vcflib b118a9b (2026-03-20). vcflib b6f022c (2026-11-24) adds fb0c96d (`-t` decomposes records in parallel) and ba9e12e (AT indexed by allele, written as REF and ALT traversal).
+`01-normalize.sh` and `strict-compare.sh` now run `$VCFWAVE`, default `/scratch/guarracino/tmp/impg-paper/indels/bin/vcflib-b6f022c/build/vcfwave` (built by `11-build-vcflib.sh` with the same htslib 1.21, tabixpp 1.1.2 and WFA2-lib 2.3.6 as the guix build), and log its path and md5. The same binary sits at that path on octopus02, octopus05, octopus06 and lambda01.
+Input: the yeast12nd chrV impg LV=0 VCF (povu 330ac3b = b9ac5d6 tree, 29,374 records), `-p 0,19,39,3,39,3`.
+
+| run | vcflib | threads | wall s | peak GB | records | output GB |
+|---|---|---|---|---|---|---|
+| full chrV | b118a9b | 1 | 6,175 | 43.1 | 193,833 | 8.8 |
+| full chrV | b118a9b | 24 | 6,214 | 43.1 | 193,833 | 8.8 |
+| full chrV | b6f022c | 1 | 7,384 | 89.7 | 193,833 | 19.5 |
+| full chrV | b6f022c | 24 | 7,243 | 106.0 | 193,833 | 19.5 |
+| record at 402,035 (103 kb) | b118a9b | 1 | 5,108 | 43.1 | 34,159 | 6.5 |
+| record at 402,035 (103 kb) | b118a9b | 24 | 5,010 | 43.1 | 34,159 | 6.5 |
+| record at 402,035 (103 kb) | b6f022c | 1 | 6,105 | 89.7 | 34,159 | 15.1 |
+| record at 402,035 (103 kb) | b6f022c | 24 | 6,407 | 89.5 | 34,159 | 15.1 |
+
+Peak GB is the GNU time peak in kB divided by 10^6, output GB is bytes divided by 10^9.
+b6f022c at 24 threads writes the same bytes as at 1 thread (md5 c7d3798b1dab), but the full run takes 7,243 s against 7,384 s, because the 103 kb record alone takes 6,105 to 6,407 s and one record runs on one thread.
+Without ID and INFO, b118a9b and b6f022c write the same records with the same genotypes (0 differing lines of 193,833 after sorting); only the order inside a position, the `_N` ID suffixes and AT differ. AT now holds two traversals instead of one, so the output grows from 8.8 to 19.5 GB and the peak from 43.1 to 89.7 GB.
+After `bcftools norm -c w -f -m -any` and sorting, the strict VCFs are identical (impg 195,213 records, PGGB 166,724, same md5 of POS, REF, ALT and genotypes), and the strict scores are identical to four decimals (results/vcflib-versions/strict.b6f022c.eval.tsv): ti SNV 0.9950 / 0.9789, ti indel 0.9508 / 0.9483, tp SNV 0.9985 / 0.9898, tp indel 0.9766 / 0.9738, pi SNV 0.9840 / 0.9763, pi indel 0.8656 / 0.9261.
+
+## Step 06 on the 176-haplotype set (2026-12-13, `13-y176-chrV.sh`, `14-record-mem.sh`, results/y176/records.tsv)
+
+Input: chrV contigs of `scrap135-outgroups.fa` (sha256 2dd851a6ae7b), 260 contigs of 170 haplotypes, 96,616,436 bp; impg 77172f9 (main b271cb8 with povu b9ac5d6, plus seqwish cce5ba4 of impg#438) on lambda01, 64 threads.
+With impg 14b4840 (seqwish before cce5ba4) on octopus02 the graph stopped logging for 21 min in smoothing pass 2 and we stopped it.
+With 77172f9 the two-pass graph (the step 06 setting, `--target-poa-length 700,1100`) took 3,981 s and 35.6 GB; pass 2 spent 45 min on one thread before its first log line (unchop and sort, src/smooth.rs:314), so it is slow, not stuck. `impg gfa2vcf` took 91 s and 14.4 GB and wrote 135,788 records.
+At LV=0 that VCF holds 2 records: one 5-bp record and one site from position 16 to 583,086 that spans the whole chrV, with 9 ALT alleles, the longest 595,775 bp, and 23.5 MB of INFO. A one-pass graph (`--target-poa-length 700`, 996 s) gives 4 LV=0 records, the largest also chromosome-wide (111 ALT alleles, longest 640,648 bp, 226 MB of INFO).
+vcfwave b6f022c with `-t 1`, memory cap 400 to 500 GB, did not finish either chromosome-wide record in 60 min (2.5 and 2.9 GB peak when stopped). On yeast12 the 103 kb record also stays below 1 GB for most of its run and reaches its peak only when it writes its records.
+The other LV=0 records finish in under 1 s. The three LV=1 records with the longest alleles of the one-pass VCF: 94,707 bp with 21 ALTs 0.1 s; 50,775 bp with 102 ALTs 46 s and 0.4 GB; 36,934 bp with 89 ALTs not finished in 45 min (20.9 GB when stopped).
+Projection, not measured: the whole-chrV record would be decomposed into about as many records as the whole yeast12 chrV (193,833), each carrying two traversals of about 2.35 MB (23.5 MB of AT over 10 alleles), about 0.9 TB of output, and the peak has been 5.4 to 7.3 times the output of the largest record, so several TB, above the 1,007 GB of lambda01; the time is at least the 103 kb record's 6,105 s times the length ratio, about 10 h.
+So the LV=0 strict comparison cannot run on the 176-haplotype chrV as it is: the outermost site there is the whole chromosome. We have not looked at which paths make it chromosome-wide.

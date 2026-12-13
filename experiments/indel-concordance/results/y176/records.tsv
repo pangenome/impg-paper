@@ -1,0 +1,9 @@
+graph	level	pos	alts	longest_allele_bp	status	wall_s	peak_rss_kb	records_out	bytes_out	host
+two-pass (step 06)	LV=0	16	9	595775	timeout	3600.04	2510872	0	2439	octopus02
+one-pass 700	LV=0	14	1	5	done	0.02	8192	1	3068	lambda01
+one-pass 700	LV=0	582771	13	18	done	0.01	10240	13	10820	lambda01
+one-pass 700	LV=0	582776	11	657	done	0.22	44048	202	920706	lambda01
+one-pass 700	LV=0	16	111	640648	timeout	3600.29	2862084	0	2533	lambda01
+one-pass 700	LV=1	449556	21	94707	done	0.09	51812	131	837038	octopus01
+one-pass 700	LV=1	186368	102	50775	done	45.52	409792	4480	57605887	octopus01
+one-pass 700	LV=1	226	89	36934	timeout	2700.53	20898768	0	2449	octopus01

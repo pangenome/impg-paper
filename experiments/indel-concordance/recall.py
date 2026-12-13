@@ -12,6 +12,8 @@ NEW_HAPDIR/impg/<haplotype>.vcf: the strict haploid calls that were scored. Clas
   LV=0 missing, nested ALT: the same without such a crossing record;
   LV=0 missing: missing in every covering LV=0 record, no deeper ALT;
   LV=0 REF: the haplotype has the REF allele in a covering LV=0 record;
+  LV=0 ALT, long, in a long scored call: its LV=0 allele is longer than LONG bp and a scored call of the haplotype
+    longer than LONG bp (vcfwave left a long deletion or insertion) covers the position;
   LV=0 ALT, long: its LV=0 ALT or REF allele is longer than LONG bp (the variant must come from vcfwave of that allele);
   LV=0 ALT, short: otherwise."""
 import sys, gzip, collections, bisect
@@ -38,7 +40,7 @@ for l in open(raw):
     recs.append((int(f[1]), int(f[1]) + len(f[3]) - 1, lv, len(f[3]), hal))
 recs.sort(); starts = [r[0] for r in recs]; maxlen = max(r[1] - r[0] for r in recs) + 1
 CL = ['in the scored calls', 'no LV=0 record', '2+ LV=0 ALT records', 'LV=0 missing, nested ALT, crossing', 'LV=0 missing, nested ALT', 'LV=0 missing',
-      'LV=0 REF', 'LV=0 ALT, long', 'LV=0 ALT, short']
+      'LV=0 REF', 'LV=0 ALT, long, in a long scored call', 'LV=0 ALT, long', 'LV=0 ALT, short']
 cnt = collections.Counter(); tot = collections.Counter()
 import os
 for d in sorted(os.listdir(new)):
@@ -46,6 +48,7 @@ for d in sorted(os.listdir(new)):
     h = d[3:]
     lost = vcfkeys(f'{old}/{d}/tp-baseline.vcf.gz') & vcfkeys(f'{new}/{d}/fn.vcf.gz')
     scored = vcfkeys(f'{hapdir}/impg/{h}.vcf') if os.path.exists(f'{hapdir}/impg/{h}.vcf') else set()
+    longcalls = [(p, p + len(r) - 1) for p, r, a in scored if max(len(r), len(a)) > LONG]
     for pos, r, a in lost:
         t = 'snv' if len(r) == len(a) == 1 else 'indel' if len(r) != len(a) else 'other'
         i = bisect.bisect_right(starts, pos)
@@ -62,7 +65,8 @@ for d in sorted(os.listdir(new)):
                 c = 3 if cross else 4
             else: c = 5
         elif not alt0: c = 6
-        else: c = 7 if max(alt0[0][3], alt0[0][4][h]) > LONG else 8
+        elif max(alt0[0][3], alt0[0][4][h]) > LONG: c = 7 if any(b <= pos <= e for b, e in longcalls) else 8
+        else: c = 9
         cnt[(t, CL[c])] += 1; tot[t] += 1
 print('type\tclass\tlost_truth_variants\tfraction')
 for t in ('snv', 'indel', 'other'):

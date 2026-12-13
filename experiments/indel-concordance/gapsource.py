@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Where do impg's gap pairs come from: the FastGA alignments or the smoothing? Usage:
-gapsource.py CLS_IMPG.tsv HAPDIR SEQWISH_HAPDIR SEQWISH_COVDIR PAF REF_PATH SEQWISH_STRICT.vcf PHASES
+gapsource.py CLS_IMPG.tsv HAPDIR SEQWISH_HAPDIR SEQWISH_COVDIR PAF REF_PATH SEQWISH_STRICT.vcf PHASES [SITES.tsv]
+SITES.tsv (optional): one line per gap pair: POS, REF, ALT, size, haplotype, source.
 For every impg-only indel of class 'not in minimap2: gap pair in this tool' (classify.py), and every carrier haplotype
 of that class, we look for the same indel (same kind and size, within W bp):
   paf: in a FastGA alignment between REF_PATH and a contig of the haplotype (CIGAR I/D, impg align output = graph input);
@@ -86,6 +87,7 @@ SRC = ['FastGA direct alignment', 'seqwish graph through other alignments', 'smo
        'smoothing: haplotype not aligned before']
 paf_covers = lambda h, p: any(a <= p - 1 < b for a, b in pafcov.get(h, []))
 cnt = collections.Counter(); ex = collections.defaultdict(list)
+sites = open(sys.argv[9], 'w') if len(sys.argv) > 9 else None
 for l in list(open(cls_tsv))[1:]:
     f = l.rstrip('\n').split('\t')
     if f[5] != CLASS: continue
@@ -96,6 +98,7 @@ for l in list(open(cls_tsv))[1:]:
         s = 0 if paf_near(h, pos, k, n) else 1 if near(sw[h], pos, k, n) else 2 if is_called(h, pos) else (3 if paf_covers(h, pos) else 4) if inbed(swcov[h], pos) else 5
         if s < best: best, bh = s, h
     cnt[(SRC[best], size_bin(n))] += 1; ex[SRC[best]].append((pos, r, a, n, bh))
+    if len(sys.argv) > 9: print(pos, r, a, n, bh, SRC[best], sep='\t', file=sites)
 bins = ['1', '2-5', '6-20', '21-50', '>50']
 print('source\t' + '\t'.join(f'size_{b}' for b in bins) + '\ttotal')
 for s in SRC:

@@ -1,0 +1,10 @@
+[package]
+name = "tp-realign"
+version = "0.1.0"
+edition = "2021"
+
+# Same revisions as impg 14b4840 (Cargo.toml lines 58 and 61).
+[dependencies]
+tracepoints = { git = "https://github.com/GuarracinoLab/tracepoints", rev = "4cef2a524f2812f1b8c6d0fdce4e07d06dd862c6" }
+lib_wfa2 = { git = "https://github.com/AndreaGuarracino/lib_wfa2", rev = "05aff6313dac58c5fe556591f4a1b1338670121d" }
+flate2 = "1"

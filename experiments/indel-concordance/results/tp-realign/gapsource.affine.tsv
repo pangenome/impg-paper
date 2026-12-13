@@ -1,0 +1,26 @@
+source	size_1	size_2-5	size_6-20	size_21-50	size_>50	total
+FastGA direct alignment	209	28	1	0	0	238
+seqwish graph through other alignments	3	1	2	0	0	6
+smoothing: seqwish calls the haplotype here without this indel	344	176	14	6	13	553
+not in the direct FastGA alignment that covers it, no seqwish call	1730	702	31	8	31	2502
+not in FastGA (no direct alignment here), no seqwish call	36	23	0	0	0	59
+smoothing: haplotype not aligned before	13	9	0	0	0	22
+total	2335	939	48	14	44	3380
+example	FastGA direct alignment	CBS432#0	POS 216500	AG>A	1 bp
+example	FastGA direct alignment	YPS138#0	POS 245497	A>AC	1 bp
+example	FastGA direct alignment	YPS138#0	POS 221705	CCTTGGA>C	6 bp
+example	seqwish graph through other alignments	CIH#1	POS 6682	TC>T	1 bp
+example	seqwish graph through other alignments	CBS432#0	POS 86935	TC>T	1 bp
+example	seqwish graph through other alignments	CR85#0	POS 335971	GTAAA>G	4 bp
+example	smoothing: seqwish calls the haplotype here without this indel	CBS432#0	POS 34073	AG>A	1 bp
+example	smoothing: seqwish calls the haplotype here without this indel	YPS138#0	POS 131303	A>AACAGC	5 bp
+example	smoothing: seqwish calls the haplotype here without this indel	CR85#0	POS 162757	G>GCGTTTA	6 bp
+example	not in the direct FastGA alignment that covers it, no seqwish call	CBS432#0	POS 364715	GAC>G	2 bp
+example	not in the direct FastGA alignment that covers it, no seqwish call	YPS138#0	POS 424892	TC>T	1 bp
+example	not in the direct FastGA alignment that covers it, no seqwish call	CBS432#0	POS 245322	T>TG	1 bp
+example	not in FastGA (no direct alignment here), no seqwish call	CIH#2	POS 442790	AG>A	1 bp
+example	not in FastGA (no direct alignment here), no seqwish call	CIH#2	POS 443990	TA>T	1 bp
+example	not in FastGA (no direct alignment here), no seqwish call	CIH#1	POS 436299	C>CCG	2 bp
+example	smoothing: haplotype not aligned before	CBS432#0	POS 461177	TCC>T	2 bp
+example	smoothing: haplotype not aligned before	CBS432#0	POS 461161	ACG>A	2 bp
+example	smoothing: haplotype not aligned before	CBS432#0	POS 461335	T>TG	1 bp

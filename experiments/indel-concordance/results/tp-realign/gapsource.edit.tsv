@@ -1,0 +1,26 @@
+source	size_1	size_2-5	size_6-20	size_21-50	size_>50	total
+FastGA direct alignment	1052	99	1	0	0	1152
+seqwish graph through other alignments	2	2	2	0	0	6
+smoothing: seqwish calls the haplotype here without this indel	223	164	14	6	13	420
+not in the direct FastGA alignment that covers it, no seqwish call	1010	642	31	8	31	1722
+not in FastGA (no direct alignment here), no seqwish call	36	23	0	0	0	59
+smoothing: haplotype not aligned before	12	9	0	0	0	21
+total	2335	939	48	14	44	3380
+example	FastGA direct alignment	CBS432#0	POS 280968	C>CT	1 bp
+example	FastGA direct alignment	CR85#0	POS 295619	TG>T	1 bp
+example	FastGA direct alignment	CBS432#0	POS 283927	A>AC	1 bp
+example	seqwish graph through other alignments	CBS432#0	POS 86935	TC>T	1 bp
+example	seqwish graph through other alignments	YPS138#0	POS 197108	AG>A	1 bp
+example	seqwish graph through other alignments	IFO1802#0	POS 335978	C>CGCGCGCCT	8 bp
+example	smoothing: seqwish calls the haplotype here without this indel	YPS138#0	POS 392330	G>GCC	2 bp
+example	smoothing: seqwish calls the haplotype here without this indel	YPS138#0	POS 326223	C>CTG	2 bp
+example	smoothing: seqwish calls the haplotype here without this indel	CR85#0	POS 381527	C>CTCG	3 bp
+example	not in the direct FastGA alignment that covers it, no seqwish call	CIH#2	POS 431732	G>GAA	2 bp
+example	not in the direct FastGA alignment that covers it, no seqwish call	CR85#0	POS 524843	A>AT	1 bp
+example	not in the direct FastGA alignment that covers it, no seqwish call	YPS138#0	POS 26841	GA>G	1 bp
+example	not in FastGA (no direct alignment here), no seqwish call	AIS#2	POS 2415	T>TCGC	3 bp
+example	not in FastGA (no direct alignment here), no seqwish call	AIS#2	POS 15209	ATT>A	2 bp
+example	not in FastGA (no direct alignment here), no seqwish call	YPS138#0	POS 139010	C>CGCA	3 bp
+example	smoothing: haplotype not aligned before	CBS432#0	POS 461225	C>CT	1 bp
+example	smoothing: haplotype not aligned before	CBS432#0	POS 461139	TC>T	1 bp
+example	smoothing: haplotype not aligned before	CBS432#0	POS 461271	TCA>T	2 bp

@@ -1,0 +1,8 @@
+source	gap_pairs	still_in_other_graph	gone_haplotype_aligned_there
+not in FastGA (no direct alignment here), no seqwish call	59	20	39
+FastGA direct alignment	1983	1337	639
+smoothing: seqwish calls the haplotype here without this indel	282	114	164
+not in the direct FastGA alignment that covers it, no seqwish call	1036	389	646
+seqwish graph through other alignments	3	3	0
+smoothing: haplotype not aligned before	17	0	17
+total	3380	1863	1505

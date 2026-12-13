@@ -2,14 +2,16 @@
 # VCF stage only, on the graphs run.sh built: write each graph's VCF with povu REV through the same calls as impg main
 # gfa2vcf (src/lib.rs:1060-1076 at impg 205a0b6: NativeGfa::parse, to_vcf_document(refs), to_vcf_string), then the
 # strict comparison and classifier of the frozen indel-concordance copy in $R/$IC. Output: $R/CHR/SETTING/povu-REV/.
-# Usage: vcf-povu.sh REV IC CHR SETTING...   (on octopus02, needs cargo; IC = directory name of the frozen scripts)
+# VCFWAVE_OPTS (env) goes to 01-normalize.sh; TAG (env) names the output povu-REV-TAG. R (env): root, default on octopus02.
+# Usage: [R=dir] [VCFWAVE_OPTS=...] [TAG=name] [T=threads] vcf-povu.sh REV IC CHR SETTING...   (needs cargo unless the driver exists)
 set -euxo pipefail
 export TZ=MST7
 REV=$1; IC=$2; CHR=$3; shift 3
-D=/scratch/guarracino/tmp/impg-paper/indels; R=$D/poa-scores; I=$R/$CHR/in; B=$R/povu-$REV
+R=${R:-/scratch/guarracino/tmp/impg-paper/indels/poa-scores}; I=$R/$CHR/in; B=$R/povu-$REV
 export PATH=/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:$PATH
 log() { echo "[$(date '+%F %T %Z')] $*" >&2; }
-log "start vcf-povu.sh: povu $REV, scripts $R/$IC ($(cat "$R/$IC/COMMIT")), $CHR, settings $*"
+export VCFWAVE_OPTS=${VCFWAVE_OPTS:-} T=${T:-24}
+log "start vcf-povu.sh: host $(hostname), VCFWAVE_OPTS='$VCFWAVE_OPTS', TAG=${TAG:-}, threads $T, povu $REV, scripts $R/$IC ($(cat "$R/$IC/COMMIT")), $CHR, settings $*"
 if [ ! -x "$B/t/target/release/t" ]; then
   mkdir -p "$B/t/src"; cd "$B"
   [ -d povu ] || git clone -q https://github.com/pangenome/povu.git povu
@@ -28,7 +30,7 @@ RS
 fi
 log "driver $B/t/target/release/t, povu $(git -C "$B/povu" rev-parse HEAD)"
 for S in "$@"; do
-  P=$R/$CHR/${S//,/_}; O=$P/povu-$REV; rm -rf "$O"; mkdir -p "$O"; cd "$O"
+  P=$R/$CHR/${S//,/_}; O=$P/povu-$REV${TAG:+-$TAG}; rm -rf "$O"; mkdir -p "$O"; cd "$O"
   REFP=S288C#0#$CHR
   t0=$(date +%s.%N); "$B/t/target/release/t" "$P/impg.gfa" "$REFP" > impg.vcf 2> gfa2vcf.log; t1=$(date +%s.%N)
   log "$S: VCF $(grep -vc '^#' impg.vcf) records, LV=0 $(grep -v '^#' impg.vcf | grep -c 'LV=0'), $(awk -v a="$t0" -v b="$t1" 'BEGIN {printf "%.1f", b - a}') s"

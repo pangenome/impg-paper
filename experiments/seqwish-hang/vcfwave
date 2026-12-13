@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Record-parallel stand-in for vcfwave b118a9b, put first on PATH (TOOLS of 01-normalize.sh): vcfwave b118a9b uses one core
+# (chrV impg: 29,374 records in 1 h 34 min). It splits the input VCF records into $VCFWAVE_CHUNKS pieces (each with the full
+# header), runs the real vcfwave with the same options on each piece at once, and writes the header and records of the
+# pieces in input order. check-vcfwave.sh compares its output with a serial vcfwave output byte for byte.
+# Usage: vcfwave [vcfwave options] IN.vcf > OUT.vcf   (env: VCFWAVE_REAL, VCFWAVE_CHUNKS, default 24)
+set -euo pipefail
+REAL=${VCFWAVE_REAL:-/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin/vcfwave}
+K=${VCFWAVE_CHUNKS:-24}
+IN=${@: -1}; ARGS=("${@:1:$#-1}")
+log() { echo "[$(TZ=MST7 date '+%F %T MST')] vcfwave-par: $*" >&2; }
+[ -s "$IN" ] || { log "input $IN missing or empty"; exit 1; }
+TMP=$(mktemp -d "$(dirname "$IN")/.vcfwave-par.XXXXXX")
+grep '^#' "$IN" > "$TMP/h"
+grep -v '^#' "$IN" > "$TMP/r"; split -n l/$K -d -a 3 "$TMP/r" "$TMP/c."; rm "$TMP/r"
+log "start: real $REAL, options ${ARGS[*]}, input $IN ($(awk '!/^#/' "$IN" | wc -l) records), $K pieces in $TMP"
+pids=()
+for c in "$TMP"/c.???; do
+  cat "$TMP/h" "$c" > "$c.vcf"
+  "$REAL" "${ARGS[@]}" "$c.vcf" > "$c.out" 2> "$c.err" &
+  pids+=($!)
+done
+rc=0; for p in "${pids[@]}"; do wait "$p" || rc=$?; done
+cat "$TMP"/c.???.err >&2
+[ "$rc" -eq 0 ] || { log "a vcfwave piece failed (exit $rc), pieces kept in $TMP"; exit "$rc"; }
+first=1
+for c in "$TMP"/c.???; do
+  if [ $first -eq 1 ]; then cat "$c.out"; first=0; else awk '!/^#/' "$c.out"; fi
+done
+log "end: $(for c in "$TMP"/c.???; do awk '!/^#/' "$c.out" | wc -l; done | paste -sd+ | bc) output records"
+rm -rf "$TMP"

@@ -90,3 +90,23 @@ We test four vcfwave settings on chrV, each applied in the same way to impg (pov
 Rule: we choose the setting that gives PGGB the highest recall against minimap2, SNV calls plus indel calls together (base TP / (base TP + FN) over both types), and then apply that setting to impg.
 We report precision and recall against minimap2 for both tools per setting, and impg against PGGB.
 The setting is chosen on PGGB only, so the impg numbers do not influence it.
+
+## Long alleles: results (2026-12-12, 22:02 MST, octopus02, wave/ in scratch)
+
+impg is povu-test/chrV.t6.vcf (povu 330ac3b, whose tree equals the merge commit b9ac5d6), plain LV=0, 29,374 records. PGGB is LV=0. The minimap2 calls are the same in all four runs (identical records for all 11 haplotypes).
+Each cell gives precision / recall summed over 11 haplotypes (results/vcfwave-settings/*.strict.tsv). tp is PGGB vs minimap2, ti is impg vs minimap2, pi is impg vs PGGB.
+
+| vcfwave setting | PGGB recall, SNV + indel (rule) | tp SNV | tp indel | ti SNV | ti indel | pi SNV | pi indel |
+|---|---|---|---|---|---|---|---|
+| `default` | 0.8515 | 0.9992 / 0.8550 | 0.9516 / 0.7617 | 0.9929 / 0.7453 | 0.9176 / 0.7159 | 0.9389 / 0.8086 | 0.7161 / 0.7222 |
+| `-L 1000` | 0.7664 | 0.9991 / 0.7723 | 0.9453 / 0.6135 | 0.9915 / 0.6297 | 0.9116 / 0.5681 | 0.9072 / 0.7409 | 0.6795 / 0.6450 |
+| `-L 10000` | 0.8097 | 0.9991 / 0.8139 | 0.9472 / 0.7017 | 0.9920 / 0.6641 | 0.9136 / 0.6177 | 0.9345 / 0.7598 | 0.7059 / 0.6765 |
+| `-p 0,19,39,3,39,3` | 0.9892 | 0.9985 / 0.9898 | 0.9766 / 0.9738 | 0.9950 / 0.9789 | 0.9508 / 0.9483 | 0.9840 / 0.9763 | 0.8656 / 0.9261 |
+
+By the rule, the setting is `-p 0,19,39,3,39,3`: PGGB recall 0.9892, against 0.8515 for the default.
+With it, impg recall against minimap2 is 0.9789 for SNVs (0.7453 with the default) and 0.9483 for indels (0.7159).
+The minimap2 baseline holds 219,167 SNVs and indels in every run, so the gain comes from the calls: vcfwave now writes 195,213 impg records and 166,724 PGGB records, against 68,727 and 72,041.
+`-L` lowers recall because vcfwave leaves every record longer than the limit as it is, so the SNVs inside long alleles stay hidden.
+Cost of the chosen setting (four runs shared octopus02): vcfwave on impg took 98 min (30 min with the default), peak memory 43 GB, and wrote 8.8 GB (1.5 GB with the default). On PGGB it took 14 min (10 min).
+For comparison, the outermost-call-per-phase VCF of 330ac3b with the default setting (results/povu-laminar-outer/strict.tsv) gives ti SNV 0.9925 / 0.7556 and indel 0.8666 / 0.7422, so the plain LV=0 VCF with the one-piece setting reaches higher recall without masking.
+The PGGB-only run (wave/p1piece-pggbonly) gives the same tp rows as the joint run.

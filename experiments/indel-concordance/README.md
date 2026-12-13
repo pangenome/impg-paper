@@ -82,3 +82,11 @@ Every impg allele spells its AT walk (results/atcheck.txt), so povu writes the s
 minimap2 asm20 aligns only 217,452 to 226,300 bp of the S. kudriavzevii and CR85 haplotypes, so 4,082 impg-only indels have no independent check.
 "Aligns the haplotype here" uses shared nodes with gaps up to 1 kb merged, so it overstates coverage in fragmented regions.
 vcfeval skips alleles longer than 1,000 bp (117 to 134 PGGB records per divergent haplotype).
+
+## Long alleles in the strict comparison: rule fixed before running (2026-12-12, 20:08 MST)
+
+vcfwave (default WFA penalties 0,19,39,3,81,1) turns long divergent alleles into one long deletion plus one insertion, so SNVs and short indels inside them are lost to the comparison.
+We test four vcfwave settings on chrV, each applied in the same way to impg (povu b9ac5d6, plain LV=0) and PGGB (LV=0): today's default, `-L 1000`, `-L 10000`, and `-p 0,19,39,3,39,3` (the first gap piece only, without the cheap second gap extension).
+Rule: we choose the setting that gives PGGB the highest recall against minimap2, SNV calls plus indel calls together (base TP / (base TP + FN) over both types), and then apply that setting to impg.
+We report precision and recall against minimap2 for both tools per setting, and impg against PGGB.
+The setting is chosen on PGGB only, so the impg numbers do not influence it.

@@ -37,3 +37,7 @@ impg 14b4840 binary (povu bf2630b) on octopus02 at /scratch/guarracino/tmp/impg-
 ## Holdout
 
 After choosing on chrV, we run the chosen setting and today's on chrIV (1.40-1.57 Mb per haplotype, no rDNA array, unlike chrXII), with its own FastGA PAF (impg align) and its own PGGB -p 75 graph, and report both.
+
+## Status (2026-12-12 20:42 MST)
+
+results/chrV.partial.tsv holds 5 of 8 chrV settings (run.sh with -t 8, 4 runs in parallel, so times include contention; timing.sh gives sequential times). The first batch failed at 01-normalize.sh because the frozen copy lacked experiments/yeast235/vcf_compare.py; we added it from b591f33 and reran 5,4,6,2,24,1, 1,4,6,2,26,1, 2,4,6,2,26,1, 2,4,6,2,24,1 (running). chrIV holdout inputs (prep.sh chrIV: FastGA PAF 14,406 records, PGGB -p 75) are running.

@@ -1,0 +1,163 @@
+# genotype-human
+
+Question: on the COSIGT human benchmark, repeated with COSIGT's own regions, samples, assemblies, alignments, reads, recruitment and scoring, how often do impg's two genotypers (the graph path and the SYNG path) call a high-quality haplotype pair, next to COSIGT's published per-sample calls?
+User decision: 2026-12-12 (repeat the COSIGT benchmark exactly, impg as genotyper, published per-sample COSIGT results as comparator). Stage 1 = pilot: 5 HPRCy1 samples, all 326 CMRG regions, 30X, leave-zero-out.
+
+Work directory: `lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/genotype-human/` (scripts copied to `scripts/`).
+Read only: `ci-tmp/genotype-check` (Snakemake 9.23.1 environment and the COSIGT 4b345e6 containers).
+
+## Source, checked against the paper
+
+Bolognini et al., "COSIGT: population-scalable genotyping of complex loci from low-coverage sequencing data using pangenome graphs", Genome Biology 2026, doi 10.1186/s13059-026-04242-4 (PMC13551797), Methods read in full, paper repository davidebolo1993/cosigt_paper 3d84bf8 (files copied to `resources/`), pipeline davidebolo1993/cosigt master 4b345e6.
+
+| item | paper / repository | what we use |
+|---|---|---|
+| regions | 326 CMRG loci from the Locityper set, refined with the COSIGT refine module and Flagger, which "adjusted coordinates for 4 of these 326 loci" | `resources/cmrgs_refined.hprcy1.bed` (326 rows, it differs from `cmrgs.hprcy1.bed` in 3 rows: HYDIN, HLA-DRB5, HLA-DQA1) |
+| assemblies | 38 HPRCy1 samples, hifiasm assemblies of the HPRC year 2 release (r2 v1.0.1, freeze 2), HG03492 excluded, partitioned by chromosome with the consortium annotation, plus CHM13 v2.0 per chromosome, plus GRCh38 | the 76 URLs of `resources/assemblies/hprcy1.txt`, the published per-chromosome contig lists `hprcy1.bychrom/chr1-22.ids.txt` (4,808 contigs, CHM13 included), GRCh38 added by COSIGT itself |
+| Flagger mask | HPRC Flagger blocks excluded | `resources/flagger.exclude.hprcy2.bed` as COSIGT's `flagger_blacklist` |
+| reads | 1000 Genomes high-coverage CRAMs (`resources/1000G.hprcy1.txt`, 38), realigned with bwa mem -Y -K 100000000 to the GENCODE 46 GRCh38 primary assembly | the same CRAMs (md5 checked against the 1000 Genomes sequence index), realigned the same way, see "Deviations" |
+| alignments | minimap2 -x asm20 of each chromosome partition to the GRCh38 chromosome | COSIGT 4b345e6 rules (minimap2 2.31 container) |
+| recruitment | reads overlapping the region (samtools view -L) plus unmapped reads with one exact unique 31-mer of the region's alleles (meryl + kfilt filter -n 1 -m 0) | COSIGT 4b345e6 rules, outputs kept with --notemp |
+| metric | QV_pred = -10 log10(max(0.5, edit distance) / alignment length), edlib, both assignments, higher sum kept, only samples with exactly 2 haplotypes | COSIGT `compute_qv` (edlib 1.2.7 container), `07-score.py` |
+| headline | 30X leave-zero-out CMRG: 93.9% high-quality (QV > 33) COSIGT calls, Locityper 98.2% | recomputed from `cosigt_locityper_cmrgs_hprcy1_30X.tsv.gz`: 23,142 of 24,648 haplotype QVs > 33 (93.89%), Locityper 24,208 (98.21%), in 12,324 sample-region rows (38 x 326 = 12,388 minus 64 without exactly 2 haplotypes). The unit is one haplotype QV (`plot/src/fig2_main/panel_b.r` pivots QV_1 and QV_2) |
+| leave-all-out | 36 HPRCy1 samples genotyped on graphs of 65 HGSVCv3 assemblies + CHM13 + GRCh38 (CMRG), 62 HGSVCv3 samples on 38 HPRCy1 assemblies (SV) | stage 2 |
+| SV regions | 265 regions, leave-zero-out = 64 HGSVCv3 samples on HGSVCv3 graphs at 30X | stage 2 |
+
+Pilot samples, fixed before any run: the first 5 of `resources/1000G.hprcy1.txt` (HG00438, HG00621, HG00673, HG00733, HG00735).
+
+## Methods compared
+
+- `cosigt`: COSIGT's published calls for the 5 samples (`cosigt_locityper_cmrgs_hprcy1_30X.tsv.gz`), rescored by us against the truth from our own region FASTAs, to check that our inputs are COSIGT's inputs.
+- `graph`: the impg graph path, `05-graph-region.sh`. impg builds the region graph from COSIGT's own minimap2 PAF and sequences (`impg query -o gfa`, sequences restricted to the contigs of COSIGT's filtered region BEDPE plus GRCh38), COSIGT's read set (mapped + kfilt-recruited reads) goes to the graph with COSIGT's commands (bwa-mem2 mem -p -h 10000 -c 500 on the graph paths, gfainject --alt-hits 10000), then `impg project --graph-contribution-model length-normalized --weight-queries` (COSIGT's `gafpack --len-scale --weight-queries`) and `impg genotype cos --graph --ploidy 2 --graph-contribution-model length-normalized --target-path` on the graph's GRCh38 path, impg main 8590983 (2026-12-12, with #418, #420, #421, #422, #424, #425, #426).
+- `graph.cosigt`: a diagnostic, `05b-graph-cosigt.sh`. COSIGT's own genotyper (odgi paths, panplexity and coverage-outlier node mask, gafpack --len-scale --weight-queries, cosigt) on the same impg graph and the same GAFs as `graph`. `graph` versus `graph.cosigt` isolates the genotyper, `graph.cosigt` versus `cosigt` isolates the graph.
+- `syng.old` and `syng.default`: the impg SYNG path, `06-syng.sh`. One SYNG index per chromosome (built with impg aebe6c2, the aebe6c2..8590983 changes touch no index-building code) of the 77 haplotype sequences plus GRCh38, COSIGT's reads of all regions of the chromosome mapped with `impg map`, then `impg genotype-infer --target-bed --ploidy 2 --stitch none` with the old candidate rule (`--min-span-fraction 0.8 --min-anchor-ratio 0`, kept for the paper until the #406 fix merges) and with the defaults (0.3, 0.02).
+
+Scoring (`07-score.py`) uses COSIGT's `compute_qv` on every call.
+A `graph` or `graph.cosigt` call is a path of the impg graph, which `impg query` names `contig:start-end`.
+We score the COSIGT region sequence of the same contig that overlaps the call most, so that both methods are scored on the same truth set and the same sequences, and we flag calls without an overlapping COSIGT sequence as `own_sequence` and score their own interval.
+A SYNG call is a contig interval and we score it the same way.
+A missing call is reported as `NO_CALL` with its reason and scored as wrong.
+
+## Deviations from the paper
+
+- Read realignment of a subset only (`03-reads.sh`). COSIGT itself does not realign reads: its rules read the sample BAM given in `samples.tsv` and take the reads in the region (`workflow/rules/samtools.smk` lines 32-38 in 4b345e6, `samtools view -T REF -L region.bed -M -b`) and every unmapped read (lines 77-82, `samtools view -u -f 4`), the latter filtered by kfilt. The realignment of the whole CRAM to the GENCODE 46 primary assembly with `bwa mem -Y -K 100000000` is the paper's preprocessing (Methods), with no script in davidebolo1993/cosigt_paper 3d84bf8 (`resources/alignments/README.md` points to the Methods). We realign only the read pairs with at least one record in a region ±20 kb, unmapped, or on an ALT, decoy, HLA or EBV sequence of the 1000 Genomes header (sequence ids 194 and above, after the 194 primary sequences), with the same bwa command.
+  What is the same: every pair that the whole-CRAM realignment can place in a region through a change of reference. The chr1-22 sequences of the 1000 Genomes reference and of the GENCODE primary assembly have the same lengths and differ at 11,144,528 bases, 11,144,439 of them N-masked false duplications on chr5, chr14, chr19, chr21 and chr22 in the 1000 Genomes reference only, and 1 base inside a region ±20 kb (ZNF469, chr16) (`03b-ref-diff.py`, `tables/ref_diff.tsv`). Reads leave the region for the unmasked copies, and those reads are in our subset. Reads on the ALT, decoy, HLA and EBV sequences that the primary assembly lacks are in our subset.
+  What differs: a pair placed elsewhere on chr1-22 in the 1000 Genomes CRAM, with no record in a region ±20 kb, that bwa mem places in a region after realignment through an equal-score tie broken differently or through different insert-size statistics of its batch. bwa mem breaks ties between equal hits with a hash of the read's index in the input (bwa `bwamem.c` line 553 `hash_64(id+i)` with `id = n_processed + i`, line 1224, and `bwamem_pair.c` line 248) and estimates insert sizes per batch of -K bases, so the paper's own placement of such reads depends on the order in which they fed the reads to bwa, which the Methods do not give.
+  This set of reads cannot be reproduced exactly from the paper, with the whole CRAM or with a subset. We measured it on HG00438 with a whole-CRAM realignment (`03c-whole.sh`, see "Whole-CRAM check").
+- minimap2 threads per batch job 3 instead of 6 (a chr22 batch used 469 s CPU in 243 s wall with 6 threads), and minimap2 output does not depend on -t.
+- kfilt threads per job 2 instead of 8: 8-thread jobs used 1.2 to 2.8 cores. On chr7_100946817_101058923 of HG00438, -t 2 and -t 8 keep the same 95 reads, and two -t 8 runs write them in different orders, so the read order is not fixed in COSIGT either.
+- odgi_viz and pangene_viz off (figures only).
+- `impg query --sequence-files` refuses a `.fa.gz` file next to a `.fasta.gz` file (defect 1 below), so `05-graph-region.sh` links COSIGT's GRCh38 chromosome FASTA under a `.fa.gz` name (same bytes).
+
+## Results, pilot (5 samples, 326 CMRG regions, 30X, leave-zero-out)
+
+Unit: one haplotype QV, as in the paper. High quality = QV > 33. 1,623 sample-regions have exactly 2 truth haplotypes (7 have 0, 1 or 3 and are not scored, as in COSIGT), so each method has 3,246 haplotype QVs. Tables: `tables/pilot.per_sample.tsv`, `tables/pilot.score.tsv` (every call), `tables/pilot.check.tsv`, `tables/pilot.pairs.tsv`.
+
+Check of our inputs against the paper: our region FASTAs contain every haplotype name of COSIGT's published calls for the 5 samples, and our rescoring of the published calls reproduces the published QVs in 1,617 of 1,623 sample-regions (difference < 0.001). The other 6 differ only in a QV below 33 on both sides (for example HG00735 chr2_1374066_1544598: ours 3.80, published 15.24), so the high-quality counts are identical: per sample 630/646, 624/650, 621/652, 626/650, 612/648, the published numbers.
+
+| sample | COSIGT published | impg graph | graph.cosigt (diagnostic) | impg SYNG, old rule | impg SYNG, default rule |
+|---|---|---|---|---|---|
+| HG00438 | 630 of 646 (97.52%) | 413 (63.93%) | 486 (75.23%) | 536 (82.97%) | 537 (83.13%) |
+| HG00621 | 624 of 650 (96.00%) | 417 (64.15%) | 408 (62.77%) | 534 (82.15%) | 535 (82.31%) |
+| HG00673 | 621 of 652 (95.25%) | 412 (63.19%) | 380 (58.28%) | 536 (82.21%) | 539 (82.67%) |
+| HG00733 | 626 of 650 (96.31%) | 422 (64.92%) | 378 (58.15%) | 530 (81.54%) | 531 (81.69%) |
+| HG00735 | 612 of 648 (94.44%) | 377 (58.18%) | 360 (55.56%) | 521 (80.40%) | 522 (80.56%) |
+| all | 3,113 of 3,246 (95.90%) | 2,041 (62.88%) | 2,012 (61.98%) | 2,657 (81.85%) | 2,664 (82.07%) |
+
+No impg call is missing: every method returned a pair for all 1,623 sample-regions.
+
+## Where impg fails (diagnosis)
+
+A sample-region is right when both of its QVs are > 33. Groups (`12-diagnose.py`, `tables/pilot.diag.tsv`, `tables/pilot.diag_summary.tsv`):
+
+| impg method | impg wrong, COSIGT right | COSIGT wrong, impg right | both right | both wrong |
+|---|---|---|---|---|
+| graph | 710 | 23 | 792 | 98 |
+| SYNG default | 392 | 47 | 1,110 | 74 |
+| SYNG old | 394 | 44 | 1,108 | 77 |
+
+For every sample-region of the first two groups, `11-diagnose.sh` rebuilt the evidence of the method and ranked every haplotype pair (graph: 3,003 or 3,081 pairs, SYNG: 3,003 to 3,081). The steps of the chain:
+
+- Region extraction: in 318 of 326 regions the impg graph's paths are exactly the sequences of COSIGT's region FASTA (same multiset of sequences, for example 77 of 77 in chr10_101354033_101557321). In the other 8 the graph holds all of COSIGT's sequences plus extra paths (chr22_39095117_39122647: 78 COSIGT sequences, 147 graph paths, chr6_31335469_31369490: 78 and 108). Of 3,246 graph-path haplotype calls, 1 is an extra path (MUC20, HG00438, QV 2.01), so region extraction explains at most 1 graph-path failure. SYNG candidates miss a truth haplotype in 1 sample-region (KISS1, HG00673: truth contig JAHBBZ020000012.1 is not a candidate, and SYNG called JAHBBZ020000048.1 twice, QV 25.36 and 43.29).
+- Read recruitment: every method uses COSIGT's own recruited reads, so recruitment cannot separate impg from COSIGT.
+- Read-to-graph alignment: in the 710 graph-path failures, bwa-mem2 aligned a median of 99.28% of the reads (minimum 83.32%) to the graph's path sequences, median 10,030 reads per sample-region. Not the failing step.
+- Graph: SYNG gives the truth pair and the called pair the same score in 3 sample-regions (SBK3, HG00621: truth and HG00621#2 + CHM13 both 0.915881, called QV 44.37 and 2.66, also SBK3 in HG00733 and TM4SF19 in HG00673).
+- Coverage: in all 710 graph-path failures and in 388 of 392 SYNG default failures, the called pair scores higher than the truth pair on the method's own evidence. Graph path: truth pair median rank 222 (90th percentile 1,713), only 87 of 710 truth pairs in the top 10, called-minus-truth cosine median 0.0027 (90th percentile 0.0394, 231 below 0.001). COSIGT's published (right) pair ranks median 234 in the impg graph ranking. SYNG default: truth pair median rank 25 (90th percentile 681), 130 of 388 in the top 10, gap median 0.0048, COSIGT's pair median rank 27.
+- Candidate choice: in no failure does the truth pair score higher than the called pair.
+
+The graph-path failures split by genotyper, with `graph.cosigt` (COSIGT's genotyper on the same impg graph and the same GAFs):
+
+- COSIGT's coverage-outlier node mask (`coverage_outliers.r`: keep nodes whose mean path coverage lies within 1.5 interquartile ranges of the quartiles) removes every node that separates haplotypes in 114 of the 326 impg region graphs (`14-mask-check.py`, `tables/mask_check.tsv`). In these graphs most nodes have mean path coverage 1 (chr10_101354033_101557321: 8,191 of 11,287 nodes), so the first and third quartiles are both 1 and every variant node is an outlier. All pairs then tie and cosigt reports the first pair (HG00438#1 twice in chr10_101354033_101557321, for all 5 samples). `graph.cosigt` is a clean comparator only in the other 212 regions.
+- In those 212 regions (2,106 haplotype QVs): COSIGT published 2,014 (95.63%), COSIGT's genotyper on the impg graph 1,617 (76.78%), impg's genotyper on the impg graph 1,294 (61.44%), SYNG default 1,720 (81.67%). With COSIGT's genotyper fixed, the impg graph instead of COSIGT's PGGB graph costs 18.85 points. On the impg graph, impg's genotyper instead of COSIGT's costs 15.34 points.
+- Of the 710 graph-path failures, COSIGT's genotyper on the same graph and GAFs is right in 310 (285 in the 212 regions). impg's `genotype cos` has no node mask: COSIGT masks low-complexity nodes (panplexity) and nodes with outlier path coverage before the cosine.
+
+Examples (QV of the two called haplotypes, cosine on the method's own evidence):
+
+- NDUFAF1, HG00438 (chr15_41380371_41402519, 22 kb, 6,221 reads, 6,161 aligned to the graph): impg graph calls HG02717#1 twice, QV 20.96 and 20.96, cosine 0.963366. The truth pair ranks 343 of 3,081 with 0.941896. COSIGT published HG00438#1 twice, QV 46.46 and 46.46. COSIGT's genotyper on the same impg graph and GAFs calls HG00438#1 + HG02723#2, QV 46.46 and 37.43. Failing step: coverage scoring in `impg genotype cos`.
+- BTRC, HG00438 (chr10_101354033_101557321, 203 kb): impg graph calls HG03453#2 + HG00438#1, QV 22.07 and 56.09, cosine 0.954696. The truth pair ranks 80 with 0.951962. SYNG default calls the truth, QV 56.09 and 56.12, truth rank 1 (0.945308). COSIGT's genotyper on the impg graph calls HG00438#1 twice for every sample: 8,191 of the 11,287 nodes have mean path coverage 1, and the mask keeps 0 of the 2,312 separating nodes.
+- TERT, HG00735 (chr5_1253147_1295068): SYNG default calls HG00741#2 + GRCh38, QV 11.00 and 12.72, cosine 0.878580. The truth pair ranks 2,944 of 3,081 with 0.706962. COSIGT published the truth, QV 49.46 and 49.52.
+- SLC22A1, HG00735 (chr6_160121815_160158719): SYNG default calls HG00733#1 + HG01978#1, QV 18.75 and 48.69, cosine 0.934944. The truth pair ranks 25 with 0.924143. COSIGT published HG00733#1 + HG00735#2, QV 48.69 and 48.69.
+
+Where COSIGT is wrong and impg is right (graph 23, SYNG default 47), impg ranks the truth pair first in 14 of 23 (graph) and 35 of 47 (SYNG default), and COSIGT's published pair ranks median 66 (graph) and 47 (SYNG default) in impg's ranking. We did not rerun COSIGT's PGGB graphs, so we cannot name COSIGT's failing step. One observation: among COSIGT's published calls for the 4 samples other than HG00438, 37 of 107 wrong calls (34.6%) contain an HG00438 haplotype, against 137 of 1,193 right calls (11.5%). HG00438 is the first sequence of 325 of the 326 region FASTAs (HG00621 in the other), and cosigt reports the first pair it enumerates when pairs tie, as it does on the impg graphs above.
+
+- CYP2D6, HG00621 (chr22_42122284_42152960): COSIGT published HG00621#1 + HG01978#1, QV 47.88 and 4.02. impg graph and SYNG default both call the truth, QV 47.88 and 45.69, truth pair rank 1 in both.
+- COX14, HG00735 (chr12_50110926_50121939): COSIGT published HG00438#2 twice, QV 30.01 and 30.42. impg graph calls the truth, QV 43.43 and 43.43, rank 1 (cosine 0.989444, COSIGT's pair rank 513 with 0.984851).
+- MPG, HG00735 (chr16_76429_86429): COSIGT published HG00673#2 twice, QV 14.83 and 20.68. impg graph calls the truth, QV 43.04 and 43.16, rank 1.
+
+## Time and memory (lambda01, pilot)
+
+| step | runs | median wall | max wall | sum of wall | max RSS |
+|---|---|---|---|---|---|
+| COSIGT graph inputs (minimap2 asm20 batches, impg 0.3.3 projection, Flagger filter, getfasta), shared by both impg paths and by COSIGT | 847 minimap2 batches | | | 100.7 h (176.5 CPU h), 3 h 54 min elapsed | |
+| read realignment of the subset, per sample (`03-reads.sh`) | 5 | 30 min | 37 min | 2.6 h | 7.7 GB |
+| read realignment of the whole CRAM, HG00438 (`03c-whole.sh`, 112 threads) | 1 | 2.3 h | | 2.3 h (124 CPU h) | 74.6 GB |
+| impg graph path: `impg query -o gfa` | 326 | 109 s | 1,749 s | 19.32 h | 19.63 GB |
+| impg graph path: bwa-mem2 + gfainject (2 of them failed on the full disk and were rerun) | 1,643 | | | 6.60 h | |
+| impg graph path: `impg project` | 1,641 | | | 4.18 h | |
+| impg graph path: `impg genotype cos` | 1,639 | | | 0.18 h | |
+| impg SYNG path: index, one per chromosome | 22 | | 1,669 s | 4.37 h (4.28 CPU h) | 3.10 GB |
+| impg SYNG path: `impg map` | 110 | | | 0.04 h | |
+| impg SYNG path: `genotype-infer`, old rule / default rule | 110 each | | | 1.08 h / 1.01 h | 2.9 GB |
+
+The SYNG path needs neither the minimap2 alignments (176.5 CPU h) nor a region graph (19.32 h). It reads the 76 haplotype sequences and GRCh38 per chromosome. The COSIGT paper reports for its PGGB graph construction (`pggb_construct`) a median of 5.0 min and a maximum of 70.6 min per region, maximum RSS 7.76 GB (SV regions).
+
+`impg project --weight-queries` wrote directories of median 0.9 GB, 90th percentile 3.0 GB, maximum 33 GB per sample-region, 2.3 TB over 1,545 sample-regions, so `05-graph-region.sh` deletes them after the call.
+
+## Defects hit
+
+1. `impg query --sequence-files` refuses `.fa.gz` next to `.fasta.gz` ("Mixed file types not supported"), worked around with a link.
+2. `impg project` output with `--weight-queries` reaches 33 GB for one sample-region (above), more than the BAM of the realigned subset.
+3. `impg genotype cos` has no node mask. COSIGT drops low-complexity nodes (panplexity) and nodes with outlier path coverage before the cosine. With COSIGT's genotyper on the same impg graph and GAFs, 310 of the 710 graph-path failures become right.
+4. COSIGT's coverage-outlier mask removes every haplotype-separating node of the impg graph in 114 of 326 regions, because most nodes of these graphs have mean path coverage 1. This affects only the `graph.cosigt` diagnostic.
+5. Disk full on `/mnt/nvme3n1` (other users, 36 to 107 GB free): 32 graph builds failed with write errors at 15:27 MST and 4 regions with "No space left on device" at 16:23 MST. We reran them and all 326 regions have a graph and calls.
+6. 8 of 862 diagnosis runs ended without output when we restarted the diagnosis, and we reran them (all 862 complete, 0 failed).
+
+## Cost of the full run (estimate from the pilot)
+
+The full CMRG leave-zero-out benchmark has 38 samples at 4 coverages (1X, 2X, 5X, 30X, the published `cosigt_locityper_cmrgs_hprcy1_{1X,2X,5X,30X}.tsv.gz`), 152 sample-coverages.
+The region graphs, the SYNG indexes and COSIGT's graph inputs are per region or per chromosome and already exist for these 38 samples, so only the per-sample steps remain.
+Per sample at 30X the pilot used: subset realignment 30 min elapsed (about 4 CPU h), graph path 2.19 h wall-sum (bwa-mem2 + gfainject 1.32 h, project 0.84 h, cos 0.04 h), `graph.cosigt` 0.27 h, SYNG path 0.43 h (map, both infer rules).
+Read counts scale with coverage, so 1X + 2X + 5X add at most 8/30 of the 30X cost, and we did not measure the downsampling step.
+Estimate for the 33 samples not yet run plus the 3 lower coverages of all 38: realignment 33 x 4 = 132 CPU h, graph path 38 x 2.19 x 38/30 - 5 x 2.19 = 94 h wall-sum, `graph.cosigt` 12 h, SYNG path 19 h, plus the CRAM downloads (33 CRAMs, not timed here).
+Leave-all-out and the 265 SV regions need new graph inputs from the 65 HGSVCv3 assemblies: COSIGT's minimap2 step scales with the number of haplotypes (176.5 CPU h for 76 haplotypes here) and `impg query` took 19.32 h wall-sum for 326 CMRG regions. We have not measured SV region sizes, so we give no number for them.
+
+## Whole-CRAM check (HG00438)
+
+User approval 2026-12-12: we realigned the whole HG00438 CRAM (374,982,351 read pairs, `03c-whole.sh`, the paper's bwa mem -Y -K 100000000 command) and ran COSIGT's recruitment, the graph path, `graph.cosigt` and the SYNG path on it as sample `HG00438whole`.
+The impg region graphs are byte-identical in both runs (326 of 326 `g.gfa`).
+
+Recruited reads (`10-whole-reads.py`, `tables/whole_reads.tsv`), summed over the 326 regions: region reads 4,648,580 with the subset, 4,704,850 with the whole CRAM, 4,618,913 shared, 29,667 only in the subset, 85,937 only in the whole CRAM. kfilt-recruited unmapped reads 4,007 and 4,010, 4,004 shared.
+301 of 326 regions differ in at least one read, with a median difference of 0.08% of the region's reads (90th percentile 0.81%).
+Six regions differ by more than 35%: KCNE1, H19, DNMT3L, CBS, TRAPPC10, FCGR2B. In KCNE1 (chr21_34372623_34512210), 5,514 read names are only in the whole-CRAM set. 3,681 of them are also in the subset realignment, 3,626 of these on chr21 with MAPQ < 20 outside the region, and in the whole-CRAM BAM all their 10,952 records in the region ±20 kb have MAPQ < 20. These are the equal-score placements that the bwa mem tie-break by read index decides (see "Deviations").
+
+Calls, HG00438 with the subset against HG00438 with the whole CRAM (323 scored regions, 646 haplotype QVs, `tables/pilot_whole.score.tsv`):
+
+| method | same pair | changed pair | high QVs, subset | high QVs, whole CRAM | changed pairs right (both QV > 33), subset / whole CRAM |
+|---|---|---|---|---|---|
+| graph | 300 | 23 | 413 | 415 | 4 / 6 |
+| graph.cosigt | 320 | 3 | 486 | 488 | 0 / 2 |
+| SYNG old | 320 | 3 | 536 | 539 | 0 / 2 |
+| SYNG default | 320 | 3 | 537 | 540 | 0 / 2 |
+
+The graph path changes its call in 23 regions, 7 of them with less than 0.1% of reads different, because its called and truth pairs differ by a median cosine of 0.0027 (above). The SYNG path and `graph.cosigt` change only in the regions with the largest read differences (KCNE1, TRAPPC10, DNMT3L for SYNG). The subset realignment moves the high-quality fraction of HG00438 by 2 to 3 of 646 haplotype QVs for every method, and the conclusions above do not change.
+We deleted the whole-CRAM BAM (33.7 GB) after the run.

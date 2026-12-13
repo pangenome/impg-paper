@@ -1,0 +1,11 @@
+method	group	failing_step	sample_regions
+graph	cosigt_wrong_impg_right	NA (impg right)	23
+graph	impg_wrong_cosigt_right	coverage	710
+syng.default	cosigt_wrong_impg_right	NA (impg right)	47
+syng.default	impg_wrong_cosigt_right	coverage	388
+syng.default	impg_wrong_cosigt_right	graph	3
+syng.default	impg_wrong_cosigt_right	region extraction	1
+syng.old	cosigt_wrong_impg_right	NA (impg right)	44
+syng.old	impg_wrong_cosigt_right	coverage	387
+syng.old	impg_wrong_cosigt_right	graph	3
+syng.old	impg_wrong_cosigt_right	region extraction	4

@@ -11,7 +11,8 @@ export TZ=MST7   # MST (UTC-7)
 [ $# -eq 7 ] || { echo "usage: $0 IMPG.vcf IMPG.gfa PGGB.vcf PGGB.gfa SEQS.fa.gz REF_PATH OUTDIR" >&2; exit 1; }
 X=$(dirname "$(readlink -f "$0")")
 O=$(readlink -f "$7"); mkdir -p "$O/in" "$O/logs"
-echo "[$(date '+%F %T %Z')] start strict-compare: impg $1 $2, PGGB $3 $4, sequences $5, reference $6, output $O" >&2
+export VCFWAVE_OPTS=${VCFWAVE_OPTS--p 0,19,39,3,39,3}   # the default of 01-normalize.sh
+echo "[$(date '+%F %T %Z')] start strict-compare: vcfwave options '$VCFWAVE_OPTS', impg $1 $2, PGGB $3 $4, sequences $5, reference $6, output $O" >&2
 ln -sf "$(readlink -f "$1")" "$O/in/impg.vcf"; ln -sf "$(readlink -f "$2")" "$O/in/impg.gfa"
 ln -sf "$(readlink -f "$3")" "$O/in/pggb.final.S288C.vcf"; ln -sf "$(readlink -f "$4")" "$O/in/pggb.final.gfa"
 for s in '' .fai .gzi; do [ -s "$5$s" ] || { echo "missing $5$s" >&2; exit 1; }; ln -sf "$(readlink -f "$5$s")" "$O/in/chrV.fa.gz$s"; done

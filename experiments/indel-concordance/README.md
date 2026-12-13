@@ -110,3 +110,6 @@ The minimap2 baseline holds 219,167 SNVs and indels in every run, so the gain co
 Cost of the chosen setting (four runs shared octopus02): vcfwave on impg took 98 min (30 min with the default), peak memory 43 GB, and wrote 8.8 GB (1.5 GB with the default). On PGGB it took 14 min (10 min).
 For comparison, the outermost-call-per-phase VCF of 330ac3b with the default setting (results/povu-laminar-outer/strict.tsv) gives ti SNV 0.9925 / 0.7556 and indel 0.8666 / 0.7422, so the plain LV=0 VCF with the one-piece setting reaches higher recall without masking.
 The PGGB-only run (wave/p1piece-pggbonly) gives the same tp rows as the joint run.
+
+Default from 2026-12-12 (user approved, Fig. 3d included): `strict-compare.sh` and `01-normalize.sh` run vcfwave with `-p 0,19,39,3,39,3` unless `VCFWAVE_OPTS` is set (`VCFWAVE_OPTS=''` gives the vcfwave defaults), and both log the options at the start of each run.
+`yeast235/06-graph.sh` part b calls `strict-compare.sh` without `VCFWAVE_OPTS`, so it uses the new default.

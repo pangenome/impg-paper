@@ -3,7 +3,7 @@
 # Usage: 01-normalize.sh   (on octopus02; inputs copied from lambda01 to $D/in by 00-fetch.sh)
 # split: bcftools norm -m -any, as yeast235/06-graph.sh did (the 2026-12-12 vcf_compare.tsv).
 # trim: + -f REF: trims shared bases and left-aligns indels.
-# strict: vcfwave (WFA realignment of every ALT to REF, complex alleles split into SNVs and indels), then bcftools norm
+# strict: vcfwave -p 0,19,39,3,39,3 (WFA realignment of every ALT to REF, complex alleles split into SNVs and indels), then bcftools norm
 #   -f REF -m -any; PGGB keeps only top-level records (LV=0), whose alleles hold the whole haplotype, as PGGB itself
 #   does before vcfwave; impg (povu bf2630b) writes only innermost sites, all kept; with povu#37 impg keeps LV=0 too.
 # (vcfwave on all PGGB levels is not run: parent records repeat their children and vcfwave wrote 400 MB before we stopped it.)
@@ -15,7 +15,9 @@ REFP=${REFP:-S288C#0#chrV}   # reference path of both VCFs
 T=${T:-24}
 log() { echo "[$(date '+%F %T %Z')] $*" >&2; }
 N=$D/norm; mkdir -p "$N"; cd "$N"
-VCFWAVE_OPTS=${VCFWAVE_OPTS:-}   # extra vcfwave options (e.g. -L 1000), the same for both tools
+# vcfwave options, the same for both tools; one gap piece (no cheap second gap extension), chosen by the PGGB-recall rule
+# (README, 2026-12-12); VCFWAVE_OPTS='' gives the vcfwave defaults (0,19,39,3,81,1)
+VCFWAVE_OPTS=${VCFWAVE_OPTS--p 0,19,39,3,39,3}
 log "start 01-normalize: VCFWAVE_OPTS='$VCFWAVE_OPTS', D=$D, bcftools $(bcftools --version | head -1), vcfwave $(command -v vcfwave)"
 samtools faidx "$D/in/chrV.fa.gz" "$REFP" > ref.fa; samtools faidx ref.fa
 cp "$D/in/impg.vcf" impg.raw.vcf; cp "$D"/in/*.final.S288C.vcf pggb.raw.vcf

@@ -113,3 +113,16 @@ The PGGB-only run (wave/p1piece-pggbonly) gives the same tp rows as the joint ru
 
 Default from 2026-12-12 (user approved, Fig. 3d included): `strict-compare.sh` and `01-normalize.sh` run vcfwave with `-p 0,19,39,3,39,3` unless `VCFWAVE_OPTS` is set (`VCFWAVE_OPTS=''` gives the vcfwave defaults), and both log the options at the start of each run.
 `yeast235/06-graph.sh` part b calls `strict-compare.sh` without `VCFWAVE_OPTS`, so it uses the new default.
+
+## vcfwave memory with `-p 0,19,39,3,39,3` (2026-12-13, octopus02, `10-vcfwave-mem.sh`, `kalt.py`)
+
+The full yeast12nd chrV impg run peaked at 43 GB, and one input record explains it: the LV=0 record at S288C chrV:402,035 (REF 103,231 bp, 9 ALT alleles) alone takes 43.09 GB, 4,376 s, and writes 34,159 records in 6.5 GB (results/vcfwave-mem/single-records.tsv).
+The record at 135,728 (longest allele 47,198 bp) alone takes 11.56 GB and 696 s, the same peak as the 120-240 kb slice that holds it (results/vcfwave-mem/slices.tsv).
+vcfwave runs one record at a time: with `-t 1`, `-t 8` and `-t 24` the 0-120 kb slice takes 107 s each and the 120-240 kb slice 716, 702 and 712 s, with the same peak memory.
+Memory grows with the number of ALT alleles of a record: keeping 1, 3, 6 and 9 ALTs of the 135,728 record gives 2.21, 2.37, 4.82 and 11.56 GB, and 311 MB, 333 MB, 710 MB and 1,656 MB of output.
+Across these runs the peak memory is 5.4 to 7.3 times the output size of the largest record, because vcfwave copies the record's INFO (the AT field of this record is 815 kB) into every record it writes.
+Removing INFO is not a fix: without INFO the 135,728 record takes 5.71 GB and vcfwave writes 8,829 haplotype ALT calls instead of 20,357.
+
+Risk for `yeast235/06-graph.sh` part b: it compares chrV only, impg graph vs PGGB on the chrV contigs of every haplotype of the subset, through `strict-compare.sh`.
+On `yeast12` this is the setting measured here (largest record 43 GB).
+On `scrap135-outgroups` (176 haplotypes) a top-level record can hold up to 175 ALT alleles instead of at most 10, and both the output records per input record and the INFO size grow with the ALT count, so the peak can be far above 43 GB. We have not measured it: the chrV VCF of that set does not exist on octopus02, and lambda01 RAM is not checked here.

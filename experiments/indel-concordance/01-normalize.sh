@@ -18,7 +18,11 @@ N=$D/norm; mkdir -p "$N"; cd "$N"
 # vcfwave options, the same for both tools; one gap piece (no cheap second gap extension), chosen by the PGGB-recall rule
 # (README, 2026-12-12); VCFWAVE_OPTS='' gives the vcfwave defaults (0,19,39,3,81,1)
 VCFWAVE_OPTS=${VCFWAVE_OPTS--p 0,19,39,3,39,3}
-log "start 01-normalize: VCFWAVE_OPTS='$VCFWAVE_OPTS', D=$D, bcftools $(bcftools --version | head -1), vcfwave $(command -v vcfwave)"
+# vcfwave of vcflib b6f022c (2026-11-24), built by 11-build-vcflib.sh: -t parallelizes across records (fb0c96d) and AT is
+# indexed by allele (ba9e12e); the guix profile vcfwave is vcflib b118a9b (2026-03-20)
+VCFWAVE=${VCFWAVE:-/scratch/guarracino/tmp/impg-paper/indels/bin/vcflib-b6f022c/build/vcfwave}
+[ -x "$VCFWAVE" ] || { echo "vcfwave not found: $VCFWAVE (set VCFWAVE or run 11-build-vcflib.sh)" >&2; exit 1; }
+log "start 01-normalize: VCFWAVE_OPTS='$VCFWAVE_OPTS', D=$D, bcftools $(bcftools --version | head -1), vcfwave $VCFWAVE (md5 $(md5sum < "$VCFWAVE" | cut -c1-12))"
 samtools faidx "$D/in/chrV.fa.gz" "$REFP" > ref.fa; samtools faidx ref.fa
 cp "$D/in/impg.vcf" impg.raw.vcf; cp "$D"/in/*.final.S288C.vcf pggb.raw.vcf
 bcftools view -i 'INFO/LV=0' pggb.raw.vcf -Ov -o pggb.lv0.raw.vcf
@@ -39,7 +43,7 @@ for v in impg pggb pggb.lv0; do
   ls=(split trim)
   if [ $v != pggb ]; then
     in=$v.raw.vcf; [ $v = impg ] && in=$IMPG_STRICT_IN
-    vcfwave -t $T --quiet $VCFWAVE_OPTS $in > $v.wave.vcf 2> $v.wave.log
+    "$VCFWAVE" -t $T --quiet $VCFWAVE_OPTS $in > $v.wave.vcf 2> $v.wave.log
     bcftools norm -c w -f ref.fa -m -any $v.wave.vcf -Ou 2> $v.strict.log | bcftools sort -Ov -o $v.strict.vcf
     ls+=(strict)
   fi

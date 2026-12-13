@@ -1,0 +1,20 @@
+type	class	lost_truth_variants	fraction
+snv	in the scored calls	1	0.000
+snv	no LV=0 record	61	0.001
+snv	2+ LV=0 ALT records	56	0.001
+snv	LV=0 missing, nested ALT, crossing	41019	0.732
+snv	LV=0 missing, nested ALT	8299	0.148
+snv	LV=0 missing	963	0.017
+snv	LV=0 REF	7	0.000
+snv	LV=0 ALT, long	4609	0.082
+snv	LV=0 ALT, short	1021	0.018
+snv	total	56036	1.000
+indel	no LV=0 record	22	0.010
+indel	2+ LV=0 ALT records	13	0.006
+indel	LV=0 missing, nested ALT, crossing	1258	0.559
+indel	LV=0 missing, nested ALT	286	0.127
+indel	LV=0 missing	308	0.137
+indel	LV=0 ALT, long	255	0.113
+indel	LV=0 ALT, short	108	0.048
+indel	total	2250	1.000
+other	total	0	1.000

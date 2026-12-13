@@ -1,1 +1,2 @@
 povu e56b041 driver on in/impg.gfa: exit 0, 2468 s (povu bf2630b: 857 s), 81553 records, LV=0 31398
+povu e7b4943 (segment index + O(n log n) nesting) on in/impg.gfa: 5.2 s, output byte-identical to e56b041 (2,468 s); segment index with the O(n^2) nesting: 59.9 s; povu bf2630b: 857 s

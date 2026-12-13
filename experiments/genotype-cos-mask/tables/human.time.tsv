@@ -1,0 +1,6 @@
+step	runs	sum_wall_s	median_wall_s	max_wall_s	max_rss_kib
+bwa_gfainject	1630	16986.5	6.07	84.39	1262964
+bwa_index	326	665.4	1.59	11.69	963848
+cos_base	1630	447.1	0.16	3.35	431688
+cos_mask	1630	407.2	0.15	2.55	393892
+project	1630	10298.6	3.39	103.90	263376

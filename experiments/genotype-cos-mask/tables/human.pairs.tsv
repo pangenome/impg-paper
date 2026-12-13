@@ -1,0 +1,9 @@
+method_a	method_b	regions	both_right	only_a	only_b	neither
+graph.mask	graph.base	all	797	484	18	324
+graph.mask	graph.base	fair_212	505	304	13	231
+graph.mask	cosigt	all	1246	35	256	86
+graph.mask	cosigt	fair_212	790	19	180	64
+graph.mask	graph.cosigt	all	672	609	113	229
+graph.mask	graph.cosigt	fair_212	579	230	98	146
+graph.base	graph	all	815	0	0	808
+graph.base	graph	fair_212	518	0	0	535

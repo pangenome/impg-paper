@@ -163,7 +163,8 @@ So the LV=0 strict comparison cannot run on the 176-haplotype chrV as it is: the
 ## y176 chromosome-wide site (2026-12-13, `15-y176-site.sh`, `16-y176-site-subsets.sh`, `site.py`, `subgfa.py`, results/y176/site/)
 
 Question: why does `impg gfa2vcf` (impg 77172f9, povu b9ac5d6) put the whole 176-haplotype chrV into one outermost (LV=0) site, while yeast12nd chrV gets 29,374 LV=0 records?
-Example: in the two-pass graph the site `ES=>813308>367182` runs from S288C chrV position 16 to 583,086 (of 583,092), and all 32,214 LV=1 records have it as their parent (`PS=>813308>367182`); the LV=1 records are normal-size (longest REF 16,719 bp).
+Example: in the two-pass graph the site `ES=>813308>367182` runs from S288C chrV position 16 to 583,086 (of 583,092), and all 32,214 LV=1 records have it as their parent (`PS=>813308>367182`).
+The LV=1 records are normal-size (longest REF 16,719 bp).
 `site.py` reads the GFA and writes, per path, its length, first and last node, fraction of steps on S288C nodes, strand along S288C, S288C coordinates reached, and node revisits (paths.tsv), the node sides without links (tips.tsv), and the carriers of the site's alleles (site_alleles.tsv).
 `subgfa.py` keeps a subset of paths with the nodes and links they use, and we ran the same `impg gfa2vcf` on each subset (subgraphs.tsv).
 The subset of all 260 paths gives the same 135,788 records and 2 LV=0 records as the full graph.

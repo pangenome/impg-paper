@@ -48,3 +48,7 @@ The earlier "8,451 missing calls" for CR85 was PGGB's count, not impg's: experim
 - results/chrV.povu-b9ac5d6-wave.tsv: the same 8 graphs, VCF from povu b9ac5d6 (vcf-povu.sh, the calls of impg 205a0b6 gfa2vcf), vcfwave -p 0,19,39,3,39,3 (VCFWAVE_OPTS), scripts f0daaf3. Rule thresholds = today's row in the same table.
 - results/chrV.timing.tsv: timing.sh, one graph at a time, 24 threads, octopus04.
 - results/chrIV.*: holdout.
+
+## Choice (povu b9ac5d6, vcfwave -p 0,19,39,3,39,3)
+
+Thresholds from today's row of results/chrV.povu-b9ac5d6-wave.tsv: indel precision 0.9508, indel recall 0.9483, SNV recall 0.9789. Four settings meet all three: 2,4,6,2,24,1 (66 gap pairs), 2,4,6,2,26,1 (67), 5,4,8,2,24,1 (101), 4,4,6,2,24,1 (139). The rule picks 2,4,6,2,24,1: 66 gap pairs vs 352 today, indel P/R 0.9779/0.9701 vs 0.9508/0.9483, SNV P/R 0.9981/0.9916 vs 0.9950/0.9789, graph 1,326,055 vs 1,226,712 bp, smoothing 42.1 vs 52.0 s (results/chrV.timing.tsv). Under the old povu and default vcfwave (results/chrV.povu-bf2630b.tsv) no setting met the rule. The chrIV holdout is blocked: the impg graph of 5,4,6,2,24,1 on chrIV hangs in seqwish transclosure (octopus02, under investigation by another agent).

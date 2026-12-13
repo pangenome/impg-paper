@@ -1,0 +1,14 @@
+node	side	node_bp	on_ref	ref_bp_lo	ref_bp_hi	n_paths	paths
+1	L	16	False	436356	500563	1	CIH#2#chrV_8
+2	L	117	False	18	582852	1	IFO1802#0#chrV
+3	L	17	True	1	1	1	S288C#0#chrV
+4	L	116	False	18	582852	1	YPS138#0#chrV
+5	L	2	False	18	582852	3	ABA#0#chrV,AIS#2#chrV,CIH#1#chrV_1
+47	L	100	False	18	582852	1	CR85#0#chrV
+49	L	600	False	NA	NA	1	CIH#2#chrV_3
+54	R	485	False	NA	NA	1	CIH#2#chrV_3
+55	L	1100	False	131402	250378	1	CIH#2#chrV_2
+51300	R	887	False	443958	504233	1	ABA#0#chrV
+126957	R	1	False	583084	583084	1	AIS#1#chrV
+126961	R	5	True	583088	583088	2	IFO1802#0#chrV,S288C#0#chrV
+129680	R	10	False	18	582852	1	CR85#0#chrV

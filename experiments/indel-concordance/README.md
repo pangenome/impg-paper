@@ -159,3 +159,42 @@ vcfwave b6f022c with `-t 1`, memory cap 400 to 500 GB, did not finish either chr
 The other LV=0 records finish in under 1 s. The three LV=1 records with the longest alleles of the one-pass VCF: 94,707 bp with 21 ALTs 0.1 s; 50,775 bp with 102 ALTs 46 s and 0.4 GB; 36,934 bp with 89 ALTs not finished in 45 min (20.9 GB when stopped).
 Projection, not measured: the whole-chrV record would be decomposed into about as many records as the whole yeast12 chrV (193,833), each carrying two traversals of about 2.35 MB (23.5 MB of AT over 10 alleles), about 0.9 TB of output, and the peak has been 5.4 to 7.3 times the output of the largest record, so several TB, above the 1,007 GB of lambda01; the time is at least the 103 kb record's 6,105 s times the length ratio, about 10 h.
 So the LV=0 strict comparison cannot run on the 176-haplotype chrV as it is: the outermost site there is the whole chromosome. We have not looked at which paths make it chromosome-wide.
+
+## y176 chromosome-wide site (2026-12-13, `15-y176-site.sh`, `16-y176-site-subsets.sh`, `site.py`, `subgfa.py`, results/y176/site/)
+
+Question: why does `impg gfa2vcf` (impg 77172f9, povu b9ac5d6) put the whole 176-haplotype chrV into one outermost (LV=0) site, while yeast12nd chrV gets 29,374 LV=0 records?
+Example: in the two-pass graph the site `ES=>813308>367182` runs from S288C chrV position 16 to 583,086 (of 583,092), and all 32,214 LV=1 records have it as their parent (`PS=>813308>367182`); the LV=1 records are normal-size (longest REF 16,719 bp).
+`site.py` reads the GFA and writes, per path, its length, first and last node, fraction of steps on S288C nodes, strand along S288C, S288C coordinates reached, and node revisits (paths.tsv), the node sides without links (tips.tsv), and the carriers of the site's alleles (site_alleles.tsv).
+`subgfa.py` keeps a subset of paths with the nodes and links they use, and we ran the same `impg gfa2vcf` on each subset (subgraphs.tsv).
+The subset of all 260 paths gives the same 135,788 records and 2 LV=0 records as the full graph.
+Control: the yeast12nd chrV graph (lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12nd/graph/chrV/impg.gfa) with the same impg 77172f9 gives 29,374 LV=0 records, longest REF 103,231 bp, 77,650 records, 5.7 s.
+
+Hypothesis 1, non-collinear paths: rejected.
+No path runs on the reverse strand of S288C (0 of 260 in both graphs, same-strand fraction 1.0000 for every path with shared steps).
+13 of 260 paths share less than half of their steps with S288C: 4 short contigs with no shared step (CBM#2#chrV_8 2,181 bp, CBM#2#chrV_7, CBM#1#chrV_4, CIH#2#chrV_3) and 9 divergent sequences (FM1318, CR85, CBS7001, IFO1802, H6, ZP591, CL216, CL450, CLL#2#chrV_5, shared fraction 0.38 to 0.48).
+Without these 13 paths (all-shared50, 247 paths) the result does not change: 2 LV=0 records, longest 583,071 bp.
+
+Hypothesis 2, fragmented paths and tips: rejected as the cause, they move only the left boundary.
+103 of 260 paths do not reach both chrV ends within 5 kb (one-pass 101 of 260), and the graph has 125 node sides without links (one-pass 158), against 13 in yeast12nd.
+Povu links every tip to one dummy root (`Tree::from_bd` in lambda01:~/.cargo/git/checkouts/povu-a6f4ee617c7e9052/b9ac5d6/src/povu/graph/spanning_tree.cpp).
+With only the 157 complete paths, the outermost level has 2,327 records, and its longest site still spans 521,410 bp (61,677 to 583,086, 10 ALT alleles).
+With only the 144 complete paths that share at least 90% of their steps with S288C (S. cerevisiae close to the reference), the longest LV=0 site spans 510,688 bp (61,825 to 572,512, 118 ALT alleles) among 3,568 LV=0 records.
+With S288C and the 103 fragmented paths, the longest LV=0 site spans 558,657 bp.
+
+Hypothesis 3, cycles through the reference: confirmed as the graph feature that differs from yeast12nd, but not sufficient alone.
+The S288C path visits 16,281 nodes more than once in the two-pass graph (9,378 one-pass, 8,939 yeast12nd), and the most-visited node 388 times (one-pass 398), against 11 in yeast12nd.
+15 S288C nodes of 1 bp each are visited at least 50 times (2,475 visits in total), against 0 in yeast12nd.
+The top two, nodes 74434 and 326036, are visited 388 and 346 times between S288C positions 62,366 and 566,189, with 150 and 124 visits in 400 to 450 kb.
+Across the 260 paths the median of the per-path maximum node visits is 213 (maximum 736), against 5 (maximum 11) for the 21 yeast12nd paths.
+Four S288C nodes are visited both near 62 kb and more than 500 kb later (209738 at 62,374 and 575,326, 77455 at 62,623 and 572,513, 326036, 74434).
+The 510,688-bp site of the 144-path subset ends at 572,512, next to the last visit of node 77455, and starts at 61,825, next to the first visits.
+At the left telomere the site boundary node 813308 (1 bp, C) lies in a loop: S288C passes it 25 times in its first 5,954 steps, and 147 of 260 paths pass it, up to 205 times.
+These revisits alone do not make the site: S288C plus BY4742 (2 paths, the same S288C path with all its revisits) gives 74 LV=0 records, the longest 1,098 bp.
+
+The 9 ALT carriers are BEM, ANL, BGN_3a, ANM, CBS432, BHH, BGP_1a, BFH#2 and ACA (one haplotype each, 139 of 149 samples have no call).
+Each is one contig whose S288C anchors start at positions 13 to 28 and end at 583,087 to 583,089, sharing 0.67 (CBS432) to 0.99 of its steps with S288C, so they are the haplotypes whose single path walks between both boundary nodes, not the cause.
+
+So the outermost site is chromosome-wide because the 176-haplotype graph collapses short sequence into 1-bp hub nodes that S288C and the other paths revisit hundreds of times from 62 kb to 566 kb, and at the left telomere, and with many haplotypes these revisits link the two halves of chrV into cycles that povu closes only near the chromosome ends.
+Change candidates, not tested: in the graph, avoid 1-bp hub nodes (for example filter short alignment matches before seqwish or a larger minimum match length, and check the same S288C node-visit count drops near the yeast12nd value of 11).
+In the comparison, take the children of the chromosome-wide site (LV=1, 32,214 records, longest REF 16,719 bp) as the outermost level when the LV=0 site covers more than, say, 90% of the reference.
+In povu, report a chain inside a site whose boundary nodes the reference revisits.

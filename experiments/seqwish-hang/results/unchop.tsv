@@ -1,0 +1,7 @@
+input	host	gfasort	rounds	nodes_in	nodes_out	wall_s	paths	path_md5_of_md5s
+y176 chrV pass-2 (impg 77172f9 debug dump)	tux08	e9d9e99	307	1078971	757530	1847.0	260	d85a2f456cdbbaa406ae5b4a931c3704
+y176 chrV pass-2 (impg 77172f9 debug dump)	tux08	da30b36 (fix)	not counted	1078971	757530	23.9	260	d85a2f456cdbbaa406ae5b4a931c3704
+yeast12 chrV pass-2 (impg 77172f9 debug dump)	tux08	e9d9e99	not counted	372420	265613	11.3	21	dd0ed1526c915c82b604d35cbe92f7be
+yeast12 chrV pass-2 (impg 77172f9 debug dump)	tux08	da30b36 (fix)	not counted	372420	265613	2.3	21	dd0ed1526c915c82b604d35cbe92f7be
+yeast12 chrIV pass-2 (impg 77172f9 debug dump)	tux08	e9d9e99	not counted	959653	593863	16.0	25	430f1d2462a080f6f3860de46035133b
+yeast12 chrIV pass-2 (impg 77172f9 debug dump)	tux08	da30b36 (fix)	not counted	959653	593863	7.2	25	430f1d2462a080f6f3860de46035133b

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Reproduce the smoothing pass-2 stall of impg graph on the 176-haplotype S. cerevisiae chrV (lambda01), same options as
 # the stalled run (no PAF given, --deterministic), in our own directory; with N > 0, only the first N haplotypes (by fai order).
-# Usage: stall-run.sh <impg binary> <N haplotypes or 0 for all> <threads> <cores for taskset>   (on lambda01)
+# Usage: stall-run.sh <impg binary> <N haplotypes or 0 for all> <threads> <cores for taskset> [tag]   (on lambda01)
 set -euxo pipefail
-BIN=$1; N=$2; T=$3; CORES=$4
+BIN=$1; N=$2; T=$3; CORES=$4; TAG=${5:-$(basename $(dirname $(dirname $(dirname $BIN))))}
 IN=/scratch/guarracino/tmp/impg-paper/indels/y176/chrV/chrV.fa.gz
-W=/scratch/guarracino/tmp/impg-paper/smooth-stall/run-h$N-$(basename $(dirname $(dirname $(dirname $BIN))))
+W=/scratch/guarracino/tmp/impg-paper/smooth-stall/run-h$N-$TAG
 log() { echo "[$(TZ=MST7 date '+%F %T MST')] $*"; }
 rm -rf $W; mkdir -p $W; cd $W
 if [ "$N" -gt 0 ]; then

@@ -4,7 +4,7 @@
 # Usage: [BINS="main-swfix"] [TAG=compare2] compare-impg.sh   (on tux08)
 set -euxo pipefail
 W=${W:-/scratch/guarracino/tmp/impg-paper/seqwish-hang}; X=$(dirname "$(readlink -f "$0")")
-declare -A BIN=([impg14]=$W/bin/impg14/impg [main]=/moosefs/guarracino/tools/impg-main-b271cb8/impg [main-swfix]=/moosefs/guarracino/tools/impg-main-b271cb8-swfix/impg)
+declare -A BIN=([impg14]=$W/bin/impg14/impg [main2f0]=/moosefs/guarracino/tools/impg-main-2f053bd/impg [main2f0-gfasortfix]=/moosefs/guarracino/tools/impg-main-2f053bd-gfasortfix/impg [main]=/moosefs/guarracino/tools/impg-main-b271cb8/impg [main-swfix]=/moosefs/guarracino/tools/impg-main-b271cb8-swfix/impg)
 declare -A T=([chrIV]=16 [chrV]=8)
 mkdir -p $W/runs/${TAG:-compare}
 printf "bin\tchr\tthreads\texit\twall_s\tgfa_md5\n" > $W/${TAG:-compare}.tsv

@@ -38,6 +38,13 @@ impg 14b4840 binary (povu bf2630b) on octopus02 at /scratch/guarracino/tmp/impg-
 
 After choosing on chrV, we run the chosen setting and today's on chrIV (1.40-1.57 Mb per haplotype, no rDNA array, unlike chrXII), with its own FastGA PAF (impg align) and its own PGGB -p 75 graph, and report both.
 
-## Status (2026-12-12 20:42 MST)
+## Missing calls: one counter
 
-results/chrV.partial.tsv holds 5 of 8 chrV settings (run.sh with -t 8, 4 runs in parallel, so times include contention; timing.sh gives sequential times). The first batch failed at 01-normalize.sh because the frozen copy lacked experiments/yeast235/vcf_compare.py; we added it from b591f33 and reran 5,4,6,2,24,1, 1,4,6,2,26,1, 2,4,6,2,26,1, 2,4,6,2,24,1 (running). chrIV holdout inputs (prep.sh chrIV: FastGA PAF 14,406 records, PGGB -p 75) are running.
+The earlier "8,451 missing calls" for CR85 was PGGB's count, not impg's: experiments/indel-concordance/results/pggb.hapcounts.tsv line 9 (CR85#0 alt 35,346, ref 28,244, missing 8,451). impg's count with today's scores was already 46,237 (experiments/indel-concordance/results/impg.hapcounts.tsv), and our rerun of 5,4,6,2,24,1 gives the same 46,237. Both come from the same counter, experiments/indel-concordance/hapvcf.py line 34, which adds 1 for every VCF record where the haplotype has no allele ('.'). That count grows with the number of records (79,510 impg records today vs 52,987 with 1,4,6,2,26,1), so settings with more records show more missing calls. table.py now also writes missing_frac_divergent, the missing records of CR85, IFO1802 and ZP591 divided by all their records: today 0.4941, 1,4,6,2,26,1 0.5945, the intermediate settings 0.5235-0.5529.
+
+## Results
+
+- results/chrV.povu-bf2630b.tsv: 8 settings, impg 14b4840 gfa2vcf (povu bf2630b), default vcfwave, scripts b591f33. Times from run.sh (8 threads, 4 runs at once).
+- results/chrV.povu-b9ac5d6-wave.tsv: the same 8 graphs, VCF from povu b9ac5d6 (vcf-povu.sh, the calls of impg 205a0b6 gfa2vcf), vcfwave -p 0,19,39,3,39,3 (VCFWAVE_OPTS), scripts f0daaf3. Rule thresholds = today's row in the same table.
+- results/chrV.timing.tsv: timing.sh, one graph at a time, 24 threads, octopus04.
+- results/chrIV.*: holdout.

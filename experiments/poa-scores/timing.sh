@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Graph wall time and smoothing time of each POA setting, one impg graph at a time with -t THREADS on an otherwise
-# idle machine (run.sh runs settings in parallel, so its times include contention). Checks that each graph's md5 equals
+# idle machine (run.sh runs settings in parallel, so its times include contention). D (env): root with bin/impg14 and poa-scores. Checks that each graph's md5 equals
 # the run.sh graph of the same setting. Usage: timing.sh CHR THREADS SETTING...   (on octopus02, after run.sh)
 set -euxo pipefail
 export TZ=MST7
 CHR=$1; T=$2; shift 2
-D=/scratch/guarracino/tmp/impg-paper/indels; R=$D/poa-scores; I=$R/$CHR/in; O=$R/$CHR/timing
+D=${D:-/scratch/guarracino/tmp/impg-paper/indels}; R=$D/poa-scores; I=$R/$CHR/in; O=$R/$CHR/timing
 export PATH=$D/bin/impg14:$PATH
 log() { echo "[$(date '+%F %T %Z')] $*" >&2; }
 mkdir -p "$O"; cd "$O"

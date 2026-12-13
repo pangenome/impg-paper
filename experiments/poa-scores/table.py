@@ -10,7 +10,7 @@ SUB = os.environ.get('SUB', '')
 d = sys.argv[1]
 cols = ['scores', 'graph_bp', 'nodes', 'smoothing_s', 'graph_wall_s', 'threads', 'gap_pairs', 'strict_indels_impg',
         'ti_indel_precision', 'ti_indel_recall', 'ti_snv_precision', 'ti_snv_recall',
-        'missing_CR85', 'missing_IFO1802', 'missing_ZP591', 'missing_other_mean', 'meets_rule']
+        'missing_CR85', 'missing_IFO1802', 'missing_ZP591', 'missing_frac_divergent', 'missing_other_mean', 'meets_rule']
 rows = []
 for s in sys.argv[2:]:
     p = os.path.join(d, s.replace(',', '_'))
@@ -27,10 +27,16 @@ for s in sys.argv[2:]:
         if f[0] == 'strict' and f[1] == 'indel': r['strict_indels_impg'] = f[2]
         if f[0] == 'ti' and f[1] in ('indel', 'snv'):
             r[f'ti_{f[1]}_precision'], r[f'ti_{f[1]}_recall'] = f[6], f[7]
-    miss = {}
+    # hapvcf.py counts, per haplotype, VCF records whose allele is missing ('.'): the count grows with the number of
+    # records, so missing_frac_divergent divides by all records of CR85, IFO1802 and ZP591 (alt + ref + missing + conflict)
+    miss, tot = {}, {}
     for l in open(os.path.join(v, 'strict/hap/impg.hapcounts.tsv')):
         f = l.rstrip('\n').split('\t')
-        if f[0] != 'haplotype': miss[f[0].split('#')[0] + '#' + f[0].split('#')[1]] = int(f[3])
+        if f[0] != 'haplotype':
+            k = f[0].split('#')[0] + '#' + f[0].split('#')[1]
+            miss[k], tot[k] = int(f[3]), sum(int(x) for x in f[1:5])
+    div = ('CR85#0', 'IFO1802#0', 'ZP591#0')
+    r['missing_frac_divergent'] = f'{sum(miss[h] for h in div) / sum(tot[h] for h in div):.4f}'
     for h in ('CR85', 'IFO1802', 'ZP591'): r[f'missing_{h}'] = str(miss[h + '#0'])
     other = [v for k, v in miss.items() if k.split('#')[0] not in ('CR85', 'IFO1802', 'ZP591', 'S288C')]
     r['missing_other_mean'] = f'{sum(other) / len(other):.0f}'

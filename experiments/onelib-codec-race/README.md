@@ -121,3 +121,15 @@ The lock in our fix is not measurable. Its share of perf samples rounds to 0.00%
 ## Files
 
 `results/`: correct.tsv, asan.tsv, tsan.tsv, time.tsv, time.summary.tsv, perf.tsv, md5.tux08.txt. `logs/`: the `set -x` log of every step. Large files stay on the hosts: tux08:/scratch/guarracino/tmp/impg-paper/onelib-race (sources, binaries, inputs including y9x32.paf of 1.6 GB, perf data), tux06, tux07 and tux09 under the same path (binaries, inputs, per-run outputs), and octopus01:/tmp/impg-paper/onelib-race (TSan build and outputs).
+
+## Adopting ae38ddc in the fork (2026-12-13)
+
+The user chose Richard's fix (c) for the FASTGA fork. Branch `onelib-ae38ddc` of AndreaGuarracino/FASTGA, commit d062fba (one commit on 7d8b5e0): reverts c178fc3 and applies `ae38ddc-on-fastga-bd3d794.patch`. PR https://github.com/AndreaGuarracino/FASTGA/pull/14 (not merged). The fork runs no GitHub Actions (0 workflow runs, also for PR #13), so it has no CI result. fastga-rs bump: https://github.com/pangenome/fastga-rs/pull/35 (not merged).
+
+- `06-pr-build.sh d062fba` (tux08, 09:24 MST): b = 7d8b5e0 and pr = d062fba differ only in ONElib.c and ONElib.h. pr ONElib.c 69938d032a273481e4afd1a2e86d386f and ONElib.h 2e3cbdbc6a7c4692862a34bd5e854dcf, equal to c. All 6 pr binaries have the md5 of the c binaries and all 6 b binaries the md5 of the b binaries in `results/md5.tux08.txt` (`results/pr-md5.tux08.txt`).
+- `01-input.sh` with `W=.../onelib-pr` rebuilt the inputs, md5 equal to the Inputs section (y9.fa 649ff667, aic_asg.paf c6cdf869, y9.paf add27f0d).
+- `02-correct.sh pr` and `02-correct.sh b` (tux08, at the same time, `results/pr-correct.tsv`): pr failed 0 of 160 -T8 runs, 0 of 40 -T32 runs and 0 of 6 -T1 runs. b failed 0 of 160, 0 of 40 and 0 of 6. Every run gives 3ad5cfa4f95c / eb3efecb9404 (aic_asg) and 9e5eeeca850b / da06ace5bc9b (y9), the same as the Correctness table.
+- `07-fastga-e2e.sh` (tux08, `results/pr-e2e.tsv`): FastGA -T32, AIC_0 vs ASG_0 (2,698 records) and y9 vs y9 (31,975 records), as .1aln, its ALNtoPAF round trip and -pafx. b and pr give the same md5 in all 6 comparisons. Wall time 1.25 s vs 1.26 s (aic_asg .1aln) and 5.53 s vs 5.53 s (y9 .1aln).
+- `08-fastga-rs.sh deps/fastga-onelib-ae38ddc main` (tux07, cargo 1.96.0): `cargo test --release -- --test-threads=1` passed 75, failed 0 on the bump branch and 75, 0 on main 5a20e21 (`logs/fastga-rs.*.test.log`).
+
+fastga-rs links ONElib from onecode-rs e535096, which carries our c178fc3, and compiles FastGA.c and the other C files against FASTGA's ONElib.h. After the bump the two headers differ in the tail of OneInfo (`listShared` added) and OneFile (`fieldLock` removed). No C file outside ONElib.c in FASTGA or fastga-rs reads those fields (grep of `listTack`, `listShared`, `fieldLock`, `listLock`, `tempReadFiles`, `sizeof(OneFile)`, `sizeof(OneInfo)`).

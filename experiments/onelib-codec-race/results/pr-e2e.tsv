@@ -1,0 +1,13 @@
+variant	case	form	rc	wall_s	records	md5_sorted
+b	aic_asg	1aln	0	1.25	2698	35effb98b979
+b	aic_asg	1aln_roundtrip	0	NA	2698	64bf7fbf4a5e
+b	aic_asg	pafx	0	1.31	2698	64bf7fbf4a5e
+b	y9	1aln	0	5.53	31975	b75242cf4203
+b	y9	1aln_roundtrip	0	NA	31975	25325d7947b8
+b	y9	pafx	0	6.12	31975	25325d7947b8
+pr	aic_asg	1aln	0	1.26	2698	35effb98b979
+pr	aic_asg	1aln_roundtrip	0	NA	2698	64bf7fbf4a5e
+pr	aic_asg	pafx	0	1.33	2698	64bf7fbf4a5e
+pr	y9	1aln	0	5.53	31975	b75242cf4203
+pr	y9	1aln_roundtrip	0	NA	31975	25325d7947b8
+pr	y9	pafx	0	6.15	31975	25325d7947b8

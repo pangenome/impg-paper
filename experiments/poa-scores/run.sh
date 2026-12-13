@@ -2,11 +2,11 @@
 # Build one chromosome graph with one POA scoring (impg graph, pggb engine, FastGA PAF given), write its VCF with impg
 # gfa2vcf (povu bf2630b), compare it with PGGB and minimap2 (strict-compare.sh) and classify impg-only indels
 # (04-classify.sh), both from the frozen indel-concordance copy in $R/ic. Only --poa-scoring changes between runs.
-# Usage: [IMPGDIR=dir with impg] [GRAPH_ONLY=1] run.sh SCORES CHR [THREADS]   (on octopus02; inputs in $R/CHR/in from prep.sh; default impg $D/bin/impg14)
+# Usage: [R=root] [IMPGDIR=dir with impg] [GRAPH_ONLY=1] run.sh SCORES CHR [THREADS]   (on octopus02; inputs in $R/CHR/in from prep.sh; default impg $D/bin/impg14)
 set -euxo pipefail
 export TZ=MST7   # MST (UTC-7), the laptop's zone; octopus lacks tzdata
 S=$1; CHR=$2; T=${3:-24}
-D=/scratch/guarracino/tmp/impg-paper/indels; R=$D/poa-scores; I=$R/$CHR/in; P=$R/$CHR/${S//,/_}
+D=/scratch/guarracino/tmp/impg-paper/indels; R=${R:-$D/poa-scores}; I=$R/$CHR/in; P=$R/$CHR/${S//,/_}
 export PATH=${IMPGDIR:-$D/bin/impg14}:/gnu/store/3yj1pbygmz3zd31lgxqgbbxadihmbrfj-profile/bin:$PATH
 log() { echo "[$(date '+%F %T %Z')] $*" >&2; }
 for f in $CHR.fa.gz $CHR.fa.gz.fai $CHR.fa.gz.gzi aln.paf pggb.final.gfa pggb.final.S288C.vcf; do [ -s "$I/$f" ] || { log "missing $I/$f"; exit 1; }; done

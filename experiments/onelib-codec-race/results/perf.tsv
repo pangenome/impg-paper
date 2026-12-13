@@ -1,0 +1,6 @@
+bench	variant	task_clock_ms	context_switches	cpu_migrations	lock_sample_pct	top5_symbols
+repro32L	o1	23026.96	3898	96	0.00	21.50% _IO_file_xsputn@@GLIBC_2.2.5; 18.14% _IO_fwrite; 16.18% vcEncode; 15.35% writer; 6.08% oneWriteLine; 
+repro32L	o2	23082.40	3961	56	0.00	22.00% _IO_file_xsputn@@GLIBC_2.2.5; 18.08% _IO_fwrite; 16.38% vcEncode; 14.05% writer; 5.70% oneWriteLine; 
+repro32L	o3	23148.89	4019	47	0.00	23.69% _IO_file_xsputn@@GLIBC_2.2.5; 18.69% _IO_fwrite; 15.87% vcEncode; 12.44% writer; 5.95% __memmove_avx512_unaligned_erms; 
+PAFtoALN.y9x32	b	9227.87	1330	43	0.00	71.34% gen_1aln; 7.69% oneWriteLine; 6.71% vcEncode; 1.44% copy_user_enhanced_fast_string; 1.25% __memmove_avx512_unaligned_erms; 
+PAFtoALN.y9x32	c	9223.30	1957	175	0.00	71.88% gen_1aln; 7.82% oneWriteLine; 6.19% vcEncode; 1.42% copy_user_enhanced_fast_string; 1.18% __memmove_avx512_unaligned_erms; 

@@ -1,0 +1,7 @@
+bin	chr	threads	exit	wall_s	gfa_md5
+impg14	chrV	8	0	90.1	e09387c22d988d5f2da1122a75a0445b
+main	chrV	8	0	82.0	c8dea47be00550218fbddd4fe100bbd6
+main-swfix	chrV	8	0	99.3	c8dea47be00550218fbddd4fe100bbd6
+impg14	chrIV	16	0	117.8	f97f8758f029ca6efc77638b5dfb823f
+main	chrIV	16	124	1800.0	NA
+main-swfix	chrIV	16	0	147.0	116e35b7dd65b5ebb4e1694124461de3

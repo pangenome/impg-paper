@@ -1,0 +1,12 @@
+run	binary	chr	threads	exit	wall_s	gfa_md5
+impg14-chrIV-t16-a	impg 14b4840, guix build from octopus02 (seqwish 0a7e580)	chrIV	16	124	900.0	NA
+check/impg14-t16b	impg 14b4840, guix build from octopus02 (seqwish 0a7e580)	chrIV	16	124	900.0	NA
+check/impg14-t8	impg 14b4840, guix build from octopus02 (seqwish 0a7e580)	chrIV	8	124	900.0	NA
+check/swfix14-t16	impg 14b4840 + seqwish 6acef06 (PR 154), octopus01 build	chrIV	16	0	157.0	116e35b7dd65b5ebb4e1694124461de3
+check/swfix14-t8	impg 14b4840 + seqwish 6acef06 (PR 154), octopus01 build	chrIV	8	0	234.8	116e35b7dd65b5ebb4e1694124461de3
+check/swfix14-chrV-t8	impg 14b4840 + seqwish 6acef06 (PR 154), octopus01 build	chrV	8	0	103.4	c8dea47be00550218fbddd4fe100bbd6
+check/octo14-chrV-t8	impg 14b4840 (seqwish 0a7e580), octopus01 build	chrV	8	0	98.5	c8dea47be00550218fbddd4fe100bbd6
+extra/main-chrIV-r1	impg b271cb8 (seqwish 0a7e580), octopus01 build	chrIV	16	124	600.0	NA
+extra/main-chrIV-r2	impg b271cb8 (seqwish 0a7e580), octopus01 build	chrIV	16	124	600.0	NA
+extra/main-chrIV-r3	impg b271cb8 (seqwish 0a7e580), octopus01 build	chrIV	16	124	600.0	NA
+compare/main-chrIV	impg b271cb8 (seqwish 0a7e580), octopus01 build	chrIV	16	124	1800.0	NA

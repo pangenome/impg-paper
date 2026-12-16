@@ -55,3 +55,6 @@ Thresholds from today's row of results/chrV.povu-b9ac5d6-wave.tsv: indel precisi
 
 ## chrV with impg 5d53894 (gfasort unchop fix)
 results/chrV.impg-5d53894.tsv: the same 8 settings, inputs, povu b9ac5d6 and vcfwave -p 0,19,39,3,39,3 as results/chrV.povu-b9ac5d6-wave.tsv, only impg changes (5d53894, impg#439), built by rebuild.sh on octopus02 (2026-12-13, exit 0). Thresholds from this table's 5,4,6,2,24,1 row: indel precision 0.9515, indel recall 0.9626, SNV recall 0.9824. Two settings meet all three: 2,4,6,2,26,1 (58 gap pairs, indel P/R 0.9813/0.9702, SNV R 0.9916) and 2,4,6,2,24,1 (59 gap pairs, 0.9805/0.9721, SNV R 0.9904). The rule picks 2,4,6,2,26,1 by 1 gap pair. With impg 2f053bd the two were 67 and 66 gap pairs and the rule picked 2,4,6,2,24,1.
+
+## chrIV holdout
+results/chrIV.povu-b9ac5d6-wave.tsv: chrIV, impg 14b4840 plus the seqwish fix (pangenome/seqwish#154), before the gfasort unchop fix, povu b9ac5d6, vcfwave -p 0,19,39,3,39,3, 8 threads. The 5,4,6,2,24,1 row was finished by resume-chrIV.sh (2026-12-16) from its complete impg.wave.vcf after the first run failed on a full disk. 2,4,6,2,24,1 meets the rule against 5,4,6,2,24,1: 159 vs 1,125 gap pairs, indel P/R 0.9822/0.9655 vs 0.9192/0.9606, SNV P/R 0.9983/0.9826 vs 0.9939/0.9736. 2,4,6,2,26,1 was not run on chrIV.

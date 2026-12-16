@@ -1,0 +1,3 @@
+scores	graph_bp	nodes	smoothing_s	graph_wall_s	threads	gap_pairs	strict_indels_impg	ti_indel_precision	ti_indel_recall	ti_snv_precision	ti_snv_recall	missing_CR85	missing_IFO1802	missing_ZP591	missing_frac_divergent	missing_other_mean	meets_rule
+5,4,6,2,24,1	3155609	904625	302.4	417.7	8	1125	43501	0.9192	0.9606	0.9939	0.9736	89204	88832	88558	0.1506	54220	reference
+2,4,6,2,24,1	3300333	818516	275.1	386.8	8	159	32547	0.9822	0.9655	0.9983	0.9826	83053	82873	82091	0.1372	54134	yes

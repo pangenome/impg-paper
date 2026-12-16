@@ -1,0 +1,120 @@
+== run 49814241184 test (macos-latest) 153492118581 created 2026-12-16T14:18:48Z started 2026-12-16T14:18:52Z done 2026-12-16T14:37:01Z
+      3.0s Set up job
+      2.0s Run actions/checkout@v4
+      2.0s Checkout submodules
+     39.0s Install dependencies
+      2.0s Install Rust
+      0.0s Compute CPU signature for cache scoping
+     28.0s Run Swatinem/rust-cache@v2
+    392.0s Build
+      0.0s Verify companion binaries
+      1.0s Smoke test gfaffix
+     16.0s Smoke test wfmash
+      0.0s Smoke test FastGA
+    517.0s Test
+     36.0s Check examples compile
+     42.0s Clippy
+      1.0s Python tests
+      0.0s Post Run Swatinem/rust-cache@v2
+      2.0s Post Run actions/checkout@v4
+      4.0s Complete job
+== run 49814241184 test (ubuntu-latest) 153492122551 created 2026-12-16T14:18:48Z started 2026-12-16T14:01:11Z done 2026-12-16T14:17:30Z
+      1.0s Set up job
+      2.0s Run actions/checkout@v4
+      1.0s Checkout submodules
+     12.0s Install dependencies
+      1.0s Install Rust
+      0.0s Compute CPU signature for cache scoping
+      1.0s Run Swatinem/rust-cache@v2
+    534.0s Build
+      0.0s Verify companion binaries
+      0.0s Smoke test gfaffix
+      8.0s Smoke test wfmash
+      2.0s Smoke test FastGA
+    307.0s Test
+     58.0s Check examples compile
+     33.0s Clippy
+      5.0s Python tests
+     12.0s Post Run Swatinem/rust-cache@v2
+      0.0s Post Run actions/checkout@v4
+      0.0s Complete job
+== run 49814241184 test (ubuntu-24.04-arm) 153492216655 created 2026-12-16T14:18:56Z started 2026-12-16T14:01:15Z done 2026-12-16T14:12:17Z
+      2.0s Set up job
+      2.0s Run actions/checkout@v4
+      1.0s Checkout submodules
+     25.0s Install dependencies
+      3.0s Install Rust
+      0.0s Compute CPU signature for cache scoping
+     15.0s Run Swatinem/rust-cache@v2
+    228.0s Build
+      0.0s Verify companion binaries
+      0.0s Smoke test gfaffix
+      8.0s Smoke test wfmash
+      2.0s Smoke test FastGA
+    315.0s Test
+     24.0s Check examples compile
+     29.0s Clippy
+      5.0s Python tests
+      0.0s Post Run Swatinem/rust-cache@v2
+      0.0s Post Run actions/checkout@v4
+      0.0s Complete job
+== run 49823146489 test (macos-latest) 153510794330 created 2026-12-16T14:43:24Z started 2026-12-16T14:48:28Z done 2026-12-16T15:04:16Z
+      2.0s Set up job
+      3.0s Run actions/checkout@v4
+      3.0s Checkout submodules
+     28.0s Install dependencies
+      2.0s Install Rust
+      0.0s Compute CPU signature for cache scoping
+     29.0s Run Swatinem/rust-cache@v2
+    325.0s Build
+      1.0s Verify companion binaries
+      0.0s Smoke test gfaffix
+      9.0s Smoke test wfmash
+      0.0s Smoke test FastGA
+    487.0s Test
+     25.0s Check examples compile
+     28.0s Clippy
+      1.0s Python tests
+      0.0s Post Run Swatinem/rust-cache@v2
+      0.0s Post Run actions/checkout@v4
+      2.0s Complete job
+== run 49823146489 test (ubuntu-latest) 153510794964 created 2026-12-16T14:43:24Z started 2026-12-16T14:43:27Z done 2026-12-16T14:57:27Z
+      2.0s Set up job
+      1.0s Run actions/checkout@v4
+      2.0s Checkout submodules
+     17.0s Install dependencies
+      1.0s Install Rust
+      0.0s Compute CPU signature for cache scoping
+      1.0s Run Swatinem/rust-cache@v2
+    436.0s Build
+      0.0s Verify companion binaries
+      0.0s Smoke test gfaffix
+      7.0s Smoke test wfmash
+      2.0s Smoke test FastGA
+    280.0s Test
+     47.0s Check examples compile
+     26.0s Clippy
+      4.0s Python tests
+     10.0s Post Run Swatinem/rust-cache@v2
+      0.0s Post Run actions/checkout@v4
+      0.0s Complete job
+== run 49823146489 test (ubuntu-24.04-arm) 153510794985 created 2026-12-16T14:43:24Z started 2026-12-16T14:43:29Z done 2026-12-16T14:54:09Z
+      1.0s Set up job
+      1.0s Run actions/checkout@v4
+      1.0s Checkout submodules
+     18.0s Install dependencies
+      2.0s Install Rust
+      0.0s Compute CPU signature for cache scoping
+     13.0s Run Swatinem/rust-cache@v2
+    222.0s Build
+      0.0s Verify companion binaries
+      0.0s Smoke test gfaffix
+      8.0s Smoke test wfmash
+      1.0s Smoke test FastGA
+    313.0s Test
+     24.0s Check examples compile
+     27.0s Clippy
+      6.0s Python tests
+      0.0s Post Run Swatinem/rust-cache@v2
+      0.0s Post Run actions/checkout@v4
+      0.0s Complete job

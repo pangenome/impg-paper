@@ -13,6 +13,9 @@ the impg graph, a diagnostic), syng.old and syng.default (06-syng.sh).
 An impg call names CONTIG:START-END; it is scored as the COSIGT sequence of the same contig that overlaps it most. A call
 with no overlapping COSIGT sequence is scored on its own interval (from the chromosome partition, oriented by the call's
 strand) and flagged own_sequence; a missing call is NO_CALL with QV NA (counted as not high quality).
+Rerun and full run (environment FULL=1, user 2026-12-16): samples = FULL_SAMPLES or the 38 samples x 1X, 2X, 5X, 30X
+(SAMPLE_1X, SAMPLE_2X, SAMPLE_5X, SAMPLE = 30X), methods cosigt (published table of the sample's depth), cosigt.ours (COSIGT
+4b345e6 run to the end on our inputs, 04-cosigt-inputs.sh genotype), graph (16-graph-pair.sh) and syng.default (06-syng.sh).
 Usage: 07-score.py OUT.tsv THREADS REGION_LABEL...   (lambda01; empty label list = every region)"""
 import gzip, os, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
@@ -22,20 +25,33 @@ EDLIB = f'{W}/containers/1c32008fcf9e1486aedf4d404b226f33.simg'
 PILOT = 'HG00438 HG00621 HG00673 HG00733 HG00735'.split()
 WHOLE = 'HG00438whole'   # HG00438 realigned from the whole CRAM (03c-whole.sh): truth HG00438, graph calls in graph.whole/
 SAMPLES = PILOT + ([WHOLE] if os.path.exists(f'{W}/graph.whole/done') or os.path.exists(f'{W}/syng/chr1/{WHOLE}.old.calls.tsv') else [])
-def truth_of(s): return s[:-len('whole')] if s.endswith('whole') else s
+def truth_of(s): return s[:-len('whole')] if s.endswith('whole') else s.split('_')[0]
 def gdir(s): return f'{W}/graph.whole' if s.endswith('whole') else f'{W}/graph'
 METHODS = ('cosigt', 'graph', 'graph.cosigt', 'syng.old', 'syng.default')
+FULL = bool(os.environ.get('FULL'))
+F = '/moosefs/guarracino/impg-paper/genotype-human-full'
+SYNGD = f'{W}/syng'
+if FULL:
+    RES = f'{F}/scripts/resources'
+    ALL = [l.strip().rsplit('/', 1)[1].replace('.final.cram', '') for l in open(f'{RES}/1000G.hprcy1.txt') if l.strip()]
+    SAMPLES = os.environ.get('FULL_SAMPLES', '').split() or [s + ('' if d == '30X' else '_' + d) for s in ALL for d in ('1X', '2X', '5X', '30X')]
+    METHODS = ('cosigt', 'cosigt.ours', 'graph', 'syng.default')
+    SYNGD = f'{F}/syng'
+    def gdir(s): return f'{F}/graph'
+def depth_of(s): return s.split('_')[1] if '_' in s else '30X'
 out_path, threads, labels = sys.argv[1], int(sys.argv[2]), sys.argv[3:]
 def log(m): print(f"[{time.strftime('%FT%T%z')}] 07-score: {m}", file=sys.stderr, flush=True)
 regions = [l.split('\t')[:4] for l in open(f'{RES}/cmrgs_refined.hprcy1.bed')]
 regions = [(c, int(s), int(e), g.strip()) for c, s, e, g in regions]
 if labels: regions = [x for x in regions if f'{x[0]}_{x[1]}_{x[2]}' in labels]
-pub = {}
-with gzip.open(f'{RES}/cosigt_locityper_cmrgs_hprcy1_30X.tsv.gz', 'rt') as f:
-    h = f.readline().rstrip('\n').split('\t')
-    for l in f:
-        x = dict(zip(h, l.rstrip('\n').split('\t')))
-        if x['sample'] in PILOT: pub[x['sample'], x['region']] = x
+pub = {}   # (sample name as in SAMPLES, region) -> published row of the sample's depth
+for d in sorted({depth_of(s) for s in SAMPLES if not s.endswith('whole')}):
+    with gzip.open(f'{RES}/cosigt_locityper_cmrgs_hprcy1_{d}.tsv.gz', 'rt') as f:
+        h = f.readline().rstrip('\n').split('\t')
+        for l in f:
+            x = dict(zip(h, l.rstrip('\n').split('\t')))
+            s = x['sample'] + ('' if d == '30X' else '_' + d)
+            if s in SAMPLES: pub[s, x['region']] = x
 def parse_iv(s):
     """CONTIG:START-END[(STRAND)] -> (contig, start, end, strand or None)"""
     st = None
@@ -44,7 +60,7 @@ def parse_iv(s):
     return ctg, int(a), int(b), st
 def graph_call(r, s):
     p = f'{gdir(s)}/{r}/{s}.cos.tsv'
-    if not os.path.exists(f'{gdir(s)}/{r}/done') or not os.path.exists(p): return None, 'graph path did not finish'
+    if not os.path.exists(f'{gdir(s)}/{r}/' + (f'{s}.done' if FULL else 'done')) or not os.path.exists(p): return None, 'graph path did not finish'
     rows = [x.rstrip('\n').split('\t') for x in open(p) if x.strip()]
     hdr = [x for x in rows if x[0] == '#rank']; calls = [x for x in rows if not x[0].startswith('#')]
     if not hdr or not calls: return None, 'no call row'
@@ -54,16 +70,20 @@ def graph_call(r, s):
         ctg, ps, pe, _ = parse_iv(path)
         out.append((ctg, ps + int(a), ps + int(b), st))
     return out, 'ok'
-def graph_cosigt_call(r, s):
-    p = f'{gdir(s)}/{r}/cosigt/{s}/{r}/{r}.cosigt_genotype.tsv'
-    if not os.path.exists(f'{gdir(s)}/{r}/cosigt.done') or not os.path.exists(p): return None, 'graph.cosigt did not finish'
+def graph_cosigt_call(r, s, c=None):
+    if c is not None:   # cosigt.ours: COSIGT's own output on our inputs
+        p = f'{F}/cosigt-results/cosigt/{s}/{c}/{r}/{r}.cosigt_genotype.tsv'
+        if not os.path.exists(p): return None, 'cosigt.ours did not finish'
+    else:
+        p = f'{gdir(s)}/{r}/cosigt/{s}/{r}/{r}.cosigt_genotype.tsv'
+        if not os.path.exists(f'{gdir(s)}/{r}/cosigt.done') or not os.path.exists(p): return None, 'graph.cosigt did not finish'
     rows = [x.rstrip('\n').split('\t') for x in open(p) if x.strip()]
     if len(rows) < 2: return None, 'no call row'
     h = rows[0]; x = dict(zip(h, rows[1]))
     return [parse_iv(x['haplotype.1']), parse_iv(x['haplotype.2'])], 'ok'
 syng_cache = {}
 def syng_call(r, s, rule, c):
-    p = f'{W}/syng/{c}/{s}.{rule}.calls.tsv'
+    p = f'{SYNGD}/{c}/{s}.{rule}.calls.tsv'
     if p not in syng_cache:
         d = {}
         if os.path.exists(p):
@@ -115,7 +135,7 @@ def one_region(reg):
                 o = min(b, b2) - max(a, a2)
                 if o > bo: best, bo = n, o
         return best
-    tmp = tempfile.mkdtemp(dir=f'{W}/score/tmp'); jobs = []; files = {}
+    tmp = tempfile.mkdtemp(dir=TMP); jobs = []; files = {}
     def seqfile(key, maker):
         if key not in files:
             files[key] = f'{tmp}/{len(files)}.fa'; maker(files[key])
@@ -124,7 +144,7 @@ def one_region(reg):
     def own_file(ctg, a, b, s): return seqfile(('o', ctg, a, b, s), lambda o: faidx(f'{R}/minimap2/{c}/{c}.fasta.gz' if ctg.startswith('grch38#') else f'{PART}/{c}.fa.gz', f'{ctg}:{a + 1}-{b}', s == '-', o))
     for s in SAMPLES:
         truth = sorted(n for n in names if n.split('#')[0] == truth_of(s))
-        p = pub.get((truth_of(s), r))
+        p = pub.get((s if FULL else truth_of(s), r))
         for m in METHODS:
             base = [m, s, r, gene]
             if len(truth) != 2:
@@ -136,7 +156,7 @@ def one_region(reg):
                 if miss: rows.append(base + ['published_name_not_in_our_fasta:' + ','.join(miss)] + preds + ['NA'] * 7); continue
                 pf = [cos_file(x) for x in preds]; how = ['cosigt_name', 'cosigt_name']
             else:
-                call, why = graph_call(r, s) if m == 'graph' else graph_cosigt_call(r, s) if m == 'graph.cosigt' else syng_call(r, s, m.split('.')[1], c)
+                call, why = graph_call(r, s) if m == 'graph' else graph_cosigt_call(r, s) if m == 'graph.cosigt' else graph_cosigt_call(r, s, c) if m == 'cosigt.ours' else syng_call(r, s, m.split('.')[1], c)
                 if call is None: rows.append(base + ['NO_CALL:' + why] + ['NA'] * 7 + ([p['QV_1_cosigt'], p['QV_2_cosigt']] if p else ['NA', 'NA'])); continue
                 preds, pf, how = [], [], []
                 for ctg, a, b, st2 in call:
@@ -159,7 +179,8 @@ def one_region(reg):
     subprocess.run(['rm', '-rf', tmp], check=True)
     log(f'{r} ({gene}): {sum(x[4] == "ok" for x in rows)} of {len(rows)} method-sample rows scored, {len(jobs)} alignments')
     return rows
-os.makedirs(f'{W}/score/tmp', exist_ok=True)
+TMP = f'{F}/score/tmp' if FULL else f'{W}/score/tmp'
+os.makedirs(TMP, exist_ok=True)
 log(f'start: {len(regions)} regions, samples {SAMPLES}, {threads} threads')
 with ThreadPoolExecutor(threads) as ex: res = list(ex.map(one_region, regions))
 with open(out_path, 'w') as o:

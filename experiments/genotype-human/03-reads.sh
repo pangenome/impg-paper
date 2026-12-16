@@ -14,7 +14,7 @@ set -euxo pipefail
 source "$(dirname "$0")/config.sh"
 BWA="apptainer exec -B $W $W/containers/2f5380967440a83c1bd58df97f9c8625.simg bwa"   # docker://davidebolo1993/bwa:0.7.18 (COSIGT 4b345e6 bwa container)
 MARGIN=20000
-O=$W/reads; mkdir -p "$O"
+O=$READS; mkdir -p "$O"
 if [ "$1" = index ]; then
   [ -s "$O/bwa_index.done" ] || { timed "$O/steps.tsv" bwa_index $BWA index "$REF"; echo done > "$O/bwa_index.done"; }
   exit 0

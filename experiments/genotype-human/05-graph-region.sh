@@ -16,19 +16,19 @@
 set -euxo pipefail
 source "$(dirname "$0")/config.sh"
 C=$1; ST=$2; EN=$3; r=${C}_${ST}_${EN}
-R=$W/cosigt-run/results; D=$W/graph$SFX/$r; mkdir -p "$D"; cd "$D"
+R=$W/cosigt-run/results; D=$GRAPH/$r; mkdir -p "$D"; cd "$D"
 BWA=$CS/4d9857c95df2fc38b7fb5cb19dfa44be.simg; GFI=$CS/1655442057f25b4c19bee3ecfa4e4b76.simg; SAM=$CS/396a7defa7848f99bccc0875e7de0d95.simg
 T=$D/steps.tsv; [ -s graph.done ] || : > "$T"
-step() { local n=$1 tf; shift; tf=$(mktemp -p "$D"); local rc=0; /usr/bin/time -f '%e\t%M' -o "$tf" bash -c "$*" || rc=$?; printf '%s\t%s\t%s\t%s\n' "$r" "$n" "$rc" "$(tail -1 "$tf")" >> "$T"; rm -f "$tf"; return "$rc"; }
+step() { local n=$1 tf; shift; tf=$(mktemp -p "$D"); local rc=0; /usr/bin/time -f '%e\t%U\t%S\t%M' -o "$tf" bash -c "$*" || rc=$?; printf '%s\t%s\t%s\t%s\n' "$r" "$n" "$rc" "$(tail -1 "$tf")" >> "$T"; rm -f "$tf"; return "$rc"; }
 BP=$R/impg/$C/$r/$r.noblck.merged.filtered.bedpe.gz
 [ -s "$R/bedtools/getfasta/$C/$r/$r.fasta.gz.fai" ] || { log "$r: COSIGT made no allele FASTA"; exit 1; }
 { zcat "$BP" | cut -f1 | sort -u; echo "grch38#1#$C"; } > subset.txt
 log "start graph path $r: COSIGT kept $(zcat "$BP" | wc -l) intervals on $(($(wc -l < subset.txt) - 1)) contigs, its FASTA has $(wc -l < "$R/bedtools/getfasta/$C/$r/$r.fasta.gz.fai") sequences"
 # impg defect: --sequence-files refuses .fa.gz next to .fasta.gz ("Mixed file types not supported", sequence_index.rs
 # compares the literal extensions), so COSIGT's GRCh38 chromosome is linked under a .fa.gz name (same bytes)
-mkdir -p "$W/graph-ref"; for x in "" .fai .gzi; do ln -sfn "$R/minimap2/$C/$C.fasta.gz$x" "$W/graph-ref/$C.grch38.fa.gz$x"; done
+mkdir -p "$W/graph-ref"; for x in "" .fai .gzi; do [ -e "$W/graph-ref/$C.grch38.fa.gz$x" ] || ln -sfn "$R/minimap2/$C/$C.fasta.gz$x" "$W/graph-ref/$C.grch38.fa.gz$x"; done   # links made by the pilot, kept (concurrent ln -sfn can fail)
 if [ ! -s graph.done ]; then
-step query "'$IMPG_BIN' query -a '$R/minimap2/$C/$C.paf.gz' -i '$W/impg-index/$C.impg' -r 'grch38#1#$C:$ST-$EN' -d 200000 --subset-sequence-list subset.txt --sequence-files '$PART/$C.fa.gz' '$W/graph-ref/$C.grch38.fa.gz' -o gfa --force-large-region -O g.gfa -t 1 -v 1 > query.log 2>&1"
+step query "'$IMPG_BIN' query -a '$R/minimap2/$C/$C.paf.gz' -i '$IDX/$C.impg' -r 'grch38#1#$C:$ST-$EN' -d 200000 --subset-sequence-list subset.txt --sequence-files '$PART/$C.fa.gz' '$W/graph-ref/$C.grch38.fa.gz' -o gfa --force-large-region -O g.gfa -t 1 -v 1 > query.log 2>&1"
 python3 -I "$S/gfa_paths.py" g.gfa > paths.fa 2> paths.log
 echo 0 > graph.done
 fi

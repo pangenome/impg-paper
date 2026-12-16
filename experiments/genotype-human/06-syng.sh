@@ -14,9 +14,12 @@
 set -euxo pipefail
 source "$(dirname "$0")/config.sh"
 C=$1; T=$2; ONLY=${3:-}
-R=$W/cosigt-run/results; D=$W/syng/$C; mkdir -p "$D"; cd "$D"
+R=$W/cosigt-run/results; D=$SYNGD/$C; mkdir -p "$D"; cd "$D"
+# full run: the pilot SYNG index of the chromosome is reused (impg aebe6c2..4c9ab4f1 change no index-building code: src/syng.rs,
+# src/syng_parallel.rs and the syng dependency are the same), linked read only
+if [ -n "${FULL:-}" ] && [ ! -e panel.syng.done ]; then for f in "$W/syng/$C"/panel.* "$W/syng/$C"/grch38.fa.gz*; do ln -sfn "$f" .; done; fi
 TAB=$D/steps.tsv
-awk -v c="$C" -v OFS='\t' '$1 == c {print "grch38#1#" $1, $2, $3, $1 "_" $2 "_" $3}' "$RES/cmrgs_refined.hprcy1.bed" > targets.bed
+[ -s targets.bed ] || { awk -v c="$C" -v OFS='\t' '$1 == c {print "grch38#1#" $1, $2, $3, $1 "_" $2 "_" $3}' "$RES/cmrgs_refined.hprcy1.bed" > targets.bed.part; mv targets.bed.part targets.bed; }
 log "start SYNG path $C: $(wc -l < targets.bed) regions, impg $IMPG_BIN ($("$IMPG_BIN" --version))"
 [ -s grch38.fa.gz.fai ] || { samtools faidx "$REF" "$C" | sed "1 s/^.*$/>grch38#1#$C/" | bgzip -c > grch38.fa.gz; samtools faidx grch38.fa.gz; }
 if [ ! -s panel.syng.done ]; then
@@ -28,6 +31,7 @@ fi
 log "$C index: $(du -cb panel.* | tail -1 | cut -f1) bytes"
 [ "$ONLY" != index ] || exit 0
 for s in $SAMPLES; do
+  [ ! -s "$s.syng.done" ] || { log "$C $s: done before, kept"; continue; }
   : > "$s.reads.list"
   while read -r g st en r; do
     m=$R/samtools/fasta/$s/$C/$r/$r.mapped.fasta.gz; u=$R/kfilt/$s/$C/$r/$r.unmapped.fasta.gz
@@ -38,13 +42,14 @@ for s in $SAMPLES; do
   log "$C $s: $(cut -d' ' -f1 "$s.dedup.txt") reads kept, $(cut -d' ' -f2 "$s.dedup.txt") duplicates across overlapping regions left out"
   timed "$TAB" "$s.map.pack" "$IMPG_BIN" map -a panel -q "$s.fa" -o pack -O "$s.pack" -t "$T" > "$s.map.pack.log" 2>&1
   timed "$TAB" "$s.map.gaf" "$IMPG_BIN" map -a panel -q "$s.fa" -o gaf -O "$s.gaf" -t "$T" > "$s.map.gaf.log" 2>&1
-  for rule in old default; do
+  for rule in ${SYNG_RULES:-old default}; do   # full run: SYNG_RULES=default (#406 merged, the old rule is gone from the paper)
     opt=""; [ $rule = old ] && opt="--min-span-fraction 0.8 --min-anchor-ratio 0"
     timed "$TAB" "$s.infer.$rule" "$IMPG_BIN" genotype-infer -a panel -p "$s.pack" --gaf "$s.gaf" --target-bed targets.bed --ploidy 2 --stitch none $opt \
       --sequence-files "$PART/$C.fa.gz" grch38.fa.gz -t "$T" -O "$s.$rule.calls.tsv" > "$s.infer.$rule.log" 2>&1
     log "$C $s $rule: $(grep -vc '^#' "$s.$rule.calls.tsv") call rows, $(grep -c 'NO_CALL' "$s.$rule.calls.tsv") NO_CALL"
   done
   rm "$s.fa"
+  echo 0 > "$s.syng.done"
 done
 echo 0 > "done$SFX"
 log "end SYNG path $C"

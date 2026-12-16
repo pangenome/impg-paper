@@ -161,3 +161,34 @@ Calls, HG00438 with the subset against HG00438 with the whole CRAM (323 scored r
 
 The graph path changes its call in 23 regions, 7 of them with less than 0.1% of reads different, because its called and truth pairs differ by a median cosine of 0.0027 (above). The SYNG path and `graph.cosigt` change only in the regions with the largest read differences (KCNE1, TRAPPC10, DNMT3L for SYNG). The subset realignment moves the high-quality fraction of HG00438 by 2 to 3 of 646 haplotype QVs for every method, and the conclusions above do not change.
 We deleted the whole-CRAM BAM (33.7 GB) after the run.
+
+## Pilot rerun with impg 4c9ab4f1 (user 2026-12-16)
+
+Question: with the fixes merged since the pilot, how far is impg from COSIGT on the pilot, and what does each tool cost in time and memory?
+User decision 2026-12-16: rerun the 5-sample pilot first, record wall time, CPU time and peak RSS of every step of impg and COSIGT on lambda01, and wait for the user's go before the 38-sample run.
+
+- impg: pangenome/impg main 4c9ab4f1 (2026-12-16), with POA scoring default 2,4,6,2,24,1 (#440), povu b9ac5d6 (#434), `genotype cos --node-mask repeat` on by default (#437), seqwish phase-1 BFS fix (#438), gfasort unchop fix (#439). Source `lambda01:/moosefs/guarracino/impg-paper/genotype-human-full/impg-4c9ab4f1`, binary `lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/genotype-human/impg-target-4c9ab4f1/release/impg`, built by `FULL=1 00-build.sh` (target directory on nvme3n1, 1.2 GB, because rust-lld crashed when it linked on /moosefs, and impg finds the FastGA binaries of fastga-rs in its target directory).
+- Samples: the 5 pilot samples (HG00438, HG00621, HG00673, HG00733, HG00735), 30X, the same realigned BAMs and the same COSIGT-recruited reads as the pilot.
+- Regions: the 326 CMRG regions of `resources/cmrgs_refined.hprcy1.bed`.
+- Work directory: `lambda01:/moosefs/guarracino/impg-paper/genotype-human-full/` (F), because `/mnt/nvme3n1` was 94% full (940 GB free of 14 TB, 2026-12-16 15:56 CET). Inputs shared with the pilot (partitions, COSIGT graph-phase outputs and recruited reads, SYNG indexes, containers) are read from the pilot directory.
+- Settings: `config.sh` with `FULL=1 FULL_SAMPLES="HG00438 HG00621 HG00673 HG00733 HG00735"`.
+
+Methods:
+
+- `graph`: the impg graph path as in the pilot, with the region graphs rebuilt by impg 4c9ab4f1 (`05-graph-region.sh` with `GRAPH_ONLY=1`), then per region-sample `16-graph-pair.sh`: bwa-mem2 + gfainject as in the pilot, `impg project --graph-contribution-model length-normalized --weight-queries -o pack-tsv` (the pilot wrote the `-o proj` bundle, the same pack plus a copy of the GAF and `read-contributions.tsv`, up to 33 GB per sample-region), `impg genotype cos -p PACK --ploidy 2 --top-n 1 --graph-contribution-model length-normalized --target-path TP` with the default node mask. We check pack-tsv against proj on HG00438 in 5 regions (`PROJ_CHECK`).
+- `syng.default`: the impg SYNG path as in the pilot (`06-syng.sh`), the pilot SYNG indexes (impg aebe6c2..4c9ab4f1 change no index-building code: `src/syng.rs`, `src/syng_parallel.rs` and the syng dependency are the same), `impg map` and `impg genotype-infer` of 4c9ab4f1 with the default candidate rule only (the pilot kept the old rule until #406 merged on 2026-12-12).
+- `cosigt.ours`: COSIGT 4b345e6 run to the end on the same inputs (`04-cosigt-inputs.sh genotype`: pggb_construct, odgi, panplexity, filter_nodes, bwa-mem2, gfainject, gafpack, make_clusters, cosigt), for its step times and its calls on our inputs. The published COSIGT calls stay the comparator of record.
+
+Time and memory: every impg step runs under GNU time (`%e %U %S %M`: wall s, user s, system s, peak RSS KiB) into the steps tables, COSIGT steps under Snakemake's benchmark files (s, max_rss, cpu_time). The steps shared by COSIGT and the impg graph path (minimap2 asm20, impg 0.3.3 projection, read recruitment) come from the pilot's Snakemake benchmark files on the same host.
+
+Commands (lambda01, each detached with a done-file `F/logs/STAGE.done` holding the exit code):
+
+```
+cd /moosefs/guarracino/impg-paper/genotype-human-full
+export FULL=1 FULL_SAMPLES="HG00438 HG00621 HG00673 HG00733 HG00735"
+nohup setsid bash -c 'bash scripts/17-rerun.sh graph 96-159 > logs/graph.log 2>&1; echo $? > logs/graph.done' &
+nohup setsid bash -c 'bash scripts/17-rerun.sh syng 160-223 > logs/syng.log 2>&1; echo $? > logs/syng.done' &
+nohup setsid bash -c 'bash scripts/17-rerun.sh cosigt 0-95 > logs/cosigt.log 2>&1; echo $? > logs/cosigt.done' &
+# after the three: scoring and tables
+nohup setsid bash -c 'bash scripts/17-rerun.sh score 0-63 > logs/score.log 2>&1; echo $? > logs/score.done' &
+```

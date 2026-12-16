@@ -8,9 +8,9 @@
 set -euxo pipefail
 source "$(dirname "$0")/config.sh"
 CPUS=$1; shift; N=$(taskset -c "$CPUS" nproc)
-R=$W/cosigt-run/results; G2=$W/graph$SFX; mkdir -p "$W/impg-index" "$G2"
+R=$W/cosigt-run/results; G2=$GRAPH; mkdir -p "$IDX" "$G2"
 for c in $(cut -f1 "$RES/cmrgs_refined.hprcy1.bed" | sort -uV); do
-  [ -s "$W/impg-index/$c.impg" ] || timed "$W/impg-index/steps.tsv" "$c.index" "$IMPG_BIN" index -a "$R/minimap2/$c/$c.paf.gz" -i "$W/impg-index/$c.impg" -t 4
+  [ -s "$IDX/$c.impg" ] || timed "$IDX/steps.tsv" "$c.index" "$IMPG_BIN" index -a "$R/minimap2/$c/$c.paf.gz" -i "$IDX/$c.impg" -t 4
 done
 awk -v OFS='\t' '{print $1, $2, $3, $3 - $2}' "$RES/cmrgs_refined.hprcy1.bed" | sort -k4,4nr | cut -f1-3 > "$G2/order.tsv"
 if [ $# -gt 0 ]; then printf '%s\n' "$@" | tr '_' '\t' > "$G2/order.sel.tsv"; else cp "$G2/order.tsv" "$G2/order.sel.tsv"; fi

@@ -18,7 +18,25 @@ WHOLE=HG00438whole                            # HG00438 realigned from the whole
 SAMPLES=${SAMPLES:-$PILOT}                    # samples handled by 05, 05b, 06, 08; SAMPLES=$WHOLE SFX=.whole for the whole-CRAM check
 SFX=${SFX:-}                                  # suffix of the graph output directory and of the done files of that check
 IMPG_COMMIT=8590983                           # impg main 2026-12-12 11:51 -0600 (#418, #420-#422, #424-#426; was aebe6c2 for the SYNG indexes, whose code and syng dependency did not change)
-IMPG_BIN=$W/impg-$IMPG_COMMIT/target/release/impg
+IMPG_DIR=$W/impg-$IMPG_COMMIT
+READS=$W/reads; GRAPH=$W/graph$SFX; SYNGD=$W/syng; IDX=$W/impg-index   # per-sample reads, region graphs, SYNG calls, impg indexes of COSIGT's PAFs
+# Full run (FULL=1, user 2026-12-16): the 38 HPRCy1 samples at 1X, 2X, 5X and 30X, impg main 4c9ab4f1 (POA scores 2,4,6,2,24,1 #440,
+# povu b9ac5d6 #434, --node-mask repeat #437, seqwish #438, gfasort #439). nvme3n1 is 94% full, so every new file goes to /moosefs;
+# the inputs shared with the pilot (assemblies, partitions, COSIGT graph-phase outputs, SYNG indexes, containers) are read from W.
+ALL=$(sed 's|.*/||; s|\.final\.cram$||' "$RES/1000G.hprcy1.txt")   # the 38 samples, in the published order
+DEPTHS="1X 2X 5X 30X"                         # COSIGT paper: samtools view -s 42.0333, 42.0667, 42.1667 of the realigned BAM; 30X = the BAM itself
+frac_of() { case $1 in 1X) echo 42.0333;; 2X) echo 42.0667;; 5X) echo 42.1667;; *) log "no fraction for $1"; return 1;; esac; }
+if [ -n "${FULL:-}" ]; then
+  F=/moosefs/guarracino/impg-paper/genotype-human-full
+  S=$F/scripts; RES=$S/resources
+  IMPG_COMMIT=4c9ab4f1; IMPG_DIR=$F/impg-$IMPG_COMMIT
+  CRAM=$F/cram; READS=$F/reads; GRAPH=$F/graph; SYNGD=$F/syng; IDX=$F/impg-index
+  SD=""; for s in $ALL; do for d in $DEPTHS; do SD="$SD $s$([ $d = 30X ] || echo _$d)"; done; done
+  SAMPLES=${FULL_SAMPLES:-$SD}               # sample-depth names: SAMPLE (30X, as in the pilot) and SAMPLE_1X, SAMPLE_2X, SAMPLE_5X
+fi
+IMPG_BIN=$IMPG_DIR/target/release/impg
+# full run: the binary stays in its local target directory, because impg finds the FastGA binaries built by fastga-rs there
+[ -z "${FULL:-}" ] || IMPG_BIN=$W/impg-target-$IMPG_COMMIT/release/impg
 SMK=$G/mamba/envs/cosigt/bin/snakemake; PY=$G/mamba/envs/cosigt/bin/python
 CS=$G/cosigt/cosigt_smk/.snakemake/singularity   # COSIGT 4b345e6 containers (pulled by genotype-check)
 export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt

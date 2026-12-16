@@ -1,0 +1,1 @@
+yeast12/4-final.gfa	65512 records	25438 LV=0	longest LV=0 REF 94844 bp at POS 410422 (end 505265) with 9 ALT

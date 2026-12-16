@@ -1,0 +1,1 @@
+y176/4-final.gfa	116442 records	1753 LV=0	longest LV=0 REF 521151 bp at POS 61677 (end 582827) with 120 ALT

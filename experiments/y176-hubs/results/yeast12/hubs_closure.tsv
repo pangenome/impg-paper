@@ -1,0 +1,6 @@
+hub	visits	class_bases	class_seqs	ref_positions	ref_positions_eq_visits	max_hops_to_ref	ref_span_bp	ref_clusters_1kb	visits_in_class	other_ref_positions_nodes
+19502	27	214	12	27	True	15	26	1	27	{}
+13366	24	177	7	24	True	24	27	1	24	{}
+5056	22	224	12	22	True	10	21	1	22	{}
+3958	21	141	11	21	True	13	61763	2	21	{}
+3959	21	144	11	21	True	13	61761	2	21	{}

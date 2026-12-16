@@ -1,0 +1,8 @@
+label	nodes	bp	links	paths	ref_steps	ref_nodes_revisited	ref_max_visits	ref_top_node	ref_top_node_len	ref_nodes_ge50	ref_visits_ge50	ref_nodes_ge50_len1	path_max_visits_median	path_max_visits_max
+yeast12:seqwish:control	75339	1745896	101150	21	31118	1014	21	60183	1	0	0	0	13	21
+yeast12:seqwish:min-match-len-47	37513	2159831	50336	21	12377	473	11	24838	1	0	0	0	4	11
+yeast12:seqwish:min-match-len-101	20031	2561374	26866	21	7449	194	12	14781	1	0	0	0	3	12
+yeast12:seqwish:min-map-length-1k	74678	1760630	100241	21	30666	945	15	32206	1	0	0	0	13	19
+yeast12:seqwish:min-map-length-5k	71365	1836935	95727	21	28279	444	15	30314	1	0	0	0	13	19
+yeast12:seqwish:repeat-max-1	76707	1791475	104025	21	30287	25	2	23698	1	0	0	0	2	2
+yeast12:seqwish:min-repeat-dist-10k	76311	1771773	103254	21	30785	755	4	96	10	0	0	0	2	4

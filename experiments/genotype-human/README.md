@@ -192,3 +192,59 @@ nohup setsid bash -c 'bash scripts/17-rerun.sh cosigt 0-95 > logs/cosigt.log 2>&
 # after the three: scoring and tables
 nohup setsid bash -c 'bash scripts/17-rerun.sh score 0-63 > logs/score.log 2>&1; echo $? > logs/score.done' &
 ```
+
+### COSIGT filters and their impg equivalents (input for integrating COSIGT into impg)
+
+Paths are inside the repositories: COSIGT = davidebolo1993/cosigt at 4b345e6 (`W/` = `cosigt_smk/workflow/`, `main.go` = `cmd/cosigt/main.go`), impg = pangenome/impg at 4c9ab4f1.
+We searched impg's `src/` at 4c9ab4f1 for `kfilt`, `meryl`, `panplexity`, `linguistic`, `flagger` (0 hits each), `complexity`, `entropy`, `IQR`, `quantile`, `outlier`, `blacklist`, `mapq`, `cluster`, `dbscan`, `edlib` (hits only outside both genotyping paths, except `blacklist` in `impg refine`).
+
+| category | COSIGT rule (parameters) | COSIGT file:line | impg graph path | impg SYNG path |
+|---|---|---|---|---|
+| read recruitment | reads in the merged target-side intervals of the kept projections plus alternative intervals, `samtools view -L -M`, no MAPQ or flag filter, `samtools fasta` drops secondary and supplementary records | `W/rules/bedtools.smk:25-31,84-93`, `W/rules/samtools.smk:32-46` | absent (the benchmark gives impg COSIGT's reads) | absent (same) |
+| read recruitment | unmapped reads (`samtools view -f 4`) kept by `kfilt filter -n 1 -m 0`: at least 1 exact region-unique 31-mer (`meryl difference` of allele and reference 31-mers) | `W/rules/samtools.smk:77-91`, `W/rules/kfilt.smk:30-31,78-90,127-137` | absent | different: `impg map -o pack` counts a read with at least 1 panel syncmer node (`--min-anchors 1`, `src/main.rs:6361-6363`), no region-unique k-mer rule |
+| assemblies | Flagger blacklist: `bedtools intersect -v -wa` drops a projected interval that overlaps a Flagger block by 1 bp or more (the docstring at line 33 says "at least 10%", the code has no `-f`) | `W/rules/impg.smk:72-77` | absent in `query` and `genotype` (`impg refine --blacklist-bed`, `src/commands/refine.rs:761-773`, is not on this path; the benchmark passes COSIGT's kept contigs with `--subset-sequence-list`, per contig, not per interval) | absent |
+| assemblies | 200 kb merge of consecutive projected intervals, then 1 kb flank filter (block must cover both 1 kb ends of the region) | `W/scripts/bedpe_merge_filter.sh:29-35,42-65` | merge: `impg query -d 200000` (benchmark setting). Flank filter absent (span fraction computed but not used, `src/commands/genotype.rs:2009-2013`) | different: candidates need `--min-span-fraction 0.3`, `--min-anchors 2`, `--min-anchor-ratio 0.02` (`src/commands/genotype.rs:496-527,640-662`) |
+| graph | PGGB `-c 2 -k 101 -x auto`, `-n` = number of sequences, `-s` from the shortest sequence, `odgi sort -Y -H` on the reference path | `W/rules/pggb.smk:37-50` | different parameters: impg's pggb engine, seqwish `--min-match-len 23`, POA 2,4,6,2,24,1 (`src/main.rs:2058,2080`) | no graph: syncmer 63, smer 8 |
+| node mask | panplexity `-t auto -k 16 -w 100 -d 100 --complexity linguistic`: low-complexity nodes masked (threshold Q1 - 1.5 IQR of window complexity) | `W/rules/odgi.smk:63-71` | absent | absent |
+| node mask | `coverage_outliers.r`: node masked when its mean path coverage lies outside [Q1 - 1.5 IQR, Q3 + 1.5 IQR]; final mask = panplexity AND coverage | `W/scripts/coverage_outliers.r:31-40` | different rule: `--node-mask repeat` (default) masks nodes that one candidate path visits more than once, not applied when no separating node or no sample coverage remains (`src/commands/genotype.rs:2392-2402,2430-2483`) | different rule: shared-node mask (node masked when its GBWT occurrences exceed 2 x its copies in the candidates) and unique anchors (`src/commands/genotype.rs:76-113,537-557,1357-1373`) |
+| read alignment | `bwa-mem2 mem -p -h 10000 -c 500`, `-c` halved on each retry down to 50, 3 retries | `W/rules/bwa-mem2.smk:67-70,86-88` | same command run outside impg in the benchmark, without the retry | different: syncmer matching, no aligner |
+| read alignment | `gfainject --alt-hits 10000` (skips unmapped and secondary records, keeps XA hits with NM at most the primary's) | `W/rules/gfainject.smk:30` | same, outside impg | not applicable |
+| coverage | `gafpack --len-scale --weight-queries` (bases per node divided by the records sharing query name, start, end, then by node length) | `W/rules/gafpack.smk:29-30` | same: `impg project --graph-contribution-model length-normalized --weight-queries` (`src/projection/converter.rs:208-229,319-369`) | different: +1 per distinct syncmer node per read, no length scaling, no multi-mapping weight (`src/main.rs:1205-1216`) |
+| genotyper | cosine over masked node vectors, ploidy from BED column 5 (default 2), every multiset of haplotypes, no cap | `main.go:35-72,301-321,455-461` | same cosine; `--ploidy 2` only, `--candidate-top-k 200` prefilter, `--max-combinations 1000000` (`src/genotyping.rs:391-404`, `src/main.rs:4717-4729`) | same as the graph path, plus no pair of two copies of one path |
+| ties and no-call | cosines within 1e-10 are ties, broken by the haplotype names in ascending order; zero coverage gives cosine 0 and the first pair, no no-call | `main.go:66-72,483-498` | exact cosine, then larger dot product, then candidate order (`src/genotyping.rs:468-473`); zero coverage gives a `NO_CALL` row (`src/commands/genotype.rs:811-814,912-917`) | zero coverage NO_CALL, no candidate is an error |
+| clustering | DBSCAN (minPts 1, eps chosen in 0 to 0.30) on `odgi similarity` distances, labels only, does not change the call | `W/rules/odgi.smk:131-134`, `W/scripts/cluster.r:234-272` | absent | absent |
+| QV benchmark | paths oriented with `odgi flip --ref-flips`; scored only with exactly 2 truth sequences and a diploid call; `compute_qv` (edlib NW, -10 log10(max(0.5, ED) / alignment length)), assignment with the higher QV sum | `W/rules/benchmark.smk:49-58`, `W/scripts/benchmark_prepare.sh:70-93`, `W/scripts/compute_qv.cpp:23-34` | absent in impg (`07-score.py` here reimplements it); impg's `qv` column is -10 log10(1 - cosine), another quantity (`src/genotyping.rs:193-198`) | absent |
+
+What impg lacks for a COSIGT integration, both paths: read recruitment (region reads plus kfilt-filtered unmapped reads), the Flagger blacklist and the 1 kb flank filter inside `query`/`genotype`, the panplexity mask, COSIGT's interquartile coverage mask (replaced on purpose by `--node-mask repeat`, see experiments/genotype-cos-mask), per-region ploidy, COSIGT's tie rule, haplotype clustering, and the QV benchmark.
+The SYNG path also lacks length-normalized and multi-mapping-weighted coverage.
+impg has rules COSIGT lacks: `--candidate-top-k` and `--max-combinations`, an explicit NO_CALL at zero coverage, and on the SYNG path unique anchors, the shared-node mask and one copy per path.
+
+### Status 2026-12-16 17:30 CET and results so far
+
+Done (impg 4c9ab4f1, 5 pilot samples, 30X, 326 regions):
+
+- Graph path: 326 of 326 graphs, 1,630 of 1,630 region-samples, 0 failed. pack-tsv against proj: identical call rows in 5 of 5 checked region-samples (HG00438), proj 0.40 to 9.13 GB, pack 37 to 400 KB.
+- SYNG path: 110 of 110 chromosome-samples, 0 failed.
+- Preliminary scoring (`tables/rerun.prelim.accuracy.tsv`, `.pairs.tsv`, `.check.tsv`; the `cosigt.ours` rows there are incomplete, COSIGT was still running), haplotype QVs > 33 of 3,246:
+
+| method | 12-12 pilot | rerun 4c9ab4f1 |
+|---|---|---|
+| COSIGT published | 3,113 (95.90%) | 3,113 (95.90%), our rescoring equal in 1,617 of 1,623 sample-regions |
+| impg graph path (node mask) | 2,835 (87.34%, genotype-cos-mask) | 2,826 (87.06%), mean QV 44.23, median 46.92 |
+| impg SYNG path, default rule | 2,664 (82.07%) | 2,664 (82.07%), mean QV 42.85, median 46.66 |
+
+The SYNG calls are the same pairs as on 12-12 in 1,623 of 1,623 sample-regions. The graph path changed its pair in 374 of 1,623 sample-regions (new graphs): right in both runs 1,195, only on 12-12 86, only now 65, in neither 277.
+Sample-regions right (both QVs > 33) against COSIGT published: graph 1,222 both, 38 only impg, 280 only COSIGT, 83 neither; SYNG 1,110, 47, 392, 74.
+
+Time, preliminary (`19-time.py`, GNU time, lambda01): COSIGT inputs shared by all three methods (pilot Snakemake runs): graph phase 4.01 h elapsed, 202.90 CPU h, peak 27.99 GB; read recruitment 1.37 h elapsed, 65.90 CPU h, peak 17.47 GB. impg graph path: graphs and indexes 20.53 h wall-sum, 16.09 CPU h, peak 18.72 GB (`impg query -o gfa` 20.28 h of it), per-sample steps 7.07 h wall-sum, 6.65 CPU h, peak 1.14 GB for 5 samples. impg SYNG path: index 4.37 h wall-sum, 4.28 CPU h, peak 2.96 GB, per-sample steps 0.77 h wall-sum, 3.02 CPU h, peak 2.76 GB for 5 samples.
+
+Still running at 17:30 CET on lambda01:
+- COSIGT genotype phase (`17-rerun.sh cosigt 0-223`, PID 3954526, Snakemake PID 3955530), every apptainer call timed by `apptainer-time.sh` into `cosigt-run/time.genotype.calls.tsv`; 1,352 of 8,803 jobs and 14 of 326 PGGB graphs done at 17:26 CET. Log `F/logs/cosigt.log`, Snakemake log `cosigt-run/run.genotype.5.log`, done-file `F/logs/cosigt.done`.
+- `20-after-cosigt.sh` (PID 258113) waits for `cosigt.done`, then runs `17-rerun.sh score` (done-file `F/logs/score.done`, tables `F/scripts/tables/rerun.{accuracy,pairs,check}.tsv`) and `19-time.py` (done-file `F/logs/time.done`, tables `F/score/rerun.time.{steps,totals}.tsv`).
+
+Collect next session:
+
+```
+ssh lambda01 'cat /moosefs/guarracino/impg-paper/genotype-human-full/logs/{cosigt,score,time}.done'
+scp lambda01:/moosefs/guarracino/impg-paper/genotype-human-full/scripts/tables/rerun.{accuracy,pairs,check}.tsv lambda01:/moosefs/guarracino/impg-paper/genotype-human-full/score/rerun.time.{steps,totals}.tsv /home/guarracino/git/impg-paper/experiments/genotype-human/tables/
+```

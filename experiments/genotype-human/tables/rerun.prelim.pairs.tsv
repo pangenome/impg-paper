@@ -1,0 +1,4 @@
+method	depth	sample_regions	both_right	only_method	only_cosigt_published	neither
+cosigt.ours	30X	1623	74	0	1428	121
+graph	30X	1623	1222	38	280	83
+syng.default	30X	1623	1110	47	392	74

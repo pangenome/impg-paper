@@ -27,7 +27,9 @@ mkdir -p truth
 for h in $(cat haplotypes.txt); do
   bcftools norm -c e -f ref.fa -m -any sim/truth/${h%#0}.vcf 2> truth/$h.norm.log | bcftools sort -Ov -o truth/$h.vcf 2> /dev/null
   log "truth $h: $(grep -vc '^#' sim/truth/${h%#0}.vcf) simulated, $(grep -vc '^#' truth/$h.vcf) normalized; $(tail -1 truth/$h.norm.log)"
-  bgzip -c truth/$h.vcf > truth/$h.vcf.gz; tabix -f -p vcf truth/$h.vcf.gz
+  # vcfeval baseline and the consensus control use the records as simulated: left-aligning can make them overlap
+  mkdir -p truth/raw; bcftools sort sim/truth/${h%#0}.vcf -Ov -o truth/raw/$h.vcf 2> /dev/null
+  bgzip -c truth/raw/$h.vcf > truth/$h.raw.vcf.gz; tabix -f -p vcf truth/$h.raw.vcf.gz
 done
 rm -rf ref.sdf; rtg format -o ref.sdf ref.fa > ref.sdf.log
 # 2. alignments, once for all settings (FastGA through impg align, as experiments/poa-scores/prep.sh)
@@ -74,14 +76,14 @@ export -f mm2
 xargs -P 11 -I{} bash -c 'mm2 {}' < haplotypes.txt
 cat mm2/*.cs2vcf.txt >&2
 # 5. scores: vcfeval per haplotype on the whole chromosome (no BED), and each haplotype rebuilt from its calls
-TOOLS="$(for S in $SETS; do echo -n "impg_${S//,/_}:graphs/${S//,/_}/hap "; done)minimap2_asm20:mm2/hap truth:truth"
+TOOLS="$(for S in $SETS; do echo -n "impg_${S//,/_}:graphs/${S//,/_}/hap "; done)minimap2_asm20:mm2/hap truth:truth/raw"
 ev() {
   set -euxo pipefail
   local name=$1 dir=$2 h=$3 v=$R/eval/$1/$3
   mkdir -p $R/eval/$1; rm -rf $v
   if [ -s $R/$dir/$h.vcf ]; then bcftools sort $R/$dir/$h.vcf -Oz -o $v.calls.vcf.gz 2> /dev/null; else bcftools view -h $R/truth/$h.vcf -Oz -o $v.calls.vcf.gz; log "$name $h: no calls"; fi
   tabix -f -p vcf $v.calls.vcf.gz
-  rtg vcfeval -b $R/truth/$h.vcf.gz -c $v.calls.vcf.gz -t $R/ref.sdf --squash-ploidy --ref-overlap --all-records -T 2 -o $v > $v.log 2>&1
+  rtg vcfeval -b $R/truth/$h.raw.vcf.gz -c $v.calls.vcf.gz -t $R/ref.sdf --squash-ploidy --ref-overlap --all-records -T 2 -o $v > $v.log 2>&1
   # haplotype rebuilt from the calls vs the simulated haplotype: edit distance = NM of the primary minimap2 alignments plus
   # the bp of either sequence outside them
   bcftools consensus -f $R/ref.fa $v.calls.vcf.gz 2> $v.cons.log | sed "1s/.*/>cons/" > $v.cons.fa
@@ -99,6 +101,6 @@ first=1; for tl in $TOOLS; do
 done > results/scores.tsv
 { printf 'scores\twall_s\tnodes\tbp\tgfa_md5\n'; cat graphs/*/graph.tsv; } > results/graphs.tsv
 cp sim.tsv results/sim.tsv
-grep -il 'too complex\|skipped' eval/*/*.log | while read -r f; do log "$f: $(grep -ic 'too complex\|skipped' $f) regions too complex or skipped"; done
+log "vcfeval regions too complex or skipped: $(awk 'tolower($0) ~ /too complex|skipped/ {c[FILENAME]++} END {for (f in c) printf "%s %d; ", f, c[f]; if (!length(c)) printf "none"}' eval/*/*#0.log)"
 column -t results/scores.tsv >&2; column -t results/consensus.tsv >&2; cat results/graphs.tsv >&2
 log "end run.sh"

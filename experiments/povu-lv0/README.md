@@ -48,7 +48,7 @@ yeast12 has the same artifact on a smaller scale: CIH#1#chrV_2, CIH#2#chrV_5 and
 Minimal real cases (`04-minimal.sh`, subgraphs of the y176 control graph, results/minimal.summary.tsv): S288C + BY4742 gives longest LV=0 1,098 bp; adding CLL#2#chrV_1 gives 295,888 bp; adding BAF#1#chrV_2 181,313 bp; adding CLL#2#chrV_1, BAF#1#chrV_2 and AIF#2#chrV (5 paths) 476,707 bp.
 Minimal synthetic case: the test `native_gfa_to_vcf_skips_far_placed_path_ends` (3 nodes, 2 paths): H ends on a 10-bp node after skipping a 5,000-bp reference node; b9ac5d6 writes a 5-kb site, the fix writes none.
 
-## Result 3: the fix (povu worktree /home/guarracino/git/povu-lv0, branch fix/lv0-chromosome-wide, commit 87bde53, not pushed)
+## Result 3: the fix (povu worktree /home/guarracino/git/povu-lv0, branch fix/lv0-chromosome-wide, commits 87bde53, ffd4f70, 21698f2, pangenome/povu#38)
 
 `placed_blocks` after `collinear_matches`, used for both site discovery and genotyping: cut the chain into blocks where the skips differ by more than 1,000 bp, then keep the chain of blocks with the best score, matched bp minus, per join, 100 bp plus 0.05 per bp of skip difference (O(blocks²) DP per path).
 A block is kept when it matches more sequence than the deletion it implies costs, so a 10-bp path end after a 5-kb skip goes, a 1,000-bp one stays.

@@ -263,3 +263,70 @@ scp lambda01:/moosefs/guarracino/impg-paper/genotype-human-full/scripts/tables/r
 | impg SYNG path, per sample, sum of 5 | 0.771 | 3.019 | 2.76 |
 
 The SYNG path uses COSIGT's recruited reads here, so it also pays the shared read recruitment.
+
+## COSIGT in impg (user 2026-12-17)
+
+Goal (user): impg integrates COSIGT entirely, with no differences, first on the graph path, then on the SYNG path. Only after that do we analyze the regions where only COSIGT is right.
+Example of what "no differences" means: NDUFAF1 (chr15_41380371_41402519), HG00438: COSIGT calls HG00438#1 twice with cosine 0.9579822426112666, and impg must call the same pair with the same cosine.
+
+### Design: each COSIGT step and its impg equivalent
+
+COSIGT = davidebolo1993/cosigt 4b345e6, file:line as in the table "COSIGT filters and their impg equivalents" above.
+
+| step | COSIGT | impg | status |
+|---|---|---|---|
+| region projection | `impg query` (impg 0.3.3) on minimap2 asm20 PAFs | `impg query` | same tool |
+| Flagger blacklist, 200 kb merge, 1 kb flank filter | bedtools intersect -v, `bedpe_merge_filter.sh` | none | missing: an `impg query` option that drops intervals overlapping a blacklist BED by 1 bp or more, merges within 200 kb and keeps blocks covering both 1 kb ends |
+| region sequences | bedtools getfasta | `impg query -o fasta` | to check against COSIGT's FASTA |
+| graph | PGGB -c 2 -k 101 -x auto, odgi sort -Y -H | impg's own engine (sweepga/FastGA alignments, seqwish port, POA) | differs, see "To decide" below |
+| path coverage | odgi paths -H | computed inside `genotype cos` | equal (masks below) |
+| node mask | panplexity -t auto -k 16 -w 100 -d 100 --complexity linguistic AND coverage_outliers.r | `genotype cos --node-mask cosigt`, the default since impg #443 | done |
+| read alignment | bwa-mem2 mem -p -h 10000 -c 500, gfainject --alt-hits 10000 | the same tools outside impg | missing in impg |
+| coverage | gafpack --len-scale --weight-queries | `impg project --graph-contribution-model length-normalized --weight-queries` | equal |
+| genotyper | cosigt 0.2: every multiset of paths, ties within 1e-10 ordered by '$'-joined names in graph order, zero coverage scores 0 | `impg genotype cos`, default since impg #443 (no `--candidate-top-k` by default with a graph) | done |
+| ploidy | BED column 5, default 2 | `--ploidy` per call | the 326 CMRG rows have 4 columns, so ploidy 2 everywhere |
+| clusters | DBSCAN on odgi similarity, labels only | none | does not change the call |
+| read recruitment | samtools view -L region + kfilt on unmapped reads (1 region-unique 31-mer) | none | missing |
+| QV benchmark | compute_qv | `07-score.py` here | outside the genotyper |
+
+Acceptance test: on the pilot, impg gives the same haplotype pair as COSIGT in 1,630 of 1,630 sample-regions (1,623 scored plus 7 without exactly 2 truth haplotypes), or we list every mismatch with its cause, and the QV > 33 count is COSIGT's.
+The reference is COSIGT 4b345e6 run to the end on our inputs (`cosigt.ours`): the published calls come from reads realigned by the authors, and they share the pair with `cosigt.ours` in 1,608 of 1,630 sample-regions.
+
+### Step 1: genotyper, mask and coverage on COSIGT's own graphs (impg #443)
+
+Scripts: `21-cosigt-mode.sh` (one region), `22-cosigt-mode-all.sh` (all 326, summary), on lambda01 in `cosigt-mode/`.
+Inputs: COSIGT's PGGB graph (odgi view), COSIGT's GAF (bwa-mem2 + gfainject) and COSIGT's gafpack output of `cosigt.ours`.
+impg runs `genotype cos` twice per sample-region: on COSIGT's gafpack coverage converted to an impg pack (isolates the genotyper), and on `impg project` of COSIGT's GAF.
+
+| impg build | calls equal to COSIGT (gafpack / impg project) | masks equal (low-complexity, coverage-outlier, masked node counts) | impg project = gafpack |
+|---|---|---|---|
+| 607bcee2 (`--cosigt` flag) | 1,630 / 1,630 of 1,630 | 326 of 326 | 1,630 of 1,630, max difference 0 |
+| 19ecfd79 (COSIGT rules as default, user 2026-12-17) | 1,630 / 1,630 of 1,630 | 326 of 326 | 1,630 of 1,630, max difference 0 |
+
+QV > 33: 3,106 of 3,246 haplotype QVs, the same as `cosigt.ours` because the pairs are the same (published COSIGT 3,113).
+
+Time and memory of `impg genotype cos` on the impg project pack, 1,630 runs, lambda01, GNU time, 32 runs in parallel on cores 0-31:
+
+| impg build | wall-sum s | CPU-sum s | max wall s | peak RSS MB |
+|---|---|---|---|---|
+| 4c9ab4f1 defaults (repeat mask, `--candidate-top-k 200`) | 145.2 | 116.8 | 0.86 | 96.1 |
+| 19ecfd79 (COSIGT defaults) | 1,053.5 | 946.4 | 7.19 | 862.2 |
+
+The slowdown is the panplexity part of the COSIGT mask, not the candidate cap: the largest region has 92 paths, under the old cap of 200, so the cap never pruned in the pilot.
+On the slowest region (chr16_70701860_71230722, 529 kb, 77 paths, 7,961 nodes, HG00438), 19ecfd79 took 4.85 s and 882,880 KB with the COSIGT mask, against 0.25 s and 53,296 KB with `--node-mask repeat`.
+19ecfd79 held one f64 per window of every path (77 paths x about 529,000 windows) plus a sorted copy of all of them.
+8e5f691e stores the distinct k-mer count of each window as one byte, takes the quartiles from a histogram of those counts and computes paths in parallel: 2.90 s and 105,080 KB with -t 1, 0.69 s and 241,204 KB with -t 8, the same output bytes.
+The remaining time is hashing 16-mers once per base of every path (compute bound).
+
+### Step 1b: the COSIGT genotyper on impg's own graphs
+
+Script: `23-cosigt-mode-impg-graph.sh`. impg 4c9ab4f1 region graphs of the rerun, COSIGT's recruited reads aligned with bwa-mem2 + gfainject as in `16-graph-pair.sh`, `impg project`, `impg genotype cos` with the COSIGT rules (607bcee2 `--cosigt` in 317 regions, 19ecfd79 defaults in 9 regions rerun after a script edit broke them, the same rules). Scored with `07-score.py` (`COSIGT_MODE=1`), table `cosigt-mode/impg-graph.score.tsv`.
+
+| method | QV > 33 of 3,246 |
+|---|---|
+| COSIGT on our inputs (`cosigt.ours`) | 3,106 |
+| impg graph path, 4c9ab4f1 defaults (repeat mask) | 2,826 |
+| COSIGT rules on impg's graphs | 2,190 |
+
+Sample-regions right (both QVs > 33): both 860, only COSIGT 636, only impg graph 11, neither 116.
+Cause: COSIGT's coverage-outlier rule masks 302,297 of 1,490,656 nodes of the impg graphs, against 13,920 of 687,783 nodes of COSIGT's graphs (low-complexity: 297,846 and 247,741). For HG00438, every genotype ties in 106 of 326 impg graphs (the mask removes every node that separates paths), and in 0 of 326 COSIGT graphs. So the impg graph, not the genotyper, is now the difference from COSIGT.

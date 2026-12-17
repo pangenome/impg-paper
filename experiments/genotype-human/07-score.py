@@ -36,6 +36,8 @@ if FULL:
     ALL = [l.strip().rsplit('/', 1)[1].replace('.final.cram', '') for l in open(f'{RES}/1000G.hprcy1.txt') if l.strip()]
     SAMPLES = os.environ.get('FULL_SAMPLES', '').split() or [s + ('' if d == '30X' else '_' + d) for s in ALL for d in ('1X', '2X', '5X', '30X')]
     METHODS = ('cosigt', 'cosigt.ours', 'graph', 'syng.default')
+    if os.environ.get('COSIGT_MODE'):   # impg genotype cos --cosigt on the impg graphs (23-cosigt-mode-impg-graph.sh)
+        METHODS = ('cosigt.ours', 'graph.cosigtmode')
     SYNGD = f'{F}/syng'
     def gdir(s): return f'{F}/graph'
 def depth_of(s): return s.split('_')[1] if '_' in s else '30X'
@@ -58,9 +60,10 @@ def parse_iv(s):
     if s.endswith(')'): s, st = s[:-3], s[-2]
     ctg, iv = s.rsplit(':', 1); a, b = iv.split('-')
     return ctg, int(a), int(b), st
-def graph_call(r, s):
-    p = f'{gdir(s)}/{r}/{s}.cos.tsv'
-    if not os.path.exists(f'{gdir(s)}/{r}/' + (f'{s}.done' if FULL else 'done')) or not os.path.exists(p): return None, 'graph path did not finish'
+def graph_call(r, s, cosigt_mode=False):
+    p = f'{W}/cosigt-mode/impg-graph/{r}.{s}.cos.tsv' if cosigt_mode else f'{gdir(s)}/{r}/{s}.cos.tsv'
+    done = f'{W}/cosigt-mode/impg-graph/{r}.done' if cosigt_mode else f'{gdir(s)}/{r}/' + (f'{s}.done' if FULL else 'done')
+    if not os.path.exists(done) or not os.path.exists(p): return None, 'graph path did not finish'
     rows = [x.rstrip('\n').split('\t') for x in open(p) if x.strip()]
     hdr = [x for x in rows if x[0] == '#rank']; calls = [x for x in rows if not x[0].startswith('#')]
     if not hdr or not calls: return None, 'no call row'
@@ -156,7 +159,7 @@ def one_region(reg):
                 if miss: rows.append(base + ['published_name_not_in_our_fasta:' + ','.join(miss)] + preds + ['NA'] * 7); continue
                 pf = [cos_file(x) for x in preds]; how = ['cosigt_name', 'cosigt_name']
             else:
-                call, why = graph_call(r, s) if m == 'graph' else graph_cosigt_call(r, s) if m == 'graph.cosigt' else graph_cosigt_call(r, s, c) if m == 'cosigt.ours' else syng_call(r, s, m.split('.')[1], c)
+                call, why = graph_call(r, s) if m == 'graph' else graph_call(r, s, True) if m == 'graph.cosigtmode' else graph_cosigt_call(r, s) if m == 'graph.cosigt' else graph_cosigt_call(r, s, c) if m == 'cosigt.ours' else syng_call(r, s, m.split('.')[1], c)
                 if call is None: rows.append(base + ['NO_CALL:' + why] + ['NA'] * 7 + ([p['QV_1_cosigt'], p['QV_2_cosigt']] if p else ['NA', 'NA'])); continue
                 preds, pf, how = [], [], []
                 for ctg, a, b, st2 in call:

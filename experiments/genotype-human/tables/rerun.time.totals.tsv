@@ -1,0 +1,24 @@
+method	component	sample	wall_h	cpu_h	max_rss_gb
+all three (COSIGT inputs, shared)	COSIGT graph phase, whole Snakemake run (pilot, 12-12)	all	4.005	202.899	27.99
+all three (COSIGT inputs, shared)	COSIGT reads phase, whole Snakemake run (pilot, 12-12)	all	1.373	65.898	17.47
+impg graph path	impg graph path: per region or chromosome, once	all	20.531	16.093	18.72
+impg graph path	impg graph path: per sample	HG00438	1.394	1.315	1.10
+impg graph path	impg graph path: per sample	HG00621	1.393	1.309	1.05
+impg graph path	impg graph path: per sample	HG00673	1.311	1.226	1.08
+impg graph path	impg graph path: per sample	HG00733	1.432	1.349	1.07
+impg graph path	impg graph path: per sample	HG00735	1.537	1.451	1.14
+impg graph path	impg graph path: per sample	sum	7.066	6.652	1.14
+impg SYNG path	impg SYNG path: per region or chromosome, once	all	4.371	4.276	2.96
+impg SYNG path	impg SYNG path: per sample	HG00438	0.152	0.613	2.74
+impg SYNG path	impg SYNG path: per sample	HG00621	0.162	0.629	2.76
+impg SYNG path	impg SYNG path: per sample	HG00673	0.153	0.596	2.75
+impg SYNG path	impg SYNG path: per sample	HG00733	0.153	0.593	2.75
+impg SYNG path	impg SYNG path: per sample	HG00735	0.151	0.588	2.74
+impg SYNG path	impg SYNG path: per sample	sum	0.771	3.019	2.76
+COSIGT	COSIGT genotype: per region or chromosome, once	all	8.984	60.305	2.93
+COSIGT	COSIGT genotype: per sample	HG00438	0.877	1.762	1.62
+COSIGT	COSIGT genotype: per sample	HG00621	0.872	1.756	1.64
+COSIGT	COSIGT genotype: per sample	HG00673	0.829	1.655	1.60
+COSIGT	COSIGT genotype: per sample	HG00733	0.900	1.798	1.61
+COSIGT	COSIGT genotype: per sample	HG00735	0.892	1.872	1.88
+COSIGT	COSIGT genotype: per sample	sum	4.370	8.842	1.88

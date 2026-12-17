@@ -225,7 +225,7 @@ Done (impg 4c9ab4f1, 5 pilot samples, 30X, 326 regions):
 
 - Graph path: 326 of 326 graphs, 1,630 of 1,630 region-samples, 0 failed. pack-tsv against proj: identical call rows in 5 of 5 checked region-samples (HG00438), proj 0.40 to 9.13 GB, pack 37 to 400 KB.
 - SYNG path: 110 of 110 chromosome-samples, 0 failed.
-- Preliminary scoring (`tables/rerun.prelim.accuracy.tsv`, `.pairs.tsv`, `.check.tsv`; the `cosigt.ours` rows there are incomplete, COSIGT was still running), haplotype QVs > 33 of 3,246:
+- Scoring (`tables/rerun.accuracy.tsv`, `.pairs.tsv`, `.check.tsv`, final after the COSIGT run ended with exit 0), haplotype QVs > 33 of 3,246. COSIGT rerun on our inputs (`cosigt` row) 3,113 (95.90%), equal to the published calls. Our own COSIGT scoring (`cosigt.ours`) 3,106 (95.69%):
 
 | method | 12-12 pilot | rerun 4c9ab4f1 |
 |---|---|---|
@@ -248,3 +248,18 @@ Collect next session:
 ssh lambda01 'cat /moosefs/guarracino/impg-paper/genotype-human-full/logs/{cosigt,score,time}.done'
 scp lambda01:/moosefs/guarracino/impg-paper/genotype-human-full/scripts/tables/rerun.{accuracy,pairs,check}.tsv lambda01:/moosefs/guarracino/impg-paper/genotype-human-full/score/rerun.time.{steps,totals}.tsv /home/guarracino/git/impg-paper/experiments/genotype-human/tables/
 ```
+
+## Time and memory, rerun 2026-12-16 (lambda01, GNU time, `tables/rerun.time.totals.tsv`)
+
+| component | wall-sum h | CPU h | peak RSS GB |
+|---|---|---|---|
+| shared COSIGT inputs: graph phase (minimap2, impg 0.3.3 projection) | 4.005 elapsed | 202.899 | 27.99 |
+| shared COSIGT inputs: read recruitment, 5 samples | 1.373 elapsed | 65.898 | 17.47 |
+| COSIGT genotype, once per region | 8.984 | 60.305 | 2.93 |
+| impg graph path, once per region | 20.531 | 16.093 | 18.72 |
+| impg SYNG path, once per chromosome | 4.371 | 4.276 | 2.96 |
+| COSIGT genotype, per sample, sum of 5 | 4.370 | 8.842 | 1.88 |
+| impg graph path, per sample, sum of 5 | 7.066 | 6.652 | 1.14 |
+| impg SYNG path, per sample, sum of 5 | 0.771 | 3.019 | 2.76 |
+
+The SYNG path uses COSIGT's recruited reads here, so it also pays the shared read recruitment.

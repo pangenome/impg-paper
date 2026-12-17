@@ -1,0 +1,11 @@
+candidates	1021991
+laminar_sites	116442
+lv0_rebuilt	1753
+lv0_vcf_records	1753
+lv0_ids_only_vcf	0
+lv0_ids_only_rebuilt	0
+longest_lv0	>385790>11300	61676	582828	521152
+candidates_inside	894442
+longest_candidate_inside	CLL#2#chrV_6	62694	443019	380325
+depth_hist_inside	[(1, 13), (2, 13), (3, 14), (4, 40), (5, 58), (6, 587), (7, 1821), (8, 2745), (9, 1468), (10, 251402)]
+depth0_steps_whole_ref	1810

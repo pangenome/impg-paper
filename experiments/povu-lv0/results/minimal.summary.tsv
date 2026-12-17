@@ -1,0 +1,10 @@
+S288C BY4742 + none	base	63 records	63 LV=0	longest LV=0 REF 1098 bp at POS 116180 (end 117277) with 1 ALT
+S288C BY4742 + none	fix	63 records	63 LV=0	longest LV=0 REF 1098 bp at POS 116180 (end 117277) with 1 ALT
+S288C BY4742 + CLL#2#chrV_1	base	383 records	360 LV=0	longest LV=0 REF 295888 bp at POS 135993 (end 431880) with 2 ALT
+S288C BY4742 + CLL#2#chrV_1	fix	218 records	217 LV=0	longest LV=0 REF 1098 bp at POS 116180 (end 117277) with 1 ALT
+S288C BY4742 + BAF#1#chrV_2	base	1360 records	1308 LV=0	longest LV=0 REF 181313 bp at POS 250412 (end 431724) with 2 ALT
+S288C BY4742 + BAF#1#chrV_2	fix	1328 records	1298 LV=0	longest LV=0 REF 5612 bp at POS 498400 (end 504011) with 1 ALT
+S288C BY4742 + AIF#2#chrV	base	2410 records	2385 LV=0	longest LV=0 REF 165684 bp at POS 373342 (end 539025) with 2 ALT
+S288C BY4742 + AIF#2#chrV	fix	2410 records	2385 LV=0	longest LV=0 REF 165684 bp at POS 373342 (end 539025) with 2 ALT
+S288C BY4742 + CLL#2#chrV_1 BAF#1#chrV_2 AIF#2#chrV	base	3724 records	1764 LV=0	longest LV=0 REF 476707 bp at POS 62319 (end 539025) with 3 ALT
+S288C BY4742 + CLL#2#chrV_1 BAF#1#chrV_2 AIF#2#chrV	fix	3580 records	2669 LV=0	longest LV=0 REF 165684 bp at POS 373342 (end 539025) with 2 ALT

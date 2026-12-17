@@ -1,0 +1,9 @@
+yeast12-control	base	4.42 s	834352 kB	65512 records	25438 LV=0	longest LV=0 REF 94844 bp at POS 410422 (end 505265) with 9 ALT
+yeast12-control	fix	4.39 s	798004 kB	65361 records	28746 LV=0	longest LV=0 REF 69895 bp at POS 386530 (end 456424) with 9 ALT
+yeast12-control	base equals impg VCF
+y176-control	base	91.37 s	11424376 kB	116442 records	1753 LV=0	longest LV=0 REF 521151 bp at POS 61677 (end 582827) with 120 ALT
+y176-control	fix	89.13 s	11331992 kB	116320 records	15038 LV=0	longest LV=0 REF 186033 bp at POS 353248 (end 539280) with 152 ALT
+y176-control	base equals impg VCF
+y176-repeat-max-1	base	75.36 s	10073184 kB	108836 records	1353 LV=0	longest LV=0 REF 521415 bp at POS 61677 (end 583091) with 2 ALT
+y176-repeat-max-1	fix	90.89 s	11035972 kB	108735 records	11923 LV=0	longest LV=0 REF 186009 bp at POS 353209 (end 539217) with 152 ALT
+y176-repeat-max-1	base equals impg VCF

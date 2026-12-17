@@ -70,7 +70,9 @@ Full graph, y176 (two smoothing passes, gfaffix, sort, then `impg gfa2vcf`):
 |---|---|---|---|---|
 | control | 358 | 17 | 1,753 | 521,151 bp (61,677-582,827) |
 | --min-map-length 5000 | 59 | 1 | 1,222 | 480,199 bp (59,088-539,286) |
-| --repeat-max 1 | running | | | |
-| --min-repeat-dist 10000 | running | | | |
+| --repeat-max 1 | 28 | 0 | 1,353 | 521,415 bp (61,677-583,091) |
+| --min-repeat-dist 10000 | 73 | 4 | 1,269 | 521,422 bp (61,668-583,089) |
+
+None of the three options removes the chromosome-wide LV=0 site: with --repeat-max 1 S288C visits no node more than 28 times, yet the longest LV=0 site still spans 521,415 bp. So the hubs are not what makes povu close the outermost site only near the chromosome ends. yeast12 holdout (results/yeast12.fix-graphs.lv0.tsv): longest LV=0 site 94,844 bp (control), 117,274 (--min-map-length 5000), 105,466 (--repeat-max 1), 72,443 (--min-repeat-dist 10000).
 
 So removing short alignments cuts the hubs from 358 to 59 visits but leaves a 480 kb outermost site: hubs are not the only cycles that make the site.

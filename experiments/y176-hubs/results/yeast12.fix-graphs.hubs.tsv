@@ -1,0 +1,5 @@
+label	nodes	bp	links	paths	ref_steps	ref_nodes_revisited	ref_max_visits	ref_top_node	ref_top_node_len	ref_nodes_ge50	ref_visits_ge50	ref_nodes_ge50_len1	path_max_visits_median	path_max_visits_max
+yeast12:pggb:control	316448	1326055	404312	21	155020	2013	6	56875	1	0	0	0	4	9
+yeast12:pggb:min-map-length-5k	299705	1451014	379265	21	143395	1475	11	64156	1	0	0	0	2	11
+yeast12:pggb:repeat-max-1	330731	1360350	418811	21	156108	1412	5	270714	7	0	0	0	3	6
+yeast12:pggb:min-repeat-dist-10k	324214	1349240	411069	21	156348	2135	6	53107	4	0	0	0	3	6

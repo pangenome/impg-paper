@@ -1,0 +1,4 @@
+/scratch/guarracino/tmp/impg-paper/y176-hubs/yeast12/fix-graphs/control/impg.gfa	65512 records	25438 LV=0	longest LV=0 REF 94844 bp at POS 410422 (end 505265) with 9 ALT
+/scratch/guarracino/tmp/impg-paper/y176-hubs/yeast12/fix-graphs/min-map-length-5k/impg.gfa	59835 records	20802 LV=0	longest LV=0 REF 117274 bp at POS 388086 (end 505359) with 9 ALT
+/scratch/guarracino/tmp/impg-paper/y176-hubs/yeast12/fix-graphs/repeat-max-1/impg.gfa	64952 records	26036 LV=0	longest LV=0 REF 105466 bp at POS 399800 (end 505265) with 9 ALT
+/scratch/guarracino/tmp/impg-paper/y176-hubs/yeast12/fix-graphs/min-repeat-dist-10k/impg.gfa	64268 records	24686 LV=0	longest LV=0 REF 72443 bp at POS 432823 (end 505265) with 8 ALT

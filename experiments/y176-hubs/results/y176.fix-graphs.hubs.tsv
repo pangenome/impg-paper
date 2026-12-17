@@ -1,0 +1,5 @@
+label	nodes	bp	links	paths	ref_steps	ref_nodes_revisited	ref_max_visits	ref_top_node	ref_top_node_len	ref_nodes_ge50	ref_visits_ge50	ref_nodes_ge50_len1	path_max_visits_median	path_max_visits_max
+y176:pggb:control	878318	3619231	1152851	260	287842	6639	358	6273	1	17	2316	17	199.0	663
+y176:pggb:min-map-length-5k	863717	4642540	1122518	260	261439	5301	59	327600	1	1	59	1	21.0	130
+y176:pggb:repeat-max-1	976523	3987735	1479732	260	271916	3077	28	353070	1	0	0	0	25.0	36
+y176:pggb:min-repeat-dist-10k	948308	3858490	1391977	260	275005	6570	73	20015	1	4	252	4	49.0	86

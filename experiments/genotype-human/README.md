@@ -302,6 +302,7 @@ impg runs `genotype cos` twice per sample-region: on COSIGT's gafpack coverage c
 |---|---|---|---|
 | 607bcee2 (`--cosigt` flag) | 1,630 / 1,630 of 1,630 | 326 of 326 | 1,630 of 1,630, max difference 0 |
 | 19ecfd79 (COSIGT rules as default, user 2026-12-17) | 1,630 / 1,630 of 1,630 | 326 of 326 | 1,630 of 1,630, max difference 0 |
+| 0ad4cfb (8e5f691e code plus two test fixes) | 1,630 / 1,630 of 1,630 | 326 of 326 | 1,630 of 1,630, max difference 0 |
 
 QV > 33: 3,106 of 3,246 haplotype QVs, the same as `cosigt.ours` because the pairs are the same (published COSIGT 3,113).
 
@@ -311,6 +312,7 @@ Time and memory of `impg genotype cos` on the impg project pack, 1,630 runs, lam
 |---|---|---|---|---|
 | 4c9ab4f1 defaults (repeat mask, `--candidate-top-k 200`) | 145.2 | 116.8 | 0.86 | 96.1 |
 | 19ecfd79 (COSIGT defaults) | 1,053.5 | 946.4 | 7.19 | 862.2 |
+| 0ad4cfb (8e5f691e code: byte counts, histogram), second run, 4c9ab4f1 in the same run 130.4 s, 113.7 s, 0.58 s, 96.0 MB | 507.4 | 468.8 | 3.43 | 131.9 |
 
 The slowdown is the panplexity part of the COSIGT mask, not the candidate cap: the largest region has 92 paths, under the old cap of 200, so the cap never pruned in the pilot.
 On the slowest region (chr16_70701860_71230722, 529 kb, 77 paths, 7,961 nodes, HG00438), 19ecfd79 took 4.85 s and 882,880 KB with the COSIGT mask, against 0.25 s and 53,296 KB with `--node-mask repeat`.

@@ -112,3 +112,7 @@ python3 $P/src/diffvcf.py runs/fix-test/yeast12-control.{base,fix}.vcf runs/yeas
 python3 $P/src/ngaps.py $G/y176/fix-graphs/control/impg.gfa runs/islands/y176-control.D1000.W0.F0.A50.G100/cands.tsv 20000
 cd $P/povu-fix/povu-rs && cargo test --no-default-features --test native_gfa_vcf_tests --lib
 ```
+
+## Result 7: vg deconstruct on the same y176 control graph
+
+vg 1.72.0, `vg deconstruct -p S288C_chrV -a -t 32` (S288C#0#chrV renamed to S288C_chrV in the GFA so vg loads it as a reference path, since PanSN names load as haplotypes): 91.6 s, 1.89 GB peak, 89,189 records, 49,527 LV=0, longest LV=0 REF 13,234 bp (265,998-279,231). povu b9ac5d6 on the same graph: 116,442 records, 1,753 LV=0, longest 521,151 bp, 11.4 GB peak. Output in lambda01:/scratch/guarracino/tmp/impg-paper/povu-lv0/runs/vg-deconstruct/.

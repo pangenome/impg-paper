@@ -61,8 +61,9 @@ def parse_iv(s):
     ctg, iv = s.rsplit(':', 1); a, b = iv.split('-')
     return ctg, int(a), int(b), st
 def graph_call(r, s, cosigt_mode=False):
-    p = f'{W}/cosigt-mode/impg-graph/{r}.{s}.cos.tsv' if cosigt_mode else f'{gdir(s)}/{r}/{s}.cos.tsv'
-    done = f'{W}/cosigt-mode/impg-graph/{r}.done' if cosigt_mode else f'{gdir(s)}/{r}/' + (f'{s}.done' if FULL else 'done')
+    cm = os.environ.get('COSIGT_MODE_DIR', f'{W}/cosigt-mode/impg-graph')   # 23-cosigt-mode-impg-graph.sh OUT
+    p = f'{cm}/{r}.{s}.cos.tsv' if cosigt_mode else f'{gdir(s)}/{r}/{s}.cos.tsv'
+    done = f'{cm}/{r}.done' if cosigt_mode else f'{gdir(s)}/{r}/' + (f'{s}.done' if FULL else 'done')
     if not os.path.exists(done) or not os.path.exists(p): return None, 'graph path did not finish'
     rows = [x.rstrip('\n').split('\t') for x in open(p) if x.strip()]
     hdr = [x for x in rows if x[0] == '#rank']; calls = [x for x in rows if not x[0].startswith('#')]

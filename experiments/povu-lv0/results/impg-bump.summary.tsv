@@ -1,0 +1,12 @@
+yeast12-control	main	6.68 s	735336 kB	65512 records	25438 LV=0	longest LV=0 REF 94844 bp at POS 410422
+yeast12-control	off	6.66 s	734560 kB	65361 records	28746 LV=0	longest LV=0 REF 69895 bp at POS 386530
+yeast12-control	on	8.53 s	726080 kB	65361 records	28746 LV=0	longest LV=0 REF 69895 bp at POS 386530
+yeast12-control	main-only 245	off-only 94 (records without LV/PS)
+yeast12-control	off identical to povu-lv0 driver off (body)
+yeast12-control	on identical to povu-lv0 driver on (body)
+y176-control	main	160.01 s	11997528 kB	116442 records	1753 LV=0	longest LV=0 REF 521151 bp at POS 61677
+y176-control	off	144.75 s	12350672 kB	116320 records	15038 LV=0	longest LV=0 REF 186033 bp at POS 353248
+y176-control	on	146.13 s	11600496 kB	116324 records	17250 LV=0	longest LV=0 REF 152193 bp at POS 353248
+y176-control	main-only 3115	off-only 2993 (records without LV/PS)
+y176-control	off identical to povu-lv0 driver off (body)
+y176-control	on identical to povu-lv0 driver on (body)

@@ -1,0 +1,10 @@
+yeast12-control	pr38	3.68 s	811388 kB	65361 records	28746 LV=0	longest LV=0 REF 69895 bp at POS 386530	longest REF any level 69895 bp
+yeast12-control	topo	3.74 s	752200 kB	59911 records	23790 LV=0	longest LV=0 REF 170337 bp at POS 80833	longest REF any level 170337 bp
+yeast12-control	vg	18.86 s	450184 kB	60292 records	24133 LV=0	longest LV=0 REF 170338 bp at POS 80832	longest REF any level 170338 bp
+yeast12-control pr38 vs vg	sites 65322 / 60197, shared 59802	LV=0 sites 28746 / 24065, shared LV=0 17790, povu LV=0 in vg at any level 28642
+yeast12-control topo vs vg	sites 59871 / 60197, shared 59870	LV=0 sites 23773 / 24065, shared LV=0 23773, povu LV=0 in vg at any level 23773
+y176-control	pr38	75.09 s	11382480 kB	116320 records	15038 LV=0	longest LV=0 REF 186033 bp at POS 353248	longest REF any level 186033 bp
+y176-control	topo	53.88 s	9864100 kB	87513 records	48257 LV=0	longest LV=0 REF 13233 bp at POS 265999	longest REF any level 13233 bp
+y176-control	vg	116.23 s	1879256 kB	89189 records	49527 LV=0	longest LV=0 REF 13234 bp at POS 265998	longest REF any level 13234 bp
+y176-control pr38 vs vg	sites 113812 / 88660, shared 86296	LV=0 sites 15028 / 49077, shared LV=0 14170, povu LV=0 in vg at any level 14663
+y176-control topo vs vg	sites 87207 / 88660, shared 87207	LV=0 sites 47993 / 49077, shared LV=0 47993, povu LV=0 in vg at any level 47993

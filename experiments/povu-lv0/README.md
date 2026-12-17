@@ -108,6 +108,10 @@ LV0_BLOCKS=1 LV0_D=1000 $P/target-probe/release/lv0probe $G/y176/fix-graphs/cont
 $P/src/03-fix-test.sh    # needs $P/povu-base (git archive b9ac5d6) and $P/povu-fix (rsync of the worktree)
 $P/src/04-minimal.sh
 $P/src/05-ngaps-test.sh  # needs $P/povu-pr (git archive 87bde53) and $P/povu-ngaps (rsync of the worktree)
+$P/src/06-impg-bump.sh   # needs $P/impg-main (e0d46fc) and $P/impg-pr (cc31763), git clones with submodules
+$P/src/07-topo-test.sh v3   # needs $P/povu-pr38 (git archive b7e7f06) and $P/povu-topo (rsync of /home/guarracino/git/povu-wt-topo)
+python3 $P/src/07-vgonly.py runs/topo-test-v3/y176-control.topo.vcf runs/vg/y176-control.vcf runs/topo-test-v3/y176-control.vgonly.tsv
+$P/src/08-timing.sh
 python3 $P/src/diffvcf.py runs/fix-test/yeast12-control.{base,fix}.vcf runs/yeast12-control/cands.tsv runs/islands/yeast12-control.D1000.W0.F0.A50.G100/cands.tsv runs/fix-test/yeast12-control.nonest ignore
 python3 $P/src/ngaps.py $G/y176/fix-graphs/control/impg.gfa runs/islands/y176-control.D1000.W0.F0.A50.G100/cands.tsv 20000
 cd $P/povu-fix/povu-rs && cargo test --no-default-features --test native_gfa_vcf_tests --lib
@@ -116,3 +120,43 @@ cd $P/povu-fix/povu-rs && cargo test --no-default-features --test native_gfa_vcf
 ## Result 7: vg deconstruct on the same y176 control graph
 
 vg 1.72.0, `vg deconstruct -p S288C_chrV -a -t 32` (S288C#0#chrV renamed to S288C_chrV in the GFA so vg loads it as a reference path, since PanSN names load as haplotypes): 91.6 s, 1.89 GB peak, 89,189 records, 49,527 LV=0, longest LV=0 REF 13,234 bp (265,998-279,231). povu b9ac5d6 on the same graph: 116,442 records, 1,753 LV=0, longest 521,151 bp, 11.4 GB peak. Output in lambda01:/scratch/guarracino/tmp/impg-paper/povu-lv0/runs/vg-deconstruct/.
+
+## Result 8: impg with povu b7e7f06 and `gfa2vcf --n-gaps-as-missing` (pangenome/impg#445)
+
+Branch deps/povu-b7e7f06-ngaps (cc31763, worktree /home/guarracino/git/impg-wt-povu-ngaps): povu pinned to b7e7f06 (#38 merged into fast-native-flubble-decomposition) and a `--n-gaps-as-missing` flag for `impg gfa2vcf`, off by default.
+`06-impg-bump.sh`, results/impg-bump.summary.tsv, `impg gfa2vcf -r S288C#0#chrV`:
+
+| graph | records main / off / on | LV=0 main / off / on | longest LV=0 REF main / off / on |
+|---|---|---|---|
+| yeast12 control | 65,512 / 65,361 / 65,361 | 25,438 / 28,746 / 28,746 | 94,844 / 69,895 / 69,895 bp |
+| y176 control | 116,442 / 116,320 / 116,324 | 1,753 / 15,038 / 17,250 | 521,151 / 186,033 / 152,193 bp |
+
+Records without LV and PS, yeast12: 245 only in main, 94 only in the PR (as Result 5); y176: 3,115 and 2,993.
+The PR VCFs (off and on) have the same body as the povu driver VCFs of Result 6 on both graphs.
+
+## Result 9: sites from the graph structure (povu branch feat/native-vcf-topological-sites, ff4f1fc, pangenome/povu#39)
+
+Problem: povu finds sites from each path's matches to S288C, so one far-placed match makes a site of hundreds of kb; vg deconstruct takes sites from the graph (snarls) and gets at most 13,234 bp on y176.
+What povu has: the C++ core (src/povu/algorithms/flubbles.cpp) computes flubbles from cycle-equivalence classes of a DFS spanning tree of the bi-edged graph, with every tip joined to one dummy vertex; povu main adds only Lean proofs and C++ instrumentation of that algorithm (docs/lean4-proof/flubble_linear_status.md); povu-rs has a port of the last step only (`detect_flubble_stack`, given the classes).
+We ported the class computation to Rust (`segment_classes` in povu-rs/src/native_gfa.rs) with two changes, so impg keeps a C++-free build:
+- Classes: two edges are cycle equivalent if they have the same set of brackets (back edges spanning them, Johnson, Pearson and Pingali 1994). We give each back edge a random 128-bit label and each tree edge the XOR of the labels below it, in one iterative DFS (O(V+E)). Segments in no cycle (bridges) form the top-level chain.
+- Tips: we do not join tips to a dummy vertex, because a fragment end inside a bubble would then split the bubble (reasoning, not measured), and we do not close the reference into a cycle, as vg (attempt v1 closed it, v2 did not: same records on both graphs, 59,930 on yeast12 and 87,726 on y176).
+- Sites: consecutive S288C steps of the same class, skipping a pair whose end segment the reference visited before its start segment (a wrap around a repeat). Without this rule (v1, v2), such pairs, merged by `laminar_sites`, gave 6 nested sites of 579-582 kb on yeast12 (34 LV=0 records) and a 582,246-bp LV=0 site on y176 (47 LV=0 records); with it (v3), the numbers below.
+- Each path is still genotyped inside each site from its placed collinear matches; LV and PS count written records only, as vg.
+
+`07-topo-test.sh v3`, results/topo-test.summary.tsv, compared with vg deconstruct 1.72.0 `-a` on the same GFA (S288C renamed S288C_chrV); time and peak memory are medians of 3 runs on cores 0-31 (`08-timing.sh`, results/timing.summary.tsv, load 7 to 20):
+
+| graph | | records | LV=0 | longest LV=0 REF | longest REF any level | time | peak RSS |
+|---|---|---|---|---|---|---|---|
+| y176 control | povu b7e7f06 | 116,320 | 15,038 | 186,033 bp | 186,033 bp | 74.8 s | 11.4 GB |
+| y176 control | topological | 87,513 | 48,257 | 13,233 bp (265,999) | 13,233 bp | 53.4 s | 9.8 GB |
+| y176 control | vg | 89,189 | 49,527 | 13,234 bp (265,998) | 13,234 bp | 62.6 s | 1.9 GB |
+| yeast12 control | povu b7e7f06 | 65,361 | 28,746 | 69,895 bp | 69,895 bp | 3.8 s | 0.8 GB |
+| yeast12 control | topological | 59,911 | 23,790 | 170,337 bp (80,833) | 170,337 bp | 3.8 s | 0.7 GB |
+| yeast12 control | vg | 60,292 | 24,133 | 170,338 bp (80,832) | 170,338 bp | 8.6 s | 0.5 GB |
+
+Shared site boundaries (`07-compare.py`, ID >start>end with orientation normalized): y176, all 87,207 topological sites are vg sites (vg 88,660), and all 47,993 topological LV=0 sites are vg LV=0 sites (vg 49,077); yeast12, 59,870 of 59,871 sites and 23,773 of 23,773 LV=0 sites are shared (vg 60,197 and 24,065). povu b7e7f06 shares 86,296 of 113,812 sites with vg on y176.
+The longest LV=0 site is the same in both tools; the 1-bp difference is the anchor base (povu writes a SUB without it).
+vg records whose site we do not write (`07-vgonly.py`, results/topo-test.*.vgonly.tsv): y176 1,494 (1,119 LV=0), 736 of them with no ALT carrier (AC=0 for every ALT); yeast12 361 (325 LV=0), 33 with AC=0.
+The ones with a carrier are genotyping differences, not site differences: at S288C 442,903-442,978 we write the same sites as vg, but with AN=122 against 136 in vg, so the single carrier of the SNV at 442,938 (vg >7477>7480) is missing in povu and the site has no ALT.
+povu-rs tests: 16 of 16 native VCF tests and 12 of 12 library tests pass; one test changes, the shared-boundary case, where vg 1.72.0 writes one record (>1>3 on the same graph with nodes renumbered from 1, runs/tiny/) and so do we now.

@@ -85,6 +85,18 @@ Without LV and PS: 245 base-only and 94 fix-only records; 65,267 identical.
 The other 11 + 11 lie at 582,908-583,026 and differ only in IFO1802's genotype (0 in base, missing in fix): IFO1802's last block (171 matched bp, S288C 582,900-583,092) follows its previous kept block with a skip difference of about 1,740 bp (cost about 187 bp), so the fix drops it. This is the rule as designed, and the one loss we found: a short real path end after a large indel becomes missing.
 CIH#2#chrV_7: its block at S288C 498,516-500,499 (1,142 matched bp, 25 on unique nodes) after a 23.7-kb jump from its main block (S288C 455,801-474,781) is dropped, which removes 99 records at 490-500 kb that only it carried.
 
+## Result 6: option to treat N gaps as missing data (povu 21698f2, `NativeGfa::with_n_gaps_as_missing`, off by default)
+
+With the option on, a path stretch made only of N between two matches is no candidate site, and that path's allele is missing in every site that spans it.
+`05-ngaps-test.sh`, results/ngaps-test.summary.tsv (pr = PR head 87bde53):
+
+| graph | records pr / off / on | LV=0 pr / off / on | longest LV=0 REF on |
+|---|---|---|---|
+| y176 control | 116,320 / 116,320 / 116,324 | 15,038 / 15,038 / 17,250 | 152,193 bp (353,248-505,440), probe prediction 152,195 (353,246-505,441) |
+| yeast12 control | 65,361 / 65,361 / 65,361 | 28,746 / 28,746 / 28,746 | 69,895 bp (386,530-456,424) |
+
+Option off is byte-identical to the PR head on both graphs; on yeast12 option on is byte-identical too (no N gap changes a site).
+
 ## Commands (on lambda01)
 
 ```
@@ -95,6 +107,7 @@ TAG=2 GRID="1000:0:0:10 1000:0:0:50 1000:0:0:100 100:0:0:50" $P/src/02-islands.s
 LV0_BLOCKS=1 LV0_D=1000 $P/target-probe/release/lv0probe $G/y176/fix-graphs/control/impg.gfa S288C#0#chrV 'CLL#2#chrV_1'
 $P/src/03-fix-test.sh    # needs $P/povu-base (git archive b9ac5d6) and $P/povu-fix (rsync of the worktree)
 $P/src/04-minimal.sh
+$P/src/05-ngaps-test.sh  # needs $P/povu-pr (git archive 87bde53) and $P/povu-ngaps (rsync of the worktree)
 python3 $P/src/diffvcf.py runs/fix-test/yeast12-control.{base,fix}.vcf runs/yeast12-control/cands.tsv runs/islands/yeast12-control.D1000.W0.F0.A50.G100/cands.tsv runs/fix-test/yeast12-control.nonest ignore
 python3 $P/src/ngaps.py $G/y176/fix-graphs/control/impg.gfa runs/islands/y176-control.D1000.W0.F0.A50.G100/cands.tsv 20000
 cd $P/povu-fix/povu-rs && cargo test --no-default-features --test native_gfa_vcf_tests --lib

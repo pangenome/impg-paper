@@ -1,0 +1,8 @@
+yeast12-control	pr	6.32 s	809332 kB	65361 records	28746 LV=0	longest LV=0 REF 69895 bp at POS 386530 (end 456424) with 9 ALT
+yeast12-control	off	5.80 s	821908 kB	65361 records	28746 LV=0	longest LV=0 REF 69895 bp at POS 386530 (end 456424) with 9 ALT
+yeast12-control	on	6.38 s	799940 kB	65361 records	28746 LV=0	longest LV=0 REF 69895 bp at POS 386530 (end 456424) with 9 ALT
+yeast12-control	off byte-identical to pr
+y176-control	pr	98.71 s	11375136 kB	116320 records	15038 LV=0	longest LV=0 REF 186033 bp at POS 353248 (end 539280) with 152 ALT
+y176-control	off	79.92 s	11450884 kB	116320 records	15038 LV=0	longest LV=0 REF 186033 bp at POS 353248 (end 539280) with 152 ALT
+y176-control	on	84.93 s	11108104 kB	116324 records	17250 LV=0	longest LV=0 REF 152193 bp at POS 353248 (end 505440) with 151 ALT
+y176-control	off byte-identical to pr

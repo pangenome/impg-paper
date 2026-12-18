@@ -94,6 +94,7 @@ def overlay(name, schema, top_in, fig_h):  # put a schema PDF, as vectors, full 
     wr = PdfWriter(); wr.add_page(page); wr.write(out)
     log(f'{name}: schema {schema} ({sw:.1f} x {sh:.1f} pt) scaled by {sc:.4f} to {sw * sc / 72:.2f} x {sh * sc / 72:.2f} in; '
         f'smallest schema font 16 px (file icons) = {16 * 0.75 * sc:.2f} pt, text 18 px = {18 * 0.75 * sc:.2f} pt')
+def ordinal(n): return f"{n}{'th' if n % 100 in (11, 12, 13) else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 def kib_gb(x): return float(x) * 1024 / 1e9
 def wall_s(x):  # GNU time wall clock: [h:]m:ss.ss
     p = [float(v) for v in x.split(':')]
@@ -491,7 +492,7 @@ ax.text(1.01, mean / NHAP, f'{mean:.1f}', transform=ax.transAxes, color=MEAN_RED
 ax.set_xlabel(f'{zc.split("#")[0]} {zc.split("#")[-1]} (Mb)', labelpad=1); ax.set_ylabel('haplotypes', labelpad=1)
 refc = [c for c in refch[REF]]
 rank = sorted(refc, key=lambda c: allm[c][0]).index(zc) + 1
-ax.set_title(f'{zc.split("#")[-1]} enlarged: mean {mean:.1f},\n' + ('the lowest' if rank == 1 else f'{rank}th lowest') + f' on {REF.split("#")[0]}', loc='left', fontsize=FN)
+ax.set_title(f'{zc.split("#")[-1]} enlarged: mean {mean:.1f},\n' + ('the lowest' if rank == 1 else f'{ordinal(rank)} lowest') + f' on {REF.split("#")[0]}', loc='left', fontsize=FN)
 log(f'Fig. 5a zoom {zc}: mean {mean:.3f}, rank {rank} from lowest on {REF}; ' + ', '.join(f'{short(s)} {v:.3f}' for s, v in zip(SPC, per)))
 # distribution of samples with a homolog, all sequences (impg depth whole-pangenome mode)
 ax = axin(2.68, TOP2, 1.0, ZH)

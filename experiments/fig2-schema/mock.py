@@ -30,8 +30,8 @@ def seq(x, y, w, name, reg=None, col=0):  # a sequence bar with its name, and a 
 
 W, H = 1190, 316
 # input region, forked into the two lanes
-r(4, 128, 116, 56, "#f6f7f9", SLATE, 1.2, 6); t(62, 162, "Region", S, INK, "middle", True)
-line(120, 156, 140, 156); line(140, 84, 140, 246); line(140, 84, 168, 84, arrow=True); line(140, 246, 168, 246, arrow=True)
+seq(72, 152, 48, "S288C", (84, 106))  # the input region, drawn like every sequence bar
+line(122, 156, 140, 156); line(140, 84, 140, 246); line(140, 84, 168, 84, arrow=True); line(140, 246, 168, 246, arrow=True)
 # lane 1, alignments: the interval tree of S288C, nodes drawn at their coordinates; the two that overlap the region are hits on A and B
 RA, RB = 356, 416  # region on S288C
 t(178, 22, "1  alignments: interval tree", SH, INK, bold=True)
@@ -66,16 +66,16 @@ line(522, 84, 546, 84); line(522, 248, 546, 248); line(546, 84, 546, 248); line(
 # the A positions where the requested region starts and ends. The zoom shows the region's columns: 3M 1D 3M 3I 3M around a region of
 # 6 S288C bases, which the CIGAR maps to 8 A bases.
 t(582, 22, "2  project the region", SH, INK, bold=True)
-YS2, YA2 = 52, 104
+YS2, YA2 = 66, 132  # steps 2, 3 and Output span the height of step 1 (both lanes)
 o.append(f'<path d="M604,{YS2 + 8} L800,{YS2 + 8} L796,{YA2} L600,{YA2} z" fill="{INK}" fill-opacity="0.08"/>')  # the whole alignment
-OPS = "MMMDMMMIIIMMM"; CW, X0, YT, YQ = 12, 632, 142, 176
+OPS = "MMMDMMMIIIMMM"; CW, X0, YT, YQ = 12, 632, 186, 220
 REG = range(2, 8)  # region: S288C bases 2-7 of the zoom
 RS, RE, QS, QE = 676, 710, 672, 718  # region on S288C and its projection on A, on the bars
 o.append(f'<path d="M{RS},{YS2 + 8} L{RE},{YS2 + 8} L{QE},{YA2} L{QS},{YA2} z" fill="{C[2]}" fill-opacity="0.9"/>')
 r(604, YS2, 196, 8, GREY); r(600, YA2, 196, 8, GREY)
 r(RS, YS2 - 3, RE - RS, 14, C[0], SLATE, 0.8); r(QS, YA2 - 3, QE - QS, 14, C[1], SLATE, 0.8)
 t(596, YS2 + 9, "S288C", S, SLATE, "end", True); t(592, YA2 + 9, "A", S, SLATE, "end", True)
-t(764, YS2 + 36, "alignment", S, SLATE, "middle")
+t(764, (YS2 + YA2) / 2 + 10, "alignment", S, SLATE, "middle")
 ti = 0; exact = []
 for k, op in enumerate(OPS):
     x = X0 + k * CW
@@ -92,19 +92,19 @@ for k, op in enumerate(OPS):
 o.append(f'<rect x="{X0 - 6}" y="{YT - 8}" width="{len(OPS) * CW + 10}" height="{YQ - YT + 28}" rx="4" fill="none" stroke="{SLATE}" stroke-width="1.2"/>')
 for xa, xb in ((QS, X0 - 6), (QE, X0 + len(OPS) * CW + 4)): line(xa, YA2 + 11, xb, YT - 8, SLATE, 1, "3 3")  # zoom
 t(X0 - 12, YT + 11, "6 bp", S, SLATE, "end"); t(X0 - 12, YQ + 11, "8 bp", S, SLATE, "end")
-t(710, 232, "the CIGAR refines the ends", S, SLATE, "middle")
+t(710, 290, "the CIGAR refines the ends", S, SLATE, "middle")
 line(812, 166, 830, 166, arrow=True)
 # 3 transitive
 X3 = 868
 t(834, 22, "3  hop by hop", SH, INK, bold=True); t(858, 44, "optional", S, SLATE)
-band(X3 + 36, X3 + 72, 81, X3 + 24, X3 + 62, 162, C[2])
-seq(X3, 70, 100, "B", (X3 + 36, X3 + 72), 1); seq(X3, 165, 100, "C", (X3 + 24, X3 + 62), 2)
-t(X3 + 48, 214, "query the new", S, SLATE, "middle"); t(X3 + 48, 234, "regions again", S, SLATE, "middle")
+band(X3 + 36, X3 + 72, 87, X3 + 24, X3 + 62, 222, C[2])
+seq(X3, 76, 100, "B", (X3 + 36, X3 + 72), 1); seq(X3, 225, 100, "C", (X3 + 24, X3 + 62), 2)
+t(X3 + 48, 270, "query the new", S, SLATE, "middle"); t(X3 + 48, 290, "regions again", S, SLATE, "middle")
 line(972, 166, 990, 166, arrow=True)
 # output: merged homologous regions, their sequences or their graph
 t(994, 22, "Output", SH, INK, bold=True)
-for k, kind in enumerate(("BED", "FASTA", "GFA")): o.append(icon(kind, 996 + k * 66, 92))
-t(1092, 218, "merged regions,", S, SLATE, "middle"); t(1092, 238, "sequences or graph", S, SLATE, "middle")
+for k, kind in enumerate(("BED", "FASTA", "GFA")): o.append(icon(kind, 996 + k * 66, 126))
+t(1092, 270, "merged regions,", S, SLATE, "middle"); t(1092, 290, "sequences or graph", S, SLATE, "middle")
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
        f'<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{SLATE}"/></marker></defs>'
        f'<rect width="{W}" height="{H}" fill="#ffffff"/>' + "".join(o) + "</svg>")

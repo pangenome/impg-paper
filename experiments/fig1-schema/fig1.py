@@ -149,7 +149,7 @@ for i, (t, d, cmd, kind) in enumerate(apps):
             if h:
                 b.append(R(x, gy + 20 - h, 7, h, "k", 1))
             b += [R(x, gy + 25, 7, 10, "k" if h1[c] else "off", 1), R(x, gy + 39, 7, 10, "k" if h2[c] else "off", 1)]
-        b += [T(gx - 27, gy + 15, "reads", "mono s10"), T(gx - 27, gy + 34, "HAP1", "mono s10"), T(gx - 27, gy + 49, "HAP2", "mono s10")]
+        b += [T(gx - 31, gy + 15, "reads", "mono s10"), T(gx - 31, gy + 34, "HAP1", "mono s10"), T(gx - 31, gy + 49, "HAP2", "mono s10")]
     elif kind == "phr":
         e, bh, x0, x1 = 20, 13, gx + 14, gx + 70
         ys = [gy - 4, gy + 22, gy + 48]
@@ -255,7 +255,7 @@ th,td{{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);ver
 th{{font-weight:600;color:var(--mut)}}
 /* figure (print colours, fixed) */
 .paper text{{font-family:"IBM Plex Sans",Arial,sans-serif;font-size:19px;fill:#141b23}}
-.paper .mono{{font-family:"IBM Plex Mono",monospace}}.paper .s15{{font-size:18px}}.paper .s14{{font-size:17px}}.paper .s10{{font-size:13px}}
+.paper .mono{{font-family:"IBM Plex Mono",monospace}}.paper .s15{{font-size:18px}}.paper .s14{{font-size:17px}}.paper .s10{{font-size:15.5px}}
 .paper .b{{font-weight:600}}.paper .h{{font-size:22px;font-weight:600}}.paper .tt{{font-size:20px;font-weight:600}}
 .paper .mut{{fill:#5a6472}}.paper .cmd{{fill:#a33a12}}.paper .kt{{font-size:30px;font-weight:600}}
 .panel{{fill:#fff;stroke:#cfd6de}}.app{{fill:#fff;stroke:#cfd6de}}.tbdbox{{stroke-dasharray:5 4;stroke:#8a94a1}}
@@ -264,7 +264,7 @@ th{{font-weight:600;color:var(--mut)}}
 .paper .alnb{{fill:#141b23;fill-opacity:.07}}.paper .sync{{fill:#fff;stroke:#c9481a;stroke-width:2}}.paper .hop1{{fill:#c9481a;fill-opacity:.2}}.paper .hop2{{fill:#d9a400;fill-opacity:.3}}.paper .hop3{{fill:#3d8a4f;fill-opacity:.2}}.kd2{{stroke:#b08500;stroke-width:1.2;stroke-dasharray:4 3;fill:none}}.kd3{{stroke:#3d8a4f;stroke-width:1.2;stroke-dasharray:4 3;fill:none}}.band3{{fill:none;stroke:#c9481a;stroke-opacity:.18;stroke-width:18}}.band2{{fill:#c9481a;fill-opacity:.15}}
 .chip{{fill:#fff;stroke:#8a94a1}}
 .arr{{stroke:#4a5563;stroke-width:1.5;fill:none;marker-end:url(#ah)}}
-.pa{{stroke:#4a5563;stroke-width:2;fill:none}}.pb{{stroke:#4a5563;stroke-width:2;stroke-dasharray:5 3;fill:none}}.wt{{fill:#fff}}.paper .wtx{{fill:#fff;font-weight:600}}.paper .s8{{font-size:12.5px}}.thin{{stroke-width:1.2}}.lnk2{{stroke:#111;stroke-width:2}}.lnk{{stroke:#4a5563;stroke-width:1.2;fill:none}}.path{{fill:#4a5563}}.kd{{stroke:#c9481a;stroke-width:1.2;stroke-dasharray:4 3;fill:none}}.ax{{stroke:#8a94a1;stroke-width:1.2}}.arcg{{stroke:#8a94a1;stroke-width:1.3;fill:none}}.arck{{stroke:#c9481a;stroke-width:2;fill:none}}
+.pa{{stroke:#4a5563;stroke-width:2;fill:none}}.pb{{stroke:#4a5563;stroke-width:2;stroke-dasharray:5 3;fill:none}}.wt{{fill:#fff}}.paper .wtx{{fill:#fff;font-weight:600}}.paper .s8{{font-size:14px}}.thin{{stroke-width:1.2}}.lnk2{{stroke:#111;stroke-width:2}}.lnk{{stroke:#4a5563;stroke-width:1.2;fill:none}}.path{{fill:#4a5563}}.kd{{stroke:#c9481a;stroke-width:1.2;stroke-dasharray:4 3;fill:none}}.ax{{stroke:#8a94a1;stroke-width:1.2}}.arcg{{stroke:#8a94a1;stroke-width:1.3;fill:none}}.arck{{stroke:#c9481a;stroke-width:2;fill:none}}
 @media(max-width:600px){{table{{font-size:13px}}th:nth-child(3),td:nth-child(3){{display:none}}}}
 </style></head><body>
 <div class="band">

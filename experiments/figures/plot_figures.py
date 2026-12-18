@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import BoundaryNorm, ListedColormap
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch, Rectangle
-from matplotlib.ticker import MaxNLocator
+from matplotlib.ticker import FuncFormatter, MaxNLocator, NullFormatter
 from pypdf import PdfReader, PdfWriter, Transformation
 
 # Settings: change these, not the code below
@@ -50,8 +50,9 @@ SERIES = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a
 SPECIES_COLOR = {'Saccharomyces cerevisiae': SERIES[0], 'Saccharomyces paradoxus': SERIES[1], 'Saccharomyces kudriavzevii': SERIES[2]}
 SEQ = plt.get_cmap('Blues')
 GREY, INK = '#666666', '#191919'
-plt.rcParams.update({'font.size': 6.5, 'axes.titlesize': 6.5, 'axes.labelsize': 6.5, 'xtick.labelsize': 6, 'ytick.labelsize': 6,
-                     'legend.fontsize': 6, 'axes.linewidth': 0.5, 'xtick.major.width': 0.5, 'ytick.major.width': 0.5,
+FS, FN, FL, FT = 7.5, 7.3, 10.5, 8.5  # font sizes (pt at 7 in): text, notes and ticks, panel letters, titles; x 0.96 in print
+plt.rcParams.update({'font.size': FS, 'axes.titlesize': FS, 'axes.labelsize': FS, 'xtick.labelsize': FN, 'ytick.labelsize': FN,
+                     'legend.fontsize': FN, 'axes.linewidth': 0.5, 'xtick.major.width': 0.5, 'ytick.major.width': 0.5,
                      'xtick.major.size': 2, 'ytick.major.size': 2, 'axes.spines.top': False, 'axes.spines.right': False,
                      'pdf.fonttype': 42, 'font.family': 'DejaVu Sans', 'text.color': INK, 'axes.labelcolor': INK})
 W = 7.0  # two-column width, inches
@@ -73,13 +74,13 @@ NCER = sum(sp == 'Saccharomyces cerevisiae' for sp in SPECIES.values())
 log(f'data {D}, output {OUT}, subset {SUB}: {NHAP} haplotypes of {NSAMPLE} samples, {NCER} S. cerevisiae; regions {REGIONS}')
 
 def letter(ax, s, x=-0.02, y=1.03):
-    ax.text(x, y, s, transform=ax.transAxes, fontsize=9, weight='bold', ha='right', va='bottom')
+    ax.text(x, y, s, transform=ax.transAxes, fontsize=FL, weight='bold', ha='right', va='bottom')
 def placeholder(ax, title, note):
     ax.set_xticks([]); ax.set_yticks([])
     for s in ax.spines.values(): s.set_visible(True); s.set_linestyle((0, (3, 2))); s.set_edgecolor('#aaaaaa')
     ax.set_title(title, loc='left')
-    wide = ax.get_position().width * ax.figure.get_figwidth() * 72 / 3.8  # characters per line at 6 pt
-    ax.text(0.5, 0.5, textwrap.fill(note, int(wide), break_long_words=False, break_on_hyphens=False), transform=ax.transAxes, ha='center', va='center', color=GREY, fontsize=6, style='italic')
+    wide = ax.get_position().width * ax.figure.get_figwidth() * 72 / (0.63 * FN)  # characters per line at FN pt
+    ax.text(0.5, 0.5, textwrap.fill(note, int(wide), break_long_words=False, break_on_hyphens=False), transform=ax.transAxes, ha='center', va='center', color=GREY, fontsize=FN, style='italic')
     log(f'placeholder "{title}": {note}')
 def save(fig, name):
     path = os.path.join(OUT, f'{name}.pdf')
@@ -92,7 +93,7 @@ def overlay(name, schema, top_in, fig_h):  # put a schema PDF, as vectors, full 
     page.merge_transformed_page(sch, Transformation().scale(sc).translate(2, fig_h * 72 - top_in * 72 - sh * sc))
     wr = PdfWriter(); wr.add_page(page); wr.write(out)
     log(f'{name}: schema {schema} ({sw:.1f} x {sh:.1f} pt) scaled by {sc:.4f} to {sw * sc / 72:.2f} x {sh * sc / 72:.2f} in; '
-        f'smallest schema font 15 px = {15 * 0.75 * sc:.2f} pt')
+        f'smallest schema font 16 px (file icons) = {16 * 0.75 * sc:.2f} pt, text 18 px = {18 * 0.75 * sc:.2f} pt')
 def kib_gb(x): return float(x) * 1024 / 1e9
 def wall_s(x):  # GNU time wall clock: [h:]m:ss.ss
     p = [float(v) for v in x.split(':')]
@@ -111,11 +112,12 @@ regrows = {r['candidate']: r for r in tsv('region/regions.tsv') if r['input'] ==
 def ncopies(field):  # "G:N90/N80(range),G2:..." -> sum of N80
     return sum(int(m) for m in re.findall(r':\d+/(\d+)', field))
 SA = 1.75  # inches of the schema band, Fig. 2a
-H = 1.25 + SA + 2.0 * len(REGIONS)
+H = 1.35 + SA + 1.9 * len(REGIONS)
 fig = plt.figure(figsize=(W, H))
-gs = fig.add_gridspec(len(REGIONS), 6, width_ratios=[1.0, 0.82, 1.3, 0.75, 0.8, 0.85], left=0.088, right=0.9,
-                      top=1 - (0.85 + SA) / H, bottom=0.75 / H, wspace=0.85, hspace=0.75)
-HEAD = [(0, 'b', 'impg query: copies, identity'), (2, 'c', 'graph (query -o gfa)'), (3, 'd', 'impg similarity'), (5, 'e', 'impg refine')]
+# columns b, c, d heatmap, d PCA, e with a spacer column before each (inches, scaled to fit): the gaps hold the tick labels
+gs = fig.add_gridspec(len(REGIONS), 9, width_ratios=[0.65, 1.1, 0.85, 0.45, 0.65, 0.5, 0.5, 0.2, 0.6], left=0.105, right=0.865,
+                      top=1 - (0.85 + SA) / H, bottom=0.95 / H, wspace=0, hspace=0.62)
+HEAD = [(0, 'b', 'impg query: copies, identity'), (2, 'c', 'graph (query -o gfa)'), (4, 'd', 'impg similarity'), (8, 'e', 'impg refine')]
 for i, name in enumerate(REGIONS):
     ctg, a, b = cands[name][0], int(cands[name][1]), int(cands[name][2])
     rows = {r['haplotype']: r for r in hrows if r['candidate'] == name}
@@ -134,11 +136,11 @@ for i, name in enumerate(REGIONS):
     for k, h in enumerate(HAPS):
         idn = rows[h]['d0_paf_identity']
         lab = 'query' if h == REF else ('none' if rows[h]['d10k_intervals'] == '0' else f'{100 * float(idn):.1f}%')
-        ax.text(1.04, k, lab, va='center', fontsize=6, color=GREY, transform=ax.get_yaxis_transform(), clip_on=False)
-    ax.text(1.04, -1.1, 'identity', va='bottom', fontsize=6, color=GREY, transform=ax.get_yaxis_transform(), clip_on=False)
+        ax.text(1.04, k, lab, va='center', fontsize=FN, color=GREY, transform=ax.get_yaxis_transform(), clip_on=False)
+    ax.text(1.04, -1.1, 'identity', va='bottom', fontsize=FN, color=GREY, transform=ax.get_yaxis_transform(), clip_on=False)
     ax.set_yticks(range(NHAP)); ax.set_yticklabels(HAPS); ax.set_ylim(NHAP - 0.5, -0.5); ax.set_xlim(0, xmax)
     ax.set_xlabel(f'{name} copies')
-    ax.set_title(f'{name}: {REF.split("#")[0]} {ctg.split("#")[-1]}:{a / 1e3:,.0f}-{b / 1e3:,.0f} kb', loc='left', x=-0.5, y=1.1, fontsize=7.5, weight='bold')
+    ax.set_title(f'{name}: {REF.split("#")[0]} {ctg.split("#")[-1]}:{a / 1e3:,.0f}-{b / 1e3:,.0f} kb', loc='left', x=-0.5, y=1.1, fontsize=FT, weight='bold')
     # c: graph of the region, path depth along the node order
     ax = fig.add_subplot(gs[i, 2])
     bins = tsv(f'region/{REGION_INPUT}/{name}.gfa.bins.tsv')
@@ -154,35 +156,36 @@ for i, name in enumerate(REGIONS):
     im = ax.imshow(mat, aspect='auto', cmap=cmap, norm=norm, extent=(0, gbp / 1e3, NHAP - 0.5, -0.5), interpolation='nearest')
     ax.set_yticks(range(NHAP)); ax.set_yticklabels(HAPS); ax.set_xlabel('graph position (kb, node order)')
     cb = fig.colorbar(im, ax=ax, fraction=0.05, pad=0.03, ticks=[1, top])
-    cb.set_label('visits per path', fontsize=6, labelpad=1); cb.outline.set_linewidth(0.4)
-    ax.set_title(f"{int(g['gfa_S']):,} nodes, {int(g['gfa_bp']):,} bp, {g['gfa_P']} paths", loc='left', fontsize=6, color=GREY)
+    cb.set_label('visits per path', fontsize=FN, labelpad=1); cb.outline.set_linewidth(0.4)
+    ax.set_title(f"{int(g['gfa_S']):,} nodes, {int(g['gfa_bp']):,} bp, {g['gfa_P']} paths", loc='left', fontsize=FN, color=GREY)
     log(f"Fig. 2c {name}: graph {g['gfa_S']} segments {g['gfa_bp']} bp {g['gfa_P']} paths, max path depth in a bin {vmax:.2f}")
     # d: pairwise identity and PCA (impg similarity)
     sim = {(r['group.a'], r['group.b']): float(r['estimated.identity']) for r in tsv(f'region/{REGION_INPUT}/{name}.similarity.tsv')}
     present = [h for h in HAPS if (h, h) in sim]
-    ax = fig.add_subplot(gs[i, 3])
+    ax = fig.add_subplot(gs[i, 4])
     m = [[sim.get((p, q), float('nan')) for q in present] for p in present]
     lo = min(v for row in m for v in row)
-    im = ax.imshow(m, cmap='Blues', vmin=lo, vmax=1, interpolation='nearest')
+    im = ax.imshow(m, cmap='Blues', vmin=lo, vmax=1, interpolation='nearest'); ax.set_anchor('W')
     ax.set_xticks([]); ax.set_yticks([])
     for k, h in enumerate(present):
         ax.add_patch(Rectangle((-1.6, k - 0.5), 0.9, 1, color=SPECIES_COLOR[SPECIES[h]], clip_on=False))
         ax.add_patch(Rectangle((k - 0.5, len(present) - 0.5 + 0.7), 1, 0.9, color=SPECIES_COLOR[SPECIES[h]], clip_on=False))
     cb = fig.colorbar(im, ax=ax, orientation='horizontal', fraction=0.07, pad=0.12, ticks=[lo, 1], format='%.2f')
-    cb.set_label('pairwise identity', fontsize=6, labelpad=1); cb.outline.set_linewidth(0.4)
-    ax.set_title(f'{len(present)} haplotypes', loc='left', fontsize=6, color=GREY)
+    cb.set_label('pairwise identity', fontsize=FN, labelpad=1); cb.outline.set_linewidth(0.4)
+    ax.set_title(f'{len(present)} haplotypes', loc='left', fontsize=FN, color=GREY)
     log(f'Fig. 2d {name}: {len(present)} haplotypes in the similarity table, identity {lo:.4f} to 1')
-    ax = fig.add_subplot(gs[i, 4])
+    ax = fig.add_subplot(gs[i, 6])
     pcs = collections.defaultdict(dict)
     for r in tsv(f'region/{REGION_INPUT}/{name}.pca.tsv'): pcs[r['group']][int(r['PC.rank'])] = float(r['PC.value'])
     for h, v in pcs.items():
         ax.scatter(v[1], v[2], s=14, color=SPECIES_COLOR[SPECIES[h]], edgecolor='white', linewidth=0.4, zorder=3)
-    ax.annotate(REF.split('#')[0], (pcs[REF][1], pcs[REF][2]), xytext=(-3, 0), textcoords='offset points', fontsize=6, ha='right', va='center')
+    left = pcs[REF][1] < sum(v[1] for v in pcs.values()) / len(pcs)  # label on the side away from the y axis
+    ax.annotate(REF.split('#')[0], (pcs[REF][1], pcs[REF][2]), xytext=(4 if left else -4, 0), textcoords='offset points', fontsize=FN, ha='left' if left else 'right', va='center')
     ax.set_xlabel('PC1'); ax.set_ylabel('PC2', labelpad=0); ax.margins(0.15)
-    ax.xaxis.set_major_locator(MaxNLocator(3)); ax.yaxis.set_major_locator(MaxNLocator(4))
+    ax.xaxis.set_major_locator(MaxNLocator(2)); ax.yaxis.set_major_locator(MaxNLocator(4))
     log(f'Fig. 2d {name} PCA: ' + '; '.join(f'{h} {v[1]:.3f},{v[2]:.3f}' for h, v in pcs.items()))
     # e: refine, homologs that span both ends
-    ax = fig.add_subplot(gs[i, 5])
+    ax = fig.add_subplot(gs[i, 8])
     for k, h in enumerate(HAPS):
         c = SPECIES_COLOR[SPECIES[h]]; span = rows[h]['refine_spans_both_ends'] == 'yes'
         if h == REF:  # the query region itself: refine does not count it in the support
@@ -191,22 +194,22 @@ for i, name in enumerate(REGIONS):
             ax.barh(k, int(rows[h]['d10k_bp']) / 1e3, height=0.7, color=c if span else 'white', edgecolor=c, linewidth=0.7)
     ax.set_yticks(range(NHAP)); ax.set_yticklabels(HAPS); ax.yaxis.tick_right(); ax.set_ylim(NHAP - 0.5, -0.5)
     ax.set_xlabel('homolog length (kb)')
-    ax.set_title(f"span both ends: {g['refine_support_before']} before,\n{g['refine_support_after']} after; "
-                 f"extension {g['refine_left_ext_bp']} + {g['refine_right_ext_bp']} bp", loc='left', fontsize=6, color=GREY)
+    ax.set_title(f"span both ends: {g['refine_support_before']} before,\n{g['refine_support_after']} after; extension\n"
+                 f"{g['refine_left_ext_bp']} + {g['refine_right_ext_bp']} bp", loc='left', fontsize=FN, color=GREY)
     log(f"Fig. 2e {name}: support before {g['refine_support_before']} after {g['refine_support_after']}, extension {g['refine_left_ext_bp']} {g['refine_right_ext_bp']}")
 for col, l, t in HEAD:
     x0 = gs[0, col].get_position(fig).x0
-    fig.text(x0 - 0.012, 1 - (0.42 + SA) / H, l, fontsize=9, weight='bold', ha='right', va='bottom')
-    fig.text(x0, 1 - (0.42 + SA) / H, t, fontsize=6.5, ha='left', va='bottom')
-fig.text(0.012, 1 - 0.36 / H, 'a', fontsize=9, weight='bold', ha='left', va='bottom')
-fig.text(0.035, 1 - 0.36 / H, 'how impg query works', fontsize=6.5, ha='left', va='bottom')
+    fig.text(x0 - 0.012, 1 - (0.42 + SA) / H, l, fontsize=FL, weight='bold', ha='right', va='bottom')
+    fig.text(x0, 1 - (0.42 + SA) / H, t, fontsize=FS, ha='left', va='bottom')
+fig.text(0.012, 1 - 0.36 / H, 'a', fontsize=FL, weight='bold', ha='left', va='bottom')
+fig.text(0.035, 1 - 0.36 / H, 'how impg query works', fontsize=FS, ha='left', va='bottom')
 fig.legend(handles=[Patch(color=c, label=short(s)) for s, c in SPECIES_COLOR.items() if s in SPECIES.values()] +
            [Patch(color=GREY, label='b: copies inside the impg region'),
             Line2D([], [], marker='o', linestyle='', markerfacecolor='none', markeredgecolor=INK, markersize=3.5, label='b: copies anywhere (identity >= 0.80)'),
             Patch(facecolor='white', edgecolor=GREY, label='e: hollow, does not span both ends'),
             Patch(facecolor='#d9d9d9', edgecolor=GREY, hatch='/////', label=f'e: query ({REF}), not counted')],
-           loc='lower center', bbox_to_anchor=(0.5, 0), ncol=4, frameon=False, handlelength=1, columnspacing=1.2)
-fig.suptitle(f"Fig. 2  {' and '.join(REGIONS)} across {NHAP} haplotypes ({SUB}, {REGION_INPUT})", x=0.01, y=1 - 0.04 / H, ha='left', va='top', fontsize=7.5, weight='bold')
+           loc='lower center', bbox_to_anchor=(0.5, 0), ncol=3, frameon=False, handlelength=1, columnspacing=1.5)
+fig.suptitle(f"Fig. 2  {' and '.join(REGIONS)} across {NHAP} haplotypes ({SUB}, {REGION_INPUT})", x=0.01, y=1 - 0.04 / H, ha='left', va='top', fontsize=FT, weight='bold')
 save(fig, 'fig2-region')
 overlay('fig2-region', QUERY_PDF, 0.4, H)  # Fig. 2a, full width under the title
 
@@ -216,23 +219,23 @@ fai = [r for r in tsv(f'input/{SUB}.fa.fai', header=False)]
 clen = {r[0]: int(r[1]) for r in fai}
 pat = re.compile(rf'#{GRAPH_CHROM}(_\d+)?$')
 ctgs = [c for h in HAPS for c in clen if hap(c) == h and pat.search(c)]
-H3 = 8.6
+H3 = 9.3
 yf = lambda inch: 1 - inch / H3  # figure fraction from inches below the top
 SCHEMA_TOP = 0.42  # inches below the top of the page
 fig = plt.figure(figsize=(W, H3))
-fig.text(0.005, yf(SCHEMA_TOP), 'a', fontsize=9, weight='bold', va='bottom')
-fig.text(0.03, yf(SCHEMA_TOP), 'from the inputs to one graph and one VCF of all sequences', fontsize=6.5, va='bottom')
-gsa = fig.add_gridspec(1, len(PARTITION_INPUTS), left=0.13, right=0.985, top=yf(3.55), bottom=yf(5.6), wspace=0.08)
+fig.text(0.005, yf(SCHEMA_TOP), 'a', fontsize=FL, weight='bold', va='bottom')
+fig.text(0.03, yf(SCHEMA_TOP), 'from the inputs to one graph and one VCF of all sequences', fontsize=FS, va='bottom')
+gsa = fig.add_gridspec(1, len(PARTITION_INPUTS), left=0.155, right=0.985, top=yf(3.55), bottom=yf(5.75), wspace=0.08)
 xmax = max(clen[c] for c in ctgs) / 1e6 * 1.02
 for i, (inp, name) in enumerate(PARTITION_INPUTS):
     ax = fig.add_subplot(gsa[0, i])
     ax.set_ylim(len(ctgs) - 0.5, -0.5); ax.set_xlim(0, xmax); ax.set_yticks(range(len(ctgs)))
     ax.set_yticklabels(ctgs if i == 0 else [])
     ax.set_xlabel('position (Mb)'); ax.set_xticks([0, 0.2, 0.4])
-    if i == 0: letter(ax, 'b', x=-0.65, y=1.17)
+    if i == 0: letter(ax, 'b', x=-0.8, y=1.17)
     if not os.path.exists(f'{D}/graph/{inp}/partitions.bed'):
-        ax.set_title(f'{name}\nno partition output', loc='left', fontsize=6)
-        ax.text(0.5, 0.5, textwrap.fill(f'impg partition wrote no partitions.bed for {inp}', 22), transform=ax.transAxes, ha='center', va='center', fontsize=6, color=GREY, style='italic')
+        ax.set_title(f'{name}\nno partition output', loc='left', fontsize=FN)
+        ax.text(0.5, 0.5, textwrap.fill(f'impg partition wrote no partitions.bed for {inp}', 22), transform=ax.transAxes, ha='center', va='center', fontsize=FN, color=GREY, style='italic')
         log(f'Fig. 3b {inp}: no partitions.bed'); continue
     parts = tsv(f'graph/{inp}/partitions.bed', header=False)
     inseq = {p[0] for p in parts}
@@ -241,7 +244,7 @@ for i, (inp, name) in enumerate(PARTITION_INPUTS):
     linked = collections.Counter()
     for k, c in enumerate(ctgs):
         if not any(hap(s) == hap(c) for s in inseq):
-            ax.text(xmax / 2, k, 'not in input', ha='center', va='center', fontsize=6, color=GREY, style='italic'); continue
+            ax.text(xmax / 2, k, 'not in input', ha='center', va='center', fontsize=FN, color=GREY, style='italic'); continue
         ax.add_patch(Rectangle((0, k - 0.32), clen[c] / 1e6, 0.64, facecolor='none', edgecolor='#bbbbbb', linewidth=0.4))
         for p in parts:
             if p[0] != c: continue
@@ -249,16 +252,17 @@ for i, (inp, name) in enumerate(PARTITION_INPUTS):
             if p[3] in order:
                 j = order.index(p[3]); linked[c] += int(p[2]) - int(p[1])
                 ax.add_patch(Rectangle((s, k - 0.32), e - s, 0.64, color=SEQ(0.75) if j % 2 == 0 else SEQ(0.4), linewidth=0))
-                if e - s > 0.1: ax.text((s + e) / 2, k, p[3], ha='center', va='center', fontsize=6, color='white' if j % 2 == 0 else INK)
+                if e - s > 0.1: ax.text((s + e) / 2, k, p[3], ha='center', va='center', fontsize=6.6, color='white' if j % 2 == 0 else INK)  # 6.3 pt in print, fits the bars
             else:
                 ax.add_patch(Rectangle((s, k - 0.32), e - s, 0.64, color='#d9d9d9', linewidth=0))
     nlink = sum(linked[c] > 0 for c in ctgs if c != f'{REF}#{GRAPH_CHROM}')
-    ax.set_title(f"{name}\n{int(st['partitions'])} partitions\n{int(st['uncovered_bp']):,} bp in none", loc='left', fontsize=6)
+    ax.set_title(f"{name}\n{int(st['partitions'])} partitions\n{int(st['uncovered_bp']):,} bp in none", loc='left', fontsize=FN)
     log(f"Fig. 3b {inp}: {st['partitions']} partitions, {st['uncovered_bp']} bp in none, {st['bp_in_2plus_partitions']} bp in 2+; "
         f"{nlink} other {GRAPH_CHROM} contigs share a partition with {REF}; {REF} {GRAPH_CHROM} partitions {order}; bp in those partitions per contig {dict(linked)}")
 fig.legend(handles=[Patch(color=SEQ(0.75), label=f'partition that holds part of {REF} {GRAPH_CHROM} (id; shade alternates along {REF.split("#")[0]})'),
-                    Patch(color='#d9d9d9', label='other partitions')], loc='upper left', bbox_to_anchor=(0.13, yf(5.95)), ncol=2, frameon=False, fontsize=6)
-gsc = fig.add_gridspec(1, 3, width_ratios=[1.6, 0.85, 1.0], left=0.075, right=0.985, top=yf(6.55), bottom=yf(7.85), wspace=0.42)
+                    Patch(color='#d9d9d9', label='other partitions')], loc='upper left', bbox_to_anchor=(0.155, yf(6.1)), ncol=2, frameon=False, fontsize=FN)
+# c left, spacer (tick labels), c right, spacer, d-e (inches, scaled to fit)
+gsc = fig.add_gridspec(1, 5, width_ratios=[2.6, 0.72, 0.95, 0.45, 1.6], left=0.07, right=0.985, top=yf(6.8), bottom=yf(8.25), wspace=0)
 # c: node sharing along S288C chrV (left) and private bp per haplotype (right)
 GV = [('impg', f'impg graph, {GRAPH_CHROM}'), ('pggb', f'{PGGB_LABEL}, {GRAPH_CHROM}'), ('laced', 'laced, ' + GRAPH_INPUT.split('.', 1)[1].rsplit('.', 1)[0].replace('_', ':'))]
 sub = gsc[0, 0].subgridspec(len(GV), 1, hspace=0.75)
@@ -275,34 +279,34 @@ for j, (g, lab) in enumerate(GV):
             ax.bar(s, v / wl, width=e - s, bottom=base, align='edge', color=shcol[k - 1], edgecolor='white', linewidth=0.3); base += v / wl
     allbp = sum(tot.values()); mean = sum(k * v for k, v in tot.items()) / allbp
     ax.set_xlim(0, max(int(w['end']) for w in gvw[g]) / 1e6); ax.set_ylim(0, 1); ax.set_yticks([0, 1])
-    ax.set_title(f'{lab}: mean {mean:.1f} per base, {100 * tot[nh] / allbp:.0f}% in all {nh}', loc='left', fontsize=6, pad=2)
+    ax.set_title(f'{lab}: mean {mean:.1f} per base, {100 * tot[nh] / allbp:.0f}% in all {nh}', loc='left', fontsize=FN, pad=2)
     if j < len(GV) - 1: ax.set_xticklabels([])
     else: ax.set_xlabel(f'position on {REF} {GRAPH_CHROM} (Mb)')
     if j == 1: ax.set_ylabel(f'fraction of {REF.split("#")[0]} bp per 100 kb')
-    if j == 0: letter(ax, 'c', x=-0.1, y=1.35)
+    if j == 0: letter(ax, 'c', x=-0.07, y=1.45)
     log(f'Fig. 3c {g}: {REF} {GRAPH_CHROM} {allbp} bp, mean haplotypes per base {mean:.2f}, bp by sharing ' + ', '.join(f'{k}:{tot[k]}' for k in range(1, nh + 1)))
 p0 = gsc[0, 0].get_position(fig)
-cax = fig.add_axes([p0.x0, yf(8.42), p0.width * 0.6, 0.1 / H3])
+cax = fig.add_axes([p0.x0, yf(9.07), p0.width * 0.5, 0.1 / H3])
 cb = fig.colorbar(plt.cm.ScalarMappable(cmap=ListedColormap(shcol), norm=BoundaryNorm([k + 0.5 for k in range(nh + 1)], nh)), cax=cax, orientation='horizontal', ticks=sorted({1, nh // 3, nh // 2, 3 * nh // 4, nh}))
-cb.set_label('haplotypes that share the node', fontsize=6, labelpad=1); cb.outline.set_linewidth(0.4); cax.xaxis.set_label_position('top')
-ax = fig.add_subplot(gsc[0, 1])
+cb.set_label('haplotypes that share the node', fontsize=FN, labelpad=1); cb.outline.set_linewidth(0.4); cax.xaxis.set_label_position('top')
+ax = fig.add_subplot(gsc[0, 2])
 gvh = {g: {r['haplotype']: r for r in tsv(f'graph/var/{g}.haplotypes.tsv')} for g, _ in GV}
 for j, ((g, lab), mk) in enumerate(zip(GV, ['o', 's', 'D'])):
     xs = [100 * int(gvh[g][h]['private_bp']) / int(gvh[g][h]['path_bp']) for h in HAPS]
     ax.scatter(xs, [k + (j - 1) * 0.22 for k in range(NHAP)], s=10, marker=mk, color=SERIES[[0, 1, 6][j]], label=lab, zorder=3, linewidth=0)
     log(f'Fig. 3c {g} private % of {GRAPH_CHROM} path bp: ' + ', '.join(f'{h} {x:.2f}' for h, x in zip(HAPS, xs)))
 ax.set_yticks(range(NHAP)); ax.set_yticklabels(HAPS); ax.set_ylim(NHAP - 0.5, -0.5)
-ax.set_xlabel(f'private bp (% of {GRAPH_CHROM} path)'); ax.grid(axis='y', color='#eeeeee', linewidth=0.5)
-ax.set_title('private bp per haplotype', loc='left')
-ax.legend(loc='upper left', bbox_to_anchor=(-0.6, -0.2), ncol=1, frameon=False, fontsize=6, handletextpad=0.2)
+ax.set_xlabel(f'private bp\n(% of {GRAPH_CHROM} path)'); ax.grid(axis='y', color='#eeeeee', linewidth=0.5)
+ax.set_title('private bp per haplotype', loc='right')
+fig.legend(*ax.get_legend_handles_labels(), loc='upper left', bbox_to_anchor=(p0.x0 + p0.width * 0.58, yf(8.72)), ncol=1, frameon=False, fontsize=FN, handletextpad=0.2, borderaxespad=0)  # right of the colorbar
 regs = tsv('region/regions.tsv')
 nfail = sum(r['vcf_snv'] == 'NA' for r in regs)
 lc = tsv(f'graph/{GRAPH_INPUT}/laced.check.tsv')[0]
-sde = gsc[0, 2].subgridspec(2, 1, hspace=1.45)
+xd = gsc[0, 4].get_position(fig).x0  # d and e: axes placed in inches below the top
 log(f"Fig. 3d: laced graph ({GRAPH_INPUT}) {lc['paths_equal']} of {lc['paths']} paths spell their sequence")
 if nfail: sys.exit(f'Fig. 3e: impg gfa2vcf has no VCF for {nfail} of {len(regs)} region graphs')
 VT = [('snv', 'SNV'), ('indel', 'indel'), ('other', 'other')]
-ax = fig.add_subplot(sde[0, 0]); letter(ax, 'd', x=-0.03, y=1.5)  # Fig. 3d: impg graph vs PGGB on REF_HAP chrV, strict level (vcfwave)
+ax = fig.add_axes([xd, yf(7.35), 0.985 - xd, 0.3 / H3]); letter(ax, 'd', x=-0.08, y=1.75)  # Fig. 3d: impg graph vs PGGB on REF_HAP chrV, strict level (vcfwave)
 st = tsv(f'graph/{GRAPH_CHROM}/strict/strict.tsv', header=False)  # two tables, each with a 'level' header row
 hd = [k for k, r in enumerate(st) if r[0] == 'level'] + [len(st)]
 if len(hd) != 3: sys.exit(f'Fig. 3d: strict.tsv has {len(hd) - 1} header rows, expected 2')
@@ -317,11 +321,11 @@ prec = {tool: float(hev[(lv, 'indel')]['precision']) for tool, lv in (('impg', '
 log(f"Fig. 3d indel precision against minimap2 asm20 calls (rtg vcfeval per haplotype): impg {prec['impg']:.4f} (ti), PGGB {prec['PGGB']:.4f} (tp)")
 ax.set_yticks(range(len(VS))); ax.set_yticklabels([l for _, l in VS]); ax.set_ylim(len(VS) - 0.5, -0.5)
 ax.set_xlabel(f'{GRAPH_CHROM} VCF records (thousands)', labelpad=1)
-ax.text(0.98, 0.25, f"indel precision vs minimap2:\nimpg {prec['impg']:.2f}, PGGB {prec['PGGB']:.2f}", transform=ax.transAxes, ha='right', va='center', fontsize=5.5, color=INK)
-ax.set_title('impg graph vs PGGB', loc='left', pad=11)
+ax.text(-0.2, -1.35, f"indel precision vs minimap2:\nimpg {prec['impg']:.2f}, PGGB {prec['PGGB']:.2f}", transform=ax.transAxes, ha='left', va='top', fontsize=FN, color=INK)
+ax.set_title('impg graph vs PGGB', loc='left', pad=13)
 ax.legend(handles=[Patch(color=SERIES[0], label='impg only'), Patch(color=GREY, label='shared'), Patch(color=SERIES[1], label='PGGB only')],
-          loc='lower left', bbox_to_anchor=(0, 1.0), ncol=3, frameon=False, fontsize=5.5, handlelength=0.8, columnspacing=0.8, handletextpad=0.3, borderaxespad=0.1)
-ax = fig.add_subplot(sde[1, 0]); letter(ax, 'e', x=-0.03, y=1.5)  # Fig. 3e: impg gfa2vcf records of each Fig. 2 region graph
+          loc='lower left', bbox_to_anchor=(-0.2, 1.0), ncol=3, frameon=False, fontsize=FN, handlelength=0.8, columnspacing=0.6, handletextpad=0.3, borderaxespad=0.1)
+ax = fig.add_axes([xd, yf(8.97), 0.985 - xd, 0.55 / H3]); letter(ax, 'e', x=-0.08, y=1.45)  # Fig. 3e: impg gfa2vcf records of each Fig. 2 region graph
 er = [r for r in regs if r['input'] == REGION_INPUT]
 for i, r in enumerate(er):
     x0 = 0
@@ -329,9 +333,9 @@ for i, r in enumerate(er):
     log(f"Fig. 3e {REGION_INPUT} {r['candidate']} ({int(r['region_bp']):,} bp): " + ', '.join(f"{t} {r[f'vcf_{t}']}" for t, _ in VT))
 ax.set_yticks(range(len(er))); ax.set_yticklabels([r['candidate'] for r in er]); ax.set_ylim(len(er) - 0.5, -0.5)
 ax.set_xlabel('VCF records', labelpad=1)
-ax.set_title('variants of each region', loc='left', pad=11)
-ax.legend(handles=[Patch(color=SERIES[[2, 3, 6][j]], label=l) for j, (_, l) in enumerate(VT)], loc='lower left', bbox_to_anchor=(0, 1.0), ncol=3, frameon=False, fontsize=5.5, handlelength=0.8, columnspacing=0.8, handletextpad=0.3, borderaxespad=0.1)
-fig.suptitle(f'Fig. 3  From one FASTA file to a pangenome graph ({NHAP} haplotypes, {SUB})', x=0.01, y=yf(0.05), va='top', ha='left', fontsize=7.5, weight='bold')
+ax.set_title('variants of each region', loc='left', pad=13)
+ax.legend(handles=[Patch(color=SERIES[[2, 3, 6][j]], label=l) for j, (_, l) in enumerate(VT)], loc='lower left', bbox_to_anchor=(-0.2, 1.0), ncol=3, frameon=False, fontsize=FN, handlelength=0.8, columnspacing=0.6, handletextpad=0.3, borderaxespad=0.1)
+fig.suptitle(f'Fig. 3  From one FASTA file to a pangenome graph ({NHAP} haplotypes, {SUB})', x=0.01, y=yf(0.05), va='top', ha='left', fontsize=FT, weight='bold')
 save(fig, 'fig3-graph')
 overlay('fig3-graph', SCHEMA_PDF, SCHEMA_TOP + 0.04, H3)  # Fig. 3a, full width under the title
 
@@ -341,8 +345,8 @@ refbp = sum(int(r[2]) - int(r[1]) for r in tsv('region/tiles.bed', header=False)
 def depth_x(sample):
     rs = tsv(f'genotype/{sample}.readstats.tsv', header=False)[0]
     return int(rs[1]) / refbp
-fig = plt.figure(figsize=(W, 3.0))
-gs = fig.add_gridspec(1, 3, width_ratios=[1.05, 2.4, 0.95], left=0.07, right=0.99, top=0.8, bottom=0.25, wspace=0.3)
+fig = plt.figure(figsize=(W, 3.3))
+gs = fig.add_gridspec(1, 3, width_ratios=[1.05, 2.4, 0.95], left=0.075, right=0.99, top=0.76, bottom=0.25, wspace=0.3)
 ax = fig.add_subplot(gs[0, 0])
 samples = sorted((s for s in summ if s.startswith('sim.')), key=lambda s: int(s.split('.')[1])) + [GENOTYPE_SAMPLE]
 cols = [('both_correct', SEQ(0.85), 'both correct'), ('one_correct', SEQ(0.45), 'one correct'), ('none_correct', '#d9d9d9', 'none correct'),
@@ -355,7 +359,7 @@ for k, sname in enumerate(samples):
         sys.exit(f"{sname}: windows.tsv gives {sc} scored bp and {wbp[sname]['both_correct']} both-correct bp, summary.tsv {r['scored_bp']} and {r['both_correct_bp']}")
     for key, c, _ in cols:
         v = wbp[sname][key] / sc; ax.bar(k, v, bottom=base, color=c, width=0.7, edgecolor='white' if key != 'no_call' else '#999999', linewidth=0.5, hatch='////' if key == 'no_call' else None); base += v
-    ax.text(k, 1.02, f"{wbp[sname]['both_correct'] / sc:.2f}", ha='center', fontsize=6)
+    ax.text(k, 1.02, f"{wbp[sname]['both_correct'] / sc:.2f}", ha='center', fontsize=FN)
     log(f"Fig. 4a {sname}: {depth_x(sname):.1f}X, scored bp {sc}: both {wbp[sname]['both_correct']} ({wbp[sname]['both_correct'] / sc:.4f}), "
         f"one {wbp[sname]['one_correct']} ({wbp[sname]['one_correct'] / sc:.4f}), none {wbp[sname]['none_correct']} ({wbp[sname]['none_correct'] / sc:.4f}), "
         f"one phase {wbp[sname]['not_two_phases']}, no call {wbp[sname]['no_call']} ({wbp[sname]['no_call'] / sc:.4f})")
@@ -383,15 +387,15 @@ for c in refctg: ax.add_patch(Rectangle((0, y[c] - 0.38), clen[c] / 1e6, 0.76, f
 ax.set_yticks(range(len(refctg))); ax.set_yticklabels([c.split('#')[-1] for c in refctg]); ax.set_ylim(len(refctg) - 0.5, -0.5)
 ax.set_xlim(0, max(clen[c] for c in refctg) / 1e6 * 1.01); ax.set_xlabel(f'position on {REF} (Mb)')
 true = summ[GENOTYPE_SAMPLE]['true_haplotypes']
-ax.set_title(f"{GENOTYPE_SAMPLE.split('.')[1]} reads, {len(panel)}-haplotype SYNG panel, two called haplotypes per window (true: {true});\n"
+ax.set_title(f"{GENOTYPE_SAMPLE.split('.')[1]} reads, {len(panel)}-haplotype SYNG panel,\ntwo called haplotypes per window (true: {true});\n"
              f"both correct on {float(summ[GENOTYPE_SAMPLE]['both_correct_bp_fraction']):.2f} of the bp", loc='left')
-ax.legend(handles=[Patch(color=hcol[h], label=h) for h in panel], loc='upper left', bbox_to_anchor=(0, -0.15), frameon=False, ncol=len(panel), fontsize=6, handlelength=0.8, columnspacing=1)
+ax.legend(handles=[Patch(color=hcol[h], label=h) for h in panel], loc='upper left', bbox_to_anchor=(-0.02, -0.2), frameon=False, ncol=len(panel), fontsize=FN, handlelength=0.8, columnspacing=1)
 letter(ax, 'b', x=-0.05)
 log(f'Fig. 4b {GENOTYPE_SAMPLE}: {len(drawn)} windows drawn on {REF}, {len(skipped)} windows on other contigs not drawn; bp per called haplotype (two phases) {dict(bp)}')
-ax.text(1.0, 1.0, f'{len(skipped)} windows outside {REF} contigs not drawn', transform=ax.transAxes, fontsize=6, color=GREY, ha='right', va='top')
+ax.text(1.0, 1.0, f'{len(skipped)} windows outside {REF} contigs not drawn', transform=ax.transAxes, fontsize=FN, color=GREY, ha='right', va='top')
 ax = fig.add_subplot(gs[0, 2]); letter(ax, 'c', x=-0.03)
 placeholder(ax, 'human: COSIGT', 'Human genotyping on the COSIGT benchmark runs in a separate experiment, not in this yeast run.')
-fig.suptitle(f'Fig. 4  Genotyping with a SYNG panel of {NCER} S. cerevisiae haplotypes ({SUB})', x=0.01, ha='left', fontsize=7.5, weight='bold')
+fig.suptitle(f'Fig. 4  Genotyping with a SYNG panel of {NCER} S. cerevisiae haplotypes ({SUB})', x=0.01, ha='left', fontsize=FT, weight='bold')
 save(fig, 'fig4-genotype')
 
 # Fig. 5: a haplotypes with a homolog along three references, by species, one chromosome enlarged, and the distribution of samples; b-c placeholders; d introgression control
@@ -404,7 +408,7 @@ for l in open(f'{D}/{F5}/depth.summary.txt'):
 CNT = f'{NSAMPLE} samples ({NHAP} haplotypes)'
 # a: haplotypes with a homolog along each chromosome of three references (one per species), stacked by species
 # (impg depth -b, direct alignments, 1 kb bins); centromeres: SGD on S288C, impg query -x projections on the others
-H5 = 10.5
+H5 = 9.25  # fits one page with the caption (10.5 was 81 pt too tall)
 def axin(x, top, w, h): return fig.add_axes([x / W, 1 - (top + h) / H5, w / W, h / H5])
 SPC = [s for s in SPECIES_COLOR if s in SPECIES.values()]
 nsp = {s: sum(v == s for v in SPECIES.values()) for s in SPC}
@@ -439,7 +443,7 @@ def stack(ax, c):
     return mean, [sum(r[2][i] * (r[1] - r[0]) for r in b) / L for i in range(len(SPC))]
 MEAN_RED, CEN_PINK = '#d62728', '#f4a6c8'
 fig = plt.figure(figsize=(W, H5))
-X0, CW, CG, RH, RP, RT = 0.62, 1.85, 0.37, 0.245, 0.305, 0.86
+X0, CW, CG, RH, RP, RT = 0.7, 1.8, 0.33, 0.19, 0.24, 1.05
 names = [f'chr{ROMAN[k]}' for k in range(1, 17)]
 refch = {R: [f'{R}#{n}' for n in names] for R in FIG5_REFS}
 for R, cs in refch.items():
@@ -448,22 +452,22 @@ for R, cs in refch.items():
     for c in cs:
         if sdep[c][-1][1] != clen[c] or sdep[c][0][0] != 0: sys.exit(f'Fig. 5a: {c} bins cover {sdep[c][0][0]}-{sdep[c][-1][1]}, not 0-{clen[c]}')
 mx = max(clen[c] for cs in refch.values() for c in cs)
-fig.text(0.005, 1 - 0.42 / H5, 'a', fontsize=9, weight='bold', va='bottom')
-fig.text(0.03, 1 - 0.42 / H5, f'Haplotypes with a homolog along three references, by species (impg depth -b, direct alignments, {FIG5_INPUT}, '
-         f'1 kb bins, y 0 to {NHAP}); red: mean', fontsize=6.5, va='bottom')
+fig.text(0.005, 1 - 0.65 / H5, 'a', fontsize=FL, weight='bold', va='bottom')
+fig.text(0.03, 1 - 0.65 / H5, f'Haplotypes with a homolog along three references, by species\n(impg depth -b, direct alignments, {FIG5_INPUT}, '
+         f'1 kb bins, y 0 to {NHAP}); red: mean', fontsize=FS, va='bottom')
 allm = {}
 for j, R in enumerate(FIG5_REFS):
     x0 = X0 + j * (CW + CG)
     ncen = sum(c in cen for c in refch[R])
     src = 'SGD' if R == REF else 'impg query -x'
-    fig.text(x0 / W, 1 - (RT - 0.1) / H5, f'{R.split("#")[0]} ({short(SPECIES[R])})\ncentromeres: {ncen} of 16 ({src})', fontsize=6.5, va='bottom')
+    fig.text(x0 / W, 1 - (RT - 0.1) / H5, f'{R.split("#")[0]} ({short(SPECIES[R])})\ncentromeres: {ncen} of 16 ({src})', fontsize=FS, va='bottom')
     for k, c in enumerate(refch[R]):
         ax = axin(x0, RT + k * RP, CW * clen[c] / mx, RH)
         mean, per = stack(ax, c); allm[c] = (mean, per)
         ax.set_xlim(0, clen[c] / 1e6)
         ax.set_yticks([mean]); ax.set_yticklabels([f'{mean:.1f}'], color=MEAN_RED); ax.tick_params(axis='y', length=1.5, pad=1, colors=MEAN_RED)
         ax.spines['left'].set_color(GREY)
-        if j == 0: fig.text(0.03 / W, 1 - (RT + k * RP + RH / 2) / H5, names[k], ha='left', va='center', fontsize=6.5)
+        if j == 0: fig.text(0.03 / W, 1 - (RT + k * RP + RH / 2) / H5, names[k], ha='left', va='center', fontsize=FS)
         ax.xaxis.set_major_locator(plt.MultipleLocator(0.5))
         if k == len(names) - 1: ax.set_xlabel('position (Mb)', labelpad=1)
         else: ax.set_xticklabels([])
@@ -476,39 +480,39 @@ for j, R in enumerate(FIG5_REFS):
 fig.legend(handles=[Patch(color=SPECIES_COLOR[s], label=f'{short(s)} ({nsp[s]} haplotypes)') for s in SPC] +
            [Line2D([], [], color=MEAN_RED, linestyle=(0, (3, 2)), linewidth=0.8, label='mean'),
             Patch(color=CEN_PINK, label=f'centromere (drawn {CEN_MIN // 1000} kb wide)')],
-           loc='upper left', bbox_to_anchor=(X0 / W - 0.01, 1 - (RT + 15 * RP + RH + 0.33) / H5), ncol=3, frameon=False, fontsize=6, handlelength=1)
+           loc='upper left', bbox_to_anchor=(X0 / W - 0.01, 1 - (RT + 15 * RP + RH + 0.33) / H5), ncol=3, frameon=False, fontsize=FN, handlelength=1)
 # zoom, histogram, b, c in one row
-TOP2 = 6.95
+TOP2, ZH = 5.85, 1.0  # top and height of the second row
 zc = ZOOM_CHROM if '#' in ZOOM_CHROM else f'{REF}#{ZOOM_CHROM}'
-ax = axin(0.45, TOP2, 1.55, 1.0)
+ax = axin(0.45, TOP2, 1.55, ZH)
 mean, per = stack(ax, zc)
 ax.set_xlim(0, clen[zc] / 1e6); ax.set_yticks(list(range(0, NHAP + 1, 4))); ax.xaxis.set_major_locator(plt.MultipleLocator(0.1))
-ax.text(1.01, mean / NHAP, f'{mean:.1f}', transform=ax.transAxes, color=MEAN_RED, fontsize=6, va='center')
+ax.text(1.01, mean / NHAP, f'{mean:.1f}', transform=ax.transAxes, color=MEAN_RED, fontsize=FN, va='center')
 ax.set_xlabel(f'{zc.split("#")[0]} {zc.split("#")[-1]} (Mb)', labelpad=1); ax.set_ylabel('haplotypes', labelpad=1)
 refc = [c for c in refch[REF]]
 rank = sorted(refc, key=lambda c: allm[c][0]).index(zc) + 1
-ax.set_title(f'{zc.split("#")[-1]} enlarged: mean {mean:.1f},\n' + ('the lowest' if rank == 1 else f'{rank}th lowest') + f' on {REF.split("#")[0]}', loc='left', fontsize=6)
+ax.set_title(f'{zc.split("#")[-1]} enlarged: mean {mean:.1f},\n' + ('the lowest' if rank == 1 else f'{rank}th lowest') + f' on {REF.split("#")[0]}', loc='left', fontsize=FN)
 log(f'Fig. 5a zoom {zc}: mean {mean:.3f}, rank {rank} from lowest on {REF}; ' + ', '.join(f'{short(s)} {v:.3f}' for s, v in zip(SPC, per)))
 # distribution of samples with a homolog, all sequences (impg depth whole-pangenome mode)
-ax = axin(2.65, TOP2, 1.05, 1.0)
+ax = axin(2.68, TOP2, 1.0, ZH)
 tot = sum(dist.values())
 ax.barh(list(dist), [v / 1e6 for v in dist.values()], color='#9aa5b1', height=0.75)
-for n, v in dist.items(): ax.text(v / 1e6 + 1, n, f'{100 * v / tot:.0f}%', va='center', fontsize=6, color=GREY)
+for n, v in dist.items(): ax.text(v / 1e6 + 1, n, f'{100 * v / tot:.0f}%', va='center', fontsize=FN, color=GREY)
 ax.set_yticks(list(dist)); ax.invert_yaxis(); ax.set_xlabel('Mb, every base once', labelpad=1); ax.set_ylabel(f'samples (of {NSAMPLE})', labelpad=1)
 ax.set_xlim(0, max(dist.values()) / 1e6 * 1.45)
-ax.set_title(f'all sequences, {tot / 1e6:.1f} Mb:\nsamples with a homolog', loc='left', fontsize=6)
+ax.set_title(f'all sequences, {tot / 1e6:.1f} Mb:\nsamples with a homolog', loc='left', fontsize=FN)
 log(f'Fig. 5a histogram: all sequences bp per sample depth {dist}')
 phr = [r for r in tsv(f'{F5}/phr.tsv') if r['region_start'] != '.']
-ax = axin(4.05, TOP2, 1.35, 1.0); letter(ax, 'b', x=-0.03)
+ax = axin(4.07, TOP2, 1.3, ZH); letter(ax, 'b', x=-0.03)
 placeholder(ax, 'PHRs at chromosome ends', f"Too few to plot: {len(phr)} of {len(tsv(f'{F5}/phr.tsv'))} sequence ends carry a PHR in {NHAP} haplotypes "
             f"({', '.join(r['seq'] + ' ' + r['arm'] for r in phr) or 'none'}).")
-ax = axin(5.6, TOP2, 1.35, 1.0); letter(ax, 'c', x=-0.03)
+ax = axin(5.64, TOP2, 1.31, ZH); letter(ax, 'c', x=-0.03)
 placeholder(ax, 'one chromosome end', f'No chromosome end with PHRs in more than one haplotype ({NHAP} haplotypes).')
 # d: introgression positive control, species of the best homolog per 1 kb window
 pc = {(r['aligner'], r['contig']): r for r in tsv('fig5/introgression/positive_control.tsv')}
 ctl = [c for c, _ in INTROGRESSION]
 gsd = fig.add_gridspec(1, len(INTROGRESSION), width_ratios=[max((lim or clen[c]) / 1e6, 0.3) + 0.1 for c, lim in INTROGRESSION],
-                       left=0.135, right=0.985, top=1.59 / H5, bottom=0.61 / H5, wspace=0.12)
+                       left=0.165, right=0.985, top=(H5 - 7.75) / H5, bottom=0.61 / H5, wspace=0.12)
 spc = {'Sc': 'Saccharomyces cerevisiae', 'Sk': 'Saccharomyces kudriavzevii', 'Sp': 'Saccharomyces paradoxus'}
 for i, (c, lim) in enumerate(INTROGRESSION):
     ax = fig.add_subplot(gsd[0, i]); L = lim or clen[c]
@@ -523,7 +527,7 @@ for i, (c, lim) in enumerate(INTROGRESSION):
         ax.add_patch(Rectangle((0, j - 0.2), L / 1e3, 0.45, facecolor='none', edgecolor='#bbbbbb', linewidth=0.4))
         r = pc[(s_, c)]
         out = f", {int(r['called_outside_expected_bp']):,} outside" if int(r['called_outside_expected_bp']) else ''
-        ax.text(0, j - 0.27, f"{int(r['called_in_expected_bp']):,} / {int(r['expected_bp']):,} bp{out}", fontsize=6, va='bottom', color=INK)
+        ax.text(0, j - 0.27, f"{int(r['called_in_expected_bp']):,} / {int(r['expected_bp']):,} bp{out}", fontsize=FN, va='bottom', color=INK)
         log(f"Fig. 5d {s_} {c}: expected [{r['expected_start']}, {r['expected_end']}) {r['expected_bp']} bp, called Sk inside {r['called_in_expected_bp']}, "
             f"outside {r['called_outside_expected_bp']}; best-homolog bp by species in the first {L} bp {dict(nsp)}")
     e0, e1 = int(pc[(INTRO_SETS[0][0], c)]['expected_start']), min(int(pc[(INTRO_SETS[0][0], c)]['expected_end']), L)
@@ -539,13 +543,14 @@ for s_, lab in INTRO_SETS:
     o = [r for r in segs if r['kept'] == 'yes' and r['query'] not in ctl]
     extra.append(f"{lab} {sum(int(r['length']) for r in o):,} bp ({len(o)} segments)")
     log(f'Fig. 5d {s_}: kept segments on other contigs of the control haplotypes: ' + ('; '.join(f"{r['query']}:{r['start']}-{r['end']} {r['donor']}" for r in o) or 'none'))
-fig.text(0.005, 2.2 / H5, 'd', fontsize=9, weight='bold', va='top')
-fig.text(0.03, 2.2 / H5, 'Introgression control: species of the best homolog of each 1 kb window (impg untangle); black bar: S. kudriavzevii in ScRAP.\n'
-         'Numbers: bp called S. kudriavzevii (margin 0.1, segments >= 10 kb) / bp expected.\nCalls on other AIS contigs: ' + ', '.join(extra) + '.',
-         fontsize=6.5, va='top')
+fig.text(0.005, (H5 - 7.2) / H5, 'd', fontsize=FL, weight='bold', va='top')
+fig.text(0.03, (H5 - 7.2) / H5, '\n'.join(textwrap.fill(l, 126) for l in (
+         'Introgression control: species of the best homolog of each 1 kb window (impg untangle); black bar: S. kudriavzevii in ScRAP.',
+         'Numbers: bp called S. kudriavzevii (margin 0.1, segments >= 10 kb) / bp expected.', 'Calls on other AIS contigs: ' + ', '.join(extra) + '.')),
+         fontsize=FS, va='top')
 fig.legend(handles=[Patch(color=c_, label=f'best homolog in {short(s)}') for s, c_ in SPECIES_COLOR.items()],
-           loc='lower center', bbox_to_anchor=(0.56, 0), ncol=3, frameon=False, fontsize=6)
-fig.suptitle(f'Fig. 5  Conservation, pseudo-homolog regions (PHRs) and introgression in {CNT} ({SUB})', x=0.01, ha='left', fontsize=7.5, weight='bold')
+           loc='lower center', bbox_to_anchor=(0.56, 0), ncol=3, frameon=False, fontsize=FN)
+fig.suptitle(f'Fig. 5  Conservation, pseudo-homolog regions (PHRs) and introgression\nin {CNT} ({SUB})', x=0.01, y=1 - 0.05 / H5, va='top', ha='left', fontsize=FT, weight='bold')
 save(fig, 'fig5-yeast')
 
 # Supp. Fig. S1: a cost per step, b impg graph vs PGGB on chrV, c recall, d placeholder
@@ -564,18 +569,19 @@ def cost(step):
 costs = [(l, *cost(s)) for l, s in COST_STEPS]
 for l, w, m in costs: log(f'S1a {l}: {w:.2f} s, {m:.3f} GB')
 fig = plt.figure(figsize=(W, 5.0))
-gsa = fig.add_gridspec(1, 2, left=0.2, right=0.97, top=0.9, bottom=0.55, wspace=0.12)
-gs = fig.add_gridspec(1, 3, width_ratios=[1.1, 1.15, 0.8], left=0.14, right=0.985, top=0.39, bottom=0.17, wspace=0.55)
+gsa = fig.add_gridspec(1, 2, left=0.245, right=0.975, top=0.9, bottom=0.55, wspace=0.1)
+gs = fig.add_gridspec(1, 5, width_ratios=[1.7, 0.6, 1.5, 0.45, 1.45], left=0.17, right=0.985, top=0.37, bottom=0.17, wspace=0)  # b, spacer, c, spacer, d
 ax1, ax2 = fig.add_subplot(gsa[0, 0]), fig.add_subplot(gsa[0, 1])
 for ax, k, lab in ((ax1, 1, 'wall time (s)'), (ax2, 2, 'peak memory (GB)')):
     ax.barh(range(len(costs)), [c[k] for c in costs], color=SERIES[0], height=0.65)
     ax.set_xscale('log'); ax.invert_yaxis(); ax.set_xlabel(lab)
     for j, c in enumerate(costs):
-        ax.text(c[k] * 1.3, j, f'{c[k]:.3g}', va='center', fontsize=6, color=GREY)
-    ax.set_xlim(min(c[k] for c in costs) / 2, max(c[k] for c in costs) * 30)
+        ax.text(c[k] * 1.3, j, f'{c[k]:.3g}', va='center', fontsize=FN, color=GREY)
+    ax.set_xlim(min(c[k] for c in costs) / 2, max(c[k] for c in costs) * 8)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v:g}')); ax.xaxis.set_minor_formatter(NullFormatter())  # 0.01, not 10^-2
 ax1.set_yticks(range(len(costs))); ax1.set_yticklabels([c[0] for c in costs]); ax2.set_yticks([])
 ax1.set_title(f'cost of each step ({SUB})', loc='left')
-letter(ax1, 'a', x=-0.5)
+letter(ax1, 'a', x=-0.6)
 ax = fig.add_subplot(gs[0, 0])
 gc = {'impg': [r for r in tsv('graph/chrV/gfa.check.tsv') if r['graph'].endswith('/impg.gfa')], 'pggb': [r for r in tsv('graph/chrV/gfa.check.tsv') if '/pggb/' in r['graph']]}
 for k, v in gc.items():
@@ -588,15 +594,15 @@ meas = [('wall time (s)', STEPS['graph.chrV.impg.graph']['wall'], STEPS['graph.c
         ('nodes (k)', int(gc['impg']['segments']) / 1e3, int(gc['pggb']['segments']) / 1e3, '{:.0f}')]
 for j, (l, a_, b_, f) in enumerate(meas):
     ax.barh(j, a_ / b_, color=SERIES[0], height=0.6)
-    ax.text(max(a_ / b_, 1) + 0.04, j, f'{f.format(a_)} / {f.format(b_)}', va='center', fontsize=6, color=GREY)
+    ax.text(max(a_ / b_, 1) + 0.04, j, f'{f.format(a_)} / {f.format(b_)}', va='center', fontsize=FN, color=GREY)
     log(f'S1b {l}: impg {a_} PGGB {b_}')
 ax.axvline(1, color=GREY, linewidth=0.5, linestyle=(0, (2, 2)))
 ax.set_yticks(range(len(meas))); ax.set_yticklabels([m[0] for m in meas]); ax.invert_yaxis(); ax.set_xlim(0, 2.1)
 ax.set_xlabel('impg graph / PGGB')
 nctg = gc['impg']['fasta_sequences']
-ax.set_title(f'chrV, {nctg} contigs: impg vs {PGGB_LABEL}', loc='left')
+ax.set_title(f'chrV, {nctg} contigs:\nimpg vs {PGGB_LABEL}', loc='left')
 letter(ax, 'b', x=-0.5)
-ax = fig.add_subplot(gs[0, 1])
+ax = fig.add_subplot(gs[0, 2])
 rec = tsv('region/recall.tsv')
 lines = [('wfmash.giant_0.99.paf', 'giant:0.99 / all pairs (wfmash)'), ('wfmash.tree_5_2_0.05.paf', 'tree:5:2:0.05 / all pairs (wfmash)'),
          ('wfmash.none.paf', 'wfmash / FastGA, all pairs'), ('syng', f'SYNG / FastGA ({NCER} S. cerevisiae)')]
@@ -605,11 +611,11 @@ for k, (lab_, txt) in enumerate(lines):
     ax.plot([p[0] for p in pts], [p[1] for p in pts], color=SERIES[k], marker='o', markersize=3, linewidth=1.2, label=txt)
     log(f'S1c {lab_}: recall by -m ' + ', '.join(f'{m}:{v}' for m, v in pts))
 ax.set_xticks([1, 2, 3]); ax.set_xlabel('transitive depth (-m)'); ax.set_ylabel('bp recall'); ax.set_ylim(0, 1.05)
-ax.legend(loc='upper left', bbox_to_anchor=(-0.25, -0.28), ncol=2, frameon=False, fontsize=6, handlelength=1.2, columnspacing=1)
+ax.legend(loc='upper left', bbox_to_anchor=(-0.3, -0.36), ncol=2, frameon=False, fontsize=FN, handlelength=1.2, columnspacing=1)
 ax.set_title('recall of 100 kb tiles', loc='left')
 letter(ax, 'c', x=-0.2)
-ax = fig.add_subplot(gs[0, 2]); letter(ax, 'd', x=-0.03)
+ax = fig.add_subplot(gs[0, 4]); letter(ax, 'd', x=-0.03)
 placeholder(ax, 'query time vs region size', 'Not in this run: the HPRC comparison (impg vs Shredtools vs vg chunk) is a separate human experiment.')
-fig.suptitle(f'Supplementary Fig. S1  Cost and speed ({NHAP} haplotypes, {SUB})', x=0.01, ha='left', fontsize=7.5, weight='bold')
+fig.suptitle(f'Supplementary Fig. S1  Cost and speed ({NHAP} haplotypes, {SUB})', x=0.01, ha='left', fontsize=FT, weight='bold')
 save(fig, 'figS1-cost')
 log('done')

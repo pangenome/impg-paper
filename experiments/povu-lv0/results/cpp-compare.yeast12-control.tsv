@@ -1,0 +1,4 @@
+cpp	records 79860	distinct IDs 66795	IDs on >1 record 12584	ES sites 59611	LV=0 70882	VARTYPE {'SUB': 72665, 'DEL': 3565, 'INS': 3630}	TANGLED=T 1177	AC all 0 0
+rust	records 60188	distinct IDs 60188	IDs on >1 record 0	ES sites 60102	LV=0 24066	VARTYPE {'SUB': 57630, 'INS': 1409, 'DEL': 1149}	TANGLED=T 0	AC all 0 0
+vg	records 60292	distinct IDs 60197	IDs on >1 record 87	ES sites 0	LV=0 24133	VARTYPE {'-': 60292}	TANGLED=T 0	AC all 0 121
+cpp record IDs that are vg sites 57805 of 66795	cpp ES that are vg sites 59554 of 59611	cpp ES that are rust sites 59516 of 59611	cpp record IDs that are rust sites 57764	rust sites 60102, vg 60197

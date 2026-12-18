@@ -1,0 +1,10 @@
+yeast12-control	memory	median 5.43 s	median 620976 kB	60188 records	24066 LV=0	longest LV=0 REF 170337 bp at POS 80833
+yeast12-control memory vs vg	sites 60102 / 60197, shared 60102	LV=0 sites 24006 / 24065, shared LV=0 24005, povu LV=0 in vg at any level 24006
+yeast12-control memory	single-pass sites in both 60017 (povu 60024, vg 60110)	same GT all haplotypes 59847	same AN 59853	same ALT carriers 59865	sum AN povu 548982 vg 549201
+yeast12-control memory	vg-only records 97, by LV {'0': 62, '1': 28, '2': 7}, with AC all 0: 43
+yeast12-control	vg	18.86 s	450184 kB	60292 records	24133 LV=0	longest LV=0 REF 170338 bp at POS 80832
+y176-control	memory	median 78.80 s	median 7584444 kB	88222 records	48926 LV=0	longest LV=0 REF 13233 bp at POS 265999
+y176-control memory vs vg	sites 87798 / 88660, shared 87798	LV=0 sites 48552 / 49077, shared LV=0 48552, povu LV=0 in vg at any level 48552
+y176-control memory	single-pass sites in both 87425 (povu 87501, vg 88272)	same GT all haplotypes 86125	same AN 86272	same ALT carriers 86434	sum AN povu 13690625 vg 13697846
+y176-control memory	vg-only records 877, by LV {'0': 539, '1': 301, '2': 37}, with AC all 0: 784
+y176-control	vg	116.23 s	1879256 kB	89189 records	49527 LV=0	longest LV=0 REF 13234 bp at POS 265998

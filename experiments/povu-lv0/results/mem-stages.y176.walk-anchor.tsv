@@ -1,0 +1,5 @@
+read text	VmRSS 392488 kB	VmHWM 392488 kB
+parse	VmRSS 3747520 kB	VmHWM 4159664 kB
+drop text	VmRSS 3357128 kB	VmHWM 4159664 kB
+to_vcf_document	VmRSS 7955052 kB	VmHWM 7955052 kB
+to_vcf_string	VmRSS 9639784 kB	VmHWM 9732164 kB

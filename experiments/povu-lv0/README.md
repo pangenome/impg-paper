@@ -112,6 +112,9 @@ $P/src/06-impg-bump.sh   # needs $P/impg-main (e0d46fc) and $P/impg-pr (cc31763)
 $P/src/07-topo-test.sh v3   # needs $P/povu-pr38 (git archive b7e7f06) and $P/povu-topo (rsync of /home/guarracino/git/povu-wt-topo)
 python3 $P/src/07-vgonly.py runs/topo-test-v3/y176-control.topo.vcf runs/vg/y176-control.vcf runs/topo-test-v3/y176-control.vgonly.tsv
 $P/src/08-timing.sh
+$P/src/09-walk-test.sh v1 topo walk   # needs $P/povu-topo and $P/povu-walk (rsync of /home/guarracino/git/povu-wt-walk); v2 both (walk + anchor patch), v3 memory
+python3 $P/src/10-cpp-compare.py runs/cpp/yeast12-control.cpp.vcf runs/walk-test-v1/yeast12-control.walk.vcf runs/vg/yeast12-control.vcf
+python3 $P/src/11-indel-pos.py runs/walk-test-v2/y176-control.both.vcf runs/vg/y176-control.vcf y176
 python3 $P/src/diffvcf.py runs/fix-test/yeast12-control.{base,fix}.vcf runs/yeast12-control/cands.tsv runs/islands/yeast12-control.D1000.W0.F0.A50.G100/cands.tsv runs/fix-test/yeast12-control.nonest ignore
 python3 $P/src/ngaps.py $G/y176/fix-graphs/control/impg.gfa runs/islands/y176-control.D1000.W0.F0.A50.G100/cands.tsv 20000
 cd $P/povu-fix/povu-rs && cargo test --no-default-features --test native_gfa_vcf_tests --lib
@@ -160,3 +163,54 @@ The longest LV=0 site is the same in both tools; the 1-bp difference is the anch
 vg records whose site we do not write (`07-vgonly.py`, results/topo-test.*.vgonly.tsv): y176 1,494 (1,119 LV=0), 736 of them with no ALT carrier (AC=0 for every ALT); yeast12 361 (325 LV=0), 33 with AC=0.
 The ones with a carrier are genotyping differences, not site differences: at S288C 442,903-442,978 we write the same sites as vg, but with AN=122 against 136 in vg, so the single carrier of the SNV at 442,938 (vg >7477>7480) is missing in povu and the site has no ALT.
 povu-rs tests: 16 of 16 native VCF tests and 12 of 12 library tests pass; one test changes, the shared-boundary case, where vg 1.72.0 writes one record (>1>3 on the same graph with nodes renumbered from 1, runs/tiny/) and so do we now.
+
+## Result 10: where the Rust native VCF differs from povu C++ (povu b3a3588)
+
+Problem: `impg gfa2vcf` runs only the Rust path (povu-rs/src/native_gfa.rs), and we wanted to know where it departs from `povu gfa2vcf` (C++: decompose, then call).
+Example: on yeast12 control, C++ writes 79,860 records with 12,584 IDs on more than one record, Rust 60,188 records with unique IDs, vg deconstruct 60,292 (`10-cpp-compare.py`, results/cpp-compare.yeast12-control.tsv, C++ built from b3a3588, `povu gfa2vcf -P S288C --stdout`, 7.8 s, 0.78 GB).
+Sites agree: 59,554 of the 59,611 C++ flubbles (its ES field) are vg sites and 59,516 are Rust sites.
+We read both code bases (a subagent read them, we checked items 1, 2, 4 and 14 in the C++ source). Differences that change the VCF:
+
+1. Records: C++ calls only the lowest reference-anchored flubbles (src/ita/variation/color.cpp:104-163) and splits each into pairwise minimal contexts between the reference and each haplotype (overlay.cpp:109-149, 424-528), so contexts overlap and share IDs. Rust writes one record per site with an ALT, enclosing sites included (native_gfa.rs flubble_calls).
+2. Variant type: C++ calls INS or DEL by comparing node counts of the two walks (allele.hpp:462-475), Rust only when one interior is empty.
+3. Mixed types: C++ writes up to three records (INS, SUB, DEL) with the same ID, Rust one SUB record anchored on the last base.
+4. INS/DEL anchor: C++ and vg use the last base of the start node (allele.hpp:161-209), Rust used the whole start node. Fixed in Result 12.
+5. Genotypes: C++ uses each path's first lap through the region, Rust used collinear matches. Rust now walks, as vg (Result 11).
+6. Ploidy: C++ and vg give one GT field per PanSN haplotype (refs.hpp:333-412), Rust one per path, so a haplotype split in 6 contigs gets 6 fields.
+7. Reference: C++ uses every path matching the prefix, with one contig each, Rust only the first match.
+8. Inversions: Rust writes a single SUBR record for the whole path and nothing else when one path is the exact reverse of the reference (native_gfa.rs `try_hairpin_call`), C++ writes SUBR records per inverted context (sne.cpp).
+9. TANGLED: C++ sets it when a path visits a boundary twice (allele.hpp:853), Rust always writes F and gives repeated reference passes `_2`, `_3` IDs.
+10. LV, PS, ES: C++ LV is the flubble tree depth over all flubbles (pvst.hpp:808-836) and it has no PS, Rust counts written sites, as vg.
+11. ALT order, AF format (C++ `{:.1f}`, vcf.hpp:310-332), record order and header also differ.
+
+Rust-only steps: `laminar_sites`, `try_hairpin_call`, `n_gaps_as_missing`, `_n` pass IDs, PS.
+
+## Result 11: genotypes from path walks (povu branch fix/native-vcf-walk-genotypes, 35a8371, pangenome/povu#40)
+
+Problem: povu read each path's allele from its collinear matches to S288C, so a path that crosses a site but whose matches skip it was missing (S288C 442,938: AN 122 in povu, 136 in vg, the only carrier missing).
+We now walk each path from every step on the site's start node to its end node, forward or backward, stopping at nodes next to the site outside it (vg `PathTraversalFinder`, traversal_finder.cpp:893-990 at v1.72.0). A path with walks of two different alleles is missing (a vg conflict with ploidy 1). When the reference passes a site more than once, each walk goes to the pass with the highest Jaccard of node context within 10 kb (vg `-c 10000`). We removed the collinear matching and `placed_blocks`.
+`09-walk-test.sh v1 topo walk`, results/walk-test.v1.summary.tsv, genotypes compared per PanSN haplotype on the sites both tools write once (`09-gtcompare.py`: a haplotype's povu allele is the one non-missing allele of its paths, alleles compared as node walks):
+
+| graph | | records | LV=0 | same GT, all haplotypes | same ALT carriers | vg-only records with an ALT carrier | time | peak RSS |
+|---|---|---|---|---|---|---|---|---|
+| yeast12 control | b3a3588 | 59,911 | 23,790 | 59,111 of 59,810 | 59,374 | 328 | 5.5 s | 0.76 GB |
+| yeast12 control | walk | 60,188 | 24,066 | 59,847 of 60,017 | 59,865 | 54 | 5.0 s | 0.80 GB |
+| y176 control | b3a3588 | 87,513 | 48,257 | 80,155 of 86,850 | 84,538 | 758 | 77.1 s | 9.9 GB |
+| y176 control | walk | 88,222 | 48,926 | 86,125 of 87,425 | 86,434 | 93 | 64.2 s | 10.1 GB |
+| y176 control | vg 1.72.0 | 89,189 | 49,527 | | | | 116.2 s | 1.9 GB |
+
+Longest LV=0 REF is unchanged (13,233 bp at 265,999 on y176, 170,337 bp at 80,833 on yeast12), and every site we write is a vg site (y176 87,798 of 87,798).
+At S288C 442,938 we now write the site with AN 138 (one field per path, S288C included) and its carrier.
+Of the 93 y176 vg-only records with a carrier, 36 lie in the first 20 kb and 20 after 560 kb. They are sites we do not find (site finding, not genotyping), e.g. vg >605033>605036 at 535,310.
+Tests: 16 of 16 pass. The repeated-bubble test now puts 10 kb between the two passes (vg 1.72.0 on the old 7-node graph writes both samples as conflicts, runs/tiny-walk/), and the far-placed path end is now genotyped.
+
+## Result 12: INS/DEL anchored on one base (fix/native-vcf-indel-anchor, pangenome/povu#41)
+
+Problem: an insertion of G after node CAA was written REF=CAA ALT=CAAG at the node start, vg and C++ write REF=A ALT=AG two bases later.
+INS/DEL records with the same POS and REF as vg on the same site ID (`11-indel-pos.py`, results/indel-pos.tsv): yeast12 545 before, 2,531 after, of 2,531; y176 1,050 before, 3,274 after, of 3,274. Records and genotypes are unchanged (results/walk-test.v2.summary.tsv). One test added.
+
+## Result 13: peak memory (fix/native-vcf-memory, stacked on #40, pangenome/povu#42)
+
+We measured memory after each stage on y176 (`driver-mem/main.rs`, results/mem-stages.*.tsv): reading the GFA text 0.39 GB, parsing 3.7 GB (one `String` per path step, 45.8 M steps), `to_vcf_document` 7.96 GB, `to_vcf_string` 9.73 GB.
+We keep genotypes only for sites with an ALT, as one vector per sample, and render records one at a time: 7.08 and 7.23 GB at the last two stages, output byte-identical.
+`povu-vcf` on y176: peak 10.1 to 7.6 GB, time 63.7-67.7 s to 68.8-72.2 s (3 runs each, interleaved, load 88 to 136). vg uses 1.9 GB. Going lower needs other public types (`Step` with an integer segment, `GenotypeColumn` without a sample name per record), which impg also uses.

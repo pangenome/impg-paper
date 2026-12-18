@@ -23,13 +23,14 @@ GRAPHS = [([(0, 0, 30, 14), (40, -16, 10, 14), (40, 16, 10, 14), (60, 0, 40, 14)
            [(0, 1), (1, 2), (0, 2), (2, 3), (2, 4), (3, 5), (4, 5)]),
           ([(0, 0, 12, 14), (20, -17, 10, 12), (38, -25, 8, 10), (38, -9, 8, 10), (54, -17, 10, 12), (20, 17, 44, 14), (78, 0, 22, 14)],
            [(0, 1), (1, 2), (1, 3), (2, 4), (3, 4), (4, 6), (0, 5), (5, 6)])]
+ALT = [{2}, {4}, {3}]  # alt SNP node of each region graph, drawn as in the rows
 NVAR = [1, 2, 2]  # VCF records per region graph: the SNP; the deletion and the SNP; the structural variant and the nested SNP
 def graph(x, y, i, sc=1.0):  # region graph i at x (left), y (centre), scaled by sc
     nodes, edges = GRAPHS[i]
     P = [(x + nx * sc, y + dy * sc, w * sc, h * sc) for nx, dy, w, h in nodes]
     for a, b in edges:
         line(P[a][0] + P[a][2], P[a][1], P[b][0], P[b][1], SLATE, 1.6 if sc == 1 else 1.3)
-    for nx, ny, w, h in P: r(nx, ny - h / 2, w, h, C[i], SLATE, 0.8)
+    for k, (nx, ny, w, h) in enumerate(P): r(nx, ny - h / 2, w, h, "#2b3440" if k in ALT[i] else C[i], SLATE, 0.8)
 
 DX = 190  # the input column on the left
 W, H = 1000 + DX, 418
@@ -40,16 +41,31 @@ t(655, 40, "…", 20, SLATE, "middle"); t(890, 40, "all sequences", SH, anchor="
 # A1-D1 are chromosome 1, A2-B2 chromosome 2 of haplotypes A-D. D1 carries a translocated piece of chromosome 2 after a breakpoint:
 # that piece joins region 3 with A2 and B2, and the region border on D1 falls at the breakpoint, as for CIH#1 chrVIII_chrXII in yeast12.
 t(20, 90, "impg partition", MONO, ORANGE, mono=True); t(20, 112, "cut all sequences", S); t(20, 130, "into regions", S)
-rows = [("A1", [(215, 355, 0), (357, 493, 1)]), ("B1", [(225, 355, 0), (357, 493, 1)]), ("C1", [(215, 355, 0), (357, 480, 1)]),
-        ("D1", [(240, 355, 0), (357, 493, 1), (495, 560, 2)]), ("A2", [(495, 640, 2)]), ("B2", [(505, 640, 2)])]
-YR = [54, 71, 88, 105, 127, 144]
-for (name, segs), y in zip(rows, YR):
-    for x0, x1, i in segs:
-        r(x0, y, x1 - x0, 10, C[i])
-    t(208, y + 9, name, S, SLATE, "end", True)
-    if name[1] == "2": t(655, y + 8, "…", SM, SLATE, "middle")
+# Rows drawn like an alignment of each region (graphically only), with the variants of the region graphs below:
+# region 1 SNP: alt (dark cell) in B1, D1, so B1 and D1 take the dark node of the bubble; region 2 deletion: A1, C1 skip the
+# top node (gap), and SNP alt in C1 only; region 3 structural variant: A2 takes the long node, D1 and B2 the short branch
+# (gap where A2 has the long block), with the nested SNP alt in B2 only.
+VAR = "#2b3440"  # alt allele, in rows and graph nodes
+def seg(x0, x1, y, i): r(x0, y, x1 - x0, 10, C[i], rx=1)
+def gap(x0, x1, y): line(x0 + 2, y + 5, x1 - 2, y + 5, SLATE, 1.4, "3 2")
+def snp(x, y): r(x, y - 1, 7, 12, VAR, rx=1)
+YR = dict(zip(["A1", "B1", "C1", "D1", "A2", "B2"], [54, 71, 88, 105, 127, 144]))
+for n in ("A1", "B1", "C1", "D1"):
+    y = YR[n]; seg(215, 355, y, 0)
+    if n in ("B1", "D1"): snp(270, y)
+    if n in ("A1", "C1"): seg(357, 380, y, 1); gap(380, 412, y); seg(412, 493, y, 1)
+    else: seg(357, 493, y, 1)
+    if n == "C1": snp(450, y)
+for n in ("D1", "A2", "B2"):
+    y = YR[n]; seg(495, 512, y, 2); seg(600, 640, y, 2)
+    if n == "A2": seg(512, 600, y, 2)
+    else: seg(512, 538, y, 2); gap(538, 600, y)
+    if n == "B2": snp(522, y)
+for n, y in YR.items():
+    t(208, y + 9, n, S, SLATE, "end", True)
+    if n[1] == "2": t(655, y + 8, "…", SM, SLATE, "middle")
 line(494, 101, 494, 119, INK, 3)  # the breakpoint on D1
-t(564, 113, "from chr 2", S, SLATE)
+t(646, 114, "from chr 2", S, SLATE)
 for x in (356, 494): line(x, 46, x, 160, INK, 1.4, "4 4")
 # row 2: one graph per region
 G2 = 222

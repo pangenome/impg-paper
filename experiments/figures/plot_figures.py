@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import BoundaryNorm, ListedColormap
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch, Rectangle
+from matplotlib.transforms import Bbox
 from matplotlib.ticker import FuncFormatter, MaxNLocator, NullFormatter
 from pypdf import PdfReader, PdfWriter, Transformation
 
@@ -28,7 +29,7 @@ INTROGRESSION = [('AIS#2#chrVI', None), ('AIS#2#chrVII', None), ('AIS#1#chrIV', 
 REF = 'S288C#0'
 FIG5_REFS = ['S288C#0', 'CBS432#0', 'IFO1802#0']  # Fig. 5a references, one per species
 ZOOM_CHROM = 'chrVI'                 # Fig. 5a enlarged chromosome (yeast12: the lowest mean)
-PGGB_LABEL = 'PGGB -p 75'            # 06-graph.sh runs PGGB with -p 75 into graph/chrV/pggb since 2026-12-11
+PGGB_LABEL = 'PGGB'                  # no options in figures (user, 2026-12-18); 06-graph.sh runs PGGB with -p 75 into graph/chrV/pggb since 2026-12-11
 COST_STEPS = [  # Supp. Fig. S1a: label, step (align:ALIGNER/SPARSIFY/FORMAT, syng, or a name of steps.tsv)
     ('align, FastGA, all pairs', 'align:fastga/none/paf'),
     ('align, wfmash, all pairs', 'align:wfmash/none/paf'),
@@ -36,7 +37,7 @@ COST_STEPS = [  # Supp. Fig. S1a: label, step (align:ALIGNER/SPARSIFY/FORMAT, sy
     ('align, wfmash, tree:5:2:0.05', 'align:wfmash/tree_5_2_0.05/paf'),
     ('SYNG index', 'syng'),
     ('impg index, FastGA PAF', 'index.fastga.none.paf'),
-    ('query, CUP1 -d 10k', 'region.fastga.none.paf.CUP1.query.d10k'),
+    ('query, CUP1', 'region.fastga.none.paf.CUP1.query.d10k'),
     ('partition, BED', f'graph.{GRAPH_INPUT}.partition.bed'),
     ('partition, graphs', f'graph.{GRAPH_INPUT}.partition.gfa'),
     ('lace', f'graph.{GRAPH_INPUT}.lace'),
@@ -82,9 +83,10 @@ def placeholder(ax, title, note):
     wide = ax.get_position().width * ax.figure.get_figwidth() * 72 / (0.63 * FN)  # characters per line at FN pt
     ax.text(0.5, 0.5, textwrap.fill(note, int(wide), break_long_words=False, break_on_hyphens=False), transform=ax.transAxes, ha='center', va='center', color=GREY, fontsize=FN, style='italic')
     log(f'placeholder "{title}": {note}')
-def save(fig, name):
+def save(fig, name, crop_top):  # crop_top: inches cut from the top, where the figure title was (the LaTeX caption holds it)
     path = os.path.join(OUT, f'{name}.pdf')
-    fig.savefig(path); plt.close(fig); log(f'wrote {path}')
+    w, h = fig.get_size_inches()
+    fig.savefig(path, bbox_inches=Bbox.from_bounds(0, 0, w, h - crop_top)); plt.close(fig); log(f'wrote {path}, {w:.2f} x {h - crop_top:.2f} in ({crop_top} in cut from the top)')
 def overlay(name, schema, top_in, fig_h):  # put a schema PDF, as vectors, full width with its top top_in inches below the page top
     out = os.path.join(OUT, f'{name}.pdf')
     page, sch = PdfReader(out).pages[0], PdfReader(schema).pages[0]
@@ -93,7 +95,7 @@ def overlay(name, schema, top_in, fig_h):  # put a schema PDF, as vectors, full 
     page.merge_transformed_page(sch, Transformation().scale(sc).translate(2, fig_h * 72 - top_in * 72 - sh * sc))
     wr = PdfWriter(); wr.add_page(page); wr.write(out)
     log(f'{name}: schema {schema} ({sw:.1f} x {sh:.1f} pt) scaled by {sc:.4f} to {sw * sc / 72:.2f} x {sh * sc / 72:.2f} in; '
-        f'smallest schema font 16 px (file icons) = {16 * 0.75 * sc:.2f} pt, text 18 px = {18 * 0.75 * sc:.2f} pt')
+        f'smallest schema font 18 px (text, file icon labels) = {18 * 0.75 * sc:.2f} pt')
 def ordinal(n): return f"{n}{'th' if n % 100 in (11, 12, 13) else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 def kib_gb(x): return float(x) * 1024 / 1e9
 def wall_s(x):  # GNU time wall clock: [h:]m:ss.ss
@@ -112,13 +114,13 @@ hrows = [r for r in tsv('region/haplotypes.tsv') if r['input'] == REGION_INPUT]
 regrows = {r['candidate']: r for r in tsv('region/regions.tsv') if r['input'] == REGION_INPUT}
 def ncopies(field):  # "G:N90/N80(range),G2:..." -> sum of N80
     return sum(int(m) for m in re.findall(r':\d+/(\d+)', field))
-SA = 1.75  # inches of the schema band, Fig. 2a
+SA = 2.03  # inches of the schema band, Fig. 2a (schema 1.84 in tall)
 H = 1.35 + SA + 1.9 * len(REGIONS)
 fig = plt.figure(figsize=(W, H))
 # columns b, c, d heatmap, d PCA, e with a spacer column before each (inches, scaled to fit): the gaps hold the tick labels
 gs = fig.add_gridspec(len(REGIONS), 9, width_ratios=[0.65, 1.1, 0.85, 0.45, 0.65, 0.5, 0.5, 0.2, 0.6], left=0.105, right=0.865,
                       top=1 - (0.85 + SA) / H, bottom=0.95 / H, wspace=0, hspace=0.62)
-HEAD = [(0, 'b', 'impg query: copies, identity'), (2, 'c', 'graph (query -o gfa)'), (4, 'd', 'impg similarity'), (8, 'e', 'impg refine')]
+HEAD = [(0, 'b', 'impg query: copies, identity'), (2, 'c', 'graph of the region'), (4, 'd', 'impg similarity'), (8, 'e', 'impg refine')]
 for i, name in enumerate(REGIONS):
     ctg, a, b = cands[name][0], int(cands[name][1]), int(cands[name][2])
     rows = {r['haplotype']: r for r in hrows if r['candidate'] == name}
@@ -210,9 +212,9 @@ fig.legend(handles=[Patch(color=c, label=short(s)) for s, c in SPECIES_COLOR.ite
             Patch(facecolor='white', edgecolor=GREY, label='e: hollow, does not span both ends'),
             Patch(facecolor='#d9d9d9', edgecolor=GREY, hatch='/////', label=f'e: query ({REF}), not counted')],
            loc='lower center', bbox_to_anchor=(0.5, 0), ncol=3, frameon=False, handlelength=1, columnspacing=1.5)
-fig.suptitle(f"Fig. 2  {' and '.join(REGIONS)} across {NHAP} haplotypes ({SUB}, {REGION_INPUT})", x=0.01, y=1 - 0.04 / H, ha='left', va='top', fontsize=FT, weight='bold')
-save(fig, 'fig2-region')
-overlay('fig2-region', QUERY_PDF, 0.4, H)  # Fig. 2a, full width under the title
+T2 = 0.2  # inches cut from the top, no figure title
+save(fig, 'fig2-region', T2)
+overlay('fig2-region', QUERY_PDF, 0.4 - T2, H - T2)  # Fig. 2a, full width under its letter
 
 # Fig. 3: a workflow schema (vector overlay from experiments/fig3-schema), b partitions of one chromosome in every input,
 # c graph variability, d-e placeholders
@@ -220,9 +222,11 @@ fai = [r for r in tsv(f'input/{SUB}.fa.fai', header=False)]
 clen = {r[0]: int(r[1]) for r in fai}
 pat = re.compile(rf'#{GRAPH_CHROM}(_\d+)?$')
 ctgs = [c for h in HAPS for c in clen if hap(c) == h and pat.search(c)]
-H3 = 9.3
-yf = lambda inch: 1 - inch / H3  # figure fraction from inches below the top
 SCHEMA_TOP = 0.42  # inches below the top of the page
+SCHEMA_DROP = 0.12  # inches the Fig. 3a schema lost (418 px tall, was 440): everything below it moves up by this
+C_UP = 0.1  # inches c-e move up into the gap under the b legend, so the page prints at scale >= 0.89 (7.3 pt notes >= 6.5 pt)
+H3 = 9.3 - SCHEMA_DROP - C_UP
+yf = lambda inch: 1 - (inch - (SCHEMA_DROP if inch > SCHEMA_TOP + 0.5 else 0) - (C_UP if inch > 6.3 else 0)) / H3  # figure fraction from inches below the top (old layout)
 fig = plt.figure(figsize=(W, H3))
 fig.text(0.005, yf(SCHEMA_TOP), 'a', fontsize=FL, weight='bold', va='bottom')
 fig.text(0.03, yf(SCHEMA_TOP), 'from the inputs to one graph and one VCF of all sequences', fontsize=FS, va='bottom')
@@ -253,7 +257,7 @@ for i, (inp, name) in enumerate(PARTITION_INPUTS):
             if p[3] in order:
                 j = order.index(p[3]); linked[c] += int(p[2]) - int(p[1])
                 ax.add_patch(Rectangle((s, k - 0.32), e - s, 0.64, color=SEQ(0.75) if j % 2 == 0 else SEQ(0.4), linewidth=0))
-                if e - s > 0.1: ax.text((s + e) / 2, k, p[3], ha='center', va='center', fontsize=6.6, color='white' if j % 2 == 0 else INK)  # 6.3 pt in print, fits the bars
+                if e - s > 0.12: ax.text((s + e) / 2, k, p[3], ha='center', va='center', fontsize=FN, color='white' if j % 2 == 0 else INK)  # bars of 0.12 Mb hold 3 digits at FN
             else:
                 ax.add_patch(Rectangle((s, k - 0.32), e - s, 0.64, color='#d9d9d9', linewidth=0))
     nlink = sum(linked[c] > 0 for c in ctgs if c != f'{REF}#{GRAPH_CHROM}')
@@ -336,9 +340,9 @@ ax.set_yticks(range(len(er))); ax.set_yticklabels([r['candidate'] for r in er]);
 ax.set_xlabel('VCF records', labelpad=1)
 ax.set_title('variants of each region', loc='left', pad=13)
 ax.legend(handles=[Patch(color=SERIES[[2, 3, 6][j]], label=l) for j, (_, l) in enumerate(VT)], loc='lower left', bbox_to_anchor=(-0.2, 1.0), ncol=3, frameon=False, fontsize=FN, handlelength=0.8, columnspacing=0.6, handletextpad=0.3, borderaxespad=0.1)
-fig.suptitle(f'Fig. 3  From one FASTA file to a pangenome graph ({NHAP} haplotypes, {SUB})', x=0.01, y=yf(0.05), va='top', ha='left', fontsize=FT, weight='bold')
-save(fig, 'fig3-graph')
-overlay('fig3-graph', SCHEMA_PDF, SCHEMA_TOP + 0.04, H3)  # Fig. 3a, full width under the title
+T3 = 0.22  # inches cut from the top, no figure title
+save(fig, 'fig3-graph', T3)
+overlay('fig3-graph', SCHEMA_PDF, SCHEMA_TOP + 0.04 - T3, H3 - T3)  # Fig. 3a, full width under its letter
 
 # Fig. 4: a simulated reads, b public reads along the chromosomes, c placeholder
 summ = {r['sample']: r for r in tsv('genotype/score/summary.tsv')}
@@ -396,8 +400,7 @@ log(f'Fig. 4b {GENOTYPE_SAMPLE}: {len(drawn)} windows drawn on {REF}, {len(skipp
 ax.text(1.0, 1.0, f'{len(skipped)} windows outside {REF} contigs not drawn', transform=ax.transAxes, fontsize=FN, color=GREY, ha='right', va='top')
 ax = fig.add_subplot(gs[0, 2]); letter(ax, 'c', x=-0.03)
 placeholder(ax, 'human: COSIGT', 'Human genotyping on the COSIGT benchmark runs in a separate experiment, not in this yeast run.')
-fig.suptitle(f'Fig. 4  Genotyping with a SYNG panel of {NCER} S. cerevisiae haplotypes ({SUB})', x=0.01, ha='left', fontsize=FT, weight='bold')
-save(fig, 'fig4-genotype')
+save(fig, 'fig4-genotype', 0.25)  # no figure title
 
 # Fig. 5: a haplotypes with a homolog along three references, by species, one chromosome enlarged, and the distribution of samples; b-c placeholders; d introgression control
 F5 = f'fig5/{FIG5_INPUT}'
@@ -406,9 +409,8 @@ for l in open(f'{D}/{F5}/depth.summary.txt'):
     if l.startswith('Pangenome-wide'): sec = 'pan'
     m = re.match(r'\s*depth=(\d+): (\d+) bp', l)
     if sec == 'pan' and m: dist[int(m.group(1))] = int(m.group(2))
-CNT = f'{NSAMPLE} samples ({NHAP} haplotypes)'
 # a: haplotypes with a homolog along each chromosome of three references (one per species), stacked by species
-# (impg depth -b, direct alignments, 1 kb bins); centromeres: SGD on S288C, impg query -x projections on the others
+# (impg depth -b, direct alignments, 1 kb bins; the figure names no command or option); centromeres: SGD on S288C, impg query -x projections on the others
 H5 = 9.25  # fits one page with the caption (10.5 was 81 pt too tall)
 def axin(x, top, w, h): return fig.add_axes([x / W, 1 - (top + h) / H5, w / W, h / H5])
 SPC = [s for s in SPECIES_COLOR if s in SPECIES.values()]
@@ -454,13 +456,12 @@ for R, cs in refch.items():
         if sdep[c][-1][1] != clen[c] or sdep[c][0][0] != 0: sys.exit(f'Fig. 5a: {c} bins cover {sdep[c][0][0]}-{sdep[c][-1][1]}, not 0-{clen[c]}')
 mx = max(clen[c] for cs in refch.values() for c in cs)
 fig.text(0.005, 1 - 0.65 / H5, 'a', fontsize=FL, weight='bold', va='bottom')
-fig.text(0.03, 1 - 0.65 / H5, f'Haplotypes with a homolog along three references, by species\n(impg depth -b, direct alignments, {FIG5_INPUT}, '
-         f'1 kb bins, y 0 to {NHAP}); red: mean', fontsize=FS, va='bottom')
+fig.text(0.03, 1 - 0.65 / H5, f'Haplotypes with a homolog along three references, by species (1 kb bins, y 0 to {NHAP}); red: mean', fontsize=FS, va='bottom')
 allm = {}
 for j, R in enumerate(FIG5_REFS):
     x0 = X0 + j * (CW + CG)
     ncen = sum(c in cen for c in refch[R])
-    src = 'SGD' if R == REF else 'impg query -x'
+    src = 'SGD' if R == REF else 'projected'
     fig.text(x0 / W, 1 - (RT - 0.1) / H5, f'{R.split("#")[0]} ({short(SPECIES[R])})\ncentromeres: {ncen} of 16 ({src})', fontsize=FS, va='bottom')
     for k, c in enumerate(refch[R]):
         ax = axin(x0, RT + k * RP, CW * clen[c] / mx, RH)
@@ -547,12 +548,11 @@ for s_, lab in INTRO_SETS:
 fig.text(0.005, (H5 - 7.2) / H5, 'd', fontsize=FL, weight='bold', va='top')
 fig.text(0.03, (H5 - 7.2) / H5, '\n'.join(textwrap.fill(l, 126) for l in (
          'Introgression control: species of the best homolog of each 1 kb window (impg untangle); black bar: S. kudriavzevii in ScRAP.',
-         'Numbers: bp called S. kudriavzevii (margin 0.1, segments >= 10 kb) / bp expected.', 'Calls on other AIS contigs: ' + ', '.join(extra) + '.')),
+         'Numbers: bp called S. kudriavzevii / bp expected.', 'Calls on other AIS contigs: ' + ', '.join(extra) + '.')),
          fontsize=FS, va='top')
 fig.legend(handles=[Patch(color=c_, label=f'best homolog in {short(s)}') for s, c_ in SPECIES_COLOR.items()],
            loc='lower center', bbox_to_anchor=(0.56, 0), ncol=3, frameon=False, fontsize=FN)
-fig.suptitle(f'Fig. 5  Conservation, pseudo-homolog regions (PHRs) and introgression\nin {CNT} ({SUB})', x=0.01, y=1 - 0.05 / H5, va='top', ha='left', fontsize=FT, weight='bold')
-save(fig, 'fig5-yeast')
+save(fig, 'fig5-yeast', 0.45)  # no figure title
 
 # Supp. Fig. S1: a cost per step, b impg graph vs PGGB on chrV, c recall, d placeholder
 def cost(step):
@@ -581,7 +581,7 @@ for ax, k, lab in ((ax1, 1, 'wall time (s)'), (ax2, 2, 'peak memory (GB)')):
     ax.set_xlim(min(c[k] for c in costs) / 2, max(c[k] for c in costs) * 8)
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v:g}')); ax.xaxis.set_minor_formatter(NullFormatter())  # 0.01, not 10^-2
 ax1.set_yticks(range(len(costs))); ax1.set_yticklabels([c[0] for c in costs]); ax2.set_yticks([])
-ax1.set_title(f'cost of each step ({SUB})', loc='left')
+ax1.set_title('cost of each step', loc='left')
 letter(ax1, 'a', x=-0.6)
 ax = fig.add_subplot(gs[0, 0])
 gc = {'impg': [r for r in tsv('graph/chrV/gfa.check.tsv') if r['graph'].endswith('/impg.gfa')], 'pggb': [r for r in tsv('graph/chrV/gfa.check.tsv') if '/pggb/' in r['graph']]}
@@ -611,12 +611,11 @@ for k, (lab_, txt) in enumerate(lines):
     pts = sorted((int(r['max_depth']), float(r['recall'])) for r in rec if r['input'] == lab_)
     ax.plot([p[0] for p in pts], [p[1] for p in pts], color=SERIES[k], marker='o', markersize=3, linewidth=1.2, label=txt)
     log(f'S1c {lab_}: recall by -m ' + ', '.join(f'{m}:{v}' for m, v in pts))
-ax.set_xticks([1, 2, 3]); ax.set_xlabel('transitive depth (-m)'); ax.set_ylabel('bp recall'); ax.set_ylim(0, 1.05)
+ax.set_xticks([1, 2, 3]); ax.set_xlabel('transitive depth (hops)'); ax.set_ylabel('bp recall'); ax.set_ylim(0, 1.05)
 ax.legend(loc='upper left', bbox_to_anchor=(-0.3, -0.36), ncol=2, frameon=False, fontsize=FN, handlelength=1.2, columnspacing=1)
 ax.set_title('recall of 100 kb tiles', loc='left')
 letter(ax, 'c', x=-0.2)
 ax = fig.add_subplot(gs[0, 4]); letter(ax, 'd', x=-0.03)
 placeholder(ax, 'query time vs region size', 'Not in this run: the HPRC comparison (impg vs Shredtools vs vg chunk) is a separate human experiment.')
-fig.suptitle(f'Supplementary Fig. S1  Cost and speed ({NHAP} haplotypes, {SUB})', x=0.01, ha='left', fontsize=FT, weight='bold')
-save(fig, 'figS1-cost')
+save(fig, 'figS1-cost', 0.3)  # no figure title
 log('done')

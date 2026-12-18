@@ -1,6 +1,9 @@
 # Fig. 3a: inputs -> partition -> graph per region -> lace, and gfa2vcf per region -> lace.
+# Inputs shown once in Fig. 1; here a FASTA icon and "+ alignments or SYNG". File icons from experiments/figures/file_icons.py.
 # Writes partition_lace_gfa2vcf.svg, and .pdf and .png through Inkscape. Smallest font S = 18 px: 7.3 pt in print (1190 px = 6.94 in, x 0.96).
-import subprocess, sys, time
+import os, subprocess, sys, time
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figures"))
+from file_icons import icon
 C = ["#c8491a", "#e08a68", "#f2c4b2"]; INK = "#161b22"; ORANGE = "#a83d12"; GREY = "#c9d0d9"; SLATE = "#4a5563"
 S, SM, SH, MONO = 18, 19, 20, 18  # text, ellipsis, headings, monospaced commands (px)
 o = []
@@ -16,13 +19,9 @@ def node(x, y, w, i): r(x, y - 7, w, 14, C[i], SLATE, 0.8)
 def graph(x, y, i):  # one bubble, 100 units wide
     for a, b, c, d in [(x+16, y, x+40, y-18), (x+60, y-18, x+84, y), (x+16, y, x+43, y+18), (x+57, y+18, x+84, y)]: line(a, b, c, d, SLATE, 1.6)
     node(x, y, 16, i); node(x+40, y-18, 20, i); node(x+43, y+18, 14, i); node(x+84, y, 16, i)
-def vcf(x, y, stripes):  # file icon 46x56
-    o.append(f'<path d="M{x},{y} h32 l14,14 v42 h-46 z" fill="#ffffff" stroke="{SLATE}" stroke-width="1.6"/><path d="M{x+32},{y} v14 h14" fill="none" stroke="{SLATE}" stroke-width="1.6"/>')
-    for k, i in enumerate(stripes): r(x+7, y+(17+k*9 if len(stripes) > 1 else 19), 32, 6 if len(stripes) > 1 else 8, C[i], SLATE, 0.6)
-    t(x+23, y+(51 if len(stripes) < 3 else 53), "VCF", 16, SLATE, "middle", True)  # 16 px fits the icon
 
 DX = 190  # the input column on the left
-W, H = 1000 + DX, 440
+W, H = 1000 + DX, 418
 CX = [285, 425, 605]  # region column centres
 for x, s in zip(CX, ["region 1", "region 2", "region N"]): t(x, 40, s, SH, anchor="middle", bold=True)
 t(515, 40, "…", 20, SLATE, "middle"); t(890, 40, "all sequences", SH, anchor="middle", bold=True)
@@ -45,21 +44,20 @@ for k, x in enumerate((808, 868, 928)):  # laced graph
     for a, b, c, d in [(x+9, 215, x+22, 200), (x+32, 200, x+45, 215), (x+9, 215, x+23, 230), (x+31, 230, x+45, 215)]: line(a, b, c, d, SLATE, 1.4)
     node(x, 215, 9, k); node(x+22, 200, 10, k); node(x+23, 230, 8, k); node(x+45, 215, 9, k)
 for x in (862, 922): line(x, 215, x + 6, 215, INK, 3)
-t(890, 262, "pangenome graph (GFA)", S, anchor="middle")
+t(890, 270, "GFA", 18, SLATE, "middle", True)
 # row 3: variants per region
-for x in CX: line(x, 244, x, 306, SLATE, 2, None, True)
+for x in CX: line(x, 244, x, 290, SLATE, 2, None, True)
 t(20, 332, "impg gfa2vcf", MONO, ORANGE, mono=True); t(20, 354, "variants of", S); t(20, 372, "each region", S)
-for i, x in enumerate(CX): vcf(x - 23, 314, [i])
-t(515, 346, "…", 20, SLATE, "middle")
-line(678, 342, 800, 342, SLATE, 2, None, True); t(737, 332, "impg lace", S, ORANGE, "middle", mono=True)
-vcf(867, 308, [0, 1, 2]); t(890, 392, "variants (VCF)", S, anchor="middle")
-r(215, 400, 460, 1.5, SLATE); t(445, 424, "each region on its own, in parallel", S, SLATE, "middle")
+for i, x in enumerate(CX): o.append(icon("VCF", x - 23, 298, stripes=[i]))
+t(515, 330, "…", 20, SLATE, "middle")
+line(678, 326, 800, 326, SLATE, 2, None, True); t(737, 316, "impg lace", S, ORANGE, "middle", mono=True)
+o.append(icon("VCF", 867, 298, stripes=[0, 1, 2]))
+r(215, 386, 460, 1.5, SLATE); t(445, 410, "each region on its own, in parallel", S, SLATE, "middle")
 body, o = o, []
-# inputs, as in Fig. 1: sequences plus alignments or the syncmer graph, into impg partition
-r(8, 52, 168, 142, "#f6f7f9", SLATE, 1.2, 6)
-t(92, 76, "Sequences", S, INK, "middle", True); t(92, 95, "FASTA, AGC", S, SLATE, "middle")
-t(92, 118, "+ alignments", S, INK, "middle", True); t(92, 137, "PAF, 1ALN, TPA", S, SLATE, "middle")
-t(92, 160, "or syncmer graph", S, INK, "middle", True); t(92, 179, "SYNG", S, SLATE, "middle")
+# inputs: sequences (FASTA) plus alignments or SYNG, into impg partition
+r(8, 52, 168, 160, "#f6f7f9", SLATE, 1.2, 6)
+o.append(icon("FASTA", 69, 66))
+t(92, 172, "+ alignments", S, INK, "middle", True); t(92, 196, "or SYNG", S, INK, "middle", True)
 line(178, 100, DX + 14, 100, SLATE, 2, None, True)
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
        f'<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{SLATE}"/></marker></defs>'

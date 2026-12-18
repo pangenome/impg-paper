@@ -23,9 +23,9 @@ The cost of every step, and the comparisons of speed with other tools, are in Su
 \centering
 \includegraphics[width=\textwidth]{fig/fig2-region.pdf}
 \caption{One region across 176 haplotypes.
-(a) How \texttt{impg query} works: it finds the alignments that overlap the region, projects the region through them, and repeats from each projected region.
+(a) How \texttt{impg query} works: it finds the homologous intervals of the region, in the interval tree of the alignments or through the syncmers shared in the SYNG graph, projects the region onto them, and can repeat from each projected region.
 (b) Homologs of \pending{F2}{gene} in each haplotype, found by \texttt{impg query} from its S288C coordinates: copies and identity.
-(c) Graph of the region built from the query output (\texttt{impg query -o gfa}).
+(c) Graph of the region built from the query output.
 (d) Pairwise identity of the homologs and its principal components (\texttt{impg similarity}).
 (e) The region before and after \texttt{impg refine}, with the haplotypes that span both of its ends.}
 \label{fig:region}

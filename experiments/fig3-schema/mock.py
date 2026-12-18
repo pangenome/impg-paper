@@ -16,9 +16,20 @@ def line(x1, y1, x2, y2, c=SLATE, w=2, dash=None, arrow=False):
     d = f' stroke-dasharray="{dash}"' if dash else ""; m = ' marker-end="url(#a)"' if arrow else ""
     o.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{c}" stroke-width="{w}"{d}{m}/>')
 def node(x, y, w, i): r(x, y - 7, w, 14, C[i], SLATE, 0.8)
-def graph(x, y, i):  # one bubble, 100 units wide
-    for a, b, c, d in [(x+16, y, x+40, y-18), (x+60, y-18, x+84, y), (x+16, y, x+43, y+18), (x+57, y+18, x+84, y)]: line(a, b, c, d, SLATE, 1.6)
-    node(x, y, 16, i); node(x+40, y-18, 20, i); node(x+43, y+18, 14, i); node(x+84, y, 16, i)
+# Region graphs, in a 100-unit box: nodes (x, dy, width, height), edges (from, to). Region 1: one SNP bubble. Region 2: a deletion
+# (an edge that skips a node) and a SNP. Region 3: a structural variant (a long node on one branch) with a SNP nested in the other.
+GRAPHS = [([(0, 0, 30, 14), (40, -16, 10, 14), (40, 16, 10, 14), (60, 0, 40, 14)], [(0, 1), (0, 2), (1, 3), (2, 3)]),
+          ([(0, 0, 14, 14), (24, -16, 14, 14), (48, 0, 12, 14), (68, -16, 8, 14), (68, 16, 8, 14), (86, 0, 14, 14)],
+           [(0, 1), (1, 2), (0, 2), (2, 3), (2, 4), (3, 5), (4, 5)]),
+          ([(0, 0, 12, 14), (20, -17, 10, 12), (38, -25, 8, 10), (38, -9, 8, 10), (54, -17, 10, 12), (20, 17, 44, 14), (78, 0, 22, 14)],
+           [(0, 1), (1, 2), (1, 3), (2, 4), (3, 4), (4, 6), (0, 5), (5, 6)])]
+NVAR = [1, 2, 2]  # VCF records per region graph: the SNP; the deletion and the SNP; the structural variant and the nested SNP
+def graph(x, y, i, sc=1.0):  # region graph i at x (left), y (centre), scaled by sc
+    nodes, edges = GRAPHS[i]
+    P = [(x + nx * sc, y + dy * sc, w * sc, h * sc) for nx, dy, w, h in nodes]
+    for a, b in edges:
+        line(P[a][0] + P[a][2], P[a][1], P[b][0], P[b][1], SLATE, 1.6 if sc == 1 else 1.3)
+    for nx, ny, w, h in P: r(nx, ny - h / 2, w, h, C[i], SLATE, 0.8)
 
 DX = 190  # the input column on the left
 W, H = 1000 + DX, 418
@@ -42,23 +53,22 @@ t(564, 113, "from chr 2", S, SLATE)
 for x in (356, 494): line(x, 46, x, 160, INK, 1.4, "4 4")
 # row 2: one graph per region
 G2 = 222
-for x in CX: line(x, 164, x, 190, SLATE, 2, None, True)
+for x in CX: line(x, 164, x, 186, SLATE, 2, None, True)
 t(20, 217, "impg graph", MONO, ORANGE, mono=True); t(20, 239, "one graph", S); t(20, 257, "per region", S)
 for i, x in enumerate(CX): graph(x - 50, G2, i)
 t(655, G2 + 5, "…", 20, SLATE, "middle")
 line(690, G2, 800, G2, SLATE, 2, None, True); t(745, G2 - 10, "impg lace", S, ORANGE, "middle", mono=True)
-for k, x in enumerate((808, 868, 928)):  # laced graph
-    for a, b, c, d in [(x+9, G2, x+22, G2-15), (x+32, G2-15, x+45, G2), (x+9, G2, x+23, G2+15), (x+31, G2+15, x+45, G2)]: line(a, b, c, d, SLATE, 1.4)
-    node(x, G2, 9, k); node(x+22, G2-15, 10, k); node(x+23, G2+15, 8, k); node(x+45, G2, 9, k)
-for x in (862, 922): line(x, G2, x + 6, G2, INK, 3)
+for k in range(3):  # laced graph: the three region graphs in order, joined end to start
+    graph(806 + k * 64, G2, k, 0.6)
+    if k: line(806 + k * 64 - 4, G2, 806 + k * 64, G2, INK, 3)
 t(890, G2 + 55, "GFA", 18, SLATE, "middle", True)
 # row 3: variants per region
 for x in CX: line(x, 251, x, 290, SLATE, 2, None, True)
 t(20, 332, "impg gfa2vcf", MONO, ORANGE, mono=True); t(20, 354, "variants of", S); t(20, 372, "each region", S)
-for i, x in enumerate(CX): o.append(icon("VCF", x - 23, 298, stripes=[i]))
+for i, x in enumerate(CX): o.append(icon("VCF", x - 23, 298, stripes=[i] * NVAR[i]))
 t(655, 330, "…", 20, SLATE, "middle")
 line(690, 326, 800, 326, SLATE, 2, None, True); t(745, 316, "impg lace", S, ORANGE, "middle", mono=True)
-o.append(icon("VCF", 867, 298, stripes=[0, 1, 2]))
+o.append(icon("VCF", 867, 298, stripes=[i for i in range(3) for _ in range(NVAR[i])]))
 r(215, 386, 465, 1.5, SLATE); t(447, 410, "each region on its own, in parallel", S, SLATE, "middle")
 body, o = o, []
 # inputs: sequences (FASTA) plus alignments or SYNG, into impg partition

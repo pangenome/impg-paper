@@ -372,3 +372,10 @@ COSIGT (impg.smk): `impg query -b`, `bedtools intersect -v -wa` with the Flagger
 impg's own `-d 200000` merge gives different rows in 16 of 326 regions (25,468 rows against 25,286 of COSIGT's merge on the same input), so `impg query -d` cannot replace COSIGT's merge as it is.
 impg #447 adds `impg query --exclude-bed FILE --pair-merge BP --span-flanks N` (with `--no-merge`), in COSIGT's order.
 `30-region-filter-impg.py`: `impg query -o bedpe --no-merge --exclude-bed flagger_blacklist.bed --pair-merge 200000 --span-flanks 1000` gives COSIGT's filtered rows in 326 of 326 regions, 25,043 of 25,043 rows.
+
+### Step 5: read recruitment in impg (impg #448)
+
+`impg recruit -a realigned.bam -r GRCh38 -b regions.bed -s sequences.tsv -O DIR` on COSIGT's input BAMs (`cosigt-mode/recruit/`, check `31-recruit-check.py`).
+Mapped reads equal COSIGT's `samtools_fasta_mapped` output in content and order in 1,630 of 1,630 sample-regions (22,856,101 reads), unmapped reads equal COSIGT's `kfilt_filter_unmapped` output as sets in 1,630 of 1,630 (20,848 reads, kfilt writes them in thread order).
+Time: impg 845 s wall-sum for 5 samples (6 threads each, max RSS 2.4 GB), COSIGT 169,220 s wall-sum (samtools 48,940 s, meryl 32,709 s, kfilt 87,571 s, max RSS 17.7 GB).
+On the 1000 Genomes CRAM, htslib 1.19 inside impg stopped on a slice whose reference MD5 differs from GENCODE GRCh38 (chr16:88365633-88399301), where samtools 1.23 reports it and continues, so impg now continues too.

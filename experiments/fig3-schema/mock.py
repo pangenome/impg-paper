@@ -22,37 +22,44 @@ def graph(x, y, i):  # one bubble, 100 units wide
 
 DX = 190  # the input column on the left
 W, H = 1000 + DX, 418
-CX = [285, 425, 605]  # region column centres
-for x, s in zip(CX, ["region 1", "region 2", "region N"]): t(x, 40, s, SH, anchor="middle", bold=True)
-t(515, 40, "…", 20, SLATE, "middle"); t(890, 40, "all sequences", SH, anchor="middle", bold=True)
-# row 1: all sequences, cut into regions
+CX = [285, 425, 567]  # region column centres; region 3 holds the chr 2 homologs, "..." the other regions
+for x, s in zip(CX, ["region 1", "region 2", "region 3"]): t(x, 40, s, SH, anchor="middle", bold=True)
+t(655, 40, "…", 20, SLATE, "middle"); t(890, 40, "all sequences", SH, anchor="middle", bold=True)
+# row 1: all sequences, cut into regions of homologs, not into chromosomes (impg 32933b8 src/commands/partition.rs:314-463).
+# A1-D1 are chromosome 1, A2-B2 chromosome 2 of haplotypes A-D. D1 carries a translocated piece of chromosome 2 after a breakpoint:
+# that piece joins region 3 with A2 and B2, and the region border on D1 falls at the breakpoint, as for CIH#1 chrVIII_chrXII in yeast12.
 t(20, 90, "impg partition", MONO, ORANGE, mono=True); t(20, 112, "cut all sequences", S); t(20, 130, "into regions", S)
-ends = [[215, 355, 357, 493, 537, 675], [225, 355, 357, 493, 537, 660], [215, 355, 357, 480, 537, 675], [240, 355, 357, 493, 550, 675]]
-for k, e in enumerate(ends):
-    y = 62 + k * 20
-    for i in range(3): r(e[2*i], y, e[2*i+1] - e[2*i], 11, C[i])
-    t(204, y + 10, "ABCD"[k], S, SLATE, "middle", True)
-    t(515, y + 9, "…", SM, SLATE, "middle")
-for x in (356, 536): line(x, 52, x, 142, INK, 1.4, "4 4")
+rows = [("A1", [(215, 355, 0), (357, 493, 1)]), ("B1", [(225, 355, 0), (357, 493, 1)]), ("C1", [(215, 355, 0), (357, 480, 1)]),
+        ("D1", [(240, 355, 0), (357, 493, 1), (495, 560, 2)]), ("A2", [(495, 640, 2)]), ("B2", [(505, 640, 2)])]
+YR = [54, 71, 88, 105, 127, 144]
+for (name, segs), y in zip(rows, YR):
+    for x0, x1, i in segs:
+        r(x0, y, x1 - x0, 10, C[i])
+    t(208, y + 9, name, S, SLATE, "end", True)
+    if name[1] == "2": t(655, y + 8, "…", SM, SLATE, "middle")
+line(494, 101, 494, 119, INK, 3)  # the breakpoint on D1
+t(564, 113, "from chr 2", S, SLATE)
+for x in (356, 494): line(x, 46, x, 160, INK, 1.4, "4 4")
 # row 2: one graph per region
-for x in CX: line(x, 146, x, 178, SLATE, 2, None, True)
-t(20, 210, "impg graph", MONO, ORANGE, mono=True); t(20, 232, "one graph", S); t(20, 250, "per region", S)
-for i, x in enumerate(CX): graph(x - 50, 215, i)
-t(515, 220, "…", 20, SLATE, "middle")
-line(678, 215, 800, 215, SLATE, 2, None, True); t(737, 205, "impg lace", S, ORANGE, "middle", mono=True)
+G2 = 222
+for x in CX: line(x, 164, x, 190, SLATE, 2, None, True)
+t(20, 217, "impg graph", MONO, ORANGE, mono=True); t(20, 239, "one graph", S); t(20, 257, "per region", S)
+for i, x in enumerate(CX): graph(x - 50, G2, i)
+t(655, G2 + 5, "…", 20, SLATE, "middle")
+line(690, G2, 800, G2, SLATE, 2, None, True); t(745, G2 - 10, "impg lace", S, ORANGE, "middle", mono=True)
 for k, x in enumerate((808, 868, 928)):  # laced graph
-    for a, b, c, d in [(x+9, 215, x+22, 200), (x+32, 200, x+45, 215), (x+9, 215, x+23, 230), (x+31, 230, x+45, 215)]: line(a, b, c, d, SLATE, 1.4)
-    node(x, 215, 9, k); node(x+22, 200, 10, k); node(x+23, 230, 8, k); node(x+45, 215, 9, k)
-for x in (862, 922): line(x, 215, x + 6, 215, INK, 3)
-t(890, 270, "GFA", 18, SLATE, "middle", True)
+    for a, b, c, d in [(x+9, G2, x+22, G2-15), (x+32, G2-15, x+45, G2), (x+9, G2, x+23, G2+15), (x+31, G2+15, x+45, G2)]: line(a, b, c, d, SLATE, 1.4)
+    node(x, G2, 9, k); node(x+22, G2-15, 10, k); node(x+23, G2+15, 8, k); node(x+45, G2, 9, k)
+for x in (862, 922): line(x, G2, x + 6, G2, INK, 3)
+t(890, G2 + 55, "GFA", 18, SLATE, "middle", True)
 # row 3: variants per region
-for x in CX: line(x, 244, x, 290, SLATE, 2, None, True)
+for x in CX: line(x, 251, x, 290, SLATE, 2, None, True)
 t(20, 332, "impg gfa2vcf", MONO, ORANGE, mono=True); t(20, 354, "variants of", S); t(20, 372, "each region", S)
 for i, x in enumerate(CX): o.append(icon("VCF", x - 23, 298, stripes=[i]))
-t(515, 330, "…", 20, SLATE, "middle")
-line(678, 326, 800, 326, SLATE, 2, None, True); t(737, 316, "impg lace", S, ORANGE, "middle", mono=True)
+t(655, 330, "…", 20, SLATE, "middle")
+line(690, 326, 800, 326, SLATE, 2, None, True); t(745, 316, "impg lace", S, ORANGE, "middle", mono=True)
 o.append(icon("VCF", 867, 298, stripes=[0, 1, 2]))
-r(215, 386, 460, 1.5, SLATE); t(445, 410, "each region on its own, in parallel", S, SLATE, "middle")
+r(215, 386, 465, 1.5, SLATE); t(447, 410, "each region on its own, in parallel", S, SLATE, "middle")
 body, o = o, []
 # inputs: sequences (FASTA) plus alignments or SYNG, into impg partition
 r(8, 52, 168, 160, "#f6f7f9", SLATE, 1.2, 6)

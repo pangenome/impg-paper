@@ -23,17 +23,18 @@ The cost of every step, and the comparisons of speed with other tools, are in Su
 \centering
 \includegraphics[width=\textwidth]{fig/fig2-region.pdf}
 \caption{One region across 176 haplotypes.
-(a) Homologs of \pending{F2}{gene} in each haplotype, found by \texttt{impg query} from its S288C coordinates: copies, lengths and identity.
-(b) Graph of the region built from the query output.
-(c) Pairwise identity of the homologs and its principal components (\texttt{impg similarity}).
-(d) The region before and after \texttt{impg refine}, with the haplotypes that span both of its ends.}
+(a) How \texttt{impg query} works: it finds the alignments that overlap the region, projects the region through them, and repeats from each projected region.
+(b) Homologs of \pending{F2}{gene} in each haplotype, found by \texttt{impg query} from its S288C coordinates: copies and identity.
+(c) Graph of the region built from the query output (\texttt{impg query -o gfa}).
+(d) Pairwise identity of the homologs and its principal components (\texttt{impg similarity}).
+(e) The region before and after \texttt{impg refine}, with the haplotypes that span both of its ends.}
 \label{fig:region}
 \end{figure*}
 \texttt{impg query} takes the coordinates of a region on one sequence and returns its homologs in every other sequence, directly through alignments, transitively through chains of alignments, or through the shared syncmers of the syncmer graph.
-From the S288C coordinates of \pending{F2}{gene}, \texttt{impg query} found \pending{F2}{copies per haplotype, range of lengths and identity} (Fig.~\ref{fig:region}a).
-The same output gives the sequences of the homologs and a graph of the region (Fig.~\ref{fig:region}b).
-\texttt{impg similarity} computes the pairwise identity of the homologs and their principal components, and \pending{F2}{grouping of the haplotypes} (Fig.~\ref{fig:region}c).
-\texttt{impg refine} extends the region until the largest number of haplotypes spans both of its ends, and \pending{F2}{haplotypes spanning both ends before and after, extension in bp} (Fig.~\ref{fig:region}d).
+From the S288C coordinates of \pending{F2}{gene}, \texttt{impg query} found \pending{F2}{copies per haplotype, range of lengths and identity} (Fig.~\ref{fig:region}b).
+The same output gives the sequences of the homologs and a graph of the region (Fig.~\ref{fig:region}c).
+\texttt{impg similarity} computes the pairwise identity of the homologs and their principal components, and \pending{F2}{grouping of the haplotypes} (Fig.~\ref{fig:region}d).
+\texttt{impg refine} extends the region until the largest number of haplotypes spans both of its ends, and \pending{F2}{haplotypes spanning both ends before and after, extension in bp} (Fig.~\ref{fig:region}e).
 Alignment sets that hold only a subset of the pairs recovered \pending{Y3}{bp recall of giant:0.99 and tree:5:2:0.05 against all pairs, per transitive depth} of the homologs (Supplementary Figure S1).
 
 \subsection{What is the pangenome graph of all sequences?}
@@ -41,15 +42,17 @@ Alignment sets that hold only a subset of the pairs recovered \pending{Y3}{bp re
 \centering
 \includegraphics[width=\textwidth]{fig/fig3-graph.pdf}
 \caption{From one FASTA file to a pangenome graph.
-(a) \texttt{impg partition} cuts all sequences into regions that the implicit graph links: partitions along the chromosomes.
-(b) The graph laced from the graphs of the partitions, against the PGGB graph of the same sequences: variant concordance.
-(c) Variants of one region, called from its graph.}
+(a) The pipeline: \texttt{impg partition} cuts all sequences into regions, \texttt{impg graph} builds one graph per region, and \texttt{impg lace} joins the graphs and their variants (\texttt{impg gfa2vcf}).
+(b) Partitions along chromosome V for each alignment set and for the syncmer graph.
+(c) Haplotypes that share each node along chromosome V in the impg graph, the PGGB graph and the laced graph, and the bases private to each haplotype.
+(d) Variants of the impg graph against the PGGB graph of chromosome V.
+(e) Variants of each region, called from its graph.}
 \label{fig:graph}
 \end{figure*}
-\texttt{impg partition} cuts all sequences into regions that the implicit graph links, \texttt{impg graph} builds the graph of each region, and \texttt{impg lace} joins them into one graph (Fig.~\ref{fig:graph}a).
+\texttt{impg partition} cuts all sequences into regions that the implicit graph links, \texttt{impg graph} builds the graph of each region, and \texttt{impg lace} joins them into one graph (Fig.~\ref{fig:graph}a,b).
 Partitioning gave \pending{Y5}{partitions, uncovered bp, bp owned twice}.
-The laced graph and the PGGB graph agreed on \pending{Y5}{variant concordance} (Fig.~\ref{fig:graph}b)~\citep{Garrison2024pggb}.
-For a single region, \texttt{impg query}, \texttt{impg graph} and \texttt{impg gfa2vcf} give its graph and variants, \pending{Y4}{variants by type in the chosen region} (Fig.~\ref{fig:graph}c)~\citep{Garrison2023seqwish,Mwaniki2024povu}.
+The laced graph and the PGGB graph agreed on \pending{Y5}{variant concordance} (Fig.~\ref{fig:graph}c,d)~\citep{Garrison2024pggb}.
+For a single region, \texttt{impg query}, \texttt{impg graph} and \texttt{impg gfa2vcf} give its graph and variants, \pending{Y4}{variants by type in the chosen region} (Fig.~\ref{fig:graph}e)~\citep{Garrison2023seqwish,Mwaniki2024povu}.
 
 \subsection{Which haplotypes does a sample carry?}
 \begin{figure*}[t]
@@ -76,9 +79,10 @@ With wfmash alignments, the impg calls took 8.9 h of summed wall time against 17
 \centering
 \includegraphics[width=\textwidth]{fig/fig5-yeast.pdf}
 \caption{Conservation and pseudo-homolog regions in yeast.
-(a) Homologs per window along the chromosomes (\texttt{impg depth}): regions shared by all haplotypes and regions carried by few.
+(a) Homologs per window along the chromosomes of three references (\texttt{impg depth}), with one chromosome enlarged: regions shared by all haplotypes and regions carried by few.
 (b) Pseudo-homolog regions at chromosome ends (\texttt{impg untangle}).
-(c) One chromosome end: the chromosomes that its segments are homologous to, per haplotype.}
+(c) One chromosome end: the chromosomes that its segments are homologous to, per haplotype.
+(d) Introgression: the species of the best homolog of each window of three contigs with known \textit{S. kudriavzevii} segments (\texttt{impg untangle}).}
 \label{fig:yeast}
 \end{figure*}
 \texttt{impg depth} counts, for each window, how many haplotypes carry a homolog, and reports every base once (Fig.~\ref{fig:yeast}a).

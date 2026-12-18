@@ -16,15 +16,17 @@ from pypdf import PdfReader, PdfWriter, Transformation
 # Settings: change these, not the code below
 REGIONS = ['CUP1', 'ENA']            # Fig. 2 rows (names of region/candidates.bed)
 REGION_INPUT = 'fastga.none.paf'     # alignment set of Fig. 2
-PARTITION_INPUTS = [('fastga.none.paf', 'FastGA, all pairs'), ('wfmash.none.paf', 'wfmash, all pairs'),  # Fig. 3a blocks
-                    ('wfmash.giant_0.99.paf', 'wfmash, giant:0.99'), ('wfmash.tree_5_2_0.05.paf', 'wfmash, tree:5:2:0.05'), ('syng', 'SYNG')]
+PARTITION_INPUTS = [('wfmash.none.paf', 'wfmash, all pairs'), ('wfmash.tree_5_2_0.05.paf', 'wfmash, sparse, 5 nearest'),  # Fig. 3b columns; the first is
+                    ('wfmash.giant_0.99.paf', 'wfmash, sparse, 2 nearest')]  # the reference of the bp-pair agreement (user, 2026-12-18)
+TRANSLOC = ('CIH#1#chrVIII_chrXII', 'chrVIII', 'chrXII', (253383, 259293))  # Fig. 3b right: translocated contig, its two chromosomes, Ty at the junction
+CHR_COLOR = {'chrVIII': '#c8491a', 'chrXII': '#00b894'}  # chromosome colours of the Fig. 3a schema (chr 1, chr 2)
 GRAPH_INPUT = 'wfmash.giant_0.99.paf'  # laced set of Fig. 3c-d and Supp. Fig. S1a (the only one laced on yeast12)
 GRAPH_CHROM = 'chrV'                 # chromosome of Fig. 3b
 SCHEMA_PDF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fig3-schema', 'partition_lace_gfa2vcf.pdf')  # Fig. 3a, from mock.py
 QUERY_PDF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fig2-schema', 'query.pdf')  # Fig. 2a, from mock.py
 FIG5_INPUT = 'fastga.none.paf'       # alignment set of Fig. 5a
 GENOTYPE_SAMPLE = 'sra.AIS'          # public reads of Fig. 4b
-INTRO_SETS = [('fastga.none.paf', 'FastGA, all pairs'), ('wfmash.none.paf', 'wfmash, all pairs'), ('wfmash.giant_0.99.paf', 'wfmash, giant:0.99')]  # Fig. 5d rows
+INTRO_SETS = [('fastga.none.paf', 'FastGA, all pairs'), ('wfmash.none.paf', 'wfmash, all pairs'), ('wfmash.giant_0.99.paf', 'wfmash, sparse, 2 nearest')]  # Fig. 5d rows
 INTROGRESSION = [('AIS#2#chrVI', None), ('AIS#2#chrVII', None), ('AIS#1#chrIV', 100000)]  # Fig. 5d: contig, bp shown (None: all)
 REF = 'S288C#0'
 FIG5_REFS = ['S288C#0', 'CBS432#0', 'IFO1802#0']  # Fig. 5a references, one per species
@@ -33,8 +35,8 @@ PGGB_LABEL = 'PGGB'                  # no options in figures (user, 2026-12-18);
 COST_STEPS = [  # Supp. Fig. S1a: label, step (align:ALIGNER/SPARSIFY/FORMAT, syng, or a name of steps.tsv)
     ('align, FastGA, all pairs', 'align:fastga/none/paf'),
     ('align, wfmash, all pairs', 'align:wfmash/none/paf'),
-    ('align, wfmash, giant:0.99', 'align:wfmash/giant_0.99/paf'),
-    ('align, wfmash, tree:5:2:0.05', 'align:wfmash/tree_5_2_0.05/paf'),
+    ('align, wfmash, sparse, 2 nearest', 'align:wfmash/giant_0.99/paf'),
+    ('align, wfmash, sparse, 5 nearest', 'align:wfmash/tree_5_2_0.05/paf'),
     ('SYNG index', 'syng'),
     ('impg index, FastGA PAF', 'index.fastga.none.paf'),
     ('query, CUP1', 'region.fastga.none.paf.CUP1.query.d10k'),
@@ -230,19 +232,28 @@ yf = lambda inch: 1 - (inch - (SCHEMA_DROP if inch > SCHEMA_TOP + 0.5 else 0) - 
 fig = plt.figure(figsize=(W, H3))
 fig.text(0.005, yf(SCHEMA_TOP), 'a', fontsize=FL, weight='bold', va='bottom')
 fig.text(0.03, yf(SCHEMA_TOP), 'from the inputs to one graph and one VCF of all sequences', fontsize=FS, va='bottom')
-gsa = fig.add_gridspec(1, len(PARTITION_INPUTS), left=0.155, right=0.985, top=yf(3.55), bottom=yf(5.75), wspace=0.08)
+# b: regions of the chrV contigs per wfmash set, with the bp-pair agreement with all pairs: of the pairs of bp (of all sequences)
+# that all pairs puts in one region, the % that the set also puts in one region (sum n_PQ^2 / sum n_P^2, n_PQ = bp in region P of all
+# pairs and region Q of the set); right: the translocated contig coloured by the chromosome of its region partners
+gsa = fig.add_gridspec(1, len(PARTITION_INPUTS) + 2, width_ratios=[1] * len(PARTITION_INPUTS) + [0.12, 1.45], left=0.155, right=0.985, top=yf(3.55), bottom=yf(5.75), wspace=0.08)
 xmax = max(clen[c] for c in ctgs) / 1e6 * 1.02
+pparts = {inp: tsv(f'graph/{inp}/partitions.bed', header=False) for inp, _ in PARTITION_INPUTS}
+def agree(ref, x):  # bp pairs in one region of ref that are also in one region of x
+    n, iv = collections.Counter(), collections.defaultdict(list)
+    for c, a_, b_, q in ((p[0], int(p[1]), int(p[2]), p[3]) for p in x): iv[c].append((a_, b_, q))
+    for c, a_, b_, p_ in ((p[0], int(p[1]), int(p[2]), p[3]) for p in ref):
+        for u, v, q in iv[c]:
+            if min(b_, v) > max(a_, u): n[(p_, q)] += min(b_, v) - max(a_, u)
+    P = collections.Counter()
+    for (p_, _), k in n.items(): P[p_] += k
+    return sum(k * k for k in n.values()) / sum(k * k for k in P.values())
 for i, (inp, name) in enumerate(PARTITION_INPUTS):
     ax = fig.add_subplot(gsa[0, i])
     ax.set_ylim(len(ctgs) - 0.5, -0.5); ax.set_xlim(0, xmax); ax.set_yticks(range(len(ctgs)))
     ax.set_yticklabels(ctgs if i == 0 else [])
     ax.set_xlabel('position (Mb)'); ax.set_xticks([0, 0.2, 0.4])
-    if i == 0: letter(ax, 'b', x=-0.8, y=1.17)
-    if not os.path.exists(f'{D}/graph/{inp}/partitions.bed'):
-        ax.set_title(f'{name}\nno partition output', loc='left', fontsize=FN)
-        ax.text(0.5, 0.5, textwrap.fill(f'impg partition wrote no partitions.bed for {inp}', 22), transform=ax.transAxes, ha='center', va='center', fontsize=FN, color=GREY, style='italic')
-        log(f'Fig. 3b {inp}: no partitions.bed'); continue
-    parts = tsv(f'graph/{inp}/partitions.bed', header=False)
+    if i == 0: letter(ax, 'b', x=-0.8, y=1.17); ax.text(-0.66, 1.17, PARTITION_INPUTS[0][1].split(', ')[0], transform=ax.transAxes, fontsize=FS, va='bottom')
+    parts = pparts[inp]
     inseq = {p[0] for p in parts}
     st = tsv(f'graph/{inp}/partition.stats.tsv')[0]
     order = list(dict.fromkeys(p[3] for p in sorted((p for p in parts if p[0] == f'{REF}#{GRAPH_CHROM}'), key=lambda p: int(p[1]))))
@@ -261,15 +272,38 @@ for i, (inp, name) in enumerate(PARTITION_INPUTS):
             else:
                 ax.add_patch(Rectangle((s, k - 0.32), e - s, 0.64, color='#d9d9d9', linewidth=0))
     nlink = sum(linked[c] > 0 for c in ctgs if c != f'{REF}#{GRAPH_CHROM}')
-    ax.set_title(f"{name}\n{int(st['partitions'])} partitions\n{int(st['uncovered_bp']):,} bp in none", loc='left', fontsize=FN)
-    log(f"Fig. 3b {inp}: {st['partitions']} partitions, {st['uncovered_bp']} bp in none, {st['bp_in_2plus_partitions']} bp in 2+; "
-        f"{nlink} other {GRAPH_CHROM} contigs share a partition with {REF}; {REF} {GRAPH_CHROM} partitions {order}; bp in those partitions per contig {dict(linked)}")
-fig.legend(handles=[Patch(color=SEQ(0.75), label=f'partition that holds part of {REF} {GRAPH_CHROM} (id; shade alternates along {REF.split("#")[0]})'),
-                    Patch(color='#d9d9d9', label='other partitions')], loc='upper left', bbox_to_anchor=(0.155, yf(6.1)), ncol=2, frameon=False, fontsize=FN)
+    ag = agree(pparts[PARTITION_INPUTS[0][0]], parts)
+    ax.set_title(f"{name.split(', ', 1)[1]}\n{int(st['partitions'])} regions\n{int(st['uncovered_bp']):,} bp in none\n"
+                 + ('reference' if i == 0 else f'{100 * ag:.1f}% as all pairs'), loc='left', fontsize=FN)
+    log(f"Fig. 3b {inp}: {st['partitions']} regions, {st['uncovered_bp']} bp in none, {st['bp_in_2plus_partitions']} bp in 2+; bp-pair agreement with "
+        f"{PARTITION_INPUTS[0][0]} {ag:.4f}; {nlink} other {GRAPH_CHROM} contigs share a region with {REF}; {REF} {GRAPH_CHROM} regions {order}; bp in those regions per contig {dict(linked)}")
+fig.legend(handles=[Patch(color=SEQ(0.75), label=f'region that holds part of {REF} {GRAPH_CHROM} (id; shade alternates along {REF.split("#")[0]})'),
+                    Patch(color='#d9d9d9', label='other regions')], loc='upper left', bbox_to_anchor=(0.155, yf(6.1)), ncol=2, frameon=False, fontsize=FN)
+tc, ch1, ch2, (ty0, ty1) = TRANSLOC
+ax = fig.add_axes([gsa[0, -1].get_position(fig).x0, yf(4.85), gsa[0, -1].get_position(fig).width, 1.1 / H3])
+L = clen[tc] / 1e3
+for j, (inp, name) in enumerate(PARTITION_INPUTS):
+    mem = collections.defaultdict(collections.Counter)
+    for p in pparts[inp]:
+        if p[0] != tc: mem[p[3]][re.sub(r'_\d+$', '', p[0].split('#')[2])] += int(p[2]) - int(p[1])
+    y = 1.6 * j
+    ax.add_patch(Rectangle((0, y - 0.3), L, 0.6, facecolor='none', edgecolor='#bbbbbb', linewidth=0.4))
+    for p in sorted((p for p in pparts[inp] if p[0] == tc), key=lambda p: int(p[1])):
+        s, e = int(p[1]) / 1e3, int(p[2]) / 1e3; top = mem[p[3]].most_common(1)
+        col = CHR_COLOR.get(top[0][0], '#d9d9d9') if top else '#d9d9d9'
+        ax.add_patch(Rectangle((s, y - 0.3), e - s, 0.6, color=col, linewidth=0)); ax.plot([s, s], [y - 0.3, y + 0.3], color='white', linewidth=0.8)
+        log(f"Fig. 3b translocation {inp} {tc}:{p[1]}-{p[2]} region {p[3]}: partners bp by chromosome {dict(mem[p[3]].most_common(3))}")
+    ax.text(0, y - 0.42, name.split(', ', 1)[1], ha='left', va='bottom', fontsize=FN)
+    ax.plot([(ty0 + ty1) / 2e3], [y + 0.5], marker='^', markersize=4, color=INK, linewidth=0)
+ax.set_xlim(0, L); ax.set_ylim(1.6 * len(PARTITION_INPUTS) - 0.9, -0.9); ax.set_yticks([]); ax.spines['left'].set_visible(False)
+ax.set_xlabel(f'position on {tc} (kb)')
+ax.set_title(f'translocation: {hap(tc)} contig\nof {ch1} + {ch2}', loc='left', fontsize=FN)
+ax.legend(handles=[Patch(color=CHR_COLOR[ch1], label=f'region with {ch1}'), Patch(color=CHR_COLOR[ch2], label=f'region with {ch2}'),
+                   Line2D([], [], color=INK, marker='^', markersize=4, linewidth=0, label=f'Ty at the junction ({(ty1 - ty0) / 1e3:.1f} kb)')], loc='upper left', bbox_to_anchor=(0, -0.38), ncol=1, frameon=False, fontsize=FN, handlelength=1, borderaxespad=0)
 # c left, spacer (tick labels), c right, spacer, d-e (inches, scaled to fit)
 gsc = fig.add_gridspec(1, 5, width_ratios=[2.6, 0.72, 0.95, 0.45, 1.6], left=0.07, right=0.985, top=yf(6.8), bottom=yf(8.25), wspace=0)
 # c: node sharing along S288C chrV (left) and private bp per haplotype (right)
-GV = [('impg', f'impg graph, {GRAPH_CHROM}'), ('pggb', f'{PGGB_LABEL}, {GRAPH_CHROM}'), ('laced', 'laced, ' + GRAPH_INPUT.split('.', 1)[1].rsplit('.', 1)[0].replace('_', ':'))]
+GV = [('impg', f'impg graph, {GRAPH_CHROM}'), ('pggb', f'{PGGB_LABEL}, {GRAPH_CHROM}'), ('laced', 'laced, ' + dict(PARTITION_INPUTS)[GRAPH_INPUT].split(', ', 1)[1])]
 sub = gsc[0, 0].subgridspec(len(GV), 1, hspace=0.75)
 gvw = {g: tsv(f'graph/var/{g}.windows.tsv') for g, _ in GV}
 nh = int(gvw['impg'][0]['haplotypes'])
@@ -284,7 +318,7 @@ for j, (g, lab) in enumerate(GV):
             ax.bar(s, v / wl, width=e - s, bottom=base, align='edge', color=shcol[k - 1], edgecolor='white', linewidth=0.3); base += v / wl
     allbp = sum(tot.values()); mean = sum(k * v for k, v in tot.items()) / allbp
     ax.set_xlim(0, max(int(w['end']) for w in gvw[g]) / 1e6); ax.set_ylim(0, 1); ax.set_yticks([0, 1])
-    ax.set_title(f'{lab}: mean {mean:.1f} per base, {100 * tot[nh] / allbp:.0f}% in all {nh}', loc='left', fontsize=FN, pad=2)
+    ax.set_title(f'{lab}: mean {mean:.1f}, {100 * tot[nh] / allbp:.0f}% in all {nh}', loc='left', fontsize=FN, pad=2)
     if j < len(GV) - 1: ax.set_xticklabels([])
     else: ax.set_xlabel(f'position on {REF} {GRAPH_CHROM} (Mb)')
     if j == 1: ax.set_ylabel(f'fraction of {REF.split("#")[0]} bp per 100 kb')
@@ -514,7 +548,7 @@ placeholder(ax, 'one chromosome end', f'No chromosome end with PHRs in more than
 pc = {(r['aligner'], r['contig']): r for r in tsv('fig5/introgression/positive_control.tsv')}
 ctl = [c for c, _ in INTROGRESSION]
 gsd = fig.add_gridspec(1, len(INTROGRESSION), width_ratios=[max((lim or clen[c]) / 1e6, 0.3) + 0.1 for c, lim in INTROGRESSION],
-                       left=0.165, right=0.985, top=(H5 - 7.75) / H5, bottom=0.61 / H5, wspace=0.12)
+                       left=0.2, right=0.985, top=(H5 - 7.75) / H5, bottom=0.61 / H5, wspace=0.12)
 spc = {'Sc': 'Saccharomyces cerevisiae', 'Sk': 'Saccharomyces kudriavzevii', 'Sp': 'Saccharomyces paradoxus'}
 for i, (c, lim) in enumerate(INTROGRESSION):
     ax = fig.add_subplot(gsd[0, i]); L = lim or clen[c]
@@ -570,7 +604,7 @@ def cost(step):
 costs = [(l, *cost(s)) for l, s in COST_STEPS]
 for l, w, m in costs: log(f'S1a {l}: {w:.2f} s, {m:.3f} GB')
 fig = plt.figure(figsize=(W, 5.0))
-gsa = fig.add_gridspec(1, 2, left=0.245, right=0.975, top=0.9, bottom=0.55, wspace=0.1)
+gsa = fig.add_gridspec(1, 2, left=0.28, right=0.975, top=0.9, bottom=0.55, wspace=0.1)
 gs = fig.add_gridspec(1, 5, width_ratios=[1.7, 0.6, 1.5, 0.45, 1.45], left=0.17, right=0.985, top=0.37, bottom=0.17, wspace=0)  # b, spacer, c, spacer, d
 ax1, ax2 = fig.add_subplot(gsa[0, 0]), fig.add_subplot(gsa[0, 1])
 for ax, k, lab in ((ax1, 1, 'wall time (s)'), (ax2, 2, 'peak memory (GB)')):
@@ -605,14 +639,14 @@ ax.set_title(f'chrV, {nctg} contigs:\nimpg vs {PGGB_LABEL}', loc='left')
 letter(ax, 'b', x=-0.5)
 ax = fig.add_subplot(gs[0, 2])
 rec = tsv('region/recall.tsv')
-lines = [('wfmash.giant_0.99.paf', 'giant:0.99 / all pairs (wfmash)'), ('wfmash.tree_5_2_0.05.paf', 'tree:5:2:0.05 / all pairs (wfmash)'),
+lines = [('wfmash.giant_0.99.paf', 'sparse, 2 nearest / all pairs (wfmash)'), ('wfmash.tree_5_2_0.05.paf', 'sparse, 5 nearest / all pairs (wfmash)'),
          ('wfmash.none.paf', 'wfmash / FastGA, all pairs'), ('syng', f'SYNG / FastGA ({NCER} S. cerevisiae)')]
 for k, (lab_, txt) in enumerate(lines):
     pts = sorted((int(r['max_depth']), float(r['recall'])) for r in rec if r['input'] == lab_)
     ax.plot([p[0] for p in pts], [p[1] for p in pts], color=SERIES[k], marker='o', markersize=3, linewidth=1.2, label=txt)
     log(f'S1c {lab_}: recall by -m ' + ', '.join(f'{m}:{v}' for m, v in pts))
 ax.set_xticks([1, 2, 3]); ax.set_xlabel('transitive depth (hops)'); ax.set_ylabel('bp recall'); ax.set_ylim(0, 1.05)
-ax.legend(loc='upper left', bbox_to_anchor=(-0.3, -0.36), ncol=2, frameon=False, fontsize=FN, handlelength=1.2, columnspacing=1)
+ax.legend(loc='upper left', bbox_to_anchor=(-0.55, -0.36), ncol=2, frameon=False, fontsize=FN, handlelength=1.2, columnspacing=1)
 ax.set_title('recall of 100 kb tiles', loc='left')
 letter(ax, 'c', x=-0.2)
 ax = fig.add_subplot(gs[0, 4]); letter(ax, 'd', x=-0.03)

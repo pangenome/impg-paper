@@ -1,0 +1,6 @@
+input	candidate	gfa_S	gfa_bp	gfa_L	gfa_P	vcf_snv	vcf_indel	vcf_other
+fastga.none.paf	ACT1	5103	20616	6961	12	1196	123	431
+fastga.none.paf	ASP3	321	26210	352	12	31	4	2
+fastga.none.paf	CUP1	5091	39691	6977	12	1070	112	508
+fastga.none.paf	ENA	7040	28320	9598	13	1537	86	587
+fastga.none.paf	MAL1	4507	73605	6069	20	720	40	167

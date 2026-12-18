@@ -11,10 +11,10 @@ Right, seven applications, each labelled with its pipeline of impg commands.}
 \label{fig:overview}
 \end{figure*}
 
-We run every application of Fig.~\ref{fig:overview} on 235 haplotypes of \textit{Saccharomyces cerevisiae}~\citep{ODonnell2023scrap}, starting from a single FASTA file (Supplementary Note S1).
-% src: lambda01:/mnt/nvme3n1/erikg/sxgc-yeast/syng/yeast.fa, 235 haplotypes, 9,901 contigs, 3,336,976,858 bp (experiments/yeast235/01-input.sh, 2026-12-03)
-The FASTA file holds 9,901 contigs and 3,336,976,858 bp.
-\todo{ScRAP has 142 strains, our FASTA has 167 strains (235 haplotypes): ask Erik where the other 25 strains come from and fix this citation}
+We run every application of Fig.~\ref{fig:overview} on 176 haplotypes of 155 yeast strains, starting from a single FASTA file (Supplementary Note S1).
+The file holds the 135 \textit{Saccharomyces cerevisiae} strains of ScRAP with a complete public assembly (156 haplotypes), including the S288C assembly that ScRAP uses as reference, and 20 strains of five other \textit{Saccharomyces} species as outgroups~\citep{ODonnell2023scrap}.
+% src: experiments/yeast235/01b-scrap135.sh, lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.fa.fai: 176 haplotypes, 155 strains, 4,667 contigs, 2,091,237,845 bp, scrap135.fa.fai: 156 haplotypes, 135 strains (checked 2026-12-18). SGDref (R64) left out: the S288C assembly has 28 of 32 telomeres (SGDref 21) and the 11-copy CUP1 array (SGDref 2).
+The FASTA file holds 4,667 contigs and 2,091,237,845 bp.
 Each subsection below starts from a question a user asks about these sequences and shows what impg returns.
 The cost of every step, and the comparisons of speed with other tools, are in Supplementary Figure S1 and Supplementary Table S1.
 
@@ -22,7 +22,7 @@ The cost of every step, and the comparisons of speed with other tools, are in Su
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig/fig2-region.pdf}
-\caption{One region across 235 haplotypes.
+\caption{One region across 176 haplotypes.
 (a) Homologs of \pending{F2}{gene} in each haplotype, found by \texttt{impg query} from its S288C coordinates: copies, lengths and identity.
 (b) Graph of the region built from the query output.
 (c) Pairwise identity of the homologs and its principal components (\texttt{impg similarity}).
@@ -64,8 +64,12 @@ For a single region, \texttt{impg query}, \texttt{impg graph} and \texttt{impg g
 \texttt{impg map} and \texttt{impg genotype} call the haplotype pair of a sample in each region.
 Genotypes of reads simulated from left-out haplotypes matched the true haplotype in \pending{Y6}{fraction of regions} (Fig.~\ref{fig:genotype}a), and public reads gave \pending{Y6}{result} (Fig.~\ref{fig:genotype}b).
 \authornote{accessions of the public yeast reads}
-On the COSIGT benchmark, COSIGT reached 93.9\% (CMRG) and 96.7\% (SV regions) high-quality calls at 30X, and impg reached \pending{H6}{same fractions} (Fig.~\ref{fig:genotype}c)~\citep{Bolognini2026cosigt}.
-% src: drafts/bioinformatics-2027-01/supporting/plan-2026-11-22.md, Genotyping
+On the COSIGT benchmark, COSIGT reached 93.9\% (CMRG) and 96.7\% (SV regions) high-quality calls at 30X~\citep{Bolognini2026cosigt}.
+\texttt{impg genotype} follows the steps of COSIGT, and on COSIGT's own region graphs we obtained the same haplotype pair with both tools in 1,630 of 1,630 sample-regions.
+On 5 samples at 30X and the 326 CMRG regions, with 4 jobs of 8 threads for each tool on the same host, we called 3,112 of 3,246 haplotypes with a quality value above 33 with COSIGT, and 3,112 with impg on region graphs built from wfmash alignments and a minimum match length of 101 bp, as in PGGB.
+With wfmash alignments, the impg calls took 8.9 h of summed wall time against 17.6 h for COSIGT (Fig.~\ref{fig:genotype}c).
+\pending{H6}{all 38 samples and the SV regions}
+% src: experiments/genotype-human/README.md (c82ea64, 2026-12-18): cosigt.fair 3,112, graph.wfmash.k101 3,112 (tux, cost equal to plain wfmash there: 4.59 vs 4.53 h), graph.wfmash 3,108 on lambda01 8.872 h wall-sum vs cosigt.fair 17.557 h, default FastGA path 3,083 in 6.513 h. Published COSIGT calls on the 5 samples 3,113.
 
 \subsection{What is conserved, what varies, and what moves between chromosomes?}
 \begin{figure*}[t]
@@ -83,6 +87,6 @@ On the COSIGT benchmark, COSIGT reached 93.9\% (CMRG) and 96.7\% (SV regions) hi
 Pseudo-homolog regions (PHRs) are regions shared between different chromosomes~\citep{Guarracino2023acrocentric}.
 \texttt{impg untangle} scores, for each segment of a sequence, the best homologous regions on a set of reference sequences, as odgi untangle does on a graph~\citep{Guarracino2022odgi}.
 Two short scripts call PHRs from its output, one with the entropy rule of \citet{Guarracino2023acrocentric} and one with the chromosome-count rule of \authornote{2026 PHR paper, to cite}.
-On 48 synthetic subtelomeric flanks with planted exchanges, the second script gave the same calls as the original caller, 36 flanks with a PHR.
-% src: experiments/phr-untangle/run_validation.sh, run 2026-12-03 18:34 MST with impg feat/untangle b428278
+On 48 synthetic subtelomeric flanks with planted exchanges, the second script gave the same calls as the original caller, 36 flanks with a PHR \pending{PHR}{rerun on impg main}.
+% src: experiments/phr-untangle/run_validation.sh, run 2026-12-03 18:34 MST with impg feat/untangle b428278, which is not an ancestor of impg main (untangle.rs differs, 76+/434-), rerun on main not done
 In yeast, we found \pending{Y8}{PHRs per chromosome end, lengths} (Fig.~\ref{fig:yeast}b,c).

@@ -19,7 +19,7 @@ def icon(kind, x, y, label=None, stripes=(0,)):
         s += [_r(nx, ny, 8, 6, C[i], SLATE, 0.6) for nx, ny, i in nd]
     elif kind == "VCF":  # one stripe per region colour
         st = min(9, 34 / len(stripes))  # up to 3 stripes 9 px apart, more fit in the same 34 px
-        s += [_r(x + 7, y + (17 + k * st if len(stripes) > 1 else 27), 32, st - 3 if len(stripes) > 1 else 8, C[i], SLATE, 0.6) for k, i in enumerate(stripes)]
+        s += [_r(x + 7, y + (17 + k * st if len(stripes) > 1 else 27), 32, st - 3 if len(stripes) > 1 else 8, C[i] if isinstance(i, int) else i, SLATE, 0.6) for k, i in enumerate(stripes)]  # i: colour index or colour
     else:
         raise ValueError(f"file icon: unknown kind {kind}")
     s.append(f'<text x="{x + 23}" y="{y + 56 + LABEL_PX + 2}" font-family="Liberation Sans, Arial, sans-serif" font-size="{LABEL_PX}" fill="{SLATE}" '

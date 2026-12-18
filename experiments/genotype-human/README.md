@@ -332,3 +332,41 @@ Script: `23-cosigt-mode-impg-graph.sh`. impg 4c9ab4f1 region graphs of the rerun
 
 Sample-regions right (both QVs > 33): both 860, only COSIGT 636, only impg graph 11, neither 116.
 Cause: COSIGT's coverage-outlier rule masks 302,297 of 1,490,656 nodes of the impg graphs, against 13,920 of 687,783 nodes of COSIGT's graphs (low-complexity: 297,846 and 247,741). For HG00438, every genotype ties in 106 of 326 impg graphs (the mask removes every node that separates paths), and in 0 of 326 COSIGT graphs. So the impg graph, not the genotyper, is now the difference from COSIGT.
+
+### Step 2: gafpack lives in `impg project` (impg #444, gafpack #10)
+
+`impg project -o gafpack|gafpack-column [--len-scale] [--weight-queries]` writes gafpack's row and column outputs (script `24-gafpack-check.sh`).
+Against gafpack b539b0f on COSIGT's graphs and GAFs of the pilot, the output bytes are identical in 1,630 of 1,630 files for each of the 8 modes (`-l`, `-w`, `-c` on or off), and in 1,630 of 1,630 against the gafpack output COSIGT stored.
+gafpack issue #9: vg giraffe writes `@` header lines in GAFs. impg 6115d4f stopped with "GAF line 1 has 2 field(s); expected at least 12", gafpack panics ("index out of bounds"), impg 0fee41c skips them and writes the same values as without the header lines.
+gafpack #10 (merged) marks the gafpack README deprecated, as gfalace for `impg lace`.
+
+### Step 3: the graph gap is the missing unchop (impg #446, 7eb8885)
+
+PGGB runs gfaffix, then `odgi unchop`, then `odgi sort -p Ygs`. impg 4c9ab4f1 runs gfaffix, then the sort, without the unchop, so its graphs keep chains of nodes that every path crosses the same way.
+Example chr1_6184624_6209389: 1,670 nodes in impg 4c9ab4f1, 644 after `odgi unchop`, 598 in PGGB.
+Those chains are many nodes with a mean path coverage of 1, so the first quartile of the mean coverage becomes 1, the interquartile range 0, and COSIGT's coverage-outlier rule masks every node that separates paths.
+Scripts: `25-graph-coverage.py` (coverage statistics), `26-unchop-graphs.sh` (odgi unchop of the 4c9ab4f1 graphs), `27-impg-graph-rebuild.sh` (rebuild with an impg build, then `23-cosigt-mode-impg-graph.sh`), `29-graph-time.py`, scoring with `07-score.py` (`COSIGT_MODE_DIR`).
+Tuning half = regions at even positions of the sorted region list (163), holdout = the other 163. Nothing was tuned: the change is the PGGB step.
+
+| graphs (COSIGT rules in `impg genotype cos`) | nodes | coverage-outlier nodes | low-complexity nodes | HG00438 regions where all genotypes tie | QV > 33 of 3,246 | tuning half | holdout half |
+|---|---|---|---|---|---|---|---|
+| COSIGT PGGB | 687,783 | 13,920 | 247,741 | 0 | 3,106 | 1,573 | 1,533 |
+| impg 4c9ab4f1 | 1,490,656 | 302,297 | 297,846 | 106 | 2,190 | 1,081 | 1,109 |
+| impg 4c9ab4f1 + odgi unchop + odgi sort -p Ygs | 671,143 | 31,529 | 163,758 | 0 | 3,087 | 1,563 | 1,524 |
+| impg 7eb8885 (unchop inside impg) | 672,150 | 31,538 | 164,172 | 0 | 3,084 | 1,563 | 1,521 |
+
+Sample-regions right (both QVs > 33), 7eb8885 graphs against COSIGT: both 1,465, only COSIGT 31, only impg 13, neither 121 (4c9ab4f1: 860, 636, 11, 116).
+
+Graph building, 326 regions, lambda01, impg `query -o gfa -t 1` (32 regions in parallel), PGGB as run by COSIGT (24 threads, snakemake benchmark, CPU and RSS missing in 143 of 326 regions):
+
+| build | wall-sum s | CPU-sum s | max wall s | max RSS MB |
+|---|---|---|---|---|
+| impg 4c9ab4f1 | 72,990 | 57,372 | 1,576 | 19,172 |
+| impg 7eb8885 | 58,229 | 52,927 | 1,439 | 19,181 |
+| PGGB (COSIGT) | 30,318 | 93,829 (183 regions) | 1,084 | 2,282 (183 regions) |
+
+### Step 4 (started): Flagger blacklist, 200 kb merge, 1 kb flank filter
+
+COSIGT (impg.smk): `impg query -b`, `bedtools intersect -v -wa` with the Flagger blacklist on the query side (any overlap), `bedtools sort`, `bedpe_merge_filter.sh` (same query and target, next start at most 200,000 after the current end, then keep blocks whose target covers START..START+1000 and END-1000..END).
+`28-region-filter-check.py` applies these rules to current `impg query -o bedpe --no-merge` and gets COSIGT's rows at every stage in 326 of 326 regions: 26,336 projected, 26,277 after the blacklist, 25,043 kept.
+impg's own `-d 200000` merge gives different rows in 16 of 326 regions (25,468 rows against 25,286 of COSIGT's merge on the same input), so `impg query -d` cannot replace COSIGT's merge as it is.

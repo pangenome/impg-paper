@@ -199,3 +199,37 @@ So the outermost site is chromosome-wide because the 176-haplotype graph collaps
 Change candidates, not tested: in the graph, avoid 1-bp hub nodes (for example filter short alignment matches before seqwish or a larger minimum match length, and check the same S288C node-visit count drops near the yeast12nd value of 11).
 In the comparison, take the children of the chromosome-wide site (LV=1, 32,214 records, longest REF 16,719 bp) as the outermost level when the LV=0 site covers more than, say, 90% of the reference.
 In povu, report a chain inside a site whose boundary nodes the reference revisits.
+
+## The 170 kb LV=0 site of impg 32933b8 (2026-12-18, `17-site170k.sh`, `18-site170k-subsets.sh`, `19-region-vg.sh`, `sitewin.py`, `sitepaths.py`, `bridges.py`, `vcftypes.py`, results/site170k/)
+
+Question: `impg gfa2vcf` of impg 32933b8 (povu 8178a33) writes one LV=0 record at S288C chrV:80,768 with a 170,402-bp REF on the yeast12nd chrV graph, and vcfwave runs on it for hours. Is it right?
+We ran povu (impg 4c9ab4f = povu b9ac5d6, impg 32933b8 = povu 8178a33) and vg deconstruct 1.71.0 (`-P S288C`, top-level and `-a`) on the same graphs on octopus11 (results/site170k/site170k.tsv).
+
+| caller | graph | records | LV=0 | largest LV=0 REF (POS) | records in 80,768-251,170 | LV=0 there |
+|---|---|---|---|---|---|---|
+| povu 8178a33 | impg 32933b8 | 59,758 | 23,954 | 170,402 (80,768) | 19,141 | 1 |
+| vg -a | impg 32933b8 | 59,849 | 24,017 | 170,403 (80,767) | 19,150 | 1 |
+| vg top-level | impg 32933b8 | 8 | 8 | 4 (583,052) | 0 | 0 |
+| povu b9ac5d6 | impg 4c9ab4f | 64,749 | 25,121 | 94,844 (410,422) | 20,882 | 10,314 |
+| vg -a | impg 4c9ab4f | 59,846 | 24,013 | 170,403 (80,767) | 19,151 | 1 |
+| vg -a (PGGB run) | PGGB -p 75 | 75,193 | 43,673 | 70,247 (386,134) | 23,776 | 16,003 |
+
+Each impg version gives the same site on both impg graphs (results/site170k cross runs), so the 170 kb site comes from povu 8178a33, which now finds sites as vg does (cycle equivalence), and the graph had it already: povu b9ac5d6 split it into 10,314 records.
+vg deconstruct without `-a` writes 8 records on either impg graph (all near 583,040), so its top-level snarl spans the whole chrV. The 170 kb site has 10,810 LV=1 children, the longest 4,283 bp.
+No haplotype carries a large insertion or deletion there: its 9 ALT alleles are 169,340 to 176,006 bp against the 170,402-bp REF, no path has inverted steps in the window, and S288C visits no node in the window more than 5 times (a 36-bp tandem repeat at 175.9 kb).
+`bridges.py` finds 105 nodes (853 bp in total) whose steps sit at reference positions more than 5 kb apart, chained from 81,450 to 250,589: S288C itself visits nodes 11262 (1 bp) and 11265 (6 bp) at 81,453 and 143,388, then 118 kb to 136 kb (CBS432, YPS138, CIH), 131 kb to 207 kb (IFO1802, CBS432, YPS138), 136 kb to 177 kb (AIC, CBS432), and 207 kb to 250 kb. The PGGB graph has 0 such nodes in the window.
+Removing any one strain, or YPS138, CBS432, AIC and CIH together, keeps a 169,746 to 170,402-bp site (results/site170k/subsets.tsv), because the S288C repeat and the bridges of the other strains overlap.
+So the record is correct for the graph (vg agrees to 1 bp) but describes no 170 kb variant: impg merged short repeat copies 60 to 76 kb apart into shared nodes, and every site between them becomes one.
+vcfwave: vcflib master 54b1b5d (2026-12-17) changes only vcfallelicprimitives since b6f022c, so no newer vcfwave exists. `-L 100000` leaves the record unchanged in 0.05 s and 34 MB (b6f022c and b118a9b), and the 19,141 calls inside it stay hidden.
+
+Fig. 3e region graphs (FastGA PAF, `19-region-vg.sh`, results/site170k/regions.types.tsv): ALT alleles SNV/indel/other over all levels.
+
+| region | a39d01a VCF | a39d01a graph, povu 8178a33 | a39d01a graph, vg -a | 32933b8 graph, povu 8178a33 | 32933b8 graph, vg -a |
+|---|---|---|---|---|---|
+| ACT1 | 1412/218/397 | 1235/288/422 | 1214/219/512 | 1196/123/431 | 1190/93/467 |
+| CUP1 | 1320/277/534 | 1079/289/525 | 1070/233/652 | 1070/112/508 | 1060/86/559 |
+| ENA | 1799/310/500 | 1539/362/589 | 1558/259/721 | 1537/86/587 | 1545/65/619 |
+| MAL1 | 958/160/229 | 782/180/228 | 786/157/345 | 720/40/167 | 728/35/174 |
+| ASP3 | 31/0/6 | 31/4/2 | 31/4/2 | 31/4/2 | 31/4/2 |
+
+On one graph povu 8178a33 and vg -a write the same number of records (ACT1 1,597 and 1,597 on the a39d01a graph). The SNV drop comes mostly from the caller (ACT1 1,412 to 1,235 on the same graph), the indel drop from the graph (vg -a ACT1 219 to 93, CUP1 233 to 86, ENA 259 to 65, MAL1 157 to 35).

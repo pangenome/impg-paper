@@ -1,0 +1,11 @@
+tool	flags	host	all_wall_sum_h	all_cpu_h	peak_rss_mb	query_wall_sum_s	query_cpu_s
+impg	default	tux09	3.758	12.220	2655	6208	33551
+impgfn	--no-filter	tux06	4.036	12.826	2633	6392	34962
+impgf22	--num-mappings 2:2	tux07	3.811	12.449	2633	6174	34133
+impgfk	--min-match-len 101	tux08	3.490	11.342	2633	5807	30935
+impgff4	--fastga-frequency 4	tux09	4.664	15.962	2846	9209	46736
+impgfm1k	--min-map-length 1k	tux06	3.728	12.112	2633	6145	33231
+impgfm5k	--min-map-length 5k	tux08	3.676	12.080	2646	6062	33152
+impgfmk	--min-map-length 1k --min-match-len 101	tux07	3.492	11.375	2633	5671	30891
+impgw	wfmash	tux09	4.525	19.737	5121	8401	59669
+impgwk	wfmash --min-match-len 101	tux06	4.593	20.422	4437	8761	62064

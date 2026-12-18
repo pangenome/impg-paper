@@ -21,7 +21,7 @@ FAIR=1 (with FULL=1 FULL_SAMPLES=pilot): cosigt, cosigt.ours, and the 32-fair.sh
 Usage: 07-score.py OUT.tsv THREADS REGION_LABEL...   (lambda01; empty label list = every region)"""
 import gzip, os, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
-W = '/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/genotype-human'
+W = os.environ.get('SCORE_W', '/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/genotype-human')   # SCORE_W: a mirror on another host (48-score-tux.sh)
 R = f'{W}/cosigt-run/results'; RES = f'{W}/scripts/resources'; PART = f'{W}/partitions'
 EDLIB = f'{W}/containers/1c32008fcf9e1486aedf4d404b226f33.simg'
 PILOT = 'HG00438 HG00621 HG00673 HG00733 HG00735'.split()
@@ -31,6 +31,7 @@ def truth_of(s): return s[:-len('whole')] if s.endswith('whole') else s.split('_
 def gdir(s): return f'{W}/graph.whole' if s.endswith('whole') else f'{W}/graph'
 METHODS = ('cosigt', 'graph', 'graph.cosigt', 'syng.old', 'syng.default')
 FULL = bool(os.environ.get('FULL'))
+EXTRA = dict(x.split('=') for x in os.environ.get('FAIR_EXTRA', '').split())   # METHOD=DIR of W/fair, e.g. the FastGA variants of 40-fastga-variants.sh
 F = '/moosefs/guarracino/impg-paper/genotype-human-full'
 SYNGD = f'{W}/syng'
 if FULL:
@@ -41,7 +42,7 @@ if FULL:
     if os.environ.get('COSIGT_MODE'):   # impg genotype cos --cosigt on the impg graphs (23-cosigt-mode-impg-graph.sh)
         METHODS = ('cosigt.ours', 'graph.cosigtmode')
     if os.environ.get('FAIR'):   # 32-fair.sh: COSIGT steps, impg graph path and impg SYNG path rerun with the same threads
-        METHODS = ('cosigt', 'cosigt.ours', 'cosigt.fair', 'graph.fair', 'graph.wfmash', 'graph.wfmash.k101', 'graph.wfmash.poa', 'graph.wfmash.both', 'graph.wfmash.tux', 'graph.det', 'syng.fair')
+        METHODS = ('cosigt', 'cosigt.ours', 'cosigt.fair', 'graph.fair', 'graph.wfmash', 'graph.wfmash.k101', 'graph.wfmash.poa', 'graph.wfmash.both', 'graph.wfmash.tux', 'graph.det', 'syng.fair') + tuple(EXTRA)
     SYNGD = f'{F}/syng'
     def gdir(s): return f'{F}/graph'
 def depth_of(s): return s.split('_')[1] if '_' in s else '30X'
@@ -167,7 +168,7 @@ def one_region(reg):
                 if miss: rows.append(base + ['published_name_not_in_our_fasta:' + ','.join(miss)] + preds + ['NA'] * 7); continue
                 pf = [cos_file(x) for x in preds]; how = ['cosigt_name', 'cosigt_name']
             else:
-                call, why = graph_call(r, s, fair='impg') if m == 'graph.fair' else graph_call(r, s, fair='impgd') if m == 'graph.det' else graph_call(r, s, fair={'graph.wfmash': 'impgw', 'graph.wfmash.k101': 'impgwk', 'graph.wfmash.poa': 'impgwp', 'graph.wfmash.both': 'impgwb', 'graph.wfmash.tux': 'impgw.tux'}[m]) if m.startswith('graph.wfmash') else graph_cosigt_call(r, s, fair=True) if m == 'cosigt.fair' else graph_call(r, s) if m == 'graph' else graph_call(r, s, True) if m == 'graph.cosigtmode' else graph_cosigt_call(r, s) if m == 'graph.cosigt' else graph_cosigt_call(r, s, c) if m == 'cosigt.ours' else syng_call(r, s, m.split('.')[1], c)
+                call, why = graph_call(r, s, fair=EXTRA[m]) if m in EXTRA else graph_call(r, s, fair='impg') if m == 'graph.fair' else graph_call(r, s, fair='impgd') if m == 'graph.det' else graph_call(r, s, fair={'graph.wfmash': 'impgw', 'graph.wfmash.k101': 'impgwk', 'graph.wfmash.poa': 'impgwp', 'graph.wfmash.both': 'impgwb', 'graph.wfmash.tux': 'impgw.tux'}[m]) if m.startswith('graph.wfmash') else graph_cosigt_call(r, s, fair=True) if m == 'cosigt.fair' else graph_call(r, s) if m == 'graph' else graph_call(r, s, True) if m == 'graph.cosigtmode' else graph_cosigt_call(r, s) if m == 'graph.cosigt' else graph_cosigt_call(r, s, c) if m == 'cosigt.ours' else syng_call(r, s, m.split('.')[1], c)
                 if call is None: rows.append(base + ['NO_CALL:' + why] + ['NA'] * 7 + ([p['QV_1_cosigt'], p['QV_2_cosigt']] if p else ['NA', 'NA'])); continue
                 preds, pf, how = [], [], []
                 for ctg, a, b, st2 in call:

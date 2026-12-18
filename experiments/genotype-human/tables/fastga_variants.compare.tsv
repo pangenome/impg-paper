@@ -1,0 +1,14 @@
+method	sample_regions	no_call	high_qv	even	odd	same_pair_cosigt.fair	calls_grch38	vs_graph.fair_more	vs_graph.fair_fewer	vs_graph.fair_net	vs_graph.wfmash_more	vs_graph.wfmash_fewer	vs_graph.wfmash_net
+cosigt.fair	1623	0	3112	1550	1562	1623	26	36	8	29	13	9	4
+graph.fair	1623	0	3083	1532	1551	1534	53	0	0	0	9	33	-25
+graph.det	1623	0	3084	1536	1548	1532	52	14	13	1	9	32	-24
+graph.fair.tux	1623	0	3085	1530	1555	1536	49	6	4	2	10	32	-23
+graph.wfmash	1623	0	3108	1547	1561	1581	29	33	9	25	0	0	0
+graph.wfmash.tux	1623	0	3109	1545	1564	1584	28	35	10	26	3	2	1
+graph.fastga.nofilter	1623	0	3052	1509	1543	1450	52	15	45	-31	11	59	-56
+graph.fastga.n22	1623	0	3082	1530	1552	1539	47	7	8	-1	10	35	-26
+graph.fastga.k101	1623	0	3099	1544	1555	1575	36	29	13	16	14	22	-9
+graph.fastga.f4	1623	0	3072	1528	1544	1517	48	12	23	-11	11	45	-36
+graph.fastga.mml1k	1623	0	3102	1547	1555	1564	35	26	7	19	10	15	-6
+graph.fastga.mml5k	1623	0	3077	1533	1544	1541	28	34	39	-6	12	41	-31
+graph.fastga.mml1k.k101	1623	0	3105	1550	1555	1582	31	30	8	22	13	15	-3

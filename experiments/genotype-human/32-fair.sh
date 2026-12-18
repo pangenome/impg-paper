@@ -5,7 +5,7 @@
 # COSIGT commands are the resolved commands of its rules (cosigt-run/time.genotype.calls.tsv.cmd), with the thread options set to T.
 # Every step runs under GNU time into FA/steps/TOOL.KEY.tsv: tool, key, sample, step, exit, wall s, user s, sys s, peak RSS KiB.
 # Shared inputs, not timed here: COSIGT's minimap2 PAFs and recruited reads (cosigt-run).
-# Usage: 32-fair.sh run TOOL CORES   (TOOL = cosigt | impg | impgd (impg --deterministic) | impgw, impgwk, impgwp, impgwb (wfmash variants) | syng)
+# Usage: 32-fair.sh run TOOL CORES   (TOOL = cosigt | impg | impgd (impg --deterministic) | impgw, impgwk, impgwp, impgwb (wfmash variants) | impgf* (FastGA variants, 40-fastga-variants.sh) | syng)
 #        32-fair.sh job TOOL KIND KEY (one job, KIND = index | region | chr; called by run)
 # Several runners of one tool on different cores share the job list (34-fair-extra.sh); each job logs its CPUs.
 set -euxo pipefail
@@ -56,7 +56,7 @@ mkdir "$OUT" 2> /dev/null || { log "$TOOL $KEY started by another runner, skippe
 log "start $TOOL $KIND $KEY: $T threads, CPUs $(taskset -cp $$ | sed 's/.*: //')"
 case $TOOL.$KIND in
 cosigt.index) step - impg_index "$IMPG03" "impg index -p $PAF -i $OUT/$C.paf.gz.impg -f";;
-impg.index|impgd.index|impgw*.index) step - impg_index - "$B index -a $PAF -i $OUT/$C.impg -t $T";;
+impg.index|impgd.index|impgw*.index|impgf*.index) step - impg_index - "$B index -a $PAF -i $OUT/$C.impg -t $T";;
 cosigt.region)
   r=$KEY; O=$OUT; I=$FA/cosigt/$C/$C.paf.gz.impg; mkdir -p "$O"/{view,paths,panplexity,dissim,cluster,idx,tmp}
   step - region "$IMPG03" "impg query -p $PAF -i $I -b <(awk -v var='$PX' '{print var\$1,\$2,\$3}' OFS='\t' $R/metadata/regions/$C/$r.bed) | gzip > $O/$r.bedpe.gz
@@ -91,14 +91,15 @@ odgi paths -i $O/$r.og -H | cut -f 1,4- | gzip > $O/paths/$r.tsv.gz"
     rm -f "$O/$s/$r.realigned.cram" "$O/$s/$r.realigned.cram.crai" "$O/$s/$r.gaf.gz" "$O/$s/$r.gafpack.gz"   # temp() in COSIGT
   done
   rm -f "$O"/idx/*;;
-impg.region|impgd.region|impgw*.region)
+impg.region|impgd.region|impgw*.region|impgf*.region)
   r=$KEY; O=$OUT; x=${r#*_}; ST=${x%_*}; EN=${x#*_}; cd "$O"
   # COSIGT's region filter inside impg query (impg #447): Flagger blacklist, 200 kb pair merge, 1 kb flank filter
   # impgw: wfmash instead of the default FastGA, PGGB's wfmash settings where impg has flags (as experiments/graph-cost/02-run.sh)
-  WF=""; [ "$TOOL" = impg ] || [ "$TOOL" = impgd ] || WF="--wfmash --map-pct-identity 90 --num-mappings 2:2 --min-aln-length 25000 --sparsify wfmash:auto --no-filter"
+  WF=""; [ "$TOOL" = impg ] || [ "$TOOL" = impgd ] || [ "${TOOL#impgf}" != "$TOOL" ] || WF="--wfmash --map-pct-identity 90 --num-mappings 2:2 --min-aln-length 25000 --sparsify wfmash:auto --no-filter"
   # impgwk, impgwp, impgwb: PGGB's seqwish -k 101 (COSIGT), PGGB's asm20 POA scores, both (impg defaults 23 and 2,4,6,2,24,1)
   # impgd: FastGA as impg, fixed-order path SGD in the graph sort (user 2026-12-18)
-  case $TOOL in impgd) WF="--deterministic";; impgwk) WF="$WF --min-match-len 101";; impgwp) WF="$WF --poa-scoring 1,4,6,2,26,1";; impgwb) WF="$WF --min-match-len 101 --poa-scoring 1,4,6,2,26,1";; esac
+  # impgf*: FastGA (default aligner) with one sweepga filter or seqwish setting changed (40-fastga-variants.sh)
+  case $TOOL in impgd) WF="--deterministic";; impgfn) WF="--no-filter";; impgf22) WF="--num-mappings 2:2";; impgfk) WF="--min-match-len 101";; impgff4) WF="--fastga-frequency 4";; impgfnk) WF="--no-filter --min-match-len 101";; impgfm1k) WF="--min-map-length 1k";; impgfm5k) WF="--min-map-length 5k";; impgfmk) WF="--min-map-length 1k --min-match-len 101";; impgwk) WF="$WF --min-match-len 101";; impgwp) WF="$WF --poa-scoring 1,4,6,2,26,1";; impgwb) WF="$WF --min-match-len 101 --poa-scoring 1,4,6,2,26,1";; esac
   step - query - "$B query -a $PAF -i $FA/$TOOL/$C/$C.impg -r '${PX}$C:$ST-$EN' $WF --no-merge --exclude-bed $FLAG --pair-merge 200000 --span-flanks 1000 --sequence-files $PART/$C.fa.gz $W/graph-ref/$C.grch38.fa.gz -o gfa --force-large-region -O $O/g.gfa -t $T -v 1 > $O/query.log 2>&1"
   step - paths - "python3 -I $S0/gfa_paths.py $O/g.gfa > $O/paths.fa"
   log "$r: $(grep -c '^S' g.gfa) nodes, $(grep -c '^P' g.gfa) paths"

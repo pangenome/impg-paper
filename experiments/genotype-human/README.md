@@ -207,3 +207,87 @@ python3 -I scripts/33-fair-tables.py fair/score/fair.score.tsv fair/steps,/moose
 ```
 
 - `38-det-test.sh`, `39-det-cost.sh`: graph reproducibility and the cost of `--deterministic`, with the fingerprint `det-gfa_fp.py`.
+
+## Why the FastGA graph path loses haplotypes, and the cost of `--deterministic` (user 2026-12-18)
+
+### FastGA against wfmash
+
+Problem: the impg graph path with FastGA (`graph.fair`) gets 3,083 haplotype QVs > 33, and with wfmash (`graph.wfmash`) it gets 3,108. We wanted to know why FastGA loses 25 QVs.
+Example: in SPI1 (chr11_47354860_47378547), the FastGA path calls GRCh38 as one haplotype in all 5 samples (for example HG00438: GRCh38 QV 10.90, HG02080#1 QV 39.32). The wfmash path calls 2 HPRC haplotypes (QVs 39.32 and 33.68).
+Settings (impg fa5e9760, `query.log`): with FastGA, impg runs `FastGA -H -f2`, which uses seeds that occur fewer than 2 times per haplotype. sweepga then filters the alignments: `--num-mappings` auto = 1:1 with FastGA, plane sweep overlap 0.95, scaffolds with jump 50 kb and mass 10 kb, minimum length 0. In SPI1 the filter kept 6,468 of 12,521 records. The wfmash run used `--num-mappings 2:2 --min-aln-length 25000 --sparsify wfmash:auto --no-filter`.
+
+Where the 25 QVs go: FastGA has fewer QVs > 33 than wfmash in 33 sample-regions (34 QVs) and more in 9 (9 QVs). 16 of these 34 QVs come from 3 regions where FastGA calls GRCh38 in all 5 samples: SPI1, GDF3 (chr12_7685571_7705950) and RPN1 (chr3_128619528_128681102). Over all 1,623 sample-regions, `graph.fair` calls GRCh38 in 53 and `graph.wfmash` in 29 (`47-variants-compare.py`).
+
+What differs in the alignments: we rebuilt the PAF of the 3 regions with `impg align --format paf` on the `impg query -o fasta` sequences (tux06 cores 0-7, counts by `49-paf-records.py`). The default run gives the same record count as the fair run (SPI1 6,468).
+
+| region | setting | records | reverse-strand records (all < 1 kb) | off-diagonal records (start offset > 2 kb) |
+|---|---|---|---|---|
+| SPI1 | FastGA default | 6,468 | 308 | 212 |
+| SPI1 | FastGA `--no-filter` | 12,521 | 2,251 | 3,932 |
+| SPI1 | FastGA `--min-map-length 1k` | 6,160 | 0 | 4 |
+| SPI1 | wfmash (fair-run flags) | 3,318 (1 per pair) | 0 | 0 |
+| GDF3 | FastGA default | 8,462 | 2,302 | 1,294 |
+| GDF3 | FastGA `--min-map-length 1k` | 6,160 | 0 | 0 |
+| GDF3 | wfmash | 3,335 (1 per pair) | 0 | 0 |
+| RPN1 | FastGA default | 18,509 | 8,861 | 7,586 |
+| RPN1 | FastGA `--min-map-length 1k` | 9,648 | 0 | 250 |
+| RPN1 | wfmash | 3,381 (1 per pair) | 0 | 0 |
+
+The short reverse-strand and off-diagonal FastGA hits align repeat copies to each other. The 1:1 filter keeps them because they do not overlap the main alignment on the query. The scaffold filter keeps them because the whole region (21 to 62 kb) is within one 50 kb jump.
+seqwish then merges those repeat copies into loops. In the FastGA graphs (`51-graph-loops.py`), nodes that some path traverses more than once cover 490 bp (SPI1), 226 bp (GDF3) and 1,320 bp (RPN1). In the wfmash graphs they cover 0, 0 and 7 bp.
+HG00438's true haplotypes traverse the loop nodes about 2.2 times per bp (SPI1 1,075 bp x traversals on 490 bp) and GRCh38 about 1.45 times (709). HG00438's read coverage on these nodes is only 0.52 (SPI1), 0.58 (GDF3) and 0.60 (RPN1) of its coverage on nodes that every path traverses once. So the GRCh38 path, which skips part of the loops, matches the read coverage better than the true haplotypes.
+GRCh38 lacks 2,043 bp (SPI1), 681 bp (GDF3) and 2,341 bp (RPN1) of sequence that all haplotypes share, and the reads also cover those nodes poorly, in both graphs (`52-graph-coverage.py` on the `43-case-cos.sh` packs).
+Rank of HG00438's true pair among 3,081 pairs (`43-case-cos.sh`, COSIGT mask): FastGA graph 139 (SPI1), 25 (GDF3), 178 (RPN1). wfmash graph 18, 1, 1. Without a node mask (`--node-mask none`): FastGA 85, 24, 866. wfmash 3, 1, 2. So COSIGT's mask does not cause the GRCh38 calls.
+
+Variants (one factor each, 32-fair.sh `impgf*`, all 326 regions x 5 samples): impg fa5e9760, tux06 to tux09, cores 24-39,72-87, 4 jobs x 8 threads (`40-fastga-variants.sh`, `42-fastga-wave2.sh`). We scored them with `07-score.py` on tux06 (`48-score-tux.sh`, 16 cores). Its QVs equal lambda01's in 17,930 of 17,930 rows of `tables/fair.score.tsv`. Tables: `tables/fastga.score.tsv`, `tables/fastga_variants.compare.tsv`, `tables/fastga_variants.time.tsv`.
+
+| method | flags added to the FastGA default | QV > 33 of 3,246 | even of 1,618 | odd of 1,628 | same pair as `cosigt.fair` of 1,623 | calls with GRCh38 | QVs > 33 against `graph.wfmash`: sample-regions more, fewer, net |
+|---|---|---|---|---|---|---|---|
+| graph.fair (lambda01) | none | 3,083 | 1,532 | 1,551 | 1,534 | 53 | 9, 33, -25 |
+| graph.fair.tux (tux09) | none | 3,085 | 1,530 | 1,555 | 1,536 | 49 | 10, 32, -23 |
+| graph.fastga.nofilter | `--no-filter` | 3,052 | 1,509 | 1,543 | 1,450 | 52 | 11, 59, -56 |
+| graph.fastga.n22 | `--num-mappings 2:2` | 3,082 | 1,530 | 1,552 | 1,539 | 47 | 10, 35, -26 |
+| graph.fastga.f4 | `--fastga-frequency 4` | 3,072 | 1,528 | 1,544 | 1,517 | 48 | 11, 45, -36 |
+| graph.fastga.k101 | `--min-match-len 101` | 3,099 | 1,544 | 1,555 | 1,575 | 36 | 14, 22, -9 |
+| graph.fastga.mml5k | `--min-map-length 5k` | 3,077 | 1,533 | 1,544 | 1,541 | 28 | 12, 41, -31 |
+| graph.fastga.mml1k | `--min-map-length 1k` | 3,102 | 1,547 | 1,555 | 1,564 | 35 | 10, 15, -6 |
+| graph.fastga.mml1k.k101 | `--min-map-length 1k --min-match-len 101` | 3,105 | 1,550 | 1,555 | 1,582 | 31 | 13, 15, -3 |
+| graph.wfmash (lambda01) | wfmash, fair-run flags | 3,108 | 1,547 | 1,561 | 1,581 | 29 | |
+| cosigt.fair (lambda01) | | 3,112 | 1,550 | 1,562 | 1,623 | 26 | 13, 9, 4 |
+
+`--min-map-length 1k` drops every alignment record shorter than 1 kb before the plane sweep and the scaffolds. That removes the short repeat hits. It fixes SPI1 (5 to 10 QVs > 33) and RPN1 (5 to 10), and it raises the total from 3,083 to 3,102 (3,105 with `--min-match-len 101`). The loop nodes shrink from 490 to 27 bp (SPI1) and from 1,320 to 7 bp (RPN1).
+GDF3 stays at 4 QVs > 33 of 10 with every FastGA variant (wfmash 10). Its loops shrink only from 226 to 92 bp. The cause is in the next paragraph.
+`--no-filter` and a higher seed frequency add more repeat hits and lose more QVs. `--min-map-length 5k` also drops real alignment pieces between 1 and 5 kb (RPN1 aligned bp 384.3 Mb at 1k against 370.1 Mb at 5k).
+The halves move together for `--min-map-length 1k --min-match-len 101` (even 1,532 to 1,550, odd 1,551 to 1,555). We chose the 1 kb value on the 3 case regions only, so this is a lead to check on other data, not a tuned result.
+The `-t 8` graphs are not reproducible, so the run-to-run noise of these counts is about 2 QVs: `graph.fair` gives 3,083 on lambda01 and 3,085 on tux09, and `graph.det` gives 3,084.
+Time on tux, all steps (`tables/fastga_variants.time.tsv`): FastGA default 3.758 h wall-sum and 12.220 CPU h, `--min-map-length 1k` 3.728 and 12.112, with `--min-match-len 101` 3.492 and 11.375, wfmash 4.525 and 19.737 (peak RSS 2,633 to 2,655 MB for FastGA and 5,121 MB for wfmash). In each variant, 4 jobs reran after a break (below), so they ran next to different neighbours than the rest of that variant's jobs.
+
+FastGA breaks alignments at indels (user question). Inside the FastGA records of the 3 regions (`50-paf-pieces.py`), CIGAR indels are 1 to 39 bp (88,674, 85,656 and 202,340), 40 to 63 bp only in RPN1 (371), and never 64 bp or longer. So an indel of about 64 bp or more ends a FastGA record. This fits FastGA's diagonal band of 2 buckets of 64 and the wave aligner's lag limits (fork bc0d566, `FastGA.c` 52-54, `align.c` 176 and 1763, read by the coordinator).
+Between consecutive forward records of one sequence pair we measured |gap on query - gap on target|. The bins 0-40, 40-64 and 64-128 bp hold no breaks. SPI1 has 154 breaks of 1,900 bp, GDF3 154 breaks of 600 bp, RPN1 608 breaks of 100-199 bp, 2,880 of 300-399 bp and 154 of 2,300 bp. In SPI1 and GDF3, all 154 breaks are in the pairs of GRCh38 with the 77 other sequences, in both directions, so they come from the indel between GRCh38 and the haplotypes.
+In every break, the 2 pieces overlap. The overlap is 296 bp (SPI1) and 306 bp (GDF3) in every break, and 8 to 188 bp (median 21) in RPN1. The overlapping sequence is aligned twice, so seqwish collapses it into a loop. `--min-map-length` cannot remove these pieces because they are longer than 1 kb, and this is where GDF3's remaining 92 bp of loops come from.
+Merging or trimming overlapping pieces could help in such regions. impg fa5e9760 and sweepga expose no option for it: `impg query --help` has no FastGA chaining option, and the scaffold step (`ch:Z:chain_*`, `st:Z:scaffold` tags) groups records but keeps them as separate records. So we ran no variant for it. We did not measure the breaks on all 326 regions.
+
+### Cost of `--deterministic` (`41-det-cost-all.sh`, `44-det-cost-summary.py`)
+
+Problem: in the fair run, `graph.det` (6.004 h wall-sum) looked cheaper than `graph.fair` (6.513 h).
+Measurement: tux05 alone, local `/scratch`, impg fa5e9760 (md5 06473b08), cores 24-39,72-87, 4 jobs x 8 threads, the fair-run `impg query -o gfa` for all 326 regions. Each region ran 4 times in a row (plain, `--deterministic`, plain, `--deterministic`), so both modes had the same neighbours. tux05 runs Debian 11 without GNU time, so a wait4 timer gives the same 4 numbers. 1,304 of 1,304 runs exited 0 (2026-12-18 16:00 to 18:03 CET).
+
+| mode | runs | wall-sum h | CPU h | max peak RSS MB |
+|---|---|---|---|---|
+| plain `-t 8` | 652 | 3.903 | 19.453 | 2,633.1 |
+| `--deterministic` `-t 8` | 652 | 4.230 | 22.370 | 2,701.3 |
+
+So `--deterministic` costs 8.4% more wall-sum and 15.0% more CPU time for `query` alone. Per region, the ratio det / plain (mean of the 2 runs of each mode) is: wall min 0.819, 10th percentile 0.953, median 1.034, 90th percentile 1.143, max 1.375 (62 regions above 1.10). CPU: median 1.077, 90th percentile 1.221 (122 regions above 1.10). The noise floor is plain.2 / plain.1 wall: median 1.000, 10th to 90th percentile 0.912 to 1.090 (`tables/det_cost_all.ratios.tsv`).
+Graphs: the 2 `--deterministic` runs gave identical graphs in 326 of 326 regions. The 2 plain runs gave identical graphs in only 64 of 326 regions (`tables/det_cost_all.fingerprint.tsv`).
+
+Why the fair run showed the opposite (lambda01 job logs and steps tables): `graph.fair` and `graph.det` ran at different times next to different jobs, so steps that `--deterministic` does not touch also changed speed.
+- 170 regions ran in `graph.fair`'s first run (02:27 to 03:32 -07:00, next to COSIGT on 112-127 and 80-95 and impg on 64-79), and `graph.det` ran them without other fair-run jobs (after 05:58 -07:00). Det/fair ratios: `query` wall 0.841, bwa-mem2 wall 0.822, `project` wall 0.792. bwa-mem2 and `project` do not depend on `--deterministic`, so the host was about 18 to 21% faster for `graph.det`, which hid the cost of `--deterministic`.
+- 131 regions were `graph.fair` reruns (05:08 to 05:33 -07:00, next to the COSIGT rerun) against `graph.det` alone. Ratios: `query` 0.982, bwa-mem2 0.997.
+- The 25 largest regions ran in both tools next to other runners (`graph.det` before 05:58 -07:00). Ratios: bwa-mem2 0.993, so the host load was comparable, and `query` 1.106 wall and 1.128 CPU, so `--deterministic` cost about 11% here.
+Over all 326 regions, `query` took 9,601 s against 10,193 s wall-sum (0.942), and bwa-mem2 took 9,161 s against 10,096 s (0.907). So 6.004 against 6.513 h reflects host load, not `--deterministic`.
+
+### Run notes
+
+- We overwrote `32-fair.sh` in place on tux06-09 while the first variant wave was running (16:06 CET). The 4 jobs running on each node then stopped with "syntax error near unexpected token" after they had written their calls. The runner re-read the changed file, and that emptied its failed-jobs list. `46-rerun-broken.sh` moved the 4 jobs of each variant to `fair/broken/TOOL/` and reran them with the same layout. Since then we replace scripts on running nodes only by rename.
+- We started the scoring on lambda01 cores 96-111 (17:08 CET) and stopped it after about 30 s, because erikg's jobs were using those cores (load 250). We scored on tux06 instead. Its logs on lambda01 are `fair/score/*.lambda01-stopped.log`.
+- Scripts: `40-fastga-variants.sh`, `42-fastga-wave2.sh`, `46-rerun-broken.sh` (variant runs), `43-case-cos.sh` (case regions), `45-variants-score.sh` (copy and link), `48-score-tux.sh` (scoring on tux06, `07-score.py` reads `SCORE_W` and `FAIR_EXTRA`), `47-variants-compare.py`, `41-det-cost-all.sh`, `44-det-cost-summary.py`, `49-paf-records.py` to `52-graph-coverage.py` (case regions). Outputs: `lambda01:/moosefs/guarracino/impg-paper/genotype-human-fair-tux/fair/` (variants), `tux05:/scratch/guarracino/tmp/impg-paper/fair-tux/fair/detcost/`, `tux06:/scratch/guarracino/tmp/impg-paper/fga-case/` (case PAFs and rescoring).

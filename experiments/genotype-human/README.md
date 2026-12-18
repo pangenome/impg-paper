@@ -267,6 +267,58 @@ Between consecutive forward records of one sequence pair we measured |gap on que
 In every break, the 2 pieces overlap. The overlap is 296 bp (SPI1) and 306 bp (GDF3) in every break, and 8 to 188 bp (median 21) in RPN1. The overlapping sequence is aligned twice, so seqwish collapses it into a loop. `--min-map-length` cannot remove these pieces because they are longer than 1 kb, and this is where GDF3's remaining 92 bp of loops come from.
 Merging or trimming overlapping pieces could help in such regions. impg fa5e9760 and sweepga expose no option for it: `impg query --help` has no FastGA chaining option, and the scaffold step (`ch:Z:chain_*`, `st:Z:scaffold` tags) groups records but keeps them as separate records. So we ran no variant for it. We did not measure the breaks on all 326 regions.
 
+### pafchainer on FastGA's overlapping pieces (user 2026-12-18)
+
+Question: can waveygang/pafchainer merge the overlapping FastGA pieces, and does that help the graph and the genotypes?
+What pafchainer does (main aca02fc, 2026-12-10, MIT license, 1,573 lines of Rust, 0 tests, 1 open issue: #11, build failure with gcc 4.8): it reads a PAF whose records carry wfmash's `ch:Z:ID.LEN.POS` tag, groups records by (chain ID, query, target, strand), and merges each group in POS order. Between 2 consecutive records it erodes 200 bp (or the overlap, if larger) from the record ends, aligns the sequence between the eroded ends end to end with WFA2 (gap-affine 2-piece 5,8,2,24,1, exact, no heuristic), and concatenates the 3 CIGARs into one record. It handles both strands. It does not choose which records to chain: it trusts the tag.
+Dependencies: lib_wfa2 05aff63 (the same pin as impg), which builds WFA2-lib 2723004 = smarco/WFA2-lib main f2f535b (2026-12-10, the current head) plus 1 Makefile commit, so the WFA2 code is current. rust-htslib 0.46 (pinned), noodles bgzf, rayon, bincode.
+
+Tests (`60-paf-chain-tags.py`, `61-paf-validate.py`, `62-pafchainer-case.sh`, `64-gfa-loops.py`, `65-breaks-all.sh`; tux06; tables `pafchainer.case.*.tsv`, `pafchainer.breaks.tsv`):
+- sweepga writes `ch:Z:chain_N`, one ID for all records of a sequence pair and strand. pafchainer cannot parse it and drops every record without a message: SPI1 6,468 records in, 0 out, exit 0.
+- So `60-paf-chain-tags.py` writes the tag: one chain per run of colinear pieces of a (query, target, strand), each piece starting and ending after the previous one on both sequences, overlapping it by at most 1 kb and at most 10 kb away. All other records become chains of 1.
+- `61-paf-validate.py` checks every record (CIGAR query and target lengths against the coordinates, every `=` base equal and every `X` base different in the sequences) and counts overlapping breaks (consecutive colinear pieces of one pair that overlap on the query or the target) and the query bp aligned twice.
+
+| region | FastGA records | overlapping breaks | query bp aligned twice | records after pafchainer | breaks after | bad CIGARs after | pafchainer wall s / RSS MB |
+|---|---|---|---|---|---|---|---|
+| SPI1 | 6,468 | 154 | 22,792 | 6,237 | 0 | 0 | 0.29 / 84 |
+| GDF3 | 8,462 | 154 | 23,562 | 8,298 | 0 | 0 | 0.14 / 59 |
+| RPN1 | 18,509 | 3,799 | 84,278 | 14,397 | 60 | 0 | 1.35 / 465 |
+
+Example (SPI1, GRCh38 vs HG00438#1): FastGA gives 0-16,525 / 0-16,509 and 16,229-23,687 / 18,208-25,663 (296 bp overlap on the query). pafchainer gives one record 0-23,687 / 0-25,663 with a 1,996 bp deletion, the same deletion as the wfmash record of this pair.
+
+Graphs and genotypes: we built every graph with the same command, `impg graph -a PAF --no-filter` (impg fa5e9760, no `--deterministic`), and genotyped the 5 pilot samples as graph.fair (bwa-mem2, gfainject, `impg project`, `impg genotype cos --top-n 1`), scored by `07-score.py`. `best` keeps only the longest record per ordered sequence pair after pafchainer (one record per pair, as wfmash). `bestraw` does the same on the FastGA PAF without pafchainer.
+
+| PAF | SPI1 QV > 33 of 10 | GDF3 | RPN1 | calls with GRCh38 of 15 | loop bp SPI1 / GDF3 / RPN1 | graph bp SPI1 / GDF3 / RPN1 |
+|---|---|---|---|---|---|---|
+| FastGA (default) | 5 | 2 | 5 | 15 | 490 / 412 / 1,340 | 25,288 / 20,781 / 62,334 |
+| FastGA + pafchainer | 5 | 4 | 5 | 15 | 473 / 112 / 1,372 | 25,150 / 21,189 / 62,511 |
+| FastGA + pafchainer + best | 10 | 10 | 10 | 0 | 0 / 141 / 6 | 25,875 / 21,153 / 64,963 |
+| FastGA + bestraw | 10 | 10 | 10 | 0 | 0 / 0 / 0 | 33,040 / 24,559 / 106,308 |
+| wfmash (`impg align` with the fair-run wfmash flags) | 10 | 10 | 10 | 0 | 0 / 0 / 0 | 25,875 / 21,319 / 64,945 |
+| graph.fair, cosigt.fair (fair run) | 5 / 10 | 4 / 10 | 5 / 10 | 15 / 0 | | |
+
+Merging the overlapping pieces alone changes no call: the loops and the GRCh38 calls come from the other FastGA records of a pair (repeat copies aligned off the diagonal, or contained in another record), which pafchainer leaves as separate records. Keeping one record per pair removes them and gives the wfmash result in all 3 regions. Without pafchainer, one record per pair leaves the second piece of each broken alignment unaligned, so the graph has 1.15 to 1.64 times the wfmash graph's bp. With pafchainer the graph bp is within 0.8% of wfmash. One record per pair also drops real second alignments (inversions, duplications), so it is a test here, not a proposal.
+In the GDF3 row of this table, the fair-run variant `graph.fastga.mml5k` (`tables/fastga.score.tsv`) has 10 QVs > 33 of 10, not 4.
+
+All 326 regions (`65-breaks-all.sh`, graph.fair sequences, FastGA PAF from `impg align`): 251 of 326 regions have overlapping breaks (232 have 154 or more, 187 have 1,000 or more; median 3,024 per affected region, maximum 55,497). In all: 1,295,223 overlapping breaks and 352,250,788 query bp aligned twice in 4,499,878 records. After pafchainer: 13,836 breaks in 46 regions, 3,499,658 bp aligned twice, 3,029,385 records, 0 bad CIGARs of 3,029,385. The 3 case regions give the same counts as above.
+
+Bugs in pafchainer aca02fc (the first 5 seen in these runs, the others from reading the code):
+1. `chain_index.rs:211`, `:247`, `:321`, `:361`: `if let Ok(entry) = parse_from_line(...)` drops any record it cannot parse, without a message (sweepga `ch:Z:chain_N` records: 6,468 of 6,468 dropped, exit 0). Fix: return the parse error.
+2. `main.rs:441-442`: `query_gap_end - query_gap_start` on u64 without a check; with a contained or out-of-order record in a chain the gap wraps and the merged CIGAR is wrong. With sweepga's grouping (all records of a pair in one chain, ordered by query start) pafchainer exits 0 and writes 77 of 6,159 (SPI1), 10 of 8,288 (GDF3) and 1,549 of 9,192 (RPN1) records whose CIGAR target length differs from the coordinates. Fix: check that the next record ends after the current one on both sequences and that both gaps are not negative, else return an error.
+3. `main.rs:652-655`: every rayon task opens its own faidx reader, so with no `.fai` all tasks build it at once; a fetch then fails ("sequence not found"), and rust-htslib 0.46 `faidx/mod.rs:73-80` calls `CStr::from_ptr` on the NULL result: segmentation fault, exit 139. Seen in 128 of 326 regions and in 4 of 4 yeast chrV runs; with the `.fai` built first, 0 of 326 and the yeast run exit 0. Fix: open both FASTA files once before the parallel loop; for any missing name, use a reader that returns an error (rust-htslib 0.47 or noodles-fasta).
+4. `main.rs:599`: an existing `PAF.cidx` is reused even when the PAF is newer, so a rewritten PAF is read at stale offsets. Fix: rebuild when the PAF is newer than the index.
+5. `main.rs:546-548`: tags other than cg, ch, gi, bi and md are copied from the first piece, so the merged record keeps the first piece's sweepga `dv:f` and `df:i` (SPI1 GRCh38 vs HG00438#1: `df:i:80` on the merged 0-23,687 record). Fix: drop or recompute them.
+6. `cigar.rs:137` and `:155` (`erode_cigar_end`), `:234` and `:252` (`erode_cigar_start`): when one of the 2 erosion limits is reached first, an I or D operation inside the eroded part is kept and ends up at the new boundary, where it describes other bases. The CIGAR stays valid but carries a spurious indel. Fix: erode every operation until both limits are reached. Not reproduced.
+7. `main.rs:142-147`: exact WFA2 in high-memory mode on gaps up to any size; yeast chrV (7,054 records, gaps up to 10 kb by our tags) used 12.5 GB at 16 threads. Fix: a gap size limit and a memory mode or heuristic for large gaps.
+8. `main.rs:647-686`: output order follows thread timing, and every error is an `expect` panic inside the parallel loop. Fix: collect results in chain order and return errors.
+9. README lines 43 and 46: erosion default 100 (code 200), `-t` for threads (`-t` is the target FASTA, threads are `--threads` only).
+
+lib_wfa2 05aff63 (`src/affine_wavefront.rs`, read only): `impl Clone` at 226-232 copies the raw aligner pointer, so dropping both copies frees it twice (`Drop` at 243-249). `align(&self)` at 357 lets a caller keep the slice from `cigar()` (374) and align again through a shared reference, which overwrites that slice's memory. Fix: remove `Clone` (or deep-copy), make `align` take `&mut self`. In impg main 32933b8, `git grep` finds no clone of an `AffineWavefronts`: impg keeps thread-local aligners and uses them through `&mut`.
+
+Local fixes of bugs 1 to 5: pafchainer branch `fix/chain-checks` (worktree `~/git/pafchainer-wt-fix`, commits 993d5dd and 0eedae5, not pushed). On the 3 tagged PAFs its records equal those of aca02fc in columns 1-12 and CIGAR (6,237, 8,298 and 14,397); on sweepga tags it exits 1 with the record named; on sweepga's grouping it exits 101 with "entries not colinear"; `65-breaks-all.sh` used it after the segmentation faults above.
+
+How impg would use it as a library: impg's graph path filters the alignments with sweepga `filter_and_write` (sweepga `align_pipeline.rs:484`, called from impg `src/commands/graph.rs:764`) and then gives the PAF to seqwish. The merge belongs after the filter and before the PAF is written, in sweepga, so that `impg align`, `impg graph` and `impg query -o gfa` all get it: `merge_colinear(records, sequences, params) -> Result<Vec<Record>>`, with the grouping of `60-paf-chain-tags.py` (about 60 lines) inside, sequences from the FASTA readers sweepga already has, no `ch:Z` tag, no file index. From pafchainer this takes `process_chain` (`main.rs:255-562`, about 300 lines) and `cigar.rs` (336 lines), with bugs 2, 5 to 8 fixed. It drops `chain_index.rs` (398 lines), the htslib reader and the SAM writer. lib_wfa2 is already an impg dependency at the same commit.
+
 ### Cost of `--deterministic` (`41-det-cost-all.sh`, `44-det-cost-summary.py`)
 
 Problem: in the fair run, `graph.det` (6.004 h wall-sum) looked cheaper than `graph.fair` (6.513 h).

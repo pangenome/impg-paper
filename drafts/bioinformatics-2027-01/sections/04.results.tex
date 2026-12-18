@@ -43,7 +43,7 @@ Alignment sets that hold only a subset of the pairs recovered \pending{Y3}{bp re
 \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{fig/fig3-graph.pdf}
 \caption{From one FASTA file to a pangenome graph.
 (a) The pipeline: \texttt{impg partition} cuts all sequences into regions of homologous sequence, not into chromosomes, so a segment translocated to another chromosome joins its homologs, \texttt{impg graph} builds one graph per region, and \texttt{impg lace} joins the graphs and their variants (\texttt{impg gfa2vcf}).
-(b) Partitions along chromosome V for each alignment set and for the syncmer graph.
+(b) Regions along chromosome V from wfmash alignments of all pairs and of two sparse pair sets, with the fraction of base pairs kept in one region as with all pairs; right, the CIH contig with a chrVIII-chrXII translocation, coloured by the chromosome of its region partners.
 (c) Haplotypes that share each node along chromosome V in the impg graph, the PGGB graph and the laced graph, and the bases private to each haplotype.
 (d) Variants of the impg graph against the PGGB graph of chromosome V.
 (e) Variants of each region, called from its graph.}

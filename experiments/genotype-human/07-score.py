@@ -16,6 +16,8 @@ strand) and flagged own_sequence; a missing call is NO_CALL with QV NA (counted 
 Rerun and full run (environment FULL=1, user 2026-12-16): samples = FULL_SAMPLES or the 38 samples x 1X, 2X, 5X, 30X
 (SAMPLE_1X, SAMPLE_2X, SAMPLE_5X, SAMPLE = 30X), methods cosigt (published table of the sample's depth), cosigt.ours (COSIGT
 4b345e6 run to the end on our inputs, 04-cosigt-inputs.sh genotype), graph (16-graph-pair.sh) and syng.default (06-syng.sh).
+FAIR=1 (with FULL=1 FULL_SAMPLES=pilot): cosigt, cosigt.ours, and the 32-fair.sh outputs cosigt.fair, graph.fair, graph.wfmash (impg with wfmash) and its .k101, .poa, .both variants
+(run on tux06-08, fair/impgwk etc. link to them) and .tux (graph.wfmash rerun on tux09, fair/impgw.tux), graph.det (impg --deterministic, fair/impgd), syng.fair.
 Usage: 07-score.py OUT.tsv THREADS REGION_LABEL...   (lambda01; empty label list = every region)"""
 import gzip, os, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
@@ -38,6 +40,8 @@ if FULL:
     METHODS = ('cosigt', 'cosigt.ours', 'graph', 'syng.default')
     if os.environ.get('COSIGT_MODE'):   # impg genotype cos --cosigt on the impg graphs (23-cosigt-mode-impg-graph.sh)
         METHODS = ('cosigt.ours', 'graph.cosigtmode')
+    if os.environ.get('FAIR'):   # 32-fair.sh: COSIGT steps, impg graph path and impg SYNG path rerun with the same threads
+        METHODS = ('cosigt', 'cosigt.ours', 'cosigt.fair', 'graph.fair', 'graph.wfmash', 'graph.wfmash.k101', 'graph.wfmash.poa', 'graph.wfmash.both', 'graph.wfmash.tux', 'graph.det', 'syng.fair')
     SYNGD = f'{F}/syng'
     def gdir(s): return f'{F}/graph'
 def depth_of(s): return s.split('_')[1] if '_' in s else '30X'
@@ -60,10 +64,10 @@ def parse_iv(s):
     if s.endswith(')'): s, st = s[:-3], s[-2]
     ctg, iv = s.rsplit(':', 1); a, b = iv.split('-')
     return ctg, int(a), int(b), st
-def graph_call(r, s, cosigt_mode=False):
+def graph_call(r, s, cosigt_mode=False, fair=False):
     cm = os.environ.get('COSIGT_MODE_DIR', f'{W}/cosigt-mode/impg-graph')   # 23-cosigt-mode-impg-graph.sh OUT
-    p = f'{cm}/{r}.{s}.cos.tsv' if cosigt_mode else f'{gdir(s)}/{r}/{s}.cos.tsv'
-    done = f'{cm}/{r}.done' if cosigt_mode else f'{gdir(s)}/{r}/' + (f'{s}.done' if FULL else 'done')
+    p = f'{W}/fair/{fair}/{r}/{s}.cos.tsv' if fair else f'{cm}/{r}.{s}.cos.tsv' if cosigt_mode else f'{gdir(s)}/{r}/{s}.cos.tsv'
+    done = f'{W}/fair/{fair}/{r}/done' if fair else f'{cm}/{r}.done' if cosigt_mode else f'{gdir(s)}/{r}/' + (f'{s}.done' if FULL else 'done')
     if not os.path.exists(done) or not os.path.exists(p): return None, 'graph path did not finish'
     rows = [x.rstrip('\n').split('\t') for x in open(p) if x.strip()]
     hdr = [x for x in rows if x[0] == '#rank']; calls = [x for x in rows if not x[0].startswith('#')]
@@ -74,8 +78,11 @@ def graph_call(r, s, cosigt_mode=False):
         ctg, ps, pe, _ = parse_iv(path)
         out.append((ctg, ps + int(a), ps + int(b), st))
     return out, 'ok'
-def graph_cosigt_call(r, s, c=None):
-    if c is not None:   # cosigt.ours: COSIGT's own output on our inputs
+def graph_cosigt_call(r, s, c=None, fair=False):
+    if fair:
+        p = f'{W}/fair/cosigt/{r}/{s}/{r}/{r}.cosigt_genotype.tsv'
+        if not os.path.exists(f'{W}/fair/cosigt/{r}/done') or not os.path.exists(p): return None, 'cosigt.fair did not finish'
+    elif c is not None:   # cosigt.ours: COSIGT's own output on our inputs
         p = f'{F}/cosigt-results/cosigt/{s}/{c}/{r}/{r}.cosigt_genotype.tsv'
         if not os.path.exists(p): return None, 'cosigt.ours did not finish'
     else:
@@ -87,7 +94,7 @@ def graph_cosigt_call(r, s, c=None):
     return [parse_iv(x['haplotype.1']), parse_iv(x['haplotype.2'])], 'ok'
 syng_cache = {}
 def syng_call(r, s, rule, c):
-    p = f'{SYNGD}/{c}/{s}.{rule}.calls.tsv'
+    p = f'{W}/fair/syng/{c}/{s}.default.calls.tsv' if rule == 'fair' else f'{SYNGD}/{c}/{s}.{rule}.calls.tsv'
     if p not in syng_cache:
         d = {}
         if os.path.exists(p):
@@ -160,7 +167,7 @@ def one_region(reg):
                 if miss: rows.append(base + ['published_name_not_in_our_fasta:' + ','.join(miss)] + preds + ['NA'] * 7); continue
                 pf = [cos_file(x) for x in preds]; how = ['cosigt_name', 'cosigt_name']
             else:
-                call, why = graph_call(r, s) if m == 'graph' else graph_call(r, s, True) if m == 'graph.cosigtmode' else graph_cosigt_call(r, s) if m == 'graph.cosigt' else graph_cosigt_call(r, s, c) if m == 'cosigt.ours' else syng_call(r, s, m.split('.')[1], c)
+                call, why = graph_call(r, s, fair='impg') if m == 'graph.fair' else graph_call(r, s, fair='impgd') if m == 'graph.det' else graph_call(r, s, fair={'graph.wfmash': 'impgw', 'graph.wfmash.k101': 'impgwk', 'graph.wfmash.poa': 'impgwp', 'graph.wfmash.both': 'impgwb', 'graph.wfmash.tux': 'impgw.tux'}[m]) if m.startswith('graph.wfmash') else graph_cosigt_call(r, s, fair=True) if m == 'cosigt.fair' else graph_call(r, s) if m == 'graph' else graph_call(r, s, True) if m == 'graph.cosigtmode' else graph_cosigt_call(r, s) if m == 'graph.cosigt' else graph_cosigt_call(r, s, c) if m == 'cosigt.ours' else syng_call(r, s, m.split('.')[1], c)
                 if call is None: rows.append(base + ['NO_CALL:' + why] + ['NA'] * 7 + ([p['QV_1_cosigt'], p['QV_2_cosigt']] if p else ['NA', 'NA'])); continue
                 preds, pf, how = [], [], []
                 for ctg, a, b, st2 in call:
@@ -183,7 +190,7 @@ def one_region(reg):
     subprocess.run(['rm', '-rf', tmp], check=True)
     log(f'{r} ({gene}): {sum(x[4] == "ok" for x in rows)} of {len(rows)} method-sample rows scored, {len(jobs)} alignments')
     return rows
-TMP = f'{F}/score/tmp' if FULL else f'{W}/score/tmp'
+TMP = f'{W}/fair/score/tmp' if os.environ.get('FAIR') else f'{F}/score/tmp' if FULL else f'{W}/score/tmp'
 os.makedirs(TMP, exist_ok=True)
 log(f'start: {len(regions)} regions, samples {SAMPLES}, {threads} threads')
 with ThreadPoolExecutor(threads) as ex: res = list(ex.map(one_region, regions))

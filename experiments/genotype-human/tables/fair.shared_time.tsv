@@ -1,0 +1,10 @@
+part	rule	jobs	wall_sum_s	cpu_sum_s	cpu_na	max_wall_s	max_rss_mb	rss_na
+alignment	merge_paf_per_region	22	2819.6	0.0	22	131.5	NA	22
+alignment	minimap2_align_batches	858	366021.2	641702.7	42	3468.2	28800.87	42
+alignment	pansnspec_target	22	750.8	456.6	0	79.9	292.63	0
+recruitment	kfilt_filter_unmapped	1956	105598.3	50814.0	1393	231.2	4868.94	1393
+recruitment	make_alignment_bed	326	9600.2	0.0	326	73.3	NA	326
+recruitment	meryl_buil_reference_db	1	199.4	1576.5	0	199.4	17721.94	0
+recruitment	meryl_build_alleles_db_meryl_difference_kfilt_index	326	32510.1	16860.5	168	893.2	9221.86	168
+recruitment	samtools_fasta_mapped	1956	52718.4	8.3	1954	74.7	111.92	1954
+recruitment	samtools_fasta_unmapped	6	584.4	1476.8	0	171.0	802.28	0

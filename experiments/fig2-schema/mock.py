@@ -51,27 +51,50 @@ occ = {YA: [328, 348, 368], YB: [292, 312, 332]}
 for y, xs in occ.items():
     r(xs[0] - 11, y - 7, xs[-1] - xs[0] + 22, 14, C[2], rx=3)
     for xq, xt in zip([366, 386, 406], xs): line(xq, YS, xt, y, SLATE, 1.1)
-for y, x1, name, hit in ((YS, 506, "S288C", [366, 386, 406]), (YA, 470, "A", occ[YA]), (YB, 440, "B", occ[YB])):
+for y, xs in occ.items():  # SYNG hits: chained anchors, then the ends aligned (project_end_align, src/syng_transitive.rs:438)
+    for xb in (xs[0] - 12.5, xs[-1] + 12.5): line(xb, y - 10, xb, y + 10, INK, 2.2)
+t(430, 296, "align the ends", S, SLATE)
+for y, x1, name, hit in ((YS, 506, "S288C", [366, 386, 406]), (YA, 470, "A", occ[YA]), (YB, 422, "B", occ[YB])):
     r(256, y - 4, x1 - 256, 8, GREY); t(248, y + 6, name, S, SLATE, "end", True)
     for cx in range(266, x1 - 4, 20) if y == YS else sorted(set(range(268, x1 - 4, 20)) | set(hit)):
         if y != YS and cx not in hit and any(abs(cx - h) < 14 for h in hit): continue
         circ(cx, y, C[0] if cx in hit else "#ffffff", C[0] if cx in hit else SLATE)
 # the lanes merge
 line(522, 84, 546, 84); line(522, 248, 546, 248); line(546, 84, 546, 248); line(546, 166, 570, 166, arrow=True)
-# 2 projection through each hit
-X2 = 650
+# 2 projection through the CIGAR (project_target_range_through_alignment, src/impg.rs:3529-3640 at 32933b8): impg walks the
+# CIGAR ops, advancing S288C and A positions (deletions move only S288C, insertions only A), and records the A positions where the
+# region starts and ends. Here 3M 1D 3M 3I 3M: the region, 6 bases of S288C, maps to 8 bases of A; adding the region's offset to the
+# alignment start without the CIGAR (as with ranges) gives 6 bases of A that miss its end (dashed).
 t(582, 22, "2  project the region", SH, INK, bold=True)
-band(X2 + 50, X2 + 94, 81, X2 + 34, X2 + 82, 162, C[2]); band(X2 + 50, X2 + 94, 81, X2 + 60, X2 + 100, 237, C[2])
-seq(X2, 70, 130, "S288C", (X2 + 50, X2 + 94)); seq(X2, 165, 130, "A", (X2 + 34, X2 + 82), 1); seq(X2, 240, 130, "B", (X2 + 60, X2 + 100), 1)
-t(X2 + 52, 290, "through each hit", S, SLATE, "middle")
-line(786, 166, 810, 166, arrow=True)
+OPS = "MMMDMMMIIIMMM"; CW, X0, YT, YQ = 13, 640, 84, 140
+REG = range(2, 8)  # region: S288C bases 2-7
+ti = qi = 0; exact, naive_end = [], None
+for k, op in enumerate(OPS):
+    x = X0 + k * CW
+    for y, has, idx in ((YT, op != "I", ti), (YQ, op != "D", qi)):
+        if has: r(x, y, CW - 1.5, 12, C[0] if y == YT and idx in REG else GREY, rx=1)
+        else: line(x + 2, y + 6, x + CW - 3.5, y + 6, SLATE, 1.6)
+    if op == "M": line(x + CW / 2 - 0.75, YT + 13, x + CW / 2 - 0.75, YQ - 1, GREY, 1)
+    if op != "D" and min(REG) <= ti <= max(REG) and not (op == "I" and ti > max(REG)): exact.append(k)
+    ti += op != "I"; qi += op != "D"
+qcol = [k for k, op in enumerate(OPS) if op != "D"]  # A base index -> column
+q0 = sum(op != "D" for op in OPS[:exact[0]])
+for k in exact: r(X0 + k * CW, YQ, CW - 1.5, 12, C[1], rx=1)
+nv = qcol[q0:q0 + len(REG)]  # range offset: as many A bases as the region has, from the same start
+o.append(f'<rect x="{X0 + nv[0] * CW - 1}" y="{YQ + 19}" width="{(nv[-1] - nv[0] + 1) * CW}" height="10" rx="2" fill="none" stroke="{SLATE}" stroke-width="1.4" stroke-dasharray="4 3"/>')
+xs, xe = X0 + exact[0] * CW - 1, X0 + (exact[-1] + 1) * CW
+line(xs, YT - 8, xs, YQ + 34, INK, 1.2, "4 4"); line(xe, YT - 8, xe, YQ + 34, INK, 1.2, "4 4")
+t(X0 - 8, YT + 11, "S288C", S, SLATE, "end", True); t(X0 - 8, YQ + 11, "A", S, SLATE, "end", True)
+t(X0 - 8, YT + 38, "CIGAR", S, SLATE, "end"); t(X0 - 8, YQ + 29, "offset", S, SLATE, "end")
+t(722, 214, "exact ends through", S, SLATE, "middle"); t(722, 234, "each hit's CIGAR", S, SLATE, "middle")
+line(812, 166, 830, 166, arrow=True)
 # 3 transitive
-X3 = 850
-t(814, 22, "3  hop by hop", SH, INK, bold=True); t(840, 44, "optional", S, SLATE)
-band(X3 + 40, X3 + 80, 81, X3 + 26, X3 + 70, 162, C[2])
-seq(X3, 70, 110, "B", (X3 + 40, X3 + 80), 1); seq(X3, 165, 110, "C", (X3 + 26, X3 + 70), 2)
-t(X3 + 52, 214, "query the new", S, SLATE, "middle"); t(X3 + 52, 234, "regions again", S, SLATE, "middle")
-line(966, 166, 988, 166, arrow=True)
+X3 = 868
+t(834, 22, "3  hop by hop", SH, INK, bold=True); t(858, 44, "optional", S, SLATE)
+band(X3 + 36, X3 + 72, 81, X3 + 24, X3 + 62, 162, C[2])
+seq(X3, 70, 100, "B", (X3 + 36, X3 + 72), 1); seq(X3, 165, 100, "C", (X3 + 24, X3 + 62), 2)
+t(X3 + 48, 214, "query the new", S, SLATE, "middle"); t(X3 + 48, 234, "regions again", S, SLATE, "middle")
+line(972, 166, 990, 166, arrow=True)
 # output: merged homologous regions, their sequences or their graph
 t(994, 22, "Output", SH, INK, bold=True)
 for k, kind in enumerate(("BED", "FASTA", "GFA")): o.append(icon(kind, 996 + k * 66, 92))

@@ -1,0 +1,5 @@
+raw.paf       5 e86c82d910b8 
+filtered.paf       5 867adac9169b 
+combined.fa       5 301df5583d9a 
+raw.paf sorted       5 59ef79f5875f 
+filtered.paf sorted       5 bee0f9ec4924 

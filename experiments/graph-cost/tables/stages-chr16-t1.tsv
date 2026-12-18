@@ -1,0 +1,9 @@
+stage	wall s	CPU s	peak RSS GB	largest process at peak
+query	0	0.0	0.00	-
+align	443.0	442.8	18.83	FastGA
+filter	15.0	14.5	0.13	FastGA
+seqwish	172.0	172.8	2.25	impg
+sort	12.0	11.3	0.57	impg
+smooth pass 1	199.0	199.3	0.41	impg
+smooth pass 2	240.0	239.9	0.58	impg
+gfaffix+unchop+sort	13.0	12.0	0.59	impg

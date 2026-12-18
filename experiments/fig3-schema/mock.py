@@ -21,9 +21,9 @@ def node(x, y, w, i): r(x, y - 7, w, 14, C[i], SLATE, 0.8)
 GRAPHS = [([(0, 0, 30, 14), (40, -16, 10, 14), (40, 16, 10, 14), (60, 0, 40, 14)], [(0, 1), (0, 2), (1, 3), (2, 3)]),
           ([(0, 0, 14, 14), (24, -16, 14, 14), (48, 0, 12, 14), (68, -16, 8, 14), (68, 16, 8, 14), (86, 0, 14, 14)],
            [(0, 1), (1, 2), (0, 2), (2, 3), (2, 4), (3, 5), (4, 5)]),
-          ([(0, 0, 12, 14), (20, -16, 24, 14), (20, 16, 14, 14), (40, 9, 8, 8), (40, 23, 8, 8), (54, 16, 14, 14), (78, 0, 22, 14)],
-           [(0, 1), (1, 6), (0, 2), (2, 3), (2, 4), (3, 5), (4, 5), (5, 6)])]
-ALT = [{2}, {4}, {4}]  # alt SNP node of each region graph, drawn as in the rows
+          ([(0, 0, 12, 14), (20, 16, 14, 14), (40, 9, 8, 8), (40, 23, 8, 8), (54, 16, 14, 14), (78, 0, 22, 14)],
+           [(0, 5), (0, 1), (1, 2), (1, 3), (2, 4), (3, 4), (4, 5)])]
+ALT = [{2}, {4}, {3}]  # alt SNP node of each region graph, drawn as in the rows
 NVAR = [1, 2, 2]  # VCF records per region graph: the SNP; the deletion and the SNP; the structural variant and the SNP nested in it
 def graph(x, y, i, sc=1.0):  # region graph i at x (left), y (centre), scaled by sc
     nodes, edges = GRAPHS[i]

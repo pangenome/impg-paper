@@ -8,8 +8,9 @@
 set -euxo pipefail
 cd "$(dirname "$0")"
 new=$1; old_dir=$2; t=$3
-caller=/home/guarracino/git/phrs/scripts/phr-detection/find-multichr-regions-incremental.py
+caller=${CALLER:-/home/guarracino/git/phrs/scripts/phr-detection/find-multichr-regions-incremental.py}  # CALLER overrides it on another host
 echo "run_validation start $(date '+%F %T %Z'): new impg $new ($($new --version)), old impg dir $old_dir, threads $t"
+echo "caller $caller md5 $(md5sum < "$caller" | cut -c1-32)"
 mkdir -p data out out/ground
 
 # 1. synthetic flanks and all-vs-all alignments

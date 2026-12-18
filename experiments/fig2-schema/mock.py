@@ -61,32 +61,38 @@ for y, x1, name, hit in ((YS, 506, "S288C", [366, 386, 406]), (YA, 470, "A", occ
         circ(cx, y, C[0] if cx in hit else "#ffffff", C[0] if cx in hit else SLATE)
 # the lanes merge
 line(522, 84, 546, 84); line(522, 248, 546, 248); line(546, 84, 546, 248); line(546, 166, 570, 166, arrow=True)
-# 2 projection through the CIGAR (project_target_range_through_alignment, src/impg.rs:3529-3640 at 32933b8): impg walks the
-# CIGAR ops, advancing S288C and A positions (deletions move only S288C, insertions only A), and records the A positions where the
-# region starts and ends. Here 3M 1D 3M 3I 3M: the region, 6 bases of S288C, maps to 8 bases of A; adding the region's offset to the
-# alignment start without the CIGAR (as with ranges) gives 6 bases of A that miss its end (dashed).
+# 2 projection (project_target_range_through_alignment, src/impg.rs:3529-3640 at 32933b8): the alignment is a long homologous
+# block (band); impg walks its CIGAR ops, advancing S288C and A positions (deletions move only S288C, insertions only A), and keeps
+# the A positions where the requested region starts and ends. The zoom shows the region's columns: 3M 1D 3M 3I 3M around a region of
+# 6 S288C bases, which the CIGAR maps to 8 A bases.
 t(582, 22, "2  project the region", SH, INK, bold=True)
-OPS = "MMMDMMMIIIMMM"; CW, X0, YT, YQ = 13, 640, 84, 140
-REG = range(2, 8)  # region: S288C bases 2-7
-ti = qi = 0; exact, naive_end = [], None
+YS2, YA2 = 52, 104
+o.append(f'<path d="M604,{YS2 + 8} L800,{YS2 + 8} L796,{YA2} L600,{YA2} z" fill="{INK}" fill-opacity="0.08"/>')  # the whole alignment
+OPS = "MMMDMMMIIIMMM"; CW, X0, YT, YQ = 12, 632, 142, 176
+REG = range(2, 8)  # region: S288C bases 2-7 of the zoom
+RS, RE, QS, QE = 676, 710, 672, 718  # region on S288C and its projection on A, on the bars
+o.append(f'<path d="M{RS},{YS2 + 8} L{RE},{YS2 + 8} L{QE},{YA2} L{QS},{YA2} z" fill="{C[2]}" fill-opacity="0.9"/>')
+r(604, YS2, 196, 8, GREY); r(600, YA2, 196, 8, GREY)
+r(RS, YS2 - 3, RE - RS, 14, C[0], SLATE, 0.8); r(QS, YA2 - 3, QE - QS, 14, C[1], SLATE, 0.8)
+t(596, YS2 + 9, "S288C", S, SLATE, "end", True); t(592, YA2 + 9, "A", S, SLATE, "end", True)
+t(764, YS2 + 36, "alignment", S, SLATE, "middle")
+ti = 0; exact = []
 for k, op in enumerate(OPS):
     x = X0 + k * CW
-    for y, has, idx in ((YT, op != "I", ti), (YQ, op != "D", qi)):
-        if has: r(x, y, CW - 1.5, 12, C[0] if y == YT and idx in REG else GREY, rx=1)
+    if op != "D" and min(REG) <= ti <= max(REG) and not (op == "I" and ti > max(REG)): exact.append(k)
+    ti += op != "I"
+ti = 0
+for k, op in enumerate(OPS):
+    x = X0 + k * CW
+    for y, has, fill in ((YT, op != "I", C[0] if ti in REG else GREY), (YQ, op != "D", C[1] if k in exact else GREY)):
+        if has: r(x, y, CW - 1.5, 12, fill, rx=1)
         else: line(x + 2, y + 6, x + CW - 3.5, y + 6, SLATE, 1.6)
     if op == "M": line(x + CW / 2 - 0.75, YT + 13, x + CW / 2 - 0.75, YQ - 1, GREY, 1)
-    if op != "D" and min(REG) <= ti <= max(REG) and not (op == "I" and ti > max(REG)): exact.append(k)
-    ti += op != "I"; qi += op != "D"
-qcol = [k for k, op in enumerate(OPS) if op != "D"]  # A base index -> column
-q0 = sum(op != "D" for op in OPS[:exact[0]])
-for k in exact: r(X0 + k * CW, YQ, CW - 1.5, 12, C[1], rx=1)
-nv = qcol[q0:q0 + len(REG)]  # range offset: as many A bases as the region has, from the same start
-o.append(f'<rect x="{X0 + nv[0] * CW - 1}" y="{YQ + 19}" width="{(nv[-1] - nv[0] + 1) * CW}" height="10" rx="2" fill="none" stroke="{SLATE}" stroke-width="1.4" stroke-dasharray="4 3"/>')
-xs, xe = X0 + exact[0] * CW - 1, X0 + (exact[-1] + 1) * CW
-line(xs, YT - 8, xs, YQ + 34, INK, 1.2, "4 4"); line(xe, YT - 8, xe, YQ + 34, INK, 1.2, "4 4")
-t(X0 - 8, YT + 11, "S288C", S, SLATE, "end", True); t(X0 - 8, YQ + 11, "A", S, SLATE, "end", True)
-t(X0 - 8, YT + 38, "CIGAR", S, SLATE, "end"); t(X0 - 8, YQ + 29, "offset", S, SLATE, "end")
-t(722, 214, "exact ends through", S, SLATE, "middle"); t(722, 234, "each hit's CIGAR", S, SLATE, "middle")
+    ti += op != "I"
+o.append(f'<rect x="{X0 - 6}" y="{YT - 8}" width="{len(OPS) * CW + 10}" height="{YQ - YT + 28}" rx="4" fill="none" stroke="{SLATE}" stroke-width="1.2"/>')
+for xa, xb in ((QS, X0 - 6), (QE, X0 + len(OPS) * CW + 4)): line(xa, YA2 + 11, xb, YT - 8, SLATE, 1, "3 3")  # zoom
+t(X0 - 12, YT + 11, "6 bp", S, SLATE, "end"); t(X0 - 12, YQ + 11, "8 bp", S, SLATE, "end")
+t(710, 232, "the CIGAR refines the ends", S, SLATE, "middle")
 line(812, 166, 830, 166, arrow=True)
 # 3 transitive
 X3 = 868

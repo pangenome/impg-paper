@@ -11,7 +11,7 @@ Pairwise alignments come as PAF, 1ALN or TPA~\citep{Durbin2024onecode,Guarracino
 \texttt{impg align} computes them from the sequences with FastGA or wfmash~\citep{Myers2025fastga,Guarracino2024wfmash}.
 FastGA aligns every pair of sequences in one run, so \texttt{impg align} accepts sparsification only with wfmash.
 % src: pangenome/impg PR #347, merge bf41121 (2026-12-04)
-With wfmash, \texttt{-{}-sparsify} selects haplotype pairs by Mash distance, and \texttt{giant:0.99} keeps the 2 nearest and the farthest haplotype of each haplotype plus 1\% random pairs, rather than an Erd\H{o}s--R\'enyi graph (Supplementary Note S5)~\citep{Ondov2016mash,Erdos1959random}.
+With wfmash, \texttt{-{}-sparsify} selects haplotype pairs by Mash distance, and \texttt{giant:0.99}, which we call ``sparse, 2 nearest'', keeps the 2 nearest and the farthest haplotype of each haplotype plus 1\% random pairs, rather than an Erd\H{o}s--R\'enyi graph (Supplementary Note S5)~\citep{Ondov2016mash,Erdos1959random}.
 % src: impg README, sparsification table: giant:<prob> turns prob into a k of a k-nearest rule, tree:k:1:0.01, k = 2 at prob 0.99
 % Syncmer graph.
 A syncmer graph comes from \texttt{impg syng}, which stores closed syncmers in a dictionary and each sequence as a path in a GBWT~\citep{Durbin2026syng,Siren2020gbwt}.

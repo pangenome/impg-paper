@@ -379,3 +379,7 @@ impg #447 adds `impg query --exclude-bed FILE --pair-merge BP --span-flanks N` (
 Mapped reads equal COSIGT's `samtools_fasta_mapped` output in content and order in 1,630 of 1,630 sample-regions (22,856,101 reads), unmapped reads equal COSIGT's `kfilt_filter_unmapped` output as sets in 1,630 of 1,630 (20,848 reads, kfilt writes them in thread order).
 Time: impg 845 s wall-sum for 5 samples (6 threads each, max RSS 2.4 GB), COSIGT 169,220 s wall-sum (samtools 48,940 s, meryl 32,709 s, kfilt 87,571 s, max RSS 17.7 GB).
 On the 1000 Genomes CRAM with GENCODE GRCh38, impg stops on a slice whose reference MD5 differs (chr16:88365633-88399301), and so does samtools 1.23.1 (`samtools view -T GENCODE HG00438.final.cram chr16:88382960-88440797`: "MD5 checksum reference mismatch", exit 1). An MD5 bypass added in 53d836bd was removed in 0c458c4. COSIGT itself reads the realigned BAMs, not the CRAMs.
+
+### panplexity as a library (panplexity #5, impg #451)
+
+panplexity CLI before/after the library split: mask, BED and weights byte-identical on 357 GFAs (326 COSIGT CMRG graphs + 31 fair-run graphs, linguistic and entropy). `impg genotype cos` with the library on COSIGT's graphs and gafpack coverage: calls and mask identical in 1,630 of 1,630 sample-regions, wall-sum 277.5 s before and 771.1 s after, mean peak RSS 30 MB before and 154 MB after (-t 1, tux09, scripts in tux09:/scratch/guarracino/tmp/impg-paper/panplexity-lib/).

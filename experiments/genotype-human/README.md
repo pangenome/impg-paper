@@ -370,3 +370,5 @@ Graph building, 326 regions, lambda01, impg `query -o gfa -t 1` (32 regions in p
 COSIGT (impg.smk): `impg query -b`, `bedtools intersect -v -wa` with the Flagger blacklist on the query side (any overlap), `bedtools sort`, `bedpe_merge_filter.sh` (same query and target, next start at most 200,000 after the current end, then keep blocks whose target covers START..START+1000 and END-1000..END).
 `28-region-filter-check.py` applies these rules to current `impg query -o bedpe --no-merge` and gets COSIGT's rows at every stage in 326 of 326 regions: 26,336 projected, 26,277 after the blacklist, 25,043 kept.
 impg's own `-d 200000` merge gives different rows in 16 of 326 regions (25,468 rows against 25,286 of COSIGT's merge on the same input), so `impg query -d` cannot replace COSIGT's merge as it is.
+impg #447 adds `impg query --exclude-bed FILE --pair-merge BP --span-flanks N` (with `--no-merge`), in COSIGT's order.
+`30-region-filter-impg.py`: `impg query -o bedpe --no-merge --exclude-bed flagger_blacklist.bed --pair-merge 200000 --span-flanks 1000` gives COSIGT's filtered rows in 326 of 326 regions, 25,043 of 25,043 rows.

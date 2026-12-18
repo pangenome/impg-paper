@@ -91,6 +91,6 @@ With wfmash alignments, the impg calls took 8.9 h of summed wall time against 17
 Pseudo-homolog regions (PHRs) are regions shared between different chromosomes~\citep{Guarracino2023acrocentric}.
 \texttt{impg untangle} scores, for each segment of a sequence, the best homologous regions on a set of reference sequences, as odgi untangle does on a graph~\citep{Guarracino2022odgi}.
 Two short scripts call PHRs from its output, one with the entropy rule of \citet{Guarracino2023acrocentric} and one with the chromosome-count rule of \authornote{2026 PHR paper, to cite}.
-On 48 synthetic subtelomeric flanks with planted exchanges, the second script gave the same calls as the original caller, 36 flanks with a PHR \pending{PHR}{rerun on impg main}.
-% src: experiments/phr-untangle/run_validation.sh, run 2026-12-03 18:34 MST with impg feat/untangle b428278, which is not an ancestor of impg main (untangle.rs differs, 76+/434-), rerun on main not done
+On 48 synthetic subtelomeric flanks with planted exchanges, the second script gave the same calls as the original caller, 36 flanks with a PHR.
+% src: experiments/phr-untangle/run_validation.sh, run 2026-12-03 18:34 MST with impg feat/untangle b428278, rerun 2026-12-18 with impg main f9bab7f (0647d36): calls, per-window counts and entropy identical
 In yeast, we found \pending{Y8}{PHRs per chromosome end, lengths} (Fig.~\ref{fig:yeast}b,c).

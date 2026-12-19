@@ -24,6 +24,7 @@ want() { [[ " $STEPS " == *" $1 "* ]]; }
 log() { echo "[$(date '+%F %T %Z')] $*" >&2; }
 tm() { local n=$1 t0; shift; t0=$(date +%s); "$@"; log "$n: $(($(date +%s) - t0)) s"; echo -e "$n\t$(($(date +%s) - t0))" >> "$W/times.tsv"; }
 mkdir -p "$W/in" "$W/out" "$W/tmp"; cd "$W"; : >> times.tsv
+export TMPDIR=$W/tmp   # bcftools sort of strict-compare.sh: /tmp of octopus07 (16 GB root disk) filled up with 32933b8
 log "start run.sh: host $(hostname), $(impg --version), $(cat "$IMPGDIR/BUILD.txt"), scripts $S ($(cat "$S/COMMIT")), threads $T, output $W"
 
 # inputs of the a39d01a figure run, checked by md5

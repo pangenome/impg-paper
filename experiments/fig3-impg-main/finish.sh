@@ -14,7 +14,8 @@ rc=$(ssh octopus07 cat $W/run2.done)
 STRICT=$(ssh octopus07 "cat $W/run3.done 2>/dev/null || cat $W/run.done 2>/dev/null || echo running")   # run3: resume-strict.sh
 mkdir -p "$H/results" "$H/fig"
 rsync -a "octopus07:$W/out/" "$H/results/"
-rsync -a "octopus07:$W/run.log" "octopus07:$W/run2.log" "octopus07:$W/run3.log" "$H/results/"
+rsync -a "octopus07:$W/run*.log" "$H/results/"   # run3.log only when resume-strict.sh ran
+rsync -a "octopus07:$W/part/out/" "octopus07:$W/part.log" "$H/results/partition/"   # Fig. 3b, partition.sh
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 cp -r "$E/hapseeds/figures-run/data/yeast12nd" "$T/"; Y=$T/yeast12nd
 for g in impg laced; do for t in windows haplotypes; do cp "$H/results/$g.$t.tsv" "$Y/graph/var/"; done; done

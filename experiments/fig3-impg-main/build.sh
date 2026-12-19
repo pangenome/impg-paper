@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Build impg COMMIT on octopus01 (env of /tmp/impg-paper/detdefault/01-build-test.sh) and copy impg and its helper
-# binaries to /moosefs/guarracino/tools/impg-main-SHA7, so the Debian 10 octopus nodes can run them. Usage: build.sh COMMIT
+# binaries to /moosefs/guarracino/tools/impg-main-SHA7, so the Debian 10 octopus nodes can run them. Usage: [W=BUILDDIR] build.sh COMMIT
+# (W defaults to /tmp/impg-paper/fig3-SHA7; 69a9964 used /moosefs, octopus01 / had 1.8 GB free)
 set -euxo pipefail
 COMMIT=$1; S7=${COMMIT:0:7}
-W=/tmp/impg-paper/fig3-$S7; SRC=$W/impg-src; DEPS=/tmp/impg-paper/seedfilter/deps/prefix; OUT=/moosefs/guarracino/tools/impg-main-$S7
+W=${W:-/tmp/impg-paper/fig3-$S7}; SRC=$W/impg-src; DEPS=/tmp/impg-paper/seedfilter/deps/prefix; OUT=/moosefs/guarracino/tools/impg-main-$S7
 log() { echo "[$(date '+%F %T %Z')] $*"; }
 export PATH=$HOME/.local/bin:$DEPS/bin:$HOME/.cargo/bin:$PATH
 export LIBCLANG_PATH=/usr/lib/llvm-7/lib BINDGEN_EXTRA_CLANG_ARGS="-I/usr/lib/llvm-7/lib/clang/7.0.1/include"

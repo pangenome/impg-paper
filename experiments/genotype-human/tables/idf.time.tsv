@@ -1,0 +1,15 @@
+tool	step	steps	wall_sum_h	cpu_h	max_rss_mb
+impgd	bwa	4890	4.2814	7.0514	2261.5
+impgd	bwa_index	326	0.1354	0.0435	947.8
+impgd	cos.idf	4890	0.1287	0.2922	256.3
+impgd	cos.idf.nomask	4890	0.1009	0.0921	223.7
+impgd	cos.none	4890	0.1284	0.2926	256.0
+impgd	cos.sqrt-idf	4890	0.1285	0.2919	254.0
+impgd	project	4890	0.9207	0.9113	149.1
+impgw	bwa	4890	4.1583	6.9161	2263.5
+impgw	bwa_index	326	0.1362	0.0442	946.9
+impgw	cos.idf	4890	0.1204	0.2816	264.4
+impgw	cos.idf.nomask	4890	0.0917	0.0824	230.5
+impgw	cos.none	4890	0.1201	0.2814	264.1
+impgw	cos.sqrt-idf	4890	0.1202	0.2817	263.3
+impgw	project	4890	0.8428	0.8329	195.0

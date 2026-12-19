@@ -482,3 +482,38 @@ Gain of `--min-map-length 1k --min-match-len 101` over the FastGA default: holdo
 So the gain holds on samples never looked at. The filter closes 36 of the 58 QVs between the FastGA default and `cosigt.fair` (6,078). wfmash (6,062) stays 6 QVs ahead of the best FastGA variant, and GRCh38 calls drop from 92 to 65 (wfmash 61, COSIGT 44).
 With `--deterministic` the pilot gain is 16, not 22 (3,084 to 3,100 against 3,083 to 3,105 with the non-deterministic graphs of fa5e9760). `cosigt.fair` on the pilot gives 3,106 here and 3,112 on lambda01, which is COSIGT's own run-to-run change (PGGB at -t 8).
 Tables: `tables/holdout.score.tsv` (every call, 07-score.py), `tables/holdout.accuracy.tsv`, `tables/holdout.by_sample.tsv`, `tables/holdout.time.tsv`, `tables/holdout.reads_recruit.tsv`. Scripts: `53-holdout-reads.sh`, `58-holdout-aws-cram.sh` (reads, lambda01), `55-holdout-setup.sh` (inputs), `54-holdout-run.sh` (runs), `56-holdout-score.sh` (collect and score on tux06), `57-holdout-tables.py`. Outputs: `lambda01:/moosefs/guarracino/impg-paper/genotype-human-holdout/` (calls, logs, steps), graphs on `tuxNN:/scratch/guarracino/tmp/impg-paper/holdout/run/`.
+
+## SIFT's IDF node weight in `impg genotype cos` (user 2026-12-19)
+
+Problem: the cosine of `impg genotype cos` weights every graph node the same, so a node that all 78 candidate paths carry counts as much as a node that only 2 carry, although only the second tells haplotypes apart.
+Example: in SPI1 (chr11_47354860_47378547) the FastGA graph path calls GRCh38 as one haplotype in all 5 pilot samples (for example HG00438: GRCh38 QV 10.90, HG02080#1 QV 39.32, 5 of 10 QVs > 33 over the 5 samples). With `sqrt-idf` (below) it calls 2 HPRC haplotypes (HG00438: QVs 47.10 and 39.32, 10 of 10).
+Idea: SIFT (Ferro et al., bioRxiv 10.64898/2026.11.09.765394, EddieFerro/SIFT `scripts/select_panels.py`, `score_region`) ranks haplotypes by the query bases they cover, each base weighted w = ln(H / |T_m|), H haplotypes, T_m the haplotypes that share the match (w = 0 when all share it).
+impg (branch proto/genotype-idf = main 831df81 + commit ae9f8d6 in `/home/guarracino/git/impg-wt-idf`, not pushed): `impg genotype cos --node-weight none|idf|sqrt-idf`, default none. After the node mask, we count for each node the candidate paths that carry it (n) and set w = ln(H / n), H = candidate paths. `idf` multiplies the sample value and every candidate value of the node by w, so the dot product weights the node w². `sqrt-idf` multiplies them by √w, so the dot product weights the node w, as SIFT's per-base score.
+Runs (`75-idf-run.sh`): the holdout graphs (impg 32933b8, `--deterministic`, 326 regions), FastGA default on tux07 and wfmash copied from tux05 to tux09 (tux05 ran another job), the 5 pilot and 10 holdout samples. The holdout had deleted its packs, so we reran bwa-mem2, gfainject and `impg project` with the holdout commands, and then `impg genotype cos` once per variant on the same pack: none, idf, sqrt-idf, and idf with `--node-mask none`. Layout as the holdout: 2 runners per node, 4 jobs x 8 threads. Baseline check: the none calls equal the holdout calls row for row in 4,890 of 4,890 sample-regions for FastGA and 4,890 of 4,890 for wfmash.
+Scoring (`76-idf-score.sh`, `07-score.py` on tux06): first the pilot only. We chose `sqrt-idf` on the pilot (22:14 CET), then scored the holdout once. Tables (`77-idf-tables.py`): `tables/idf.accuracy.tsv`, `tables/idf.regions.tsv` (regions where the QV > 33 count differs from the same aligner's baseline), `tables/idf.time.tsv`, scores `tables/idf.pilot.score.tsv` and `tables/idf.holdout.score.tsv` (IDF methods only; baselines from `tables/holdout.score.tsv`), steps `tables/idf.steps.tsv`.
+
+Attempts (tuned on the pilot only, QV > 33 of 3,246; holdout of 6,484 scored after the choice):
+
+| attempt | FastGA pilot | wfmash pilot | kept | FastGA holdout | wfmash holdout |
+|---|---|---|---|---|---|
+| none (baseline) | 3,084 | 3,106 | | 6,020 | 6,062 |
+| idf | 3,105 | 3,108 | no (wfmash +2) | 6,082 | 6,111 |
+| sqrt-idf | 3,110 | 3,118 | yes | 6,085 | 6,113 |
+| idf, `--node-mask none` | 2,985 | 2,988 | no | 5,992 | 6,005 |
+
+| method | pilot QV > 33 of 3,246 | holdout QV > 33 of 6,484 | holdout even / odd | holdout same pair as cosigt.fair of 3,242 | holdout GRCh38 calls | holdout sample-regions more / fewer QVs > 33 than baseline |
+|---|---|---|---|---|---|---|
+| COSIGT published calls | 3,113 | 6,076 | 3,040 / 3,036 | 3,190 | 42 | |
+| cosigt.fair | 3,106 | 6,078 | 3,040 / 3,038 | 3,242 | 44 | |
+| impg FastGA | 3,084 | 6,020 | 3,005 / 3,015 | 3,059 | 92 | |
+| impg FastGA + sqrt-idf | 3,110 | 6,085 | 3,047 / 3,038 | 2,995 | 23 | 80 / 18 |
+| impg wfmash | 3,106 | 6,062 | 3,023 / 3,039 | 3,146 | 61 | |
+| impg wfmash + sqrt-idf | 3,118 | 6,113 | 3,059 / 3,054 | 3,023 | 21 | 65 / 17 |
+
+On the holdout, `sqrt-idf` adds 65 QVs > 33 with FastGA (6,020 to 6,085, two-sided sign test over sample-regions p = 1.7e-10) and 51 with wfmash (6,062 to 6,113, p = 9.0e-8). Both halves gain, and every one of the 10 holdout samples gains with both aligners. FastGA + sqrt-idf (6,085) and wfmash + sqrt-idf (6,113) pass cosigt.fair (6,078) on the holdout; per sample, wfmash + sqrt-idf has more QVs > 33 than cosigt.fair in 9 of 10 samples and FastGA + sqrt-idf in 5 (fewer in 3). Calls with a GRCh38 haplotype drop from 92 to 23 (FastGA) and 61 to 21 (wfmash), against 44 for cosigt.fair.
+Per region (holdout): FastGA + sqrt-idf has more QVs > 33 than the baseline in 23 regions and fewer in 15, wfmash + sqrt-idf 24 and 14. Pilot: 16 and 14, 17 and 15.
+Without the COSIGT mask, idf loses 28 (FastGA) and 57 (wfmash) holdout QVs: the IDF weight does not replace the mask.
+Time (`tables/idf.time.tsv`, 4,890 calls per aligner, same node and threads for every variant): `cos` none 0.1284 h wall-sum and 0.2926 CPU h, sqrt-idf 0.1285 h and 0.2919 CPU h (FastGA, tux07); wfmash (tux09) 0.1201 and 0.1202 h. Peak RSS 256.0 and 254.0 MB (FastGA). The shared steps per aligner: bwa-mem2 + gfainject 4.28 h, `impg project` 0.92 h wall-sum.
+Same pair as cosigt.fair drops (FastGA 3,059 to 2,995, wfmash 3,146 to 3,023) while QVs > 33 rise. We did not look at why.
+Not done: the SYNG path (`impg map` packs, integer syncmer counts in `rank_cosigt`) has no `--node-weight`.
+Outputs: `lambda01:/moosefs/guarracino/impg-paper/genotype-human-idf/` (binary, calls, logs, steps, scores), packs on `tux07:/scratch/guarracino/tmp/impg-paper/holdout/idf/impgd/` and `tux09:/scratch/guarracino/tmp/impg-paper/holdout/idf/impgw/`. Regions list for the halves: `tux06:/scratch/guarracino/tmp/impg-paper/score-tux/W/cosigt-mode/regions.txt`.

@@ -37,9 +37,13 @@ done
 # nopaf is byte-identical to the Fig. 3d graph (md5 443bf87f1866): its strict comparison is fig3d-strict's; the other two run in parallel
 [ "$(md5sum < nopaf/impg.gfa | cut -c1-12)" = 443bf87f1866 ]
 rsync -a octopus02:/scratch/guarracino/tmp/impg-paper/fig3d-4c9ab4f/strict/strict.tsv nopaf/strict.fig3d.tsv
-for k in default chained; do
-  (cd $k; REFP=$(awk -F'\t' '$1 == "P" && index($2, "S288C#0#chrV") == 1 {print $2; exit}' impg.gfa); rm -rf strict
-   bash $S/indel-concordance/strict-compare.sh impg.vcf impg.gfa ../in/$P.S288C.vcf ../in/$P.gfa ../in/chrV.fa.gz "$REFP" strict > strict.log 2>&1) &
-done
-wait %1; wait %2
+# default is byte-identical too (impg align + graph -a reproduces impg graph); chained runs on octopus02: the strict VCFs need over 20 GB (Fig. 3d: 10.5 GB
+# impg.strict.vcf) and octopus01 /tmp filled up (63 GB disk) in the first try, which we stopped
+[ "$(md5sum < default/impg.gfa | cut -c1-12)" = 443bf87f1866 ]
+O=octopus02:/scratch/guarracino/tmp/impg-paper/pafchainer-yeast
+ssh octopus02 mkdir -p /scratch/guarracino/tmp/impg-paper/pafchainer-yeast/chained
+rsync -a in $S $O/; rsync -a chained/impg.vcf chained/impg.gfa $O/chained/
+REFP=$(awk -F'\t' '$1 == "P" && index($2, "S288C#0#chrV") == 1 {print $2; exit}' chained/impg.gfa)
+ssh octopus02 "cd /scratch/guarracino/tmp/impg-paper/pafchainer-yeast/chained && VCFWAVE_OPTS='-p 0,19,39,3,39,3' bash ../scripts/indel-concordance/strict-compare.sh impg.vcf impg.gfa ../in/$P.S288C.vcf ../in/$P.gfa ../in/chrV.fa.gz '$REFP' strict > strict.log 2>&1"
+rsync -a $O/chained/strict/strict.tsv chained/strict.tsv
 log "end"; echo 0 > run.done

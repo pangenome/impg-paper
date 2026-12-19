@@ -364,3 +364,17 @@ We kept the records that only sweepga's inversion rescue keeps (plane sweep drop
 | 6,000 (no rescue) | 6,559 | 1,768 | 7 | 7,511 (131,384) |
 
 A length cut removes the 170 kb site but leaves a 59 kb one and 1,855 to 2,128 bridge nodes. In the seqwish-engine trace, the 8 rescued records behind window bridges are 147 to 384 bp, but 120 of the 147 rescued records behind any bridge are 1 to 6 kb (the longest 5,919 bp, the length of a full Ty element).
+
+## Inversion rescue limited by distance from the local diagonal (28-rescue-local.sh, 2026-12-19)
+
+Same as above, but we kept a rescued record only if its centre lies within D bp of the local pair diagonal (pafclass.py `dev`, measured from the nearest chain piece, while sweepga measures from the scaffold start, 50 kb). Of the 495 rescued records, 10 lie within 1 kb, 20 within 2 kb, 34 within 5 kb, 185 within 10 kb, 393 within 20 kb.
+
+| D | records | bridge nodes chrV | bridge nodes touching 80,768-251,170 | largest LV=0 REF (POS) |
+|---|---|---|---|---|
+| 1,000 | 6,569 | 1,998 | 2 | 7,511 (131,384) |
+| 2,000 | 6,579 | 1,982 | 2 | 7,511 (131,384) |
+| 5,000 | 6,593 | 1,752 | 1 | 582,980 (19) |
+| 10,000 | 6,744 | 2,104 | 28 | 12,498 (266,056) |
+| 20,000 | 6,952 | 2,139 | 95 | 20,622 (118,273) |
+
+A local distance of 1-2 kb removes the 170 kb site and the window bridges, but the chromosome keeps about 2,000 bridge nodes and one setting (5 kb) gives a chromosome-wide site, so the result is not stable in D.

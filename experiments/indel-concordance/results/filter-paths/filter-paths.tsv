@@ -4,6 +4,10 @@ ab_chain_invnear	--paf-file=/tmp/impg-paper/filter-paths/ablate/chain_invnear.pa
 ab_longest	--paf-file=/tmp/impg-paper/filter-paths/ablate/longest.paf --no-filter	286	286	121279	3003483	21	0	119	51	127330	28963	4083	159617	351961	433	24327	1918	6830
 ab_noinvoff	--paf-file=/tmp/impg-paper/filter-paths/ablate/noinvoff.paf --no-filter	6104	6104	240084	1351357	21	0	1029	0	51232	59709	26278	88675	386619	9991	49922	4131	18188
 ab_norescue	--paf-file=/tmp/impg-paper/filter-paths/ablate/norescue.paf --no-filter	6559	6559	240695	1352477	21	0	1768	7	582951	59136	33356	7511	131384	9847	49598	4072	17719
+ab_rescue_min1000	--paf-file=/tmp/impg-paper/filter-paths/ablate/rescue_min1000.paf --no-filter	6912	6912	243734	1329285	21	0	1855	108	582133	60128	31288	59030	118298	7602	50316	4237	18195
+ab_rescue_min2000	--paf-file=/tmp/impg-paper/filter-paths/ablate/rescue_min2000.paf --no-filter	6591	6591	241553	1335318	21	0	2053	80	582590	59755	31424	59016	118312	7466	50187	4041	17785
+ab_rescue_min500	--paf-file=/tmp/impg-paper/filter-paths/ablate/rescue_min500.paf --no-filter	6948	6948	240302	1337468	21	0	2128	36	583027	58983	30510	59016	118312	7122	49505	3998	17666
+ab_rescue_min6000	--paf-file=/tmp/impg-paper/filter-paths/ablate/rescue_min6000.paf --no-filter	6559	6559	240695	1352477	21	0	1768	7	582951	59136	33356	7511	131384	9847	49598	4072	17719
 fg_default		9263	7054	242406	1329231	21	0	2124	105	582604	59758	23954	170402	80768	1	50061	4160	17946
 fg_given_final	--paf-file=/tmp/impg-paper/filter-paths/fg_default/debug/filtered.paf --no-filter	7054	7054	242406	1329231	21	0	2124	105	582604	59758	23954	170402	80768	1	50061	4160	17946
 fg_many	--num-mappings=many:many	9263	7599	250692	1243524	21	0	3644	649	583010	61357	38384	11666	266873	11919	51243	4246	19158

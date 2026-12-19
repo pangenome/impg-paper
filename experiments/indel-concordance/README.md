@@ -350,3 +350,17 @@ Tests (results/filter-paths/filter-paths.tsv; all 21 paths spell their input in 
 PGGB -p 75 on the same chrV has 409 bridges (max span 63,152) and a largest LV=0 REF of 70,247 at 386,134 (results/site170k); the chain-only FastGA graph has its largest site at the same place (69,908 at 386,530).
 Removing the 495 records added by step 4b removes the 170 kb site (largest 7,511 bp, window bridges 105 to 7); removing all inverted off-chain records also removes the chromosome-wide bridges (max span 582,604 to 51,232). The largest LV=0 site does not follow the bridge count (FastGA --scaffold-jump 10k: 45 window bridges but one 559,472-bp site), so bridges and site size have to be read together.
 impg gfa2vcf rejects the `--scaffold-filter 1:1` graph and both seqwish-engine graphs: path ABA#0#chrV steps twice on node 175374 (4 bp; 46928 in fg_seqwish) and the GFA has no self-loop link for it (NA rows).
+
+## Inversion rescue with a minimum length (27-rescue-minlen.sh, 2026-12-19)
+
+We kept the records that only sweepga's inversion rescue keeps (plane sweep dropped them, 495 records, 1,392 bp median, 5,970 bp max) only if at least MIN bp long, with the rescue distance unchanged, and built the yeast12nd chrV graph with impg 32933b8 (`--paf-file SUBSET --no-filter`, octopus01, 32 threads). All 21 paths spell their input.
+
+| MIN | records | bridge nodes chrV | bridge nodes touching 80,768-251,170 | largest LV=0 REF (POS) |
+|---|---|---|---|---|
+| 0 (default) | 7,054 | 2,124 | 105 | 170,402 (80,768) |
+| 500 | 6,948 | 2,128 | 36 | 59,016 (118,312) |
+| 1,000 | 6,912 | 1,855 | 108 | 59,030 (118,298) |
+| 2,000 | 6,591 | 2,053 | 80 | 59,016 (118,312) |
+| 6,000 (no rescue) | 6,559 | 1,768 | 7 | 7,511 (131,384) |
+
+A length cut removes the 170 kb site but leaves a 59 kb one and 1,855 to 2,128 bridge nodes. In the seqwish-engine trace, the 8 rescued records behind window bridges are 147 to 384 bp, but 120 of the 147 rescued records behind any bridge are 1 to 6 kb (the longest 5,919 bp, the length of a full Ty element).

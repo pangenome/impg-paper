@@ -1,0 +1,105 @@
+From b1d7c5ee82a87646079d61168133db61fad2d30b Mon Sep 17 00:00:00 2001
+From: AndreaGuarracino <andreaguarracino@outlook.com>
+Date: Sat, 19 Dec 2026 15:52:33 +0100
+Subject: [PATCH] unchop: keep the edge from a chain's end back to its start as
+ a self-loop
+
+---
+ src/graph_ops.rs           | 49 +++++++++-----------------------------
+ tests/integration_tests.rs | 17 +++++++++++++
+ 2 files changed, 28 insertions(+), 38 deletions(-)
+
+diff --git a/src/graph_ops.rs b/src/graph_ops.rs
+index 45bde86..852b6d4 100644
+--- a/src/graph_ops.rs
++++ b/src/graph_ops.rs
+@@ -379,47 +379,20 @@ impl BidirectedGraph {
+         touched.sort_unstable();
+         touched.dedup();
+ 
++        // Chain ends map to the new node, inner chain handles to None
++        let exit = |h: Handle| match h {
++            h if h == last_handle => Some(new_handle_forward),
++            h if h == first_handle.flip() => Some(new_handle_reverse),
++            h if merged_node_ids.contains(&h.node_id()) => None,
++            h => Some(h),
++        };
++        let entry = |h: Handle| exit(h.flip()).map(|h| h.flip());
++        // Internal edges drop; an edge from the chain's end back to its start becomes a self-loop
+         let mut new_edges = Vec::new();
+         for edge in &touched {
+             self.edges.remove(edge);
+-            let from_in_chain = merged_node_ids.contains(&edge.from.node_id());
+-            let to_in_chain = merged_node_ids.contains(&edge.to.node_id());
+-
+-            if from_in_chain && to_in_chain {
+-                // Both ends are in the chain - this is an internal edge, skip it
+-                continue;
+-            } else if from_in_chain {
+-                // Edge goes FROM a node in the chain TO outside
+-                // Check if it's from the last handle of the forward chain
+-                if edge.from == last_handle {
+-                    new_edges.push(BiEdge {
+-                        from: new_handle_forward,
+-                        to: edge.to,
+-                    });
+-                }
+-                // Check if it's from the first handle of the reverse chain
+-                if edge.from == first_handle.flip() {
+-                    new_edges.push(BiEdge {
+-                        from: new_handle_reverse,
+-                        to: edge.to,
+-                    });
+-                }
+-            } else {
+-                // Edge goes FROM outside TO a node in the chain
+-                // Check if it's to the first handle of the forward chain
+-                if edge.to == first_handle {
+-                    new_edges.push(BiEdge {
+-                        from: edge.from,
+-                        to: new_handle_forward,
+-                    });
+-                }
+-                // Check if it's to the last handle of the reverse chain
+-                if edge.to == last_handle.flip() {
+-                    new_edges.push(BiEdge {
+-                        from: edge.from,
+-                        to: new_handle_reverse,
+-                    });
+-                }
++            if let (Some(from), Some(to)) = (exit(edge.from), entry(edge.to)) {
++                new_edges.push(BiEdge { from, to });
+             }
+         }
+         for edge in new_edges {
+diff --git a/tests/integration_tests.rs b/tests/integration_tests.rs
+index 475c58e..44fc5b8 100644
+--- a/tests/integration_tests.rs
++++ b/tests/integration_tests.rs
+@@ -319,6 +319,23 @@ fn test_unchop_matches_reference() {
+     );
+ }
+ 
++/// Path 1,2,3,2,3,4: chain 2-3 becomes one node stepped twice, so the 3->2 edge must become its self-loop.
++#[test]
++fn test_unchop_keeps_loop_over_chain() {
++    let mut graph = BidirectedGraph::new();
++    for (id, base) in [(1, b'A'), (2, b'C'), (3, b'G'), (4, b'T')] {
++        graph.add_node(id, vec![base]);
++    }
++    for (from, to) in [(1, 2), (2, 3), (3, 2), (3, 4)] {
++        graph.add_edge(Handle::forward(from), Handle::forward(to));
++    }
++    graph.build_path("p".into(), [1, 2, 3, 2, 3, 4].iter().map(|&id| (id, false)).collect());
++    unchop_only(&mut graph, 0);
++    let steps = &graph.paths[0].steps;
++    assert_eq!(steps.len(), 4, "chain 2-3 not merged");
++    assert!(steps.windows(2).all(|w| graph.has_edge(w[0], w[1])), "path step without edge");
++}
++
+ /// Deterministic path SGD gives the same layout in rayon pools of 1, 3 and 8 threads.
+ #[test]
+ fn test_deterministic_sgd_same_for_any_thread_count() {
+-- 
+2.48.1
+

@@ -1,0 +1,11 @@
+graph	build	options	gfa_md5	nodes	links	path_pairs_without_link	vg_validate	gfa2vcf_exit	vcf_records
+default	base	none	a17835e2d9e9e9c880128b318d33ce27	242406	329923	0	exit 0: graph: valid	0	59758
+default	fix	none	a17835e2d9e9e9c880128b318d33ce27	242406	329923	0	exit 0: graph: valid	0	59758
+sf11	base	--scaffold-filter 1:1	644b15284130a1e2528f04521fca4113	240563	327284	14	exit 1: graph: invalid	1	NA
+sf11	fix	--scaffold-filter 1:1	9a7b2ec1e381fe159d2301f22887fc22	240563	327285	0	exit 0: graph: valid	0	58606
+seqwish	base	--gfa-engine seqwish	7a2ed3aee6939d0d603f622b923bdd0a	74899	100707	20	exit 1: graph: invalid	1	NA
+seqwish	fix	--gfa-engine seqwish	1bcc0e4bad96ab703418d6e623754132	74899	100710	0	exit 0: graph: valid	0	11750
+flank_d1000	base	--paf-file /moosefs/guarracino/tmp/impg-paper/gfa-links/in/flank_d1000.paf --no-filter	d2f22124f60f30461d2fcae98ba6f3c5	239165	325258	1	exit 1: graph: invalid	1	NA
+flank_d1000	fix	--paf-file /moosefs/guarracino/tmp/impg-paper/gfa-links/in/flank_d1000.paf --no-filter	f1f296d5c0bf9ac07a47d2dd498cff60	239165	325259	0	exit 0: graph: valid	0	58873
+pafchainer_best	base	--paf-file /moosefs/guarracino/tmp/impg-paper/gfa-links/in/pafchainer-best.paf --no-filter	008cb7d9e24b5def335442076074391a	228282	310147	1	exit 1: graph: invalid	1	NA
+pafchainer_best	fix	--paf-file /moosefs/guarracino/tmp/impg-paper/gfa-links/in/pafchainer-best.paf --no-filter	cc0ff7818ec4eca656b4fe7e9653bb74	228282	310148	0	exit 0: graph: valid	0	56180

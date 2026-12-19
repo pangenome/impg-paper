@@ -14,3 +14,11 @@ Fig. 3b shows, for each wfmash alignment set (all pairs, sparse 5 nearest = tree
 Definition: n_PQ is the bp of all sequences that lie in region P with all pairs and in region Q with the sparse set. The agreement is sum over P,Q of n_PQ^2 divided by sum over P of n_P^2, so it is the fraction of the pairs of bp that all pairs puts in one region that the sparse set also puts in one region.
 yeast12nd (impg a39d01a partitions): all pairs 100%, sparse 5 nearest 96.7%, sparse 2 nearest 65.8% (the reverse direction, pairs the sparse set puts together that all pairs also puts together: 97.2% and 90.4%).
 A stricter per-bp definition (the region of the bp holds the same set of contigs as with all pairs) gives 84.2% and 32.2%, because one extra short contig in a region (for example CBS432#0#chrXIV in the region of ABA#0#chrIV 0-100,013 with sparse 5 nearest) makes every bp of that region differ, so we did not use it.
+
+## impg 69a9964 (2026-12-19)
+We redid Fig. 3b-e with impg main 69a9964 (#457, smoothing keeps inversions; sweepga 81ee448, #72) on octopus07, 32 threads, same inputs and commands, `--deterministic` (6f7c8d3 made Hogwild the default again).
+Commands: `W=/moosefs/guarracino/tmp/impg-paper/fig3-69a9964-build build.sh 69a9964758c1`, then octopus07:/scratch/guarracino/tmp/impg-paper/fig3-69a9964/chain.sh (partition.sh, run.sh STEPS=chrV, run.sh STEPS='laced region align', mem.sh for 69a9964 and 32933b8), then `finish.sh 69a9964`.
+The 32933b8 tables stay in git (commits 3cec22f, 15b6aaa, 2704266). `mem.sh` measured wall time and peak memory of both builds in one session (results/mem/SHA7/mem.tsv).
+The chrV graph is byte-identical to run AB of indel-concordance/results/invpr (md5 6086fd2f), and the 32933b8 one to run main (a17835e2): 66 of 70 SyRI inversions inverted (was 0), largest LV=0 site 108,235 bp at 386,530 (was 170,402 at 80,768).
+Fig. 3b partitions.bed are byte-identical. With the smaller LV=0 sites, impg vcfwave took 30 min (32933b8: 11.6 h, 39 GB output).
+New false negatives of impg against minimap2 (rtg vcfeval per haplotype, ti) sit in S288C 400-500 kb of CR85#0, IFO1802#0 and ZP591#0 (2,922, 2,743 and 3,130 in 450-500 kb), inside the 108,235 bp LV=0 site.

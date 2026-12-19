@@ -1,0 +1,2 @@
+vcf	records	lv0	lv0_max_ref	lv0_max_pos	lv0_max_alts	lv0_max_alt_len	win_records	win_lv0	win_levels	win_lv0_sites
+trim.vcf	60363	25942	108235	386530	9	102371	11011	1	LV0:1,LV1:5077,LV2:5738,LV3:194,LV4:1	386530+108235bp/9alt/maxalt102371

@@ -568,3 +568,68 @@ AB reproduces the full prototype of the previous section (66 of 70, 3,526 / 0, t
 Of the 495 records that step 4b adds back on main, A keeps 36: all 8 SyRI `inv`, 2 of 40 `invtr`, 26 of 447 `none` (rescued.tsv).
 Unit tests (logs/): the sweepga test passes on #72 and fails on main (the 4.5 kb off-diagonal copy is kept), the impg test passes on #457 and fails on main (the inverted path is forward on its own nodes). On sweepga's golden input (`data/scerevisiae8.fa.gz`) main reproduces the committed checksum b47e6175, and #72 drops 220 reverse records and adds none (16,248 to 16,028 records, checksum 5afa8ab0, golden.diff.tsv).
 Wall times are single runs: main ran first (78 s), the other three took 67-69 s, so we do not read the 10 s as a difference.
+
+## The 108,235 bp LV=0 site of impg 69a9964 and the lost CR85, IFO1802, ZP591 calls (2026-12-19, `42-site108k-wave.sh`, `43-site108k-graph.sh`, `44-site108k-eval.sh`, `45-site108k-trim.sh`, `cutleak.py`, `snarlspan.py`, `refmulti.py`, `pafsite.py`, `paftrim.py`, `unusedlinks.py`, results/site108k/)
+
+Problem: with impg 69a9964 the Fig. 3 chrV VCF has one LV=0 record of 108,235 bp (S288C 386,530-494,764), and impg recall against minimap2 drops in it.
+Example: in S288C 450-500 kb CR85#0 has 2,922 minimap2 calls inside the evaluated bp; impg 32933b8 finds 2,920, impg 69a9964 finds 0 (the CR85 SNV G>A at 485,004 among them).
+Setup: octopus07, the fig3-69a9964 and fig3-32933b8 graphs and VCFs, the kept PAF of invpr run AB (6,512 records; rebuilding it with impg 69a9964 gives the same GFA, md5 6086fd2f), vg 1.71.0, vcfwave b6f022c.
+`44-site108k-eval.sh` repeats the strict evaluation (LV=0 records, vcfwave `-p 0,19,39,3,39,3`, `bcftools norm`, rtg vcfeval per haplotype, ti) on the LV=0 records that overlap S288C 380-500 kb and the fig3-69a9964 all3.bed bp of each haplotype there; on 69a9964 it reproduces the Fig. 3 counts (CR85 450-500 kb: 0 TP, 2,922 FN).
+
+Why the calls are lost: vcfwave keeps the three inverted alleles whole.
+Before it aligns an ALT, vcfwave compares 17-mer sketches of the ALT with REF and with reverse-complement REF; if the ALT is closer to the reverse REF it sets INV=YES and writes the allele unchanged, without WFA (vcflib b6f022c src/vcf-wfa.cpp:95-124).
+The CR85, IFO1802 and ZP591 alleles (96,344, 96,872, 96,712 bp against the 108,235 bp REF) get INV=YES, so their strict VCFs hold one 108 kb record and rtg matches none of their calls in the site; the other 6 alleles are decomposed (vcfwave on this one record: 31 min 35 s, 39.4 GB, 19,330 records).
+CIH has no allele in the record (GT `.`: no CIH contig crosses the site), so CIH#1 and CIH#2 lose their calls too.
+PGGB's 70,247 bp record (386,134-456,380) gets INV=YES for the same three alleles, so PGGB also misses CR85 430-450 kb (0 of 167), but its site ends at 456,380 and PGGB finds all 2,922 CR85 calls in 450-500 kb.
+
+Why the site runs to 494,764 although SyRI ends the inversion at 432,920: `cutleak.py` removes the two boundary nodes of a candidate site 386,530-RIGHT and searches the graph from the inside; it reports the first reference node outside the site that it reaches.
+
+| RIGHT (S288C) | first node outside reached | how |
+|---|---|---|
+| 433,000-437,000 | 20904 at 437,789 | CR85, IFO1802, ZP591 leave S288C at 386,529 and walk the inversion backwards from S288C 436,058 down to 387,748 (walkruns.py), then rejoin at 437,789 |
+| 438,000-449,000 | 332 at 449,510 and 455,097 | through CBS432 nodes to node 330, which S288C steps at 436,465, 449,508, 455,095 and 493,698 |
+| 450,000-493,000 | 701 at 493,649 and 493,986 | through CBS432 nodes, nodes S288C steps at 449.2 and 454.8 kb (142, 145, 150), then at 436.18 and 493.98 kb (153, 5066) |
+| 494,000, 494,700 | 120276 at 494,035, 119938 at 494,765 | CR85, IFO1802, ZP591 nodes between S288C 493,150 and 494,765 |
+| 494,764 | none: separated, 42,723 nodes inside | |
+
+The inverted alignments reach beyond the SyRI call: the kept PAF has 478 reverse records of CR85, IFO1802 or ZP591 in their 350-520 kb, and the CR85-S288C ones cover S288C 387,455-438,078 (19 records, identity 0.70-0.85), the last CR85 376,119-376,675 to S288C 437,521-438,078 (564 bp, 0.824).
+The nodes S288C steps twice are copies of a 330 bp repeat (minimap2 asm20 of S288C 493,649-493,990 against S288C chrV: 436,178-436,511, 455,140-455,453, 493,652-493,985, and 62,369, 135,839, 431,745). Node 701 (CTATT, which S288C steps in reverse) is the 5 bp AATAG on both sides of the 493.7 kb copy: ABA 448,394-486,500 aligns to S288C 455,565-493,653 and ABA 486,495-490,748 to S288C 493,985-498,258, so 5 ABA bases align to both sides (AIS#1, AIS#2, CIH#1, CIH#2 records do the same).
+All 331,239 links of the graph are used by a path (`unusedlinks.py`), so the leaks are path walks.
+
+Alignments, smoothing or decomposition (`snarlspan.py`: smallest vg snarl with both boundaries on S288C that contains 397,453-432,920; `refmulti.py`: nodes S288C steps more than once with a step in 430-500 kb):
+
+| graph | snarl span (boundary positions) | S288C multi-step nodes in 430-500 kb |
+|---|---|---|
+| impg 69a9964 (Fig. 3, = invpr AB) | 386,508-494,769 | 1,138 (5,283 bp) |
+| AB PAF, seqwish only (no smoothing) | 386,508-494,868 | 285 (4,197 bp) |
+| AB PAF, seqwish only, `--repeat-max 1` | 386,508-494,868 | 1 (2 bp) |
+| default pipeline, `--repeat-max 1` | 386,508-494,763 | 1,083 |
+| invpr A (sweepga#72 without impg#457) | 386,508-494,769 | 864 |
+| invpr main (= 32933b8) | none: 386,530-494,764 leaks through CBS432 node 187618 (488 bp) to S288C 503,911 | 1,149 |
+| PGGB -p 75 (Fig. 3) | 386,134-456,381 | 34 (270 bp) |
+
+So the span comes from the alignments and seqwish, not from smoothing or from the callers: the seqwish-only graph has it, invpr A (no impg#457) has it with the same allele lengths (CR85 96,344 bp), and vg and povu agree to the boundary nodes (gfa2vcf 386,530+108,235, vg 386,508-494,769 with the 22 bp and 5 bp boundary nodes).
+Smoothing adds S288C self-merges (285 to 1,138; 1 to 1,083 with `--repeat-max 1`) but does not move the boundaries; even without any S288C self-merge the repeat copies are joined through the other strains (seqwish-only `--repeat-max 1`: the leak at 450 kb runs through CBS432 nodes to S288C 443,837 and then AIS to 493,767).
+In impg 32933b8 the same region has no snarl with S288C boundaries, so gfa2vcf writes its children: 8,031 LV=0 records overlap 380-500 kb, the largest REF 1,253 bp, which is why 32933b8 found the calls.
+In PGGB the leaks stop at S288C 455,807 (cutleak: 441-456 kb leak through CBS432, CIH, AIC and AIS nodes to node 218904 at 455,807, and 456,380 separates), and S288C steps 34 nodes more than once in 430-500 kb against 1,138 in impg.
+Trimming the overlapping ends of records of one pair (`paftrim.py`, 550 records trimmed by at most 50 bp, or 817 trimmed with no limit) leaves the site at 108,235 and 108,331 bp, and recall unchanged; LV=0 records over 5 kb are the same four in all three VCFs (131,384+7,511, 386,530+108,2xx, 498,245+7,021, 559,648+6,105 or 6,216). The "LV=0 REF > 5 kb" line of the 45 logs is empty because of a filter bug fixed after the runs (checked by hand).
+
+Recall in S288C 380-500 kb (rtg ti, TP/(TP+FN) on the same bp; all 11 = all evaluated haplotypes summed):
+
+| run | CR85#0 | IFO1802#0 | ZP591#0 | CIH#1 | CIH#2 | all 11 | precision CR85, IFO1802, ZP591 |
+|---|---|---|---|---|---|---|---|
+| 32933b8, LV=0 | 0.9828 (3,831/3,898) | 0.9828 (3,650/3,714) | 0.9837 (4,040/4,107) | 0.9591 | 0.9767 | 0.9272 (32,403/34,949) | 0.9994, 0.9990, 0.9994 |
+| 69a9964, LV=0 (Fig. 3) | 0.2057 (802/3,898) | 0.2181 (810/3,714) | 0.1953 (802/4,107) | 0.0895 | 0.1137 | 0.7095 (24,796/34,949) | 0.9887, 0.9972, 0.9887 |
+| 69a9964, LV=0, vcfwave `-I 1000000000` (no inversion check) | 0.9982 (3,891/3,898) | 1.0000 (3,714/3,714) | 0.9983 (4,100/4,107) | 0.0895 | 0.1137 | 0.9753 (34,087/34,949) | 0.9975, 0.9990, 0.9973 |
+| 69a9964, LV=0 > 10 kb replaced by its LV=1 records | 0.9974 (3,888/3,898) | 0.9995 (3,712/3,714) | 0.9976 (4,097/4,107) | 0.9728 | 0.9690 | 0.9941 (34,744/34,949) | 0.9957, 0.9971, 0.9959 |
+| 69a9964 graph from the PAF trimmed by at most 50 bp, LV=0 | 0.2057 | 0.2181 | 0.1953 | | | 0.7095 | |
+
+The minimap2 calls have no bp inside the inversion (CR85: 0 calls in S288C 397,453-432,920), so no mode is evaluated there: CR85 gets 1 record there by default, 88 with `-I 1000000000` (36 SNVs, indels up to 6,178 bp), 3,952 with the LV=1 records (3,200 SNVs from the inverted traversal), and 57 with 32933b8.
+vcfwave on the 108 kb record alone: default 31 min 35 s, 39.4 GB, 19,330 records; `-I 1000000000` 1 h 28 min, 65.6 GB, 35,107 records (`42-site108k-wave.sh`).
+The LV=1 replacement lowers recall where vcfwave of the whole allele did better (ABA 0.9784 to 0.9469, CBS432 0.9992 to 0.9922, AIS#1 1.0000 to 0.9840) and is the only mode that recovers CIH; `-I 1000000000` changes only the three inverted alleles.
+
+Fix options, cheapest first:
+1. Evaluation: vcfwave `-I 1000000000` in 01-normalize.sh for both tools (measured above: CR85, IFO1802, ZP591 0.9982, 1.0000, 0.9983 in 380-500 kb; costs about 1 h and 26 GB more on this record; for PGGB we expect CR85 430-450 kb back, not run).
+2. Evaluation: replace LV=0 records over 10 kb by their LV=1 records (measured: 0.9974, 0.9995, 0.9976, CIH 0.97; writes inverted-allele SNVs inside the inversion).
+3. impg gfa2vcf: write the children of a site whose REF exceeds a cap or that has an inverted traversal (povu change, expected as option 2; not done).
+4. Graph: stop the 330 bp repeat copies at 436, 449, 455 and 493.7 kb from joining (needs a sweepga or seqwish change; `--repeat-max 1` and record-end trimming did not move the boundary, measured above).

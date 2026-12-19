@@ -462,3 +462,49 @@ Leaving each one out of the 5 kb PAF (loo5k.tsv) removes the site for 5 of them,
 None of the 5 is a SyRI INV (4 `none`, the CR85-IFO1802 one `invtr`), and their dev_flank is 2,263 to 4,640 bp, so flank D 2 kb drops all 5. flank D 5 kb keeps all 5 and still has no 582,980-bp site (largest 11,741 bp), because it also keeps 18 other records: the chromosome-wide bubble depends on the whole set of records, not on one record or one distance.
 
 Conclusion. The minimum length does not help without losing real inversions: every L of 500 bp or more drops the 338-bp CIH#2 inversion (4 of the 8 true records). The local diagonal helps if we measure it from the closer flanking chain piece: flank D 2 kb keeps all 8 true records and gives the graph of no rescue (1,769 / 1 bridge nodes, largest site 7,511 bp). But in the smoothed impg graph no inversion, true or not, appears as an inverted traversal in any setting, and the 70 SyRI INV calls look the same with and without the rescue, so for the graph the rescue only adds tangles. The chromosome-wide bridges (max span about 583 kb) come from the 489 far inverted records the plane sweep keeps, and no rescue rule touches them.
+
+## Where impg graph loses the inversions (2026-12-19, `33-inv-build.sh`, `34-inv-trace.sh`, `invtrace.py`, `invvcf.py`, `invgraph.py`, results/invsteps/)
+
+Question: the PGGB graph of yeast12nd chrV has 117,251 reverse path steps, the impg 32933b8 graph 0. At which step of `impg graph` does an inverted sequence stop stepping nodes in reverse?
+Test case: the 37 kb inversion of the CR85, IFO1802 and ZP591 clade, CR85 381,720-417,149 vs S288C 397,453-432,920 (nucmer SyRI INV3).
+We built local impg commits in the worktree /home/guarracino/git/impg-wt-invsteps (branch proto/inv-reverse-steps, not pushed): 0a9c9e7 = 32933b8 plus `IMPG_SMOOTH_TRACE_DIR`, which writes the input and output GFA of both smoothing passes, fa697d1 = 0a9c9e7 plus the fix below, 4eacc15 = fa697d1 plus a dump of the seqwish GFA before the sort.
+Graphs: `impg graph --deterministic` on octopus01 with 32 threads, default PAF (run base, md5 a17835e2 as fg_default), and the flank D 2 kb and no-rescue PAFs of the previous section (`--paf-file --no-filter`).
+
+Per graph step (invtrace.py, invtrace.tsv): reverse steps of all paths, CR85 bp in its interval stepped in reverse, bp of nodes that CR85 and S288C both step inside their intervals (shared) and of these the bp they step in opposite orientation (inverted).
+
+| run | step | steps | reverse steps | CR85 reverse bp | shared bp | inverted bp |
+|---|---|---|---|---|---|---|
+| default PAF | seqwish, before sort | 327,308 | 11,197 | 5,632 | 4,033 | 4,033 |
+| default PAF | seqwish, after sort (pass 1 input) | 327,308 | 189,596 | 0 | 4,033 | 4,033 |
+| base (32933b8) | smoothing pass 1 (700 bp) | 1,598,671 | 0 | 0 | 796 | 0 |
+| base (32933b8) | smoothing pass 2 (1,100 bp) | 1,697,696 | 0 | 0 | 730 | 0 |
+| base (32933b8) | final (gfaffix, sort) | 1,387,554 | 0 | 0 | 735 | 0 |
+| fix | smoothing pass 1 (700 bp) | 1,637,564 | 953,304 | 0 | 8,350 | 8,350 |
+| fix | smoothing pass 2 (1,100 bp) | 1,726,538 | 1,008,181 | 0 | 11,743 | 11,743 |
+| fix | final (gfaffix, sort) | 1,446,115 | 863,256 | 0 | 11,756 | 11,756 |
+
+The alignments carry the inversion: 13 reverse-strand CR85-S288C records (69,524 query bp) overlap the CR85 interval in raw.paf and all 13 are kept.
+seqwish keeps it: before the sort CR85 steps 5,632 bp of its interval in reverse, and the 4,033 bp it shares with S288C are all inverted.
+The sort (src/graph.rs:589 in pggb_from_fasta, gfasort Ygs, whose groom flips nodes) turns 11,197 reverse steps into 189,596, so after it S288C steps 349,001 of 583,092 bp in reverse, but the relative orientation stays (4,033 of 4,033 shared bp inverted).
+Smoothing pass 1 loses it: smooth_block (src/smooth.rs:2181 at 32933b8) takes each path range in path orientation (extract_path_range_sequence, src/smooth.rs:1725-1737, reverse-complements every reverse step), SPOA aligns all ranges forward (src/smooth.rs:2222, 2296), and generate_gfa (src/smooth.rs:2307, also 2142 without padding and the POASTA block at 2113) writes every P-line forward.
+The CR85 range is then the reverse complement of its S288C homolog, SPOA does not align it, and CR85 gets its own forward nodes: 34,557 of its 35,353 bp lie on nodes S288C never steps, a forward bubble the size of the inversion.
+smoothxg does what impg skips: smooth.cpp:177-209 (smoothxg 9e8018d) counts fwd_bp and rev_bp of each path range over node orientation and reverse-complements the range when rev_bp > fwd_bp, so POA sees all ranges in node orientation, and build_odgi_SPOA (smooth.cpp:2600-2616) writes a reversed range back as flipped handles in reverse order.
+
+The fix (fa697d1, src/smooth.rs, 83 lines added, 6 removed) does the same: range_is_reverse picks the orientation with more bp, smooth_block, smooth_entries_without_padding and poasta_block feed a reverse range reverse-complemented (padding sides swapped), and flip_reverse_paths turns its P-line back into reverse steps. The 19 smooth unit tests and test_graph_reverse_paths pass (test.log).
+
+| run | reverse steps | INV calls inverted / forward / unshared (of 70) | INV3 shared / inverted bp | bridges chrV / window | largest LV=0 REF (POS) | paths spell input |
+|---|---|---|---|---|---|---|
+| base, default PAF | 0 | 0 / 62 / 8 | 735 / 0 | 2,124 / 105 | 170,402 (80,768) | 21 of 21 |
+| fix, default PAF | 863,256 | 66 / 0 / 4 | 11,756 / 11,756 | 4,715 / 218 | 582,917 (16) | 21 of 21 |
+| base, flank D 2 kb PAF | 0 | 0 / 59 / 11 | 673 / 0 | 1,769 / 1 | 7,511 (131,384) | 21 of 21 |
+| fix, flank D 2 kb PAF | 782,393 | 66 / 0 / 4 | 10,317 / 10,317 | 3,804 / 27 | 7,511 (131,384) | 21 of 21 |
+| base, no-rescue PAF | 0 | 0 / 56 / 14 | 679 / 0 | 1,768 / 7 | 7,511 (131,384) | 21 of 21 |
+| fix, no-rescue PAF | 857,789 | 56 / 0 / 14 | 10,779 / 10,779 | 3,403 / 26 | 38,170 (455,806) | 21 of 21 |
+| unsmoothed seqwish engine, default PAF (fg_seqwish) | 187,886 | 66 / 0 / 4 | | | | |
+| PGGB | 117,251 | 27 / 1 / 42 | 15,560 / 15,560 | | 70,247 (386,134), the inversion | |
+
+With the fix the smoothed graph keeps every inversion the unsmoothed seqwish graph has (66 of 70 SyRI INV calls inverted in both), and the paths still spell their input.
+The fix also merges the false inverted records: bridge nodes double (2,124 to 4,715 with the default PAF), and with the default PAF the whole chromosome becomes one LV=0 site (582,917 bp, S288C vs YPS138, the 10 other samples missing). With flank D 2 kb the largest site stays 7,511 bp, so the fix needs the rescue rule of the previous section.
+VCF (invvcf.py, invvcf.tsv: a record has an inverted allele if an ALT traversal steps a REF node in the opposite orientation). Over S288C 397,454-432,920 PGGB (vg deconstruct) writes one LV=0 record of 70,247 bp with an inverted allele, carried by CR85, IFO1802 and ZP591.
+impg gfa2vcf and vg deconstruct -a agree on every fixed graph: 3,818 records (flank D 2 kb), none with an inverted allele, CR85 genotyped in 1,682 of them (base 67 of 2,898). The graph shares the inverted bp, but neither caller cuts a site at the inversion breakpoints, so the inversion appears as many small sites that CR85 traverses backwards (largest 1,596 bp), not as one inversion record. We have not found why PGGB's graph gives one 70 kb site and the fixed impg graph does not.
+Correction: invgraph.py counted the newline in each node length (len of the S-line sequence field without strip), so path coordinates drifted by one base per node. We fixed it (rstrip) and re-ran it on the graphs of this section. With the fixed script the unsmoothed seqwish graph has 66 inverted INV calls, not 6 as written in the previous section, and the smoothed 32933b8 graphs still have 0 inverted (they have no reverse step), the shared and unshared counts of the previous section are not re-checked.

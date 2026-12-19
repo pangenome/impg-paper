@@ -9,7 +9,7 @@ import sys, collections
 gfa, vcf, truth, name = sys.argv[1:5]
 L, P = {}, {}
 for l in open(gfa):
-    if l[0] == 'S': a = l.split('\t', 3); L[a[1]] = len(a[2])
+    if l[0] == 'S': a = l.split('\t', 3); L[a[1]] = len(a[2].rstrip('\n'))
     elif l[0] == 'P':
         a = l.split('\t'); pos, steps = 0, []
         for s in a[2].split(','):

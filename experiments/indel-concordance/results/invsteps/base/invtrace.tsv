@@ -1,0 +1,5 @@
+step	paths	steps	reverse_steps	a_bp	a_reverse_bp	shared_bp	inverted_bp	a_only_bp	a_nodes
+seqwish_sorted	21	327308	189596	35328	0	4033	4033	31295	1148
+pass1_700	21	1598671	0	35353	0	796	0	34557	2645
+pass2_1100	21	1697696	0	35353	0	730	0	34623	3723
+final_gfaffix_sort	21	1387554	0	35353	0	735	0	34618	1079

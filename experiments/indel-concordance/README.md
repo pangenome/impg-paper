@@ -378,3 +378,87 @@ Same as above, but we kept a rescued record only if its centre lies within D bp 
 | 20,000 | 6,952 | 2,139 | 95 | 20,622 (118,273) |
 
 A local distance of 1-2 kb removes the 170 kb site and the window bridges, but the chromosome keeps about 2,000 bridge nodes and one setting (5 kb) gives a chromosome-wide site, so the result is not stable in D.
+
+## Do a local diagonal and a minimum length keep the real inversions? (2026-12-19, `29-inv-truth.sh`, `30-rescue-grid.sh`, `31-rescue-flank.sh`, `32-add5k-loo.sh`, `invtruth.py`, `invlabel.py`, `invgraph.py`, results/filter-paths/invtruth/)
+
+Question: sweepga's inversion rescue (step 4b above) adds back 495 reverse-strand FastGA records, and they make the 170 kb LV=0 site. If we keep a rescued record only when it lies close to the local diagonal (D) and is long enough (L), do we still keep the records that are real inversions?
+
+Truth set. We built one sequence per haplotype (12 haplotypes, the 3 CIH#1 and 8 CIH#2 contigs ordered and oriented on S288C with minimap2 and joined with 100 N, `invtruth.py scaffold`, maps in invtruth/*.map), aligned each of the 66 haplotype pairs with two aligners and called inversions with SyRI 1.7.1 `-f` (SyRI otherwise drops alignments below 90% identity, which removes most alignments between clades).
+The aligners are minimap2 2.28 `-x asm20 --eqx` and nucmer 4.0.1 (`--maxmatch -c 100 -b 500 -l 50`, `delta-filter -m -i 70 -l 100`). We need nucmer because the sequences fall in three clades, about 99% identity within the S. cerevisiae strains (ABA, AIC, AIS, CIH, S288C), 86-87% to CBS432 and YPS138, 79.5% to CR85, IFO1802 and ZP591 (FastGA chain pieces against S288C), and minimap2 asm20 does not align at 80% identity.
+The 66 haplotype pairs cover every sequence pair of the 495 rescued records (all are between different haplotypes). SyRI labels: INV (inversion in place), INVTR (inverted translocation), INVDP (inverted duplication).
+
+| aligner | INV calls | INV size min / median / max (bp) | INVTR | INVDP |
+|---|---|---|---|---|
+| minimap2 asm20 | 9 | 309 / 1,616 / 7,355 | 22 | 31 |
+| nucmer | 61 | 312 / 5,963 / 37,402 | 39 | 105 |
+
+The smallest calls are about 300 bp (smallest INVDP 198 bp), set by the 100-bp alignment filters. 21 of the 70 INV calls are one 35-37 kb inversion of the CR85, IFO1802 and ZP591 clade against the other 7 haplotypes it pairs with by nucmer.
+Hand check of that inversion, CR85 381,720-417,149 vs S288C 397,453-432,920 (nucmer SyRI INV3): FastGA writes 7 reverse-strand records that tile it (CR85 379,759-420,294 to S288C 434,857-394,281, 1,583 to 16,236 bp each, all 7 kept by the plane sweep, so they do not depend on the rescue). nucmer anchors only the two ends (448 and 530 bp inverted alignments, the middle is a highly diverged region for SyRI). minimap2 asm20 writes one forward alignment CR85 11,276-531,100 to S288C 20,026-559,646 across it (29,419 matching bases in 549,749), so its SyRI misses the inversion. The wfmash default run has no CR85 vs S288C record at all (map identity 90%).
+
+Labels (`invlabel.py`, label.records.tsv). A record is `inv` if a SyRI INV of the same sequence pair overlaps it reciprocally by at least 50% on both sequences, `in_inv` if at least half of the record lies inside a SyRI INV (a piece of a longer inversion), `invtr` if at least half lies inside an INVTR or INVDP, `none` otherwise.
+Of the 495 rescued records 8 are `inv`, 40 `invtr`, 447 `none`. The 8 `inv` records are 3 events seen from several pairs: CIH#1 chrV_1 56,733-62,703 vs CIH#2 chrV_1 38,841-44,807 (5,970 bp, 2 records), CIH#2 chrV_1 38,841-39,179 vs AIC, AIS#1, AIS#2 and S288C (338 bp, 4 records), CBS432 432,138-436,701 vs CIH#2 chrV_5 38,823-43,394 (4,571 bp, 2 records).
+Of the 489 far inverted records that the plane sweep keeps (inv_off, not rescued) 7 are `inv`, 188 `in_inv` (all pieces of the 37 kb inversion), 22 `invtr`, 272 `none`.
+
+Rescued records by distance from the local diagonal (dev, pafclass.py, nearest chain piece) and query length, counts inv / invtr / none (label.bins.tsv):
+
+| dev \ length | <200 | 200-500 | 500-1k | 1-2k | >=2k |
+|---|---|---|---|---|---|
+| <=1k | 0/0/3 | 4/0/2 | | | 0/0/1 |
+| 1-2k | 0/0/1 | 0/1/0 | 0/0/1 | 0/0/5 | 2/0/0 |
+| 2-5k | | 0/1/8 | | 0/0/2 | 0/0/3 |
+| 5-10k | 0/0/1 | 0/1/17 | 0/0/5 | 0/1/117 | 2/2/5 |
+| 10-50k | 0/0/1 | 0/8/36 | 0/9/13 | 0/7/182 | 0/3/8 |
+| >50k | 0/0/6 | 0/1/15 | 0/3/5 | 0/0/7 | 0/3/3 |
+
+The 4 short true records are the 338-bp CIH#2 inversion, so any length cut of 500 bp or more drops them. The 2 true records at 5-10k are the 5,970-bp CIH#1 vs CIH#2 inversion: its nearest chain piece lies across a Ty-sized indel, so dev is 6,143 bp, while the chain piece on its other side gives 158 bp.
+We therefore also tested dev_flank, the distance from the closer of the two chain pieces that flank the record on the query (rule "flank"). With dev_flank all 8 true records lie within 2 kb.
+
+Grid (rescued records kept if dev or dev_flank <= D and length >= L, plus all 6,559 records the plane sweep keeps, graph of each distinct PAF with `--paf-file --no-filter`, impg 32933b8, octopus01, 32 threads, all 21 paths spell their input in every graph, NA = impg gfa2vcf rejects the GFA because a path steps twice on a node without a self-loop link):
+
+| rule | D | L | rescued kept | inv kept (of 8) | invtr kept | none kept | bridges chrV / window | largest LV=0 REF (POS) |
+|---|---|---|---|---|---|---|---|---|
+| nearest | 1,000 | 0 | 10 | 4 | 0 | 6 | 1,998 / 2 | 7,511 (131,384) |
+| nearest | 1,000 | 200 | 7 | 4 | 0 | 3 | 1,482 / 2 | 7,511 (131,384) |
+| nearest | 1,000 | 500 | 1 | 0 | 0 | 1 | 1,651 / 1 | 7,511 (131,384) |
+| nearest | 1,000 | 1,000 | 1 | 0 | 0 | 1 | 1,651 / 1 | 7,511 (131,384) |
+| nearest | 1,000 | 2,000 | 1 | 0 | 0 | 1 | 1,651 / 1 | 7,511 (131,384) |
+| nearest | 2,000 | 0 | 20 | 6 | 1 | 13 | 1,982 / 2 | 7,511 (131,384) |
+| nearest | 2,000 | 200 | 16 | 6 | 1 | 9 | 1,809 / 9 | NA |
+| nearest | 2,000 | 500 | 9 | 2 | 0 | 7 | 2,383 / 13 | 7,511 (131,384) |
+| nearest | 2,000 | 1,000 | 8 | 2 | 0 | 6 | 2,383 / 13 | 7,511 (131,384) |
+| nearest | 2,000 | 2,000 | 3 | 2 | 0 | 1 | 1,908 / 1 | NA |
+| nearest | 5,000 | 0 | 34 | 6 | 2 | 26 | 1,752 / 1 | 582,980 (19) |
+| nearest | 5,000 | 200 | 30 | 6 | 2 | 22 | 1,959 / 1 | 7,511 (131,384) |
+| nearest | 5,000 | 500 | 14 | 2 | 0 | 12 | 1,831 / 24 | 7,511 (131,384) |
+| nearest | 5,000 | 1,000 | 13 | 2 | 0 | 11 | 1,831 / 24 | 7,511 (131,384) |
+| nearest | 5,000 | 2,000 | 6 | 2 | 0 | 4 | 2,074 / 17 | 7,554 (131,341) |
+| nearest | 10,000 | 0 | 185 | 8 | 6 | 171 | 2,104 / 28 | 12,498 (266,056) |
+| nearest | 10,000 | 200 | 180 | 8 | 6 | 166 | 2,055 / 19 | 12,567 (265,987) |
+| nearest | 10,000 | 500 | 146 | 4 | 3 | 139 | 2,303 / 1 | 12,545 (265,994) |
+| nearest | 10,000 | 1,000 | 140 | 4 | 3 | 133 | 2,106 / 1 | 12,483 (266,056) |
+| nearest | 10,000 | 2,000 | 15 | 4 | 2 | 9 | 2,008 / 4 | 7,511 (131,384) |
+| nearest | none (50 kb from the scaffold start) | 0 | 495 | 8 | 40 | 447 | 2,124 / 105 | 170,402 (80,768) |
+| nearest | none (50 kb from the scaffold start) | 200 | 483 | 8 | 40 | 435 | 1,885 / 99 | 132,872 (118,298) |
+| nearest | none (50 kb from the scaffold start) | 500 | 389 | 4 | 28 | 357 | 2,128 / 36 | 59,016 (118,312) |
+| nearest | none (50 kb from the scaffold start) | 1,000 | 353 | 4 | 16 | 333 | 1,855 / 108 | 59,030 (118,298) |
+| nearest | none (50 kb from the scaffold start) | 2,000 | 32 | 4 | 8 | 20 | 2,053 / 80 | 59,016 (118,312) |
+| flank | 1,000 | 0 | 21 | 6 | 1 | 14 | 2,063 / 1 | NA |
+| flank | 2,000 | 0 | 33 | 8 | 2 | 23 | 1,769 / 1 | 7,511 (131,384) |
+| flank | 5,000 | 0 | 51 | 8 | 3 | 40 | 2,025 / 13 | 11,741 (266,813) |
+| no rescue | | | 0 | 0 | 0 | 0 | 1,768 / 7 | 7,511 (131,384) |
+
+Lengths L of 500 bp or more always lose the 4 short true records (inv kept 4 of 8 or fewer). With the nearest piece, D 1-5 kb loses 2 to 4 of the 8, and only D 10 kb keeps all 8, together with 171 `none` records and a 12,498-bp site.
+flank D 2 kb is the only cell that keeps all 8 true records and also gives the graph of no rescue: 33 records kept (8 inv, 2 invtr, 23 none), bridge nodes 1,769 on chrV and 1 in the window (no rescue 1,768 and 7, default 2,124 and 105), largest LV=0 site 7,511 bp at 131,384 (no rescue the same, default 170,402 at 80,768).
+No rule changes the chromosome-wide bridges: the longest bridge spans 582,133 to 583,027 bp in every cell, because the 489 far inverted records that the plane sweep keeps are not touched by the rescue rules (removing all 950 inv_off brings it to 51,232, table above).
+
+Are the true inversions inversions in the graph? (`invgraph.py`, invgraph.tsv, invgraph.flank.tsv). For each SyRI call we took the nodes that both paths step on inside their two intervals (shared bp) and counted the shared bp that the two paths step in opposite orientation (inverted bp).
+In every smoothed graph (default, no rescue, no inv_off, wfmash default, the 22 grid graphs and the 3 flank graphs) the inverted bp are 0 for all 70 INV calls, and none of these 30 graphs has a single reverse path step (fg_default 1,387,554 steps, wf_default 942,154). The smoothing re-aligns each block with POA in path orientation, so an inversion can only stay as unshared sequence.
+In the unsmoothed seqwish-engine graph of the same default PAF, 187,886 of 324,854 steps are reverse and 6 INV calls have more than half of their shared bp inverted (e.g. CIH#2 vs CR85 at the 37 kb inversion, 2,288 of 2,288 shared bp inverted).
+The 37 kb inversion against S288C overlaps no large LV=0 site in any graph: the largest overlapping LV=0 record is 570 bp (POS 406,973) in the default graph and 1,119 bp (POS 406,499) without rescue. The calls keep the same state (INV forward 33, unshared 37) in the default graph, the no-rescue graph and every grid graph, so the rescue does not change how any true inversion appears in the graph.
+
+Why 5 kb gives the 582,980-bp site (`31-rescue-flank.sh`, `32-add5k-loo.sh`, add5k.tsv, loo5k.tsv). The 5 kb PAF has 14 rescued records more than the 2 kb PAF (all 14 inv_near, 203 to 2,216 bp, 13 `none`, 1 `invtr`). The 582,980-bp site is the only LV=0 record left of 24 (other graphs have 23,954 to 34,825): the whole chromosome becomes one top-level bubble, with the variants nested at LV1 and below.
+No single one of the 14 records, added alone to the 2 kb PAF, makes the site (add5k.tsv: largest site 7,511 to 7,554 bp, or NA in 4 graphs).
+Leaving each one out of the 5 kb PAF (loo5k.tsv) removes the site for 5 of them, so the site needs these 5 together: CIH#1 chrV_1 151,550-153,441 and CIH#2 chrV_1 133,485-135,400 (the last 2 kb of both contigs) and CIH#2 chrV_2 4,991-7,133, all three reverse to AIS#1 98,371-100,509, plus CIH#1 chrV_2 298,118-300,254 to ABA 433,831-435,967 and CR85 128,286-128,491 to IFO1802 122,806-123,013 (largest site without each, 7,511 to 8,097 bp, NA without the third).
+None of the 5 is a SyRI INV (4 `none`, the CR85-IFO1802 one `invtr`), and their dev_flank is 2,263 to 4,640 bp, so flank D 2 kb drops all 5. flank D 5 kb keeps all 5 and still has no 582,980-bp site (largest 11,741 bp), because it also keeps 18 other records: the chromosome-wide bubble depends on the whole set of records, not on one record or one distance.
+
+Conclusion. The minimum length does not help without losing real inversions: every L of 500 bp or more drops the 338-bp CIH#2 inversion (4 of the 8 true records). The local diagonal helps if we measure it from the closer flanking chain piece: flank D 2 kb keeps all 8 true records and gives the graph of no rescue (1,769 / 1 bridge nodes, largest site 7,511 bp). But in the smoothed impg graph no inversion, true or not, appears as an inverted traversal in any setting, and the 70 SyRI INV calls look the same with and without the rescue, so for the graph the rescue only adds tangles. The chromosome-wide bridges (max span about 583 kb) come from the 489 far inverted records the plane sweep keeps, and no rescue rule touches them.

@@ -1,0 +1,10 @@
+count	False	unclassified	False	True	6
+count	False	unclassified	True	False	1
+count	False	unclassified	True	True	22
+count	False	1	True	True	55380
+count	True	unclassified	False	True	8
+count	True	unclassified	True	True	3
+count	True	1	True	True	19528
+top=True type=unclassified acyclic=False start=29820@64966 end=147353@386507
+top=False type=unclassified acyclic=True start=207947@444139 end=208231@444797
+top=False type=unclassified acyclic=True start=208063@444421 end=208206@444735

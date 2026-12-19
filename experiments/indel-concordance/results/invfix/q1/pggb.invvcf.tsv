@@ -1,0 +1,3 @@
+vcf	records	lv0	inv_records	inv_lv0	inv_max	inv_samples
+/moosefs/guarracino/tmp/impg-paper/invfix/pggb-orig/chrV.fa.gz.d43b9fa.11fba48.719d4a5.smooth.final.S288C.vcf	4880	1	1	1	386134+70247	CR85:1,IFO1802:1,ZP591:1
+pggb/chrV.fa.gz.d43b9fa.11fba48.719d4a5.smooth.final.S288C.vcf	4956	1	1	1	386134+70247	CR85:1,IFO1802:1,ZP591:1

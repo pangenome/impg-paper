@@ -6,6 +6,7 @@ We redid the Fig. 3c, 3d and 3e tables of yeast12nd (12 haplotypes) with impg 32
 ## Scripts
 - `build.sh COMMIT` (octopus01): builds impg and copies it, with its helper binaries, to octopus01:/moosefs/guarracino/tools/impg-main-SHA7.
 - `run.sh IMPGDIR SCRIPTS [THREADS]` (octopus07, 32 threads, STEPS chrV, laced, region, align). chrV runs `impg graph` and `gfa2vcf` on chrV, then `indel-concordance/strict-compare.sh` against PGGB. laced runs `impg index`, `partition -o gfa` and `lace` on wfmash giant:0.99, then `graph_var.py`. region runs `impg index` on the FastGA PAF, then `query -o gfa` and `gfa2vcf` on the 5 candidate regions. align runs `impg align` as a check against the a39d01a PAF.
+- `partition.sh IMPGDIR SCRIPTS [THREADS]` (octopus07): Fig. 3b, `impg index` and `impg partition -w 100000 -d 20k -o bed` on the 3 wfmash PAFs (md5-checked), as yeast235/06-graph.sh. With 32933b8 (2026-12-19) the 3 partitions.bed files are byte-identical to a39d01a (md5 fefc4642036c, 3ba1b2bd0d3b, 572f13b9f168), so Fig. 3b does not change. Tables in results/partition/.
 - `finish.sh SHA7` (laptop): copies the tables to `results/`, replaces the impg tables of Fig. 3c-e in a copy of the yeast12nd data, and draws Fig. 3 into `fig/` and the draft.
 
 ## Fig. 3b: agreement of the regions with all pairs

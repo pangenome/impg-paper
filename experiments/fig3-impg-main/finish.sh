@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # After run.sh on octopus07 wrote run.done: copy its tables to results/, draw Fig. 3 from a copy of the yeast12nd figure tables
 # (experiments/hapseeds/figures-run/data/yeast12nd, impg a39d01a) where only the Fig. 3c-e tables of impg are replaced
-# (graph/var impg and laced, laced.check.tsv, strict.tsv, vcf_* columns of the FastGA rows of regions.tsv); PGGB rows and
+# (graph/var impg and laced, laced.check.tsv, Fig. 3b partitions.bed and partition.stats.tsv of results/partition from partition.sh, strict.tsv, vcf_* columns of the FastGA rows of regions.tsv); PGGB rows and
 # every other panel stay on yeast12nd. Usage: finish.sh SHA7   (on the laptop). Output: fig/fig3-graph.pdf and .png, the draft's
 # fig/fig3-graph.pdf, results/plot.log. Needs run.sh STEPS 'laced region align' done (run2.done = 0); strict.tsv (Fig. 3d) is
 # replaced only when the chrV step (run.done = 0) or resume-strict.sh (run3.done = 0) wrote it, else Fig. 3d stays on yeast12nd and the log says so
@@ -19,6 +19,7 @@ T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 cp -r "$E/hapseeds/figures-run/data/yeast12nd" "$T/"; Y=$T/yeast12nd
 for g in impg laced; do for t in windows haplotypes; do cp "$H/results/$g.$t.tsv" "$Y/graph/var/"; done; done
 cp "$H/results/laced.check.tsv" "$Y/graph/wfmash.giant_0.99.paf/laced.check.tsv"
+for s in wfmash.none.paf wfmash.tree_5_2_0.05.paf wfmash.giant_0.99.paf; do cp "$H/results/partition/$s/partitions.bed" "$H/results/partition/$s/partition.stats.tsv" "$Y/graph/$s/"; done   # Fig. 3b, partition.sh
 if [ "$STRICT" = 0 ]; then cp "$H/results/strict.tsv" "$Y/graph/chrV/strict/strict.tsv"
 else echo "[$(date '+%F %T %Z')] chrV strict step: run.done '$STRICT', Fig. 3d stays on yeast12nd (impg a39d01a)" >&2; fi
 python3 -I - "$Y/region/regions.tsv" "$H/results/regions.vcf.tsv" <<'PY'

@@ -351,7 +351,7 @@ The bridges come from the records pafchainer leaves alone (repeat hits), not fro
 Keeping one record per pair after pafchainer removes the bridges over 50 kb (1,687 to 0) and shrinks the largest site from 170,402 to 88,764 bp, but it also drops every real second alignment.
 impg 32933b8 wrote the FastGA + pafchainer + longest graph with a path step `>33761 >33761` (IFO1802#0) and no L line for it, so `impg gfa2vcf` stops with "no 0M link"; `68-gfa-missing-links.py` adds the missing link before gfa2vcf (1 link in this graph, 0 in the others).
 wfmash on octopus07 needs libgsl.so.23, libgslcblas.so.0, libhts.so.3 and libjemalloc.so.2, copied from octopus01 to `octopus07:/tmp/impg-paper/wfmash-libs`.
-Strict comparisons with PGGB for these graphs: running (FastGA reuses the fig3-32933b8 one, whose vcfwave step took 11.6 h).
+Strict comparisons with PGGB for these graphs: not done. The user stopped the run on 2026-12-19 after 4.5 h in vcfwave (215 GB). The FastGA graph has the fig3-32933b8 one, whose vcfwave step took 11.6 h.
 
 ### pafchainer followed by wfmash-like length and identity filters (user 2026-12-19)
 
@@ -380,10 +380,59 @@ A length filter keeps the homology (CR85#0 519,839 bp aligned to S288C at 5 kb a
 No setting removes the bridges and keeps both homology and inversions. The 2 settings that look like wfmash (15 kb plus identity, 1 bridge, largest site 21,579 bp) keep 0 inversions and no S288C alignment of the divergent clade.
 Per-sequence bp covered by no record: `tables/pafchainer.filters.unaligned.tsv`. With length >= 15 kb and identity >= 0.85, CIH#1 has 12,991 bp unaligned and pafchainer alone leaves 2 bp.
 
+### Is pafchainer buggy, and does merging only overlaps and short indels help? (user 2026-12-19)
+
+Question: the user expected that merging pieces that overlap or are split by a short indel would help, so is the loss a pafchainer bug or a consequence of which pieces we asked it to merge?
+
+What the merge rule of `66-yeast-bridges.sh` asked pafchainer to do (`60-paf-chain-tags.py` 1000 10000: same strand, colinear, overlap at most 1 kb, gap at most 10 kb on each sequence, no limit on the difference of the 2 gaps), in the CR85#0 inversion example:
+- The rule put 10 S288C-to-CR85 reverse-strand FastGA pieces into one chain, S288C 387,455-438,078. All 10 are on the reverse strand, so the merged record does not cross into forward-strand flanks. It extends past the SyRI inversion (S288C 397,453-432,920) because FastGA's own reverse pieces do (387,455-396,568 at identity 0.705-0.768, and 432,309-438,078 at 0.824-0.835).
+- The S288C gaps it closed are 317, 604, 2,860, 373, 215, 709 and 2,664 bp, plus 2 overlaps.
+- Inside the pieces, the merged CIGAR equals the FastGA CIGAR. For example, S288C 387,655-395,178 has 5,970 =, 1,320 X, 233 I and 236 D in both.
+- Inside the closed gaps (with the 200 bp eroded on each side), the identity is 0.422, 0.601, 0.447, 0.156 and 0.062, against 0.769-0.800 in the pieces. The S288C window 434,657-437,721 holds 378 = and 5,700 bp of I plus D.
+
+All 5,643 closed gaps of the yeast chrV chain run (`73-gap-identity.py`, table `tables/pafchainer.gaps.tsv`):
+- Median identity of the WFA2 alignment inside the gap is 0.039 when the 2 gaps differ by at most 250 bp (3,807 gaps), 0.019 at 251-2,000 bp (1,506) and 0.003 above 2,000 bp (330).
+- WFA2 with 5,8,2,24,1 costs 1.25 per column at 75% identity and about 2 per base for an insertion plus a deletion. So an alignment made almost only of I and D means the 2 gap sequences are below about 60% identity.
+- `74-gap-kmers.py`: 5,219 of 5,312 gaps (both sides at least 11 bp) share less than 20% of their 11-mers in either orientation. The median share is 0.001, while 80% identity would give about 0.086 (0.8^11). Only 68 gaps reach 0.086.
+- So FastGA breaks where the sequence between 2 pieces does not align, not at a short indel inside an alignable region. pafchainer can only fill these gaps with I plus D pairs and short off-diagonal matches.
+- Example, ABA#0 to S288C at ABA 440,651-440,921 (270 bp gap against 269 bp): 1 shared 8-mer forward, 19 of 260 11-mers shared in reverse complement (a short inverted segment). pafchainer wrote `337D 93= 337I`, that is a 93 bp exact match at a 337 bp shift.
+- Matches of this kind inside large gaps sit where new bridges appear. One merged S288C-to-CBS432#0 record closes S288C 449,709-455,496 (6,187 bp against 9,127 bp: 526 =, 13,065 bp of I plus D) and S288C 498,450-504,693 (114 =, 6,225 bp of I plus D). 88 new bridge nodes join S288C 451,517 and 499,274, one position in each of these 2 gaps.
+- 272 of the 2,490 bridge nodes of the chained graph are at positions with no bridge in the FastGA graph (2 kb bins). The largest clusters are 102 nodes joining about 10-20 kb and 570-580 kb (subtelomeric), 88 joining 450-460 and 490-500 kb, and 22 inside 490-500 kb.
+
+The user's rule, merging only overlaps and short indels (`72-merge-short.sh`, octopus07, 32 threads, `--deterministic`, table `tables/pafchainer.merge-short.tsv`): G is the maximum gap on each sequence (0 means overlapping or adjacent only), I is the maximum difference of the 2 gaps, same strand only, then pafchainer 1a3e682. "none" is the FastGA PAF, G10k is the rule above. Bridges, loop bp and the largest site are from impg main 32933b8. Inversions are from the prototype impg-invfull-b983f53, which keeps 0 of 70 in impg main.
+
+| setting | records | overlapping breaks | loop bp | bridges | in 80,768-251,170 | chromosome ends | largest LV=0 site | inversions kept of 70 |
+|---|---|---|---|---|---|---|---|---|
+| none (FastGA) | 7,054 | 680 | 24,681 | 2,124 | 105 | 469 | 170,402 | 66 |
+| G10k (no I limit) | 975 | 17 | 24,018 | 2,490 | 160 | 411 | 169,694 | 68 |
+| G0, I 100 | 6,888 | 514 | 25,071 | 2,295 | 98 | 400 | 169,748 | 66 |
+| G0, I 250 | 6,878 | 504 | 24,712 | 2,258 | 138 | 381 | 170,345 | 66 |
+| G500, I 100 | 4,528 | 416 | 24,946 | 2,377 | 132 | 458 | 169,748 | 66 |
+| G500, I 250 | 4,211 | 394 | 24,663 | 2,239 | 132 | 133 | 169,748 | 66 |
+| G2k, I 100 | 3,848 | 407 | 24,780 | 2,480 | 130 | 289 | 169,763 | 66 |
+| G2k, I 250 | 3,200 | 382 | 24,927 | 2,200 | 132 | 349 | 169,748 | 66 |
+
+All 21 paths spell their sequences in every graph, and every PAF passes pafcheck.
+No setting gives fewer bridges than FastGA (2,124 against 2,200 to 2,480). The largest LV=0 site stays at 169,694 to 170,402 bp, and loop bp stay at 24,018 to 25,071.
+Genotyping with G500, I 250 on the 3 case regions (`62-pafchainer-case.sh` with `TAGARGS='1000 500 250'`, tux06, scored by `07-score.py`, `tables/pafchainer.case.score.short.tsv`): haplotypes with QV > 33 are SPI1 5 of 10, GDF3 4 of 10 and RPN1 5 of 10, and GRCh38 is called 15 times. That equals the 10 kb chain rule (5, 4, 5, 15), against FastGA 5, 2, 5, 15 and wfmash 10, 10, 10, 0.
+
+Verdict. pafchainer has code bugs, all in input checking and error handling, and all fixed in waveygang/pafchainer#13:
+- `chain_index.rs:211`, `:247`, `:321`, `:361` drop unparsable records silently.
+- `main.rs:441-442` subtracts u64 gaps without a check, which gives wrong CIGARs on non-colinear chains.
+- `main.rs:652-655` races on the `.fai` build, which ends in a segmentation fault.
+- `main.rs:599` reuses a stale `.cidx` index.
+- `main.rs:546-548` copies stale `dv`/`df` tags.
+- `cigar.rs:137`, `:155`, `:234`, `:252` keep an indel inside the eroded part.
+
+None of these bugs changes the yeast results. On the tagged PAFs the fixed build writes the same records, except 77 of 14,397 RPN1 CIGARs (the erosion fix).
+The merging itself does what it should: the FastGA pieces are kept base for base, and the gaps are aligned end to end with WFA2.
+The losses come from what we asked it to merge. FastGA's gaps are not alignable (median identity 0.039 even when both gaps are at most 500 bp and differ by at most 250 bp), so a merge adds no homology. It only adds I plus D pairs, a few spurious short matches that make bridges, and, for the CR85#0 inversion, one record that changes the variant site structure.
+Merging overlaps alone (G0) does not help either. It removes 166 or 176 of 680 overlapping breaks, and the graph moves from 2,124 to 2,295 or 2,258 bridges and from 24,681 to 25,071 or 24,712 loop bp.
+
 ### Every PAF checked with pafcheck (user 2026-12-19)
 
-pafcheck (guix pafcheck-github-0.1.0-6aad6af) against the sequences, `67-pafcheck-human.sh` and the checks inside `66-yeast-bridges.sh` and `70-chained-filters.sh`, table `tables/pafchainer.pafcheck.tsv`: 688 PAFs, 0 rejected.
-These are 18 case-region PAFs (3 regions times FastGA, wfmash, tagged, pafchainer, longest, longest without pafchainer), 652 PAFs of the 326 regions (FastGA and pafchainer), 3 yeast PAFs of impg 4c9ab4f, 5 yeast PAFs of impg 32933b8 and 10 filtered yeast PAFs.
+pafcheck (guix pafcheck-github-0.1.0-6aad6af) against the sequences, `67-pafcheck-human.sh` and the checks inside `66-yeast-bridges.sh` and `70-chained-filters.sh`, table `tables/pafchainer.pafcheck.tsv`: 699 PAFs, 0 rejected.
+These are 18 case-region PAFs (3 regions times FastGA, wfmash, tagged, pafchainer, longest, longest without pafchainer), 652 PAFs of the 326 regions (FastGA and pafchainer), 3 yeast PAFs of impg 4c9ab4f, 5 yeast PAFs of impg 32933b8, 10 filtered yeast PAFs, 8 yeast PAFs of the short-merge grid and 3 case-region PAFs of G500, I 250.
 So no table above was built from a PAF that pafcheck rejects.
 
 ### Cost of `--deterministic` (`41-det-cost-all.sh`, `44-det-cost-summary.py`)

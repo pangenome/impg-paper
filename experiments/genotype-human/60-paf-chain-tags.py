@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # pafchainer input from a sweepga PAF: replace sweepga's ch:Z:chain_N (one id per sequence pair and strand) with wfmash's ch:Z:ID.LEN.POS,
 # one chain per run of colinear pieces of a (query, target, strand): each piece starts after the last one on both sequences, overlaps it by at most
-# MAXOV bp and is at most MAXGAP bp away on each sequence. Every other record becomes a chain of 1 (pafchainer drops records without a valid ch:Z).
-# Usage: 60-paf-chain-tags.py IN.paf MAXOV MAXGAP > OUT.paf
+# MAXOV bp and is at most MAXGAP bp away on each sequence, and (if MAXINDEL is given) the 2 gaps differ by at most MAXINDEL bp. Every other record becomes a chain of 1 (pafchainer drops records without a valid ch:Z).
+# Usage: 60-paf-chain-tags.py IN.paf MAXOV MAXGAP [MAXINDEL] > OUT.paf
 import sys, collections, time
-p, MAXOV, MAXGAP = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+p, MAXOV, MAXGAP = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); MAXINDEL = int(sys.argv[4]) if len(sys.argv) > 4 else None
 def log(m): print(f"[{time.strftime('%FT%T%z')}] 60-paf-chain-tags: {m}", file=sys.stderr, flush=True)
-log(f'input {p}, max overlap {MAXOV} bp, max gap {MAXGAP} bp')
+log(f'input {p}, max overlap {MAXOV} bp, max gap {MAXGAP} bp, max gap difference {MAXINDEL} bp')
 recs = [l.rstrip('\n').split('\t') for l in open(p)]
 grp = collections.defaultdict(list)
 for i, f in enumerate(recs): grp[f[0], f[5], f[4]].append(i)
@@ -21,7 +21,7 @@ for (q, t, st), ix in grp.items():
             if st == '+': ok = ts > lts and te > lte; dt = ts - lte
             else: ok = te < lte and ts < lts; dt = lts - te
             dq = qs - lqe
-            if qs > lqs and qe > lqe and ok and -MAXOV <= dq <= MAXGAP and -MAXOV <= dt <= MAXGAP:
+            if qs > lqs and qe > lqe and ok and -MAXOV <= dq <= MAXGAP and -MAXOV <= dt <= MAXGAP and (MAXINDEL is None or abs(dq - dt) <= MAXINDEL):
                 d = abs(dq - dt)
                 if best is None or d < best[0]: best = (d, c)
         if best: best[1].append(i)

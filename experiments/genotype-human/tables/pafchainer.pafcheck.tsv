@@ -687,3 +687,14 @@ yeast32933b8_filter	chrV	L5k_I85	205	0	0
 yeast32933b8_filter	chrV	L5k_I90	161	0	0
 yeast32933b8_filter	chrV	L15k_I85	165	0	0
 yeast32933b8_filter	chrV	L15k_I90	130	0	0
+yeast32933b8_merge	chrV	none	7054	0	0
+yeast32933b8_merge	chrV	G10k	975	0	0
+yeast32933b8_merge	chrV	G0_I100	6888	0	0
+yeast32933b8_merge	chrV	G0_I250	6878	0	0
+yeast32933b8_merge	chrV	G500_I100	4528	0	0
+yeast32933b8_merge	chrV	G500_I250	4211	0	0
+yeast32933b8_merge	chrV	G2k_I100	3848	0	0
+yeast32933b8_merge	chrV	G2k_I250	3200	0	0
+case_g500i250	chr11_47354860_47378547	chained	6391	0	0
+case_g500i250	chr12_7685571_7705950	chained	8462	0	0
+case_g500i250	chr3_128619528_128681102	chained	17730	0	0

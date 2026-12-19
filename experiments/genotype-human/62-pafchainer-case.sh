@@ -3,7 +3,7 @@
 # merge them with pafchainer (waveygang/pafchainer aca02fc unmodified, or a local branch build given as PCH), check the CIGARs (61-paf-validate.py),
 # build one graph per PAF with the same `impg graph -a` command (default FastGA PAF, chained PAF, wfmash PAF, chained PAF with 1 record per pair), and genotype the 5 pilot samples
 # as graph.fair does (32-fair.sh impg.region: bwa-mem2 on the path sequences, gfainject, impg project, impg genotype cos --top-n 1).
-# Output dirs W/fair/pc{d,c,w}.OUTTAG/REGION for 07-score.py (FAIR_EXTRA). tux06, cores CORES (default 0-7). Usage: [CORES=8-15] [KINDS='default chained wfmash best'] (other KINDS: bestraw; given KINDS append to validate.tsv and loops.tsv) 62-pafchainer-case.sh PCH OUTTAG
+# Output dirs W/fair/pc{d,c,w}.OUTTAG/REGION for 07-score.py (FAIR_EXTRA). tux06, cores CORES (default 0-7). Usage: [CORES=8-15] [TAGARGS='MAXOV MAXGAP [MAXINDEL]' of 60-paf-chain-tags.py, default '1000 10000'] [KINDS='default chained wfmash best'] (other KINDS: bestraw; given KINDS append to validate.tsv and loops.tsv) 62-pafchainer-case.sh PCH OUTTAG
 # Run on tux06 and octopus01 under the earlier names 53-paf-chain-tags.py, 54-paf-validate.py, 55-pafchainer-case.sh, 56-yeast-pafchainer.sh, 57-gfa-loops.py, 58-breaks-all.sh (renamed: 53-57 were taken by the holdout scripts).
 set -euxo pipefail
 PCH=$1; TAG=$2
@@ -14,7 +14,7 @@ log() { echo "[$(date -Is)] $*" >&2; }
 mkdir -p $P; cd $P; [ -n "${KINDS:-}" ] || { : > $P/validate.tsv; : > $P/loops.tsv; }
 for r in chr11_47354860_47378547 chr12_7685571_7705950 chr3_128619528_128681102; do
   C=${r%%_*}
-  python3 -I $S/60-paf-chain-tags.py $F/$r.default/alignments.paf 1000 10000 > $r.tagged.paf
+  python3 -I $S/60-paf-chain-tags.py $F/$r.default/alignments.paf ${TAGARGS:-1000 10000} > $r.tagged.paf
   rm -f $r.tagged.paf.cidx
   /usr/bin/time -f '%e\t%U\t%M' -o $r.pafchainer.time $TS $PCH -p $r.tagged.paf -q $F/$r.fa -t $F/$r.fa --threads 8 -v 1 -o $r.chained.paf 2> $r.pafchainer.log
   log "$r pafchainer wall/user/RSS: $(cat $r.pafchainer.time | tr '\t' ' ')"

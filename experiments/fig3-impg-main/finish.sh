@@ -4,17 +4,17 @@
 # (graph/var impg and laced, laced.check.tsv, strict.tsv, vcf_* columns of the FastGA rows of regions.tsv); PGGB rows and
 # every other panel stay on yeast12nd. Usage: finish.sh SHA7   (on the laptop). Output: fig/fig3-graph.pdf and .png, the draft's
 # fig/fig3-graph.pdf, results/plot.log. Needs run.sh STEPS 'laced region align' done (run2.done = 0); strict.tsv (Fig. 3d) is
-# replaced only when the chrV step wrote it (run.done = 0), else Fig. 3d stays on yeast12nd and the log says so
+# replaced only when the chrV step (run.done = 0) or resume-strict.sh (run3.done = 0) wrote it, else Fig. 3d stays on yeast12nd and the log says so
 set -euxo pipefail
 S7=$1
 H=$(cd "$(dirname "$0")" && pwd); E=$(cd "$H/.." && pwd); DRAFT=$(cd "$E/../drafts/bioinformatics-2027-01/fig" && pwd)
 W=/scratch/guarracino/tmp/impg-paper/fig3-$S7
 rc=$(ssh octopus07 cat $W/run2.done)
 [ "$rc" = 0 ] || { echo "run.sh (laced region align) exit $rc, see octopus07:$W/run2.log" >&2; exit 1; }
-STRICT=$(ssh octopus07 "cat $W/run.done 2>/dev/null || echo running")
+STRICT=$(ssh octopus07 "cat $W/run3.done 2>/dev/null || cat $W/run.done 2>/dev/null || echo running")   # run3: resume-strict.sh
 mkdir -p "$H/results" "$H/fig"
 rsync -a "octopus07:$W/out/" "$H/results/"
-rsync -a "octopus07:$W/run.log" "octopus07:$W/run2.log" "$H/results/"
+rsync -a "octopus07:$W/run.log" "octopus07:$W/run2.log" "octopus07:$W/run3.log" "$H/results/"
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 cp -r "$E/hapseeds/figures-run/data/yeast12nd" "$T/"; Y=$T/yeast12nd
 for g in impg laced; do for t in windows haplotypes; do cp "$H/results/$g.$t.tsv" "$Y/graph/var/"; done; done

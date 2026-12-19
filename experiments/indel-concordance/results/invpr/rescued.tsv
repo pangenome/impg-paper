@@ -1,0 +1,7 @@
+run	label	rescued_on_main	in_final_paf
+main	inv	8	8
+main	invtr	40	40
+main	none	447	447
+A	inv	8	8
+A	invtr	40	2
+A	none	447	26

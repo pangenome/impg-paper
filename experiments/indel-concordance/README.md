@@ -552,3 +552,19 @@ Full fix prototype (local branches, not pushed): impg proto/inv-full b983f53 = f
 
 The sweepga rule gives 6,512 records, all in the default PAF, 6,509 of them in the Python flank D 2 kb PAF (83 only in the Python PAF, 3 only in sweepga's), because sweepga uses its scaffold anchors and drops the records that step 5 rescued next to the removed inverted anchors.
 The full prototype keeps 66 of 70 INV calls inverted (PGGB 27), removes the 170 kb site and all bridges in the 80,768-251,170 window, and both callers write the 37 kb inversion as one LV=0 record of 108,235 bp (386,530-494,764) with an inverted allele in CR85, IFO1802, ZP591 and also ABA, AIS and CBS432, because the site also covers the 436-494 kb Ty region. With the Python flank PAF (83 records more) the same binary logic gives no inversion record (previous section), so the record depends on the snarl decomposition. We did not run the strict comparison against PGGB and minimap2: vcfwave took 11.6 h on a 170 kb site, and the full graph has a 108 kb one.
+
+## The two inversion PRs, measured (2026-12-19, `38-invpr-build.sh`, `39-invpr-eval.sh`, `40-invpr-golden.sh`, `41-invpr-rescued.sh`, results/invpr/)
+
+We opened pangenome/sweepga#72 (head 3fa8497 for the runs, b38db7f adds only the golden checksum: step 4b keeps a rescued reverse record only within 2 kb of a flanking forward anchor's diagonal) and pangenome/impg#457 (head caca330: smoothing POAs each path range in node orientation and flips reverse ranges back, as smoothxg). We built four impg binaries from GitHub commits on octopus01: main (impg a7afac0 + sweepga 97606d0), A (impg a7afac0 + sweepga 3fa8497, Cargo.toml rev changed for the build only), B (impg caca330 + sweepga 97606d0), AB (impg caca330 + sweepga 3fa8497). Each ran `impg graph --deterministic -t 32` once on yeast12nd chrV (md5 0697a49b), one run at a time.
+
+| run | INV inverted (of 70) | bridges chrV / window 80,768-251,170 | largest LV=0 (POS) | inverted-allele records over S288C 397,454-432,920 | paths spell input | wall s | peak RSS kB | GFA md5 |
+|---|---|---|---|---|---|---|---|---|
+| main | 0 | 2,124 / 105 | 170,402 (80,768) | 0 | 21 of 21 | 78.19 | 3,051,304 | a17835e2 |
+| A | 0 | 1,516 / 0 | 108,235 (386,530) | 0 | 21 of 21 | 66.64 | 3,105,824 | 61b774c5 |
+| B | 66 | 4,715 / 218 | 582,917 (16) | 1 (16+582,917, YPS138) | 21 of 21 | 69.20 | 3,003,336 | 43cdf8df |
+| AB | 66 | 3,526 / 0 | 108,235 (386,530) | 1 (386,530+108,235, CR85, IFO1802, ZP591, ABA, AIS, CBS432) | 21 of 21 | 68.72 | 2,954,384 | 6086fd2f |
+
+AB reproduces the full prototype of the previous section (66 of 70, 3,526 / 0, the 108,235 bp inversion record, 243,346 segments). main reproduces the GFA md5 of impg#456 (a17835e2). B alone makes the largest site the whole chromosome (582,917 bp from POS 16), so impg#457 needs sweepga#72. A alone removes the 170 kb site, but its largest site is 108,235 bp at 386,530 (the previous section's Python flank PAF with 32933b8 gave 7,511 bp), the same span as AB, without an inverted allele.
+Of the 495 records that step 4b adds back on main, A keeps 36: all 8 SyRI `inv`, 2 of 40 `invtr`, 26 of 447 `none` (rescued.tsv).
+Unit tests (logs/): the sweepga test passes on #72 and fails on main (the 4.5 kb off-diagonal copy is kept), the impg test passes on #457 and fails on main (the inverted path is forward on its own nodes). On sweepga's golden input (`data/scerevisiae8.fa.gz`) main reproduces the committed checksum b47e6175, and #72 drops 220 reverse records and adds none (16,248 to 16,028 records, checksum 5afa8ab0, golden.diff.tsv).
+Wall times are single runs: main ran first (78 s), the other three took 67-69 s, so we do not read the 10 s as a difference.

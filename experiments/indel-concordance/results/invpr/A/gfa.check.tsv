@@ -1,0 +1,2 @@
+graph	segments	segment_bp	links	paths	fasta_sequences	sequences_with_path	paths_equal	paths_differ	fasta_bp_without_path
+/moosefs/guarracino/tmp/impg-paper/invpr/runs/A/impg.gfa	240823	1349266	327692	21	21	21	21	0	0

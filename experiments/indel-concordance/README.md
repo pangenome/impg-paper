@@ -233,3 +233,25 @@ Fig. 3e region graphs (FastGA PAF, `19-region-vg.sh`, results/site170k/regions.t
 | ASP3 | 31/0/6 | 31/4/2 | 31/4/2 | 31/4/2 | 31/4/2 |
 
 On one graph povu 8178a33 and vg -a write the same number of records (ACT1 1,597 and 1,597 on the a39d01a graph). The SNV drop comes mostly from the caller (ACT1 1,412 to 1,235 on the same graph), the indel drop from the graph (vg -a ACT1 219 to 93, CUP1 233 to 86, ENA 259 to 65, MAL1 157 to 35).
+
+## Dropping short alignments does not remove the 170 kb site (2026-12-19, `21-minmap.sh`, results/minmap/)
+
+Question: does a minimum alignment length before seqwish remove the 170 kb LV=0 site at S288C chrV:80,768 of the impg 32933b8 yeast12nd chrV graph?
+We reran the fig3-impg-main/run.sh graph command (`impg graph --deterministic`, impg 32933b8, FastGA, octopus07, 32 threads) with one extra option each: none, `--min-map-length` 500, 1k, 5k, and the seqwish repeat filter `--repeat-max 1` (at most one base per sequence in a transitive closure).
+The baseline GFA has md5 a17835e2, the same as the fig3-32933b8 graph, and its window bridges equal results/site170k/bridges.impg32933b8.tsv. All 21 paths spell their input sequence in every setting.
+Bridges: nodes whose steps sit more than 5 kb apart on S288C (bridges.py), on all chrV and in the window 80,768-251,170. ALT alleles over all levels, povu (impg gfa2vcf) and vg deconstruct -a in parentheses.
+
+| setting | PAF kept | nodes | bp | bridges chrV / window | LV=0 records | largest LV=0 REF (POS) | SNV | indel |
+|---|---|---|---|---|---|---|---|---|
+| baseline | 7,054 | 242,406 | 1,329,231 | 2,124 / 105 | 23,954 (24,017) | 170,402 (80,768) | 50,061 (49,973) | 4,160 (3,069) |
+| --min-map-length 500 | 6,157 | 241,672 | 1,335,791 | 1,672 / 19 | 37 (37) | 582,737 (167) | 49,746 (49,641) | 4,125 (3,109) |
+| --min-map-length 1k | 5,569 | 236,834 | 1,354,535 | 1,746 / 72 | 16 (16) | 582,908 (142) | 48,811 (48,714) | 3,906 (2,916) |
+| --min-map-length 5k | 2,701 | 223,725 | 1,451,173 | 1,359 / 3 | 1,122 (1,122) | 535,005 (27,148) | 46,366 (46,286) | 3,922 (2,888) |
+| --repeat-max 1 | 7,054 | 242,626 | 1,361,735 | 1,555 / 52 | 24,142 (24,173) | 169,748 (80,768) | 49,812 (49,672) | 4,084 (3,023) |
+
+PAF kept is of 9,263 FastGA records. povu and vg -a agree to 1 bp on the largest site in every setting.
+`--min-map-length` lowers the window bridges (105 to 19, 72, 3) but makes the LV=0 site chromosome-wide: with 500 and 1k its one ALT allele is AIS#1 (595,831 and 595,679 bp), with 5k it has 5 ALT alleles (AIC, YPS138, CBS432, ABA, AIS).
+AIS#1 still shares 0.968 of its bp with S288C (0.969 in the baseline) and has no reverse steps, so it is not unaligned: the graph links the chrV ends, for example node 187607 (3 bp) at ABA and AIS position 166 and at S288C 582,652 (mml500), and 104 bridges span more than 300 kb (40 with AIS).
+Inside the chromosome-wide site, the next level still has long sites: LV=1 579,270 bp at 345 (500), 118,736 bp at 386,530 and 59,949 bp at 118,298 (1k), 118,719 bp at 386,641 (5k).
+`--repeat-max 1` keeps the 170 kb site (169,748 bp, 52 window bridges).
+No setting removed the site, so we did not run the strict comparison with PGGB.

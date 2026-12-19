@@ -1,0 +1,15 @@
+set	method	sample_regions	haplotype_qvs	no_call	high_qv	even	odd	same_pair_cosigt.fair	calls_grch38	vs_impg.fastga_more	vs_impg.fastga_fewer	vs_impg.fastga_net
+holdout	cosigt.published	3242	6484	0	6076	3040	3036	3190	42	83	29	56
+holdout	cosigt.published.rescored	3242	6484	0	6076	3040	3036	3190	42	83	29	56
+holdout	cosigt.fair	3242	6484	0	6078	3040	3038	3242	44	75	19	58
+holdout	impg.fastga	3242	6484	0	6020	3005	3015	3059	92	0	0	0
+holdout	impg.fastga.mml1k	3242	6484	0	6054	3030	3024	3119	69	45	11	34
+holdout	impg.fastga.mml1k.k101	3242	6484	0	6056	3035	3021	3142	65	55	19	36
+holdout	impg.wfmash	3242	6484	0	6062	3023	3039	3146	61	62	22	42
+pilot	cosigt.published	1623	3246	0	3113	1551	1562	1604	27	40	12	29
+pilot	cosigt.published.rescored	1623	3246	0	3113	1551	1562	1604	27	40	12	29
+pilot	cosigt.fair	1623	3246	0	3106	1548	1558	1623	26	37	15	22
+pilot	impg.fastga	1623	3246	0	3084	1536	1548	1527	52	0	0	0
+pilot	impg.fastga.mml1k	1623	3246	0	3099	1549	1550	1551	37	23	8	15
+pilot	impg.fastga.mml1k.k101	1623	3246	0	3100	1547	1553	1573	37	33	17	16
+pilot	impg.wfmash	1623	3246	0	3106	1544	1562	1570	32	30	9	22

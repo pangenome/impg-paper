@@ -1,0 +1,18 @@
+setting	options	paf_raw	paf_kept	nodes	node_bp	paths_equal	paths_differ	bridges_chrV	bridges_window	bridge_max_span	records	lv0	lv0_max_ref	lv0_max_pos	window_lv0	snv	indel	other
+ab_chain	--paf-file=/tmp/impg-paper/filter-paths/ablate/chain.paf --no-filter	5911	5911	235581	1403092	21	0	172	0	51509	58459	25862	69908	386530	9590	49137	3892	17653
+ab_chain_invnear	--paf-file=/tmp/impg-paper/filter-paths/ablate/chain_invnear.paf --no-filter	6020	6020	241303	1385543	21	0	207	0	51223	60133	27318	69787	386638	9955	50169	4208	18394
+ab_longest	--paf-file=/tmp/impg-paper/filter-paths/ablate/longest.paf --no-filter	286	286	121279	3003483	21	0	119	51	127330	28963	4083	159617	351961	433	24327	1918	6830
+ab_noinvoff	--paf-file=/tmp/impg-paper/filter-paths/ablate/noinvoff.paf --no-filter	6104	6104	240084	1351357	21	0	1029	0	51232	59709	26278	88675	386619	9991	49922	4131	18188
+ab_norescue	--paf-file=/tmp/impg-paper/filter-paths/ablate/norescue.paf --no-filter	6559	6559	240695	1352477	21	0	1768	7	582951	59136	33356	7511	131384	9847	49598	4072	17719
+fg_default		9263	7054	242406	1329231	21	0	2124	105	582604	59758	23954	170402	80768	1	50061	4160	17946
+fg_given_final	--paf-file=/tmp/impg-paper/filter-paths/fg_default/debug/filtered.paf --no-filter	7054	7054	242406	1329231	21	0	2124	105	582604	59758	23954	170402	80768	1	50061	4160	17946
+fg_many	--num-mappings=many:many	9263	7599	250692	1243524	21	0	3644	649	583010	61357	38384	11666	266873	11919	51243	4246	19158
+fg_nofilter	--no-filter	9263	9263	254710	1212014	21	0	3563	960	582828	62999	39624	12536	266018	12165	52263	4512	19779
+fg_seqwish	--gfa-engine=seqwish	9263	7054	74899	1745896	21	0	1518	57	582853	NA	NA	NA	NA	NA	NA	NA	NA
+fg_sf11	--scaffold-filter=1:1	9263	7042	240563	1334750	21	0	1884	145	582555	NA	NA	NA	NA	NA	NA	NA	NA
+fg_sj0	--scaffold-jump=0	9263	6958	250156	1257635	21	0	2603	435	582931	61570	39318	4423	274131	11939	51442	4206	19236
+fg_sj10k	--scaffold-jump=10k	9263	6722	240350	1372398	21	0	1886	45	51255	59574	30	559472	6668	1	49797	4175	17980
+wf_1to1	--aligner=wfmash --num-mappings=1:1	206	198	195763	1547595	21	0	106	0	20933	48762	43494	21579	434846	14207	41303	3422	9941
+wf_default	--aligner=wfmash	206	198	195763	1547595	21	0	106	0	20933	48762	43494	21579	434846	14207	41303	3422	9941
+wf_seqwish	--aligner=wfmash --gfa-engine=seqwish	206	198	66273	1896612	21	0	29	0	20950	NA	NA	NA	NA	NA	NA	NA	NA
+wf_sj0	--aligner=wfmash --scaffold-jump=0	206	206	195421	1543128	21	0	109	0	20945	48539	43102	21563	434862	13910	41248	3321	9800

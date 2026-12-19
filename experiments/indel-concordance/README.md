@@ -287,3 +287,66 @@ Real or artefact: gfa2vcf of the two 32933b8 graphs (default and 5,4,6,2,24,1) a
 
 Both scores find the same minimap2 indels (ACT1 264 and 264). The extra indels of match 5 are gap pairs (ACT1 213 against 30): rtg counts them as true calls only because together they spell the same haplotype as minimap2's SNVs.
 `03-hapeval.sh` now skips the reference haplotype's other paths (ENA: S288C chrII) and haplotypes with 0 bp on the reference path (MAL1: AIC), and no longer fails when no rtg region is too complex.
+
+## Why FastGA and wfmash get different sweepga filters, and which FastGA records make the 170 kb site (2026-12-19, `24-filter-paths.sh`, `25-filter-classes.sh`, `26-paf-ablations.sh`, `pafclass.py`, `bridgerec.py`, results/filter-paths/)
+
+Question: `impg graph` (impg 32933b8, sweepga 97606d0) filters FastGA alignments 1:1 and wfmash alignments many:many. Why, and which FastGA records survive and make the bridge nodes and the 170 kb LV=0 site at S288C chrV:80,768?
+We rebuilt the yeast12nd chrV graph (21 sequences, 12 haplotypes, chrV.fa.gz md5 0697a49b) on octopus01 with `impg graph --deterministic -t 32 --debug-dir` (raw and filtered PAF kept) under each setting. The default FastGA graph has md5 a17835e2, as the fig3-32933b8 graph, and the same graph comes back from its filtered PAF given with `--paf-file --no-filter` (fg_given_final), so the ablations below build exactly what seqwish saw.
+
+Why the filters differ. impg `src/commands/align.rs:104-108` (32933b8) resolves `--num-mappings auto` to 1:1 with FastGA and many:many otherwise; we added it in e20f5de (PR #413, 2026-12-11, "FastGA haplotype seeds (-H -f2) and 1:1 by default"), because haplotype seeds also align repeat copies; PR #416 (11c07bb) keeps many:many for given PAFs (`src/main.rs:9511-9513`). sweepga's own default is 1:many (`src/cli.rs:214`, AlnArgs).
+Every parameter that differs between the two paths in this run (graph.log of fg_default and wf_default):
+
+| parameter | FastGA path | wfmash path | set in |
+|---|---|---|---|
+| sweepga --num-mappings | 1:1 | many:many | impg align.rs:104-108 |
+| k-mer seeds | FastGA -H -f2 (per haplotype) | wfmash own (sweepga logs frequency 12, not passed) | impg align.rs:96-100, sweepga fastga_integration.rs:408-414 |
+| minimum identity | FastGA default -i .7 | wfmash -p90 (map), 72% alignment cutoff | impg align.rs:36 (map-pct-identity 90, wfmash only) |
+| minimum length / segment | FastGA default -l100 | wfmash -l15000 -s5000 | sweepga wfmash_integration.rs:67-83 |
+| aligner-side mapping filter | none | wfmash -n 1, filter mode "map" | wfmash default |
+| end trimming | none | sweepga trims terminal indels (12 of 206 records) | sweepga align_pipeline.rs:1290 |
+
+The sweepga scaffold settings are the same (--scaffold-filter many:many, jump 50k, mass 10k, overlap 0.95, scaffold-dist 0). wfmash `--num-mappings 1:1` and many:many give the same 198 records and the same graph (md5 a9335964): wfmash -n 1 already keeps one mapping per segment, so only FastGA meets the sweepga mapping filter.
+
+How sweepga filters (`src/paf_filter.rs` apply_filters, 97606d0): drop self alignments (281), plane sweep per query and per target within each haplotype pair (8,982 to 6,958), merge the swept records into scaffolds (gap 50 kb, mass 10 kb), keep scaffold members, and (step 4b, lines 633-700, Erik Garrison c635594 2026-02-03 "preserve syntenic inversions") add every reverse-strand record of the unfiltered set whose centre lies within 50 kb (perpendicular) of a forward scaffold's diagonal. Step 4b reads `all_original_mappings`, so the records it adds never meet the 1:1 plane sweep.
+
+What the 7,054 kept FastGA records are (`pafclass.py`, results/filter-paths/classes/fg.records.tsv and summary.tsv). Per ordered sequence pair we built the main chain greedily from the longest record down (same strand, query and target order agree, overlap below half of the shorter record); other records are near (same strand, diagonal within 5 kb of the chain), off (farther), inv_near / inv_off (other strand, within 5 kb / farther), nochain (pair without a 10 kb record).
+
+| class | raw | kept by plane sweep | kept at the end | of which added by step 4b | kept query length, median (max) |
+|---|---|---|---|---|---|
+| chain piece | 6,127 | 5,937 | 5,911 | 0 | 3,752 (270,416) |
+| inv_off | 1,750 | 671 | 950 | 461 | 1,395 for the 461, 2,446 for the 489 |
+| inv_near | 109 | 75 | 109 | 34 | 338 / 4,820 |
+| near | 201 | 38 | 37 | 0 | 393 |
+| off | 610 | 132 | 18 | 0 | 1,220 |
+| nochain | 185 | 105 | 29 | 0 | 5,882 |
+| self | 281 | 0 | 0 | 0 | |
+
+The kept records cover 286 ordered pairs. 5,911 are pieces of one long alignment split by FastGA: 281 pairs, median 9 pieces per pair (max 84). Between consecutive kept pieces the query gap has median 407 bp (10th to 90th percentile 52 to 2,153), 364 of 5,665 consecutive pieces overlap, and the query and target gaps differ by a median 91 bp (the indel that broke the alignment). Pieces do not compete in a 1:1 plane sweep, because each is the best record over its own query interval, so 1:1 removes repeats but keeps every piece. wfmash writes 206 records (196 chain, 176 pairs with one record, 10 with two).
+Example pair CBS432 (query) vs S288C (target): FastGA writes 54 records, sweepga keeps 42: 38 chain pieces (528,382 bp, e.g. 23,192-59,993 to 25,219-62,201 and 60,458-94,282 to 64,596-98,438, gap 465 bp on CBS432 and 2,395 bp on S288C), 4 inv_off (3 of them added by step 4b). wfmash writes one record, CBS432 25,000-564,904 to S288C 27,070-582,634.
+
+Which records make the bridges. In the final (smoothed) graph no window bridge has a single record joining its far steps, because smoothing re-aligns blocks with POA, so we traced bridges in the seqwish graph of the same PAF (`--gfa-engine seqwish`, `bridgerec.py`: an edge joins two steps when a record's CIGAR puts a match run of at least 23 bp, seqwish --min-match-len, across them; a jump edge joins two steps whose S288C positions differ by more than 5 kb and that are each within 5 kb of their last S288C anchor).
+The seqwish FastGA graph has 1,518 bridge nodes (57 in the window 80,768-251,170), wfmash 29 (0). 899 FastGA bridges (27 in the window) have a jump edge, made by 506 records: 301 chain pieces, 170 inv_off (142 of them added by step 4b), 17 inv_near, 9 off, 5 near, 4 nochain. In the window: 9 inv_off (8 added by step 4b) and 2 chain pieces.
+Example: seqwish node 42086 joins S288C 131,342 and 207,272 (75,930 bp apart). IFO1802 122,329-122,702 and IFO1802 197,150-197,534 (74.8 kb apart on IFO1802) both align on the reverse strand to the same ZP591 161,982-162,355 and CR85 166,941-167,314 (373 to 384 bp, identity 0.93 to 0.96). The IFO1802-ZP591 record lies 43,300 bp off the pair's chain diagonal; the plane sweep dropped it and step 4b added it back.
+
+Tests (results/filter-paths/filter-paths.tsv; all 21 paths spell their input in every graph; bridges on the final graph by bridges.py; ALT alleles over all levels by impg gfa2vcf -r S288C):
+
+| setting | PAF kept | nodes | bp | bridges chrV / window | max bridge span | LV=0 records | largest LV=0 REF (POS) | SNV | indel |
+|---|---|---|---|---|---|---|---|---|---|
+| FastGA default (1:1) | 7,054 | 242,406 | 1,329,231 | 2,124 / 105 | 582,604 | 23,954 | 170,402 (80,768) | 50,061 | 4,160 |
+| FastGA many:many (wfmash setting) | 7,599 | 250,692 | 1,243,524 | 3,644 / 649 | 583,010 | 38,384 | 11,666 (266,873) | 51,243 | 4,246 |
+| FastGA --no-filter | 9,263 | 254,710 | 1,212,014 | 3,563 / 960 | 582,828 | 39,624 | 12,536 (266,018) | 52,263 | 4,512 |
+| FastGA --scaffold-jump 0 (plane sweep only) | 6,958 | 250,156 | 1,257,635 | 2,603 / 435 | 582,931 | 39,318 | 4,423 (274,131) | 51,442 | 4,206 |
+| FastGA --scaffold-jump 10k | 6,722 | 240,350 | 1,372,398 | 1,886 / 45 | 51,255 | 30 | 559,472 (6,668) | 49,797 | 4,175 |
+| FastGA --scaffold-filter 1:1 | 7,042 | 240,563 | 1,334,750 | 1,884 / 145 | 582,555 | NA | NA | NA | NA |
+| default PAF minus the 495 step-4b records | 6,559 | 240,695 | 1,352,477 | 1,768 / 7 | 582,951 | 33,356 | 7,511 (131,384) | 49,598 | 4,072 |
+| default PAF minus all 950 inv_off | 6,104 | 240,084 | 1,351,357 | 1,029 / 0 | 51,232 | 26,278 | 88,675 (386,619) | 49,922 | 4,131 |
+| default PAF, chain pieces and inv_near | 6,020 | 241,303 | 1,385,543 | 207 / 0 | 51,223 | 27,318 | 69,787 (386,638) | 50,169 | 4,208 |
+| default PAF, chain pieces only | 5,911 | 235,581 | 1,403,092 | 172 / 0 | 51,509 | 25,862 | 69,908 (386,530) | 49,137 | 3,892 |
+| default PAF, longest record per pair | 286 | 121,279 | 3,003,483 | 119 / 51 | 127,330 | 4,083 | 159,617 (351,961) | 24,327 | 1,918 |
+| wfmash default (many:many) | 198 | 195,763 | 1,547,595 | 106 / 0 | 20,933 | 43,494 | 21,579 (434,846) | 41,303 | 3,422 |
+| wfmash 1:1 (FastGA setting) | 198 | 195,763 | 1,547,595 | 106 / 0 | 20,933 | 43,494 | 21,579 (434,846) | 41,303 | 3,422 |
+| wfmash --scaffold-jump 0 | 206 | 195,421 | 1,543,128 | 109 / 0 | 20,945 | 43,102 | 21,563 (434,862) | 41,248 | 3,321 |
+
+PGGB -p 75 on the same chrV has 409 bridges (max span 63,152) and a largest LV=0 REF of 70,247 at 386,134 (results/site170k); the chain-only FastGA graph has its largest site at the same place (69,908 at 386,530).
+Removing the 495 records added by step 4b removes the 170 kb site (largest 7,511 bp, window bridges 105 to 7); removing all inverted off-chain records also removes the chromosome-wide bridges (max span 582,604 to 51,232). The largest LV=0 site does not follow the bridge count (FastGA --scaffold-jump 10k: 45 window bridges but one 559,472-bp site), so bridges and site size have to be read together.
+impg gfa2vcf rejects the `--scaffold-filter 1:1` graph and both seqwish-engine graphs: path ABA#0#chrV steps twice on node 175374 (4 bp; 46928 in fg_seqwish) and the GFA has no self-loop link for it (NA rows).

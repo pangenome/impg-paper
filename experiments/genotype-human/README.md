@@ -309,7 +309,11 @@ Graph construction in general, yeast12nd chrV (the Fig. 3d input, 21 sequences; 
 | FastGA (= Fig. 3d) | 315,887 | 1,329,231 | 5,767 | 24,681 | 75,928 | 64,749 | 0.9474 | 0.9894 (2,324 FN) | 0.9940 (1,394 FN) |
 | FastGA + pafchainer | 320,732 | 1,323,728 | 6,533 | 24,615 | 73,824 | 64,699 | 0.9040 | 0.9456 (11,903 FN) | 0.9394 (13,988 FN) |
 
-In yeast, merging the pieces leaves the loops almost unchanged (24,681 to 24,615 bp) and loses variants: recall against the minimap2 calls drops from 0.9894 to 0.9456 at the same precision (0.9968 both), and the strict sites shared with PGGB drop from 108,086 to 103,127. We did not look for the cause. Candidates are the gap alignments of up to 10 kb (exact WFA2, 5,8,2,24,1 scores, which differ from FastGA's) and merges across real rearrangements that our colinear rule accepts. pafchainer's output order changes between runs (bug 8): the graph comes from the first of 2 runs, whose PAF had the same counts as the second.
+In yeast, merging the pieces leaves the loops almost unchanged (24,681 to 24,615 bp) and loses variants: recall against the minimap2 calls drops from 0.9894 to 0.9456 at the same precision (0.9968 both), and the strict sites shared with PGGB drop from 108,086 to 103,127. Cause, one example (octopus02 strict outputs, `hap/eval/ti.CR85#0`): the CR85#0 SNV at S288C#0#chrV:485,004 (G to A) is a true positive in Fig. 3d and a false negative with pafchainer.
+The PAF does not explain it: all PAFs pass pafcheck (below), and in S288C 475,274-490,300 the S288C-to-CR85 forward records map 14,759 (FastGA) and 14,559 (pafchainer) S288C bases, 14,542 of them to the same CR85 base.
+The merged record does: pafchainer joins the CR85 reverse-strand pieces (an inversion relative to S288C) into one record, S288C 387,455-438,078 to CR85 376,119-427,103, and the top-level (LV=0) site of `impg gfa2vcf` that holds 485,004 then starts at 386,589 instead of 410,422 (REF 118,677 bp instead of 94,844 bp).
+vcfwave splits the CR85 allele of the 94,844 bp site into 5,673 records where CR85 is not REF, but leaves the CR85 allele of the 118,677 bp site (101,350 bp) as 1 record, so CR85 has 0 small calls in 440,000-500,000 (5,375 in Fig. 3d) and 3,096 of CR85's 3,159 new false negatives lie in this site.
+Why vcfwave keeps that allele whole: not checked. The other haplotypes that lose recall (IFO1802#0 0.9945 to 0.8972, ZP591#0 0.9952 to 0.8962): not checked. pafchainer's output order changes between runs (bug 8): the graph comes from the first of 2 runs, whose PAF had the same counts as the second.
 
 Bugs in pafchainer aca02fc (the first 5 seen in these runs, the others from reading the code):
 1. `chain_index.rs:211`, `:247`, `:321`, `:361`: `if let Ok(entry) = parse_from_line(...)` drops any record it cannot parse, without a message (sweepga `ch:Z:chain_N` records: 6,468 of 6,468 dropped, exit 0). Fix: return the parse error.
@@ -324,9 +328,63 @@ Bugs in pafchainer aca02fc (the first 5 seen in these runs, the others from read
 
 lib_wfa2 05aff63 (`src/affine_wavefront.rs`, read only): `impl Clone` at 226-232 copies the raw aligner pointer, so dropping both copies frees it twice (`Drop` at 243-249). `align(&self)` at 357 lets a caller keep the slice from `cigar()` (374) and align again through a shared reference, which overwrites that slice's memory. Fix: remove `Clone` (or deep-copy), make `align` take `&mut self`. In impg main 32933b8, `git grep` finds no clone of an `AffineWavefronts`: impg keeps thread-local aligners and uses them through `&mut`.
 
-Local fixes of bugs 1 to 5: pafchainer branch `fix/chain-checks` (worktree `~/git/pafchainer-wt-fix`, commits 993d5dd and 0eedae5, not pushed). On the 3 tagged PAFs its records equal those of aca02fc in columns 1-12 and CIGAR (6,237, 8,298 and 14,397); on sweepga tags it exits 1 with the record named; on sweepga's grouping it exits 101 with "entries not colinear"; `65-breaks-all.sh` used it after the segmentation faults above.
+Fixes of bugs 1 to 6 and 9: pafchainer branch `fix/chain-checks` (worktree `~/git/pafchainer-wt-fix`, commits 993d5dd, 0eedae5 and 1a3e682, 1 unit test; waveygang/pafchainer#13, opened by the user on 2026-12-19). With 1a3e682, 77 of 14,397 RPN1 records change their CIGAR (an indel inside the eroded part removed) and SPI1 and GDF3 do not change; all 3 outputs and yeast chrV (975 records) pass pafcheck with 0 errors. With 993d5dd and 0eedae5, on the 3 tagged PAFs its records equal those of aca02fc in columns 1-12 and CIGAR (6,237, 8,298 and 14,397); on sweepga tags it exits 1 with the record named; on sweepga's grouping it exits 101 with "entries not colinear"; `65-breaks-all.sh` used it after the segmentation faults above.
 
 How impg would use it as a library: impg's graph path filters the alignments with sweepga `filter_and_write` (sweepga `align_pipeline.rs:484`, called from impg `src/commands/graph.rs:764`) and then gives the PAF to seqwish. The merge belongs after the filter and before the PAF is written, in sweepga, so that `impg align`, `impg graph` and `impg query -o gfa` all get it: `merge_colinear(records, sequences, params) -> Result<Vec<Record>>`, with the grouping of `60-paf-chain-tags.py` (about 60 lines) inside, sequences from the FASTA readers sweepga already has, no `ch:Z` tag, no file index. From pafchainer this takes `process_chain` (`main.rs:255-562`, about 300 lines) and `cigar.rs` (336 lines), with bugs 2, 5 to 8 fixed. It drops `chain_index.rs` (398 lines), the htslib reader and the SAM writer. lib_wfa2 is already an impg dependency at the same commit.
+
+### Does pafchainer make the graph less problematic? Bridge nodes on yeast chrV (user 2026-12-19)
+
+Setup (`66-yeast-bridges.sh`, octopus07, impg main 32933b8, `--deterministic`, 32 threads for every graph, table `tables/pafchainer.bridges.tsv`): `impg align` on yeast12nd chrV gives the FastGA PAF that `impg graph` filters internally (7,054 records), and `impg graph -a` of it with `--no-filter` gives the fig3-32933b8 graph byte for byte (md5 a17835e2d9e9).
+A bridge node is a node whose path steps get S288C positions more than 5 kb apart (`indel-concordance/bridges.py`).
+All 21 paths spell their input sequences in all 5 graphs.
+
+| graph | nodes | bp | bridges | bridges spanning > 50 kb | largest bridge span | bridges touching 80,768-251,170 | largest LV=0 site (start) |
+|---|---|---|---|---|---|---|---|
+| FastGA (= fig3-32933b8) | 242,406 | 1,329,231 | 2,124 | 1,687 | 582,604 | 105 | 170,402 (80,768) |
+| FastGA + pafchainer | 242,212 | 1,324,731 | 2,490 | 1,762 | 582,845 | 160 | 169,694 (80,822) |
+| FastGA, longest record per pair | 121,279 | 3,003,483 | 119 | 50 | 127,330 | 51 | 159,617 (351,961) |
+| FastGA + pafchainer, longest record per pair | 228,282 | 1,436,475 | 211 | 0 | 48,115 | 0 | 88,764 (386,530) |
+| wfmash (`impg graph --aligner wfmash`) | 195,763 | 1,547,595 | 106 | 0 | 20,933 | 0 | 21,579 (434,846) |
+
+pafchainer alone does not make the graph less problematic (2,124 to 2,490 bridges, the 170 kb site stays).
+The bridges come from the records pafchainer leaves alone (repeat hits), not from the overlapping pieces.
+Keeping one record per pair after pafchainer removes the bridges over 50 kb (1,687 to 0) and shrinks the largest site from 170,402 to 88,764 bp, but it also drops every real second alignment.
+impg 32933b8 wrote the FastGA + pafchainer + longest graph with a path step `>33761 >33761` (IFO1802#0) and no L line for it, so `impg gfa2vcf` stops with "no 0M link"; `68-gfa-missing-links.py` adds the missing link before gfa2vcf (1 link in this graph, 0 in the others).
+wfmash on octopus07 needs libgsl.so.23, libgslcblas.so.0, libhts.so.3 and libjemalloc.so.2, copied from octopus01 to `octopus07:/tmp/impg-paper/wfmash-libs`.
+Strict comparisons with PGGB for these graphs: running (FastGA reuses the fig3-32933b8 one, whose vcfwave step took 11.6 h).
+
+### pafchainer followed by wfmash-like length and identity filters (user 2026-12-19)
+
+Question: after pafchainer the main alignment of a pair is long and repeat hits stay short, so does a length or identity filter remove the repeats without losing homology or inversions?
+Setup (`70-chained-filters.sh`, octopus07, 32 threads, `--deterministic`, tables `tables/pafchainer.filters*.tsv`): filters on the pafchainer PAF of the section above, by query aligned length (5 kb, 15 kb), by identity (PAF column 10 over column 11, 0.85, 0.90) and the 4 combinations.
+Each PAF becomes 2 graphs with `impg graph -a PAF --no-filter`: impg main 32933b8, and the inversion-keeping prototype impg-invfull-b983f53 (its sweepga flank rescue does not run with `-a`).
+"Chromosome-end bridges" join S288C positions within 30 kb of both ends (min <= 30,000, max >= 553,092).
+"Inversions kept" counts SyRI INV calls (70) whose shared bp are mostly in opposite orientation in the prototype graph (`indel-concordance/invgraph.py`); impg main keeps 0 of 70 in every setting.
+"bp aligned to S288C" is the CR85#0 bp covered by a record with S288C (`71-paf-vs-ref.py`); CR85#0, IFO1802#0 and ZP591#0 are the divergent clade (about 80% identity to S288C).
+
+| PAF | records | bridges (main) | in 80,768-251,170 | chromosome ends | largest LV=0 site (main) | inversions kept of 70 (prototype) | CR85#0 bp aligned to S288C |
+|---|---|---|---|---|---|---|---|
+| FastGA | 7,054 | 2,124 | 105 | 469 | 170,402 | 66 | 459,731 |
+| pafchainer | 975 | 2,490 | 160 | 411 | 169,694 | 68 | 523,657 |
+| length >= 5 kb | 624 | 1,990 | 103 | 0 | 566,052 | 60 | 519,839 |
+| length >= 15 kb | 433 | 316 | 0 | 0 | 559,472 | 27 | 519,839 |
+| identity >= 0.85 | 401 | 1,969 | 1 | 66 | 61,553 | 29 | 0 |
+| identity >= 0.90 | 254 | 5,835 | 1 | 33 | 582,885 | 25 | 0 |
+| length >= 5 kb, identity >= 0.85 | 205 | 1,563 | 0 | 0 | 148,168 | 23 | 0 |
+| length >= 5 kb, identity >= 0.90 | 161 | 1,113 | 0 | 0 | 148,280 | 19 | 0 |
+| length >= 15 kb, identity >= 0.85 | 165 | 1 | 0 | 0 | 21,579 | 0 | 0 |
+| length >= 15 kb, identity >= 0.90 | 130 | 1 | 0 | 0 | 20,943 | 0 | 0 |
+
+An identity filter of 0.85 removes every alignment of CBS432#0, YPS138#0, CR85#0, IFO1802#0 and ZP591#0 to S288C (CR85#0 459,731 bp with FastGA, 0 bp), so the low bridge counts of the identity settings come from cutting the divergent sequences out of the S288C graph, as the measured identities predicted (bridge records median 0.918, chain pieces 0.806).
+A length filter keeps the homology (CR85#0 519,839 bp aligned to S288C at 5 kb and 15 kb, 523,657 bp without filter) and removes the chromosome-end bridges (411 to 0 at 5 kb), but at 15 kb it loses inversions (27 of 70 kept, 68 without filter) and both length settings give an LV=0 site of about 560 kb (566,052 bp at 5 kb), which we did not investigate.
+No setting removes the bridges and keeps both homology and inversions. The 2 settings that look like wfmash (15 kb plus identity, 1 bridge, largest site 21,579 bp) keep 0 inversions and no S288C alignment of the divergent clade.
+Per-sequence bp covered by no record: `tables/pafchainer.filters.unaligned.tsv`. With length >= 15 kb and identity >= 0.85, CIH#1 has 12,991 bp unaligned and pafchainer alone leaves 2 bp.
+
+### Every PAF checked with pafcheck (user 2026-12-19)
+
+pafcheck (guix pafcheck-github-0.1.0-6aad6af) against the sequences, `67-pafcheck-human.sh` and the checks inside `66-yeast-bridges.sh` and `70-chained-filters.sh`, table `tables/pafchainer.pafcheck.tsv`: 688 PAFs, 0 rejected.
+These are 18 case-region PAFs (3 regions times FastGA, wfmash, tagged, pafchainer, longest, longest without pafchainer), 652 PAFs of the 326 regions (FastGA and pafchainer), 3 yeast PAFs of impg 4c9ab4f, 5 yeast PAFs of impg 32933b8 and 10 filtered yeast PAFs.
+So no table above was built from a PAF that pafcheck rejects.
 
 ### Cost of `--deterministic` (`41-det-cost-all.sh`, `44-det-cost-summary.py`)
 

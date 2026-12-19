@@ -42,11 +42,15 @@ one() {
 }
 export -f one; export D X
 mkdir -p vcf eval
-cut -f1 impg.cov.tsv | tail -n +2 > haplotypes.txt
-diff haplotypes.txt "$D/truth/haplotypes.txt"
+# a second path of the reference haplotype (ENA region: S288C chrII) is not evaluated, as in 02-truth.sh; nor a haplotype with
+# no base on the reference path in one of the two graphs (MAL1 region: AIC)
+awk -F'\t' 'FNR > 1 {c[$1] = c[$1] (FNR == NR ? "" : ",") $2} END {for (h in c) print h "\t" c[h]}' impg.cov.tsv pggb.cov.tsv | sort > cov.both.tsv
+awk -F'\t' -v r="${REFP%#*}" '$1 != r && $2 !~ /(^|,)0(,|$)/ {print $1}' cov.both.tsv > haplotypes.txt
+log "haplotypes not evaluated (reference, or 0 bp on the reference path in impg,pggb): $(awk -F'\t' -v r="${REFP%#*}" '$1 == r || $2 ~ /(^|,)0(,|$)/ {printf "%s (%s) ", $1, $2}' cov.both.tsv)"
+comm -23 haplotypes.txt "$D/truth/haplotypes.txt" | { ! grep .; }   # every evaluated haplotype has minimap2 calls
 xargs -P 11 -I{} bash -c 'one {}' < haplotypes.txt
 for h in $(cat haplotypes.txt); do for c in pi ti tp tif tpf; do log "$c $h: $(grep -A2 'Threshold' "eval/$c.$h/summary.txt" | tail -1 | tr -s ' ')"; done; done
-grep -il 'too complex\|skipped' eval.*.log | while read -r f; do log "$f: $(grep -ic 'too complex\|skipped' "$f") regions too complex or skipped"; done
+{ grep -il 'too complex\|skipped' eval.*.log || [ $? -eq 1 ]; } | while read -r f; do log "$f: $(grep -ic 'too complex\|skipped' "$f") regions too complex or skipped"; done
 python3 -I "$X/summarize_eval.py" "$H" > eval.summary.tsv
 column -t eval.summary.tsv >&2
 log "end 03-hapeval"

@@ -255,3 +255,35 @@ AIS#1 still shares 0.968 of its bp with S288C (0.969 in the baseline) and has no
 Inside the chromosome-wide site, the next level still has long sites: LV=1 579,270 bp at 345 (500), 118,736 bp at 386,530 and 59,949 bp at 118,298 (1k), 118,719 bp at 386,641 (5k).
 `--repeat-max 1` keeps the 170 kb site (169,748 bp, 52 window bridges).
 No setting removed the site, so we did not run the strict comparison with PGGB.
+
+## The Fig. 3e indel drop comes from the POA scoring default (2026-12-19, `22-region-bisect.sh`, `23-region-truth.sh`, `gappairs.py`, results/bisect-region/)
+
+Question: which impg commit between a39d01a and 32933b8 lowers the indels of the Fig. 3e region graphs (ENA 259 to 65 with vg deconstruct -a), and are the lost indels real?
+We rebuilt the 5 region graphs with the fig3-impg-main/run.sh commands (FastGA PAF md5 41444f7b, `query -d 10k -o gfa --deterministic`, octopus11, 16 threads) with impg a39d01a, 5d53894 (before the POA change), 4c9ab4f (merge of 728afbe "POA scoring default 2,4,6,2,24,1"), 32933b8, and 32933b8 with `--poa-scoring 5,4,6,2,24,1` (the old default) and `1,4,6,2,26,1` (PGGB).
+The 32933b8 graphs have the md5 of the fig3-32933b8 graphs (ACT1 10f8518b, ENA ed91209b). The a39d01a rerun matches the lambda01 graphs for MAL1 and ASP3 but not for ACT1, CUP1, ENA (a39d01a was not run-to-run stable: vg -a ACT1 218 against 219, CUP1 257 against 233, ENA 240 against 259).
+
+Indel ALT alleles, vg deconstruct -a (impg gfa2vcf of the same impg in parentheses), results/bisect-region/types.tsv:
+
+| region | a39d01a | 5d53894 | 4c9ab4f | 32933b8 | 32933b8 POA 5,4,6,2,24,1 | 32933b8 POA 1,4,6,2,26,1 |
+|---|---|---|---|---|---|---|
+| ACT1 | 218 (215) | 218 (200) | 93 (76) | 93 (123) | 218 (285) | 47 (60) |
+| CUP1 | 257 (293) | 259 (269) | 86 (106) | 86 (112) | 259 (296) | 43 (39) |
+| ENA | 240 (287) | 248 (284) | 65 (67) | 65 (86) | 248 (356) | 31 (38) |
+| MAL1 | 157 (160) | 155 (156) | 35 (13) | 35 (40) | 149 (164) | 31 (32) |
+| ASP3 | 4 (0) | 4 (0) | 4 (0) | 4 (4) | 4 (4) | 4 (4) |
+
+The drop is all in 728afbe (5d53894 to 4c9ab4f, one constant changed: match score 5 to 2), and the old score on 32933b8 brings the counts back.
+Mechanism: the spoa gap cost is g + (L-1)e. With match 5, an insertion plus a deletion of 1 bp (cost 6 + 6) that aligns one more base (+5) beats two mismatches (cost 4 + 4). With match 2 the two mismatches win.
+Example: ACT1 region (S288C chrVI:49,092-61,032), S288C CGGGA at chrVI:50,583-50,587, CBS432 CTGGG. Match 5 writes a 1 bp insertion after 50,583 and a 1 bp deletion at 50,587 (6 haplotypes: AIS#2, IFO1802, CBS432, YPS138, CR85, ZP591). Match 2 and minimap2 (asm20, the strict truth set) write two SNVs, G>T at 50,584 and A>G at 50,587.
+
+Real or artefact: gfa2vcf of the two 32933b8 graphs (default and 5,4,6,2,24,1) against minimap2 -x asm20 calls of each region sequence (strict-compare.sh, rtg vcfeval per haplotype, "ti" rows, results/bisect-region/truth.tsv), and per-haplotype indels classed by `gappairs.py` (within 10 bp: same type and length as a minimap2 indel = truth, an opposite indel of the same length in the same haplotype = gap pair, results/bisect-region/gappairs.tsv).
+
+| region | minimap2 indels found, 2 / 5 | indel calls, 2 / 5 | FP, 2 / 5 | gap-pair indels, 2 / 5 | indels near a minimap2 indel, 2 / 5 | minimap2 indels |
+|---|---|---|---|---|---|---|
+| ENA | 162 / 163 | 179 / 239 | 16 / 11 | 16 / 74 | 104 / 109 | 214 |
+| ACT1 | 264 / 264 | 320 / 487 | 5 / 5 | 30 / 213 | 205 / 217 | 265 |
+| CUP1 | 136 / 133 | 153 / 226 | 9 / 17 | 30 / 90 | 108 / 103 | 212 |
+| MAL1 | 13 / 13 | 14 / 22 | 0 / 0 | 0 / 7 | 13 / 14 | 36 |
+
+Both scores find the same minimap2 indels (ACT1 264 and 264). The extra indels of match 5 are gap pairs (ACT1 213 against 30): rtg counts them as true calls only because together they spell the same haplotype as minimap2's SNVs.
+`03-hapeval.sh` now skips the reference haplotype's other paths (ENA: S288C chrII) and haplotypes with 0 bp on the reference path (MAL1: AIC), and no longer fails when no rtg region is too complex.

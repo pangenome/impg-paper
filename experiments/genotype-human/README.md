@@ -650,7 +650,7 @@ QVs > 33 (`tables/cnvar.accuracy.tsv`; same pair against cosigt.fair; GRCh38 cal
 | SYNG | pilot | 3,049 (1,050, 20) | 2,986 (1,002, 20) | 3,072 (1,082, 17) | 3,024 (1,041, 16) |
 | SYNG | holdout | 6,117 (1,952, 36) | 5,997 (1,868, 36) | 6,168 (1,983, 31) | 6,066 (1,919, 32) |
 
-Time (`tables/cnvar.time.tsv`, r461 total with its genotype step replaced by the variant's): holdout FastGA 5.586 h (0, a) and 6.254 h (b, ab) wall-sum, the cos step 0.089 h against 0.757 h (the GAF read for the edges); wfmash 6.328 h and 6.984 h; SYNG 2.866 h (0), 2.862 h (a), 2.939 h (b), 2.934 h (ab); cosigt.fair 13.542 h. Peak RSS of the genotype step: graph 320 to 377 MB, SYNG 2,915 to 2,948 MB.
+Time (`tables/cnvar.time.tsv`, r461 total with its genotype step replaced by the variant's): holdout FastGA 5.586 h (0, a) and 6.254 h (b, ab) wall-sum, the cos step 0.089 h against 0.757 h (the GAF read for the edges); wfmash 6.328 h and 6.984 h; SYNG 2.866 h (0), 2.862 h (a), 2.939 h (b), 2.934 h (ab); cosigt.fair 13.542 h. Peak RSS of the genotype step: graph 320 to 380 MB, SYNG 2,850 to 2,948 MB.
 
 What the node-count bags miss, over all 326 regions (`tables/cnvar.diag.tsv`, from the variant 0 logs):
 

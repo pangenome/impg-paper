@@ -68,11 +68,11 @@ For a single region, \texttt{impg query}, \texttt{impg graph} and \texttt{impg g
 Genotypes of reads simulated from left-out haplotypes matched the true haplotype in \pending{Y6}{fraction of regions} (Fig.~\ref{fig:genotype}a), and public reads gave \pending{Y6}{result} (Fig.~\ref{fig:genotype}b).
 \authornote{accessions of the public yeast reads}
 On the COSIGT benchmark, COSIGT reached 93.9\% (CMRG) and 96.7\% (SV regions) high-quality calls at 30X~\citep{Bolognini2026cosigt}.
-\texttt{impg genotype} follows the steps of COSIGT, and on COSIGT's own region graphs we obtained the same haplotype pair with both tools in 1,630 of 1,630 sample-regions.
-On 5 samples at 30X and the 326 CMRG regions, with 4 jobs of 8 threads for each tool on the same host, we called 3,112 of 3,246 haplotypes with a quality value above 33 with COSIGT, and 3,112 with impg on region graphs built from wfmash alignments and a minimum match length of 101 bp, as in PGGB.
-With wfmash alignments, the impg calls took 8.9 h of summed wall time against 17.6 h for COSIGT (Fig.~\ref{fig:genotype}c).
+\texttt{impg genotype} follows the steps of COSIGT, and on COSIGT's own region graphs we obtained the same haplotype pair with both tools in 1,630 of 1,630 sample-regions with \texttt{--node-weight none}, and in 1,512 with the default rarity weight.
+On 5 samples at 30X and the 326 CMRG regions, with 4 jobs of 8 threads for each tool on hosts with the same CPU and memory, we called 3,106 of 3,246 haplotypes with a quality value above 33 with COSIGT and 3,118 with impg, and on 10 more samples 6,078 and 6,098 of 6,484.
+The impg calls took 3.6 h of summed wall time against 10.8 h for COSIGT on the 5 samples, and 5.6 h against 13.5 h on the 10 samples (Fig.~\ref{fig:genotype}c).
 \pending{H6}{all 38 samples and the SV regions}
-% src: experiments/genotype-human/README.md (c82ea64, 2026-12-18): cosigt.fair 3,112, graph.wfmash.k101 3,112 (tux, cost equal to plain wfmash there: 4.59 vs 4.53 h), graph.wfmash 3,108 on lambda01 8.872 h wall-sum vs cosigt.fair 17.557 h, default FastGA path 3,083 in 6.513 h. Published COSIGT calls on the 5 samples 3,113.
+% src: experiments/genotype-human/tables/r461.accuracy.tsv and r461.time.tsv (a322c3d, impg 50e977a, tux06-09 AMD EPYC 9274F): pilot cosigt.fair.tux 3,106 (10.791 h), r461.impg.fastga 3,118 (pilot.impgd 3.626 h), wfmash 3,120, wfmash.k101 3,119; holdout cosigt.fair 6,078 (13.542 h), impg FastGA 6,098 (5.579 h), wfmash 6,115 (6.372 h). Same pair on COSIGT graphs: idf.pr_check.tsv 1,630 (none) and 1,512 (sqrt-idf).
 
 \subsection{What is conserved, what varies, and what moves between chromosomes?}
 \begin{figure*}[t]

@@ -25,11 +25,17 @@ VCFWAVE=${VCFWAVE:-/scratch/guarracino/tmp/impg-paper/indels/bin/vcflib-b6f022c/
 log "start 01-normalize: VCFWAVE_OPTS='$VCFWAVE_OPTS', D=$D, bcftools $(bcftools --version | head -1), vcfwave $VCFWAVE (md5 $(md5sum < "$VCFWAVE" | cut -c1-12))"
 samtools faidx "$D/in/chrV.fa.gz" "$REFP" > ref.fa; samtools faidx ref.fa
 cp "$D/in/impg.vcf" impg.raw.vcf; cp "$D"/in/*.final.S288C.vcf pggb.raw.vcf
-bcftools view -i 'INFO/LV=0' pggb.raw.vcf -Ov -o pggb.lv0.raw.vcf
+# STRICT_POP: lv0 keeps the LV=0 records (bcftools view -i 'INFO/LV=0'); vcfbub runs vcfbub $VCFBUB_OPTS (default -l 0 -a 10000:
+# LV=0 records, an LV=0 site with an allele over 10 kb replaced by its children, as PGGB does for its decomposed VCF) on both
+# tools; the output keeps the name *.lv0.raw.vcf in both modes
+STRICT_POP=${STRICT_POP:-lv0}; VCFBUB=${VCFBUB:-/moosefs/guarracino/git/vcfbub/target/release/vcfbub}; VCFBUB_OPTS=${VCFBUB_OPTS:--l 0 -a 10000}
+top() { case $STRICT_POP in lv0) bcftools view -i 'INFO/LV=0' "$1" -Ov -o "$2" ;; vcfbub) "$VCFBUB" $VCFBUB_OPTS -i "$1" > "$2" ;; *) log "STRICT_POP '$STRICT_POP' is not lv0 or vcfbub"; exit 1 ;; esac; }
+log "strict top level: STRICT_POP=$STRICT_POP$([ "$STRICT_POP" = vcfbub ] && echo ", $VCFBUB ($("$VCFBUB" -V), md5 $(md5sum < "$VCFBUB" | cut -c1-12)) $VCFBUB_OPTS")"
+top pggb.raw.vcf pggb.lv0.raw.vcf
 # povu with enclosing sites (pangenome/povu#37, PS tag in the header) writes parents too: strict keeps its top level as for PGGB
 IMPG_STRICT_IN=impg.raw.vcf
 if grep -q '^##INFO=<ID=PS,' impg.raw.vcf; then
-  bcftools view -i 'INFO/LV=0' impg.raw.vcf -Ov -o impg.lv0.raw.vcf; IMPG_STRICT_IN=impg.lv0.raw.vcf
+  top impg.raw.vcf impg.lv0.raw.vcf; IMPG_STRICT_IN=impg.lv0.raw.vcf
 fi
 log "impg strict input: $IMPG_STRICT_IN ($(grep -vc '^#' $IMPG_STRICT_IN) records)"
 for v in impg pggb pggb.lv0; do

@@ -514,6 +514,41 @@ On the holdout, `sqrt-idf` adds 65 QVs > 33 with FastGA (6,020 to 6,085, two-sid
 Per region (holdout): FastGA + sqrt-idf has more QVs > 33 than the baseline in 23 regions and fewer in 15, wfmash + sqrt-idf 24 and 14. Pilot: 16 and 14, 17 and 15.
 Without the COSIGT mask, idf loses 28 (FastGA) and 57 (wfmash) holdout QVs: the IDF weight does not replace the mask.
 Time (`tables/idf.time.tsv`, 4,890 calls per aligner, same node and threads for every variant): `cos` none 0.1284 h wall-sum and 0.2926 CPU h, sqrt-idf 0.1285 h and 0.2919 CPU h (FastGA, tux07); wfmash (tux09) 0.1201 and 0.1202 h. Peak RSS 256.0 and 254.0 MB (FastGA). The shared steps per aligner: bwa-mem2 + gfainject 4.28 h, `impg project` 0.92 h wall-sum.
-Same pair as cosigt.fair drops (FastGA 3,059 to 2,995, wfmash 3,146 to 3,023) while QVs > 33 rise. We did not look at why.
+Same pair as cosigt.fair drops (FastGA 3,059 to 2,995, wfmash 3,146 to 3,023) while QVs > 33 rise. The next two sections explain why.
 Not done: the SYNG path (`impg map` packs, integer syncmer counts in `rank_cosigt`) has no `--node-weight`.
 Outputs: `lambda01:/moosefs/guarracino/impg-paper/genotype-human-idf/` (binary, calls, logs, steps, scores), packs on `tux07:/scratch/guarracino/tmp/impg-paper/holdout/idf/impgd/` and `tux09:/scratch/guarracino/tmp/impg-paper/holdout/idf/impgw/`. Regions list for the halves: `tux06:/scratch/guarracino/tmp/impg-paper/score-tux/W/cosigt-mode/regions.txt`.
+
+## impg PR #461: `--node-weight sqrt-idf` as the default (user 2026-12-20)
+
+PR: pangenome/impg#461, branch `genotype-node-weight`, head 4e907df (main 831df81 + 2 commits): `impg genotype cos --node-weight none|sqrt-idf`, default `sqrt-idf` (`idf` of the prototype dropped). cargo test on lambda01 (cores 64-95): 60 suites, 1,051 passed, 0 failed. CI green on ubuntu-latest, ubuntu-24.04-arm and macos-latest.
+Check that the PR is what we measured (`80-idf-pr-check.sh holdout`, PR binary md5 19927bee, no `--node-weight` flag): on the packs of `75-idf-run.sh`, the default call rows equal the prototype's `sqrt-idf` call rows in 4,890 of 4,890 sample-regions (FastGA, tux07) and 4,890 of 4,890 (wfmash, tux09). So `tables/idf.accuracy.tsv` holds the scores of the PR default.
+COSIGT's own graphs (`80-idf-pr-check.sh cosigtgraph`, tux09): COSIGT's PGGB graphs and gafpack coverage of the 5 pilot samples, as `21-cosigt-mode.sh` gafpack. With `--node-weight none`, impg calls COSIGT's pair in 1,630 of 1,630 sample-regions, as before. With the new default it calls COSIGT's pair in 1,512 of 1,630. Scored with `07-score.py` (`80-idf-pr-check.sh score`, tux06): QVs > 33 of 3,246, none 3,106 (COSIGT's own calls of that run, `cosigt.ours`, 3,106), sqrt-idf 3,119, GRCh38 calls 26 and 14, sqrt-idf has more QVs > 33 than none in 29 sample-regions and fewer in 16. Tables: `tables/idf.pr_check.tsv`, `tables/idf.cosigtgraph.score.tsv`.
+
+Paper numbers that depend on `impg genotype cos` calls (drafts/bioinformatics-2027-01, grep of sections and fig sources): only results paragraph of Fig. 4. Fig. 4a and 4b are yeast SYNG calls of `impg genotype-infer`, which does not read `--node-weight` (only `genotype cos` builds `GraphCosigtConfig`). Fig. 4c is a placeholder.
+- "on COSIGT's own region graphs we obtained the same haplotype pair with both tools in 1,630 of 1,630 sample-regions": true only with `--node-weight none`. Default: 1,512 of 1,630.
+- "3,112 with impg on region graphs built from wfmash alignments and a minimum match length of 101 bp" (`graph.wfmash.k101`, fair run): no rerun possible, `32-fair.sh` deleted the packs. Closest rerun on the same 5 samples (holdout graphs of impg 32933b8, wfmash without `--min-match-len 101`, tux): 3,106 none, 3,118 sqrt-idf, `cosigt.fair` of that run 3,106. Holdout 10 samples: 6,062 and 6,113, `cosigt.fair` 6,078.
+- "8.9 h against 17.6 h": `cos` is 301.8 s of the 8.872 h of `graph.wfmash` (`tables/fair.time.tsv`) and sqrt-idf changes its time by under 1% (0.1201 and 0.1202 h for 4,890 calls, tux09), so 8.9 h stands.
+- src comment: `graph.wfmash` 3,108 and FastGA 3,083 (fair run) have no packs either. Pilot reruns: FastGA 3,084 to 3,110, wfmash 3,106 to 3,118.
+
+## Why sqrt-idf picks the cosigt.fair pair less often
+
+Problem: on the holdout, impg + sqrt-idf calls the cosigt.fair pair in fewer sample-regions than impg without weight (wfmash 3,146 to 3,023 of 3,242, FastGA 3,059 to 2,995) while it gains QVs > 33.
+Example: SPRN (chr10_133402347_133439193), HG00741, wfmash. COSIGT and impg none call the two true haplotypes HG00741#1 and HG00741#2 (QVs 48.59 and 48.62). sqrt-idf keeps HG00741#2 and calls HG00438#2 instead of HG00741#1 (QV 42.57, still > 33). Under sqrt-idf the COSIGT pair ranks 6th, 0.40% below the top cosine.
+Method (`78-same-pair-list.py`, `78-same-pair-rank.sh`, `79-same-pair-tables.py`): for the 466 tool x sample-regions where the sqrt-idf pair differs from cosigt.fair (wfmash 219, FastGA 247), we reran `impg genotype cos --top-n 100000` (every pair ranked) with none and sqrt-idf on the same packs (prototype binary, tux07 and tux09), and read the rank and cosine of the cosigt.fair pair. The rank 1 of every rerun equals the stored call (932 of 932). Categories by QV > 33: both_hq (both pairs have 2 QVs > 33), equal_hq (same count, 0 or 1), impg_more_hq, cosigt_more_hq. Tables: `tables/same_pair.list.tsv`, `tables/same_pair.rank.tsv`, rankings in `lambda01:/moosefs/guarracino/impg-paper/genotype-human-idf/rank/`.
+
+wfmash: 156 sample-regions leave the cosigt.fair pair (none = cosigt.fair, sqrt-idf differs) and 33 join it, net -123.
+
+| category of the 156 | sample-regions | pairs that share 1 haplotype | cosigt.fair pair tied with the top (cosine within 1e-10) | cosigt.fair pair rank 2 / rank <= 5 | median cosine gap to the top | pair QV sum, sqrt-idf minus cosigt.fair: median, > 0, < 0 | pair with more true haplotypes: cosigt.fair, sqrt-idf |
+|---|---|---|---|---|---|---|---|
+| both_hq | 77 | 73 | 0 | 16 / 33 | 0.29% | -3.01, 31, 46 | 25, 13 |
+| equal_hq | 31 | 29 | 0 | 7 / 9 | 2.2% | +0.44, 20, 11 | 0, 5 |
+| impg_more_hq | 33 | 31 | 0 | 4 / 13 | 5.2% | +33.97, 33, 0 | 0, 28 |
+| cosigt_more_hq | 15 | 15 | 1 | 6 / 11 | 0.07% | -23.30, 0, 15 | 13, 0 |
+
+FastGA: 127 leave and 63 join (net -64): both_hq 63, equal_hq 25, impg_more_hq 24, cosigt_more_hq 15, with the same pattern (both_hq: 61 share 1 haplotype, 0 ties, median gap 0.17%, QV sum median -3.01).
+So the drop in same pair is not ties: sqrt-idf ranks pairs by different nodes, and in 108 of 156 (wfmash) the new pair has as many QVs > 33 as COSIGT's. In the both_hq group, sqrt-idf swaps one haplotype for another one with QV > 33 that is a little further from the truth more often than closer (46 against 31), and drops a true haplotype more often than it adds one (25 against 13). The pairs that change the QV > 33 count favour sqrt-idf, 33 against 15 sample-regions.
+Two more examples (wfmash):
+- IFITM3 (chr11_306851_330574), HG00741: cosigt.fair calls HG00741#1 and NA20129#2 (QVs 46.62 and 7.72), sqrt-idf calls both true haplotypes HG00741#1 and HG00741#2 (46.62 and 46.90). The cosigt.fair pair ranks 29th under sqrt-idf, 6.8% below the top.
+- MUC2 (chr11_1074875_1110511), HG01071: cosigt.fair calls both true haplotypes (48.82 and 48.98), sqrt-idf replaces HG01071#1 with HG00621#1 (QV 12.80). The cosigt.fair pair ranks 3rd, 0.007% below the top.
+Not done: which nodes carry the weight in each swap.
+

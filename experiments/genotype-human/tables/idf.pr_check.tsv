@@ -1,0 +1,5 @@
+check	sample_regions	identical
+pr461_default_vs_prototype_sqrt-idf.impgd	4890	4890
+pr461_default_vs_prototype_sqrt-idf.impgw	4890	4890
+pr461_cosigt_graphs_same_pair_as_cosigt.sqrt-idf	1630	1512
+pr461_cosigt_graphs_same_pair_as_cosigt.none	1630	1630

@@ -11,15 +11,17 @@
 # system and the processor support"), so COSIGT steps call the container's avx2 binary, the same file (md5 5c683083) as the impg path's.
 # Every step runs under GNU time (tux05: a wait4 timer with the same 4 numbers) into L/run/steps/TOOL.KEY.KIND.tsv:
 # tool, key, sample, step, exit, wall s, user s, sys s, peak RSS KiB.
+# Rerun with impg #461 (user 2026-12-20, 81-rerun461.sh): RUN (output dir), IMPGB (impg wrapper), IMPGC (commit file), SAMPLES_ONLY,
+# DET (default --deterministic; "" = Hogwild sort as the fair run), tools impgwk (wfmash + --min-match-len 101) and syng; packs kept (gzip).
 # Usage: 54-holdout-run.sh run TOOL CPUS PHASE   (PHASE = graph | sample)
 #        54-holdout-run.sh job TOOL KIND KEY     (KIND = index | graph | sample; called by run)
 set -euxo pipefail
 S0=$(cd "$(dirname "$0")" && pwd)
 export TZ=America/Phoenix; log() { echo "[$(date -Is)] $*" >&2; }
 L=/scratch/guarracino/tmp/impg-paper/holdout; W=$L/in; R=$W/cosigt-run/results; RES=$L/scripts/resources; PART=$W/partitions
-FA=$L/run; B=$L/wrap/impg; XB=$L/wrap/bwa-mem2; XG=$L/wrap/gfainject; CSMK=$W/cosigt_smk; T=8; NJ=4
+FA=${RUN:-$L/run}; B=${IMPGB:-$L/wrap/impg}; XB=$L/wrap/bwa-mem2; XG=$L/wrap/gfainject; CSMK=$W/cosigt_smk; T=8; NJ=4
 FLAG=$R/metadata/flagger/flagger_blacklist.bed; PX='grch38#1#'
-PILOT="HG00438 HG00621 HG00673 HG00733 HG00735"; HOLD=$(cat "$L/samples.txt"); SAMPLES="$PILOT $HOLD"
+PILOT="HG00438 HG00621 HG00673 HG00733 HG00735"; HOLD=$(cat "$L/samples.txt"); SAMPLES=${SAMPLES_ONLY:-"$PILOT $HOLD"}; IMPGC=${IMPGC:-$L/impg.commit}; DET=${DET---deterministic}
 img() { echo "$L/sandbox/$1"; }
 IMPG03=$(img 469a7c6e995f07af22004e073cba0d4d); BEDT=$(img 8613091c5a56028d920661e4cca4248b); PGGB=$(img 31c0f2aadef9399988ce21106c75d8a8)
 ODGI=$(img 0e337caa17af96219156ee4b1ba6847f); PANP=$(img ec62fef5627f396a3977745ecc7a5e05); RENV=$(img c1b4ea4c06154a066163ddf71077e600)
@@ -47,15 +49,15 @@ reads() { case " $PILOT " in *" $1 "*) echo "$R/samtools/fasta/$1/$C/$r/$r.mappe
 MODE=$1; TOOL=$2
 if [ "$MODE" = run ]; then
   CPUS=$3; PHASE=$4; FL=$FA/logs/$TOOL.$PHASE.${CPUS//,/_}.failed.tsv; mkdir -p "$FA/logs/$TOOL" "$FA/steps" "$FA/$TOOL"; : > "$FL"
-  log "start holdout $PHASE $TOOL on $(hostname -s): cores $CPUS ($(taskset -c "$CPUS" nproc) CPUs), $NJ jobs x $T threads, impg $($B --version) $(cat "$L/impg.commit"), samples $SAMPLES"
+  log "start holdout $PHASE $TOOL on $(hostname -s): cores $CPUS ($(taskset -c "$CPUS" nproc) CPUs), $NJ jobs x $T threads, impg $($B --version) $(cat "$IMPGC"), sort ${DET:-hogwild}, samples $SAMPLES"
   job() { taskset -c "$CPUS" xargs -P "$NJ" -I{} bash -c 'bash "'"$S0"'/54-holdout-run.sh" job '"$TOOL $1"' {} > "'"$FA/logs/$TOOL"'/{}.'"$1.${CPUS//,/_}"'.log" 2>&1 || echo -e "{}\t$?" >> "'"$FL"'"'; }
   REGS=$(awk '{print $3 - $2, $1 "_" $2 "_" $3}' "$RES/cmrgs_refined.hprcy1.bed" | sort -k1,1nr | cut -d' ' -f2)   # largest first
   if [ "$PHASE" = graph ]; then
-    cut -f1 "$RES/cmrgs_refined.hprcy1.bed" | sort -uV | job index
-    echo "$REGS" | job graph
+    if [ "$TOOL" = syng ]; then cut -f1 "$RES/cmrgs_refined.hprcy1.bed" | sort -uV | job graph
+    else cut -f1 "$RES/cmrgs_refined.hprcy1.bed" | sort -uV | job index; echo "$REGS" | job graph; fi
   else
     for s in $HOLD; do while [ ! -s "$W/recruit/$s.done" ]; do log "waiting for the reads of $s ($W/recruit/$s.done)"; sleep 120; done; done
-    echo "$REGS" | job sample
+    if [ "$TOOL" = syng ]; then cut -f1 "$RES/cmrgs_refined.hprcy1.bed" | sort -uV | job sample; else echo "$REGS" | job sample; fi
   fi
   nf=$(wc -l < "$FL"); log "end holdout $PHASE $TOOL: $nf failed jobs"; [ "$nf" -eq 0 ]; exit 0
 fi
@@ -69,7 +71,7 @@ if [ "$KIND" = sample ]; then
 else
   [ ! -s "$OUT/graph.done" ] && [ ! -s "$OUT/done" ] || { log "$TOOL $KEY done before, kept"; exit 0; }
   mkdir "$OUT" 2> /dev/null || { log "$TOOL $KEY started by another runner, skipped"; exit 0; }
-  [ "$KIND" = index ] || while [ ! -s "$FA/$TOOL/$C/done" ]; do log "$TOOL $KEY: waiting for the $C index"; sleep 10; done
+  [ "$KIND" = index ] || [ "$TOOL" = syng ] || while [ ! -s "$FA/$TOOL/$C/done" ]; do log "$TOOL $KEY: waiting for the $C index"; sleep 10; done
 fi
 : > "$TAB"
 log "start $TOOL $KIND $KEY: $T threads, CPUs $(taskset -cp $$ | sed 's/.*: //')"
@@ -117,8 +119,9 @@ impg*.graph)
   r=$KEY; O=$OUT; x=${r#*_}; ST=${x%_*}; EN=${x#*_}; cd "$O"
   # COSIGT's region filter inside impg query (impg #447); impgw: wfmash with PGGB's wfmash settings where impg has flags (32-fair.sh impgw)
   case $TOOL in impgd) WF="";; impgfm1k) WF="--min-map-length 1k";; impgfmk) WF="--min-map-length 1k --min-match-len 101";;
+    impgwk) WF="--wfmash --map-pct-identity 90 --num-mappings 2:2 --min-aln-length 25000 --sparsify wfmash:auto --no-filter --min-match-len 101";;
     impgw) WF="--wfmash --map-pct-identity 90 --num-mappings 2:2 --min-aln-length 25000 --sparsify wfmash:auto --no-filter";; *) log "unknown impg tool $TOOL"; exit 1;; esac
-  WF="$WF --deterministic"
+  WF="$WF $DET"
   step - query - "$B query -a $PAF -i $FA/$TOOL/$C/$C.impg -r '${PX}$C:$ST-$EN' $WF --no-merge --exclude-bed $FLAG --pair-merge 200000 --span-flanks 1000 --sequence-files $PART/$C.fa.gz $W/graph-ref/$C.grch38.fa.gz -o gfa --force-large-region -O $O/g.gfa -t $T -v 1 > $O/query.log 2>&1"
   step - paths - "python3 -I $S0/gfa_paths.py $O/g.gfa > $O/paths.fa"
   log "$r: $(grep -c '^S' g.gfa) nodes, $(grep -c '^P' g.gfa) paths, graph md5 $(md5sum < g.gfa | cut -c1-8)"
@@ -131,9 +134,26 @@ impg*.sample)
     step "$s" project - "$B project --gfa $O/g.gfa --gaf $O/$s.gaf --graph-contribution-model length-normalized --weight-queries -o pack-tsv -O $O/$s.pack.tsv -t $T > $O/$s.project.log 2>&1"
     step "$s" cos - "$B genotype cos --graph $O/g.gfa -p $O/$s.pack.tsv --ploidy 2 --top-n 1 --graph-contribution-model length-normalized -t $T > $O/$s.cos.tsv 2> $O/$s.cos.log"
     log "$r $s: $(wc -l < "$s.gaf") GAF records, call $(grep -v '^#' "$s.cos.tsv" | head -1 | cut -f1-9); $(grep -h 'node mask' "$s.cos.log" | tail -1)"
-    rm "$s.gaf" "$s.pack.tsv"
+    rm "$s.gaf"; gzip -1 "$s.pack.tsv"
   done
   rm -f paths.fa.*; echo 0 > "$O/done";;
+syng.graph)
+  # one SYNG index per chromosome: the 77 haplotype sequences of the partition plus GRCh38 (as 32-fair.sh syng)
+  cd "$OUT"; step - syng_index - "cat $PART/$C.fa.gz $W/graph-ref/$C.grch38.fa.gz > $OUT/panel.fa.gz && $B syng -f $OUT/panel.fa.gz -o $OUT/panel -t $T -v 1 > $OUT/syng.log 2>&1"
+  rm panel.fa.gz; echo 0 > "$OUT/graph.done";;
+syng.sample)
+  # 32-fair.sh syng: the sample's reads of the chromosome's regions, each read once; GAF and pack kept for rescoring (gzip GAF after infer)
+  cd "$OUT"; awk -v c="$C" -v OFS='\t' '$1 == c {print "grch38#1#" $1, $2, $3, $1 "_" $2 "_" $3}' "$RES/cmrgs_refined.hprcy1.bed" > targets.bed
+  for s in $SAMPLES; do
+    while read -r g st en r; do reads "$s"; done < targets.bed | tr ' ' '\n' > "$s.reads.list"
+    step "$s" reads - "xargs zcat < $OUT/$s.reads.list | awk '/^>/ {h = \$0; next} {k = h \"\t\" \$0; if (!(k in seen)) {seen[k] = 1; print h; print \$0}}' > $OUT/$s.fa"
+    step "$s" map_pack - "$B map -a $OUT/panel -q $OUT/$s.fa -o pack -O $OUT/$s.pack -t $T > $OUT/$s.map.pack.log 2>&1"
+    step "$s" map_gaf - "$B map -a $OUT/panel -q $OUT/$s.fa -o gaf -O $OUT/$s.gaf -t $T > $OUT/$s.map.gaf.log 2>&1"
+    step "$s" infer - "$B genotype-infer -a $OUT/panel -p $OUT/$s.pack --gaf $OUT/$s.gaf --target-bed $OUT/targets.bed --ploidy 2 --stitch none --sequence-files $PART/$C.fa.gz $W/graph-ref/$C.grch38.fa.gz -t $T -O $OUT/$s.default.calls.tsv > $OUT/$s.infer.log 2>&1"
+    log "$C $s: $(grep -c '^>' "$s.fa") reads, $(grep -vc '^#' "$s.default.calls.tsv") call rows, $(grep -c NO_CALL "$s.default.calls.tsv" || [ $? = 1 ]) NO_CALL"
+    rm "$s.fa"
+  done
+  echo 0 > "$OUT/done";;
 *) log "unknown $TOOL.$KIND"; exit 1;;
 esac
 log "end $TOOL $KIND $KEY"

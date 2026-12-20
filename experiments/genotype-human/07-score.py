@@ -95,7 +95,8 @@ def graph_cosigt_call(r, s, c=None, fair=False):
     return [parse_iv(x['haplotype.1']), parse_iv(x['haplotype.2'])], 'ok'
 syng_cache = {}
 def syng_call(r, s, rule, c):
-    p = f'{W}/fair/syng/{c}/{s}.default.calls.tsv' if rule == 'fair' else f'{SYNGD}/{c}/{s}.{rule}.calls.tsv'
+    # rule 'syng:DIR/SUFFIX' (FAIR_EXTRA, 81-rerun461.sh): W/fair/DIR/CHR/SAMPLE.SUFFIX.calls.tsv
+    p = f'{W}/fair/syng/{c}/{s}.default.calls.tsv' if rule == 'fair' else f"{W}/fair/{rule[5:].rsplit('/', 1)[0]}/{c}/{s}.{rule.rsplit('/', 1)[1]}.calls.tsv" if rule.startswith('syng:') else f'{SYNGD}/{c}/{s}.{rule}.calls.tsv'
     if p not in syng_cache:
         d = {}
         if os.path.exists(p):
@@ -168,7 +169,7 @@ def one_region(reg):
                 if miss: rows.append(base + ['published_name_not_in_our_fasta:' + ','.join(miss)] + preds + ['NA'] * 7); continue
                 pf = [cos_file(x) for x in preds]; how = ['cosigt_name', 'cosigt_name']
             else:
-                call, why = graph_call(r, s, fair=EXTRA[m]) if m in EXTRA else graph_call(r, s, fair='impg') if m == 'graph.fair' else graph_call(r, s, fair='impgd') if m == 'graph.det' else graph_call(r, s, fair={'graph.wfmash': 'impgw', 'graph.wfmash.k101': 'impgwk', 'graph.wfmash.poa': 'impgwp', 'graph.wfmash.both': 'impgwb', 'graph.wfmash.tux': 'impgw.tux'}[m]) if m.startswith('graph.wfmash') else graph_cosigt_call(r, s, fair=True) if m == 'cosigt.fair' else graph_call(r, s) if m == 'graph' else graph_call(r, s, True) if m == 'graph.cosigtmode' else graph_cosigt_call(r, s) if m == 'graph.cosigt' else graph_cosigt_call(r, s, c) if m == 'cosigt.ours' else syng_call(r, s, m.split('.')[1], c)
+                call, why = syng_call(r, s, EXTRA[m], c) if m in EXTRA and EXTRA[m].startswith('syng:') else graph_call(r, s, fair=EXTRA[m]) if m in EXTRA else graph_call(r, s, fair='impg') if m == 'graph.fair' else graph_call(r, s, fair='impgd') if m == 'graph.det' else graph_call(r, s, fair={'graph.wfmash': 'impgw', 'graph.wfmash.k101': 'impgwk', 'graph.wfmash.poa': 'impgwp', 'graph.wfmash.both': 'impgwb', 'graph.wfmash.tux': 'impgw.tux'}[m]) if m.startswith('graph.wfmash') else graph_cosigt_call(r, s, fair=True) if m == 'cosigt.fair' else graph_call(r, s) if m == 'graph' else graph_call(r, s, True) if m == 'graph.cosigtmode' else graph_cosigt_call(r, s) if m == 'graph.cosigt' else graph_cosigt_call(r, s, c) if m == 'cosigt.ours' else syng_call(r, s, m.split('.')[1], c)
                 if call is None: rows.append(base + ['NO_CALL:' + why] + ['NA'] * 7 + ([p['QV_1_cosigt'], p['QV_2_cosigt']] if p else ['NA', 'NA'])); continue
                 preds, pf, how = [], [], []
                 for ctg, a, b, st2 in call:

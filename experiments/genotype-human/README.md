@@ -500,6 +500,8 @@ Attempts (tuned on the pilot only, QV > 33 of 3,246; holdout of 6,484 scored aft
 | idf | 3,105 | 3,108 | no (wfmash +2) | 6,082 | 6,111 |
 | sqrt-idf | 3,110 | 3,118 | yes | 6,085 | 6,113 |
 | idf, `--node-mask none` | 2,985 | 2,988 | no | 5,992 | 6,005 |
+| SYNG path, none (impg 50e977a `genotype-infer`, 2026-12-20; FastGA columns hold the SYNG numbers) | 2,664 | | | 5,357 | |
+| SYNG path, sqrt-idf on syncmer nodes (proto/syng-idf 2b48dc5, 2026-12-20) | 3,049 | | yes (pilot +385) | 6,117 | |
 
 | method | pilot QV > 33 of 3,246 | holdout QV > 33 of 6,484 | holdout even / odd | holdout same pair as cosigt.fair of 3,242 | holdout GRCh38 calls | holdout sample-regions more / fewer QVs > 33 than baseline |
 |---|---|---|---|---|---|---|
@@ -515,7 +517,7 @@ Per region (holdout): FastGA + sqrt-idf has more QVs > 33 than the baseline in 2
 Without the COSIGT mask, idf loses 28 (FastGA) and 57 (wfmash) holdout QVs: the IDF weight does not replace the mask.
 Time (`tables/idf.time.tsv`, 4,890 calls per aligner, same node and threads for every variant): `cos` none 0.1284 h wall-sum and 0.2926 CPU h, sqrt-idf 0.1285 h and 0.2919 CPU h (FastGA, tux07); wfmash (tux09) 0.1201 and 0.1202 h. Peak RSS 256.0 and 254.0 MB (FastGA). The shared steps per aligner: bwa-mem2 + gfainject 4.28 h, `impg project` 0.92 h wall-sum.
 Same pair as cosigt.fair drops (FastGA 3,059 to 2,995, wfmash 3,146 to 3,023) while QVs > 33 rise. The next two sections explain why.
-Not done: the SYNG path (`impg map` packs, integer syncmer counts in `rank_cosigt`) has no `--node-weight`.
+Not done: the SYNG path (`impg map` packs, integer syncmer counts in `rank_cosigt`) has no `--node-weight`. Prototype on 2026-12-20: section on the impg #461 rerun.
 Outputs: `lambda01:/moosefs/guarracino/impg-paper/genotype-human-idf/` (binary, calls, logs, steps, scores), packs on `tux07:/scratch/guarracino/tmp/impg-paper/holdout/idf/impgd/` and `tux09:/scratch/guarracino/tmp/impg-paper/holdout/idf/impgw/`. Regions list for the halves: `tux06:/scratch/guarracino/tmp/impg-paper/score-tux/W/cosigt-mode/regions.txt`.
 
 ## impg PR #461: `--node-weight sqrt-idf` as the default (user 2026-12-20)
@@ -552,3 +554,79 @@ Two more examples (wfmash):
 - MUC2 (chr11_1074875_1110511), HG01071: cosigt.fair calls both true haplotypes (48.82 and 48.98), sqrt-idf replaces HG01071#1 with HG00621#1 (QV 12.80). The cosigt.fair pair ranks 3rd, 0.007% below the top.
 Not done: which nodes carry the weight in each swap.
 
+
+## Rerun with impg #461 (`--node-weight sqrt-idf` default) and SIFT's weight on the SYNG path (user 2026-12-20)
+
+Question: with impg main 50e977a (#461 merged: `impg genotype cos` weights each graph node by its rarity among the candidate paths, w = ln(H/n), by default), how do the impg graph path, the impg SYNG path and COSIGT compare on the 5 pilot samples and the 10 holdout samples? And does the same weight help the SYNG path, whose cosine counts whole syncmers?
+Example: TERT (chr5_1253147_1295068), HG00438. The SYNG path calls HG00741#2 and GRCh38 (QVs 11.25 and 12.18), the true pair ranks 1,226th of the SYNG pairs. With the rarity weight on syncmer nodes it calls both HG00438 haplotypes (QVs 49.49 and 49.45).
+
+impg: pangenome/impg main 50e977a (binary md5 d5154e43, lambda01 build, run in the Ubuntu 24.04 sandbox of the tux runs). SYNG prototype: branch proto/syng-idf = 50e977a + 2b48dc5 in `/home/guarracino/git/impg-wt-syng-idf` (not pushed): `impg genotype-infer --node-weight none|sqrt-idf`, default none. After the shared-node mask, we count for each syncmer node the candidates that carry it (n), set w = ln(H / n) with H candidates, and multiply the sample count and every candidate count of the node by √w, as `--node-weight sqrt-idf` of the graph path. `--node-weight none` gives the 50e977a calls in 330 of 330 chromosome-samples (`tables/r461.syngidf_check.tsv`).
+Hosts: lambda01 was busy on every core (per-core use 25% to 100% at 10:22 CET, erikg's unpinned `range_fragment` at 9,433% CPU), so we ran everything on tux07 to tux09 (AMD EPYC 9274F), 4 jobs x 8 threads per runner, the layout of the holdout (`81-rerun461.sh`, which calls `54-holdout-run.sh` with the new binary):
+- pilot, as the fair run (Hogwild sort, 5 samples, COSIGT's recruited reads), tux09, one runner per tool: FastGA default (cores 24-39,72-87), wfmash (0-15,48-63), then wfmash + `--min-match-len 101` (24-39,72-87).
+- holdout, as `54-holdout-run.sh` (`--deterministic`, 15 samples), two runners per node: FastGA on tux07, wfmash on tux08, then SYNG on tux07 (one SYNG index per chromosome of the 77 haplotype sequences plus GRCh38, `impg map` pack and GAF, `genotype-infer --stitch none`, as `32-fair.sh syng`). The pilot SYNG numbers come from this run: SYNG does not sort a graph, and its calls on the 5 pilot samples equal the fair run's calls row for row (md5 of the call rows of 22 chromosomes x 5 samples, d0dce99a on lambda01 and on tux07).
+- SYNG prototype: `genotype-infer` of proto/syng-idf with `--node-weight none` and `sqrt-idf` on the packs and GAFs of the SYNG run (tux07, 4 jobs x 8 threads).
+- COSIGT: not rerun, its inputs did not change (same regions, assemblies, PAFs, Flagger blacklist, recruited reads and containers). Pilot: `cosigt.fair` of the lambda01 fair run (3,112). Holdout: `cosigt.fair` of the holdout run (tux06).
+Reuse of the 2026-12-19 holdout calls (impg 32933b8 graphs, `75-idf-run.sh`): no. On 3 regions (MLC1, NDUFAF1, CD4; `81-rerun461.sh subset`, tux07) the 50e977a graphs differ from the 32933b8 graphs in 3 of 3 regions (graph md5), the call rows differ in 45 of 45 sample-regions, the pairs in 4 of 45 (`tables/r461.subset_check.tsv`). 50e977a changed the graph builder after 32933b8 (#455 Hogwild sort default again, #456, #457 POA in node orientation, #458 unchop), so we reran both aligners on the whole holdout.
+Kept this time: every pack (graph path `*.pack.tsv.gz`, SYNG `*.pack`), graphs, calls, logs and steps in `lambda01:/moosefs/guarracino/impg-paper/genotype-human-rerun461/` (`tux09/pilot`, `tux07/run`, `tux08/run`, `tux07/syngidf.run`, 5.2 GB); SYNG GAFs and indexes stay on `tux07:/scratch/guarracino/tmp/impg-paper/holdout/r461/run/syng/`.
+Scoring: `07-score.py` (FAIR_EXTRA, SYNG methods as `syng:DIR/SUFFIX`) on tux07, the pilot first (13:13 CET), then the holdout once (13:18 CET). Tables (`83-rerun461-tables.py`): `tables/r461.accuracy.tsv`, `tables/r461.by_sample.tsv`, `tables/r461.time.tsv`, scores `tables/r461.pilot.score.tsv` and `tables/r461.holdout.score.tsv` (new methods only; the other rows come from `fair.score.tsv`, `holdout.score.tsv` and `idf.holdout.score.tsv`).
+
+Pilot, 5 samples, 3,246 haplotype QVs (same pair against `cosigt.fair` of the lambda01 fair run, 1,623 sample-regions):
+
+| method | QV > 33 | even / odd | same pair as cosigt.fair | GRCh38 calls | host | wall-sum h | CPU h | peak RSS MB |
+|---|---|---|---|---|---|---|---|---|
+| COSIGT published calls | 3,113 | 1,551 / 1,562 | 1,608 | 27 | | | | |
+| cosigt.fair (fair run) | 3,112 | 1,550 / 1,562 | 1,623 | 26 | lambda01 | 17.557 | 65.576 | 2,676.7 |
+| cosigt.fair (holdout run, pilot samples) | 3,106 | 1,548 / 1,558 | 1,614 | 26 | tux06 | 10.791 | 37.654 | 2,976.7 |
+| impg FastGA, fa5e9760 (fair run) | 3,083 | 1,532 / 1,551 | 1,534 | 53 | lambda01 | 6.513 | 23.060 | 2,612.4 |
+| impg FastGA, 50e977a | 3,118 | 1,563 / 1,555 | 1,495 | 14 | tux09 | 3.626 | 12.661 | 2,690.6 |
+| impg wfmash, fa5e9760 (fair run) | 3,108 | 1,547 / 1,561 | 1,581 | 29 | lambda01 | 8.872 | 42.445 | 4,403.8 |
+| impg wfmash, 50e977a | 3,120 | 1,565 / 1,555 | 1,493 | 14 | tux09 | 4.451 | 21.587 | 5,118.9 |
+| impg wfmash + k101, fa5e9760 (fair run) | 3,112 | 1,551 / 1,561 | 1,591 | 25 | tux06 | 4.593 | 20.422 | 4,437.5 |
+| impg wfmash + k101, 50e977a | 3,119 | 1,564 / 1,555 | 1,494 | 14 | tux09 | 4.396 | 20.783 | 5,130.0 |
+| impg SYNG, 50e977a (= fair run calls) | 2,664 | 1,322 / 1,342 | 827 | 83 | tux07 | 2.301 | 3.935 | 3,100.6 |
+| impg SYNG + sqrt-idf (prototype) | 3,049 | 1,526 / 1,523 | 1,050 | 20 | tux07 | 2.318 | 4.000 | 3,100.6 |
+
+Holdout, 10 samples, 6,484 haplotype QVs (same pair against the holdout `cosigt.fair`, 3,242 sample-regions), all `--deterministic`:
+
+| method | QV > 33 | even / odd | same pair as cosigt.fair | GRCh38 calls | host | wall-sum h | CPU h | peak RSS MB |
+|---|---|---|---|---|---|---|---|---|
+| COSIGT published calls | 6,076 | 3,040 / 3,036 | 3,190 | 42 | | | | |
+| cosigt.fair | 6,078 | 3,040 / 3,038 | 3,242 | 44 | tux06 | 13.542 | 42.435 | 2,976.7 |
+| impg FastGA, 32933b8, none | 6,020 | 3,005 / 3,015 | 3,059 | 92 | tux07 | 7.562 | 20.051 | 2,633.0 |
+| impg FastGA, 32933b8 graphs, sqrt-idf (prototype) | 6,085 | 3,047 / 3,038 | 2,995 | 23 | | | | |
+| impg FastGA, 50e977a | 6,098 | 3,049 / 3,049 | 3,006 | 18 | tux07 | 5.579 | 17.091 | 2,633.0 |
+| impg wfmash, 32933b8, none | 6,062 | 3,023 / 3,039 | 3,146 | 61 | tux05 | 6.672 | 25.864 | 5,088.9 |
+| impg wfmash, 32933b8 graphs, sqrt-idf (prototype) | 6,113 | 3,059 / 3,054 | 3,023 | 21 | | | | |
+| impg wfmash, 50e977a | 6,115 | 3,059 / 3,056 | 3,025 | 20 | tux08 | 6.372 | 25.716 | 5,113.2 |
+| impg SYNG, 50e977a | 5,357 | 2,636 / 2,721 | 1,563 | 173 | tux07 | 2.818 | 6.149 | 3,100.6 |
+| impg SYNG + sqrt-idf (prototype) | 6,117 | 3,037 / 3,080 | 1,952 | 36 | tux07 | 2.852 | 6.290 | 3,100.6 |
+
+Times: GNU time summed over steps. Pilot: index + per-region steps + per-sample steps of the 5 pilot samples; holdout: index + per-region steps + per-sample steps of the 10 holdout samples (`tables/r461.time.tsv`; the 32933b8 and COSIGT tux rows from `tables/holdout.time.tsv`). SYNG has no per-region step: its index (22 chromosomes, 1.770 h wall-sum, 1.634 CPU h) counts in both sets. The SYNG + sqrt-idf rows replace the `genotype-infer` steps by those of the prototype (pilot 0.512 h `none` and 0.513 h `sqrt-idf`, holdout 1.013 h and 1.012 h wall-sum, peak RSS 2,914.9 and 2,923.4 MB). We compare times only within the tux nodes: the lambda01 rows are the fair run.
+Per sample (QV > 33 of about 650 each, `tables/r461.by_sample.tsv`), holdout: SYNG + sqrt-idf has more QVs > 33 than cosigt.fair in 5 of 10 samples, as many in 2 and fewer in 3 (for example HG01361 615 against 591, HG01109 620 against 626), impg wfmash 50e977a more in 9 of 10 (HG01106 605 against 606). Pilot: cosigt.fair (lambda01) has more than SYNG + sqrt-idf in 5 of 5 samples (HG00438 630 against 609).
+
+Findings:
+- The graph path with the new default calls more haplotypes than COSIGT on both sets: pilot FastGA 3,118 and wfmash 3,120 against cosigt.fair 3,112, holdout FastGA 6,098 and wfmash 6,115 against 6,078. FastGA catches up with wfmash (pilot 3,083 to 3,118 against wfmash 3,108 to 3,120). `--min-match-len 101` adds nothing on the pilot (3,119 against 3,120 without it).
+- Same pair as COSIGT drops (pilot FastGA 1,534 to 1,495, wfmash 1,581 to 1,493), as in the section "Why sqrt-idf picks the cosigt.fair pair less often": the weight ranks pairs by different nodes, not by ties.
+- The holdout FastGA 50e977a graphs give 6,098 against 6,085 with the same weight on the 32933b8 graphs, wfmash 6,115 against 6,113: the graph-builder changes of #455 to #458 add 13 and 2 QVs > 33.
+- SYNG without weight: 2,664 (pilot) and 5,357 (holdout), 454 and 741 fewer QVs > 33 than the FastGA graph path. SYNG + sqrt-idf: 3,049 and 6,117 (+385 and +760). On the holdout it passes cosigt.fair (6,117 against 6,078) at 2.852 h against 13.542 h wall-sum; on the pilot it stays below cosigt.fair (3,049 against 3,112) and impg FastGA (3,118). GRCh38 calls drop from 83 to 20 (pilot) and from 173 to 36 (holdout).
+
+Why SYNG loses haplotypes against the graph path (`84-syng-failures.py`, `tables/r461.syng_failures.tsv`): 1,170 sample-regions where SYNG (none) has fewer QVs > 33 than the FastGA graph path of the same set (pilot 418, holdout 752). Read recruitment is not a category: both paths read the same recruited reads. For each failure we reran `genotype-infer` on the region alone with `--top-n 100000` (every pair ranked); rank 1 equals the stored call in 1,170 of 1,170.
+
+| category | pilot | holdout | definition |
+|---|---|---|---|
+| no call | 0 | 0 | no PASS call |
+| candidate set | 1 | 4 | a true haplotype is not among the SYNG candidate intervals |
+| scoring | 417 | 748 | both true haplotypes are candidates, the true pair ranks below the call |
+
+In the 1,165 scoring failures the true pair ranks 2nd in 114 and in the top 5 in 266, median rank 25 of the pairs of a median of 78 candidates, median cosine 0.0050 below the call. SYNG gets one haplotype wrong in 852 and both in 313 (242 against 2 right in the graph path, 71 against 1), and 201 of the calls contain GRCh38. SYNG + sqrt-idf reaches the graph path's count in 833 of the 1,165 scoring failures (pilot 283, holdout 550) and in 0 of the 5 candidate-set failures. So the SYNG path loses haplotypes in the ranking, not in recruitment or in the candidate set, and the rarity weight fixes 71% of those.
+Two examples:
+- SPI1 (chr11_47354860_47378547), HG00438: SYNG calls HG00438#1 and GRCh38 (QVs 47.10 and 10.90), the true pair ranks 15th, 0.0015 below the top cosine; the graph path calls both true haplotypes (47.10 and 47.10), SYNG + sqrt-idf has 2 QVs > 33.
+- MUC2 (chr11_1074875_1110511), HG00741: SYNG calls HG03098#1 and HG01106#2 (QVs 7.04 and 13.07), the true pair ranks 2,723rd, 0.156 below the top cosine; the graph path calls both (48.67 and 49.25), SYNG + sqrt-idf gets one of them (1 QV > 33).
+The 5 candidate-set failures are homozygous SYNG calls of one true haplotype in KISS1, HLA-DQB1 (2), HLA-DRB5 and CYP2D6, where the second true haplotype has no SYNG candidate interval.
+
+Draft text, `drafts/bioinformatics-2027-01/sections/04.results.tex` (not edited), suggestions old -> new:
+- line 71: "on COSIGT's own region graphs we obtained the same haplotype pair with both tools in 1,630 of 1,630 sample-regions" -> "on COSIGT's own region graphs, with every node weighted equally (`--node-weight none`), we obtained the same haplotype pair with both tools in 1,630 of 1,630 sample-regions (1,512 with the default rarity weight, which gave 3,119 instead of 3,106 haplotypes with QV above 33)" (`tables/idf.pr_check.tsv`, `tables/idf.cosigtgraph.score.tsv`).
+- line 72: "with 4 jobs of 8 threads for each tool on the same host, we called 3,112 of 3,246 haplotypes with a quality value above 33 with COSIGT, and 3,112 with impg on region graphs built from wfmash alignments and a minimum match length of 101 bp, as in PGGB" -> "with 4 jobs of 8 threads for each tool, we called 3,112 of 3,246 haplotypes with a quality value above 33 with COSIGT and 3,118 with impg (FastGA alignments, the default), and on 10 more samples 6,078 and 6,098 of 6,484". COSIGT's 3,112 is from lambda01 and impg's from tux09, so "on the same host" no longer holds for the pilot (holdout: every tool on its own tux node of the same model).
+- line 73: "With wfmash alignments, the impg calls took 8.9 h of summed wall time against 17.6 h for COSIGT" -> "the impg calls took 3.6 h of summed wall time against 10.8 h for COSIGT on the same nodes (holdout: 5.6 h against 13.5 h)". Both COSIGT numbers are from the tux holdout run (tux06), the lambda01 pair (8.9 h against 17.6 h) is no longer the impg build of the text.
+- src comment of line 74: FastGA 3,083 -> 3,118, wfmash 3,108 -> 3,120, wfmash + k101 3,112 -> 3,119 (impg 50e977a, tux09), cosigt.fair 3,112 unchanged, SYNG 2,664 (unchanged) and 3,049 with the prototype weight.
+Scripts: `81-rerun461.sh` (push, node, subset, pilot, holdout, syngidf, score, keep), `54-holdout-run.sh` (RUN, IMPGB, IMPGC, SAMPLES_ONLY, DET, tools impgwk and syng, packs kept), `07-score.py` (SYNG extra methods), `83-rerun461-tables.py`, `84-syng-failures.py`.

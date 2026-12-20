@@ -12,6 +12,9 @@ W=/scratch/guarracino/tmp/impg-paper/fig3-$S7
 rc=$(ssh octopus07 cat $W/run2.done)
 [ "$rc" = 0 ] || { echo "run.sh (laced region align) exit $rc, see octopus07:$W/run2.log" >&2; exit 1; }
 STRICT=$(ssh octopus07 "cat $W/run3.done 2>/dev/null || cat $W/run.done 2>/dev/null || echo running")   # run3: resume-strict.sh
+# STRICT_POP=vcfbub: Fig. 3d from strict-vcfbub.sh (vcfbub -l 0 -a 10000 on both VCFs, vcfbub.done), plot log results/plot.vcfbub.log
+STRICT_POP=${STRICT_POP:-lv0}; ST=$H/results/strict.tsv; PL=$H/results/plot.log
+if [ "$STRICT_POP" = vcfbub ]; then STRICT=$(ssh octopus07 "cat $W/vcfbub.done 2>/dev/null || echo running"); ST=$H/results/strict-vcfbub/strict.tsv; PL=$H/results/plot.vcfbub.log; fi
 mkdir -p "$H/results" "$H/fig"
 rsync -a "octopus07:$W/out/" "$H/results/"
 rsync -a "octopus07:$W/run*.log" "$H/results/"   # run3.log only when resume-strict.sh ran
@@ -21,8 +24,8 @@ cp -r "$E/hapseeds/figures-run/data/yeast12nd" "$T/"; Y=$T/yeast12nd
 for g in impg laced; do for t in windows haplotypes; do cp "$H/results/$g.$t.tsv" "$Y/graph/var/"; done; done
 cp "$H/results/laced.check.tsv" "$Y/graph/wfmash.giant_0.99.paf/laced.check.tsv"
 for s in wfmash.none.paf wfmash.tree_5_2_0.05.paf wfmash.giant_0.99.paf; do cp "$H/results/partition/$s/partitions.bed" "$H/results/partition/$s/partition.stats.tsv" "$Y/graph/$s/"; done   # Fig. 3b, partition.sh
-if [ "$STRICT" = 0 ]; then cp "$H/results/strict.tsv" "$Y/graph/chrV/strict/strict.tsv"
-else echo "[$(date '+%F %T %Z')] chrV strict step: run.done '$STRICT', Fig. 3d stays on yeast12nd (impg a39d01a)" >&2; fi
+if [ "$STRICT" = 0 ]; then cp "$ST" "$Y/graph/chrV/strict/strict.tsv"
+else echo "[$(date '+%F %T %Z')] chrV strict step ($STRICT_POP): done file '$STRICT', Fig. 3d stays on yeast12nd (impg a39d01a)" >&2; fi
 python3 -I - "$Y/region/regions.tsv" "$H/results/regions.vcf.tsv" <<'PY'
 import sys
 p, q = sys.argv[1:3]
@@ -40,8 +43,8 @@ if n != len(new): sys.exit(f'{n} of {len(new)} regions found in {p}')
 open(p, 'w').write(''.join('\t'.join(r) + '\n' for r in rows))
 PY
 mkdir -p "$T/fig"
-python3 "$E/figures/plot_figures.py" "$Y" "$T/fig" 2> "$H/results/plot.log"
-grep 'Fig. 3[cde]' "$H/results/plot.log"
+python3 "$E/figures/plot_figures.py" "$Y" "$T/fig" 2> "$PL"
+grep 'Fig. 3[cde]' "$PL"
 cp "$T/fig/fig3-graph.pdf" "$H/fig/"; cp "$T/fig/fig3-graph.pdf" "$DRAFT/"   # only Fig. 3 changes
 pdftoppm -png -r 200 -singlefile "$H/fig/fig3-graph.pdf" "$H/fig/fig3-graph"
 echo "[$(date '+%F %T %Z')] end finish.sh"

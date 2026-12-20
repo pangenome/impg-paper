@@ -22,3 +22,22 @@ The 32933b8 tables stay in git (commits 3cec22f, 15b6aaa, 2704266). `mem.sh` mea
 The chrV graph is byte-identical to run AB of indel-concordance/results/invpr (md5 6086fd2f), and the 32933b8 one to run main (a17835e2): 66 of 70 SyRI inversions inverted (was 0), largest LV=0 site 108,235 bp at 386,530 (was 170,402 at 80,768).
 Fig. 3b partitions.bed are byte-identical. With the smaller LV=0 sites, impg vcfwave took 30 min (32933b8: 11.6 h, 39 GB output).
 New false negatives of impg against minimap2 (rtg vcfeval per haplotype, ti) sit in S288C 400-500 kb of CR85#0, IFO1802#0 and ZP591#0 (2,922, 2,743 and 3,130 in 450-500 kb), inside the 108,235 bp LV=0 site.
+
+## Fig. 3d with vcfbub -l 0 -a 10000 on both VCFs (2026-12-20)
+The problem: the strict step kept only the LV=0 records of both VCFs, so one long top-level site hides its children, for example the impg 108,235 bp site at 386,530 (impg recall against minimap2 in S288C 380-500 kb 0.7095) and the PGGB 70,247 bp site at 386,134.
+We now run `vcfbub -l 0 -a 10000` (vcfbub 0.1.0, 7728965) on both raw VCFs, as PGGB does for its decomposed VCF: `STRICT_POP=vcfbub` of indel-concordance/01-normalize.sh (default `lv0`, the old filter), run by `strict-vcfbub.sh` on octopus07 with the same inputs and vcfwave -t 24 as the LV=0 run, then `STRICT_POP=vcfbub finish.sh 69a9964`.
+impg keeps 31,902 of 60,316 records (identical to impg PR #459 `--max-allele-length 10000`), PGGB 50,186 of 75,193 (LV=0 only: 43,673).
+Tables in results/strict-vcfbub/: strict.tsv (Fig. 3d), hapwin.tsv (hapwin.py: rtg vcfeval per haplotype, pi/ti/tp, whole chrV and S288C windows, lv0 and vcfbub runs), vcfwave.tsv and vcfwave.lv0.tsv (seconds, max RSS kB per call); plot log results/plot.vcfbub.log.
+| number | LV=0 | vcfbub |
+|---|---|---|
+| strict SNV impg / PGGB / shared | 84,194 / 88,311 / 82,185 | 90,600 / 91,306 / 87,837 |
+| strict indel impg / PGGB / shared | 11,250 / 12,243 / 8,724 | 12,058 / 12,482 / 8,982 |
+| indel precision vs minimap2 impg / PGGB (panel) | 0.9810 / 0.9770 | 0.9793 / 0.9749 |
+| chrV all, impg vs minimap2 precision / recall | 0.9969 / 0.9458 | 0.9958 / 0.9918 |
+| chrV all, PGGB vs minimap2 precision / recall | 0.9977 / 0.9894 | 0.9966 / 0.9965 |
+| chrV all, impg vs PGGB precision / recall | 0.9890 / 0.9443 | 0.9927 / 0.9870 |
+| 380-500 kb, impg vs minimap2 recall / precision | 0.7095 / 0.9972 | 0.9941 / 0.9904 |
+| 380-500 kb, PGGB vs minimap2 recall / precision | 0.9694 / 0.9986 | 0.9961 / 0.9921 |
+| vcfwave impg / PGGB (s, GiB) | 1,539.5, 38.6 / 888.3, 18.7 | 117.1, 1.42 / 154.0, 1.85 |
+ABA#0 gets 168 (impg) and 172 (PGGB) false positives against minimap2 in S288C 444-449 kb (0 with LV=0), so ABA precision in 380-500 kb drops 0.9881 -> 0.7667 (impg) and 0.9898 -> 0.7540 (PGGB): both graphs, not only impg.
+The PGGB 70,247 bp site (386,134-456,380) gets back its calls: PGGB recall against minimap2 there 0.0000 -> 1.0000 for CR85#0 (167 FN -> 0), IFO1802#0 (161 -> 0) and ZP591#0 (168 -> 0).

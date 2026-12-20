@@ -630,3 +630,38 @@ Draft text, `drafts/bioinformatics-2027-01/sections/04.results.tex` (not edited)
 - line 73: "With wfmash alignments, the impg calls took 8.9 h of summed wall time against 17.6 h for COSIGT" -> "the impg calls took 3.6 h of summed wall time against 10.8 h for COSIGT on the same nodes (holdout: 5.6 h against 13.5 h)". Both COSIGT numbers are from the tux holdout run (tux06), the lambda01 pair (8.9 h against 17.6 h) is no longer the impg build of the text.
 - src comment of line 74: FastGA 3,083 -> 3,118, wfmash 3,108 -> 3,120, wfmash + k101 3,112 -> 3,119 (impg 50e977a, tux09), cosigt.fair 3,112 unchanged, SYNG 2,664 (unchanged) and 3,049 with the prototype weight.
 Scripts: `81-rerun461.sh` (push, node, subset, pilot, holdout, syngidf, score, keep), `54-holdout-run.sh` (RUN, IMPGB, IMPGC, SAMPLES_ONLY, DET, tools impgwk and syng, packs kept), `07-score.py` (SYNG extra methods), `83-rerun461-tables.py`, `84-syng-failures.py`.
+
+## Four cosine variants on both paths (user 2026-12-20, `85-cnvar.sh`, `86-cnvar-diag.py`, `87-cnvar-tables.py`)
+
+Question: the cosine counts each node (graph segment or syncmer) by its copies on a candidate, never their order, as COSIGT 4b345e6 (per-node coverage vectors only). Do copy numbers or adjacency help?
+Example: two candidates that carry a syncmer 1 and 2 times get weight 0 for it with sqrt-idf, because both carry it.
+Variants (prototype proto/syng-cn-edges = impg 22ea631 + 523c1d7 in `/home/guarracino/git/impg-wt-cn-edges`, not pushed, binary md5 8a04833d): 0 = `--node-weight sqrt-idf` (main); a = `sqrt-idf-copy`, n = candidates carrying the node with its most frequent copy number; b = 0 plus edge features, adjacent node pairs of each candidate walk, sample side from the read paths of the GAF (graph: `genotype cos --edge-gaf`, each record weighted 1 / records of its query, as `--weight-queries`; SYNG: `genotype-infer --edge-features`); ab = a + b.
+Inputs: the kept r461 graphs (pilot `tux09/pilot/impgd`, `impgw`, Hogwild sort; holdout `tux07/run/impgd`, `tux08/run/impgw`, `--deterministic`), reads mapped again with bwa-mem2 + gfainject to keep the GAF (packs equal to r461 in 1,630 + 1,630 pilot and 3,260 + 3,260 holdout sample-regions), and the r461 SYNG packs and GAFs. Variant 0 equals the r461 calls in every sample-region (graph 1,630 + 1,630 + 3,260 + 3,260 cos files, SYNG 330 of 330 chromosome-samples).
+Hosts: pilot graphs tux09, holdout graphs tux08, SYNG tux07 (AMD EPYC 9274F), 4 jobs x 8 threads per runner, as r461. Scoring `07-score.py` on tux07 (`tables/cnvar.pilot.score.tsv`, `tables/cnvar.holdout.score.tsv`).
+
+QVs > 33 (`tables/cnvar.accuracy.tsv`; same pair against cosigt.fair; GRCh38 calls; 0 NO_CALL in every row). cosigt.fair: pilot 3,112 (1,623 same pair, 26 GRCh38), holdout 6,078 (3,242, 44).
+
+| input | set | 0 | a | b | ab |
+|---|---|---|---|---|---|
+| FastGA graphs | pilot | 3,118 (1,495, 14) | 3,119 (1,496, 15) | 3,132 (1,466, 14) | 3,133 (1,462, 13) |
+| FastGA graphs | holdout | 6,098 (3,006, 18) | 6,093 (3,006, 19) | 6,110 (2,985, 16) | 6,106 (2,989, 18) |
+| wfmash graphs | pilot | 3,120 (1,493, 14) | 3,118 (1,495, 14) | 3,133 (1,471, 14) | 3,130 (1,471, 14) |
+| wfmash graphs | holdout | 6,115 (3,025, 20) | 6,108 (3,027, 19) | 6,125 (2,999, 17) | 6,117 (3,000, 19) |
+| SYNG | pilot | 3,049 (1,050, 20) | 2,986 (1,002, 20) | 3,072 (1,082, 17) | 3,024 (1,041, 16) |
+| SYNG | holdout | 6,117 (1,952, 36) | 5,997 (1,868, 36) | 6,168 (1,983, 31) | 6,066 (1,919, 32) |
+
+Time (`tables/cnvar.time.tsv`, r461 total with its genotype step replaced by the variant's): holdout FastGA 5.586 h (0, a) and 6.254 h (b, ab) wall-sum, the cos step 0.089 h against 0.757 h (the GAF read for the edges); wfmash 6.328 h and 6.984 h; SYNG 2.866 h (0), 2.862 h (a), 2.939 h (b), 2.934 h (ab); cosigt.fair 13.542 h. Peak RSS of the genotype step: graph 320 to 377 MB, SYNG 2,915 to 2,948 MB.
+
+What the node-count bags miss, over all 326 regions (`tables/cnvar.diag.tsv`, from the variant 0 logs):
+
+| input | regions with nodes on every candidate at different copy numbers (nodes) | candidate pairs with equal node-count bags | of them equal walks | different walks | of these, different edges (regions) |
+|---|---|---|---|---|---|
+| FastGA, pilot graphs | 161 (33,051) | 23,488 of 974,729 | 8,972 | 14,516 | 17 (2) |
+| FastGA, holdout graphs | 156 (33,291) | 23,884 of 974,729 | 8,952 | 14,932 | 109 (2) |
+| wfmash, pilot graphs | 81 (32,886) | 23,491 of 974,729 | 8,975 | 14,516 | 21 (2) |
+| wfmash, holdout graphs | 90 (34,283) | 23,477 of 974,729 | 8,966 | 14,511 | 32 (2) |
+| SYNG | 153 (14,493) | 9,498 of 996,370 | 8,995 | 503 | 1 (1) |
+
+Walks that differ with equal bags and equal edges differ only through nodes left out of the cosine (masked), since the edges skip masked nodes. Candidate pairs that order alone separates are 1 to 109 per input, in at most 2 regions.
+Findings: the copy-aware weight (a) changes few graph calls (pilot FastGA 18 sample-regions, +2 / -1 QVs > 33) and loses SYNG haplotypes (pilot 128 changed, +12 / -75; holdout 228, +22 / -142). Edge features (b) gain on every input: FastGA +14 and +12, wfmash +13 and +10, SYNG +23 and +51 QVs > 33 (pilot, holdout), with fewer GRCh38 calls on SYNG (36 to 31 holdout), and lower same-pair agreement with COSIGT on the graphs (holdout FastGA 3,006 to 2,985). b costs 0.67 h more wall-sum on the holdout graph path, 0.07 h on SYNG.
+Not measured: the rank of the true pair (we compare the called pairs and their QVs only).

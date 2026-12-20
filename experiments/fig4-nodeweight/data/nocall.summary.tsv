@@ -1,0 +1,6 @@
+sample	windows	sqrt_idf_no_call	none_no_call	weight_no_call	weight_no_call_one_candidate	weight_no_call_all_weights_zero	weight_no_call_several_candidates	several_all_weights_zero_all_equal_walks	with_nodes_diff_copies	with_pairs_diff_edges
+sim.2	761	260	221	39	9	16	30	7	0	0
+sim.5	761	239	199	40	14	22	26	8	0	0
+sim.10	761	230	192	38	14	22	24	8	0	0
+sim.30	761	226	187	39	16	24	23	8	0	0
+sra.AIS	761	193	134	59	37	49	22	12	0	0

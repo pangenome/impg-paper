@@ -1,0 +1,14 @@
+set	method	sample_regions	haplotype_qvs	no_call	high_qv	even	odd	same_pair_cosigt.fair	calls_grch38
+pilot	cosigt.fair	1623	3246	0	3112	1550	1562	1623	26
+pilot	cosigt.fair.tux	1623	3246	0	3106	1548	1558	1614	26
+pilot	cosigt.published	1623	3246	0	3113	1551	1562	1608	27
+pilot	r464.impg.fastga	1623	3246	0	3129	1570	1559	1453	13
+pilot	r464.impg.fastga.det	1623	3246	0	3127	1567	1560	1459	14
+pilot	r464.impg.wfmash	1623	3246	0	3131	1571	1560	1470	15
+pilot	r464.impg.wfmash.det	1623	3246	0	3132	1572	1560	1468	15
+pilot	r464.syng	1623	3246	0	3072	1534	1538	1082	17
+holdout	cosigt.fair	3242	6484	0	6078	3040	3038	3242	44
+holdout	cosigt.published	3242	6484	0	6076	3040	3036	3190	42
+holdout	r464.impg.fastga.det	3242	6484	0	6110	3058	3052	2985	16
+holdout	r464.impg.wfmash.det	3242	6484	0	6125	3065	3060	2999	17
+holdout	r464.syng	3242	6484	0	6168	3070	3098	1983	31

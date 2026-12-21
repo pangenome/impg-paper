@@ -665,3 +665,35 @@ What the node-count bags miss, over all 326 regions (`tables/cnvar.diag.tsv`, fr
 Walks that differ with equal bags and equal edges differ only through nodes left out of the cosine (masked), since the edges skip masked nodes. Candidate pairs that order alone separates are 1 to 109 per input, in at most 2 regions.
 Findings: the copy-aware weight (a) changes few graph calls (pilot FastGA 18 sample-regions, +2 / -1 QVs > 33) and loses SYNG haplotypes (pilot 128 changed, +12 / -75; holdout 228, +22 / -142). Edge features (b) gain on every input: FastGA +14 and +12, wfmash +13 and +10, SYNG +23 and +51 QVs > 33 (pilot, holdout), with fewer GRCh38 calls on SYNG (36 to 31 holdout), and lower same-pair agreement with COSIGT on the graphs (holdout FastGA 3,006 to 2,985). b costs 0.67 h more wall-sum on the holdout graph path, 0.07 h on SYNG.
 Not measured: the rank of the true pair (we compare the called pairs and their QVs only).
+
+## Rerun with impg main 9d150ec: #463 fallback and #464 edge features as defaults (user 2026-12-21, `89-rerun464.sh`, `90-rerun464-tables.py`)
+
+Question: with impg main 9d150ec (sqrt-idf node weight, unweighted cosine when the weighted sample is zero, edge features on by default when a read GAF is given), how do the impg graph path, the impg SYNG path and COSIGT compare on the 5 pilot and 10 holdout samples?
+Design as the r461 run: `89-rerun464.sh` calls `54-holdout-run.sh` with the 9d150ec binary (lambda01 build, md5 9581a200, Ubuntu 24.04 sandbox) and `COSGAF=1`, so `genotype cos` reads the bwa-mem2 + gfainject GAF of each sample (`genotype-infer` already got `--gaf`). Pilot: Hogwild sort, tux09 (FastGA on cores 24-39,72-87, wfmash on 0-15,48-63). Holdout (15 samples, `--deterministic`, 2 runners per node): FastGA on tux06, wfmash on tux08, SYNG on tux09 after the pilot. Every runner 4 jobs x 8 threads, AMD EPYC 9274F. COSIGT not rerun (same inputs): the tux06 holdout run of 2026-12-19, same layout. tux07 was busy with other `impg similarity` jobs, so we left it out of the timed runs.
+Contention: from 11:46 to 12:49 CET two other `impg similarity` processes ran on each of tux06, tux08 and tux09 (load average above 64, the most our two runners use, in 36, 30 and 36 of about 115 minutes), so the per-sample times of this run are inflated by an unknown amount. Example: the SYNG index (code unchanged) took 2.031 h wall-sum against 1.770 h in r461.
+Kept: `lambda01:/moosefs/guarracino/impg-paper/genotype-human-rerun464/` (`tux09/pilot`, `tux06/run`, `tux08/run`, `tux09/run`, scores in `score/`).
+
+Check against the prototype (`89-rerun464.sh check`, `tables/r464.protob_check.tsv`, data rows compared by position with variant b of `85-cnvar.sh`): holdout FastGA 3,260 of 3,260 cos files identical, wfmash 3,260 of 3,260, SYNG 4,890 of 4,890 rows (330 of 330 files); the holdout graphs have the r461 md5 in 326 of 326 regions for both aligners. Pilot (Hogwild sort): 0 of 326 graphs with the r461 md5, so only 417 (FastGA) and 469 (wfmash) of 1,630 cos files are identical. The 9d150ec tree equals the PR head 1eeba39 (`git diff` empty), whose calls on the r461 graphs equal prototype b in every file (`tables/edgepr.1eeba39.check.tsv`).
+
+COSIGT's own graphs (`89-rerun464.sh cosigtgraph`, tux07, `tables/r464.cosigtgraph_check.tsv`): COSIGT's PGGB graphs and gafpack coverage of the 5 pilot samples as `80-idf-pr-check.sh cosigtgraph`, plus a read GAF from COSIGT's bwa-mem2 command and gfainject (COSIGT's own GAFs were temp files). Same pair as COSIGT: `--no-edge-features` 1,512 of 1,630 (equal to the #461 check), default 1,489 of 1,630.
+
+Accuracy (`tables/r464.accuracy.tsv`, QV > 33 of haplotype QVs; same pair against cosigt.fair; GRCh38 calls; 0 NO_CALL in every row):
+
+| method | pilot, 3,246 QVs | holdout, 6,484 QVs |
+|---|---|---|
+| cosigt.fair (lambda01 fair run / tux06 holdout run) | 3,112 (1,623, 26) / 3,106 (1,614, 26) | 6,078 (3,242, 44) |
+| impg FastGA, 9d150ec (pilot Hogwild / holdout run) | 3,129 (1,453, 13) / 3,127 (1,459, 14) | 6,110 (2,985, 16) |
+| impg wfmash, 9d150ec | 3,131 (1,470, 15) / 3,132 (1,468, 15) | 6,125 (2,999, 17) |
+| impg SYNG, 9d150ec | 3,072 (1,082, 17) | 6,168 (1,983, 31) |
+| r461 for comparison: FastGA, wfmash, SYNG | 3,118, 3,120, 2,664 | 6,098, 6,115, 5,357 |
+
+Time (`tables/r464.time.tsv`, wall-sum h, CPU h, peak RSS MB; pilot = index + per region + 5 pilot samples, holdout = index + per region + 10 holdout samples):
+
+| tool | host | pilot | holdout |
+|---|---|---|---|
+| COSIGT (2026-12-19) | tux06 | 10.791, 37.654, 2,976.7 | 13.542, 42.435, 2,976.7 |
+| impg FastGA | tux09 (pilot), tux06 (holdout) | 4.198, 13.358, 2,632.9 | 6.686, 18.317, 2,633.0 |
+| impg wfmash | tux09 (pilot), tux08 (holdout) | 5.072, 22.466, 5,116.3 | 7.555, 27.257, 5,128.4 |
+| impg SYNG | tux09 | 2.749, 4.940, 3,101.5 | 3.356, 7.340, 3,101.5 |
+
+The `cos` step with the GAF took 0.806 h for the 10 holdout samples (FastGA), against 0.089 h without edges in `85-cnvar.sh`. r461 totals: pilot FastGA 3.626 h, wfmash 4.451 h, SYNG 2.301 h; holdout 5.579 h, 6.372 h, 2.818 h.

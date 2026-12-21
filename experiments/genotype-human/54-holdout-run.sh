@@ -13,6 +13,7 @@
 # tool, key, sample, step, exit, wall s, user s, sys s, peak RSS KiB.
 # Rerun with impg #461 (user 2026-12-20, 81-rerun461.sh): RUN (output dir), IMPGB (impg wrapper), IMPGC (commit file), SAMPLES_ONLY,
 # DET (default --deterministic; "" = Hogwild sort as the fair run), tools impgwk (wfmash + --min-match-len 101) and syng; packs kept (gzip).
+# Rerun with impg #464 (89-rerun464.sh): COSGAF=1 gives the read GAF to genotype cos (edge features, the default with a GAF).
 # Usage: 54-holdout-run.sh run TOOL CPUS PHASE   (PHASE = graph | sample)
 #        54-holdout-run.sh job TOOL KIND KEY     (KIND = index | graph | sample; called by run)
 set -euxo pipefail
@@ -132,7 +133,7 @@ impg*.sample)
   for s in $SAMPLES; do
     bwa_retry "$s" - "zcat $(reads $s) | $XB mem -t $T -p -h 10000 -c @C@ $O/paths.fa /dev/stdin 2> $O/$s.bwa.log | $XG --gfa $O/g.gfa --sam - --alt-hits 10000 > $O/$s.gaf 2> $O/$s.gfainject.log"
     step "$s" project - "$B project --gfa $O/g.gfa --gaf $O/$s.gaf --graph-contribution-model length-normalized --weight-queries -o pack-tsv -O $O/$s.pack.tsv -t $T > $O/$s.project.log 2>&1"
-    step "$s" cos - "$B genotype cos --graph $O/g.gfa -p $O/$s.pack.tsv --ploidy 2 --top-n 1 --graph-contribution-model length-normalized -t $T > $O/$s.cos.tsv 2> $O/$s.cos.log"
+    step "$s" cos - "$B genotype cos --graph $O/g.gfa -p $O/$s.pack.tsv --ploidy 2 --top-n 1 --graph-contribution-model length-normalized ${COSGAF:+--gaf $O/$s.gaf} -t $T > $O/$s.cos.tsv 2> $O/$s.cos.log"
     log "$r $s: $(wc -l < "$s.gaf") GAF records, call $(grep -v '^#' "$s.cos.tsv" | head -1 | cut -f1-9); $(grep -h 'node mask' "$s.cos.log" | tail -1)"
     rm "$s.gaf"; gzip -1 "$s.pack.tsv"
   done

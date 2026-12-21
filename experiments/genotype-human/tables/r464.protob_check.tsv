@@ -1,0 +1,6 @@
+method	new	prototype_b	files	files_all_rows_identical	rows	rows_identical	graphs	graphs_md5_equal_r461
+pilot.impgd	/moosefs/guarracino/impg-paper/genotype-human-rerun464/tux09/pilot/impgd	/moosefs/guarracino/impg-paper/genotype-human-rerun461/cnvar/graph.pilot/b	1630	417	1630	417	326	0
+pilot.impgw	/moosefs/guarracino/impg-paper/genotype-human-rerun464/tux09/pilot/impgw	/moosefs/guarracino/impg-paper/genotype-human-rerun461/cnvar/graph.pilot.impgw/b	1630	469	1630	469	326	0
+holdout.impgd	/moosefs/guarracino/impg-paper/genotype-human-rerun464/tux06/run/impgd	/moosefs/guarracino/impg-paper/genotype-human-rerun461/cnvar/graph.holdout/b	3260	3260	3260	3260	326	326
+holdout.impgw	/moosefs/guarracino/impg-paper/genotype-human-rerun464/tux08/run/impgw	/moosefs/guarracino/impg-paper/genotype-human-rerun461/cnvar/graph.holdout.impgw/b	3260	3260	3260	3260	326	326
+holdout.syng	/moosefs/guarracino/impg-paper/genotype-human-rerun464/tux09/run/syng	/moosefs/guarracino/impg-paper/genotype-human-rerun461/cnvar/syng	330	330	4890	4890	NA	NA

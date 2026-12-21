@@ -1,0 +1,16 @@
+tool	host	part	steps	wall_sum_h	cpu_h	max_rss_mb
+cosigt	tux06	index	22	0.001	0.003	138.8
+cosigt	tux06	per_region	3260	8.003	32.108	2451.5
+cosigt	tux06	per_sample	49552	19.112	34.909	2278.2
+cosigt	tux06	total	52834	27.116	67.021	2451.5
+impgd	tux09	index	22	0.001	0.007	253.1
+impgd	tux09	per_region	978	2.044	11.510	2633.0
+impgd	tux09	per_sample	37164	16.131	23.757	2306.7
+impgd	tux09	total	38164	18.176	35.273	2633.0
+impgw	tux08	index	22	0.001	0.007	242.1
+impgw	tux08	per_region	978	3.122	21.466	4573.8
+impgw	tux08	per_sample	37164	15.495	23.185	2299.1
+impgw	tux08	total	38164	18.619	44.658	4573.8
+syng	tux09	index	22	2.109	2.262	3096.5
+syng	tux09	per_sample	3344	7.698	21.546	2955.3
+syng	tux09	total	3366	9.806	23.808	3096.5

@@ -16,13 +16,20 @@ case $1 in
 asm)
   NJ=$2; mkdir -p "$SA"; df -h "$SV" | tail -1 >&2
   # EBI sent files of the right size with wrong bytes (60 of 195 on 2026-12-21, gzip CRC errors): a full-size .part with a wrong md5 is
-  # our own corrupt download, so we delete it and fetch the file again, up to 5 attempts
+  # a corrupt download: we keep it as .prev, fetch the file again and, if the new copy is corrupt too, repair it with 96-ebi-patch.py, up to 5 attempts
   get1() { local p=$1 size=$2 md5=$3 f a got; f=$SA/$(basename "$p"); [ -s "$f.ok" ] && return 0
     for a in 1 2 3 4 5; do
       [ -e "$f.part" ] && [ "$(stat -c %s "$f.part")" -ge "$size" ] || timed "$SV/logs/download.tsv" "$(basename "$p").$a" curl -sS --retry 20 --retry-all-errors -C - -o "$f.part" "$EBI/$p"
       got=$(md5sum < "$f.part" | cut -d' ' -f1)
       [ "$got" = "$md5" ] && { mv "$f.part" "$f"; echo "$md5" > "$f.ok"; log "$p: $(stat -c %s "$f") bytes, md5 ok (attempt $a)"; return 0; }
-      log "$p: attempt $a: $(stat -c %s "$f.part") bytes, md5 $got, manifest $md5; deleting the corrupt download"; rm "$f.part"
+      log "$p: attempt $a: $(stat -c %s "$f.part") bytes, md5 $got, manifest $md5"
+      if [ -e "$f.prev" ]; then
+        timed "$SV/logs/download.tsv" "$(basename "$p").patch$a" python3 -I "$SV/scripts/96-ebi-patch.py" "$f.part" "$f.prev" "$EBI/$p"
+        got=$(md5sum < "$f.part" | cut -d' ' -f1)
+        [ "$got" = "$md5" ] && { mv "$f.part" "$f"; rm "$f.prev"; echo "$md5" > "$f.ok"; log "$p: $(stat -c %s "$f") bytes, md5 ok after 96-ebi-patch (attempt $a)"; return 0; }
+        log "$p: patched md5 $got, manifest $md5"; rm "$f.prev"
+      fi
+      mv "$f.part" "$f.prev"
     done; return 1; }
   export -f get1 log timed; export SA SV EBI
   xargs -P "$NJ" -L1 bash -c 'set -euo pipefail; get1 "$0" "$1" "$2"' < "$RS/hgsvcv3.md5.tsv"

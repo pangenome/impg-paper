@@ -3,9 +3,11 @@
 Unit: one haplotype QV, high quality = QV > 33, only sample-regions with exactly 2 truth haplotypes, NO_CALL = 2 QVs not high quality.
 Sets: all (38 samples), pilot (5), holdout (10), new (the 23 not run before). Same pair = same unordered pair as COSIGT of this run.
 Reproducibility: pairs of this run against r464 (89-rerun464.sh, same impg build and flags) on the 15 earlier samples.
-Usage: 92-full38-tables.py SCORE.tsv R464_PILOT_SCORE.tsv R464_HOLDOUT_SCORE.tsv HOST:STEPS_DIR,... OUT_PREFIX"""
-import collections, csv, glob, sys, time
-score, p464, h464, steps, out = sys.argv[1:6]
+Contention: per tool, the minutes of its run window (first start to last end in launch/TOOL.a|b.log) in the host's load monitor
+(91-full38.sh launch: every 60 s, CPU% of processes outside the run), their outside core-hours, the minutes with more than 8 outside cores.
+Usage: 92-full38-tables.py SCORE.tsv R464_PILOT_SCORE.tsv R464_HOLDOUT_SCORE.tsv HOST:STEPS_DIR,... OUT_PREFIX [LAUNCH_DIR,...]"""
+import collections, csv, datetime, glob, os, re, sys, time
+score, p464, h464, steps, out = sys.argv[1:6]; launch = sys.argv[6].split(',') if len(sys.argv) > 6 else []
 def log(m): print(f'[{time.strftime("%FT%T%z")}] 92-full38-tables: {m}', file=sys.stderr, flush=True)
 pilot = 'HG00438 HG00621 HG00673 HG00733 HG00735'.split()
 hold = 'HG00741 HG01071 HG01106 HG01109 HG01175 HG01243 HG01258 HG01358 HG01361 HG01891'.split()
@@ -59,4 +61,19 @@ with open(f'{out}.time.tsv', 'w') as o:
         for p in ('index', 'per_region', 'per_sample', 'total'):
             v = [x for k in st if k[0] == tool and (p == 'total' or k[1] == p) for x in st[k]]
             if v: o.write(f'{tool}\t{hosts[tool]}\t{p}\t{len(v)}\t{sum(x[0] for x in v) / 3600:.3f}\t{sum(x[1] for x in v) / 3600:.3f}\t{max(x[2] for x in v):.1f}\n')
+if launch:
+    with open(f'{out}.contention.tsv', 'w') as o:
+        o.write('tool\thost\tstart\tend\tminutes_monitored\toutside_core_h\tminutes_outside_gt8_cores\tmax_outside_cores\n')
+        for d in launch:
+            host = os.path.basename(os.path.dirname(d.rstrip('/'))); win = collections.defaultdict(list)
+            for f in glob.glob(f'{d}/*.log'):
+                t = os.path.basename(f).rsplit('.', 2)[0]
+                for l in open(f):
+                    m = re.match(r'\[([^]]+)\] (start holdout graph|end holdout sample)', l)
+                    if m: win[t].append(datetime.datetime.fromisoformat(m.group(1)))
+            rows = [(datetime.datetime.fromisoformat(a), float(c)) for a, _, c in (l.rstrip('\n').split('\t') for l in open(glob.glob(f'{d}/load.*.tsv')[0]))]
+            for t, ts in sorted(win.items()):
+                a, b = min(ts), max(ts); x = [c for w, c in rows if a <= w <= b]
+                o.write(f'{t}\t{host}\t{a.isoformat()}\t{b.isoformat()}\t{len(x)}\t{sum(x) / 100 / 60:.2f}\t{sum(c > 800 for c in x)}\t{max(x) / 100:.1f}\n')
+    log(f'{out}.contention.tsv:\n' + open(f'{out}.contention.tsv').read())
 for f in ('accuracy', 'repro_r464', 'time'): log(f'{out}.{f}.tsv:\n' + open(f'{out}.{f}.tsv').read())

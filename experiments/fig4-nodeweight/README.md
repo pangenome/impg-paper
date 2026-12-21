@@ -48,3 +48,25 @@ Proposal (not implemented): when the weighted sample vector is zero, rank that r
 Variant 0 gives the 22ea631 sqrt-idf calls row for row (5 of 5 samples).
 
 Scripts: `run.sh`, `variants.sh`, `rescore12nd.sh`, `nocall.py`, `tables.py`, `fig4_only.py`; tables in `data/`.
+
+## impg PR #463: unweighted cosine when the weighted sample is zero (user 2026-12-21)
+
+Problem: with `--node-weight sqrt-idf`, a region where the sample has no reads on any syncmer of weight > 0 (for example every candidate carries the same syncmers) was a NO_CALL.
+PR pangenome/impg#463 (branch `genotype/sqrt-idf-zero-fallback`, head 07f94a0) ranks such a region with the unweighted cosine and logs a warning (SYNG path in `rank_syng_sqrt_idf`, graph path in `idf_weight_vectors`).
+We ran it with the default weight on the Fig. 4 inputs of `run.sh` (`fallback.sh`, lambda01, cores 64-127, 32 threads) and scored it against the draft truth as `rescore12nd.sh` (`fallback.compare.tsv`, `data/fallback/`).
+
+| sample | NO_CALL windows 22ea631 sqrt-idf / PR | both correct bp 22ea631 / PR | both correct fraction 22ea631 / PR |
+|---|---|---|---|
+| BBF 2X | 202 / 166 | 6,780,505 / 6,783,931 | 0.5612 / 0.5615 |
+| BBF 5X | 184 / 150 | 6,945,715 / 6,950,289 | 0.5749 / 0.5753 |
+| BBF 10X | 179 / 147 | 7,029,385 / 7,033,656 | 0.5818 / 0.5822 |
+| BBF 30X | 175 / 142 | 7,062,837 / 7,067,108 | 0.5846 / 0.5850 |
+| AIS 106X | 130 / 95 | 9,627,150 / 9,629,688 | 0.8147 / 0.8149 |
+
+The PR has as many NO_CALL windows as `--node-weight none` in 5 of 5 samples, and its call rows differ from 22ea631 sqrt-idf in 39, 40, 38, 39 and 59 rows, the weight-caused NO_CALL windows of `nocall.py`. The gain in both-correct bp (3,426, 4,574, 4,271, 4,271, 2,538) equals the estimate above.
+Fig. 4 drawn by `fig4_only.py` from `data/fallback` (PDF not committed, not copied to the draft until the PR is merged): panel a label 5X 0.57 -> 0.58, panel b "9 windows outside S288C#0 contigs not drawn" -> "30 windows", and fewer no-call bp in the AIS bar.
+
+Human r461 inputs (`human-check.sh`, PR binary md5 23ab424f in the Ubuntu 24.04 sandbox): graph path `genotype cos` on every kept pack (pilot FastGA, wfmash, wfmash k101: 1,630 each; holdout FastGA, wfmash: 4,890 each; tux09) gives the r461 call rows in 14,670 of 14,670 sample-regions, with 0 fallback warnings.
+SYNG path `genotype-infer` on every kept r461 holdout pack (22 chromosomes x 15 samples, tux07) gives the #462 default call rows in 330 of 330 chromosome-samples, with 0 fallback warnings (`data/fallback/human.graph.check.tsv`, `data/fallback/human.syng.check.tsv`).
+
+Scripts: `fallback.sh`, `human-check.sh`; table `fallback.compare.tsv`.

@@ -92,10 +92,14 @@ The impg calls took 3.6 h of summed wall time against 10.8 h for COSIGT on the 5
 \end{figure*}
 \texttt{impg depth} counts, for each window, how many haplotypes carry a homolog, and reports every base once (Fig.~\ref{fig:yeast}a).
 % src: pangenome/impg PR #125 comment: chrV, 8 sequences, 4,619,204 bp reported once at -t 1, 4 and 8 (2026-12-03)
-\pending{Y7}{bp shared by all haplotypes, by most, by few}.
+\proposal{Of 572.4 Mb, 71\% had a homolog in all 47 samples, 21\% in 24 to 46 samples, and 6\% in at most 4 samples.}
+\authornote{Open: measured on sub48 (48 haplotypes of 47 strains, 572.1 Mb), not on the 176 haplotypes named above; the 252 kb above 572.1 Mb are bases homologous to two S288C sequences, counted once for each.}
+% src: experiments/sub48/results/sub48.y7.classes.tsv and sub48.y7.depth.tsv (cd2a1ad, impg 9d150ec, FastGA default PAF): all 47 0.7123, 24-46 0.2058, 5-23 0.0197, 1-4 0.0622 of 572,353,756 bp
 Pseudo-homolog regions (PHRs) are regions shared between different chromosomes~\citep{Guarracino2023acrocentric}.
 \texttt{impg untangle} scores, for each segment of a sequence, the best homologous regions on a set of reference sequences, as odgi untangle does on a graph~\citep{Guarracino2022odgi}.
 Two short scripts call PHRs from its output, one with the entropy rule of \citet{Guarracino2023acrocentric} and one with the chromosome-count rule of \proposal{\citet{Guarracino2026subtelomeres}}.
 On 48 synthetic subtelomeric flanks with planted exchanges, the second script gave the same calls as the original caller, 36 flanks with a PHR.
 % src: experiments/phr-untangle/run_validation.sh, run 2026-12-03 18:34 MST with impg feat/untangle b428278, rerun 2026-12-18 with impg main f9bab7f (0647d36): calls, per-window counts and entropy identical
-In yeast, we found \pending{Y8}{PHRs per chromosome end, lengths} (Fig.~\ref{fig:yeast}b,c).
+In yeast, we found \proposal{PHRs at 130 of 2,394 sequence ends in 43 of 48 haplotypes, 5 to 55 kb long (median 20 kb), most at the left ends of chromosomes VI, X, XV and XVI} (Fig.~\ref{fig:yeast}b,c).
+\authornote{Open: measured on sub48 (48 haplotypes), not on the 176 haplotypes named above.}
+% src: experiments/sub48/results/sub48.y8.phr.tsv and sub48.y8.arms.tsv (9265100, impg 9d150ec): 130 ends of 2,394, 43 of 48 haplotypes, 2,605,000 bp, length 5,000-55,000 bp, median 20,000; left ends chrVI 20, chrXV 19, chrXVI 19, chrX 18

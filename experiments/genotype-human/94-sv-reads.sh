@@ -53,7 +53,8 @@ else
   fi
   log "$s: realigned BAM flagstat: $(samtools flagstat -@ 8 "$D/realigned.bam" | head -n 7 | tr '\n' ';')"
 fi
-while [ ! -s "$SV/cosigt-run/done.graph" ]; do log "$s: waiting for COSIGT's SV graph phase"; sleep 300; done
+# impg recruit needs COSIGT's SV graph phase; without it we stop here and 93-sv-prep.sh recruit runs this script again later
+[ -s "$SV/cosigt-run/done.graph" ] || { log "$s: reads done, recruit waits for COSIGT's SV graph phase"; exit 0; }
 [ "$(cat "$SV/cosigt-run/done.graph")" = 0 ]
 if [ ! -s "$SV/recruit.bed" ]; then
   while read -r c st en g; do r=${c}_${st}_${en}; zcat "$R/bedtools/alignment_bed/$c/$r/$r.bed.gz" | awk -v r="$r" -v OFS='\t' '{print $1, $2, $3, r}'; done < "$RS/svs_refined.hgsvcv3.bed" > "$SV/recruit.bed.$s"

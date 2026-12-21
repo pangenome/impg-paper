@@ -94,5 +94,10 @@ reads)
   (echo NA24385; sed 's|.*/||; s|\.final\.cram$||' "$RS/1000G.hgsvcv3.txt" | grep -v NA24385) > "$SV/samples64.order"
   xargs -P 6 -I{} bash -c "bash '$S0/94-sv-reads.sh' {} 16 64-127,192-255 > '$SV/logs/reads.{}.log' 2>&1 || echo {} >> '$SV/logs/reads.failed'" < "$SV/samples64.order"
   n=$(wc -l < "$SV/logs/reads.failed"); log "reads: $n failed samples"; [ "$n" -eq 0 ]; echo done > "$SV/logs/reads.all.done";;
+recruit)
+  # 94-sv-reads.sh again for the 64 samples once COSIGT's SV graph phase is done: reads are already there, so it runs only impg recruit
+  while [ ! -s "$SV/cosigt-run/done.graph" ]; do sleep 300; done; [ "$(cat "$SV/cosigt-run/done.graph")" = 0 ]; : > "$SV/logs/recruit.failed"
+  xargs -P 6 -I{} bash -c "bash '$S0/94-sv-reads.sh' {} 16 64-127,192-255 > '$SV/logs/recruit.{}.log' 2>&1 || echo {} >> '$SV/logs/recruit.failed'" < "$SV/samples64.order"
+  n=$(wc -l < "$SV/logs/recruit.failed"); log "recruit: $n failed samples"; [ "$n" -eq 0 ]; echo done > "$SV/logs/recruit.all.done";;
 *) log "unknown mode $1"; exit 1;;
 esac

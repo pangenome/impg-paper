@@ -36,11 +36,11 @@ Cause of the TPA cost (code read, impg 9d150ec and tpa 455663a): `collision_rank
 | 10 kb | 0.67 s | 5.34 s | 0.38 s |
 | 100 kb | 0.66 s | 6.15 s | 0.36 s |
 | 1 Mb | 0.69 s | 9.98 s | 0.49 s |
-| 10 Mb | 0.68 s | 61.21 s (17 of 100 done) | 1.47 s |
+| 10 Mb | 0.68 s | stopped, defect build (partial rows in raw table) | 1.47 s |
 
 - Shredtools found no bounding multi-MUMs for 16 of 400 regions (10 kb 3, 100 kb 5, 1 Mb 1, 10 Mb 7). Its median margin is 0 bp, but 20 of 97 answered 10 kb regions have margins of at least 10 kb.
 - Peak RSS per query: Shredtools 120-143 MB median, impg 79-127 MB median.
-- impg exact TPA timed queries: stopped (user decision 2026-12-21, driver `13-octopus10-b.sh` killed before they started, no rows). The 10 Mb approximate queries continue alone on octopus09.
+- impg exact TPA timed queries: stopped (user decision 2026-12-21, driver `13-octopus10-b.sh` killed before they started, no rows). The 10 Mb approximate queries were stopped too (user, 2026-12-21: stopped, defect build), partial rows in `tables/raw/octopus09/query.impg.tpa.approx.tsv`.
 - Contention: other jobs (cooler, wfmash, bowtie2) ran on octopus09 in 171 of 292 load samples and on octopus10 in 257 of 290 after 15:58 UTC (`logs/*/load.*.tsv`). The octopus09 Shredtools and 10 kb and 100 kb approximate runs finished before 15:58. The octopus10 Shredtools replicate gave medians 0.69-0.70 s.
 
 ## E1: TPA equals PAF (`tables/e1_summary.tsv`, `tables/e1_regions.tsv`)

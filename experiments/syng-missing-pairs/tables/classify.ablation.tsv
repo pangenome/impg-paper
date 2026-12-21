@@ -1,0 +1,5 @@
+kind	pairs	drop0_called	drop0_hit	drop0_full	eb5k_called	eb5k_hit	eb5k_full	mca0_called	mca0_hit	mca0_full	slide_called	slide_hit	slide_full	slide3_called	slide3_hit	slide3_full	walk1_called	walk1_hit	walk1_full	walk3_called	walk3_hit	walk3_full
+none	9781	0	0	0	39	39	39	0	1	0	2773	3320	2810	7055	7297	7084	8649	9063	8652	5992	6439	6053
+short_gt50	6987	22	6987	22	6916	6987	6918	0	6987	3	3959	6987	4176	6352	6962	6423	6845	6987	6853	5612	6962	5731
+short_le50	834	2	834	834	833	834	834	0	834	834	686	834	834	809	834	834	830	834	834	755	834	815
+split	6	0	6	0	4	6	4	0	6	0	0	6	0	2	6	2	1	6	1	2	6	2

@@ -1,0 +1,19 @@
+diff --git a/src/syng_transitive.rs b/src/syng_transitive.rs
+index f1433931..bc6c3128 100644
+--- a/src/syng_transitive.rs
++++ b/src/syng_transitive.rs
+@@ -828,6 +828,14 @@ fn refine_ends_only(
+         _ => return Ok(None),
+     };
+ 
++    if std::env::var("SYNG_DEBUG_ENDS").is_ok() {
++        eprintln!(
++            "DEBUGENDS {} {} n={} first=({},{}) last=({},{}) qreg={}-{} backgap={} fwdgap={} back={:?} fwd={:?} prev={} next={} hit={}-{}",
++            hit.genome, hit.strand, hit.anchors.len(), a_first.query_pos, a_first.target_pos,
++            a_last.query_pos, a_last.target_pos, query_region_start, query_region_end,
++            back_query_gap, fwd_query_gap, back_result, fwd_result, prev_target_end, next_target_start, hit.start, hit.end
++        );
++    }
+     if refined_te <= refined_ts {
+         return Ok(None);
+     }

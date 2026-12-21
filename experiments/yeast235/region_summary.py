@@ -4,8 +4,8 @@
 Reads REGION_DIR/inputs.tsv (label, file, index), candidates.bed, copies.tsv, cup1.30mer.tsv, tiles.bed and, per input
 label, LABEL/NAME.{d0.bed,bed,x.bed,gfa,vcf} (+ d0.paf, refine.tsv, refine.support.bed, pca.tsv for alignment inputs)
 and LABEL/tiles.x.m{1,2,3}.bed. Writes into REGION_DIR:
-  haplotypes.tsv  input x candidate x haplotype: intervals and bp at -d 0, -d 10k, -x; PAF identity; gene copies inside
-                  the -d 10k intervals (a copy counts when half of it overlaps; N90/N80 = identity to R64 >= 0.90/0.80);
+  haplotypes.tsv  input x candidate x haplotype: intervals and bp at -d 0, -d (40k alignments, 10k SYNG), -x; PAF identity; gene copies inside
+                  the -d intervals (a copy counts when half of it overlaps; N90/N80 = identity to R64 >= 0.90/0.80);
                   copies genome-wide; refine support; PC1, PC2; most visits of one haplotype to a GFA segment
   regions.tsv     input x candidate: refine before/after, GFA segments/bp/links/paths, VCF records by type
   recall.tsv      input x transitive depth: tile bp per (tile, target haplotype) union, recall against a baseline

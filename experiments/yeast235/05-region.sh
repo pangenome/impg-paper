@@ -3,7 +3,7 @@
 # plus the 100 kb tiles of the reference haplotype for the recall of sparse alignment sets and of SYNG (Supp. Fig. S1c).
 # Usage: 05-region.sh SUB
 # Candidate regions (user 2026-12-06: CUP1, ENA, ASP3, MAL1; plus ACT1, a single-copy gene): span of the SGD R64 genes
-# placed on REF_HAP by sequence, plus 5 kb per side. Per input and region: query -d 0 (BED, PAF), -d 10k, -d 10k -x,
+# placed on REF_HAP by sequence, plus 5 kb per side. Per input and region: query -d 0 (BED, PAF), -d 40k (SYNG 10k), the same with -x,
 # refine, similarity (and PCA), query -o gfa, gfa2vcf. SYNG supports only query (impg d98a430: refine, similarity and
 # -o paf on a .syng index exit 1), so those three are skipped for SYNG. Copy counts come from count_copies.py
 # (approximate match to the R64 gene, independent of impg); the CUP1 30-mer REF_HAP chrVIII:213043-213072 is counted
@@ -18,11 +18,11 @@ SFA=$ROOT/input/$SUB-cer.fa
 SYNG=$ROOT/syng/$SUB-cer/$SUB-cer.syng
 SGD=$ROOT/ref/sgd/saccharomyces_cerevisiae.gff.gz
 FLANK=5000
-D=10k
+D_ALN=40k; D_SYNG=10k  # merge distance per input (experiments/syng-vs-paf-settings, 0a60bd3)
 GENES=CUP1-1,CUP1-2,ENA1,ENA2,ENA5,ASP3-1,ASP3-2,ASP3-3,ASP3-4,MAL11,MAL12,MAL13,ACT1
 COPY_GENES="CUP1-1 ENA1 ASP3-1 MAL11 MAL12 MAL13 ACT1"
 mkdir -p "$R" "$(dirname "$SGD")"
-log "start 05-region: subset $SUB, sequences $FA, SYNG $SYNG on $SFA, impg $IMPG, flank $FLANK, merge distance $D, genes $GENES"
+log "start 05-region: subset $SUB, sequences $FA, SYNG $SYNG on $SFA, impg $IMPG, flank $FLANK, merge distance $D_ALN (alignments) and $D_SYNG (SYNG), genes $GENES"
 [ -s "$A/inputs.tsv" ] || { log "missing $A/inputs.tsv: run 03-index.sh first"; exit 1; }
 
 # 1. SGD R64 annotation (genes and chromosome sequences in one file), downloaded once
@@ -79,8 +79,8 @@ vcf_failed=()
 { cat "$A/inputs.tsv"; printf 'syng\t%s\tNA\n' "$SYNG"; } > "$R/inputs.tsv"
 while IFS=$'\t' read -r label file idx <&4; do
   O=$R/$label; mkdir -p "$O"; T=$A/steps.tsv; n=region.$label
-  if [ "$label" = syng ]; then src=(-a "$file" --sequence-files "$SFA" --syng-max-chain-gap "$SYNG_MAX_CHAIN_GAP"); seqs=$SFA
-  else src=(-a "$file" -i "$idx" --sequence-files "$FA"); seqs=$FA; fi
+  if [ "$label" = syng ]; then src=(-a "$file" --sequence-files "$SFA" --syng-max-chain-gap "$SYNG_MAX_CHAIN_GAP"); seqs=$SFA; D=$D_SYNG
+  else src=(-a "$file" -i "$idx" --sequence-files "$FA"); seqs=$FA; D=$D_ALN; fi
   log "== input $label: ${src[*]}"
   while IFS=$'\t' read -r ctg a b name gs ge <&5; do
     r="$ctg:$a-$b"; p=$O/$name

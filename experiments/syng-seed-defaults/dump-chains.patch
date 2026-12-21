@@ -1,0 +1,73 @@
+diff --git a/src/syng.rs b/src/syng.rs
+index 5934920..67b9c26 100644
+--- a/src/syng.rs
++++ b/src/syng.rs
+@@ -2049,13 +2049,13 @@ impl SyngSeedFilter {
+ }
+ 
+ #[derive(Debug, Clone, Copy)]
+-struct NodeOccurrenceCounts {
++pub(crate) struct NodeOccurrenceCounts {
+     forward: u32,
+     reverse: u32,
+ }
+ 
+ impl NodeOccurrenceCounts {
+-    fn total(self) -> u32 {
++    pub(crate) fn total(self) -> u32 {
+         self.forward.saturating_add(self.reverse)
+     }
+ }
+@@ -4261,7 +4261,7 @@ impl SyngIndex {
+         Ok(self.syncmer_node_orientation_counts(node_id)?.total())
+     }
+ 
+-    fn syncmer_node_orientation_counts(&self, node_id: u32) -> io::Result<NodeOccurrenceCounts> {
++    pub(crate) fn syncmer_node_orientation_counts(&self, node_id: u32) -> io::Result<NodeOccurrenceCounts> {
+         let signed_node = i32::try_from(node_id).unwrap_or(0);
+         if !self.valid_walk_node(signed_node) {
+             return Err(io::Error::new(
+diff --git a/src/syng_transitive.rs b/src/syng_transitive.rs
+index 4dc7e72..f5ea00e 100644
+--- a/src/syng_transitive.rs
++++ b/src/syng_transitive.rs
+@@ -1347,6 +1347,39 @@ pub fn one_hop_with_anchors(
+         eprintln!("PROF dedupe={:?} after={}", t2.elapsed(), hits.len());
+     }
+ 
++    if std::env::var("SYNG_DUMP_CHAINS").is_ok() {
++        let mut occ: std::collections::HashMap<u32, u32> = std::collections::HashMap::new();
++        let mut text = String::new();
++        for h in &hits {
++            let mut q: Vec<(u64, u32)> = h.anchors.iter().map(|a| (a.query_pos, a.node_id)).collect();
++            q.sort_unstable();
++            q.dedup();
++            let (mut cov, mut end) = (0u64, 0u64);
++            for &(p, _) in &q {
++                cov += (p + syncmer_len).saturating_sub(end.max(p));
++                end = end.max(p + syncmer_len);
++            }
++            let mut o: Vec<u32> = Vec::with_capacity(q.len());
++            for &(_, n) in &q {
++                let c = match occ.get(&n) {
++                    Some(&c) => c,
++                    None => {
++                        let c = syng_index.syncmer_node_orientation_counts(n)?.total();
++                        occ.insert(n, c);
++                        c
++                    }
++                };
++                o.push(c);
++            }
++            o.sort_unstable();
++            let k = |f: f64| o[((o.len() - 1) as f64 * f) as usize];
++            text.push_str(&format!(
++                "CHAIN\t{query_name}\t{query_start}\t{query_end}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{cov}\t{}\t{}\t{}\t{}\t{}\n",
++                h.genome, h.strand, h.start, h.end, q.len(), q[0].0, end, k(0.0), k(0.1), k(0.25), k(0.5), k(1.0)
++            ));
++        }
++        eprint!("{text}");
++    }
+     // Fetch the full query bytes ONCE per hop; projection extracts
+     // the sub-ranges its anchors + extension budget cover. Only
+     // multi-anchor chains are realigned, so without one the bytes are

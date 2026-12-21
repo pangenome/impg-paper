@@ -1,0 +1,14 @@
+yeast time.main BASE 8
+yeast time.a FIX 8
+yeast time.b BASE 8 --syng-seed-walk-anchors 3
+yeast time.ab FIX 8 --syng-seed-walk-anchors 3
+yeast time.a.ratio10 RATIO 8 --syng-min-chain-ratio 0.1
+yeast time.ab.ratio10 RATIO 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.1
+yeast time.ab.ratio20 RATIO 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.2
+human time.main BASE 8
+human time.a FIX 8
+human time.b BASE 8 --syng-seed-walk-anchors 3
+human time.ab FIX 8 --syng-seed-walk-anchors 3
+human time.a.ratio10 RATIO 8 --syng-min-chain-ratio 0.1
+human time.ab.ratio10 RATIO 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.1
+human time.ab.ratio20 RATIO 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.2

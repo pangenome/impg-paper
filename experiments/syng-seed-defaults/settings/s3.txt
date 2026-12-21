@@ -1,0 +1,4 @@
+yeast ab.ratio05 RATIO 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.05
+yeast ab.ratio10 RATIO 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.1
+yeast ab.ratio20 RATIO 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.2
+yeast ab.ratio30 RATIO 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.3

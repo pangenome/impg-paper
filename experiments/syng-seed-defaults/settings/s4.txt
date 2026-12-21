@@ -1,0 +1,5 @@
+human ab.ratio10 RATIO 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.1
+human ab.ratio20 RATIO 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.2
+yeast a.ratio10 RATIO 8 --syng-min-chain-ratio 0.1
+human a.ratio10 RATIO 8 --syng-min-chain-ratio 0.1
+yeast ab.ratio10.cap20 RATIO 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.1 --syng-seed-drop-top-fraction 0 --syng-seed-max-occurrences 1920

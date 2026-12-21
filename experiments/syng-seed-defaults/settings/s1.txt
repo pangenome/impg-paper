@@ -1,0 +1,11 @@
+human a FIX 8
+human b BASE 8 --syng-seed-walk-anchors 3
+human ab.frac05 FIX 8 --syng-seed-walk-anchors 3 --syng-min-chain-fraction 0.05
+human ab.frac10 FIX 8 --syng-seed-walk-anchors 3 --syng-min-chain-fraction 0.1
+human ab.frac20 FIX 8 --syng-seed-walk-anchors 3 --syng-min-chain-fraction 0.2
+yeast ab.frac05 FIX 8 --syng-seed-walk-anchors 3 --syng-min-chain-fraction 0.05
+yeast ab.frac10 FIX 8 --syng-seed-walk-anchors 3 --syng-min-chain-fraction 0.1
+yeast ab.frac20 FIX 8 --syng-seed-walk-anchors 3 --syng-min-chain-fraction 0.2
+yeast ab.cap5 FIX 8 --syng-seed-walk-anchors 3 --syng-seed-drop-top-fraction 0 --syng-seed-max-occurrences 480
+yeast ab.cap10 FIX 8 --syng-seed-walk-anchors 3 --syng-seed-drop-top-fraction 0 --syng-seed-max-occurrences 960
+yeast ab.cap20 FIX 8 --syng-seed-walk-anchors 3 --syng-seed-drop-top-fraction 0 --syng-seed-max-occurrences 1920

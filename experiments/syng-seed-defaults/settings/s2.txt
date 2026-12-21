@@ -1,0 +1,5 @@
+yeast ab.flank2k NEW 8 --syng-seed-walk-anchors 3 --syng-min-scaffold-mass 2000
+yeast ab.flank5k NEW 8 --syng-seed-walk-anchors 3 --syng-min-scaffold-mass 5000
+yeast ab.flank10k NEW 8 --syng-seed-walk-anchors 3 --syng-min-scaffold-mass 10000
+human ab.flank2k NEW 8 --syng-seed-walk-anchors 3 --syng-min-scaffold-mass 2000
+human ab.flank5k NEW 8 --syng-seed-walk-anchors 3 --syng-min-scaffold-mass 5000

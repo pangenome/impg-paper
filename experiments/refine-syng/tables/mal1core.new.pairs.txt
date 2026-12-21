@@ -1,0 +1,2 @@
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/refine-syng/out/mal1core/new.paf.cer.repdebug.err:Evaluated 35 of 35 flank pairs for region S288C#0#chrVII:1070456-1078832
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/refine-syng/out/mal1core/new.syng.repdebug.err:Evaluated 35 of 35 flank pairs for region S288C#0#chrVII:1070456-1078832

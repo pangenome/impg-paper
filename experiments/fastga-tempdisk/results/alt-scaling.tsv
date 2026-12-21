@@ -1,0 +1,7 @@
+alternative	peak_temp_alloc_gb_max_176	peak_temp_alloc_gb_sum_176	cpu_h_176	wall_h_176_sequential	written_gb_176
+old	1556	1556	14.0	1.5	1236
+new	3853	3853	33.2	2.9	2786
+old11	1470	1470	11.1	1.2	1232
+A	183	183	89.8	24.8	10402
+B	1329	1793	17.8	1.5	1523
+C	1336	1963	17.5	1.6	1738

@@ -1,0 +1,9 @@
+[package]
+name = "mashdist"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1.0"
+rayon = "1.10"
+sweepga = { git = "https://github.com/pangenome/sweepga", rev = "81ee4488bd85215fa695e0bf7723b2550d889998", default-features = false }

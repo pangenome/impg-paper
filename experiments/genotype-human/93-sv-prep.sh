@@ -73,5 +73,14 @@ cosigt)
     SMK_ARGS="--keep-going --notemp --until bedtools_getfasta make_alignment_bed" > "$R/run.graph.$A.log" 2>&1 || rc=$?
   log "COSIGT SV graph attempt $A: exit $rc, failed jobs $(grep -c 'Error in rule' "$R/run.graph.$A.log" || [ $? = 1 ]), $(ls "$R"/results/bedtools/getfasta/*/*/*.fasta.gz 2>/dev/null | wc -l) region FASTAs"
   echo "$rc" > "$R/done.graph"; [ "$rc" -eq 0 ];;
+reads)
+  # 94-sv-reads.sh for the 64 samples (NA24385 first, its whole realignment is the longest), 6 at a time, 16 threads, cores 64-127,192-255,
+  # after the CMRG reads of 91-full38.sh (34 recruit outputs in the holdout directory) so that the two do not share cores
+  H=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/genotype-human/holdout
+  while [ "$(ls "$H"/recruit/*.done | wc -l)" -lt 34 ] && [ ! -s "$H/logs/reads38.failed" ]; do sleep 120; done
+  [ ! -s "$H/logs/reads38.failed" ]; : > "$SV/logs/reads.failed"
+  (echo NA24385; sed 's|.*/||; s|\.final\.cram$||' "$RS/1000G.hgsvcv3.txt" | grep -v NA24385) > "$SV/samples64.order"
+  xargs -P 6 -I{} bash -c "bash '$S0/94-sv-reads.sh' {} 16 64-127,192-255 > '$SV/logs/reads.{}.log' 2>&1 || echo {} >> '$SV/logs/reads.failed'" < "$SV/samples64.order"
+  n=$(wc -l < "$SV/logs/reads.failed"); log "reads: $n failed samples"; [ "$n" -eq 0 ]; echo done > "$SV/logs/reads.all.done";;
 *) log "unknown mode $1"; exit 1;;
 esac

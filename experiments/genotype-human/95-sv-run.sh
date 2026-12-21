@@ -30,6 +30,16 @@ node)
 run)
   export HOLDOUT_L=$LS REGIONS_BED=$RS/svs_refined.hgsvcv3.bed PILOT_SAMPLES="" RUN=$LS/run IMPGB=$LS/wrap/impg IMPGC=$LS/impg.commit COSGAF=1 SAMPLES_ONLY="$(echo $SAMPLES)"
   bash "$LS/scripts/54-holdout-run.sh" run "$2" "$3" graph && bash "$LS/scripts/54-holdout-run.sh" run "$2" "$3" sample;;
+launch)
+  # launch NAME TOOL CPUS: as 91-full38.sh launch (exit file, one load monitor per host, CPU% of processes outside LS)
+  D=$LS/launch; mkdir -p "$D"; n=$2
+  setsid nohup bash -c "bash '$S0/95-sv-run.sh' run $3 $4 > '$D/$n.log' 2>&1; echo \$? > '$D/$n.exit'" > /dev/null 2>&1 < /dev/null &
+  log "$n started: pid $!, tool $3, cores $4"
+  [ -s "$D/monitor.$(hostname -s).pid" ] && kill -0 "$(cat "$D/monitor.$(hostname -s).pid")" 2> /dev/null || {
+    setsid nohup bash -c "while [ \$(ls '$D'/*.exit 2> /dev/null | wc -l) -lt \$(ls '$D'/*.log | grep -vc monitor) ]; do
+      printf '%s\t%s\t%s\n' \"\$(date -Is)\" \"\$(cut -d' ' -f1-3 /proc/loadavg)\" \"\$(ps -eo pcpu,args --no-headers | awk '!/impg-paper\/sv\/|ps -eo|awk/ {s+=\$1} END {print s+0}')\" >> '$D/load.$(hostname -s).tsv'; sleep 60; done" > /dev/null 2>&1 < /dev/null &
+    echo $! > "$D/monitor.$(hostname -s).pid"; }
+  ;;
 keep)
   mkdir -p "$SV/out/$(hostname -s)"; rsync -a --exclude 'paths.fa*' --exclude 'panel.*' --exclude '*.gaf' --exclude '*.gfa' --exclude '*.og' \
     --exclude 'pggb' --exclude '*.fasta.gz*' --exclude 'view' "$LS/run" "$LS/launch" "$SV/out/$(hostname -s)/"

@@ -2,8 +2,9 @@
 # Reads of the COSIGT SV benchmark (93-sv-prep.sh), one sample, lambda01, as the CMRG holdout (58-holdout-aws-cram.sh, 53-holdout-reads.sh):
 # CRAM + CRAI from the 1000 Genomes AWS mirror, md5 against the 1000 Genomes sequence indexes, subset realignment (03-reads.sh with the SV
 # regions +- 20 kb), then impg recruit (impg 32933b8, the holdout build) on COSIGT's SV alignment BEDs and region FASTAs.
-# NA24385 is a GIAB HiSeqX BAM on ENA (ERR3684866, Isaac on GRCh38 + decoy, 136,809,435,483 bytes): curl from EBI, samtools quickcheck
-# and index, read by 03-reads.sh under the .final.cram name (htslib reads BAM content by magic, index NAME.bai).
+# NA24385: the paper lists a GIAB HiSeqX BAM on ENA (ERR3684866, 136,809,435,483 bytes), which ENA served at 0.3 MB/s on 2026-12-21. We take
+# the same run from the SRA copy on AWS (sra-pub-run-odp, 72,768,005,067 bytes), stream it with fasterq-dump --split-spot (sra-tools 3.4.1)
+# into bwa mem -p (pairs by name), and realign every read (the paper's whole-file realignment, not the subset of 03-reads.sh).
 # Usage: 94-sv-reads.sh SAMPLE THREADS CPUS
 set -euxo pipefail
 S0=$(cd "$(dirname "$0")" && pwd); source "$S0/config.sh"
@@ -13,8 +14,9 @@ export READS_OUT=$SV/reads READS_CRAM=$SV/cram READS_BED=$RS/svs_refined.hgsvcv3
 mkdir -p "$READS_CRAM" "$READS_OUT" "$SV/recruit"; cd "$READS_CRAM"
 log "start SV reads $s: $T threads, cores $CPUS"
 u=$(grep "/$s.final.cram$\|_${s}_" "$RS/1000G.hgsvcv3.txt"); [ "$(echo "$u" | grep -c .)" -eq 1 ] || { log "$s: expected one URL, got '$u'"; exit 1; }
-if [ ! -s "$s.final.cram.ok" ]; then
-  if [[ $u == *.final.cram ]]; then
+[ -s "$READS/bwa_index.done" ]   # the bwa index of REF is the CMRG one (03-reads.sh index wrote it next to REF)
+if [[ $u == *.final.cram ]]; then
+  if [ ! -s "$s.final.cram.ok" ]; then
     k=$(echo "$u" | grep -o "ERR[0-9]*/$s.final.cram"); key=""
     for p in 1000G_2504_high_coverage/data 1000G_2504_high_coverage/additional_698_related/data; do curl -sfI "$A/$p/$k" > /dev/null && { key=$p/$k; break; }; done
     [ -n "$key" ] || { log "$s: $k not on $A"; exit 1; }
@@ -22,18 +24,25 @@ if [ ! -s "$s.final.cram.ok" ]; then
     [ "$(echo "$md5" | grep -c .)" -eq 1 ] || { log "$s: expected one md5 in the sequence indexes, got '$md5'"; exit 1; }
     for x in "" .crai; do timed "$SV/logs/download.tsv" "$s.final.cram$x.aws" curl -sS --retry 20 --retry-all-errors -o "$s.final.cram$x.part" "$A/$key$x"; mv "$s.final.cram$x.part" "$s.final.cram$x"; done
     got=$(md5sum < "$s.final.cram" | cut -d' ' -f1); [ "$got" = "$md5" ] || { log "$s: md5 $got differs from the index md5 $md5"; exit 1; }
-    samtools quickcheck "$s.final.cram"; echo "$md5" > "$s.final.cram.ok"
-  else
-    timed "$SV/logs/download.tsv" "$s.bam.ebi" curl -sS --retry 50 --retry-all-errors -C - -o "$s.final.cram.part" "${u/ftp:\/\//http://}"
-    [ "$(stat -c %s "$s.final.cram.part")" -eq 136809435483 ] || { log "$s: size $(stat -c %s "$s.final.cram.part")"; exit 1; }
-    mv "$s.final.cram.part" "$s.final.cram"; samtools quickcheck "$s.final.cram"; taskset -c "$CPUS" samtools index -b -@ 8 "$s.final.cram" "$s.final.cram.bai"
-    echo "size 136809435483, no md5 published" > "$s.final.cram.ok"
+    samtools quickcheck "$s.final.cram"; echo "$md5" > "$s.final.cram.ok"; log "$s: $(stat -c %s "$s.final.cram") bytes, md5 $md5 ok"
   fi
-  log "$s: $(stat -c %s "$s.final.cram") bytes, $(cat "$s.final.cram.ok")"
+  [ -s "$READS_OUT/bwa_index.done" ] || cp "$READS/bwa_index.done" "$READS_OUT/bwa_index.done"
+  taskset -c "$CPUS" bash "$S0/03-reads.sh" "$s" "$T"
+else
+  [ "$s" = NA24385 ]; X=ERR3684866; D=$READS_OUT/$s; mkdir -p "$D"
+  if [ ! -s "$X.sra.ok" ]; then
+    timed "$SV/logs/download.tsv" "$X.sra.aws" curl -sS --retry 20 --retry-all-errors -C - -o "$X.sra.part" "https://sra-pub-run-odp.s3.amazonaws.com/sra/$X/$X"
+    [ "$(stat -c %s "$X.sra.part")" -eq 72768005067 ] || { log "$X: $(stat -c %s "$X.sra.part") bytes, expected 72768005067"; exit 1; }
+    mv "$X.sra.part" "$X.sra"; apptainer exec -B "$SV" "$SV/containers/sra-tools-3.4.1.sif" vdb-validate "$X.sra" 2> "$X.validate.log"; echo ok > "$X.sra.ok"
+  fi
+  if [ ! -s "$D/realigned.bam.bai" ]; then
+    BWA="apptainer exec -B $W $W/containers/2f5380967440a83c1bd58df97f9c8625.simg bwa"
+    timed "$SV/logs/reads.steps.tsv" "$s.whole_bwa_mem" taskset -c "$CPUS" bash -c "set -euo pipefail; apptainer exec -B '$SV' '$SV/containers/sra-tools-3.4.1.sif' fasterq-dump --split-spot --stdout -e 8 -t '$D' '$READS_CRAM/$X.sra' 2> '$D/fasterq.log' \
+      | $BWA mem -p -Y -K 100000000 -t $T '$REF' - 2> '$D/bwa.log' | samtools sort -@ 16 -m 4G -T '$D/sort.tmp' -o '$D/realigned.bam' -"
+    samtools index -@ 16 "$D/realigned.bam"
+  fi
+  log "$s: realigned BAM flagstat: $(samtools flagstat -@ 8 "$D/realigned.bam" | head -n 7 | tr '\n' ';')"
 fi
-# the bwa index of REF is the CMRG one (03-reads.sh index wrote it next to REF)
-[ -s "$READS/bwa_index.done" ]; [ -s "$READS_OUT/bwa_index.done" ] || cp "$READS/bwa_index.done" "$READS_OUT/bwa_index.done"
-taskset -c "$CPUS" bash "$S0/03-reads.sh" "$s" "$T"
 while [ ! -s "$SV/cosigt-run/done.graph" ]; do log "$s: waiting for COSIGT's SV graph phase"; sleep 300; done
 [ "$(cat "$SV/cosigt-run/done.graph")" = 0 ]
 if [ ! -s "$SV/recruit.bed" ]; then

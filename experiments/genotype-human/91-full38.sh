@@ -47,6 +47,17 @@ run)
   for s in $NEW; do [ -s "$L/in/recruit/$s.done" ] || { log "$s: no reads on $(hostname -s)"; exit 1; }; done
   export RUN=$N/run IMPGB=$N/wrap/impg IMPGC=$N/impg.commit COSGAF=1 SAMPLES_ONLY="$(echo $ALL)"
   bash "$N/scripts/54-holdout-run.sh" run "$2" "$3" graph && bash "$N/scripts/54-holdout-run.sh" run "$2" "$3" sample;;
+launch)
+  # launch NAME TOOL CPUS: run detached with an exit file; one load monitor per host (loadavg and CPU% of processes outside N, every 60 s)
+  # until every launched run of the host has its exit file
+  D=$N/launch; mkdir -p "$D"; n=$2
+  setsid nohup bash -c "bash '$S0/91-full38.sh' run $3 $4 > '$D/$n.log' 2>&1; echo \$? > '$D/$n.exit'" > /dev/null 2>&1 < /dev/null &
+  log "$n started: pid $!, tool $3, cores $4"
+  [ -s "$D/monitor.$(hostname -s).pid" ] && kill -0 "$(cat "$D/monitor.$(hostname -s).pid")" 2> /dev/null || {
+    setsid nohup bash -c "while [ \$(ls '$D'/*.exit 2> /dev/null | wc -l) -lt \$(ls '$D'/*.log | grep -vc monitor) ]; do
+      printf '%s\t%s\t%s\n' \"\$(date -Is)\" \"\$(cut -d' ' -f1-3 /proc/loadavg)\" \"\$(ps -eo pcpu,args --no-headers | awk '!/r38|ps -eo|awk/ {s+=\$1} END {print s+0}')\" >> '$D/load.$(hostname -s).tsv'; sleep 60; done" > /dev/null 2>&1 < /dev/null &
+    echo $! > "$D/monitor.$(hostname -s).pid"; }
+  ;;
 keep)
   mkdir -p "$M/$(hostname -s)"; rsync -a --exclude 'paths.fa*' --exclude 'panel.*' --exclude '*.gaf' --exclude '*.gfa' --exclude '*.og' \
     --exclude 'pggb' --exclude '*.fasta.gz*' --exclude 'view' "$N/run" "$N/launch" "$M/$(hostname -s)/"

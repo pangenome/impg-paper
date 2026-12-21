@@ -1,0 +1,15 @@
+label	input	thread_options	env	wall_s	max_rss_kB	exit	output_records	output_md5
+b118a9b-ours	impg.lv0.raw	-t_24	none	160.23	217772	0	196686	299947114fb3
+44eb974	impg.lv0.raw	-t_24	none	118.15	1362864	0	196686	299947114fb3
+fb0c96d	impg.lv0.raw	-t_24	none	117.75	1380464	0	196686	299947114fb3
+b6f022c	impg.lv0.raw	-t_24	MALLOC_MMAP_THRESHOLD_=131072	119.93	934812	0	196686	caaed1ba7e2b
+b6f022c	impg.lv0.raw	-t_24	MALLOC_ARENA_MAX=2	120.35	540924	0	196686	caaed1ba7e2b
+b6f022c	impg.lv0.raw	-t_24	MALLOC_ARENA_MAX=4	118.99	655452	0	196686	caaed1ba7e2b
+b6f022c	impg.lv0.raw	-t_24	MALLOC_TRIM_THRESHOLD_=0	120.4	917328	0	196686	caaed1ba7e2b
+b118a9b-ours	pggb.lv0.raw	-t_24	none	173.02	223860	0	167581	f4f797d1aaac
+44eb974	pggb.lv0.raw	-t_24	none	155.76	1504380	0	167581	f4f797d1aaac
+fb0c96d	pggb.lv0.raw	-t_24	none	155.87	1544300	0	167581	f4f797d1aaac
+b6f022c	pggb.lv0.raw	-t_24	MALLOC_MMAP_THRESHOLD_=131072	160.81	1085424	0	167581	451cbf11ceb8
+b6f022c	pggb.lv0.raw	-t_24	MALLOC_ARENA_MAX=2	158.07	558996	0	167581	451cbf11ceb8
+b6f022c	pggb.lv0.raw	-t_24	MALLOC_ARENA_MAX=4	157.27	651988	0	167581	451cbf11ceb8
+b6f022c	pggb.lv0.raw	-t_24	MALLOC_TRIM_THRESHOLD_=0	158.9	1078684	0	167581	451cbf11ceb8

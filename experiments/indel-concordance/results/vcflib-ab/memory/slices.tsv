@@ -1,0 +1,10 @@
+label	input	thread_options	env	wall_s	max_rss_kB	exit	output_records	output_md5
+b6f022c	impg.lv0.raw.first2000	-t_1	none	3.36	106908	0	5767	6ea0c88d13ff
+b6f022c	impg.lv0.raw.first2000	-t_24	none	3.05	280644	0	5767	6ea0c88d13ff
+b6f022c	impg.lv0.raw.first2000	-t_24	MALLOC_ARENA_MAX=1	2.93	133956	0	5767	6ea0c88d13ff
+b6f022c	impg.lv0.raw.first8000	-t_1	none	32.95	212676	0	39727	a4dc1bfcdbbf
+b6f022c	impg.lv0.raw.first8000	-t_24	none	29.59	808440	0	39727	a4dc1bfcdbbf
+b6f022c	impg.lv0.raw.first8000	-t_24	MALLOC_ARENA_MAX=1	28.89	489696	0	39727	a4dc1bfcdbbf
+b6f022c	impg.lv0.raw.first16000	-t_1	none	88.14	274640	0	100718	f6185523c1cb
+b6f022c	impg.lv0.raw.first16000	-t_24	none	123.42	1348584	0	100718	f6185523c1cb
+b6f022c	impg.lv0.raw.first16000	-t_24	MALLOC_ARENA_MAX=1	117.91	457044	0	100718	f6185523c1cb

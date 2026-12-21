@@ -14,7 +14,7 @@ Status 2026-12-21 22:05 CET: runs in progress, no result of this experiment is f
 - End of everything: W/logs/driver.done (0 = finished, else the failed line).
 - Scoring by hand: `W/scripts/07-score.sh` scores every setting with a done file and writes W/tables/ (yeast.metrics.tsv, yeast.copies.tsv, human.metrics.tsv, human.copies.tsv, human.split.tsv, runtime.tsv, qbed.md5). yeast12 scores: W/tables/yeast12.metrics.tsv.
 - If a sweep stops: `cd W; setsid nohup scripts/03-sweep.sh scripts/settings/sN.txt 4 > logs/sN.log 2>&1 < /dev/null &`. It skips finished settings.
-- Left to do by hand: choose the filter threshold on the yeast tuning half (half = tuning, hapset cer42), then read the yeast holdout and human tables; look at a sample of off-target intervals; copy W/tables here; write the results and the recommendation.
+- Left to do by hand: read the human rows of ab.ratio10 (threshold 0.1 was fixed on the yeast tuning half before we opened the holdout and human), the flank rows, yeast12 and the time.* rows; copy W/tables here; write the human results and the recommendation.
 
 ## impg builds
 
@@ -41,3 +41,24 @@ Of the a+b chains, 126,914 overlap the minimap2 homolog, 22,065 another copy of 
 | drop chains whose every syncmer has more than 3 copies per haplotype | 0.2599 | 0.5540 | 569 |
 
 The coverage row and the copy-number row use loci (chains within 10 kb on one contig); the ratio rows use single chains, as the impg option does.
+
+## Yeast results (sub48, 42 S. cerevisiae haplotypes, W/scripts/13-show.sh tuning|holdout; tuning / holdout)
+
+Copy recall: share of the copies of genes with at least 2 copies on a haplotype (minimap2, identity >= 0.9, coverage >= 0.5) that the output covers by half.
+
+| setting | spanning precision | spanning recall | bp precision | off-chromosome Mb | copy recall |
+|---|---|---|---|---|---|
+| main | 0.9790 / 0.9772 | 0.8573 / 0.8695 | 0.6484 / 0.5901 | 220.75 / 376.66 | 0.5888 / 0.6216 |
+| a | 0.9769 / 0.9758 | 0.9174 / 0.9304 | 0.5885 / 0.5321 | 288.99 / 482.72 | 0.6598 / 0.7054 |
+| b | 0.9749 / 0.9740 | 0.9570 / 0.9655 | 0.5627 / 0.5071 | 323.00 / 537.26 | 0.7403 / 0.7952 |
+| a+b | 0.9737 / 0.9730 | 0.9722 / 0.9801 | 0.5267 / 0.4803 | 374.76 / 599.61 | 0.7786 / 0.8410 |
+| a+b, ratio 0.1 | 0.9740 / 0.9735 | 0.9722 / 0.9801 | 0.6683 / 0.6083 | 207.45 / 361.69 | 0.7734 / 0.8336 |
+| a+b, ratio 0.2 | 0.9741 / 0.9739 | 0.9721 / 0.9800 | 0.7200 / 0.6685 | 163.22 / 280.56 | 0.7534 / 0.8100 |
+
+We fixed ratio 0.1 on the tuning half: 0.2 loses 0.0252 of the copy recall of a+b, 0.1 loses 0.0052.
+
+## Human checks
+
+- AMY1A: the 100 of 394 copies that no setting finds are 0.908 to 0.912 identical and align from base 4,485 of AMY1A on; the 294 found copies are at least 0.998 identical.
+- Off-target intervals that a+b adds outside segmental duplications (tables/human.sample.tsv, 14-sample.py): in a random sample of 40 of 69,850, all 40 align to the region only through a LINE, SINE or SVA (Retroposon) repeat. Example: HG01361#1#CM089031.1:28938153-28940106 for ORC6 aligns 766 bp, 0.99 of them in an SVA.
+- impg genotype does not use the walk seeds: genotype.rs:571 calls query_region_with_anchors_ext, which passes SyngSeedFilter::default() (walk_anchors 1, no filter, src/syng.rs:4949-4967), so (a), (b) and the ratio cannot change its result. Read in the code, not run.

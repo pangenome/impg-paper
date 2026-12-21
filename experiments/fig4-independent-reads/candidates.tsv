@@ -1,0 +1,136 @@
+strain	strain_name	panel_haplotypes	zygosity	ploidy	project	study	assembly_raw_data	assembly_study_illumina_runs	p1011_illumina_runs
+AAB	CBS422a	AAB#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603821:1.43Gbp:118X	ERR1308784:3.30Gbp:274X
+AAC	CBS2165a	AAC#1,AAC#2	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603822:1.17Gbp:98X	ERR1309038:4.05Gbp:338X
+AAR	CLIB382_1b	AAR#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603823:1.17Gbp:98X	ERR1308657:3.45Gbp:289X
+ABA	YJM326_b	ABA#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603824:1.18Gbp:97X	ERR1308820:3.27Gbp:270X
+ABH	YJM454_1b	ABH#0	homozygous	1	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527927:6.35Gbp:533X	ERR1309451:2.65Gbp:222X
+ACA	EM93_3	ACA#0	homozygous	1	de novo sequenced and assembled	Abou Saada; This study	PRJEB39456; PRJEB13017 	none	ERR1309429:3.63Gbp:295X
+ACH	CLIB483_1b	ACH#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603825:1.39Gbp:114X	ERR1309194:3.44Gbp:283X
+ADE	PW5_b	ADE#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603826:1.16Gbp:98X	ERR1309020:3.86Gbp:327X
+ADI	YJM981_b	ADI#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603827:1.22Gbp:95X	ERR1308593:4.04Gbp:312X
+ADM	CLIB324_2	ADM#1,ADM#2	heterozygous	2	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527938:3.91Gbp:330X	ERR1309212:4.37Gbp:368X
+ADQ	K12_2	ADQ#0	homozygous	1	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527940:4.56Gbp:385X	ERR1309029:3.23Gbp:273X
+ADS	T73_1b	ADS#0	homozygous	2	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527930:4.59Gbp:393X	ERR1309526:3.31Gbp:283X
+AEG	CBS7962	AEG#0	homozygous	1	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527934:5.27Gbp:440X	ERR1308731:3.74Gbp:313X
+AEH	CBS7964	AEH#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603828:1.15Gbp:95X	ERR1308847:4.30Gbp:355X
+AEL	CBS1394	AEL#1,AEL#2	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603829:1.43Gbp:119X	ERR1309101:3.84Gbp:318X
+AFH	CBS1509	AFH#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603830:1.43Gbp:118X	ERR1309521:8.08Gbp:668X
+AFI	CBS2183	AFI#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603831:1.18Gbp:99X	ERR1309513:6.40Gbp:538X
+AGA_1a	CBS3012	AGA_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603832:1.38Gbp:117X	ERR1308814:3.65Gbp:310X
+AGK	CBS2361	AGK#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603833:1.43Gbp:118X	ERR1308858:4.43Gbp:367X;ERR1308845:6.06Gbp:501X
+AHG	CBS1586	AHG#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603834:1.43Gbp:121X	ERR1308781:3.45Gbp:291X
+AHL	CBS3081	AHL#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603835:1.43Gbp:119X	ERR1309499:4.10Gbp:340X
+AIC	CBS2807	AIC#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603836:1.16Gbp:98X	ERR1309173:3.47Gbp:293X
+AIE	CBS2910	AIE#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603837:1.16Gbp:97X	ERR1308671:3.16Gbp:265X
+AIF	CBS457	AIF#1,AIF#2	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603838:1.42Gbp:117X	ERR1309471:3.53Gbp:291X
+AIG	CBS1463	AIG#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603839:1.43Gbp:120X	ERR1309438:2.84Gbp:238X
+AIS	MC9	AIS#1,AIS#2	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603840:1.29Gbp:107X	none
+AKH_1a	NPA02-1	AKH_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603841:1.43Gbp:121X	ERR1309124:3.73Gbp:315X
+AKR	CLQCA_05-006	AKR#1,AKR#2	heterozygous	2	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527935:4.85Gbp:409X	ERR1308765:4.61Gbp:390X
+ALH_1b	CLQCA_19-011(1b)	ALH_1b#0	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603842:1.43Gbp:119X	ERR1308972:3.31Gbp:276X
+ALH_1c	CLQCA_19-011(1c)	ALH_1c#0	heterozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603843:1.43Gbp:121X	ERR1308972:3.31Gbp:281X
+ALI	CLQCA_20-060	ALI#1,ALI#2	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603844:1.17Gbp:95X	ERR1309514:3.20Gbp:261X
+ALS_1a	21-4-116	ALS_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603845:1.32Gbp:109X	ERR1309003:3.69Gbp:306X
+AMH_1a	EN14S01	AMH_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603846:1.16Gbp:95X	ERR1308682:3.56Gbp:293X
+AMM_1a	SJ5L12	AMM_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603847:1.17Gbp:92X	ERR1308766:3.40Gbp:268X
+AMP_1a	SJ5L14	AMP_1a#0	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603848:1.43Gbp:116X	ERR1309121:3.05Gbp:246X
+ANE	YPS134	ANE#0	homozygous	2	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527931:6.05Gbp:509X	ERR1308867:2.91Gbp:245X
+ANL	A-6	ANL#0	heterozygous	4	de novo sequenced and assembled	This study	PRJEB50706	ERR8603849:1.15Gbp:98X	ERR1308751:3.15Gbp:267X
+ANM	A-18	ANM#0	heterozygous	4	de novo sequenced and assembled	This study	PRJEB50706	ERR8603850:1.17Gbp:98X	ERR1308960:3.13Gbp:262X
+APG	VF8_(6)	APG#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603851:1.43Gbp:118X	ERR1309220:3.98Gbp:329X
+AQG_2a	CBS7539	AQG_2a#0	heterozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603852:1.43Gbp:119X	ERR1308609:3.60Gbp:300X
+ASB	CBS4255	ASB#1,ASB#2	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603853:1.15Gbp:96X	ERR1309421:3.65Gbp:303X
+ASG	CBS1489	ASG#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603854:1.43Gbp:120X	ERR1308592:3.74Gbp:314X
+ASN	CLIB630	ASN#1,ASN#2	heterozygous	2	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527946:7.27Gbp:615X	ERR1309408:3.95Gbp:334X
+ATM_1a	UC10	ATM_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603855:1.16Gbp:98X	ERR1308689:2.92Gbp:245X
+ATV	CECT1462	ATV#0	heterozygous	4	de novo sequenced and assembled	This study	PRJEB50706	ERR8603856:1.41Gbp:118X	ERR1309313:4.00Gbp:334X
+AVB	CECT10266	AVB#0	homozygous	1	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527945:6.82Gbp:573X	ERR1308690:3.68Gbp:309X
+AVI_1a	YPS163	AVI_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603857:1.37Gbp:114X	ERR1309496:2.66Gbp:221X
+AVN	CH02	AVN#0	heterozygous	4	de novo sequenced and assembled	This study	PRJEB50706	ERR8603858:1.16Gbp:98X	ERR1309191:4.45Gbp:378X
+BAD	DJ71	BAD#0	heterozygous	3	de novo sequenced and assembled	This study	PRJEB50706	ERR8603859:1.43Gbp:118X	ERR1309504:3.80Gbp:315X
+BAF	DJ74	BAF#1,BAF#2	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603860:1.16Gbp:97X	ERR1309149:3.20Gbp:266X
+BAG_1a	SX1	BAG_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603861:1.43Gbp:119X	ERR1309520:3.07Gbp:254X
+BAH	SX3	BAH#0	homozygous	2	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527926:4.44Gbp:374X	ERR1309120:3.74Gbp:316X
+BAI_1a	BJ6	BAI_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603862:1.42Gbp:120X	ERR1309197:4.03Gbp:340X
+BAK_1a	BJ20	BAK_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603863:1.15Gbp:97X	ERR1308953:4.28Gbp:362X
+BAL_1a	HN6	BAL_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603864:1.43Gbp:120X	ERR1308996:3.85Gbp:322X
+BAM	HN10	BAM#0	homozygous	2	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1308816:3.25Gbp:267X	ERR1308778:2.74Gbp:225X;ERR1309243:3.59Gbp:295X;ERR1308819:2.02Gbp:166X;ERR1309006:1.48Gbp:121X;ERR1308775:5.03Gbp:414X;ERR1309093:1.13Gbp:93X
+BAP_1a	HN16	BAP_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603865:1.43Gbp:117X	ERR1309370:3.52Gbp:288X
+BAQ_1a	HN19	BAQ_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603866:1.43Gbp:119X	ERR1308854:3.98Gbp:333X
+BBF	CCY_21-4-102	BBF#1,BBF#2	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8609726:1.16Gbp:95X	ERR1308652:3.84Gbp:313X
+BBL	IMB-53	BBL#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603867:4.92Gbp:410X	ERR1308793:4.92Gbp:410X
+BBM_1a	908	BBM_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603868:1.15Gbp:97X	ERR1309366:4.50Gbp:376X
+BBT	2281	BBT#0	heterozygous	3	de novo sequenced and assembled	This study	PRJEB50706	ERR8603869:1.16Gbp:95X	ERR1308730:4.15Gbp:339X
+BCE_3a	HE006	BCE_3a#0	heterozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603870:1.43Gbp:121X	ERR1309177:2.97Gbp:251X
+BCN	HE015	BCN#0	homozygous	1	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527937:5.72Gbp:482X	ERR1308824:3.65Gbp:307X
+BDC_1c	36	BDC_1c#0	heterozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603871:1.43Gbp:118X	ERR1309251:3.90Gbp:322X
+BDF_1d	57	BDF_1d#0	heterozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603872:1.43Gbp:118X	ERR1308842:3.71Gbp:306X
+BDH_1b	59	BDH_1b#0	heterozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603873:1.43Gbp:118X	ERR1309015:3.49Gbp:288X
+BDM_1a	MAJ_A	BDM_1a#0	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603874:1.43Gbp:116X	ERR1309229:3.64Gbp:297X
+BDN_1c	MAJ_G	BDN_1c#0	heterozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603875:1.43Gbp:123X	ERR1308696:3.04Gbp:260X
+BEM	CLIB653	BEM#0	heterozygous	4	de novo sequenced and assembled	This study	PRJEB50706	ERR8603876:1.16Gbp:98X	ERR1309384:3.32Gbp:279X
+BFH	EXF-5871	BFH#1,BFH#2	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603877:1.20Gbp:99X	ERR1309204:3.77Gbp:310X
+BFP_1a	EXF-7197	BFP_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603878:1.27Gbp:107X	ERR1309488:3.31Gbp:279X
+BGN_3a	CLIB561	BGN_3a#0	heterozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603879:1.43Gbp:119X	ERR1309392:0.38Gbp:32X;ERR1308908:5.24Gbp:434X;ERR1308699:0.05Gbp:4X
+BGP_1a	CLIB562	BGP_1a#0	heterozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603880:1.43Gbp:120X	ERR1308957:1.36Gbp:114X;ERR1309402:1.21Gbp:102X
+BHH	CLIB1071	BHH#0	homozygous	2	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527929:6.03Gbp:503X	ERR1308984:4.11Gbp:343X
+BJ4	BJ4	BJ4#0	homozygous	2	Public assemblies	Bendixsen	PRJEB38713; PRJNA396809	none	none
+BLD_1a	DBVPG1608	BLD_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603881:1.41Gbp:119X	ERR1309474:4.00Gbp:338X
+BMB	UWOPS03-433.3	BMB#0	homozygous	2	de novo sequenced and assembled	Abou Saada; This study	PRJEB39456; PRJEB13017 	none	ERR1308675:3.36Gbp:284X
+BMC_2a	UWOPS03-459.1	BMC_2a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603882:1.43Gbp:121X	ERR1309525:4.43Gbp:374X
+BPG	DBVPG1841	BPG#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603883:1.17Gbp:97X	ERR1308932:1.87Gbp:154X
+BPK	DBVPG1861	BPK#1,BPK#2	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603884:1.20Gbp:103X	ERR1309254:3.88Gbp:333X
+BTE	YS8(E)	BTE#0	heterozygous	4	de novo sequenced and assembled	This study	PRJEB50706	ERR8603885:1.16Gbp:96X	ERR1308903:4.32Gbp:357X
+BY4742	BY4742	BY4742#0	homozygous	1	Public assemblies	Shao	PRJNA429985	none	none
+CAS_1a	B-17	CAS_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603886:1.39Gbp:117X	ERR1308926:1.60Gbp:134X
+CBK	1	CBK#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603887:1.43Gbp:117X	ERR1309061:3.69Gbp:301X
+CBM	3	CBM#1,CBM#2	heterozygous	2	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527944:3.70Gbp:309X	ERR1309084:3.92Gbp:327X
+CCC_1a	CLQCA_20-156	CCC_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603888:1.43Gbp:121X	ERR1309090:4.18Gbp:352X
+CCN	VKM_Y-504:S	CCN#0	homozygous	2	de novo sequenced and assembled	Abou Saada; This study	PRJEB39456; PRJEB13017 	none	ERR1308732:3.97Gbp:334X
+CCQ_1a	Ksc2-2B	CCQ_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603889:1.17Gbp:98X	ERR1308830:3.59Gbp:300X
+CCT_1a	S11F3-6B	CCT_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603890:1.43Gbp:115X	ERR1308694:3.56Gbp:288X
+CDA	S8BM-32-4D(a)	CDA#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603891:1.17Gbp:97X	ERR1308658:4.01Gbp:332X
+CDG_1a	N3.00-7A	CDG_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603892:1.43Gbp:117X	ERR1309441:4.13Gbp:339X
+CDN_1a	UCD_61-190-6A	CDN_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603893:1.17Gbp:99X	ERR1308637:3.85Gbp:325X
+CEI_1a	GE14S01-7B	CEI_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603894:1.43Gbp:119X	ERR1308746:3.18Gbp:265X
+CEL_1a	JCM_3529-7B	CEL_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603895:1.43Gbp:120X	ERR1308750:4.46Gbp:375X
+CENPK1137D	CEN.PK113-7D	CENPK1137D#0	homozygous	1	Public assemblies	Jenjaroenpun	PRJNA398797; SRP012047	none	none
+CEQ_1a	MUCL_30909-2C	CEQ_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603896:1.15Gbp:96X	ERR1308767:2.43Gbp:203X
+CFA	Dji2-2A(a)	CFA#0	homozygous	2	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527936:4.99Gbp:422X	ERR1308896:4.39Gbp:371X
+CFC	4.5_WLP530	CFC#0	heterozygous	4	de novo sequenced and assembled	This study	PRJEB50706	ERR8603897:1.20Gbp:101X	ERR1308839:3.20Gbp:270X
+CFF	6.2_WLP570	CFF#1,CFF#2	heterozygous	2	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527941:6.09Gbp:504X	ERR1309102:3.94Gbp:327X
+CFS	UCD_40-255	CFS#0	homozygous	3	de novo sequenced and assembled	This study	PRJEB50706	ERR8603898:1.20Gbp:101X	ERR1309156:4.43Gbp:374X
+CGH_1	VNL3	CGH_1#0	heterozygous	3	de novo sequenced and assembled	This study	PRJEB50706	ERR8603899:1.16Gbp:96X	ERR1309139:3.79Gbp:313X
+CGH_3	VNL3	CGH_3#0	heterozygous	3	de novo sequenced and assembled	This study	PRJEB50706	ERR8603900:1.16Gbp:99X	ERR1309139:3.79Gbp:321X
+CHS_3a	SC_32_F._Dromer_IP	CHS_3a#0	heterozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603901:1.43Gbp:119X	ERR1309373:3.92Gbp:325X
+CIC	Ponton_11	CIC#1,CIC#2	heterozygous	2	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527933:3.83Gbp:321X	ERR1308701:3.43Gbp:287X
+CIH	PB12	CIH#1,CIH#2	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603902:1.31Gbp:110X	ERR1309301:2.77Gbp:233X
+CKB	malade_98_1655/125391	CKB#1,CKB#2	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603903:1.40Gbp:119X	ERR1309453:2.46Gbp:207X
+CLL	K10	CLL#1,CLL#2	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603904:1.43Gbp:120X	ERR1309166:2.79Gbp:234X
+CLN	K14	CLN#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603905:1.43Gbp:119X	ERR1309400:3.17Gbp:264X
+CMF	RIB6001	CMF#1,CMF#2	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603906:1.42Gbp:119X	ERR1308700:2.54Gbp:212X
+CNB_1a	SM.8.2.C13	CNB_1a#0	heterozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603907:1.24Gbp:102X	ERR1309287:5.22Gbp:431X
+CNT	RP11.4.11	CNT#1,CNT#2	heterozygous	2	Re-assembled from public sequences	Istace; This study	PRJEB14774	ERR1527943:6.94Gbp:567X	ERR1309424:3.68Gbp:301X
+CPA_1a	906	CPA_1a#0	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603908:1.16Gbp:94X	ERR1309267:4.99Gbp:406X
+CPG_1a	1560	CPG_1a#0	homozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603909:4.49Gbp:372X	ERR1309075:4.49Gbp:372X
+CPI_1c	LCBG-3D6	CPI_1c#0	heterozygous	1	de novo sequenced and assembled	This study	PRJEB50706	ERR8603910:1.43Gbp:119X	ERR1308853:4.04Gbp:336X
+CPS	FTPW4	CPS#0	heterozygous	3	de novo sequenced and assembled	This study	PRJEB50706	ERR8603911:1.16Gbp:95X	ERR1309470:3.25Gbp:266X
+CQI_4a	MTF2552	CQI_4a#0	heterozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603912:1.43Gbp:122X	ERR1309004:4.18Gbp:355X
+CQS_1a	CEY647	CQS_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603913:1.16Gbp:96X	ERR1309018:3.68Gbp:305X
+CRB_1a	SC2-37	CRB_1a#0	homozygous	2	de novo sequenced and assembled	This study	PRJEB50706	ERR8603914:1.43Gbp:120X	ERR1309228:3.19Gbp:269X
+CRE	CLQCA_17-111	CRE#0	heterozygous	3	de novo sequenced and assembled	This study	PRJEB50706	ERR8603915:1.16Gbp:96X	ERR1308782:3.55Gbp:295X
+CRL	C-6	CRL#0	homozygous	2	de novo sequenced and assembled	Abou Saada; This study	PRJEB39456; PRJEB13017 	none	ERR1308952:1.25Gbp:104X
+DBVPG6044	DBVPG6044	DBVPG6044#0	homozygous	1	Public assemblies	Yue	PRJEB7245; PRJNA340312	none	ERR1308695:2.70Gbp:226X
+DBVPG6765	DBVPG6765	DBVPG6765#0	homozygous	1	Public assemblies	Yue	PRJEB7245; PRJNA340312	none	none
+EM14S013B	EM14S01-3B	EM14S013B#0	homozygous	2	Public assemblies	Bendixsen	PRJEB38713; PRJNA396809	none	ERR1309189:3.61Gbp:306X
+HLJ1	HLJ1	HLJ1#0	homozygous	2	Public assemblies	Bendixsen	PRJEB38713; PRJNA396809	none	none
+HN1	HN1	HN1#0	homozygous	2	Public assemblies	Bendixsen	PRJEB38713; PRJNA396809	none	none
+JXXY161	JXXY16.1	JXXY161#0	homozygous	2	Public assemblies	Bendixsen	PRJEB38713; PRJNA396809	none	none
+S288C	S288C	S288C#0	homozygous	1	Public assemblies	Yue	PRJEB7245; PRJNA340312	none	none
+SK1	SK1	SK1#0	homozygous	1	Public assemblies	Yue	PRJEB7245; PRJNA340312	none	none
+SX2	SX2	SX2#0	homozygous	2	Public assemblies	Bendixsen	PRJEB38713; PRJNA396809	none	none
+UWOPS034614	UWOPS03-461.4	UWOPS034614#0	homozygous	2	Public assemblies	Yue	PRJEB7245; PRJNA340312	none	ERR1309380:2.98Gbp:254X
+XXYS14	XXYS1.4	XXYS14#0	homozygous	2	Public assemblies	Bendixsen	PRJEB38713; PRJNA396809	none	none
+Y12	Y12	Y12#0	homozygous	1	Public assemblies	Yue	PRJEB7245; PRJNA340312	none	none
+Y55	Y55	Y55#0	homozygous	2	Public assemblies	Bendixsen	PRJEB38713; PRJNA396809	none	none
+YPS128	YPS128	YPS128#0	homozygous	1	Public assemblies	Yue	PRJEB7245; PRJNA340312	none	ERR1308708:3.68Gbp:309X

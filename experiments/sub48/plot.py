@@ -32,7 +32,7 @@ s = tsv(f'{R}/sub48.y8.phr.tsv')[0]
 log(f"b: {s['ends_with_phr']} of {s['ends']} ends; arms outside chrI-XVI with a PHR: {[k for k, v in arms.items() if v and k[0] not in xs]}")
 # c: Y3
 ax = axs[1, 0]
-rec = tsv(f'{R}/y3.recall.tsv')
+rec = tsv(f'{R}/y3.recall.unique.tsv')
 for s_, lab, c in (('none', 'all pairs', '#555555'), ('tree_5_2_0.05', 'sparse, 5 nearest', '#1b9e77'), ('giant_0.99', 'sparse, 2 nearest', '#d95f02')):
     p = sorted((int(r['max_depth']), float(r['recall'])) for r in rec if r['set'] == s_)
     ax.plot([x for x, _ in p], [y for _, y in p], marker='o', markersize=3, color=c, label=lab)
@@ -46,7 +46,8 @@ low = [0] * len(summ)
 for d in ('Sk', 'Sp', 'Seub'):
     v = [int(r[f'{d}_bp']) / 1e3 for r in summ]
     ax.barh(range(len(summ)), v, left=low, color=COL[d], label=NAME[d]); low = [a + b for a, b in zip(low, v)]
-ax.set_yticks(range(len(summ))); ax.set_yticklabels([r['query'] for r in summ]); ax.invert_yaxis()
+ax.set_yticks(range(len(summ))); ax.set_yticklabels([r['query'] for r in summ]); ax.invert_yaxis(); ax.set_xlim(0, max(low) * 1.1)
+for i, v in enumerate(low): ax.text(v + max(low) * 0.01, i, f'{v:,.0f}', va='center', fontsize=7)
 ax.set_xlabel('called bp (kb)'); ax.legend(frameon=False, loc='lower right')
 ax.set_title(f"d  introgressions, {len(summ)} of {len(tsv(f'{R}/introgression/summary.tsv'))} haplotypes", loc='left', weight='bold')
 log('d: ' + '; '.join(f"{r['query']} {r['bp']}" for r in summ))

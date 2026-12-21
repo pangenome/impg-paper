@@ -15,5 +15,6 @@ for s in none giant_0.99 tree_5_2_0.05; do
   scp -q "octopus01:$O/y3-align.$s.log" "$R/y3/"
 done
 python3 -I "$PP/y3-recall.py" "$R/y3" > "$R/y3.recall.tsv"
+python3 -I "$HERE/y3-recall-unique.py" "$R/y3" > "$R/y3.recall.unique.tsv"
 python3 -I "$PP/y78-summary.py" "$R" "$R/sub48"
 python3 "$HERE/plot.py" "$R" "$HERE/sub48"

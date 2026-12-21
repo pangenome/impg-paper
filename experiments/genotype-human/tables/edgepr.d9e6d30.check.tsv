@@ -1,0 +1,11 @@
+input	mode	prototype_variant	files	files_all_rows_identical	rows	rows_identical
+graph.pilot	on	b	1630	1630	1630	1630
+graph.pilot	off	0	1630	1630	1630	1630
+graph.pilot.impgw	on	b	1630	1630	1630	1630
+graph.pilot.impgw	off	0	1630	1630	1630	1630
+graph.holdout	on	b	3260	3260	3260	3260
+graph.holdout	off	0	3260	3260	3260	3260
+graph.holdout.impgw	on	b	3260	3260	3260	3260
+graph.holdout.impgw	off	0	3260	3260	3260	3260
+syng	on	b	330	330	4890	4890
+syng	off	0	330	330	4890	4890

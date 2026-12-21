@@ -633,3 +633,10 @@ Fix options, cheapest first:
 2. Evaluation: replace LV=0 records over 10 kb by their LV=1 records (measured: 0.9974, 0.9995, 0.9976, CIH 0.97; writes inverted-allele SNVs inside the inversion).
 3. impg gfa2vcf: write the children of a site whose REF exceeds a cap or that has an inverted traversal (povu change, expected as option 2; not done).
 4. Graph: stop the 330 bp repeat copies at 436, 449, 455 and 493.7 kb from joining (needs a sweepga or seqwish change; `--repeat-max 1` and record-end trimming did not move the boundary, measured above).
+
+## vcflib b6f022c against b118a9b on Fig. 3d and y176 (2026-12-21, `46-vcflib-fig3d.sh`, `47-y176-vcfwave.sh`, results/vcflib-ab/)
+
+We rebuilt vcflib b6f022c with `11-build-vcflib.sh` on octopus07 (/moosefs/guarracino/tmp/impg-paper/vcflib-ab/vcflib-b6f022c, md5 2e7ea6f40d8d) and ran the Fig. 3d strict step (impg 69a9964 chrV, PGGB -p 75, vcfbub -l 0 -a 10000, vcfwave -t 24 -p 0,19,39,3,39,3) once with the guix vcfwave b118a9b and once with b6f022c, one after the other on octopus07.
+Both builds give the same calls: impg 196,686 vcfwave records and 198,278 strict records, PGGB 167,581 and 170,428, same md5 of CHROM, POS, REF, ALT and genotypes (results/vcflib-ab/fig3d/calls.md5.tsv), and strict.tsv is identical between the two builds and to fig3-impg-main/results/strict-vcfbub/strict.tsv, so Fig. 3d does not change.
+vcfwave cost, b118a9b to b6f022c: impg 151.6 s, 0.22 GB to 119.1 s, 1.48 GB; PGGB 167.5 s, 0.22 GB to 238.8 s, 1.89 GB (peak RSS in kB / 10^6).
+y176: impg 9d150ec chrV graph of 170 haplotypes (260 contigs) on lambda01, 32 threads: 1,485 s, 18.6 GB, 635,492 nodes; gfa2vcf 92,691 records, 38,023 at LV=0 (longest allele 352,960 bp, at most 157 ALTs); vcfbub -l 0 -a 10000 keeps 41,218 (longest allele 7,198 bp). `47-y176-vcfwave.sh` runs both builds on both inputs on octopus07 (cap 300 GB, limit 180 min each); octopus07 was shared with other jobs (load log in octopus07:/scratch/guarracino/tmp/impg-paper/vcflib-ab/y176/load.log), so wall times there are not clean.

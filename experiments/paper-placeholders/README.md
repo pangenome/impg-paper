@@ -16,3 +16,12 @@ Work directory: octopus:/moosefs/guarracino/tmp/impg-paper/paper-placeholders (i
 ## Y7, Y8: conservation and PHRs (Fig. 5)
 `y78-summary.py FIG5_DIR PREFIX` reads the step 07 outputs of the scrap135-outgroups paper run (experiments/scrap135-run, lambda01 yeast235/analysis/scrap135-outgroups/fig5/fastga.none.paf, the Fig. 5 alignment set): the whole-pangenome `impg depth` distribution (bp per number of samples with a homolog; classes all = N samples, most = more than N/2, few = at most N/10, private = 1) and the PHR calls of phr_count.py (sequence ends with a PHR, lengths, per chromosome arm with partner chromosomes).
 Checked on yeast12nd: the classes reproduce depth.summary.txt (all 99,105,806 of 142,934,660 bp), and 1 of 600 sequence ends carries a PHR (CIH#1#chrXI_3 qarm, 10,000 bp, with chrIII), as the Fig. 5b placeholder of plot_figures.py says.
+
+## scrap135, stopped 2026-12-21
+The user said to ignore scrap135 for now, so we stopped the wfmash all-pairs job on 2026-12-21 at about 16:35 CET (octopus06, process group 369, `y3-align.sh none 46`). wfmash had aligned 14.1% after 2 h 32 min and gave about 15.4 h more. No recall was computed, because the all-pairs baseline does not exist. Y3, Y7 and Y8 move to experiments/sub48 (another agent).
+Finished outputs, kept in octopus:/moosefs/guarracino/tmp/impg-paper/paper-placeholders (impg 9d150ec, wfmash of the 69a9964 build, 46 threads, scrap135-outgroups.fa sha256 2dd851a6ae7b):
+| set | host | align wall s | PAF records | PAF bytes | haplotype pairs (ordered) | tile rows -m 1 / 2 / 3 | tile bp -m 1 / 2 / 3 |
+|---|---|---|---|---|---|---|---|
+| giant:0.99 (giant_0.99/) | octopus07 | 2,557 | 29,245 | 398,488,530 | 1,083 | 923 / 3,795 / 13,166 | 83,415,411 / 291,542,779 / 928,188,099 |
+| tree:5:2:0.05 (tree_5_2_0.05/) | octopus10 | 8,693 | 106,557 | 1,771,013,881 | 3,310 | 1,927 / 18,756 / 31,166 | 151,582,915 / 1,366,893,415 / 2,005,852,025 |
+Each directory holds aln/alignments.paf, aln.impg, tiles.bed (128 tiles, 12,157,149 bp), tiles.x.m{1,2,3}.bed, time.tsv and logs. none/ holds only the partial align.log. The temporary directory octopus06:/scratch/guarracino/tmp/impg-paper/paper-placeholders/none is still there.

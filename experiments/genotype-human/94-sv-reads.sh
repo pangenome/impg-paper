@@ -35,6 +35,16 @@ else
     [ "$(stat -c %s "$X.sra.part")" -eq 72768005067 ] || { log "$X: $(stat -c %s "$X.sra.part") bytes, expected 72768005067"; exit 1; }
     mv "$X.sra.part" "$X.sra"; apptainer exec -B "$SV" "$SV/containers/sra-tools-3.4.1.sif" vdb-validate "$X.sra" 2> "$X.validate.log"; echo ok > "$X.sra.ok"
   fi
+  # the run is aligned (cSRA): fasterq-dump reads the reference sequences, which NCBI's resolver served with HTTP 500 errors on 2026-12-21,
+  # so we fetch every reference of align-info next to the run file, where sra-tools looks first
+  if [ ! -s "$X.refs.ok" ]; then
+    apptainer exec -B "$SV" "$SV/containers/sra-tools-3.4.1.sif" align-info "$READS_CRAM/$X.sra" > "$X.refs.tsv"
+    awk -F, '$4 ~ /^remote::/ {sub("remote::", "", $4); print $1 "\t" $4}' "$X.refs.tsv" > "$X.refs.remote.tsv"
+    log "$X: $(wc -l < "$X.refs.tsv") references, $(wc -l < "$X.refs.remote.tsv") remote"
+    awk -F'\t' '{print $1, $2}' "$X.refs.remote.tsv" | xargs -P 16 -L1 bash -c '[ -s "$0" ] || { curl -sSf --retry 20 --retry-all-errors -o "$0.part" "$1" && mv "$0.part" "$0"; }'
+    n=$(cut -f1 "$X.refs.remote.tsv" | while read -r a; do [ -s "$a" ] && echo "$a"; done | wc -l); [ "$n" -eq "$(wc -l < "$X.refs.remote.tsv")" ] || { log "$X: $n references fetched"; exit 1; }
+    echo ok > "$X.refs.ok"
+  fi
   if [ ! -s "$D/realigned.bam.bai" ]; then
     BWA="apptainer exec -B $W $W/containers/2f5380967440a83c1bd58df97f9c8625.simg bwa"
     timed "$SV/logs/reads.steps.tsv" "$s.whole_bwa_mem" taskset -c "$CPUS" bash -c "set -euo pipefail; apptainer exec -B '$SV' '$SV/containers/sra-tools-3.4.1.sif' fasterq-dump --split-spot --stdout -e 8 -t '$D' '$READS_CRAM/$X.sra' 2> '$D/fasterq.log' \

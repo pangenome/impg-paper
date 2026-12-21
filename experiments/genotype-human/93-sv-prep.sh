@@ -15,12 +15,17 @@ hap_of() { case $1 in *asm-hap1*) echo 1;; *asm-hap2*) echo 2;; *asm-unassigned*
 case $1 in
 asm)
   NJ=$2; mkdir -p "$SA"; df -h "$SV" | tail -1 >&2
-  get1() { local p=$1 md5=$2 f; f=$SA/$(basename "$p"); [ -s "$f.ok" ] && return 0
-    timed "$SV/logs/download.tsv" "$(basename "$p")" curl -sS --retry 20 --retry-all-errors -C - -o "$f.part" "$EBI/$p"
-    local got; got=$(md5sum < "$f.part" | cut -d' ' -f1); [ "$got" = "$md5" ] || { log "$p: md5 $got, manifest $md5"; return 1; }
-    mv "$f.part" "$f"; echo "$md5" > "$f.ok"; log "$p: $(stat -c %s "$f") bytes, md5 ok"; }
+  # EBI sent files of the right size with wrong bytes (60 of 195 on 2026-12-21, gzip CRC errors): a full-size .part with a wrong md5 is
+  # our own corrupt download, so we delete it and fetch the file again, up to 5 attempts
+  get1() { local p=$1 size=$2 md5=$3 f a got; f=$SA/$(basename "$p"); [ -s "$f.ok" ] && return 0
+    for a in 1 2 3 4 5; do
+      [ -e "$f.part" ] && [ "$(stat -c %s "$f.part")" -ge "$size" ] || timed "$SV/logs/download.tsv" "$(basename "$p").$a" curl -sS --retry 20 --retry-all-errors -C - -o "$f.part" "$EBI/$p"
+      got=$(md5sum < "$f.part" | cut -d' ' -f1)
+      [ "$got" = "$md5" ] && { mv "$f.part" "$f"; echo "$md5" > "$f.ok"; log "$p: $(stat -c %s "$f") bytes, md5 ok (attempt $a)"; return 0; }
+      log "$p: attempt $a: $(stat -c %s "$f.part") bytes, md5 $got, manifest $md5; deleting the corrupt download"; rm "$f.part"
+    done; return 1; }
   export -f get1 log timed; export SA SV EBI
-  cut -f1,3 "$RS/hgsvcv3.md5.tsv" | xargs -P "$NJ" -L1 bash -c 'set -euo pipefail; get1 "$0" "$1"'
+  xargs -P "$NJ" -L1 bash -c 'set -euo pipefail; get1 "$0" "$1" "$2"' < "$RS/hgsvcv3.md5.tsv"
   n=$(ls "$SA"/*.ok | wc -l); log "asm: $n of $(wc -l < "$RS/hgsvcv3.md5.tsv") files with md5 ok, $(du -sh "$SA" | cut -f1)"; [ "$n" -eq 195 ];;
 partition)
   T=$2; mkdir -p "$SP/tmp"; cd "$SP"; L=$RS/hgsvcv3.bychrom; CHRS=$(ls "$L" | sed 's/.ids.txt//' | sort -V)

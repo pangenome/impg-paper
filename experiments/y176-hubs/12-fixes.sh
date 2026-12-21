@@ -23,7 +23,7 @@ log "start 12-fixes $N: host $(hostname), $FA (md5 $(md5sum < "$FA" | cut -c1-12
 lv0() { grep -v '^#' "$1/impg.vcf" | awk -F'\t' '{n++} $8 ~ /(^|;)LV=0(;|$)/ {z++; l = length($4); if (l > m) {m = l; p = $2}} END {printf "%d\t%d\t%d\t%d", n, z, m, p}'; }
 # fig3d: impg vcfwave seconds (sum of calls) and max RSS kB; wave: vcfbub records, vcfwave status, s, peak kB, records out
 wave() {
-  if [ "$MODE" = fig3d ]; then awk -F'\t' '$4 ~ /\/impg[^\/]*$/ {s += $1; if ($2 > m) m = $2} END {printf "%.1f\t%d", s, m}' "$1/vcfwave.tsv"; return; fi
+  if [ "$MODE" = fig3d ]; then awk -F'\t' '$4 ~ /(^|\/)impg[^\/]*$/ {s += $1; if ($2 > m) m = $2} END {printf "%.1f\t%d", s, m}' "$1/vcfwave.tsv"; return; fi
   local ws wm wc st; read -r ws wm wc < <(tail -1 "$1/vcfwave.time")
   st=done; [ "$wc" = 124 ] && st=timeout; grep -q bad_alloc "$1/vcfwave.log" && st=memory_cap
   [ $st != done ] || [ "$wc" = 0 ] || { log "vcfwave exit $wc, see $1/vcfwave.log"; return 1; }
@@ -60,5 +60,10 @@ done
       "$(tail -1 "$D/gfa.check.tsv" | cut -f8-10 | tr '\t' '/')" "$(cut -f2- "$D/hubs.row")" "$(paste -s "$D/vcf.time")" "$(lv0 "$D")" "$(wave "$D")"
   done; } > "$O/fixes.tsv"
 if [ "$MODE" = fig3d ]; then for v in "${VS[@]}"; do sed "s/^/${v%%|*}\t/" "$O/${v%%|*}/strict/strict.tsv"; done > "$O/strict.all.tsv"; fi
+# Fig. 3d numbers per variant: strict SNV and indel counts (impg, PGGB, shared), impg vs minimap2 (ti) indel precision, all recall
+if [ "$MODE" = fig3d ]; then awk -F'\t' 'BEGIN {print "variant\tsnv_impg\tsnv_pggb\tsnv_shared\tindel_impg\tindel_pggb\tindel_shared\tti_indel_precision\tti_all_precision\tti_all_recall"}
+  $2 == "strict" && $3 == "snv" {s[$1] = $4 "\t" $5 "\t" $6} $2 == "strict" && $3 == "indel" {i[$1] = $4 "\t" $5 "\t" $6}
+  $2 == "ti" && $3 == "indel" {p[$1] = $8} $2 == "ti" && $3 == "all" {a[$1] = $8 "\t" $9; if (!($1 in o)) {o[$1] = ++n; v[n] = $1}}
+  END {for (k = 1; k <= n; k++) print v[k] "\t" s[v[k]] "\t" i[v[k]] "\t" p[v[k]] "\t" a[v[k]]}' "$O/strict.all.tsv" > "$O/fig3d.tsv"; fi
 column -t -s$'\t' "$O/fixes.tsv" >&2
 log "end 12-fixes $N"; touch "$O/done"

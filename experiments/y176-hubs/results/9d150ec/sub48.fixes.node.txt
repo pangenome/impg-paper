@@ -1,0 +1,1 @@
+[2026-12-21 17:42:07 CET] octopus07 load before sub48 fixes: 0.21 0.25 0.97 1/689 4866, 0 processes above 20% CPU

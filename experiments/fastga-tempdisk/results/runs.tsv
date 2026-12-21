@@ -1,0 +1,3 @@
+name	flags	exit	wall_s	user_s	sys_s	peak_rss_kib	peak_tree_rss_kib	peak_temp_bytes	peak_temp_alloc	peak_deleted_bytes	peak_visible_bytes	min_free_bytes	watchdog	paf_bytes	paf_lines	s288c_nuclear_bp_covered_by_kud	cpus_busy_pct_before	end
+old	--fastga-global-seeds --num-mappings many:many	0	388.85	3641.26	116.17	7603428	7648032	80720606483	115730874368	67739342297	13188211685	1743620902912	0	2586326550	833039	1665934	48.6	2026-12-21T14:49:17+01:00
+new		0	770	8608.47	269.57	15650564	15691920	192332377897	286553948160	185841745804	6646519426	1570376957952	0	3800040485	1068146	10097577	99.1	2026-12-21T15:02:32+01:00

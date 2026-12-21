@@ -98,3 +98,10 @@ bp Jaccard of the query intervals: best settings 0.6540 tuning and 0.6030 holdou
 - tables/metrics.tsv: every setting, refine off and on, half, haplotype set, class and stratum: spanning tp, fp, fn, precision, recall, F1, bp recall, bp precision, off-chromosome bp.
 - tables/select.best.tsv, select.agree.tsv, indel.tsv, causes.tsv, eyeball.best.tsv, eyeball.paper.tsv, regions.tsv, runtime.tsv.
 - On lambda01 only: the truth per region and haplotype (`/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-vs-paf-settings/tables/truth.tsv.gz`, 7.2 MB), the impg outputs per setting (`.../runs/`) and the logs (`.../logs/`).
+
+## The 5 regions of yeast235/05-region.sh (region5/01-region5.sh, tables/region5.tsv, 2026-12-21)
+
+PAF `-d` 10k, 15k, 20k, 25k, 30k and 40k on ACT1, ASP3, CUP1, ENA and MAL1 (sub48, 42 S. cerevisiae haplotypes, same truth).
+Only MAL1 depends on `-d` for the spanning call: 3 of 31 spanning haplotypes at 10k and 15k, 4 at 20k, 8 at 25k, 30k and 40k, with 0 false calls at every `-d`.
+From 25k to 40k all 5 regions give the same numbers.
+Over the 4,031 holdout regions the bp precision is 0.9907 at 20k, 0.9888 at 25k and 0.9830 at 40k.

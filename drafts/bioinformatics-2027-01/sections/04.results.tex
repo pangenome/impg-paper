@@ -65,7 +65,8 @@ For a single region, \texttt{impg query}, \texttt{impg graph} and \texttt{impg g
 \label{fig:genotype}
 \end{figure*}
 \texttt{impg map} and \texttt{impg genotype} call the haplotype pair of a sample in each region.
-Genotypes of reads simulated from left-out haplotypes matched the true haplotype in \pending{Y6}{fraction of regions} (Fig.~\ref{fig:genotype}a), and public reads gave \pending{Y6}{result} (Fig.~\ref{fig:genotype}b).
+Genotypes of reads simulated from left-out haplotypes matched the true haplotype in 0.56 to 0.58 of the window bp with both haplotypes correct (2X to 30X, Fig.~\ref{fig:genotype}a), and public reads gave both haplotypes correct on 0.81 of the bp (Fig.~\ref{fig:genotype}b).
+% src: experiments/fig4-nodeweight/fig4.compare.tsv (impg 22ea631, sqrt-idf): sim.2 0.5612, sim.5 0.5749, sim.10 0.5818, sim.30 0.5846, sra.AIS 0.8147.
 \authornote{accessions of the public yeast reads}
 On the COSIGT benchmark, COSIGT reached 93.9\% (CMRG) and 96.7\% (SV regions) high-quality calls at 30X~\citep{Bolognini2026cosigt}.
 \texttt{impg genotype} follows the steps of COSIGT, and on COSIGT's own region graphs we obtained the same haplotype pair with both tools in 1,630 of 1,630 sample-regions with \texttt{--node-weight none}, and in 1,512 with the default rarity weight.

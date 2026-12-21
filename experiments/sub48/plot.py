@@ -58,7 +58,7 @@ for y, h in enumerate(top):
 ax.set_yticks(range(len(top))); ax.set_yticklabels(top); ax.invert_yaxis()
 ax.set_xlabel('called bp (kb)')
 ax.legend(handles=[Patch(color=COL[d], label=NAME[d]) for d in COL], frameon=False, loc='lower right', fontsize=7)
-ax.set_title(f'd  introgressions, all {len(top)} haplotypes with calls', loc='left', weight='bold')
+ax.set_title('d  introgressions of at least 10 kb', loc='left', weight='bold')
 log('d: ' + '; '.join(f'{h} {dict(k7[h])}' for h in top))
 for e in ('png', 'pdf'): fig.savefig(f'{OUT}.{e}', dpi=200, bbox_inches='tight')
 log(f'wrote {OUT}.png, {OUT}.pdf')

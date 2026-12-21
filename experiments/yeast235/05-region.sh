@@ -3,7 +3,7 @@
 # plus the 100 kb tiles of the reference haplotype for the recall of sparse alignment sets and of SYNG (Supp. Fig. S1c).
 # Usage: 05-region.sh SUB
 # Candidate regions (user 2026-12-06: CUP1, ENA, ASP3, MAL1; plus ACT1, a single-copy gene): span of the SGD R64 genes
-# placed on REF_HAP by sequence, plus 5 kb per side. Per input and region: query -d 0 (BED, PAF), -d 40k (SYNG 10k), the same with -x,
+# placed on REF_HAP by sequence, plus 5 kb per side. Per input and region: query -d 0 (BED, PAF), -d 25k (SYNG 10k), the same with -x,
 # refine, similarity (and PCA), query -o gfa, gfa2vcf. SYNG supports only query (impg d98a430: refine, similarity and
 # -o paf on a .syng index exit 1), so those three are skipped for SYNG. Copy counts come from count_copies.py
 # (approximate match to the R64 gene, independent of impg); the CUP1 30-mer REF_HAP chrVIII:213043-213072 is counted
@@ -18,7 +18,7 @@ SFA=$ROOT/input/$SUB-cer.fa
 SYNG=$ROOT/syng/$SUB-cer/$SUB-cer.syng
 SGD=$ROOT/ref/sgd/saccharomyces_cerevisiae.gff.gz
 FLANK=5000
-D_ALN=40k; D_SYNG=10k  # merge distance per input (experiments/syng-vs-paf-settings, 0a60bd3)
+D_ALN=25k; D_SYNG=10k  # merge distance per input (experiments/syng-vs-paf-settings, region5)
 GENES=CUP1-1,CUP1-2,ENA1,ENA2,ENA5,ASP3-1,ASP3-2,ASP3-3,ASP3-4,MAL11,MAL12,MAL13,ACT1
 COPY_GENES="CUP1-1 ENA1 ASP3-1 MAL11 MAL12 MAL13 ACT1"
 mkdir -p "$R" "$(dirname "$SGD")"

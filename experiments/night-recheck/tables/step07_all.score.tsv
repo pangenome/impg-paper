@@ -1,0 +1,6 @@
+haplotype	runs_found	runs	run_bp	bp_recall	false_int_bp	false_end_bp
+AHL	3	49	478740	0.0642	11278	21000
+AIE	4	41	421243	0.1510	6374	9000
+AVB	1	42	405363	0.0186	2456	0
+CPG_1a	0	41	385748	0.0000	0	0
+all4	8	173	1691094	0.0603	20108	30000

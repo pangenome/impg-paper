@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Y3 on sub48 (48 haplotypes, experiments/fastga-tempdisk/00-subset.sh): wfmash alignments with one sparsify strategy (as yeast235/02-align.sh, PAF), impg index, and the
 # 100 kb S288C#0 tiles projected at transitive depth 1, 2, 3 (as yeast235/05-region.sh: query -b tiles.bed -d 0 -x -m M -o bed).
-# Usage: y3-align.sh SPARSIFY THREADS   (on an octopus node; SPARSIFY none | giant:0.99 | tree:5:2:0.05). Writes $W/SPARSIFY/ and its done file.
+# Usage: [SUB=sub43] y3-align.sh SPARSIFY THREADS   (on an octopus node; SPARSIFY none | giant:0.99 | tree:5:2:0.05). Writes $W/SPARSIFY/ and its done file.
 set -euxo pipefail
 export TZ=CET-1   # the laptop's zone (CET, UTC+1); octopus lacks the tzdata zone files
 SP=$1; T=$2; S=${SP//:/_}
-W=/moosefs/guarracino/tmp/impg-paper/sub48-y3; I=/moosefs/guarracino/tools/impg-main-9d150ec; FA=$W/input/sub48.fa
-O=$W/$S; TMP=/scratch/guarracino/tmp/impg-paper/sub48-y3/$S
+SUB=${SUB:-sub48}   # sub48, or sub43 (its 43 S. cerevisiae haplotypes)
+W=/moosefs/guarracino/tmp/impg-paper/$SUB-y3; I=/moosefs/guarracino/tools/impg-main-9d150ec; FA=$W/input/$SUB.fa
+O=$W/$S; TMP=/scratch/guarracino/tmp/impg-paper/$SUB-y3/$S
 H=/moosefs/guarracino/tools/impg-main-69a9964   # wfmash and FastGA helpers: 69a9964 and 9d150ec differ only in gfasort (Cargo.lock)
 export PATH=$I:$H:$PATH WFMASH_BIN=$H/wfmash   # wfmash-rs does not search PATH
 export LD_LIBRARY_PATH=/moosefs/guarracino/tmp/impg-paper/paper-placeholders/deps-lib   # libhts, libjemalloc (octopus01 deps prefix) and libgsl.so.23 and libgslcblas.so.0 (octopus01 /usr/lib) for the octopus01-built wfmash

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """sub48 figure from the tables in results/: a samples with a homolog (Y7, impg depth), b sequence ends with a PHR per chromosome
-arm (Y8), c bp recall of sparse wfmash sets against all pairs per transitive depth (Y3), d introgressed bp per S. cerevisiae
-haplotype by donor species (step 07 caller). Usage: plot.py RESULTS_DIR OUT_PREFIX   (writes OUT_PREFIX.png and .pdf)"""
-import csv, re, sys, time
+arm (Y8), c bp recall of sparse wfmash sets against all pairs per transitive depth (Y3, 43 and 48 haplotypes), d introgressed bp
+by donor species, step 07 rule vs rule (c). Usage: plot.py RESULTS_DIR OUT_PREFIX   (writes OUT_PREFIX.png and .pdf)"""
+import collections, csv, re, sys, time
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 def log(m): print(f"[{time.strftime('%F %T %Z')}] plot: {m}", file=sys.stderr, flush=True)
 def tsv(p): return list(csv.DictReader(open(p), delimiter='\t'))
 R, OUT = sys.argv[1:3]
@@ -30,26 +31,38 @@ ax.set_xticks(range(16)); ax.set_xticklabels(ROMAN, rotation=90); ax.set_xlabel(
 ax.set_ylim(0, 25); ax.legend(frameon=False, ncol=2, loc='upper left'); ax.set_title('b  PHRs at chromosome ends', loc='left', weight='bold')
 s = tsv(f'{R}/sub48.y8.phr.tsv')[0]
 log(f"b: {s['ends_with_phr']} of {s['ends']} ends; arms outside chrI-XVI with a PHR: {[k for k, v in arms.items() if v and k[0] not in xs]}")
-# c: Y3
+# c: Y3, unique bp; solid: the 43 S. cerevisiae haplotypes (sub43, every set rerun on them), dashed: all 48 haplotypes
 ax = axs[1, 0]
-rec = tsv(f'{R}/y3.recall.unique.tsv')
-for s_, lab, c in (('none', 'all pairs', '#555555'), ('tree_5_2_0.05', 'sparse, 5 nearest', '#1b9e77'), ('giant_0.99', 'sparse, 2 nearest', '#d95f02')):
-    p = sorted((int(r['max_depth']), float(r['recall'])) for r in rec if r['set'] == s_)
-    ax.plot([x for x, _ in p], [y for _, y in p], marker='o', markersize=3, color=c, label=lab)
-    log(f'c {s_}: ' + ', '.join(f'{x}:{y}' for x, y in p))
+for f, ls, tag in (('y3-sub43.recall.unique.tsv', '-', '43 Sc'), ('y3.recall.unique.tsv', '--', '48')):
+    rec = tsv(f'{R}/{f}')
+    for s_, lab, c in (('tree_5_2_0.05', '5 nearest', '#1b9e77'), ('giant_0.99', '2 nearest', '#d95f02')):
+        p = sorted((int(r['max_depth']), float(r['recall'])) for r in rec if r['set'] == s_)
+        ax.plot([x for x, _ in p], [y for _, y in p], ls, marker='o', markersize=3, color=c, label=f'{lab}, {tag}')
+        log(f'c {f} {s_}: ' + ', '.join(f'{x}:{y}' for x, y in p))
 ax.set_xticks([1, 2, 3]); ax.set_xlabel('transitive depth (hops)'); ax.set_ylabel('bp recall vs all pairs'); ax.set_ylim(0, 1.05)
-ax.legend(frameon=False, loc='lower right'); ax.set_title('c  sparse alignment sets (wfmash)', loc='left', weight='bold')
-# d: introgression
+ax.legend(frameon=False, loc='center right', fontsize=7); ax.set_title('c  sparse alignment sets (wfmash)', loc='left', weight='bold')
+# d: introgression, called bp by donor, step 07 rule (1 kb windows, margin, >= 10 kb) vs rule (c) (100 bp windows, nearest species)
 ax = axs[1, 1]
-summ = [r for r in tsv(f'{R}/introgression/summary.tsv') if int(r['bp']) > 0]
-low = [0] * len(summ)
-for d in ('Sk', 'Sp', 'Seub'):
-    v = [int(r[f'{d}_bp']) / 1e3 for r in summ]
-    ax.barh(range(len(summ)), v, left=low, color=COL[d], label=NAME[d]); low = [a + b for a, b in zip(low, v)]
-ax.set_yticks(range(len(summ))); ax.set_yticklabels([r['query'] for r in summ]); ax.invert_yaxis(); ax.set_xlim(0, max(low) * 1.1)
-for i, v in enumerate(low): ax.text(v + max(low) * 0.01, i, f'{v:,.0f}', va='center', fontsize=7)
-ax.set_xlabel('called bp (kb)'); ax.legend(frameon=False, loc='lower right')
-ax.set_title(f"d  introgressions, {len(summ)} of {len(tsv(f'{R}/introgression/summary.tsv'))} haplotypes", loc='left', weight='bold')
-log('d: ' + '; '.join(f"{r['query']} {r['bp']}" for r in summ))
+def calls(f):
+    d = collections.defaultdict(collections.Counter)
+    for l in open(f):
+        c, a, b, sp = l.rstrip('\n').split('\t'); d['#'.join(c.split('#')[:2])][sp] += int(b) - int(a)
+    return d
+k7, kc = calls(f'{R}/rulec/step07.kept.tsv'), calls(f'{R}/rulec/rulec.kept.tsv')
+top = sorted(set(k7) | set(kc), key=lambda h: -(sum(k7[h].values()) + sum(kc[h].values())))[:7]
+y, lab, mx = 0, [], 0
+for h in top:
+    for name, k, off in (('step 07', k7, 0), ('rule (c)', kc, 0.4)):
+        left = 0
+        for d in ('Sk', 'Sp', 'Seub'):
+            ax.barh(y + off, k[h][d] / 1e3, left=left, height=0.38, color=COL[d], hatch='//' if name == 'rule (c)' else None, edgecolor='white', linewidth=0)
+            left += k[h][d] / 1e3
+        mx = max(mx, left)
+    lab.append(h); y += 1
+ax.set_yticks([i + 0.2 for i in range(len(top))]); ax.set_yticklabels(lab); ax.invert_yaxis(); ax.set_xlim(0, mx * 1.1)
+ax.set_xlabel('called bp (kb); top bar step 07, hatched bar rule (c)')
+ax.legend(handles=[Patch(color=COL[d], label=NAME[d]) for d in COL], frameon=False, loc='lower right', fontsize=7)
+ax.set_title('d  introgressions, 7 haplotypes with most calls', loc='left', weight='bold')
+log('d: ' + '; '.join(f'{h} step07 {dict(k7[h])} rulec {dict(kc[h])}' for h in top))
 for e in ('png', 'pdf'): fig.savefig(f'{OUT}.{e}', dpi=200, bbox_inches='tight')
 log(f'wrote {OUT}.png, {OUT}.pdf')

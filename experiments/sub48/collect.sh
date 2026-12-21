@@ -16,5 +16,17 @@ for s in none giant_0.99 tree_5_2_0.05; do
 done
 python3 -I "$PP/y3-recall.py" "$R/y3" > "$R/y3.recall.tsv"
 python3 -I "$HERE/y3-recall-unique.py" "$R/y3" > "$R/y3.recall.unique.tsv"
+# Y3 on the 43 S. cerevisiae haplotypes only (SUB=sub43 y3-align.sh), all three sets rerun on them
+O43=/moosefs/guarracino/tmp/impg-paper/sub43-y3
+for s in none giant_0.99 tree_5_2_0.05; do
+  [ "$(ssh octopus01 cat "$O43/$s.done")" = 0 ] || { echo "Y3 sub43 $s not done"; exit 1; }
+  mkdir -p "$R/y3-sub43/$s"; rsync -a "octopus01:$O43/$s/tiles.x.m[123].bed" "octopus01:$O43/$s/time.tsv" "$R/y3-sub43/$s/"
+  scp -q "octopus01:$O43/y3-align.$s.log" "$R/y3-sub43/"
+done
+python3 -I "$HERE/y3-recall-unique.py" "$R/y3-sub43" > "$R/y3-sub43.recall.unique.tsv"
+# introgression, rule (c) next to the step 07 rule (02-rulec.sh)
+mkdir -p "$R/rulec"
+scp -q "lambda01:$L/rulec/rulec.kept.tsv" "lambda01:$L/rulec/step07.kept.tsv" "lambda01:$L/rulec/rulec.ais.score.tsv" "lambda01:$L/rulec/step07.ais.score.tsv" \
+  "lambda01:$L/rulec/rulec.dump.log" "lambda01:$L/logs/rulec.log" "$R/rulec/"
 python3 -I "$PP/y78-summary.py" "$R" "$R/sub48"
 python3 "$HERE/plot.py" "$R" "$HERE/sub48"

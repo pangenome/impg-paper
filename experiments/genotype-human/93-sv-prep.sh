@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# COSIGT SV benchmark, leave-zero-out (user 2026-12-21, faithful to Bolognini et al. 2026): 265 regions of resources/svs/svs_refined.hgsvcv3.bed,
+# graphs from the 195 HGSVCv3 assembly files of 65 samples (hap1, hap2, unassigned) + CHM13 + GRCh38, reads of the 64 samples of
+# resources/svs/1000G.hgsvcv3.txt (cosigt_paper 3d84bf8). Inputs on lambda01, data under SV (/moosefs), cores outside erikg's 0-63,128-191.
+#   asm NJ          195 assemblies from EBI (not on the AWS mirror), NJ curl streams, md5 against the HGSVC3 batch manifests (resources/svs/hgsvcv3.md5.tsv)
+#   partition T     per-chromosome bgzipped FASTA with the published contig lists (hgsvcv3.bychrom, PanSN SAMPLE#1|2|U#contig, CHM13 included),
+#                   as 02-partition.sh; the file name gives the haplotype (asm-hap1 = 1, asm-hap2 = 2, asm-unassigned = U)
+#   cosigt CPUS     COSIGT 4b345e6 shared steps as 04-cosigt-inputs.sh graph phase (minimap2 asm20, impg 0.3.3 projection, flagger, merge,
+#                   getfasta) plus make_alignment_bed, config.yaml.example settings with the SV regions and flagger.exclude.hgsvcv3.bed
+set -euxo pipefail
+S0=$(cd "$(dirname "$0")" && pwd); source "$S0/config.sh"
+SV=/moosefs/guarracino/impg-paper/genotype-human-sv; RS=$S0/resources/svs; EBI=https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC3/working
+SA=$SV/asm; SP=$SV/partitions; mkdir -p "$SV/logs"
+hap_of() { case $1 in *asm-hap1*) echo 1;; *asm-hap2*) echo 2;; *asm-unassigned*) echo U;; *) log "no haplotype in $1"; return 1;; esac; }
+case $1 in
+asm)
+  NJ=$2; mkdir -p "$SA"; df -h "$SV" | tail -1 >&2
+  get1() { local p=$1 md5=$2 f; f=$SA/$(basename "$p"); [ -s "$f.ok" ] && return 0
+    timed "$SV/logs/download.tsv" "$(basename "$p")" curl -sS --retry 20 --retry-all-errors -C - -o "$f.part" "$EBI/$p"
+    local got; got=$(md5sum < "$f.part" | cut -d' ' -f1); [ "$got" = "$md5" ] || { log "$p: md5 $got, manifest $md5"; return 1; }
+    mv "$f.part" "$f"; echo "$md5" > "$f.ok"; log "$p: $(stat -c %s "$f") bytes, md5 ok"; }
+  export -f get1 log timed; export SA SV EBI
+  cut -f1,3 "$RS/hgsvcv3.md5.tsv" | xargs -P "$NJ" -L1 bash -c 'set -euo pipefail; get1 "$0" "$1"'
+  n=$(ls "$SA"/*.ok | wc -l); log "asm: $n of $(wc -l < "$RS/hgsvcv3.md5.tsv") files with md5 ok, $(du -sh "$SA" | cut -f1)"; [ "$n" -eq 195 ];;
+partition)
+  T=$2; mkdir -p "$SP/tmp"; cd "$SP"; L=$RS/hgsvcv3.bychrom; CHRS=$(ls "$L" | sed 's/.ids.txt//' | sort -V)
+  for c in $CHRS; do awk -v c="$c" '{print $1 "\t" c}' "$L/$c.ids.txt"; done > contig2chr.tsv
+  dup=$(cut -f1 contig2chr.tsv | sort | uniq -d | wc -l); [ "$dup" -eq 0 ] || { log "$dup contigs listed for more than one chromosome"; exit 1; }
+  log "published lists: $(wc -l < contig2chr.tsv) contigs, $(echo $CHRS | wc -w) chromosomes, $(grep -c '^chm13v2#' contig2chr.tsv) CHM13 contigs"
+  split_one() { local f=$1 b p; b=$(basename "$f" .fasta.gz); [ -s "tmp/$b.done" ] && return 0
+    p="${b%%.*}#$(hap_of "$b")#"
+    zcat "$f" | awk -v b="$b" -v p="$p" 'BEGIN {while ((getline l < "contig2chr.tsv") > 0) {split(l, a, "\t"); c[a[1]] = a[2]}}
+      /^>/ {n = p substr($1, 2); out = (n in c) ? "tmp/" c[n] "/" b ".fa" : ""; if (out != "") {kept++; print n > "tmp/" b ".names"; print ">" n > out; next} else dropped++}
+      out != "" {print > out}
+      END {print kept + 0, dropped + 0 > "tmp/" b ".counts"}'
+    echo done > "tmp/$b.done"; }
+  export -f split_one hap_of log
+  for c in $CHRS; do mkdir -p "tmp/$c"; done
+  ls "$SA"/*.fasta.gz | xargs -P "$T" -I{} bash -c 'set -euo pipefail; split_one {}'
+  zcat "$CHM13" | awk 'BEGIN {while ((getline l < "contig2chr.tsv") > 0) {split(l, a, "\t"); c[a[1]] = a[2]}}
+    /^>/ {n = "chm13v2#1#" substr($1, 2); out = (n in c) ? "tmp/" c[n] "/chm13.fa" : ""; if (out != "") {print ">" n > out; print n > "tmp/chm13.names"; next}}
+    out != "" {print > out}'
+  for b in "$SA"/*.fasta.gz; do b=$(basename "$b" .fasta.gz); log "$b: kept dropped contigs $(cat "tmp/$b.counts")"; done
+  cat tmp/*.names | sort > found.txt
+  miss=$(cut -f1 contig2chr.tsv | sort | comm -23 - found.txt | wc -l)
+  [ "$miss" -eq 0 ] || { log "$miss listed contigs not found: $(cut -f1 contig2chr.tsv | sort | comm -23 - found.txt | head -5 | paste -sd,)"; exit 1; }
+  printf 'chromosome\tfasta\n' > assemblies.tsv
+  for c in $CHRS; do
+    [ -s "$c.fa.gz.fai" ] || { cat tmp/"$c"/*.fa | bgzip -@ "$T" > "$c.fa.gz.part"; mv "$c.fa.gz.part" "$c.fa.gz"; samtools faidx "$c.fa.gz"; }
+    n=$(wc -l < "$c.fa.gz.fai"); e=$(wc -l < "$L/$c.ids.txt"); [ "$n" -eq "$e" ] || { log "$c: $n contigs written, $e listed"; exit 1; }
+    printf '%s\t%s\n' "$c" "$SP/$c.fa.gz" >> assemblies.tsv
+    log "$c: $n contigs from $(cut -d'#' -f1,2 "$c.fa.gz.fai" | sort -u | wc -l) haplotypes, $(awk '{s+=$2} END {print s}' "$c.fa.gz.fai") bp"
+  done
+  rm -rf tmp; log "end partition: $(wc -l < assemblies.tsv) lines in assemblies.tsv";;
+cosigt)
+  CPUS=$2; N=$(taskset -c "$CPUS" nproc); C=$SV/cosigt; R=$SV/cosigt-run
+  mkdir -p "$SV/bin" "$R/tmp"; ln -sfn /usr/bin/apptainer "$SV/bin/singularity"; export PATH=$SV/bin:$PATH
+  if [ ! -d "$C" ]; then git clone -q https://github.com/davidebolo1993/cosigt "$C"; git -C "$C" checkout -q --detach 4b345e6
+    mkdir -p "$C/cosigt_smk/.snakemake"; cp -a "$CS" "$C/cosigt_smk/.snakemake/singularity"; fi
+  [ "$(git -C "$C" rev-parse --short HEAD)" = 4b345e6 ] && [ -z "$(git -C "$C" status --porcelain --untracked-files=no)" ] || { log "COSIGT clone not at a clean 4b345e6"; exit 1; }
+  cd "$C"; [ -f .cosigt.mk ] || make init SNAKEMAKE="$SMK" PYTHON="$PY" PROFILE=local SOFTWARE=apptainer CORES="$N" > "$R/init.log" 2>&1
+  cp "$SP/assemblies.tsv" cosigt_smk/config/assemblies.tsv; cp "$RS/svs_refined.hgsvcv3.bed" cosigt_smk/config/regions.bed
+  printf 'sample\talignment\n' > cosigt_smk/config/samples.tsv   # graph phase: no reads (recruitment by impg recruit, as the CMRG holdout)
+  sed -e "s|^output: .*|output: $R/results|" -e "s|^reference: .*|reference: $REF|" -e "s|^tmpdir: .*|tmpdir: $R/tmp|" -e "s|^  tmpdir: /tmp|  tmpdir: $R/tmp|" \
+      -e "s|^flagger_blacklist:.*|flagger_blacklist: $RS/flagger.exclude.hgsvcv3.bed|" -e "s|^odgi_viz: .*|odgi_viz: false|" -e "s|^pangene_viz: .*|pangene_viz: false|" \
+      -e "/^  avo:/,/^  reads:/ s|^    threads: 6|    threads: 3|" -e "/^kfilt:/,/^  runtime/ s|^  threads: 8|  threads: 2|" \
+      cosigt_smk/config/config.yaml.example > cosigt_smk/config/config.yaml
+  rc=0; diff cosigt_smk/config/config.yaml.example cosigt_smk/config/config.yaml >&2 || rc=$?; [ "$rc" -eq 1 ] || { log "diff of config.yaml exited $rc"; exit 1; }
+  log "start COSIGT SV graph phase: $(wc -l < cosigt_smk/config/regions.bed) regions, cores $CPUS ($N), cosigt $(git rev-parse --short HEAD)"
+  make check SNAKEMAKE="$SMK" PYTHON="$PY" PROFILE=local SOFTWARE=apptainer CORES="$N" TARGET=graph > "$R/check.log" 2>&1
+  A=1; while [ -f "$R/time.graph.$A.txt" ]; do A=$((A + 1)); done
+  rc=0; /usr/bin/time -v -o "$R/time.graph.$A.txt" taskset -c "$CPUS" make run SNAKEMAKE="$SMK" PYTHON="$PY" PROFILE=local SOFTWARE=apptainer CORES="$N" TARGET=graph \
+    SMK_ARGS="--keep-going --notemp --until bedtools_getfasta make_alignment_bed" > "$R/run.graph.$A.log" 2>&1 || rc=$?
+  log "COSIGT SV graph attempt $A: exit $rc, failed jobs $(grep -c 'Error in rule' "$R/run.graph.$A.log" || [ $? = 1 ]), $(ls "$R"/results/bedtools/getfasta/*/*/*.fasta.gz 2>/dev/null | wc -l) region FASTAs"
+  echo "$rc" > "$R/done.graph"; [ "$rc" -eq 0 ];;
+*) log "unknown mode $1"; exit 1;;
+esac

@@ -14,12 +14,12 @@ set -euxo pipefail
 source "$(dirname "$0")/config.sh"
 BWA="apptainer exec -B $W $W/containers/2f5380967440a83c1bd58df97f9c8625.simg bwa"   # docker://davidebolo1993/bwa:0.7.18 (COSIGT 4b345e6 bwa container)
 MARGIN=20000
-O=$READS; mkdir -p "$O"
+O=${READS_OUT:-$READS}; mkdir -p "$O"   # READS_OUT, READS_CRAM, READS_BED: the SV benchmark (94-sv-reads.sh)
 if [ "$1" = index ]; then
   [ -s "$O/bwa_index.done" ] || { timed "$O/steps.tsv" bwa_index $BWA index "$REF"; echo done > "$O/bwa_index.done"; }
   exit 0
 fi
-s=$1; T=$2; C=$CRAM/$s.final.cram
+s=$1; T=$2; C=${READS_CRAM:-$CRAM}/$s.final.cram
 [ -s "$C.ok" ] || { log "$s: CRAM not downloaded and checked"; exit 1; }
 D=$O/$s; mkdir -p "$D"; cd "$D"
 # non-primary contigs of the CRAM header: one contiguous block of reference ids from K on
@@ -31,7 +31,7 @@ K=$(head -1 nonprimary.tsv | cut -f1); N=$(wc -l < sq.tsv)
 # A: full scan with a cheap filter (unmapped, mate unmapped, read or mate on a non-primary contig)
 # B: index query of the regions +- MARGIN (reads lying there), C: the mates of B lying outside B (fetched by name at their
 # positions). A filter with one clause per region over the whole CRAM ran at about 25,000 records/s, too slow for 1.7e9.
-awk -F'\t' -v m="$MARGIN" -v OFS='\t' '{s = $2 - m; if (s < 0) s = 0; print $1, s, $3 + m}' "$RES/cmrgs_refined.hprcy1.bed" | sort -k1,1 -k2,2n > margin.bed
+awk -F'\t' -v m="$MARGIN" -v OFS='\t' '{s = $2 - m; if (s < 0) s = 0; print $1, s, $3 + m}' "${READS_BED:-$RES/cmrgs_refined.hprcy1.bed}" | sort -k1,1 -k2,2n > margin.bed
 log "$s: $N header contigs, non-primary from id $K ($(cut -f2 nonprimary.tsv | sed -E 's/.*(_alt|_decoy)$/\1/; s/^HLA-.*/HLA/; s/^chrEBV$/EBV/' | sort | uniq -c | awk '{printf "%s %s, ", $2, $1}')), $(wc -l < margin.bed) regions +- $MARGIN bp"
 if [ ! -s subset.done ]; then
   timed "$O/steps.tsv" "$s.subset_A" samtools view -@ 8 -T "$DECOY" -b -F 0x900 -e "flag.unmap || flag.munmap || refid >= $K || mrefid >= $K" -o A.bam "$C"

@@ -19,10 +19,10 @@
 set -euxo pipefail
 S0=$(cd "$(dirname "$0")" && pwd)
 export TZ=America/Phoenix; log() { echo "[$(date -Is)] $*" >&2; }
-L=/scratch/guarracino/tmp/impg-paper/holdout; W=$L/in; R=$W/cosigt-run/results; RES=$L/scripts/resources; PART=$W/partitions
+L=${HOLDOUT_L:-/scratch/guarracino/tmp/impg-paper/holdout}; W=$L/in; R=$W/cosigt-run/results; RES=$L/scripts/resources; PART=$W/partitions; BED=${REGIONS_BED:-$RES/cmrgs_refined.hprcy1.bed}   # HOLDOUT_L, REGIONS_BED, PILOT_SAMPLES: SV benchmark (95-sv-run.sh)
 FA=${RUN:-$L/run}; B=${IMPGB:-$L/wrap/impg}; XB=$L/wrap/bwa-mem2; XG=$L/wrap/gfainject; CSMK=$W/cosigt_smk; T=8; NJ=4
 FLAG=$R/metadata/flagger/flagger_blacklist.bed; PX='grch38#1#'
-PILOT="HG00438 HG00621 HG00673 HG00733 HG00735"; HOLD=$(cat "$L/samples.txt"); SAMPLES=${SAMPLES_ONLY:-"$PILOT $HOLD"}; IMPGC=${IMPGC:-$L/impg.commit}; DET=${DET---deterministic}
+PILOT=${PILOT_SAMPLES-"HG00438 HG00621 HG00673 HG00733 HG00735"}; HOLD=$(cat "$L/samples.txt"); SAMPLES=${SAMPLES_ONLY:-"$PILOT $HOLD"}; IMPGC=${IMPGC:-$L/impg.commit}; DET=${DET---deterministic}
 img() { echo "$L/sandbox/$1"; }
 IMPG03=$(img 469a7c6e995f07af22004e073cba0d4d); BEDT=$(img 8613091c5a56028d920661e4cca4248b); PGGB=$(img 31c0f2aadef9399988ce21106c75d8a8)
 ODGI=$(img 0e337caa17af96219156ee4b1ba6847f); PANP=$(img ec62fef5627f396a3977745ecc7a5e05); RENV=$(img c1b4ea4c06154a066163ddf71077e600)
@@ -52,13 +52,13 @@ if [ "$MODE" = run ]; then
   CPUS=$3; PHASE=$4; FL=$FA/logs/$TOOL.$PHASE.${CPUS//,/_}.failed.tsv; mkdir -p "$FA/logs/$TOOL" "$FA/steps" "$FA/$TOOL"; : > "$FL"
   log "start holdout $PHASE $TOOL on $(hostname -s): cores $CPUS ($(taskset -c "$CPUS" nproc) CPUs), $NJ jobs x $T threads, impg $($B --version) $(cat "$IMPGC"), sort ${DET:-hogwild}, samples $SAMPLES"
   job() { taskset -c "$CPUS" xargs -P "$NJ" -I{} bash -c 'bash "'"$S0"'/54-holdout-run.sh" job '"$TOOL $1"' {} > "'"$FA/logs/$TOOL"'/{}.'"$1.${CPUS//,/_}"'.log" 2>&1 || echo -e "{}\t$?" >> "'"$FL"'"'; }
-  REGS=$(awk '{print $3 - $2, $1 "_" $2 "_" $3}' "$RES/cmrgs_refined.hprcy1.bed" | sort -k1,1nr | cut -d' ' -f2)   # largest first
+  REGS=$(awk '{print $3 - $2, $1 "_" $2 "_" $3}' "$BED" | sort -k1,1nr | cut -d' ' -f2)   # largest first
   if [ "$PHASE" = graph ]; then
-    if [ "$TOOL" = syng ]; then cut -f1 "$RES/cmrgs_refined.hprcy1.bed" | sort -uV | job graph
-    else cut -f1 "$RES/cmrgs_refined.hprcy1.bed" | sort -uV | job index; echo "$REGS" | job graph; fi
+    if [ "$TOOL" = syng ]; then cut -f1 "$BED" | sort -uV | job graph
+    else cut -f1 "$BED" | sort -uV | job index; echo "$REGS" | job graph; fi
   else
     for s in $HOLD; do while [ ! -s "$W/recruit/$s.done" ]; do log "waiting for the reads of $s ($W/recruit/$s.done)"; sleep 120; done; done
-    if [ "$TOOL" = syng ]; then cut -f1 "$RES/cmrgs_refined.hprcy1.bed" | sort -uV | job sample; else echo "$REGS" | job sample; fi
+    if [ "$TOOL" = syng ]; then cut -f1 "$BED" | sort -uV | job sample; else echo "$REGS" | job sample; fi
   fi
   nf=$(wc -l < "$FL"); log "end holdout $PHASE $TOOL: $nf failed jobs"; [ "$nf" -eq 0 ]; exit 0
 fi
@@ -144,7 +144,7 @@ syng.graph)
   rm panel.fa.gz; echo 0 > "$OUT/graph.done";;
 syng.sample)
   # 32-fair.sh syng: the sample's reads of the chromosome's regions, each read once; GAF and pack kept for rescoring (gzip GAF after infer)
-  cd "$OUT"; awk -v c="$C" -v OFS='\t' '$1 == c {print "grch38#1#" $1, $2, $3, $1 "_" $2 "_" $3}' "$RES/cmrgs_refined.hprcy1.bed" > targets.bed
+  cd "$OUT"; awk -v c="$C" -v OFS='\t' '$1 == c {print "grch38#1#" $1, $2, $3, $1 "_" $2 "_" $3}' "$BED" > targets.bed
   for s in $SAMPLES; do
     while read -r g st en r; do reads "$s"; done < targets.bed | tr ' ' '\n' > "$s.reads.list"
     step "$s" reads - "xargs zcat < $OUT/$s.reads.list | awk '/^>/ {h = \$0; next} {k = h \"\t\" \$0; if (!(k in seen)) {seen[k] = 1; print h; print \$0}}' > $OUT/$s.fa"

@@ -48,12 +48,12 @@ if FULL:
 def depth_of(s): return s.split('_')[1] if '_' in s else '30X'
 out_path, threads, labels = sys.argv[1], int(sys.argv[2]), sys.argv[3:]
 def log(m): print(f"[{time.strftime('%FT%T%z')}] 07-score: {m}", file=sys.stderr, flush=True)
-regions = [l.split('\t')[:4] for l in open(f'{RES}/cmrgs_refined.hprcy1.bed')]
+regions = [l.split('\t')[:4] for l in open(os.environ.get('SCORE_BED', f'{RES}/cmrgs_refined.hprcy1.bed'))]   # SCORE_BED, SCORE_PUB: SV benchmark (95-sv-run.sh)
 regions = [(c, int(s), int(e), g.strip()) for c, s, e, g in regions]
 if labels: regions = [x for x in regions if f'{x[0]}_{x[1]}_{x[2]}' in labels]
 pub = {}   # (sample name as in SAMPLES, region) -> published row of the sample's depth
 for d in sorted({depth_of(s) for s in SAMPLES if not s.endswith('whole')}):
-    with gzip.open(f'{RES}/cosigt_locityper_cmrgs_hprcy1_{d}.tsv.gz', 'rt') as f:
+    with gzip.open(os.environ.get('SCORE_PUB', f'{RES}/cosigt_locityper_cmrgs_hprcy1_{d}.tsv.gz'), 'rt') as f:
         h = f.readline().rstrip('\n').split('\t')
         for l in f:
             x = dict(zip(h, l.rstrip('\n').split('\t')))

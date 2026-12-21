@@ -2,15 +2,16 @@
 # impg PR #463 (07f94a0: sqrt-idf falls back to the unweighted cosine when the weighted sample is zero) on the Fig. 4 inputs of run.sh:
 # genotype-infer with the default weight, same packs, GAFs, partitions and command; scored against the draft truth as rescore12nd.sh.
 # Per sample: NO_CALL windows, fallback warnings, call rows that differ from 22ea631 sqrt-idf. lambda01, cores 64-127. Usage: fallback.sh
+# Merged main (user 2026-12-21): C=9d150ec OUT=r464 fallback.sh (impg main 9d150ec, #463 and #464; edge features on by default with --gaf).
 set -euxo pipefail
 source /mnt/nvme3n1/guarracino/impg-paper/yeast235/scripts/config.sh
 CORES=64-127
-IMPG=$ROOT/impg-07f94a0/target/release/impg; IMPG0=$ROOT/impg-d98a430/target/release/impg
-G=$ROOT/analysis/yeast12nd/genotype; W=$ROOT/analysis/yeast12/genotype-22ea631; F=$W/fallback; T=$F/steps.tsv
+C=${C:-07f94a0}; IMPG=$ROOT/impg-$C/target/release/impg; IMPG0=$ROOT/impg-d98a430/target/release/impg
+G=$ROOT/analysis/yeast12nd/genotype; W=$ROOT/analysis/yeast12/genotype-22ea631; F=$W/${OUT:-fallback}; T=$F/steps.tsv
 PFA=$ROOT/input/yeast12-cer.fa; PANEL=$W/syng/yeast12-cer.syng
 SAMPLES="sim.2 sim.5 sim.10 sim.30 sra.AIS"
 mkdir -p "$F"
-log "start fallback: impg $IMPG ($("$IMPG" --version)), commit $(git -C "$ROOT/impg-07f94a0" rev-parse HEAD), out $F, cores $CORES, threads $THREADS"
+log "start fallback: impg $IMPG ($("$IMPG" --version)), commit $(git -C "$ROOT/impg-$C" rev-parse HEAD), out $F, cores $CORES, threads $THREADS"
 for s in $SAMPLES; do
   timed "$T" "infer.$s" taskset -c $CORES "$IMPG" genotype-infer -a "$PANEL" -p "$W/$s.pack" --gaf "$W/$s.gaf" --partitions "$W/partitions.ref-first.bed" --ploidy 2 --stitch beam --switch-penalty 20 \
     --emit-mosaic "$F/$s.mosaic.tsv" --sequence-files "$PFA" -t "$THREADS" -O "$F/$s.calls.tsv" > "$F/$s.infer.log" 2>&1

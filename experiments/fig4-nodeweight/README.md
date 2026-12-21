@@ -70,3 +70,21 @@ Human r461 inputs (`human-check.sh`, PR binary md5 23ab424f in the Ubuntu 24.04 
 SYNG path `genotype-infer` on every kept r461 holdout pack (22 chromosomes x 15 samples, tux07) gives the #462 default call rows in 330 of 330 chromosome-samples, with 0 fallback warnings (`data/fallback/human.graph.check.tsv`, `data/fallback/human.syng.check.tsv`).
 
 Scripts: `fallback.sh`, `human-check.sh`; table `fallback.compare.tsv`.
+
+## impg main 9d150ec: #463 and #464 merged, Fig. 4 with the defaults (user 2026-12-21)
+
+impg main 9d150ec (pangenome/impg, 2026-12-21) has the sqrt-idf weight (#462), the unweighted-cosine fallback when the weighted sample is zero (#463) and edge features (adjacent syncmer pairs of the read walks) on by default when `--gaf` is given (#464, `--no-edge-features` turns them off).
+We built it on lambda01 (`lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-9d150ec`, binary md5 9581a200) and ran `fallback.sh` with `C=9d150ec OUT=r464` (same inputs and `genotype-infer` command, cores 64-127, 32 threads), scored as `rescore12nd.sh` (`data/r464/`).
+
+| sample | both correct fraction: 22ea631 sqrt-idf / prototype b (edges, no fallback) / 9d150ec | both correct bp 9d150ec | NO_CALL windows: prototype b / 9d150ec | genotype-infer wall s |
+|---|---|---|---|---|
+| BBF 2X | 0.5612 / 0.5471 / 0.5473 | 6,612,524 | 202 / 166 | 8.28 |
+| BBF 5X | 0.5749 / 0.5727 / 0.5730 | 6,922,991 | 183 / 150 | 9.80 |
+| BBF 10X | 0.5818 / 0.5709 / 0.5713 | 6,901,648 | 178 / 147 | 10.61 |
+| BBF 30X | 0.5846 / 0.5827 / 0.5830 | 7,043,623 | 174 / 142 | 14.56 |
+| AIS 106X | 0.8147 / 0.8173 / 0.8175 | 9,661,066 | 130 / 95 | 29.97 |
+
+Check against the prototype (`data/r464/protob.check.tsv`): the 9d150ec call rows differ from prototype variant b (`variants.sh`, 22ea631 + edges, without #463) in 39, 39, 37, 38 and 59 of 761 rows, and every differing row is a window with the #463 fallback warning (184, 162, 153, 149 and 117 warned windows, the others stay NO_CALL because the unweighted sample is zero too).
+Peak RSS of genotype-infer 414 to 457 MB.
+Fig. 4 (`fig4_only.py` on a mirror of `experiments/hapseeds/figures-run/data/yeast12nd` with `genotype/` from `data/r464`): panel a labels 0.55, 0.57, 0.57, 0.58 and 0.82, panel b 597 windows drawn on S288C#0 and 30 on other contigs. Text sizes in the PDF (7.0 x 3.05 in): 7.3, 7.5 and 10.5 pt (PyMuPDF), no overlapping labels in the 200 dpi render (`data/r464/fig4-genotype.png`).
+Copied to `drafts/bioinformatics-2027-01/fig/fig4-genotype.pdf`.

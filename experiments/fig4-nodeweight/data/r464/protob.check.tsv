@@ -1,0 +1,6 @@
+sample	call_rows	rows_differing_from_proto_b	of_them_fallback_windows	fallback_warnings
+sim.2	761	39	39	184
+sim.5	761	39	39	162
+sim.10	761	37	37	153
+sim.30	761	38	38	149
+sra.AIS	761	59	59	117

@@ -1,0 +1,68 @@
+diff --git a/src/commands/graph.rs b/src/commands/graph.rs
+index 6f04296..a5a9256 100644
+--- a/src/commands/graph.rs
++++ b/src/commands/graph.rs
+@@ -585,8 +585,10 @@ pub fn pggb_from_fasta(
+         lines.sort_unstable();
+         lines.join("\n") + "\n"
+     };
++    crate::graph::stage_dump("seqwish", &raw_gfa)?;
+     // 1D layout, required by smoothxg block decomposition
+     let raw_gfa = sort_gfa(&raw_gfa, config.aln.num_threads)?;
++    crate::graph::stage_dump("presmooth-sort", &raw_gfa)?;
+     info!(
+         "[pggb] {:.3}s Seqwish done, smoothing (n_haps={}, target_poa_lengths={:?})",
+         start_time.elapsed().as_secs_f64(),
+diff --git a/src/graph.rs b/src/graph.rs
+index d73b153..3dcd92e 100644
+--- a/src/graph.rs
++++ b/src/graph.rs
+@@ -946,8 +946,25 @@ pub(crate) fn unchop_gfa(gfa_content: &str) -> io::Result<String> {
+ /// found or exits non-zero — callers must ensure the binary is available.
+ pub fn normalize_and_sort(gfa: String, num_threads: usize) -> io::Result<String> {
+     let normalized = run_gfaffix(&gfa, num_threads)?;
++    stage_dump("gfaffix", &normalized)?;
+     let normalized = normalize_self_loop_runs(normalized)?;
+-    sort_gfa(&unchop_gfa(&normalized)?, num_threads)
++    stage_dump("selfloops", &normalized)?;
++    let unchopped = unchop_gfa(&normalized)?;
++    stage_dump("unchop", &unchopped)?;
++    let sorted = sort_gfa(&unchopped, num_threads)?;
++    stage_dump("final-sort", &sorted)?;
++    Ok(sorted)
++}
++
++static STAGE_N: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
++
++/// Prototype (nondet investigation): write a stage GFA to $IMPG_STAGE_DUMP/NN-name.gfa.
++pub fn stage_dump(name: &str, gfa: &str) -> io::Result<()> {
++    if let Ok(dir) = std::env::var("IMPG_STAGE_DUMP") {
++        let n = STAGE_N.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
++        std::fs::write(format!("{dir}/{n:02}-{name}.gfa"), gfa)?;
++    }
++    Ok(())
+ }
+ 
+ /// Collapse path-local repeat-unit self-loop runs while preserving path
+diff --git a/src/smooth.rs b/src/smooth.rs
+index 72f758e..febebb7 100644
+--- a/src/smooth.rs
++++ b/src/smooth.rs
+@@ -313,6 +313,7 @@ fn smooth_gfa_pass(
+     } else {
+         sort_gfa(&unchop_gfa(gfa_content)?, config.num_threads)?
+     };
++    crate::graph::stage_dump(&format!("pass{target_poa_length}-input"), &sorted_gfa)?;
+ 
+     // Step 2: Parse sorted GFA
+     let mut graph = parse_gfa(&sorted_gfa);
+@@ -507,7 +508,9 @@ fn smooth_gfa_pass(
+     // Per-block gfaffix already normalized each block; the caller's normalize_and_sort
+     // (gfaffix + sort) handles any remaining redundancies introduced at lacing boundaries.
+     let laced = crate::commands::lace::lace_subgraphs(&block_gfas, config.temp_dir.as_deref())?;
++    crate::graph::stage_dump(&format!("pass{target_poa_length}-blocks"), &block_gfas.join("\n#BLOCK\n"))?;
+     let laced = restore_path_names(&laced, &graph, &path_positions)?;
++    crate::graph::stage_dump(&format!("pass{target_poa_length}-laced"), &laced)?;
+     info!("[smooth] Lacing complete");
+ 
+     Ok(SmoothPassResult {

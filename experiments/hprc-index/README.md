@@ -25,7 +25,7 @@ Question: how much does it cost to index all 466 HPRC release 2 TPA (tracepoint 
 - The Shredtools index needs the 31.4 GB bumbl, which Mumemto computes (not timed here). The impg index needs the alignments (not timed here).
 - The 48-thread impg runs started with the 466 `.tpa.idx` side files present. We built them serially in 21.6 min (13:17:27 to 13:39:03 UTC, `logs/octopus09/stopped`).
 - Without the side files, 48 threads rebuild the same `.tpa.idx` concurrently: on octopus07 the GRCh38 `.tpa.idx` was rebuilt 1,826 times in 7 min and was 0 bytes when we stopped the run (`logs/octopus07.impg.tpa.t48.race.err.gz`).
-- impg at 1 thread did not finish: we stopped it after 1:13:41 with 589.7 GB read (`logs/octopus09/stopped/impg.tpa.t1.stopped.txt`). A rerun from scratch is queued on octopus09 after the approximate queries (`scripts/08-run.sh`, step `index.tpa1`).
+- impg at 1 thread did not finish: we stopped it after 1:13:41 with 589.7 GB read (`logs/octopus09/stopped/impg.tpa.t1.stopped.txt`). The rerun from scratch (`scripts/08-run.sh`, step `index.tpa1`) is stopped: user decision 2026-12-21, driver killed before the step started, no rows.
 
 Cause of the TPA cost (code read, impg 9d150ec and tpa 455663a): `collision_rank` and every query read records through `with_tpa_reader`, which caches one TPA handle per thread. Each switch to another file calls `TpaReader::new`, which loads that file's whole `.tpa.idx` and string table. The 48-thread TPA index spent 20,979 s in the kernel against 673 s for PAF, and one 1 Mb TPA query read 11 GB in 80 s.
 
@@ -40,7 +40,7 @@ Cause of the TPA cost (code read, impg 9d150ec and tpa 455663a): `collision_rank
 
 - Shredtools found no bounding multi-MUMs for 16 of 400 regions (10 kb 3, 100 kb 5, 1 Mb 1, 10 Mb 7). Its median margin is 0 bp, but 20 of 97 answered 10 kb regions have margins of at least 10 kb.
 - Peak RSS per query: Shredtools 120-143 MB median, impg 79-127 MB median.
-- impg exact TPA timed queries: queued on octopus10 after E1 (`scripts/13-octopus10-b.sh`).
+- impg exact TPA timed queries: stopped (user decision 2026-12-21, driver `13-octopus10-b.sh` killed before they started, no rows). The 10 Mb approximate queries continue alone on octopus09.
 - Contention: other jobs (cooler, wfmash, bowtie2) ran on octopus09 in 171 of 292 load samples and on octopus10 in 257 of 290 after 15:58 UTC (`logs/*/load.*.tsv`). The octopus09 Shredtools and 10 kb and 100 kb approximate runs finished before 15:58. The octopus10 Shredtools replicate gave medians 0.69-0.70 s.
 
 ## E1: TPA equals PAF (`tables/e1_summary.tsv`, `tables/e1_regions.tsv`)

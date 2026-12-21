@@ -1,0 +1,14 @@
+expect_spans	expect_sml	name	haplotype	spans	contig	span_start	span_end	span_minus_len	cov_left	cov_right	spans_cov0.5	spans_cov0.9	spans_cov1.0	spans_gap20000	spans_gap50000	spans_gap100000	spans_gapnone
+1	8000	sim:ins8k	SIM#0	1	SIM#0#chrV	75000	93000	8000	1.000	1.000	1	1	1	1	1	1	1
+1	30000	sim:ins30k	SIM#0	1	SIM#0#chrV	133000	173000	30000	1.000	1.000	1	1	1	0	1	1	1
+0	150000	sim:ins150k	SIM#0	0	SIM#0#chrV	223000	383000	150000	1.000	1.000	0	0	0	0	0	0	1
+1	-10000	sim:del10k	SIM#0	1	SIM#0#chrV	423000	433000	-10000	1.000	1.000	1	1	1	1	1	1	1
+1	0	sim:inv5k_inside	SIM#0	1	SIM#0#chrV	463000	478000	0	1.000	1.000	1	1	1	1	1	1	1
+0	NA	sim:transloc	SIM#0	0	-	-	-	-	0	0	0	0	0	0	0	0	0
+1	NA	sim:tandem_dup5k	SIM#0	1	SIM#0#chrV	563000	583000	5000	1.000	1.000	1	1	1	1	1	1	1
+0	NA	sim:del_right_flank	SIM#0	0	-	-	-	-	0	0	0	0	0	0	0	0	0
+1	0	sim:inv_whole	SIM#0	1	SIM#0#chrV	670000	680000	0	1.000	1.000	1	1	1	1	1	1	1
+1	0	sim:control	SIM#0	1	SIM#0#chrV	715000	725000	0	1.000	1.000	1	1	1	1	1	1	1
+1	5924	sim:ty1_ins	SIM#0	1	SIM#0#chrV	740000	755924	5924	1.000	1.000	1	1	1	1	1	1	1
+1	30000	sim:segdup30k_ins	SIM#0	1	SIM#0#chrV	15000	55000	30000	1.000	1.000	1	1	1	0	1	1	1
+1	25000	sim:ins25k_in_left_flank	SIM#0	1	SIM#0#chrV	758924	789924	25000	1.000	1.000	1	1	1	0	1	1	1

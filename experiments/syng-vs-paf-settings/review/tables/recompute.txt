@@ -1,0 +1,14 @@
+[2026-12-21 18:03:23 CET] N1 truth spanning pairs, 47 haplotypes: 299319 of 337977
+    END {for (h in tp) printf "N2-4 %s %s: ins5-20k %d/%d, ins>20k %d/%d, tp %d fp %d fn %d F1 %.4f\n", s, h, k5[h], n5[h], k20[h], n20[h], tp[h], fp[h], fn[h], 2 * tp[h] / (2 * tp[h] + fp[h] + fn[h])}'
+N2-4 paf.d10k tuning: ins5-20k 226/378, ins>20k 0/24, tp 120712 fp 715 fn 2679 F1 0.9861
+N2-4 paf.d10k holdout: ins5-20k 213/315, ins>20k 0/7, tp 154647 fp 645 fn 3275 F1 0.9875
+    END {for (h in tp) printf "N2-4 %s %s: ins5-20k %d/%d, ins>20k %d/%d, tp %d fp %d fn %d F1 %.4f\n", s, h, k5[h], n5[h], k20[h], n20[h], tp[h], fp[h], fn[h], 2 * tp[h] / (2 * tp[h] + fp[h] + fn[h])}'
+N2-4 paf.d40k tuning: ins5-20k 262/378, ins>20k 18/24, tp 120768 fp 722 fn 2623 F1 0.9863
+N2-4 paf.d40k holdout: ins5-20k 276/315, ins>20k 5/7, tp 154723 fp 653 fn 3199 F1 0.9877
+N5 MAL1.core paf.d1k: truth spanning 20, PAF calls 1 (true 1)
+N5 MAL1.core paf.d10k: truth spanning 20, PAF calls 1 (true 1)
+N5 MAL1.core paf.d20k: truth spanning 20, PAF calls 2 (true 2)
+N5 MAL1.core paf.d25k: truth spanning 20, PAF calls 6 (true 6)
+N5 MAL1.core paf.d40k: truth spanning 20, PAF calls 6 (true 6)
+  END {printf "N6 syng.g30000.d10k tuning: missed %d, extra %d, extra in ty %d, ty precision %.4f\n", fn, fp, tfp, ttp / (ttp + tfp)}'
+N6 syng.g30000.d10k tuning: missed 17608, extra 2272, extra in ty 1414, ty precision 0.3189

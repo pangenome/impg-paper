@@ -1,0 +1,13 @@
+bin	half	unit	n	called_d10k	called_d25k	called_d40k
+ins5-20k	tuning	pairs	378	226	262	262
+ins5-20k	tuning	events	235	168	189	189
+ins5-20k	tuning	S288C_sites	58	49	52	52
+ins5-20k	holdout	pairs	315	213	276	276
+ins5-20k	holdout	events	205	155	183	183
+ins5-20k	holdout	S288C_sites	49	40	43	43
+ins>20k	tuning	pairs	24	0	14	18
+ins>20k	tuning	events	11	0	6	9
+ins>20k	tuning	S288C_sites	6	0	3	6
+ins>20k	holdout	pairs	7	0	4	5
+ins>20k	holdout	events	6	0	3	4
+ins>20k	holdout	S288C_sites	6	0	3	4

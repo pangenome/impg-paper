@@ -65,15 +65,16 @@ For a single region, \texttt{impg query}, \texttt{impg graph} and \texttt{impg g
 \label{fig:genotype}
 \end{figure*}
 \texttt{impg map} and \texttt{impg genotype} call the haplotype pair of a sample in each region.
-Genotypes of reads simulated from left-out haplotypes matched the true haplotype in 0.56 to 0.58 of the window bp with both haplotypes correct (2X to 30X, Fig.~\ref{fig:genotype}a), and public reads gave both haplotypes correct on 0.81 of the bp (Fig.~\ref{fig:genotype}b).
-% src: experiments/fig4-nodeweight/fig4.compare.tsv (impg 22ea631, sqrt-idf): sim.2 0.5612, sim.5 0.5749, sim.10 0.5818, sim.30 0.5846, sra.AIS 0.8147.
+Genotypes of reads simulated from left-out haplotypes matched the true haplotype in 0.55 to 0.58 of the window bp with both haplotypes correct (2X to 30X, Fig.~\ref{fig:genotype}a), and public reads gave both haplotypes correct on 0.82 of the bp (Fig.~\ref{fig:genotype}b).
+% src: experiments/fig4-nodeweight/data/r464/score12nd/summary.tsv (impg 9d150ec, defaults): sim.2 0.5473, sim.5 0.5730, sim.10 0.5713, sim.30 0.5830, sra.AIS 0.8175.
 \authornote{accessions of the public yeast reads}
 On the COSIGT benchmark, COSIGT reached 93.9\% (CMRG) and 96.7\% (SV regions) high-quality calls at 30X~\citep{Bolognini2026cosigt}.
-\texttt{impg genotype} follows the steps of COSIGT, and on COSIGT's own region graphs we obtained the same haplotype pair with both tools in 1,630 of 1,630 sample-regions with \texttt{--node-weight none}, and in 1,512 with the default rarity weight.
-On 5 samples at 30X and the 326 CMRG regions, with 4 jobs of 8 threads for each tool on hosts with the same CPU and memory, we called 3,106 of 3,246 haplotypes with a quality value above 33 with COSIGT and 3,118 with impg, and on 10 more samples 6,078 and 6,098 of 6,484.
+\texttt{impg genotype} follows the steps of COSIGT, and on COSIGT's own region graphs we obtained the same haplotype pair with both tools in 1,630 of 1,630 sample-regions with \texttt{--node-weight none} and without edge features, and in 1,489 with the defaults (rarity weight and edge features).
+On 5 samples at 30X and the 326 CMRG regions, with 4 jobs of 8 threads for each tool on hosts with the same CPU and memory, we called 3,106 of 3,246 haplotypes with a quality value above 33 with COSIGT and 3,127 with impg, and on 10 more samples 6,078 and 6,110 of 6,484.
+With a SYNG index instead of alignments, impg called 3,072 and 6,168 of the haplotypes with a quality value above 33.
 The impg calls took 3.6 h of summed wall time against 10.8 h for COSIGT on the 5 samples, and 5.6 h against 13.5 h on the 10 samples (Fig.~\ref{fig:genotype}c).
 \pending{H6}{all 38 samples and the SV regions}
-% src: experiments/genotype-human/tables/r461.accuracy.tsv and r461.time.tsv (a322c3d, impg 50e977a, tux06-09 AMD EPYC 9274F): pilot cosigt.fair.tux 3,106 (10.791 h), r461.impg.fastga 3,118 (pilot.impgd 3.626 h), wfmash 3,120, wfmash.k101 3,119; holdout cosigt.fair 6,078 (13.542 h), impg FastGA 6,098 (5.579 h), wfmash 6,115 (6.372 h). Same pair on COSIGT graphs: idf.pr_check.tsv 1,630 (none) and 1,512 (sqrt-idf).
+% src: accuracy from experiments/genotype-human/tables/r464.accuracy.tsv (58bb55a, impg 9d150ec, --deterministic graphs): pilot r464.impg.fastga.det 3,127, holdout 6,110, r464.syng 3,072 and 6,168. Same pair on COSIGT graphs 1,489 (r464 README). Times still from r461 (impg 50e977a, no edge features) until an idle-node remeasure. Previous src: experiments/genotype-human/tables/r461.accuracy.tsv and r461.time.tsv (a322c3d, impg 50e977a, tux06-09 AMD EPYC 9274F): pilot cosigt.fair.tux 3,106 (10.791 h), r461.impg.fastga 3,118 (pilot.impgd 3.626 h), wfmash 3,120, wfmash.k101 3,119; holdout cosigt.fair 6,078 (13.542 h), impg FastGA 6,098 (5.579 h), wfmash 6,115 (6.372 h). Same pair on COSIGT graphs: idf.pr_check.tsv 1,630 (none) and 1,512 (sqrt-idf).
 
 \subsection{What is conserved, what varies, and what moves between chromosomes?}
 \begin{figure*}[t]

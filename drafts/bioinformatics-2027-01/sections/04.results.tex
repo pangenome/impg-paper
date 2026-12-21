@@ -52,7 +52,8 @@ Alignment sets that hold only a subset of the pairs recovered \pending{Y3}{bp re
 \texttt{impg partition} cuts all sequences into regions that the implicit graph links, \texttt{impg graph} builds the graph of each region, and \texttt{impg lace} joins them into one graph (Fig.~\ref{fig:graph}a,b).
 Partitioning gave \pending{Y5}{partitions, uncovered bp, bp owned twice}.
 The laced graph and the PGGB graph agreed on \pending{Y5}{variant concordance} (Fig.~\ref{fig:graph}c,d)~\citep{Garrison2024pggb}.
-For a single region, \texttt{impg query}, \texttt{impg graph} and \texttt{impg gfa2vcf} give its graph and variants, \pending{Y4}{variants by type in the chosen region} (Fig.~\ref{fig:graph}e)~\citep{Garrison2023seqwish,Mwaniki2024povu}.
+For a single region, \texttt{impg query}, \texttt{impg graph} and \texttt{impg gfa2vcf} give its graph and variants, from 37 variants in ASP3 to 2,210 in ENA, of which 63\% to 84\% are SNVs (Fig.~\ref{fig:graph}e)~\citep{Garrison2023seqwish,Mwaniki2024povu}.
+% src: experiments/paper-placeholders/tables/y4.types.tsv (96ce4f1), impg 69a9964 region VCFs: ACT1 1,750 (SNV 1,196), ASP3 37 (31), CUP1 1,689 (1,070), ENA 2,210 (1,537), MAL1 992 (779).
 
 \subsection{Which haplotypes does a sample carry?}
 \begin{figure*}[t]

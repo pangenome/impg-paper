@@ -54,3 +54,17 @@ Read depth matters little: 1.29 Gbp of the independent run gives 0.8154, all 2.7
 
 `fig4.py` runs the Fig. 4 block of `experiments/figures/plot_figures.py` unchanged except `GENOTYPE_SAMPLE = 'sra.CIH'`, on a copy of `experiments/hapseeds/figures-run/data/yeast12nd` whose `genotype/` holds `data/` (r464 simulated mosaics and sra.CIH).
 Panel a labels 0.55, 0.57, 0.57, 0.58, 0.82 (CIH 228X); panel b 598 windows drawn on S288C#0, 9 on other contigs. Text sizes 7.3, 7.5 and 10.5 pt (PyMuPDF), no overlapping labels in the 200 dpi PNG (opened). Not copied to the draft.
+
+## COSIGT on the same reads (`cosigt.sh`, `data/cosigt284.*.summary.tsv`, 2026-12-21)
+
+COSIGT 4b345e6 and impg 9d150ec on the 284 regions of `experiments/genotype-cosigt`, same reads, same truth, same 10,682,267 scored bp for CIH (AIS 10,435,139).
+Both haplotypes correct, windows of 281 for CIH (270 for AIS) and fraction of the scored bp; a region without a call counts as not correct.
+
+| read set | COSIGT windows | impg windows | COSIGT bp | impg bp |
+|---|---|---|---|---|
+| sra.CIH (independent) | 174 | 230 | 0.6546 | 0.8639 |
+| ctl.CIH-ScRAP (circular control) | 179 | 244 | 0.6621 | 0.9156 |
+| sra.AIS (old Fig. 4b, circular) | 185 | 213 | 0.7343 | 0.8549 |
+
+COSIGT gives no call on 13 of 284 regions, the same 13 as in the earlier run: no assembly spans both 1 kb flanks, `bedtools_getfasta` fails there and Snakemake exits 2 (`--keep-going`); all 542 other genotypes were written.
+Scored windows without a call for CIH: COSIGT 12, impg 1. Without them impg is still ahead: 230 of 280 against 174 of 269 windows.

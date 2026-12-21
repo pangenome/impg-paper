@@ -1,0 +1,4 @@
+sample	true_haplotypes	windows_called	windows_true_absent	bp_true_absent	windows_scored	both_correct	one_correct	none_correct	not_two_phases	no_call	scored_bp	both_correct_bp	both_correct_bp_fraction
+sra.AIS	AIS#1,AIS#2	283	14	267798	270	213	54	3	0	0	10435139	8920862	0.8549
+sra.CIH	CIH#1,CIH#2	282	3	20670	281	230	47	3	0	1	10682267	9227995	0.8639
+ctl.CIH-ScRAP	CIH#1,CIH#2	282	3	20670	281	244	33	3	0	1	10682267	9780522	0.9156

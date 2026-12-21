@@ -1,0 +1,6 @@
+step	wall_s	peak_kb	note
+impg graph (octopus05, 32 threads)	1492.64	18657460	control
+impg gfa2vcf	51.94	7492392	92,800 records, 37,985 LV=0
+vcfbub -l 0 -a 10000	NA	NA	40,443 records kept
+vcfwave b6f022c -t 24	NA	NA	stopped after 8 min (not finished)
+lambda01 build, same commit (hubs.py)	NA	NA	max visits 389, 16 1-bp nodes >= 50 visits (2,011 visits), 635,492 nodes, 92,691 records

@@ -1,0 +1,3 @@
+# y176 chrV, impg 9d150ec --deterministic, -t 32: stopped 2026-12-21 (user moved the work to sub48). Graph built on octopus05 (octopus01 build) md5 0626c12f5965; lambda01 build (y176-9d150ec rerun) md5 697942c02986.
+build	label	nodes	bp	links	paths	ref_steps	ref_max_visits	ref_top_len	hubs1bp_ge10	hub_visits_ge10	nodes_ge10	hubs1bp_ge50	hub_visits_ge50	nodes_ge50	path_max_median	path_max_max
+octopus01	y176:control	636800	3494191	901786	260	260279	439	1	161	4619	177	18	2269	18	239.5	780

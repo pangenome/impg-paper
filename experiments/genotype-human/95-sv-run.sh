@@ -5,6 +5,7 @@
 #   node      tux node: inputs of 93-sv-prep.sh and 94-sv-reads.sh from SV (/moosefs) to LS (local /scratch), the 9d150ec build (r464), the
 #             wrappers and libraries of the holdout layout L, COSIGT's sandboxes and workflow scripts linked from L (tux06)
 #   run TOOL CPUS  graph then sample phase, TOOL = cosigt | impgd | impgw | syng, 4 jobs x 8 threads
+#   auto TOOL wait for SV/logs/recruit.all.done, then node, launch TOOL.a and TOOL.b, keep (unattended)
 #   keep      calls, logs, steps (no graphs, GAFs, panels) to SV/out/HOST
 #   score     07-score.py (SCORE_BED, SCORE_PUB = the SV regions and COSIGT's published SV calls at 30X) on a mirror LS/score/W -> SV/out/score
 set -euxo pipefail
@@ -40,6 +41,14 @@ launch)
       printf '%s\t%s\t%s\n' \"\$(date -Is)\" \"\$(cut -d' ' -f1-3 /proc/loadavg)\" \"\$(ps -eo pcpu,args --no-headers | awk '!/impg-paper\/sv\/|ps -eo|awk/ {s+=\$1} END {print s+0}')\" >> '$D/load.$(hostname -s).tsv'; sleep 60; done" > /dev/null 2>&1 < /dev/null &
     echo $! > "$D/monitor.$(hostname -s).pid"; }
   ;;
+auto)
+  # auto TOOL: wait for the recruit of the 64 samples on lambda01 (93-sv-prep.sh recruit), then node, launch of the 2 runners, keep
+  while [ ! -s "$SV/logs/recruit.all.done" ]; do
+    [ -s "$SV/logs/recruit.failed" ] && { log "recruit failed for: $(tr '\n' ' ' < "$SV/logs/recruit.failed")"; exit 1; }; sleep 600; done
+  bash "$S0/95-sv-run.sh" node; bash "$LS/scripts/95-sv-run.sh" launch "$2.a" "$2" 24-39,72-87; bash "$LS/scripts/95-sv-run.sh" launch "$2.b" "$2" 0-15,48-63
+  while [ ! -s "$LS/launch/$2.a.exit" ] || [ ! -s "$LS/launch/$2.b.exit" ]; do sleep 300; done
+  log "$2: runner exits $(cat "$LS/launch/$2.a.exit") $(cat "$LS/launch/$2.b.exit")"; bash "$LS/scripts/95-sv-run.sh" keep
+  [ "$(cat "$LS/launch/$2.a.exit" "$LS/launch/$2.b.exit" | tr -d '\n')" = 00 ];;
 keep)
   mkdir -p "$SV/out/$(hostname -s)"; rsync -a --exclude 'paths.fa*' --exclude 'panel.*' --exclude '*.gaf' --exclude '*.gfa' --exclude '*.og' \
     --exclude 'pggb' --exclude '*.fasta.gz*' --exclude 'view' "$LS/run" "$LS/launch" "$SV/out/$(hostname -s)/"

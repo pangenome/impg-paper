@@ -1,0 +1,9 @@
+paf_setting	syng_setting	half	hapset	pairs	both_span	paf_only	syng_only	neither	call_agreement	inter_bp	union_bp	bp_jaccard
+paf.d20k refine off	syng.g10000.d1k refine off	holdout	cer42	169302	135379	19984	4832	9107	0.8534	562144701	932200372	0.6030
+paf.d20k refine off	syng.g10000.d1k refine off	holdout	non5	20155	40	15677	4	4434	0.2220	160634	68191305	0.0024
+paf.d20k refine off	syng.g10000.d1k refine off	tuning	cer42	132720	104481	16989	3342	7908	0.8468	424806049	649524232	0.6540
+paf.d20k refine off	syng.g10000.d1k refine off	tuning	non5	15800	27	12102	8	3663	0.2335	99934	51883213	0.0019
+paf.d10k refine off	syng.g30000.d10k refine off	holdout	cer42	169302	135480	19812	5033	8977	0.8533	564192698	987668355	0.5712
+paf.d10k refine off	syng.g30000.d10k refine off	holdout	non5	20155	40	15667	4	4444	0.2225	160634	67728679	0.0024
+paf.d10k refine off	syng.g30000.d10k refine off	tuning	cer42	132720	104567	16860	3488	7805	0.8467	425993737	682558422	0.6241
+paf.d10k refine off	syng.g30000.d10k refine off	tuning	non5	15800	27	12097	8	3668	0.2339	97473	51633501	0.0019

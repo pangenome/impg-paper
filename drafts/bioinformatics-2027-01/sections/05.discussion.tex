@@ -3,14 +3,21 @@
 
 % P1. Main point.
 impg shows that the homology already present in pairwise alignments or in a syncmer graph is enough to study any region of a pangenome, without building a variation graph of the whole pangenome.
-\authornote{one sentence with the main yeast number and the main human number}
+\proposal{From one FASTA file of 176 yeast haplotypes, impg ran every analysis in \pending{Y1}{total wall time, peak memory}, and on human reads it called 3,127 of 3,246 haplotypes with a quality value above 33 against 3,106 for COSIGT, in 3.6 h of summed wall time against 10.8 h.}
+\authornote{Open: times are from impg 50e977a until the idle-node remeasure. The abstract uses the human index (H2) as the human number: choose index cost or genotyping.}
+% src: 04.results.tex genotype lines and their src (r464.accuracy.tsv, r461.time.tsv).
 
 % P2. Sparse alignments.
 Sparse alignment sets cut the cost of alignment, and transitive projection recovers \pending{Y3}{recall} of the homology that all pairs give.
 FastGA aligns all pairs in one run, so the choice of pairs matters only for aligners that work pair by pair.
 
 % P3. Limits.
-\authornote{limits: transitive error, collapsed repeats, coordinates of the reference-free graph}
+\proposal{Transitive projection carries the error of each alignment into every later hop, so each hop can add sequences that are not homologous to the queried region, \pending{Y3}{precision per transitive depth}.
+impg projects only what the alignments hold, so a repeat that the aligner collapses, such as a tandem array aligned as one copy, reaches impg collapsed.
+The laced graph has no reference coordinates of its own, so we report its variants on the path of one sequence, here S288C.}
+\authornote{Open: we measure only recall per depth (Y3), not precision, needed for the first limit. An example of a collapsed repeat (ASP3 on AIS, 31,200 false bp from sweepga chaining) needs a measurement on the paper alignments.}
+% src: experiments/yeast235/README.md graph vs PGGB step (impg gfa2vcf -r S288C), notes ASP3 chaining test.
 
 % P4. Outlook.
-\authornote{outlook: remote queries on S3, genotyping at scale}
+\proposal{Reading alignments, sequences and the index from object storage would let users query a published pangenome, such as HPRC release 2, without downloading it, and genotyping all 38 COSIGT samples \pending{H6}{result} points to genotyping cohorts of thousands of samples.}
+\authornote{Open: impg 9d150ec has no S3 support. If it lands before submission, the outlook becomes a result. "thousands of samples" has no measurement: keep as an aim or give the per-sample cost from H6.}

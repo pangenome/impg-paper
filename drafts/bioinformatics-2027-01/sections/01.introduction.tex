@@ -3,11 +3,13 @@
 
 % P1. Pangenomes replace one reference with many assembled sequences.
 Collections of assembled sequences now replace a single reference in human, yeast and many other species~\citep{Liao2023hprc,Lucas2026hprc2,ODonnell2023scrap}.
-\authornote{one sentence on what users want from a pangenome: compare one region across all sequences}
+\proposal{Many questions concern one region, such as a gene: where it lies in every other sequence, how many copies each sequence carries, and how these copies differ.}
 
 % P2. Graphs answer this, but cost a whole build first.
 Variation graphs answer such questions, but PGGB and Minigraph-Cactus build the graph of a whole chromosome or genome before one region can be studied~\citep{Garrison2024pggb,Hickey2024minigraphcactus}.
-\authornote{cost of a whole build, with a number from the PGGB or Minigraph-Cactus papers}
+\proposal{PGGB took 1,183 min and 136 GB of memory with 48 threads to build the graph of chromosome 6 of 90 human haplotypes, and 1,022 min and 113 GB for 142 yeast haplotypes, and Minigraph-Cactus took about 3 days to create and index each graph of the 90 human haplotypes~\citep{Garrison2024pggb,Hickey2024minigraphcactus}.}
+\authornote{Open: PGGB numbers are from the bioRxiv preprint Table 1 (10.1101/2023.04.05.535718), Nature Methods Table 1 not checked. Minigraph-Cactus Supp. Table 4 (CPU, memory) not read, so wall time only. PGGB 142 yeast haplotypes is not our 176-haplotype set.}
+% src: PGGB preprint Table 1 hsapiens90.chr6 1183.33 min 135.52 GB, scerevisiae142 1021.81 min 112.98 GB, AMD EPYC 7402P, 48 threads. Minigraph-Cactus doi 10.1038/s41587-023-01793-w Results "roughly 3 d".
 
 % P3. The alignments already hold the homology.
 Every graph built by PGGB starts from all-to-all pairwise alignments, and these alignments already hold the homology between the sequences~\citep{Garrison2024pggb,Guarracino2024wfmash}.
@@ -15,7 +17,11 @@ Release 2 of the Human Pangenome Reference Consortium distributes these alignmen
 A syncmer graph holds the same homology without alignment, as shared syncmers along the path of each sequence~\citep{Durbin2026syng}.
 
 % P4. Other tools: Shredtools, PGR-TK, liftover tools.
-\authornote{position against Shredtools, PGR-TK and liftover tools, one sentence each}~\citep{Shivakumar2026shredtools,Chin2023pgrtk,Shumate2021liftoff}.
+\proposal{Shredtools extracts, without alignment, the smallest window around a region that multi-MUMs mark as syntenic in all sequences, so it reports bounds rather than base-level coordinates~\citep{Shivakumar2026shredtools}.
+PGR-TK retrieves the sequences that share SHIMMER pairs with a query sequence and decomposes them into principal bundles, rather than finding the best alignments~\citep{Chin2023pgrtk}.
+Liftover tools such as Liftoff map the annotations of one reference onto one target assembly at a time~\citep{Shumate2021liftoff}.}
+\authornote{Open: the Shredtools preprint benchmarks against impg on 92 chr19 sequences (3.8x faster index, 20x less memory, Shredtools 1 thread vs wfmash 48 threads, 0.484 s and 79 MB per extract query), impg version not checked. Our H2 run measures both on one host with the same threads. "bounds rather than base-level coordinates" is our reading of the preprint.}
+% src: Shredtools doi 10.64898/2026.07.03.736354 abstract and Methods. PGR-TK doi 10.1038/s41592-023-01914-y Methods. Liftoff doi 10.1093/bioinformatics/btaa1016 abstract.
 
 % P5. What we present.
 We present impg, which treats this homology as an implicit pangenome graph and queries it without building a variation graph first (Fig.~\ref{fig:overview}).

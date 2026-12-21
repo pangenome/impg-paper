@@ -1,6 +1,18 @@
 \subsection*{Supplementary Note S1: reproducing every result from one FASTA file}
 \texttt{experiments/yeast235} in the impg-paper repository runs each step from the yeast FASTA file, with the impg commit and every setting fixed in one file.
-\authornote{step list after the yeast9 test run}
+\proposal{\texttt{run-subset.sh} runs the steps in order:
+(0) build impg at the fixed commit,
+(1) take the input haplotypes by name from the FASTA file,
+(2) align with \texttt{impg align}, FastGA on all pairs and wfmash on all pairs, \texttt{giant:0.99} and \texttt{tree:5:2:0.05}, each written as PAF, 1ALN and TPA,
+(3) index the 12 alignment sets with \texttt{impg index},
+(4) build the SYNG index of the \textit{S.~cerevisiae} haplotypes with \texttt{impg syng},
+(5) project five gene regions and 100\,kb tiles of S288C (Fig.~2),
+(6) partition, build and lace the whole-pangenome graph, and compare chromosome V with PGGB (Fig.~3),
+(7) compute conservation, PHRs and introgressions (Fig.~5),
+(8) genotype simulated and public reads (Fig.~4).
+Each impg call records its wall time, CPU time and peak memory (Supplementary Table S1).}
+\authornote{Open: the quick-check set is now yeast12, not yeast9. The yeast12 run used impg d98a430 with some failed steps: rerun on the pinned commit before the text is final. Five gene regions CUP1, ENA, ASP3, MAL1, ACT1, while Fig. 2 may show one (F2).}
+% src: experiments/yeast235/run-subset.sh:1-7, 00-build.sh to 08-genotype.sh headers, README Steps table, 05-region.sh:5.
 
 \subsection*{Supplementary Note S2: alignment}
 We aligned all pairs with FastGA, and all pairs, ``sparse, 2 nearest'' (\texttt{giant:0.99}) and ``sparse, 5 nearest'' (\texttt{tree:5:2:0.05}, the 5 nearest and 2 farthest haplotypes of each haplotype plus 5\% random pairs) with wfmash, in \pending{Y2}{wall time, peak memory and bytes per aligner, strategy and format}~\citep{Myers2025fastga,Guarracino2024wfmash}.
@@ -8,20 +20,41 @@ We aligned all pairs with FastGA, and all pairs, ``sparse, 2 nearest'' (\texttt{
 \subsection*{Supplementary Note S3: fixes made while building the pipeline}
 While building the pipeline, we fixed a read past the end of a sequence in FastGA that made ALNtoPAF crash in 18 of 20 runs on nine yeast haplotypes, and 0 of 20 after the fix.
 % src: align agent report 2026-12-03, yeast9, FASTGA fork 4dd4364 (AndreaGuarracino/FASTGA, branch pangenome), thegenemyers/FASTGA PR #33 closed without merge
-\authornote{list the other FastGA fixes (thread cap, seed merge, padding, ONElib race) only if the reviewers need them}
+\proposal{We also capped the threads of GIXmake, merged seeds without seeking back over empty prefix panels, padded short GDB files to the contig count of the index rather than to the thread count, and removed a race between writer threads when ONElib trains its list codec.}
+\authornote{Open: keep out of the submission, ready for a revision. The fork has 13 merged PRs (\#2 to \#14), including \#7 (hang in Local\_Alignment), \#8 (PAFtoALN lossless chains) and \#11 (adaptive seeds per haplotype, which changes alignments), not only these four.}
+% src: AndreaGuarracino/FASTGA PRs #2 7aa5435, #3 cae83da, #5 a9e2513, #6 571352c (replaced by #14 55a1959).
 
 \subsection*{Supplementary Note S4: proofs}
 
 \subsection*{Supplementary Note S5: sparsification strategies as implemented}
-\authornote{table of strategies, with giant:0.99 as tree:2:1:0.01}
+\proposal{\begin{tabular}{@{}ll@{}}
+\toprule
+\texttt{-{}-sparsify} & Haplotype pairs aligned\\
+\midrule
+\texttt{none} & all pairs\\
+\texttt{random:}$f$ & a random fraction $f$ of the pairs\\
+\texttt{tree:}$k$\texttt{:}$j$\texttt{:}$f$ & the $k$ nearest and $j$ farthest haplotypes of each haplotype by Mash distance, plus a random fraction $f$\\
+\texttt{giant:}$p$ & \texttt{tree:}$k$\texttt{:1:0.01}, with $k \ge 2$ from the edge count $\tfrac{n\ln n}{2}\cdot(-\ln p)$, $k=2$ at $p=0.99$\\
+\texttt{auto} & all pairs up to 10 samples, \texttt{giant:0.99} up to 50, \texttt{tree:5:2:0.05} above\\
+\bottomrule
+\end{tabular}}
+\authornote{Open: the edge-count formula and its conversion to $k$ come from the impg README, not checked in the sweepga source.}
+% src: impg 9d150ec README.md:691-699.
 
 \subsection*{Supplementary Note S6: validation of PHR calling}
-\authornote{design of the 48 synthetic flanks and the comparison with the 2026 caller}
+\proposal{We simulated 48 subtelomeric flanks: the p-arm and q-arm flanks of four chromosomes in six haplotypes, 100\,kb each (98.5\,kb in one haplotype), with 0.2\% substitutions and 0.05\% 1\,bp indels per haplotype, and planted four shared blocks with 1\% divergence between chromosome copies, two of them reverse-complemented and two carrying exchanges between haplotypes.
+We aligned all flanks with wfmash (\texttt{-p 95 -s 1000 -l 5000}) and called PHRs with the 2026 caller on impg f773342 and with \texttt{impg untangle} and the chromosome-count script, and both gave the same calls and the same per-window counts, 36 flanks with a PHR, equal to the planted design.}
+\authornote{Open: block D is a negative control (a copy in 3 of 6 haplotypes, below the 5-alignment rule), worth one clause. The 2023 entropy rule also ran, its agreement with the expected calls is not checked. Outputs are local, not committed.}
+% src: experiments/phr-untangle/make_test_set.py:1-27, align.sh:3,19, run_validation.sh, run_validation.log 2026-12-18 (impg f9bab7f).
 
 \subsection*{Supplementary Figure S1: cost and speed}
-\authornote{figure fig/figS1-cost.pdf: (a) wall time and peak memory of each step on yeast: align, index, partition, partition graphs, lace [Y1, Y5]; (b) laced graph against PGGB: wall time, peak memory, graph size [Y5]; (c) bp recall of giant:0.99 and tree:5:2:0.05 against all pairs, per transitive depth [Y3]; (d) human pangenome: index cost and query time against region size, with Shredtools and vg chunk [H2]}
+\proposal{(a) Wall time and peak memory of each step on the 176 yeast haplotypes: alignment, index, partition, partition graphs and lace.
+(b) The laced graph and the PGGB graph: wall time, peak memory and graph size.
+(c) Base-pair recall of ``sparse, 2 nearest'' and ``sparse, 5 nearest'' against all pairs, at transitive depth 1 to 3.
+(d) Human pangenome: index cost, and query time against region size for impg and Shredtools, with the same threads on one host.}
+\authornote{Figure fig/figS1-cost.pdf to draw from Y1, Y5, Y3, H2. vg chunk removed (user 2026-12-21: compare with Shredtools only).}
 At human scale, we indexed the alignments of the Human Pangenome Reference Consortium release 2~\citep{Lucas2026hprc2}.
-The index took \pending{H2}{wall time, peak memory, index bytes}, and a 10 kb query took \pending{H2}{median wall time} against \pending{H2}{median wall time} for Shredtools and \pending{H2}{median wall time} for vg chunk~\citep{Shivakumar2026shredtools,Garrison2018vg}.
+The index took \pending{H2}{wall time, peak memory, index bytes}, and a 10 kb query took \pending{H2}{median wall time} against \pending{H2}{median wall time} for Shredtools~\citep{Shivakumar2026shredtools}.
 
 \subsection*{Supplementary Table S1: cost of each step}
 \pending{Y1}{wall time, CPU time, peak memory and disk per step}

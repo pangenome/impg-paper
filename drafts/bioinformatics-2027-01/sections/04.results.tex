@@ -67,7 +67,9 @@ For a single region, \texttt{impg query}, \texttt{impg graph} and \texttt{impg g
 \texttt{impg map} and \texttt{impg genotype} call the haplotype pair of a sample in each region.
 Genotypes of reads simulated from left-out haplotypes matched the true haplotype in 0.55 to 0.58 of the window bp with both haplotypes correct (2X to 30X, Fig.~\ref{fig:genotype}a), and public reads gave both haplotypes correct on 0.82 of the bp (Fig.~\ref{fig:genotype}b).
 % src: experiments/fig4-nodeweight/data/r464/score12nd/summary.tsv (impg 9d150ec, defaults): sim.2 0.5473, sim.5 0.5730, sim.10 0.5713, sim.30 0.5830, sra.AIS 0.8175.
-\authornote{accessions of the public yeast reads}
+\proposal{The public reads are 2$\times$150 bp Illumina HiSeq 2000 reads of strain AIS (ENA run ERR8603840, study PRJEB50706, 1.29 Gbp, about 107$\times$)~\citep{ODonnell2023scrap}.}
+\authornote{Open: AIS is in the panel (AIS\#1, AIS\#2). Whether ScRAP polished the AIS assemblies with these reads is not checked: if so, the test is partly circular.}
+% src: experiments/yeast235/config.sh:29-31 (ERR8603840, md5), ENA API 2026-12-21: SAMEA12946375 AIS, HiSeq 2000, 8,594,580 read pairs, 1,289,187,000 bp. 1,289,187,000 / 12,022,902 (AIS#1) = 107.2.
 On the COSIGT benchmark, COSIGT reached 93.9\% (CMRG) and 96.7\% (SV regions) high-quality calls at 30X~\citep{Bolognini2026cosigt}.
 \texttt{impg genotype} follows the steps of COSIGT, and on COSIGT's own region graphs we obtained the same haplotype pair with both tools in 1,630 of 1,630 sample-regions with \texttt{--node-weight none} and without edge features, and in 1,489 with the defaults (rarity weight and edge features).
 On 5 samples at 30X and the 326 CMRG regions, with 4 jobs of 8 threads for each tool on hosts with the same CPU and memory, we called 3,106 of 3,246 haplotypes with a quality value above 33 with COSIGT and 3,127 with impg, and on 10 more samples 6,078 and 6,110 of 6,484.
@@ -92,7 +94,7 @@ The impg calls took 3.6 h of summed wall time against 10.8 h for COSIGT on the 5
 \pending{Y7}{bp shared by all haplotypes, by most, by few}.
 Pseudo-homolog regions (PHRs) are regions shared between different chromosomes~\citep{Guarracino2023acrocentric}.
 \texttt{impg untangle} scores, for each segment of a sequence, the best homologous regions on a set of reference sequences, as odgi untangle does on a graph~\citep{Guarracino2022odgi}.
-Two short scripts call PHRs from its output, one with the entropy rule of \citet{Guarracino2023acrocentric} and one with the chromosome-count rule of \authornote{2026 PHR paper, to cite}.
+Two short scripts call PHRs from its output, one with the entropy rule of \citet{Guarracino2023acrocentric} and one with the chromosome-count rule of \proposal{\citet{Guarracino2026subtelomeres}}.
 On 48 synthetic subtelomeric flanks with planted exchanges, the second script gave the same calls as the original caller, 36 flanks with a PHR.
 % src: experiments/phr-untangle/run_validation.sh, run 2026-12-03 18:34 MST with impg feat/untangle b428278, rerun 2026-12-18 with impg main f9bab7f (0647d36): calls, per-window counts and entropy identical
 In yeast, we found \pending{Y8}{PHRs per chromosome end, lengths} (Fig.~\ref{fig:yeast}b,c).

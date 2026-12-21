@@ -1,0 +1,4 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+Y12#0#chrIII	0	1000	1000	Sp	YPS138#0	1000	1000	1	0.129	0.000	no
+Y12#0#chrIII	315000	317000	2000	Sp	WX20#0	2000	2000	2	0.479	0.037	no
+Y12#0#chrXII	944000	946000	2000	Sk	CR85#0	2000	2000	2	0.496	0.000	no

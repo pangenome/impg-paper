@@ -1,0 +1,4 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+ALS_1a#0#chrXII	0	1000	1000	Sp	YPS138#0	1000	1000	1	0.218	0.000	no
+ALS_1a#0#chrXIV	777000	778000	1000	Seub	CL216#0	1000	1000	1	0.705	0.000	no
+ALS_1a#0#chrXVI	938000	938805	805	Sp	YPS138#0	805	805	1	0.303	0.117	no

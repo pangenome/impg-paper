@@ -1,0 +1,2 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+ACA#0#chrV	0	1000	1000	Sp	UFRJ50816#0	1000	1000	1	0.264	0.000	no

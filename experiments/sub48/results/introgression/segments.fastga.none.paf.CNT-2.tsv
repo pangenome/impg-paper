@@ -1,0 +1,3 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+CNT#2#chrVII_6	324000	324547	547	Seub	CL216#0	547	547	1	0.264	0.000	no
+CNT#2#chrVI_2	72000	74000	2000	Sp	WX20#0	2000	2000	2	0.865	0.415	no

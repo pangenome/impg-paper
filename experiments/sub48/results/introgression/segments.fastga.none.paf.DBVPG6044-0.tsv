@@ -1,0 +1,3 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+DBVPG6044#0#chrMT	7000	8000	1000	Sp	UFRJ50816#0	1000	1000	1	0.633	0.508	no
+DBVPG6044#0#chrXVI	915000	917000	2000	Sp	UFRJ50816#0	2000	2000	2	0.508	0.210	no

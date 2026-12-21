@@ -1,0 +1,2 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+BY4742#0#chrI	230000	230490	490	Sp	UFRJ50816#0	490	490	1	0.859	0.455	no

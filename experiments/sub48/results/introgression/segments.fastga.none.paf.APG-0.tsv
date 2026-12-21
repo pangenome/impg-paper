@@ -1,0 +1,4 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+APG#0#chrI	172000	178000	6000	Sp	YPS138#0	1000	2000	2	0.930	0.488	no
+APG#0#chrVIII	561000	561217	217	Sp	YPS138#0	217	217	1	0.874	0.767	no
+APG#0#chrXV	265000	266000	1000	Sk	CR85#0	1000	1000	1	0.230	0.000	no

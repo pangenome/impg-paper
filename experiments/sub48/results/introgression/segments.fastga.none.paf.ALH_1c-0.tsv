@@ -1,0 +1,3 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+ALH_1c#0#chrIV	947000	951000	4000	Sp	UFRJ50816#0	4000	4000	4	0.788	0.367	no
+ALH_1c#0#chrVI	4000	5000	1000	Sp	UFRJ50816#0	1000	1000	1	0.911	0.145	no

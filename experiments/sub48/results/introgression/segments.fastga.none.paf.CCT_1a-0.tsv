@@ -1,0 +1,5 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+CCT_1a#0#chrVIII	458000	460000	2000	Sp	WX20#0	2000	2000	2	0.498	0.210	no
+CCT_1a#0#chrVIII	565000	566000	1000	Sp	YPS138#0	1000	1000	1	0.498	0.356	no
+CCT_1a#0#chrVIII	567000	568000	1000	Sp	YPS138#0	1000	1000	1	0.653	0.400	no
+CCT_1a#0#chrXIV	789000	789731	731	Sp	UFRJ50816#0	731	731	1	0.461	0.349	no

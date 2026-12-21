@@ -1,0 +1,4 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+AKH_1a#0#chrV	0	1000	1000	Seub	CL216#0	1000	1000	1	0.255	0.000	no
+AKH_1a#0#chrVI	2000	3000	1000	Sp	UFRJ50816#0	1000	1000	1	0.685	0.121	no
+AKH_1a#0#chrXII	1120000	1120436	436	Sp	WX20#0	436	436	1	0.769	0.000	no

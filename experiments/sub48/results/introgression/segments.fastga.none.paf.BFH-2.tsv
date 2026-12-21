@@ -1,0 +1,4 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+BFH#2#chrII	595000	596000	1000	Sp	UFRJ50816#0	1000	1000	1	0.499	0.363	no
+BFH#2#chrX	668000	674000	6000	Sp	WX20#0	1000	2000	2	0.237	0.019	no
+BFH#2#chrXII	0	1000	1000	Sp	WX20#0	1000	1000	1	0.456	0.176	no

@@ -1,0 +1,4 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+HLJ1#0#chrIX	236000	237000	1000	Seub	CL216#0	1000	1000	1	0.321	0.000	no
+HLJ1#0#chrMT	17000	21000	4000	Sk	CR85#0	2000	2000	2	0.882	0.583	no
+HLJ1#0#chrXII	0	14000	14000	Seub	CL216#0	12000	12000	12	0.581	0.000	yes

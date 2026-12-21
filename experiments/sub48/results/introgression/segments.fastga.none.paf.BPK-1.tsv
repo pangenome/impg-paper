@@ -1,0 +1,6 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+BPK#1#chrXIII_2	3000	18000	15000	Seub	CL216#0	15000	15000	15	0.585	0.000	yes
+BPK#1#chrXIII_2	18000	42000	24000	Sk	CR85#0	24000	24000	24	0.649	0.000	yes
+BPK#1#chrXIII_2	44000	45000	1000	Seub	CL216#0	1000	1000	1	0.436	0.000	no
+BPK#1#chrXIII_2	125000	130000	5000	Sk	CR85#0	5000	5000	5	0.606	0.000	no
+BPK#1#chrXIII_2	141000	158000	17000	Sp	UFRJ50816#0	17000	17000	17	0.750	0.000	yes

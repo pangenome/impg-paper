@@ -1,0 +1,2 @@
+query	start	end	length	donor	best_target	best_target_bp	called_bp	windows	mean_best_score	mean_best_Sc_score	kept
+BBF#2#chrXII	0	1000	1000	Sp	WX20#0	1000	1000	1	0.288	0.000	no

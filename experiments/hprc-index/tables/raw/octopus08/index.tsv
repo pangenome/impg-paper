@@ -1,0 +1,2 @@
+run	tool	input	threads	wall_s	user_s	sys_s	max_rss_kb	exit	index_bytes	side_index_bytes
+impg.paf.t48	impg	paf466	48	490.23	7072.93	673.46	116112272	0	36260479680	0

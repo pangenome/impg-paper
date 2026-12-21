@@ -1,0 +1,2 @@
+run	tool	input	threads	wall_s	user_s	sys_s	max_rss_kb	exit	index_bytes	side_index_bytes
+impg.tpa.t48.warm	impg	tpa466_idx_present	48	1219.76	19641.81	19693.98	118279136	0	33422333766	1549878636

@@ -1,0 +1,17 @@
+host	setting	size	n	no_answer	wall_median_s	wall_p90_s	wall_max_s	rss_median_mb	rss_max_mb	rows_median	shred_margin_median_bp	shred_margin_ge_size
+octopus08	impg.paf	10000	100	0	0.38	0.58	1.24	84	205	466	NA	NA
+octopus08	impg.paf	100000	100	0	0.36	0.54	2.92	80	205	466	NA	NA
+octopus08	impg.paf	1000000	100	0	0.49	1.23	12.83	79	206	468	NA	NA
+octopus08	impg.paf	10000000	100	0	1.47	8.97	85.94	80	206	480	NA	NA
+octopus09	shred	10000	100	3	0.67	0.69	1.00	120	153	476	0	20
+octopus09	shred	100000	100	5	0.66	0.67	0.69	121	150	476	0	18
+octopus09	shred	1000000	100	1	0.69	0.70	0.73	143	170	476	0	11
+octopus09	shred	10000000	100	7	0.68	0.69	0.73	141	165	476	0	5
+octopus09	impg.tpa.approx	10000	100	0	5.34	7.53	17.91	123	206	466	NA	NA
+octopus09	impg.tpa.approx	100000	100	0	6.15	9.56	61.02	122	206	466	NA	NA
+octopus09	impg.tpa.approx	1000000	100	0	9.98	45.92	657.05	122	207	468	NA	NA
+octopus09	impg.tpa.approx	10000000	17	0	61.21	419.97	1485.57	127	206	492	NA	NA
+octopus10	shred	10000	100	3	0.69	0.73	1.43	120	153	476	0	20
+octopus10	shred	100000	100	5	0.69	0.70	0.72	120	150	476	0	18
+octopus10	shred	1000000	100	1	0.70	0.72	0.75	143	169	476	0	11
+octopus10	shred	10000000	100	7	0.70	0.72	0.74	141	165	476	0	5

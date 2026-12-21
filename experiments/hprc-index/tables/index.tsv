@@ -1,0 +1,5 @@
+host	run	tool	input	threads	wall_s	user_s	sys_s	max_rss_kb	exit	index_bytes	side_index_bytes
+octopus08	impg.paf.t48	impg	paf466	48	490.23	7072.93	673.46	116112272	0	36260479680	0
+octopus09	impg.tpa.t48.warm	impg	tpa466_idx_present	48	1171.26	19129.98	20979.12	121884152	0	33422333766	1549878636
+octopus09	shred.index	shredtools	bumbl_hprcv2_enhanced_merged	1	149.76	68.22	44.25	67976892	0	54339192	0
+octopus10	impg.tpa.t48.warm	impg	tpa466_idx_present	48	1219.76	19641.81	19693.98	118279136	0	33422333766	1549878636

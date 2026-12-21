@@ -1,0 +1,1 @@
+impg.tpa.t1 stopped 2026-12-21 14:27:53 UTC elapsed    01:13:41 rss_kb 72306872 rchar: 589663287865 syscr: 6668379413 

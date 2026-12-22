@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# octopus07: same outputs from impg 9d150ec (old), main and the TPA branch, and with 1 and 32 threads.
+# Same outputs from impg 9d150ec (old), main and the TPA branch, and with 1 and 32 threads.
 # yeast12: FastGA PAF, FastGA TPA, FastGA + wfmash TPA. sub48: FastGA PAF, 5 regions and the 7,191 regions of syng-vs-paf-settings.
-# Usage: 02-equal.sh   (md5 per output in $N/equal/md5.tsv)
+# Usage: 02-equal.sh old|main|tpab   (one host per binary; md5 per output in $N/equal/BINARY/md5.tsv; then 02-compare.sh)
 set -euxo pipefail
 source $(dirname $0)/config.sh
-E=$N/equal; mkdir -p $E; I=$N/input; MD=$E/md5.tsv; TT=$E/time.tsv
+E=$N/equal; I=$N/input; b=$1; mkdir -p $E/$b; MD=$E/$b/md5.tsv; TT=$E/$b/time.tsv
 while [ ! -e $N/build-${MAIN:0:7}.done ] || [ ! -e $N/build-${TPAB:0:7}.done ]; do sleep 30; done
 echo -e "binary\tinput\toutput\tmd5\trows" > $MD; echo -e "binary\tinput\tstep\texit\twall_s\tuser_s\tsys_s\tmax_rss_kb" > $TT
-t() { local b=$1 i=$2 s=$3 rc=0; shift 3; $TIME -f '%e\t%U\t%S\t%M' -o $E/time.tmp "$@" || rc=$?
-  echo -e "$b\t$i\t$s\t$rc\t$(tail -1 $E/time.tmp)" >> $TT; log "$b $i $s exit $rc" >&2; return $rc; }
-for b in old main tpab; do
+t() { local b=$1 i=$2 s=$3 rc=0; shift 3; $TIME -f '%e\t%U\t%S\t%M' -o $E/$b/time.tmp "$@" || rc=$?
+  echo -e "$b\t$i\t$s\t$rc\t$(tail -1 $E/$b/time.tmp)" >> $TT; log "$b $i $s exit $rc" >&2; return $rc; }
+for b in $b; do
   B=${BIN[$b]}; D=$E/$b; mkdir -p $D/aln $D/out; log "$b: $($B --version)"
   for f in y12.paf y12.fastga.tpa y12.wfmash.tpa sub48.paf; do ln -sfn $I/$f $D/aln/$f; done
   printf '%s\n' $D/aln/y12.paf > $D/paf.txt; printf '%s\n' $D/aln/y12.fastga.tpa > $D/tpa1.txt; printf '%s\n' $D/aln/y12.{fastga,wfmash}.tpa > $D/tpa2.txt; printf '%s\n' $D/aln/sub48.paf > $D/sub48.txt
@@ -35,14 +35,4 @@ for b in old main tpab; do
   done
   (cd $D/out; for f in $(ls | grep -v '\.log$' | sort); do echo -e "$b\t${f%%.*}\t${f#*.}\t$(md5sum < $f | cut -c1-32)\t$(wc -l < $f)"; done) >> $MD
 done
-python3 -I - $MD <<'P' | tee $E/summary.txt
-import sys
-r = {tuple(l.rstrip("\n").split("\t")[:3]): l.rstrip("\n").split("\t")[3] for l in list(open(sys.argv[1]))[1:]}
-def cmp(name, pairs):
-    p = list(pairs); bad = [a for a, b in p if r[a] != r.get(b)]
-    print(f"{name}: {len(p) - len(bad)} identical of {len(p)}", *("  differs: " + " ".join(x) for x in bad), sep="\n")
-for b in ("main", "tpab"): cmp(f"old vs {b}", ((k, (b,) + k[1:]) for k in r if k[0] == "old"))
-cmp("1 vs 32 threads", ((k, (k[0], k[1], k[2].replace(".t1.", ".t32."))) for k in r if ".t1." in k[2]))
-for b in ("old", "main", "tpab"): cmp(f"{b}: PAF vs TPA", ((k, (b, "tpa1", k[2])) for k in r if k[:2] == (b, "paf")))
-P
-touch $N/02.done; log done
+touch $E/$b.done; log done

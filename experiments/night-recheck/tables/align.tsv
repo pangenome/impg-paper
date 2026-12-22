@@ -1,0 +1,4 @@
+run	records	sorted_md5	wall_s	user_s	max_rss_kb
+stored_9d150ec	1068146	5045eb0d54a69fc9d8454eaa1bfdef71	770	NA	NA
+main_run1	1068146	5045eb0d54a69fc9d8454eaa1bfdef71	465.39	4721.09	15658728
+main_run2	1068146	5045eb0d54a69fc9d8454eaa1bfdef71	452.33	4707.09	15658680

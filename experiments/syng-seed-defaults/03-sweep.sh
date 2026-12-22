@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs a settings file (lines: human|yeast LABEL BASE|FIX|NEW|RATIO THREADS [impg options]), PAR at a time; skips settings whose done file holds 0.
+# Runs a settings file (lines: human|yeast LABEL BASE|FIX|NEW|RATIO|RULE THREADS [impg options]), PAR at a time; skips settings whose done file holds 0.
 # Usage: 03-sweep.sh SETTINGS PAR   (writes $W/logs/NAME.exits and NAME.done, the number of failed settings)
 set -euxo pipefail
 source "$(dirname "$0")/config.sh"

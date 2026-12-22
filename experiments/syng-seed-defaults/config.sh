@@ -9,7 +9,8 @@ SPECIES=$Y/ci-tmp/sub48/input/sub48.species.tsv
 BASE=$Y/impg-9d150ec/target/release/impg                      # impg main 9d150ec
 FIX=$Y/impg-syng-missing/target/release/impg                  # impg fix/syng-missing-pairs 3bb2a37: one walk seed per query syncmer
 NEW=$Y/impg-seed-defaults/target/release/impg                 # impg exp/syng-seed-defaults 3232a52: 3bb2a37 + scaffold flank de62091
-RATIO=$Y/impg-chain-ratio/target/release/impg                 # impg feat/syng-min-chain-ratio (3bb2a37 + --syng-min-chain-ratio)
+RATIO=$Y/impg-chain-ratio/target/release/impg                 # impg feat/syng-min-chain-ratio 5a666f2 (3bb2a37 + --syng-min-chain-ratio on the ratio alone)
+RULE=$Y/impg-chain-rule/target/release/impg                   # the same branch at 667353b: ratio, 5 kb and query cover
 CORES=64-127,192-255
 export TZ=Europe/Rome
 log() { echo "[$(date '+%F %T %Z')] $*" >&2; }

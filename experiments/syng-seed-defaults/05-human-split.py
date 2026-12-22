@@ -18,7 +18,8 @@ def read(p):
         if not c.startswith("grch38#1#"): d[(n, c)].append((int(a), int(b)))
     return {k: union(v) for k, v in d.items()}
 T = read(f"{CH}/runs/paf/q.bed")
-gr = lambda n: ("all", reg[n][4]) + ((n.split("_mc_")[1],) if "_mc_" in n else ())
+half = lambda n: "odd" if int(reg[n][1][3:]) % 2 else "even"   # filter rule chosen on odd chromosomes, even = holdout
+gr = lambda n: ("all", half(n), reg[n][4]) + ((n.split("_mc_")[1],) if "_mc_" in n else ())
 Pt = D(int)
 for (n, c), v in P.items():
     for g in gr(n): Pt[g] += sum(b - a for a, b in v)
@@ -38,7 +39,7 @@ with open(out, "w") as o:
                 x[k] = x.get(k, 0) + 1
             for g in gr(n):
                 for k, y in x.items(): A[g][k] += y
-        for g in ["all", "cmrg_nonsd", "cmrg_sd", "multicopy"] + [n.split("_mc_")[1] for n in reg if "_mc_" in n]:
+        for g in ["all", "odd", "even", "cmrg_nonsd", "cmrg_sd", "multicopy"] + [n.split("_mc_")[1] for n in reg if "_mc_" in n]:
             a = A[g]
             o.write(f"{s}\t{g}\t" + "\t".join(str(a[k]) for k in C) + f"\t{(a['paf_bp'] + a['paralog_bp']) / max(a['out_bp'], 1):.4f}\t{a['paralog_bp'] / max(Pt[g], 1):.4f}\n")
         log(f"{s} done")

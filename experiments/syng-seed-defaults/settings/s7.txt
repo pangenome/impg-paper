@@ -1,0 +1,10 @@
+yeast time2.main BASE 8
+yeast time2.ab FIX 8 --syng-seed-walk-anchors 3
+yeast time2.ab.rule10 RULE 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.1
+yeast time2.a.rule10 RULE 8 --syng-min-chain-ratio 0.1
+yeast time2.ab.flank2k NEW 8 --syng-seed-walk-anchors 3 --syng-min-scaffold-mass 2000
+human time2.main BASE 8
+human time2.ab FIX 8 --syng-seed-walk-anchors 3
+human time2.ab.rule10 RULE 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.1
+human time2.a.rule10 RULE 8 --syng-min-chain-ratio 0.1
+human time2.ab.flank2k NEW 8 --syng-seed-walk-anchors 3 --syng-min-scaffold-mass 2000

@@ -8,7 +8,7 @@ mkdir -p "$out/prof"
 p=$out/prof/$name
 echo -e "epoch\trss_kib\tpcpu\tthreads\tnprocs" > "$p.samples.tsv"
 echo "[$(date -Is)] start $name: $*" | tee "$p.log"
-/usr/bin/time -v -o "$p.time" "$@" >> "$p.log" 2>&1 &
+${GNU_TIME:-/usr/bin/time} -v -o "$p.time" "$@" >> "$p.log" 2>&1 &
 pid=$!
 set +x   # the sampler loop would flood the trace
 while kill -0 "$pid" 2>/dev/null; do

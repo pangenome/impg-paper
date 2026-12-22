@@ -1,11 +1,12 @@
 # Shared settings for every step. Edit only here.
 IMPG_REPO=https://github.com/pangenome/impg.git
-IMPG_COMMIT=d98a4307f6730d2f9150ef635d860661d67a2adf   # main, 2026-12-10 (#395 testbed fix, after WFA2-lib f2f535b #393 and allwave #394)
-ROOT=/mnt/nvme3n1/guarracino/impg-paper/yeast235       # work directory on lambda01
+IMPG_COMMIT=e6a5f906e6e63e97331781bb28303a117ea9ee66   # main, 2026-12-22 (#469)
+ROOT=${ROOT:-/mnt/nvme3n1/guarracino/impg-paper/yeast235}   # work directory (default: lambda01)
 THREADS=32   # FastGA GIXmake refuses more than 32 threads ("# of threads can be at most 32")
 SYNG_MAX_CHAIN_GAP=30000   # every impg query on a syng index passes --syng-max-chain-gap $SYNG_MAX_CHAIN_GAP (user 2026-12-09; experiments/syng-chain-gap, yeast11-cer sweep)
 IMPG_DIR=$ROOT/impg-${IMPG_COMMIT:0:7}   # one checkout per commit, so a rebuild never replaces a running binary
-IMPG=$IMPG_DIR/target/release/impg
+IMPG=${IMPG:-$IMPG_DIR/target/release/impg}
+export GNU_TIME=${GNU_TIME:-/usr/bin/time}
 export TZ=America/Phoenix   # every log timestamp in MST
 log() { echo "[$(date -Is)] $*" >&2; }
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -36,7 +37,7 @@ timed() {
   local tab=$1 name=$2 rc=0 tf; shift 2
   tf=$(mktemp)
   log "start $name: $*" 2>&3
-  /usr/bin/time -f '%e\t%U\t%S\t%M' -o "$tf" "$@" || rc=$?
+  $GNU_TIME -f '%e\t%U\t%S\t%M' -o "$tf" "$@" || rc=$?
   printf '%s\t%s\t%s\t%s\n' "$name" "$rc" "$(tail -1 "$tf")" "$(date -Is)" >> "$tab"
   log "end $name: exit $rc, wall_s user_s sys_s maxrss_kib $(tail -1 "$tf" | tr '\t' ' ')" 2>&3
   rm -f "$tf"

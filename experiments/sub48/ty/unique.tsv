@@ -1,0 +1,13 @@
+copies	method	chromosome	intervals	total_bp	reached_bp	fraction
+Ty_LTR	fastga	same	14007	10622676	3007881	0.2832
+Ty_LTR	fastga	other	14007	10622676	100841	0.0095
+Ty_LTR	wfmash	same	14007	10622676	9042472	0.8512
+Ty_LTR	wfmash	other	14007	10622676	371437	0.0350
+Ty_LTR	syng	same	14007	10622676	9455350	0.8901
+Ty_LTR	syng	other	14007	10622676	7246929	0.6822
+copies_5kb	fastga	same	1051	6575079	756615	0.1151
+copies_5kb	fastga	other	1051	6575079	14480	0.0022
+copies_5kb	wfmash	same	1051	6575079	5551384	0.8443
+copies_5kb	wfmash	other	1051	6575079	158255	0.0241
+copies_5kb	syng	same	1051	6575079	6047160	0.9197
+copies_5kb	syng	other	1051	6575079	6497707	0.9882

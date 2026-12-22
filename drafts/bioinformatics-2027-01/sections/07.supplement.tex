@@ -16,9 +16,8 @@ Each impg call records its wall time, CPU time and peak memory (Supplementary Ta
 
 \subsection*{Supplementary Note S2: alignment}
 We aligned all pairs with FastGA, and all pairs, ``sparse, 2 nearest'' (\texttt{giant:0.99}) and ``sparse, 5 nearest'' (\texttt{tree:5:2:0.05}, the 5 nearest and 2 farthest haplotypes of each haplotype plus 5\% random pairs) with wfmash, in \pending{Y2}{wall time, peak memory and bytes per aligner, strategy and format}~\citep{Myers2025fastga,Guarracino2024wfmash}.
-\proposal{Neither aligner reports most copies of the Ty retrotransposons between chromosomes: FastGA skips k-mers more frequent than its cutoff, and the sweepga scaffold filter (\texttt{-{}-scaffold-mass 10000}) keeps 6\% of the Ty bp that FastGA aligns between chromosomes, whereas SYNG reports them, with 35.95 Mb of rows on other chromosomes for 129 S288C tiles of 100 kb, against 2.12 Mb for FastGA and 1.01 Mb for wfmash.}
-\authornote{Open: measured on 11 yeast haplotypes with impg 2c123bf and the old FastGA seeds (\texttt{-f 11}), before the \texttt{-H -f2} default. Rerun on the paper data before the text is final.}
-% src: experiments/sweepga-filter (2026-12-08), notes: other-chr bp syng 35.95 Mb, FastGA 2.12, wfmash 1.01; scaffold-mass 10k keeps 6% of FastGA Ty bp between chromosomes.
+\proposal{The default filter of sweepga removes most alignments between copies of the Ty retrotransposons on different chromosomes. We projected the 100\,kb tiles of S288C to the other sequences of 48 yeast haplotypes and counted how much of their 10.62\,Mb of Ty and LTR sequence we reach from another chromosome. With the unfiltered FastGA alignments we reach 54.9\%, with only the 1:1 filter 17.8\%, with only the scaffold filter (\texttt{-{}-scaffold-mass 10000}) 8.5\%, and with both, which is the default, 0.95\%. With wfmash we reach 3.5\% and with SYNG 68.2\%. Users who study repeats between chromosomes can query the SYNG index or align with \texttt{-{}-no-filter}.}
+% src: experiments/sub48/ty/unique.tsv (Ty_LTR, chromosome = other), 01-run.sh, 05-stages.sh, impg 9d150ec and e6a5f90, 2026-12-22.
 
 \subsection*{Supplementary Note S3: fixes made while building the pipeline}
 While building the pipeline, we fixed a read past the end of a sequence in FastGA that made ALNtoPAF crash in 18 of 20 runs on nine yeast haplotypes, and 0 of 20 after the fix.

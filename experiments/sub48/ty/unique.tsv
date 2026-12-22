@@ -11,3 +11,15 @@ copies_5kb	wfmash	same	1051	6575079	5551384	0.8443
 copies_5kb	wfmash	other	1051	6575079	158255	0.0241
 copies_5kb	syng	same	1051	6575079	6047160	0.9197
 copies_5kb	syng	other	1051	6575079	6497707	0.9882
+Ty_LTR	fastga.unfiltered	same	14007	10622676	3848657	0.3623
+Ty_LTR	fastga.unfiltered	other	14007	10622676	5828513	0.5487
+Ty_LTR	fastga.only1to1	same	14007	10622676	3041569	0.2863
+Ty_LTR	fastga.only1to1	other	14007	10622676	1892159	0.1781
+Ty_LTR	fastga.onlyscaffold	same	14007	10622676	3184540	0.2998
+Ty_LTR	fastga.onlyscaffold	other	14007	10622676	905416	0.0852
+copies_5kb	fastga.unfiltered	same	1051	6575079	1510381	0.2297
+copies_5kb	fastga.unfiltered	other	1051	6575079	4969262	0.7558
+copies_5kb	fastga.only1to1	same	1051	6575079	779314	0.1185
+copies_5kb	fastga.only1to1	other	1051	6575079	1628196	0.2476
+copies_5kb	fastga.onlyscaffold	same	1051	6575079	899085	0.1367
+copies_5kb	fastga.onlyscaffold	other	1051	6575079	758901	0.1154

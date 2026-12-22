@@ -1,0 +1,2 @@
+yeast pr.oldopt SECOND 24 --syng-seed-walk-anchors 5 --syng-seed-rescue-anchors 0 --syng-min-chain-ratio 0
+human pr.oldopt SECOND 24 --syng-seed-walk-anchors 5 --syng-seed-rescue-anchors 0 --syng-min-chain-ratio 0

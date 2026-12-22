@@ -99,7 +99,7 @@ CPU: query plus refine on tux07 (25-timing-tux.sh, 27-timing-round3.sh, tables/t
 | 4 then 2 | 1,317 | 2,178 |
 | 4 then 3 then 2 | 1,283 | 2,710 |
 
-4 then 2 finds more than 4 then 3 then 2 (yeast holdout 0.9566 against 0.9554) for less CPU, because a haplotype that 3 finds in part is not searched with 2. In human the second search changes no spanning recall (0.9825 with 4 alone and with every second search). "4 then 3, no spanning homolog" searches again every haplotype without a homolog that spans the region: 7,141 of 7,191 yeast regions and 333 of 333 human regions gain a pair from the second search, so it costs a search with 3 almost everywhere.
+4 then 2 finds more than 4 then 3 then 2 (yeast holdout 0.9566 against 0.9554) for less CPU, because a haplotype that 3 finds in part is not searched with 2. Over all yeast regions 4 then 2 finds 455 region and haplotype pairs whole that 4 then 3 then 2 does not, and misses 6 that it does. In all 455 the search with 4 finds nothing and the search with 3 finds a part: YBL101C (3,630 bp) in XXYS14 gives 2,069 bp with 3 and 3,629 bp with 2. In human the second search changes no spanning recall (0.9825 with 4 alone and with every second search). "4 then 3, no spanning homolog" searches again every haplotype without a homolog that spans the region: 7,141 of 7,191 yeast regions and 333 of 333 human regions gain a pair from the second search, so it costs a search with 3 almost everywhere.
 
 ## Graphs and the minimum shared run
 

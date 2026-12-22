@@ -101,7 +101,7 @@ CPU: query plus refine on tux07 (25-timing-tux.sh, 27-timing-round3.sh, tables/t
 
 4 then 2 finds more than 4 then 3 then 2 (yeast holdout 0.9566 against 0.9554) for less CPU, because a haplotype that 3 finds in part is not searched with 2. Over all yeast regions 4 then 2 finds 455 region and haplotype pairs whole that 4 then 3 then 2 does not, and misses 6 that it does. In all 455 the search with 4 finds nothing and the search with 3 finds a part: YBL101C (3,630 bp) in XXYS14 gives 2,069 bp with 3 and 3,629 bp with 2. In human the second search changes no spanning recall (0.9825 with 4 alone and with every second search). "4 then 3, no spanning homolog" searches again every haplotype without a homolog that spans the region: 7,141 of 7,191 yeast regions and 333 of 333 human regions gain a pair from the second search, so it costs a search with 3 almost everywhere.
 
-Decision (user, 2026-12-22): 4 then 3 then 2 with the filter is the new default, pangenome/impg#470 (7c5922d). The PR build gives the same rows as the measured run (461,752 yeast, 35,389 human), and with `--syng-seed-walk-anchors 5 --syng-seed-rescue-anchors 0 --syng-min-chain-ratio 0` the same rows as the old default (444,352 and 52,191).
+Decision (user, 2026-12-22): 4 then 3 then 2 with the filter is the new default, pangenome/impg#470 (7c5922d), merged as 46ffa18. The PR build gives the same rows as the measured run (461,752 yeast, 35,389 human), and with `--syng-seed-walk-anchors 5 --syng-seed-rescue-anchors 0 --syng-min-chain-ratio 0` the same rows as the old default (444,352 and 52,191).
 
 Transitive queries (30-transitive.sh, `-x -m 2`, 400 random yeast regions, 16 threads, one run each at the same time except 4 alone): every hop repeats the searches with 3 and 2, also for haplotypes that an earlier hop found. Off-chromosome output includes real copies of transposons, because the Ty tiles give most rows.
 
@@ -112,7 +112,7 @@ Transitive queries (30-transitive.sh, `-x -m 2`, 400 random yeast regions, 16 th
 | 4 then 3 then 2 in every hop (the PR) | 498 | 17,167 | 354.6 | 297.3 |
 | 4 then 3 then 2, 3 and 2 only in the first hop (branch exp/syng-first-hop) | 248 | 17,066 | 288.9 | 236.8 |
 
-Against the minimap2 truth (31-transitive-truth.py, 17,973 pairs with sequence), pairs with at least half of the true sequence, in the order of the table: 15,464 (86.0%), 15,885 (88.4%), 16,461 (91.6%), 16,370 (91.1%). True bp recovered: 0.8831, 0.9052, 0.9227, 0.9165. Of the 101 pairs that only the search in every hop finds, 51 overlap the true sequence. Human transitive queries are not measured.
+Against the minimap2 truth (31-transitive-truth.py, 17,973 pairs with sequence), pairs with at least half of the true sequence, in the order of the table: 15,464 (86.0%), 15,885 (88.4%), 16,461 (91.6%), 16,370 (91.1%). True bp recovered: 0.8831, 0.9052, 0.9227, 0.9165. Of the 101 pairs that only the search in every hop finds, 51 overlap the true sequence. Human transitive queries are not measured. Decision (user, 2026-12-22): the searches with 3 and 2 stay in every hop.
 
 ## Graphs and the minimum shared run
 

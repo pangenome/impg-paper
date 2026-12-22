@@ -49,7 +49,7 @@ for v in impg pggb pggb.lv0; do
   ls=(split trim)
   if [ $v != pggb ]; then
     in=$v.raw.vcf; [ $v = impg ] && in=$IMPG_STRICT_IN
-    "$VCFWAVE" -t $T --quiet $VCFWAVE_OPTS $in > $v.wave.vcf 2> $v.wave.log
+    MALLOC_ARENA_MAX=1 "$VCFWAVE" -t $T --quiet $VCFWAVE_OPTS $in > $v.wave.vcf 2> $v.wave.log
     bcftools norm -c w -f ref.fa -m -any $v.wave.vcf -Ou 2> $v.strict.log | bcftools sort -Ov -o $v.strict.vcf
     ls+=(strict)
   fi

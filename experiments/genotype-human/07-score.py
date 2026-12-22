@@ -52,7 +52,7 @@ regions = [l.split('\t')[:4] for l in open(os.environ.get('SCORE_BED', f'{RES}/c
 regions = [(c, int(s), int(e), g.strip()) for c, s, e, g in regions]
 if labels: regions = [x for x in regions if f'{x[0]}_{x[1]}_{x[2]}' in labels]
 pub = {}   # (sample name as in SAMPLES, region) -> published row of the sample's depth
-for d in sorted({depth_of(s) for s in SAMPLES if not s.endswith('whole')}):
+for d in sorted({depth_of(s) for s in SAMPLES if not s.endswith('whole')}) if os.environ.get('SCORE_PUB') != '' else ():   # SCORE_PUB='': no published calls (crossed tests)
     with gzip.open(os.environ.get('SCORE_PUB', f'{RES}/cosigt_locityper_cmrgs_hprcy1_{d}.tsv.gz'), 'rt') as f:
         h = f.readline().rstrip('\n').split('\t')
         for l in f:

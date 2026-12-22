@@ -11,8 +11,8 @@
 # Steps: index (bwa index of REF, once), SAMPLE (subset, FASTQ, bwa mem 0.7.18, sorted BAM + index).
 # Usage: 03-reads.sh index | 03-reads.sh SAMPLE THREADS
 set -euxo pipefail
-source "$(dirname "$0")/config.sh"
-BWA="apptainer exec -B $W $W/containers/2f5380967440a83c1bd58df97f9c8625.simg bwa"   # docker://davidebolo1993/bwa:0.7.18 (COSIGT 4b345e6 bwa container)
+source "${CONF:-$(dirname "$0")/config.sh}"   # CONF: settings of a tux node (98-cross.sh)
+BWA=${BWA:-apptainer exec -B $W $W/containers/2f5380967440a83c1bd58df97f9c8625.simg bwa}   # docker://davidebolo1993/bwa:0.7.18 (COSIGT 4b345e6 bwa container)
 MARGIN=20000
 O=${READS_OUT:-$READS}; mkdir -p "$O"   # READS_OUT, READS_CRAM, READS_BED: the SV benchmark (94-sv-reads.sh)
 if [ "$1" = index ]; then

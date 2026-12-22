@@ -7,15 +7,16 @@
 # into bwa mem -p (pairs by name), and realign every read (the paper's whole-file realignment, not the subset of 03-reads.sh).
 # Usage: 94-sv-reads.sh SAMPLE THREADS CPUS
 set -euxo pipefail
-S0=$(cd "$(dirname "$0")" && pwd); source "$S0/config.sh"
-s=$1; T=$2; CPUS=$3; SV=/moosefs/guarracino/impg-paper/genotype-human-sv; RS=$S0/resources/svs; R=$SV/cosigt-run/results
+S0=$(cd "$(dirname "$0")" && pwd); source "$S0/config.sh"; source "$S0/tests.sh"
+s=$1; T=$2; CPUS=$3; R=$SV/cosigt-run/results
 H=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/genotype-human/holdout; B=$H/impg-target/release/impg; A=https://1000genomes.s3.amazonaws.com
-export READS_OUT=$SV/reads READS_CRAM=$SV/cram READS_BED=$RS/svs_refined.hgsvcv3.bed
+export READS_OUT=$SV/reads READS_CRAM=$SV/cram READS_BED=$BED
 mkdir -p "$READS_CRAM" "$READS_OUT" "$SV/recruit"; cd "$READS_CRAM"
 log "start SV reads $s: $T threads, cores $CPUS"
-u=$(grep "/$s.final.cram$\|_${s}_" "$RS/1000G.hgsvcv3.txt"); [ "$(echo "$u" | grep -c .)" -eq 1 ] || { log "$s: expected one URL, got '$u'"; exit 1; }
+u=$(grep "/$s.final.cram$\|_${s}_" "$LIST"); [ "$(echo "$u" | grep -c .)" -eq 1 ] || { log "$s: expected one URL, got '$u'"; exit 1; }
 [ -s "$READS/bwa_index.done" ]   # the bwa index of REF is the CMRG one (03-reads.sh index wrote it next to REF)
-if [[ $u == *.final.cram ]]; then
+if [ "$TEST" != sv-hgsvc ]; then [ -s "$READS_OUT/$s/realigned.bam.bai" ]   # crossed test: reads from 98-cross.sh
+elif [[ $u == *.final.cram ]]; then
   if [ ! -s "$s.final.cram.ok" ]; then
     k=$(echo "$u" | grep -o "ERR[0-9]*/$s.final.cram"); key=""
     for p in 1000G_2504_high_coverage/data 1000G_2504_high_coverage/additional_698_related/data; do curl -sfI "$A/$p/$k" > /dev/null && { key=$p/$k; break; }; done
@@ -57,13 +58,13 @@ fi
 [ -s "$SV/cosigt-run/done.graph" ] || { log "$s: reads done, recruit waits for COSIGT's SV graph phase"; exit 0; }
 [ "$(cat "$SV/cosigt-run/done.graph")" = 0 ]
 if [ ! -s "$SV/recruit.bed" ]; then
-  while read -r c st en g; do r=${c}_${st}_${en}; zcat "$R/bedtools/alignment_bed/$c/$r/$r.bed.gz" | awk -v r="$r" -v OFS='\t' '{print $1, $2, $3, r}'; done < "$RS/svs_refined.hgsvcv3.bed" > "$SV/recruit.bed.$s"
-  while read -r c st en g; do r=${c}_${st}_${en}; printf '%s\t%s\n' "$r" "$R/bedtools/getfasta/$c/$r/$r.fasta.gz"; done < "$RS/svs_refined.hgsvcv3.bed" > "$SV/recruit.seqs.tsv.$s"
+  while read -r c st en g; do r=${c}_${st}_${en}; zcat "$R/bedtools/alignment_bed/$c/$r/$r.bed.gz" | awk -v r="$r" -v OFS='\t' '{print $1, $2, $3, r}'; done < "$BED" > "$SV/recruit.bed.$s"
+  while read -r c st en g; do r=${c}_${st}_${en}; printf '%s\t%s\n' "$r" "$R/bedtools/getfasta/$c/$r/$r.fasta.gz"; done < "$BED" > "$SV/recruit.seqs.tsv.$s"
   mv "$SV/recruit.seqs.tsv.$s" "$SV/recruit.seqs.tsv"; mv "$SV/recruit.bed.$s" "$SV/recruit.bed"
   log "recruit BED: $(wc -l < "$SV/recruit.bed") rows for $(cut -f4 "$SV/recruit.bed" | sort -u | wc -l) regions"
 fi
 D=$SV/recruit/$s; mkdir -p "$D"
 taskset -c "$CPUS" /usr/bin/time -f '%e\t%U\t%S\t%M' -o "$D.time" "$B" recruit -a "$READS_OUT/$s/realigned.bam" -r "$REF" -b "$SV/recruit.bed" -s "$SV/recruit.seqs.tsv" -O "$D" -t "$T" -v 1 > "$D.log" 2>&1
 log "$s: impg recruit wall/user/sys/RSS $(tr '\t' ' ' < "$D.time"), $(ls "$D"/*.mapped.fa.gz | wc -l) mapped and $(ls "$D"/*.unmapped.fa.gz | wc -l) unmapped files"
-[ "$(ls "$D"/*.mapped.fa.gz | wc -l)" -eq 265 ] && [ "$(ls "$D"/*.unmapped.fa.gz | wc -l)" -eq 265 ]
+[ "$(ls "$D"/*.mapped.fa.gz | wc -l)" -eq "$NR" ] && [ "$(ls "$D"/*.unmapped.fa.gz | wc -l)" -eq "$NR" ]
 echo 0 > "$D.done"; log "end SV reads $s"

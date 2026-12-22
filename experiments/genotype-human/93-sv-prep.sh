@@ -8,8 +8,8 @@
 #   cosigt CPUS     COSIGT 4b345e6 shared steps as 04-cosigt-inputs.sh graph phase (minimap2 asm20, impg 0.3.3 projection, flagger, merge,
 #                   getfasta) plus make_alignment_bed, config.yaml.example settings with the SV regions and flagger.exclude.hgsvcv3.bed
 set -euxo pipefail
-S0=$(cd "$(dirname "$0")" && pwd); source "$S0/config.sh"
-SV=/moosefs/guarracino/impg-paper/genotype-human-sv; RS=$S0/resources/svs; EBI=https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC3/working
+S0=$(cd "$(dirname "$0")" && pwd); source "$S0/config.sh"; source "$S0/tests.sh"   # TEST: cosigt and recruit also serve the crossed tests
+RS=$S0/resources/svs; EBI=https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC3/working
 SA=$SV/asm; SP=$SV/partitions; mkdir -p "$SV/logs"
 hap_of() { case $1 in *asm-hap1*) echo 1;; *asm-hap2*) echo 2;; *asm-unassigned*) echo U;; *) log "no haplotype in $1"; return 1;; esac; }
 case $1 in
@@ -70,25 +70,37 @@ partition)
   rm -rf tmp; log "end partition: $(wc -l < assemblies.tsv) lines in assemblies.tsv";;
 cosigt)
   CPUS=$2; N=$(taskset -c "$CPUS" nproc); C=$SV/cosigt; R=$SV/cosigt-run
-  mkdir -p "$SV/bin" "$R/tmp"; ln -sfn /usr/bin/apptainer "$SV/bin/singularity"; export PATH=$SV/bin:$PATH
+  if [ "$TEST" != sv-hgsvc ]; then   # crossed test: the cohort's alignments to GRCh38 exist, only the regions change
+    case $TEST in *-hprc) SP=$PART; P=$W/cosigt-run;; *) SP=$SVH/partitions; P=$SVH/cosigt-run; [ "$(cat "$P/done.graph")" = 0 ];; esac
+    mkdir -p "$R/results"; rsync -a "$P/results/minimap2" "$R/results/"; fi
+  mkdir -p "$SV/bin" "$SV/logs" "$R/tmp"; ln -sfn /usr/bin/apptainer "$SV/bin/singularity"; export PATH=$SV/bin:$PATH
   if [ ! -d "$C" ]; then git clone -q https://github.com/davidebolo1993/cosigt "$C"; git -C "$C" checkout -q --detach 4b345e6
     mkdir -p "$C/cosigt_smk/.snakemake"; cp -a "$CS" "$C/cosigt_smk/.snakemake/singularity"; fi
   [ "$(git -C "$C" rev-parse --short HEAD)" = 4b345e6 ] && [ -z "$(git -C "$C" status --porcelain --untracked-files=no)" ] || { log "COSIGT clone not at a clean 4b345e6"; exit 1; }
   cd "$C"; [ -f .cosigt.mk ] || make init SNAKEMAKE="$SMK" PYTHON="$PY" PROFILE=local SOFTWARE=apptainer CORES="$N" > "$R/init.log" 2>&1
-  cp "$SP/assemblies.tsv" cosigt_smk/config/assemblies.tsv; cp "$RS/svs_refined.hgsvcv3.bed" cosigt_smk/config/regions.bed
+  cp "$SP/assemblies.tsv" cosigt_smk/config/assemblies.tsv; cp "$BED" cosigt_smk/config/regions.bed
   printf 'sample\talignment\n' > cosigt_smk/config/samples.tsv   # graph phase: no reads (recruitment by impg recruit, as the CMRG holdout)
   sed -e "s|^output: .*|output: $R/results|" -e "s|^reference: .*|reference: $REF|" -e "s|^tmpdir: .*|tmpdir: $R/tmp|" -e "s|^  tmpdir: /tmp|  tmpdir: $R/tmp|" \
-      -e "s|^flagger_blacklist:.*|flagger_blacklist: $RS/flagger.exclude.hgsvcv3.bed|" -e "s|^odgi_viz: .*|odgi_viz: false|" -e "s|^pangene_viz: .*|pangene_viz: false|" \
+      -e "s|^flagger_blacklist:.*|flagger_blacklist: $FLAG|" -e "s|^odgi_viz: .*|odgi_viz: false|" -e "s|^pangene_viz: .*|pangene_viz: false|" \
       -e "/^  avo:/,/^  reads:/ s|^    threads: 6|    threads: 3|" -e "/^kfilt:/,/^  runtime/ s|^  threads: 8|  threads: 2|" \
       cosigt_smk/config/config.yaml.example > cosigt_smk/config/config.yaml
   rc=0; diff cosigt_smk/config/config.yaml.example cosigt_smk/config/config.yaml >&2 || rc=$?; [ "$rc" -eq 1 ] || { log "diff of config.yaml exited $rc"; exit 1; }
-  log "start COSIGT SV graph phase: $(wc -l < cosigt_smk/config/regions.bed) regions, cores $CPUS ($N), cosigt $(git rev-parse --short HEAD)"
+  log "start COSIGT graph phase of $TEST: $(wc -l < cosigt_smk/config/regions.bed) regions, cores $CPUS ($N), cosigt $(git rev-parse --short HEAD)"
   make check SNAKEMAKE="$SMK" PYTHON="$PY" PROFILE=local SOFTWARE=apptainer CORES="$N" TARGET=graph > "$R/check.log" 2>&1
   A=1; while [ -f "$R/time.graph.$A.txt" ]; do A=$((A + 1)); done
   rc=0; /usr/bin/time -v -o "$R/time.graph.$A.txt" taskset -c "$CPUS" make run SNAKEMAKE="$SMK" PYTHON="$PY" PROFILE=local SOFTWARE=apptainer CORES="$N" TARGET=graph \
     SMK_ARGS="--keep-going --notemp --until bedtools_getfasta make_alignment_bed" > "$R/run.graph.$A.log" 2>&1 || rc=$?
-  log "COSIGT SV graph attempt $A: exit $rc, failed jobs $(grep -c 'Error in rule' "$R/run.graph.$A.log" || [ $? = 1 ]), $(ls "$R"/results/bedtools/getfasta/*/*/*.fasta.gz 2>/dev/null | wc -l) region FASTAs"
+  log "COSIGT $TEST graph attempt $A: exit $rc, failed jobs $(grep -c 'Error in rule' "$R/run.graph.$A.log" || [ $? = 1 ]), $(ls "$R"/results/bedtools/getfasta/*/*/*.fasta.gz 2>/dev/null | wc -l) region FASTAs"
+  [ "$rc" -ne 0 ] || bash "$0" albed "$R/results/bedtools" "$R/results/bedtools" "$R/results/metadata/regions"
   echo "$rc" > "$R/done.graph"; [ "$rc" -eq 0 ];;
+albed)
+  # albed IN OUT REGIONS: rule make_alignment_bed of COSIGT 4b345e6 (the regions of impg recruit), same commands and container, because the graph
+  # target of COSIGT leaves it out. IN/reference_bed -> OUT/alignment_bed
+  apptainer exec -B /moosefs,"$ROOT" "$CS/8613091c5a56028d920661e4cca4248b.simg" bash -c 'set -euo pipefail
+    for f in "$0"/reference_bed/*/*/*.bed.gz; do r=$(basename "$f" .bed.gz); c=${r%%_*}; o=$1/alignment_bed/$c/$r/$r.bed.gz; q=$2/$c/$r.bed; mkdir -p "${o%/*}"
+      bedtools intersect -a "$f" -b <(bedtools sort -i "$q") -nonamecheck -u | gzip > "$o.part"
+      bedtools intersect -a <(bedtools sort -i "$q") -b "$f" -nonamecheck -v | gzip >> "$o.part"; mv "$o.part" "$o"; done' "$2" "$3" "$4"
+  n=$(ls "$3"/alignment_bed/*/*/*.bed.gz | wc -l); log "albed: $n regions"; [ "$n" -eq "$(ls "$2"/reference_bed/*/*/*.bed.gz | wc -l)" ];;
 reads)
   # 94-sv-reads.sh for the 64 samples (NA24385 first, its whole realignment is the longest), 6 at a time, 16 threads, cores 64-127,192-255,
   # after the CMRG reads of 91-full38.sh (34 recruit outputs in the holdout directory) so that the two do not share cores
@@ -101,9 +113,9 @@ reads)
 recruit)
   # 94-sv-reads.sh again for the 64 samples once COSIGT's SV graph phase is done: reads are already there, so it runs only impg recruit
   # and once no 94-sv-reads.sh runs (the reads mode and the NA24385 run), so that no sample runs twice at once
-  while [ ! -s "$SV/cosigt-run/done.graph" ] || pgrep -u "$USER" -f '[9]4-sv-reads.sh' > /dev/null; do sleep 300; done
-  [ "$(cat "$SV/cosigt-run/done.graph")" = 0 ]; : > "$SV/logs/recruit.failed"; log "recruit: start, $(wc -l < "$SV/samples64.order") samples"
-  xargs -P 6 -I{} bash -c "bash '$S0/94-sv-reads.sh' {} 16 64-127,192-255 > '$SV/logs/recruit.{}.log' 2>&1 || echo {} >> '$SV/logs/recruit.failed'" < "$SV/samples64.order"
+  while [ ! -s "$SV/cosigt-run/done.graph" ] || [ "$(ls "$SV"/reads/*/realigned.bam.bai | wc -l)" -lt "$NS" ] || pgrep -u "$USER" -f '[9]4-sv-reads.sh' > /dev/null; do sleep 300; done
+  [ "$(cat "$SV/cosigt-run/done.graph")" = 0 ]; : > "$SV/logs/recruit.failed"; log "recruit $TEST: start, $NS samples"
+  xargs -P 6 -I{} bash -c "bash '$S0/94-sv-reads.sh' {} 16 64-127,192-255 > '$SV/logs/recruit.{}.log' 2>&1 || echo {} >> '$SV/logs/recruit.failed'" <<< "$SAMPLES"
   n=$(wc -l < "$SV/logs/recruit.failed"); log "recruit: $n failed samples"; [ "$n" -eq 0 ]; echo done > "$SV/logs/recruit.all.done";;
 *) log "unknown mode $1"; exit 1;;
 esac

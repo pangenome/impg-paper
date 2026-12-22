@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One setting on the 333 human regions, chromosome by chromosome (copy of syng-cap-human/02-run.sh): impg query -o bed and
 # impg refine --max-extension 0 --support-output, -d 10k, --syng-max-chain-gap 30000.
-# Usage: 01-human-run.sh LABEL BASE|FIX|NEW|RATIO|RULE|TILED THREADS [impg options...]   (writes $W/human/runs/LABEL/{q.bed,r0.sup,time.tsv} and LABEL.done)
+# Usage: 01-human-run.sh LABEL BASE|FIX|NEW|RATIO|RULE|TILED|ADAPT|SECOND|DOWN THREADS [impg options...]   (writes $W/human/runs/LABEL/{q.bed,r0.sup,time.tsv} and LABEL.done)
 set -euxo pipefail
 source "$(dirname "$0")/config.sh"
 lab=$1; bin=${!2}; t=$3; shift 3

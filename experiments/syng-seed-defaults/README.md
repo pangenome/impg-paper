@@ -71,20 +71,35 @@ By region length (21-by-length.py, tables/yeast.length.tsv, both halves): 6,509 
 
 ## A second search only for haplotypes without a result (user idea, 2026-12-22)
 
-The first search uses seeds of N syncmers. A second search with shorter seeds runs only for the haplotypes that have no output in the region after the filter. "5 then 3" means N = 5, then 3. A haplotype with an incomplete result is not searched again. Prototype: impg branch exp/syng-adaptive 9042ca6, `--syng-seed-rescue-anchors` (local, no PR). We built its output first from two finished runs (22-adaptive.py): 4 then 3 is equal to the prototype in all 452,449 yeast and 35,283 human rows. Every setting below except main uses the filter.
+The first search uses seeds of N syncmers. A second search with shorter seeds runs only for the haplotypes that have no output in the region after the filter. "5 then 3" means N = 5, then 3. A haplotype with an incomplete result is not searched again. Prototype: impg branch exp/syng-adaptive 9042ca6, `--syng-seed-rescue-anchors` (local, no PR). We build its output from two finished runs (22-adaptive.py). Check on 4 then 3 against the direct run: all 452,449 yeast and 35,283 human query rows are equal, and all region and haplotype pairs with a spanning homolog in refine. Correction (2026-12-22): until 27ac8a8 the script decided separately for the refine file, so the spanning recall of every two-step row was too high (4 then 3: human 0.9852 instead of 0.9825, yeast holdout 0.9673 instead of 0.9431). 29-rebuild.sh rebuilt all rows. Every setting below except main uses the filter.
 
 | setting | human recall, all / even chromosomes | human unsupported Mb | human paralog recall | yeast recall, tuning / holdout | yeast copy recall, holdout | yeast off-chromosome Mb, holdout | user CPU s, human / yeast |
 |---|---|---|---|---|---|---|---|
 | main (5, no filter) | 0.9781 / 0.9634 | 147.2 | 0.8543 | 0.8573 / 0.8695 | 0.6216 | 376.7 | 603 / 560 |
 | 5 | 0.9778 / 0.9634 | 88.8 | 0.8372 | 0.8573 / 0.8695 | 0.6177 | 310.2 | 523 / 462 |
-| 5 then 4 | 0.9843 / 0.9751 | 88.8 | 0.8372 | 0.9185 / 0.9310 | 0.6370 | 312.0 | 527 / 682 |
-| 5 then 3 | 0.9855 / 0.9778 | 88.8 | 0.8373 | 0.9575 / 0.9660 | 0.6630 | 314.8 | 532 / 796 |
-| 5 then 4 then 3 | 0.9856 / 0.9780 | 88.8 | 0.8373 | 0.9588 / 0.9676 | 0.6542 | 313.4 | not measured |
+| 5 then 4 | 0.9778 / 0.9634 | 88.8 | 0.8372 | 0.8838 / 0.8955 | 0.6370 | 312.0 | 527 / 682 |
+| 5 then 3 | 0.9778 / 0.9634 | 88.8 | 0.8373 | 0.9057 / 0.9143 | 0.6630 | 314.8 | 532 / 796 |
+| 5 then 4 then 3 | 0.9778 / 0.9634 | 88.8 | 0.8373 | 0.9030 / 0.9122 | 0.6542 | 313.4 | not measured |
 | 4 | 0.9825 / 0.9721 | 103.0 | 0.8645 | 0.9116 / 0.9240 | 0.7038 | 360.7 | 671 / 594 |
-| 4 then 3 | 0.9852 / 0.9780 | 103.0 | 0.8646 | 0.9584 / 0.9673 | 0.7219 | 362.3 | 713 / 938 |
+| 4 then 3 | 0.9825 / 0.9721 | 103.0 | 0.8646 | 0.9338 / 0.9431 | 0.7219 | 362.3 | 713 / 938 |
+| 4 then 3 then 2 | 0.9825 / 0.9721 | 103.6 | 0.8647 | 0.9473 / 0.9554 | 0.7369 | 363.7 | table below |
+| 4 then 2 | 0.9825 / 0.9721 | 103.9 | 0.8653 | 0.9487 / 0.9566 | 0.7486 | 365.4 | table below |
+| 4 then 3, no spanning homolog | 0.9852 / 0.9780 | 103.0 | 0.8650 | 0.9584 / 0.9673 | 0.7288 | 385.7 | not measured |
 | 3 | 0.9849 / 0.9777 | 132.8 | 0.8920 | 0.9570 / 0.9655 | 0.7878 | 413.5 | 941 / 788 |
+| 2 | 0.9868 / 0.9790 | 221.1 | 0.9848 | 0.9824 / 0.9885 | 0.8638 | 498.2 | not measured on tux07 |
 
-CPU: query plus refine on tux07 (25-timing-tux.sh, 27-timing-round3.sh, tables/time.tux07.tsv), 8 threads on 8 physical cores, the lowest of 2 rounds (4, 4 then 3, 3) or 3 rounds (the others). We take the lowest round because Slurm jobs of other projects shared the node: human 5 then 4 took 527, 742 and 587 s, yeast 5 took 465, 673 and 462 s, with identical output. The s10 timings of lambda01 ran beside COSIGT alignments and are not used. 5 then 4 then 3 (user question) comes from 22-adaptive.py on 5 then 4 and 3, because the prototype has one second search. Its CPU lies between 5 then 4 and that plus the extra CPU of 5 then 3 over 5: 527 to 536 s in human and 682 to 1,016 s in yeast. It finds fewer yeast copies than 5 then 3, because a haplotype that 4 syncmers find in part is not searched with 3. The second search finds homologs that the first one misses, but it does not add copies for a haplotype that already has one. The copies of AMY1A (294 of 394), SMN1, RHD, CYP2D6 and LPA KIV-2 are the same in every row.
+CPU: query plus refine on tux07 (25-timing-tux.sh, 27-timing-round3.sh, tables/time.tux07.tsv), 8 threads on 8 physical cores, the lowest of 2 rounds (4, 4 then 3, 3) or 3 rounds (the others). We take the lowest round because Slurm jobs of other projects shared the node: human 5 then 4 took 527, 742 and 587 s, yeast 5 took 465, 673 and 462 s, with identical output. The s10 timings of lambda01 ran beside COSIGT alignments and are not used. 5 then 4 then 3 (user question) comes from 22-adaptive.py on 5 then 4 and 3, because the prototype has one second search. Its CPU lies between 5 then 4 and that plus the extra CPU of 5 then 3 over 5: 527 to 536 s in human and 682 to 1,016 s in yeast. It finds fewer yeast copies than 5 then 3, because a haplotype that 4 syncmers find in part is not searched with 3. The second search finds homologs that the first one misses, but it does not add copies for a haplotype that already has one. The copies of AMY1A (294 of 394), SMN1, RHD, CYP2D6 and LPA KIV-2 are the same in every row except 2, which finds all 394 copies of AMY1A.
+
+4 then 3 then 2 (user question 2026-12-22, 28-from4to2.sh) and 4 then 2: direct runs on lambda01 at the same time, 8 threads each (settings s14 and s15, impg branch exp/syng-search-down for the three searches, feat/syng-second-search for the others). Their query rows equal the rebuilt ones. User CPU s of query plus refine, comparable with each other and not with the tux07 column:
+
+| setting | human | yeast |
+|---|---|---|
+| 4 | 1,306 | 1,014 |
+| 4 then 3 | 1,252 | 1,637 |
+| 4 then 2 | 1,317 | 2,178 |
+| 4 then 3 then 2 | 1,283 | 2,710 |
+
+4 then 2 finds more than 4 then 3 then 2 (yeast holdout 0.9566 against 0.9554) for less CPU, because a haplotype that 3 finds in part is not searched with 2. In human the second search changes no spanning recall (0.9825 with 4 alone and with every second search). "4 then 3, no spanning homolog" searches again every haplotype without a homolog that spans the region: 7,141 of 7,191 yeast regions and 333 of 333 human regions gain a pair from the second search, so it costs a search with 3 almost everywhere.
 
 ## Graphs and the minimum shared run
 

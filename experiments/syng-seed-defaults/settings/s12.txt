@@ -1,0 +1,2 @@
+yeast w2.rule10 ADAPT 16 --syng-seed-walk-anchors 2 --syng-min-chain-ratio 0.1
+human w2.rule10 ADAPT 16 --syng-seed-walk-anchors 2 --syng-min-chain-ratio 0.1

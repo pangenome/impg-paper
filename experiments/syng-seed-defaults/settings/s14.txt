@@ -1,0 +1,4 @@
+yeast down3 DOWN 8 --syng-seed-rescue-anchors 3
+yeast down2 DOWN 8 --syng-seed-rescue-anchors 2
+human down3 DOWN 8 --syng-seed-rescue-anchors 3
+human down2 DOWN 8 --syng-seed-rescue-anchors 2

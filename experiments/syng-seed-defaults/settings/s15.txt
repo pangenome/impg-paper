@@ -1,0 +1,4 @@
+yeast down42 SECOND 8 --syng-seed-rescue-anchors 2
+human down42 SECOND 8 --syng-seed-rescue-anchors 2
+yeast down40 SECOND 8 --syng-seed-rescue-anchors 0
+human down40 SECOND 8 --syng-seed-rescue-anchors 0

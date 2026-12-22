@@ -36,12 +36,12 @@ asm)
   n=$(ls "$SA"/*.ok | wc -l); log "asm: $n of $(wc -l < "$RS/hgsvcv3.md5.tsv") files with md5 ok, $(du -sh "$SA" | cut -f1)"; [ "$n" -eq 195 ];;
 partition)
   T=$2; mkdir -p "$SP/tmp"; cd "$SP"; L=$RS/hgsvcv3.bychrom; CHRS=$(ls "$L" | sed 's/.ids.txt//' | sort -V)
-  for c in $CHRS; do awk -v c="$c" '{print $1 "\t" c}' "$L/$c.ids.txt"; done > contig2chr.tsv
-  # COSIGT's chr1 list also holds the contigs of chr10-19 and its chr2 list those of chr20-22 (a prefix match): kept as published,
-  # such a contig goes to both FASTAs. Any other contig listed twice stops the run.
-  bad=$(awk -F'\t' '{s[$1] = s[$1] "," $2} END {for (i in s) if (s[i] !~ /^,chr[0-9XY]+$/ && s[i] !~ /^,chr1,chr1[0-9]$/ && s[i] !~ /^,chr2,chr2[0-2]$/) n++; print n + 0}' contig2chr.tsv)
-  [ "$bad" -eq 0 ] || { log "$bad contigs listed for more than one chromosome, not by prefix"; exit 1; }
-  log "contigs listed in two chromosomes: $(cut -f1 contig2chr.tsv | sort | uniq -d | wc -l)"
+  # COSIGT's chr1 list also holds the contigs of chr10-19 and its chr2 list those of chr20-22 (a prefix match): we keep such a contig
+  # only on its own chromosome (user 2026-12-22). Any other contig listed twice stops the run.
+  for c in $CHRS; do awk -v c="$c" '{print $1 "\t" c}' "$L/$c.ids.txt"; done | awk -F'\t' '{l[$1] = l[$1] "," $2} END {for (i in l) {
+    if (l[i] ~ /^,chr1,chr1[0-9]$/ || l[i] ~ /^,chr2,chr2[0-2]$/) {sub(/^,chr[12],/, "", l[i]); n++} else sub(/^,/, "", l[i])
+    if (l[i] ~ /,/) {print i " listed in " l[i] > "/dev/stderr"; bad = 1}; print i "\t" l[i]}
+    print n + 0 " contigs removed from the chr1 and chr2 lists" > "/dev/stderr"; exit bad}' | sort > contig2chr.tsv
   log "published lists: $(wc -l < contig2chr.tsv) contigs, $(echo $CHRS | wc -w) chromosomes, $(grep -c '^chm13v2#' contig2chr.tsv) CHM13 contigs"
   split_one() { local f=$1 b p; b=$(basename "$f" .fasta.gz); [ -s "tmp/$b.done" ] && return 0
     p="${b%%.*}#$(hap_of "$b")#"
@@ -63,7 +63,7 @@ partition)
   printf 'chromosome\tfasta\n' > assemblies.tsv
   for c in $CHRS; do
     [ -s "$c.fa.gz.fai" ] || { cat tmp/"$c"/*.fa | bgzip -@ "$T" > "$c.fa.gz.part"; mv "$c.fa.gz.part" "$c.fa.gz"; samtools faidx "$c.fa.gz"; }
-    n=$(wc -l < "$c.fa.gz.fai"); e=$(wc -l < "$L/$c.ids.txt"); [ "$n" -eq "$e" ] || { log "$c: $n contigs written, $e listed"; exit 1; }
+    n=$(wc -l < "$c.fa.gz.fai"); e=$(awk -F'\t' -v c="$c" '$2 == c' contig2chr.tsv | wc -l); [ "$n" -eq "$e" ] || { log "$c: $n contigs written, $e listed"; exit 1; }
     printf '%s\t%s\n' "$c" "$SP/$c.fa.gz" >> assemblies.tsv
     log "$c: $n contigs from $(cut -d'#' -f1,2 "$c.fa.gz.fai" | sort -u | wc -l) haplotypes, $(awk '{s+=$2} END {print s}' "$c.fa.gz.fai") bp"
   done

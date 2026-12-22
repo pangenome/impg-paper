@@ -1,8 +1,12 @@
-# TPA projection that aligns only the first and last tracepoint segment
+# TPA and .1aln: realign only the two border segments when no CIGAR is needed
 
-Question: does it give the borders of the exact projection? Simulated, no impg code changed: exact 200 bp queries at the two ends of the 400 HPRC regions (`01-edge-queries.sh`), compared with the approximate and exact outputs of `../tpa-offsets` (`02-compare.py`, `borders.tsv`).
+impg branch `feat/tpa-edge-projection` (15d7f64, on top of `feat/tpa-record-offsets`). Reference: the full CIGAR build (`impg-tpaoff`, 33fca0d). The equality runs used 0dd52c1, whose non-test code equals 15d7f64.
 
-- Same border as exact: edge-only 840,875 of 841,472, approximate 512,742 of 841,472.
-- All 597 edge-only differences are errors of the simulation (`03-explain.py`, `explain.txt`): the approximate border was already the exact one, and `02-compare.py` replaced it with an end-query border of another alignment of the same sequence within 300 bp. 841,628 of all 841,634 exact borders are among the end-query borders or untouched alignment ends, and the other 6 (region 10000000_054) appear with 1,000 bp end queries.
-- 81 exact rows of 10 Mb regions have no pair, because the approximate run merged them differently at `-d 10000`.
-- Not tested: a real implementation, its time, `.1aln` input.
+- HPRC, 466 TPA, 400 regions of 10 kb to 10 Mb, one BED row per alignment (`05-equal.sh`, `equal.hprc.tsv`): 400 of 400 outputs identical, 2,962,658 rows.
+- yeast12, FastGA and wfmash alignments, each as TPA and .1aln (`06-yeast12.sh`, `yeast12.main.txt`, `07-commands.sh`, `yeast12.commands.tsv`, `09-gfa.sh`): every output identical for query (bed, transitive BFS and DFS, bedpe, paf, fasta, maf, gfa, identity filter), partition, refine, similarity, untangle, depth and stats.
+- `depth --use-BFS` panics in both builds with TPA and .1aln (no sequence index passed), so it is not compared. The gfa rows of `yeast12.commands.tsv` failed in both builds (no FastGA beside the binary), `09-gfa.sh` repeats them with the poa engine: 8 of 8 identical.
+- Border-only: query (bed, fasta, maf, gfa), similarity, partition, transitive refine, the cut-point step of untangle.
+- Full CIGAR: paf, bedpe (gi and bi), `--min-result-identity`, untangle scoring, direct refine. Direct refine caches full CIGARs for up to thousands of flank pairs: borders per pair gave the same regions but were slower (`08-refine.sh`: y12.fastga.tpa, 20 regions, 4.65 against 52.21 s).
+- Times on HPRC, medians, full against border-only: 10 kb 1.98 and 2.05 s, 100 kb 3.10 and 2.91 s (10 regions each), 1 Mb 12.44 and 4.83 s (5 regions) (`10-time.sh`).
+
+Before the implementation, `01-edge-queries.sh`, `02-compare.py` and `03-explain.py` simulated it with exact 200 bp queries at both region ends: 840,875 of 841,472 borders equal to exact, the 597 others were pairing errors of the script, approximate 512,742.

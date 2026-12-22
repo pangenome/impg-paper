@@ -3,7 +3,7 @@
 # Usage: 04-build-octopus.sh COMMIT
 set -euxo pipefail
 COMMIT=$1
-W=/moosefs/guarracino/tmp/impg-paper/hprc-index/build-tpaedge; SRC=$W/impg-src; DEPS=/tmp/impg-paper/seedfilter/deps/prefix; OUT=/moosefs/guarracino/tools/impg-tpaedge
+W=/moosefs/guarracino/tmp/impg-paper/hprc-index/build-tpaedge; SRC=$W/impg-src; DEPS=/tmp/impg-paper/seedfilter/deps/prefix; OUT=/moosefs/guarracino/tools/${2:-impg-tpaedge}
 log() { echo "[$(date '+%F %T %Z')] $*"; }
 export PATH=$HOME/.local/bin:$DEPS/bin:$HOME/.cargo/bin:$PATH
 export LIBCLANG_PATH=/usr/lib/llvm-7/lib BINDGEN_EXTRA_CLANG_ARGS="-I/usr/lib/llvm-7/lib/clang/7.0.1/include"
@@ -22,4 +22,4 @@ cp $CARGO_TARGET_DIR/release/impg $OUT/
 echo "impg $(git rev-parse HEAD), built $(date '+%F %T %Z') on $(hostname), PORTABLE=1" > $OUT/BUILD.txt
 cat $OUT/BUILD.txt; ldd $OUT/impg
 log "done"
-CARGO_TARGET_DIR=$W/target-test cargo test --release -j 40 --lib -- tpa cigar projection 2>&1 | tail -25
+CARGO_TARGET_DIR=$W/target-test cargo test --release -j 40 --lib --test test_refine_approximate --test test_refine_joint_flanks --test test_tpa_path --test test_query_outputs_alignment 2>&1 | grep -E "^test result|FAILED|panicked|^error" | cut -c1-300

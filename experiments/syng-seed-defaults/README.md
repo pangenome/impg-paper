@@ -79,11 +79,12 @@ The first search uses seeds of N syncmers. A second search with shorter seeds ru
 | 5 | 0.9778 / 0.9634 | 88.8 | 0.8372 | 0.8573 / 0.8695 | 0.6177 | 310.2 | 523 / 462 |
 | 5 then 4 | 0.9843 / 0.9751 | 88.8 | 0.8372 | 0.9185 / 0.9310 | 0.6370 | 312.0 | 527 / 682 |
 | 5 then 3 | 0.9855 / 0.9778 | 88.8 | 0.8373 | 0.9575 / 0.9660 | 0.6630 | 314.8 | 532 / 796 |
+| 5 then 4 then 3 | 0.9856 / 0.9780 | 88.8 | 0.8373 | 0.9588 / 0.9676 | 0.6542 | 313.4 | not measured |
 | 4 | 0.9825 / 0.9721 | 103.0 | 0.8645 | 0.9116 / 0.9240 | 0.7038 | 360.7 | 671 / 594 |
 | 4 then 3 | 0.9852 / 0.9780 | 103.0 | 0.8646 | 0.9584 / 0.9673 | 0.7219 | 362.3 | 713 / 938 |
 | 3 | 0.9849 / 0.9777 | 132.8 | 0.8920 | 0.9570 / 0.9655 | 0.7878 | 413.5 | 941 / 788 |
 
-CPU: query plus refine on tux07 (25-timing-tux.sh, 27-timing-round3.sh, tables/time.tux07.tsv), 8 threads on 8 physical cores, the lowest of 2 rounds (4, 4 then 3, 3) or 3 rounds (the others). We take the lowest round because Slurm jobs of other projects shared the node: human 5 then 4 took 527, 742 and 587 s, yeast 5 took 465, 673 and 462 s, with identical output. The s10 timings of lambda01 ran beside COSIGT alignments and are not used. The second search finds homologs that the first one misses, but it does not add copies for a haplotype that already has one. The copies of AMY1A (294 of 394), SMN1, RHD, CYP2D6 and LPA KIV-2 are the same in every row.
+CPU: query plus refine on tux07 (25-timing-tux.sh, 27-timing-round3.sh, tables/time.tux07.tsv), 8 threads on 8 physical cores, the lowest of 2 rounds (4, 4 then 3, 3) or 3 rounds (the others). We take the lowest round because Slurm jobs of other projects shared the node: human 5 then 4 took 527, 742 and 587 s, yeast 5 took 465, 673 and 462 s, with identical output. The s10 timings of lambda01 ran beside COSIGT alignments and are not used. 5 then 4 then 3 (user question) comes from 22-adaptive.py on 5 then 4 and 3, because the prototype has one second search. Its CPU lies between 5 then 4 and that plus the extra CPU of 5 then 3 over 5: 527 to 536 s in human and 682 to 1,016 s in yeast. It finds fewer yeast copies than 5 then 3, because a haplotype that 4 syncmers find in part is not searched with 3. The second search finds homologs that the first one misses, but it does not add copies for a haplotype that already has one. The copies of AMY1A (294 of 394), SMN1, RHD, CYP2D6 and LPA KIV-2 are the same in every row.
 
 ## Graphs and the minimum shared run
 

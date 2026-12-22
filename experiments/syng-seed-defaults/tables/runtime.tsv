@@ -47,6 +47,8 @@ yeast	syng.adapt53	query	154.56	606.61	380408
 yeast	syng.adapt53	refine0	80.60	603.48	511820
 yeast	syng.adapt54	query	132.24	467.98	380372
 yeast	syng.adapt54	refine0	55.64	418.21	511824
+yeast	syng.adapt543	query	154.56	606.61	380408
+yeast	syng.adapt543	refine0	80.60	603.48	511820
 yeast	syng.adaptrun	query	367.47	1496.58	380220
 yeast	syng.adaptrun	refine0	114.25	859.16	552744
 yeast	syng.b	query	274.55	1113.18	376360
@@ -137,6 +139,8 @@ human	adapt53	query	245.08	805.24	2320608
 human	adapt53	refine0	215.15	779.13	2639808
 human	adapt54	query	186.63	518.84	2137732
 human	adapt54	refine0	166.5	516.52	2336988
+human	adapt543	query	245.08	805.24	2320608
+human	adapt543	refine0	215.15	779.13	2639808
 human	adaptrun	query	195.1	562.89	2162452
 human	adaptrun	refine0	174.65	552.76	2380056
 human	b	query	453.68	1599.13	2236380

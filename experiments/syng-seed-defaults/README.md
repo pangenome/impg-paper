@@ -69,6 +69,26 @@ The human CPU of 3 with filter was 1,584 s in batch time3 and 2,180 s here (main
 
 By region length (21-by-length.py, tables/yeast.length.tsv, both halves): 6,509 of 7,191 yeast regions are shorter than 5 kb, where the 5 kb condition of the filter always holds. There the filter loses no spanning homolog, and copy recall falls at most 0.8353 to 0.8182 (3 syncmers, 1 to 2 kb, main 0.6981). 332 of 333 human regions are longer than 10 kb, so short human regions are not tested.
 
+## A second search only for haplotypes without a result (user idea, 2026-12-22)
+
+The first search uses seeds of N syncmers. A second search with shorter seeds runs only for the haplotypes that have no output in the region after the filter. "5 then 3" means N = 5, then 3. A haplotype with an incomplete result is not searched again. Prototype: impg branch exp/syng-adaptive 9042ca6, `--syng-seed-rescue-anchors` (local, no PR). We built its output first from two finished runs (22-adaptive.py): 4 then 3 is equal to the prototype in all 452,449 yeast and 35,283 human rows. Every setting below except main uses the filter.
+
+| setting | human recall, all / even chromosomes | human unsupported Mb | human paralog recall | yeast recall, tuning / holdout | yeast copy recall, holdout | yeast off-chromosome Mb, holdout | user CPU s, human / yeast |
+|---|---|---|---|---|---|---|---|
+| main (5, no filter) | 0.9781 / 0.9634 | 147.2 | 0.8543 | 0.8573 / 0.8695 | 0.6216 | 376.7 | 603 / 560 |
+| 5 | 0.9778 / 0.9634 | 88.8 | 0.8372 | 0.8573 / 0.8695 | 0.6177 | 310.2 | 523 / 462 |
+| 5 then 4 | 0.9843 / 0.9751 | 88.8 | 0.8372 | 0.9185 / 0.9310 | 0.6370 | 312.0 | 527 / 682 |
+| 5 then 3 | 0.9855 / 0.9778 | 88.8 | 0.8373 | 0.9575 / 0.9660 | 0.6630 | 314.8 | 532 / 796 |
+| 4 | 0.9825 / 0.9721 | 103.0 | 0.8645 | 0.9116 / 0.9240 | 0.7038 | 360.7 | 671 / 594 |
+| 4 then 3 | 0.9852 / 0.9780 | 103.0 | 0.8646 | 0.9584 / 0.9673 | 0.7219 | 362.3 | 713 / 938 |
+| 3 | 0.9849 / 0.9777 | 132.8 | 0.8920 | 0.9570 / 0.9655 | 0.7878 | 413.5 | 941 / 788 |
+
+CPU: query plus refine on tux07 (25-timing-tux.sh, 27-timing-round3.sh, tables/time.tux07.tsv), 8 threads on 8 physical cores, the lowest of 2 rounds (4, 4 then 3, 3) or 3 rounds (the others). We take the lowest round because Slurm jobs of other projects shared the node: human 5 then 4 took 527, 742 and 587 s, yeast 5 took 465, 673 and 462 s, with identical output. The s10 timings of lambda01 ran beside COSIGT alignments and are not used. The second search finds homologs that the first one misses, but it does not add copies for a haplotype that already has one. The copies of AMY1A (294 of 394), SMN1, RHD, CYP2D6 and LPA KIV-2 are the same in every row.
+
+## Graphs and the minimum shared run
+
+graph/01-graphs.sh, graph/02-score.py: `impg query -o gfa:syng` with a minimum run of 3, 4 or 5 consecutive shared syncmers. impg sets it to the walk length, and only the SYNG graph engine uses it (the default engine is pggb). Share of the aligned base pairs between each path and the path of the queried region (minimap2 -x asm20, primary chains) that the graph puts on one node base, for 3, 4 and 5: human (333 regions) 0.8398, 0.8397, 0.8397 and yeast (566 tiles) 0.6212, 0.6200, 0.6183. The choice between 3, 4 and 5 does not change the graphs in practice.
+
 ## How we chose the filter, and which holdouts remain
 
 1. We fixed ratio 0.1 alone on the yeast tuning half. The yeast holdout confirmed it, human did not: spanning recall 0.9869 -> 0.9648, below main (0.9781), and paralog recall 0.5663.
@@ -83,7 +103,7 @@ What the filter leaves: 6,047 of the output intervals of a+b with filter are in 
 ## Not checked
 
 - Genotype accuracy next to COSIGT: impg genotype does not use these seeds (see "Human checks"), read in the code, not run.
-- Graphs built with `impg query -o gfa` on a SYNG index: they use these seeds, not measured.
+- Graphs with the second search: only the minimum shared run was tested.
 - A whole-genome human SYNG index: each index here holds one chromosome, so copies on other chromosomes do not exist in these numbers.
 - The off-target sample of 40 intervals covers a+b without filter; the classes of all other intervals come from the same minimap2 rule, not from reading them.
 - The 5 kb limit was compared with 1, 2 and 3 kb offline only.

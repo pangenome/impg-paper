@@ -12,6 +12,7 @@ NEW=$Y/impg-seed-defaults/target/release/impg                 # impg exp/syng-se
 RATIO=$Y/impg-chain-ratio/target/release/impg                 # impg feat/syng-min-chain-ratio 5a666f2 (3bb2a37 + --syng-min-chain-ratio on the ratio alone)
 RULE=$Y/impg-chain-rule/target/release/impg                   # the same branch at 667353b: ratio, 5 kb and query cover
 TILED=$Y/impg-chain-rule-tiled/target/release/impg            # exp/syng-chain-rule-tiled ff28454: RULE with 3bb2a37 reverted (one walk seed every WALK syncmers, as main)
+ADAPT=$Y/impg-syng-adaptive/target/release/impg                 # exp/syng-adaptive 9042ca6: TILED + --syng-seed-rescue-anchors (second search for haplotypes without a homolog)
 CORES=64-127,192-255
 export TZ=Europe/Rome
 log() { echo "[$(date '+%F %T %Z')] $*" >&2; }

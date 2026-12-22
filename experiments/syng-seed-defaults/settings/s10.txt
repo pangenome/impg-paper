@@ -1,0 +1,8 @@
+yeast adaptrun ADAPT 8 --syng-seed-walk-anchors 4 --syng-seed-rescue-anchors 3 --syng-min-chain-ratio 0.1
+yeast time5.w4.rule10 ADAPT 8 --syng-seed-walk-anchors 4 --syng-min-chain-ratio 0.1
+yeast time5.b.rule10 ADAPT 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.1
+yeast time5.main BASE 8
+human adaptrun ADAPT 8 --syng-seed-walk-anchors 4 --syng-seed-rescue-anchors 3 --syng-min-chain-ratio 0.1
+human time5.w4.rule10 ADAPT 8 --syng-seed-walk-anchors 4 --syng-min-chain-ratio 0.1
+human time5.b.rule10 ADAPT 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.1
+human time5.main BASE 8

@@ -8,8 +8,7 @@ impg never stores this graph, because its inputs and their index define it.
 
 % P2. Projection.
 A projection maps a region of one sequence onto every sequence that has an alignment overlapping it, by walking the CIGAR or the tracepoints of each alignment.
-\proposal{For an alignment of the target interval $[t_s,t_e)$ to the query interval $[q_s,q_e)$, a region $[a,b)$ with $t_s \le a < b \le t_e$ projects to $[q_s+Q(a),\,q_s+Q(b))$ on the forward strand and to $[q_e-Q(b),\,q_e-Q(a))$ on the reverse strand, where $Q(x)$ is the number of query bases that the CIGAR consumes between $t_s$ and $x$.}
-\authornote{Open: the code also includes query insertions that sit exactly at $a$ or $b$ (src/impg.rs:3577-3588), which the formula hides. Say so in Supplementary Note S4.}
+\proposal{For an alignment of the target interval $[t_s,t_e)$ to the query interval $[q_s,q_e)$, a region $[a,b)$ with $t_s \le a < b \le t_e$ projects to $[q_s+Q(a),\,q_s+Q(b))$ on the forward strand and to $[q_e-Q(b),\,q_e-Q(a))$ on the reverse strand, where $Q(x)$ is the number of query bases that the CIGAR consumes between $t_s$ and $x$. impg also keeps an insertion that lies exactly at $a$ or $b$ (Supplementary Note S4).}
 % src: impg 9d150ec src/impg.rs:3529 project_target_range_through_alignment, :3546 strand dir, :3567 clip, :3618 query_overlap_start.
 
 % P3. Transitive projection.

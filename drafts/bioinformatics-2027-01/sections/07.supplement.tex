@@ -28,6 +28,9 @@ While building the pipeline, we fixed a read past the end of a sequence in FastG
 % src: AndreaGuarracino/FASTGA PRs #2 7aa5435, #3 cae83da, #5 a9e2513, #6 571352c (replaced by #14 55a1959).
 
 \subsection*{Supplementary Note S4: proofs}
+\noindent\textbf{Insertions at the border of a region.}
+\proposal{The CIGAR can hold a query insertion exactly at a border of the region $[a,b)$, where it belongs to no target base. impg keeps the insertion at both borders. Let $Q^-(x)$ be the number of query bases consumed before the walk reaches target position $x$, and $Q^+(x)$ the same number plus the insertions at $x$. On the forward strand the region projects to $[q_s+Q^-(a),\,q_s+Q^+(b))$, and on the reverse strand to $[q_e-Q^+(b),\,q_e-Q^-(a))$. Without an insertion at $a$ or $b$, $Q^-=Q^+=Q$ and this is the formula of the main text. Two adjacent regions $[a,b)$ and $[b,c)$ therefore both contain an insertion at $b$. For example, with a CIGAR of 10 matches, 2 inserted bases, 10 matches, 3 inserted bases and 10 matches, region $[10,20)$ projects to $[10,25)$: 2 + 10 + 3 bases.}
+% src: impg e6a5f90 src/impg.rs:3602 project_target_range_through_alignment, insertion branch :3649-3663 (target_pos >= a, target_pos <= min(b, t_e)). Example run with impg 0.5.0 on both strands, 2026-12-22.
 
 \subsection*{Supplementary Note S5: sparsification strategies as implemented}
 \proposal{\begin{tabular}{@{}ll@{}}

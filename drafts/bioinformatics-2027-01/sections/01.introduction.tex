@@ -7,9 +7,9 @@ Collections of assembled sequences now replace a single reference in human, yeas
 
 % P2. Graphs answer this, but cost a whole build first.
 Variation graphs answer such questions, but PGGB and Minigraph-Cactus build the graph of a whole chromosome or genome before one region can be studied~\citep{Garrison2024pggb,Hickey2024minigraphcactus}.
-\proposal{PGGB took 1,183 min and 136 GB of memory with 48 threads to build the graph of chromosome 6 of 90 human haplotypes, and 1,022 min and 113 GB for 142 yeast haplotypes, and Minigraph-Cactus took about 3 days to create and index each graph of the 90 human haplotypes~\citep{Garrison2024pggb,Hickey2024minigraphcactus}.}
-\authornote{Open: PGGB numbers are from the bioRxiv preprint Table 1 (10.1101/2023.04.05.535718), Nature Methods Table 1 not checked. Minigraph-Cactus Supp. Table 4 (CPU, memory) not read, so wall time only. PGGB 142 yeast haplotypes is not our 176-haplotype set.}
-% src: PGGB preprint Table 1 hsapiens90.chr6 1183.33 min 135.52 GB, scerevisiae142 1021.81 min 112.98 GB, AMD EPYC 7402P, 48 threads. Minigraph-Cactus doi 10.1038/s41587-023-01793-w Results "roughly 3 d".
+\proposal{With 48 threads, PGGB took 18.5 h and 138 GB of memory to build the graph of chromosome 6 of 90 human haplotypes, and 20.5 h and 120 GB for 142 yeast haplotypes, and Minigraph-Cactus took 43 h (T2T-CHM13 reference) and 65 h (GRCh38 reference) to create and index the graphs of the 90 human haplotypes on up to 25 machines with 32 cores and 256 GB of memory each~\citep{Garrison2024pggb,Hickey2024minigraphcactus}.}
+\authornote{Open: Minigraph-Cactus Supp. Table 4 gives wall time and machine size, not peak memory; the indexing stages ran on up to 2 machines with 64 cores and 512 GB. PGGB with random sparsification took 10.1 h and 80 GB on the 142 yeast haplotypes. PGGB 142 yeast haplotypes is not our 176-haplotype set.}
+% src: PGGB Nature Methods 2024 Table 1 (10.1038/s41592-024-02430-3): hsapiens90.chr6 18.46 h 137.72 GB, scerevisiae142 20.46 h 119.68 GB, sparsified 10.11 h 80.25 GB, AMD EPYC 7402P, 48 threads. Minigraph-Cactus (10.1038/s41587-023-01793-w) Supp. Table 4, new pipeline: GRCh38 65.42 h, CHM13 42.91 h.
 
 % P3. The alignments already hold the homology.
 Every graph built by PGGB starts from all-to-all pairwise alignments, and these alignments already hold the homology between the sequences~\citep{Garrison2024pggb,Guarracino2024wfmash}.

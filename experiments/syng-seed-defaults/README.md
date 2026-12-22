@@ -4,30 +4,89 @@ Question (user, 2026-12-21): can two SYNG query changes become impg defaults, an
 (a) one walk seed per query syncmer instead of one every 5 (impg branch fix/syng-missing-pairs, 3bb2a37). (b) `--syng-seed-walk-anchors 3` instead of 5.
 A syncmer is the k-mer type of SYNG (63 bp here). A walk seed is a run of consecutive query syncmers matched as one path in the SYNG index. A chain is a colinear group of matched syncmers (anchors) on one target sequence.
 
-Status 2026-12-21 22:05 CET: runs in progress, no result of this experiment is final. See "Resume".
+## Answer (2026-12-22)
 
-## Resume
+- (b) with the new filter `--syng-min-chain-ratio 0.1`: ready to be the default. Against main, human spanning recall goes 0.9781 -> 0.9849 and yeast holdout 0.8695 -> 0.9655, no multi-copy gene is lost, unsupported human output falls 147.2 -> 132.8 Mb, for 1.68 (human) and 1.46 (yeast) times the user CPU.
+- (a): not as a default now. On top of (b) and the filter it adds 0.0019 human recall (0.9849 -> 0.9868) and 0.0146 yeast holdout recall (0.9655 -> 0.9801), for 2.26 (human) and 2.05 (yeast) times the user CPU.
+- (a) or (b) without a filter: no. a+b raises unsupported human output from 147.2 to 532.4 Mb.
 
-- Host lambda01, cores 64-127 and 192-255. Work directory W = lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults, scripts in W/scripts (copy of this directory).
-- Driver: W/scripts/12-driver.sh, PID 69040 (also in W/logs/driver.pid), log W/logs/driver.log. It needs no ssh session. It waits for the detached sweeps, scores, runs the timing batch, scores again.
-- Settings lists: settings/s1.txt to s5.txt (`human|yeast LABEL BINARY THREADS options`). One log per setting, W/logs/run.SET.LABEL.log. One done file per setting (content 0 = finished), W/human/runs/LABEL.done and W/yeast/runs/syng.LABEL.done. One per sweep, W/logs/sN.done (content = number of failed settings). yeast12: W/yeast12/done.
-- End of everything: W/logs/driver.done (0 = finished, else the failed line).
-- Scoring by hand: `W/scripts/07-score.sh` scores every setting with a done file and writes W/tables/ (yeast.metrics.tsv, yeast.copies.tsv, human.metrics.tsv, human.copies.tsv, human.split.tsv, runtime.tsv, qbed.md5). yeast12 scores: W/tables/yeast12.metrics.tsv.
-- If a sweep stops: `cd W; setsid nohup scripts/03-sweep.sh scripts/settings/sN.txt 4 > logs/sN.log 2>&1 < /dev/null &`. It skips finished settings.
-- Left to do by hand: read the human rows of ab.ratio10 (threshold 0.1 was fixed on the yeast tuning half before we opened the holdout and human), the flank rows, yeast12 and the time.* rows; copy W/tables here; write the human results and the recommendation.
+The filter: a chain is dropped when all three hold. It has fewer than 0.1 times the anchors of the best chain of the same haplotype, it spans less than 5 kb of the query, and chains of that haplotype that reach the ratio cover at least half of that span.
+
+## Results
+
+lambda01, `-d 10k`, `--syng-max-chain-gap 30000`, 8 threads, S. cerevisiae haplotypes of sub48 (42) and 77 human haplotypes on 333 regions.
+Unsupported Mb: human output outside the PAF intervals and outside the PARALOG hits (repeats plus the sequence that `-d 10k` merges between them). Paralog recall: share of the PARALOG bp of a+b that a setting keeps. Copy recall: see "Yeast results".
+
+| setting | human recall, all / even chromosomes | human precision | human bp precision (PAF) | human unsupported Mb | human paralog recall | yeast recall, tuning / holdout | yeast copy recall, holdout | yeast off-chromosome Mb, tuning / holdout |
+|---|---|---|---|---|---|---|---|---|
+| main | 0.9781 / 0.9634 | 0.9990 | 0.8496 | 147.2 | 0.8543 | 0.8573 / 0.8695 | 0.6216 | 220.75 / 376.66 |
+| a | 0.9844 / 0.9753 | 0.9990 | 0.7995 | 250.1 | 0.8829 | 0.9174 / 0.9304 | 0.7054 | 288.99 / 482.72 |
+| b | 0.9853 / 0.9777 | 0.9990 | 0.7722 | 310.5 | 0.9148 | 0.9570 / 0.9655 | 0.7952 | 323.00 / 537.26 |
+| a+b | 0.9869 / 0.9791 | 0.9983 | 0.6873 | 532.4 | 1.0000 | 0.9722 / 0.9801 | 0.8410 | 374.76 / 599.61 |
+| a, filter | 0.9840 / 0.9753 | 0.9990 | 0.8647 | 116.9 | 0.8613 | 0.9174 / 0.9304 | 0.7037 | 229.93 / 385.85 |
+| b, filter | 0.9849 / 0.9777 | 0.9990 | 0.8548 | 132.8 | 0.8920 | 0.9570 / 0.9655 | 0.7878 | 249.44 / 413.52 |
+| a+b, filter | 0.9868 / 0.9790 | 0.9983 | 0.8238 | 185.8 | 0.9827 | 0.9722 / 0.9801 | 0.8336 | 278.53 / 465.53 |
+| a+b, ratio 0.1 alone | 0.9648 / 0.9464 | 0.9984 | 0.9290 | 39.0 | 0.5663 | 0.9722 / 0.9801 | 0.8336 | 207.45 / 361.69 |
+| a+b, flank 2 kb | 0.9870 / 0.9791 | 0.9983 | 0.7639 | 321.7 | 0.9978 | 0.9727 / 0.9805 | 0.7579 | 269.98 / 424.67 |
+| a+b, flank 5 kb | 0.9868 / 0.9788 | 0.9983 | 0.8222 | 189.0 | 0.9833 | 0.9707 / 0.9786 | 0.5061 | 242.75 / 357.88 |
+
+Yeast precision: main 0.9790 / 0.9772, b with filter 0.9749 / 0.9742, a+b with filter 0.9738 / 0.9732.
+Strata, yeast holdout recall main -> b with filter: subtelomere 0.7123 -> 0.8810, Ty 0.8727 -> 0.9705. Ty precision is 0.4336 -> 0.4181, off-chromosome bp in Ty regions 251.68 -> 263.45 Mb.
+
+Multi-copy genes. AMY1A 294 of 394 copies, SMN1 148 of 148, RHD 142 of 142, CYP2D6 91 of 91 and LPA KIV-2 220 of 220 are found by every setting above. Spanning recall of NBPF10 and LPA is 1.0000 in main, a, b, a+b and the three filter rows. NBPF10 paralog recall: main 0.9293, b with filter 0.9535, a+b with filter 0.9991, a+b with ratio 0.1 alone 0.5777. Ratio 0.2 alone lowers NBPF10 spanning recall to 0.9740.
+
+User CPU (query plus refine) and peak memory, 2 settings at a time, 8 threads each. Compare only inside a batch, the machine load differs between them (tables/runtime.tsv).
+
+| batch | setting | human user s / GiB | yeast user s / GiB |
+|---|---|---|---|
+| time3 | main | 943 / 2.01 | 830 / 0.44 |
+| time3 | b | 1,801 / 2.48 | 1,601 / 0.52 |
+| time3 | b, filter (row b.rule10) | 1,584 / 2.52 | 1,210 / 0.49 |
+| time3 | a+b, filter | 3,573 / 4.06 | 2,475 / 0.86 |
+| time2 | main | 897 / 2.00 | 1,044 / 0.43 |
+| time2 | a, filter | 3,068 / 3.62 | 1,832 / 0.86 |
+| time2 | a+b | 4,201 / 3.83 | 3,044 / 0.83 |
+| time2 | a+b, filter | 3,580 / 4.11 | 2,416 / 0.78 |
+| time2 | a+b, flank 2 kb | 4,032 / 4.15 | 3,531 / 0.81 |
+
+yeast12 (6 S. cerevisiae haplotypes, same regions, tuning / holdout recall): main 0.9091 / 0.9323, a 0.9456 / 0.9643, b 0.9719 / 0.9833, a+b 0.9785 / 0.9900. We ran only the ratio alone on it, not the final filter.
+
+## How we chose the filter, and which holdouts remain
+
+1. We fixed ratio 0.1 alone on the yeast tuning half. The yeast holdout confirmed it, human did not: spanning recall 0.9869 -> 0.9648, below main (0.9781), and paralog recall 0.5663.
+2. We looked for the cause on the yeast tuning half and the odd human chromosomes only (15-chain-rules.py). Ratio alone removes the short piece of a homolog that an insertion or a contig end separates from the main piece: 179 of 14,307 odd-chromosome pairs lose a region edge, 3 when a chain over query sequence that no better chain covers is kept. Keeping chains of 5 kb or more raises the kept paralog bp from 0.5429 to 0.9424.
+3. Even human chromosomes are the holdout of that rule: a+b 0.9791, with filter 0.9790, main 0.9634. We had seen the NBPF10 and LPA totals of ratio 0.1 before we wrote the rule, so those two genes are not an untouched test.
+4. We ran b with the filter last, after we had read all tables, because of the CPU of a.
+
+Other ideas, all on a+b: caps of 5, 10 and 20 copies per haplotype (yeast copy recall, tuning, 0.5078, 0.7351, 0.7660 against 0.7786; on human every cap loses NBPF10, experiments/syng-cap-human), `--syng-min-chain-fraction` 0.1 and 0.2 (human recall 0.9512 and 0.9049), scaffold flank (table above).
+
+What the filter leaves: 6,047 of the output intervals of a+b with filter are in CYP2C19 (chr10:94736958-94872697), the most of any region.
+
+## Not checked
+
+- Genotype accuracy next to COSIGT: impg genotype does not use these seeds (see "Human checks"), read in the code, not run.
+- Graphs built with `impg query -o gfa` on a SYNG index: they use these seeds, not measured.
+- A whole-genome human SYNG index: each index here holds one chromosome, so copies on other chromosomes do not exist in these numbers.
+- The off-target sample of 40 intervals covers a+b without filter; the classes of all other intervals come from the same minimap2 rule, not from reading them.
+- The 5 kb limit was compared with 1, 2 and 3 kb offline only.
+
+## Runs
+
+Host lambda01, cores 64-127 and 192-255, W = /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults. All drivers ended with 0 (W/logs/driver.done, driver2.done, driver3.done). Drivers: 12-driver.sh (settings s5), 17-driver2.sh (s6, s7), 19-driver3.sh (s8); sweeps s1 to s4 and 11-yeast12.sh ran before. Every timing run gave the same q.bed as the run it repeats, where such a run exists (tables/qbed.md5).
 
 ## impg builds
 
 - BASE: main 9d150ec. FIX: 3bb2a37. NEW: local branch exp/syng-seed-defaults 3232a52 (3bb2a37 on the scaffold flank de62091).
-- RATIO: local branch feat/syng-min-chain-ratio 5a666f2 (3bb2a37 plus `--syng-min-chain-ratio R`, default 0 = off): drops a chain with fewer than R times the anchors of the best chain of the same haplotype. Not pushed, no PR; git bundle W/syng-min-chain-ratio.bundle, worktree /home/guarracino/git/impg-wt-seed-defaults.
-- `cargo test syng` on RATIO: all pass with our own TMPDIR. With /tmp one test fails on lambda01, because /tmp/impg_test_syng_render_bundle belongs to another user.
+- RATIO: local branch feat/syng-min-chain-ratio 5a666f2 (3bb2a37 plus `--syng-min-chain-ratio R`, default 0 = off, ratio alone).
+- RULE: the same branch at 667353b, the filter of the answer. TILED: local branch exp/syng-chain-rule-tiled ff28454, RULE without (a). Nothing is pushed and there is no PR; git bundles in W, worktree /home/guarracino/git/impg-wt-seed-defaults.
+- `cargo test syng` on RATIO and RULE: all pass with our own TMPDIR. With /tmp one test fails on lambda01, because /tmp/impg_test_syng_render_bundle belongs to another user.
 
 ## Scripts
 
 - 00-build.sh, config.sh: builds and paths. 01-human-run.sh, 02-yeast-run.sh: one setting (copies of syng-cap-human/02-run.sh and syng-missing-pairs/02-run.sh). 03-sweep.sh: a settings list.
 - 04-offtarget-align.sh, split05.py, 05-human-split.py: every off-target piece of a+b (outside the PAF intervals) is aligned to its own region with minimap2, and split into PARALOG (at least 500 aligned region bp outside UCSC repeats, identity >= 0.9), REPEAT, and sequence without alignment.
 - 06-yeast-copies.sh, 08-yeast-copies.py: copies of the 6,624 yeast genes on 47 haplotypes by minimap2, and the share each setting finds.
-- 07-score.sh: all scores. 09-dump-chains.sh, dump-chains.patch, 10-chain-filters.py: every chain of a+b with its label, and an offline test of filters. 11-yeast12.sh: the same regions on yeast12. 12-driver.sh: see Resume.
+- 07-score.sh: all scores. 09-dump-chains.sh, dump-chains.patch, 10-chain-filters.py: every chain of a+b with its label, and an offline test of filters. 11-yeast12.sh: the same regions on yeast12. 15-chain-rules.py: the second offline round. 18-human-halves.sh: odd and even chromosomes. 13-show.sh, 14-sample.py: tables. 12, 17, 19: drivers.
 
 ## Filter choice, offline (yeast tuning half only, W/dump/filters.yeast.gap0.tsv and filters.yeast.gap10000.tsv)
 
@@ -55,7 +114,7 @@ Copy recall: share of the copies of genes with at least 2 copies on a haplotype 
 | a+b, ratio 0.1 | 0.9740 / 0.9735 | 0.9722 / 0.9801 | 0.6683 / 0.6083 | 207.45 / 361.69 | 0.7734 / 0.8336 |
 | a+b, ratio 0.2 | 0.9741 / 0.9739 | 0.9721 / 0.9800 | 0.7200 / 0.6685 | 163.22 / 280.56 | 0.7534 / 0.8100 |
 
-We fixed ratio 0.1 on the tuning half: 0.2 loses 0.0252 of the copy recall of a+b, 0.1 loses 0.0052.
+These are the numbers behind step 1 of the filter choice. Ratio 0.2 loses 0.0252 of the copy recall of a+b, 0.1 loses 0.0052.
 
 ## Human checks
 

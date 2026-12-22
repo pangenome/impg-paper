@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One setting on the 7,191 sub48 regions (copy of syng-missing-pairs/02-run.sh): impg query -o bed and impg refine --max-extension 0,
 # -d 10k, --syng-max-chain-gap 30000.
-# Usage: 02-yeast-run.sh LABEL BASE|FIX|NEW|RATIO|RULE THREADS [impg options...]   (writes $W/yeast/runs/syng.LABEL/ and syng.LABEL.done)
+# Usage: 02-yeast-run.sh LABEL BASE|FIX|NEW|RATIO|RULE|TILED THREADS [impg options...]   (writes $W/yeast/runs/syng.LABEL/ and syng.LABEL.done)
 # YD, FA and IDX in the environment replace the sub48 directory, FASTA and SYNG index (11-yeast12.sh).
 set -euxo pipefail
 source "$(dirname "$0")/config.sh"

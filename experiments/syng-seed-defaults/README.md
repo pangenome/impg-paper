@@ -51,6 +51,24 @@ User CPU (query plus refine) and peak memory, 2 settings at a time, 8 threads ea
 
 yeast12 (6 S. cerevisiae haplotypes, same regions, tuning / holdout recall): main 0.9091 / 0.9323, a 0.9456 / 0.9643, b 0.9719 / 0.9833, a+b 0.9785 / 0.9900. We ran only the ratio alone on it, not the final filter.
 
+## Four syncmers per walk seed (user question, 2026-12-22)
+
+`--syng-seed-walk-anchors 4`, one seed every 4 syncmers, with and without the filter (settings/s9.txt, 20-driver4.sh). The user CPU is query plus refine of one batch (time4 runs and w4), 2 settings at a time.
+
+| | main (5) | 4, filter | 3, filter |
+|---|---|---|---|
+| human spanning recall, all / even chromosomes | 0.9781 / 0.9634 | 0.9825 / 0.9721 | 0.9849 / 0.9777 |
+| human unsupported Mb | 147.2 | 103.0 | 132.8 |
+| yeast spanning recall, holdout | 0.8695 | 0.9240 | 0.9655 |
+| yeast subtelomere recall, holdout | 0.7123 | 0.7992 | 0.8810 |
+| yeast copy recall, holdout | 0.6216 | 0.7038 | 0.7878 |
+| yeast off-chromosome Mb, holdout | 376.7 | 360.7 | 413.5 |
+| user CPU s, human / yeast | 939 / 841 | 1,035 / 886 | 2,180 / 1,192 |
+
+The human CPU of 3 with filter was 1,584 s in batch time3 and 2,180 s here (main 943 and 939 s), with the same output, so the ratio to main is 1.68 to 2.32. The five gene copy counts equal main for every row.
+
+By region length (21-by-length.py, tables/yeast.length.tsv, both halves): 6,509 of 7,191 yeast regions are shorter than 5 kb, where the 5 kb condition of the filter always holds. There the filter loses no spanning homolog, and copy recall falls at most 0.8353 to 0.8182 (3 syncmers, 1 to 2 kb, main 0.6981). 332 of 333 human regions are longer than 10 kb, so short human regions are not tested.
+
 ## How we chose the filter, and which holdouts remain
 
 1. We fixed ratio 0.1 alone on the yeast tuning half. The yeast holdout confirmed it, human did not: spanning recall 0.9869 -> 0.9648, below main (0.9781), and paralog recall 0.5663.

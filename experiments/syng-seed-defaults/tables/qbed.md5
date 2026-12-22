@@ -29,6 +29,8 @@ e56d4faee4be5eec3c1249b250e303c7  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci
 e56d4faee4be5eec3c1249b250e303c7  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/yeast/runs/syng.time3.ab.rule10/q.bed
 6a01a7a59c7f1e560f981e478ccb3bdf  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/yeast/runs/syng.time3.b/q.bed
 66df7155fcb1caa3973323ed7a43be67  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/yeast/runs/syng.time3.main/q.bed
+6e5fcd1362b394ed103be468d9bf0e5f  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/yeast/runs/syng.time4.b.rule10/q.bed
+66df7155fcb1caa3973323ed7a43be67  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/yeast/runs/syng.time4.main/q.bed
 ce297654e25ea9b3db2d37627f07bafa  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/yeast/runs/syng.time.ab/q.bed
 9c16b21e868180fc6ca627ac46ef73f4  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/yeast/runs/syng.time.ab.ratio10/q.bed
 5ffe9cbef03393032f14c50ac2817427  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/yeast/runs/syng.time.ab.ratio20/q.bed
@@ -36,6 +38,8 @@ ce297654e25ea9b3db2d37627f07bafa  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci
 0ae505c46512d948fd82b2450434f608  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/yeast/runs/syng.time.a.ratio10/q.bed
 6a01a7a59c7f1e560f981e478ccb3bdf  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/yeast/runs/syng.time.b/q.bed
 66df7155fcb1caa3973323ed7a43be67  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/yeast/runs/syng.time.main/q.bed
+559d7dfd046919f0cb6679693c0954d1  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/yeast/runs/syng.w4/q.bed
+edc24cc31f44609cb8bf6d3f89426026  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/yeast/runs/syng.w4.rule10/q.bed
 f62c0c772e4256c8a2e44479dc2992dc  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/human/runs/ab.cap20/q.bed
 b4e912afb977297c334aad59537802bc  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/human/runs/ab.cap3/q.bed
 e35670f4e71a604cae4e6dce304ca124  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/human/runs/ab.flank2k/q.bed
@@ -62,6 +66,8 @@ c2fec1a5a505aa9cfe3bb3ccbab0b401  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci
 c36e37640087368eb3c2b528d50c73e3  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/human/runs/time3.ab.rule10/q.bed
 e23df253eab5531759d698787d311752  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/human/runs/time3.b/q.bed
 c2fec1a5a505aa9cfe3bb3ccbab0b401  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/human/runs/time3.main/q.bed
+78ea95fdc6b811dd681ba7c9e895e01c  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/human/runs/time4.b.rule10/q.bed
+c2fec1a5a505aa9cfe3bb3ccbab0b401  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/human/runs/time4.main/q.bed
 f1c4c334e40aeb84e447fa0b0a677c5d  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/human/runs/time.ab/q.bed
 5b33a5d9d186330af01d2247c5adf84b  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/human/runs/time.ab.ratio10/q.bed
 67f2d66af3782d57940f1a8e3c1e7569  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/human/runs/time.ab.ratio20/q.bed
@@ -69,3 +75,5 @@ f1c4c334e40aeb84e447fa0b0a677c5d  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci
 4a31133cf787e5aed5ed81d5e1dcf0c1  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/human/runs/time.a.ratio10/q.bed
 e23df253eab5531759d698787d311752  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/human/runs/time.b/q.bed
 c2fec1a5a505aa9cfe3bb3ccbab0b401  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/human/runs/time.main/q.bed
+2d73cedc11b679ecf68effbcc6199953  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/human/runs/w4/q.bed
+244a694ffbfdd33c51819ec1025a3110  /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/syng-seed-defaults/human/runs/w4.rule10/q.bed

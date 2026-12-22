@@ -13,10 +13,12 @@ Sparse alignment sets cut the cost of alignment, and transitive projection recov
 FastGA aligns all pairs in one run, so the choice of pairs matters only for aligners that work pair by pair.
 
 % P3. Limits.
-\proposal{Transitive projection carries the error of each alignment into every later hop, so each hop can add sequences that are not homologous to the queried region, \pending{Y3}{precision per transitive depth}.
+\proposal{Transitive projection carries the error of each alignment into every later hop, so each hop can add sequences that are not homologous to the queried region.
+On 43 \emph{S.~cerevisiae} haplotypes, minimap2 aligned directly to the queried region 99.2\%, 96.6\% and 88.9\% of the bases that we projected at depth 1, 2 and 3 from the alignments of all pairs, and 99.2\%, 98.7\% and 96.8\% of those from the 5 nearest pairs, and 71\% of the bases without a direct alignment at depth 3 of all pairs came from regions at chromosome ends.
 impg projects only what the alignments hold, so a repeat that the aligner collapses, such as a tandem array aligned as one copy, reaches impg collapsed.
 The laced graph has no reference coordinates of its own, so we report its variants on the path of one sequence, here S288C.}
-\authornote{Open: we measure only recall per depth (Y3), not precision, needed for the first limit. An example of a collapsed repeat (ASP3 on AIS, 31,200 false bp from sweepga chaining) needs a measurement on the paper alignments.}
+\authornote{Open: precision measured on the 43 \emph{S. cerevisiae} haplotypes of sub48, wfmash alignments, 128 regions of up to 100 kb, not on the 176 haplotypes. An example of a collapsed repeat (ASP3 on AIS, 31,200 false bp from sweepga chaining) needs a measurement on the paper alignments.}
+% src: experiments/sub48/precision/precision.sub43.tsv and where.sub43.tsv (none, tree_5_2_0.05).
 % src: experiments/yeast235/README.md graph vs PGGB step (impg gfa2vcf -r S288C), notes ASP3 chaining test.
 
 % P4. Outlook.

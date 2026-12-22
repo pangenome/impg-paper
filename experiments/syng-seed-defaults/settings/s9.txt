@@ -1,0 +1,8 @@
+yeast w4.rule10 TILED 8 --syng-seed-walk-anchors 4 --syng-min-chain-ratio 0.1
+yeast time4.main BASE 8
+yeast w4 BASE 8 --syng-seed-walk-anchors 4
+yeast time4.b.rule10 TILED 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.1
+human w4.rule10 TILED 8 --syng-seed-walk-anchors 4 --syng-min-chain-ratio 0.1
+human time4.main BASE 8
+human w4 BASE 8 --syng-seed-walk-anchors 4
+human time4.b.rule10 TILED 8 --syng-seed-walk-anchors 3 --syng-min-chain-ratio 0.1

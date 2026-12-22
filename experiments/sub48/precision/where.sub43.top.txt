@@ -1,0 +1,2 @@
+top tiles: S288C#0#chrXII:400000 3.52 Mb, S288C#0#chrIX:0 3.30 Mb, S288C#0#chrVIII:500000 2.86 Mb, S288C#0#chrVI:0 2.77 Mb, S288C#0#chrXVI:900000 2.35 Mb, S288C#0#chrXII:1000000 2.25 Mb, S288C#0#chrI:0 2.15 Mb, S288C#0#chrI:200000 2.02 Mb, S288C#0#chrVII:0 1.90 Mb, S288C#0#chrXIV:700000 1.78 Mb, S288C#0#chrX:700000 1.77 Mb, S288C#0#chrIV:500000 1.67 Mb
+tiles holding half of the unaligned bp: 15

@@ -1,0 +1,13 @@
+runs 22831 bp 78752800; aligned to Ty 11240324 bp (0.1427), runs at least half Ty 2465
+length 100 to 1000: runs 10578 bp 4265125
+length 1000 to 5000: runs 6465 bp 16248838
+length 5000 to 7000: runs 1646 bp 9576544
+length 7000 to 20000: runs 3867 bp 41954506
+length 20000 to 1000000000: runs 275 bp 6707787
+longest not Ty 53|ACA#0#chrVIII|221152|259626 38474
+longest not Ty 74|AAR#0#chrXIII|762567|795000 32433
+longest not Ty 97|AAR#0#chrXIII|764013|796247 32234
+longest not Ty 10|CFF#1#chrII_10|27772|60000 32228
+longest not Ty 53|ALS_1a#0#chrVIII|225000|257017 32017
+example Ty 0|AMM_1a#0#chrI|20239|25487 5248
+example Ty 0|CLL#2#chrI_1|1389|7765 6376

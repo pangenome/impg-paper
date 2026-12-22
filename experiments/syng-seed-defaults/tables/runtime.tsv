@@ -75,6 +75,14 @@ yeast	syng.time3.b	query	184.63	856.17	384256
 yeast	syng.time3.b	refine0	96.25	744.84	544540
 yeast	syng.time3.main	query	117.94	434.88	382300
 yeast	syng.time3.main	refine0	51.72	395.34	462228
+yeast	syng.time4.b.rule10	query	157.61	616.92	384508
+yeast	syng.time4.b.rule10	refine0	75.22	575.35	542500
+yeast	syng.time4.main	query	119.67	439.30	379816
+yeast	syng.time4.main	refine0	53.48	401.39	448288
+yeast	syng.w4	query	143.69	594.57	384736
+yeast	syng.w4	refine0	74.21	563.90	470416
+yeast	syng.w4.rule10	query	132.24	467.98	380372
+yeast	syng.w4.rule10	refine0	55.64	418.21	511824
 human	a	query	643.63	2800.55	3156344
 human	a	refine0	537.83	2779.6	3524720
 human	a.ratio10	query	693.37	2791.07	3214912
@@ -141,3 +149,11 @@ human	time3.b	query	252.32	906.72	2318524
 human	time3.b	refine0	216.32	894.37	2600072
 human	time3.main	query	182.99	476.72	1995424
 human	time3.main	refine0	169.12	466.38	2106580
+human	time4.b.rule10	query	344.45	1043.39	2315228
+human	time4.b.rule10	refine0	314.05	1136.92	2507972
+human	time4.main	query	178.35	473.18	2019112
+human	time4.main	refine0	157.96	465.44	2070860
+human	w4	query	313.08	908.63	2194364
+human	w4	refine0	268.01	885.3	2227188
+human	w4.rule10	query	186.63	518.84	2137732
+human	w4.rule10	refine0	166.5	516.52	2336988

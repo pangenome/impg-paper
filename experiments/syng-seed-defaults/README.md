@@ -112,6 +112,8 @@ Transitive queries (30-transitive.sh, `-x -m 2`, 400 random yeast regions, 16 th
 | 4 then 3 then 2 in every hop (the PR) | 498 | 17,167 | 354.6 | 297.3 |
 | 4 then 3 then 2, 3 and 2 only in the first hop (branch exp/syng-first-hop) | 248 | 17,066 | 288.9 | 236.8 |
 
+Against the minimap2 truth (31-transitive-truth.py, 17,973 pairs with sequence), pairs with at least half of the true sequence, in the order of the table: 15,464 (86.0%), 15,885 (88.4%), 16,461 (91.6%), 16,370 (91.1%). True bp recovered: 0.8831, 0.9052, 0.9227, 0.9165. Of the 101 pairs that only the search in every hop finds, 51 overlap the true sequence. Human transitive queries are not measured.
+
 ## Graphs and the minimum shared run
 
 graph/01-graphs.sh, graph/02-score.py: `impg query -o gfa:syng` with a minimum run of 3, 4 or 5 consecutive shared syncmers. impg sets it to the walk length, and only the SYNG graph engine uses it (the default engine is pggb). Share of the aligned base pairs between each path and the path of the queried region (minimap2 -x asm20, primary chains) that the graph puts on one node base, for 3, 4 and 5: human (333 regions) 0.8398, 0.8397, 0.8397 and yeast (566 tiles) 0.6212, 0.6200, 0.6183. The choice between 3, 4 and 5 does not change the graphs in practice.

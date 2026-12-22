@@ -13,3 +13,10 @@ Before the implementation, `01-edge-queries.sh`, `02-compare.py` and `03-explain
 - The first version (15d7f64, `impg-tpaedge3`) always realigned both border segments. Medians, first version and ad6d792 (`13-time-cut.sh`, `time.cut.tsv`): 10000 bp (10 regions) 2.12 and 1.95 s; 100000 bp (10 regions) 2.91 and 2.70 s; 1000000 bp (10 regions) 4.52 and 3.22 s; 10000000 bp (10 regions) 10.36 and 3.43 s. The times in `time.hprc.tsv` are of the first version.
 
 Why the first version grew with the region (`11-cuts.sh`, `cuts.hprc.tsv`, `12-segments.sh`): the region cuts about 1,000 alignment ends at every size, but the segments are long (median of the mean segment 47 to 87 kb, except 15 kb in 1000000_008), a 10 kb region usually falls in one segment (448 of 515 alignments) and a longer one needs two, and alignments that lie inside the region are realigned at both ends although the file already stores those ends (10000000_000: 3,936 of 4,968 alignments, 8,073 segments aligned, 1,032 cut ends). Reading index and tracepoints alone (`--approximate`) takes 0.29 s of 9.21 s there. Decompression and alignment were not timed apart (no perf on octopus09).
+
+## Every tracepoint type (2026-12-22)
+
+The HPRC files are EB-TP (edit-bounded, at most 128 edits per segment, 466 of 466) and the two yeast12 files EB-TP with 32, so the tests above did not cover DB-TP (diagonal-bounded) and FL-TP (fixed length, FastGA).
+14-mktpa.rs writes the yeast12 FastGA PAF as EB-TP and DB-TP (32, each as standard, variable and mixed) and FL-TP (100, with and without differences). 14-tracepoint-types.sh compares border-only (impg 3004c0d) with the full CIGAR (33fca0d) on 128 tiles of 100 kb (a) and 1,224 windows of 777 bp (b), one hop and `-x`: 32 comparisons, 1,353,576 rows, 0 different (`yeast12.tptypes.tsv`).
+The rows equal to the PAF are 97.9% to 99.9%, the same count for full and border-only: a segment realigned with WFA can place an indel elsewhere than the PAF.
+On 777 bp windows border-only does not save time (EB-TP 1.39 and 1.16 s, DB-TP 9.78 and 10.36 s user), because both borders fall in few segments. DB-TP segments cost more to realign.

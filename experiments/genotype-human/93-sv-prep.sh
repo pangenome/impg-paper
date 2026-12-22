@@ -37,25 +37,29 @@ asm)
 partition)
   T=$2; mkdir -p "$SP/tmp"; cd "$SP"; L=$RS/hgsvcv3.bychrom; CHRS=$(ls "$L" | sed 's/.ids.txt//' | sort -V)
   for c in $CHRS; do awk -v c="$c" '{print $1 "\t" c}' "$L/$c.ids.txt"; done > contig2chr.tsv
-  dup=$(cut -f1 contig2chr.tsv | sort | uniq -d | wc -l); [ "$dup" -eq 0 ] || { log "$dup contigs listed for more than one chromosome"; exit 1; }
+  # COSIGT's chr1 list also holds the contigs of chr10-19 and its chr2 list those of chr20-22 (a prefix match): kept as published,
+  # such a contig goes to both FASTAs. Any other contig listed twice stops the run.
+  bad=$(awk -F'\t' '{s[$1] = s[$1] "," $2} END {for (i in s) if (s[i] !~ /^,chr[0-9XY]+$/ && s[i] !~ /^,chr1,chr1[0-9]$/ && s[i] !~ /^,chr2,chr2[0-2]$/) n++; print n + 0}' contig2chr.tsv)
+  [ "$bad" -eq 0 ] || { log "$bad contigs listed for more than one chromosome, not by prefix"; exit 1; }
+  log "contigs listed in two chromosomes: $(cut -f1 contig2chr.tsv | sort | uniq -d | wc -l)"
   log "published lists: $(wc -l < contig2chr.tsv) contigs, $(echo $CHRS | wc -w) chromosomes, $(grep -c '^chm13v2#' contig2chr.tsv) CHM13 contigs"
   split_one() { local f=$1 b p; b=$(basename "$f" .fasta.gz); [ -s "tmp/$b.done" ] && return 0
     p="${b%%.*}#$(hap_of "$b")#"
-    zcat "$f" | awk -v b="$b" -v p="$p" 'BEGIN {while ((getline l < "contig2chr.tsv") > 0) {split(l, a, "\t"); c[a[1]] = a[2]}}
-      /^>/ {n = p substr($1, 2); out = (n in c) ? "tmp/" c[n] "/" b ".fa" : ""; if (out != "") {kept++; print n > "tmp/" b ".names"; print ">" n > out; next} else dropped++}
-      out != "" {print > out}
+    zcat "$f" | awk -v b="$b" -v p="$p" 'BEGIN {while ((getline l < "contig2chr.tsv") > 0) {split(l, a, "\t"); c[a[1]] = c[a[1]] " " a[2]}}
+      /^>/ {n = p substr($1, 2); k = (n in c) ? split(c[n], o, " ") : 0; for (i = 1; i <= k; i++) print ">" n > ("tmp/" o[i] "/" b ".fa"); if (k) {kept++; print n > ("tmp/" b ".names")} else dropped++; next}
+      {for (i = 1; i <= k; i++) print > ("tmp/" o[i] "/" b ".fa")}
       END {print kept + 0, dropped + 0 > "tmp/" b ".counts"}'
     echo done > "tmp/$b.done"; }
   export -f split_one hap_of log
   for c in $CHRS; do mkdir -p "tmp/$c"; done
   ls "$SA"/*.fasta.gz | xargs -P "$T" -I{} bash -c 'set -euo pipefail; split_one {}'
-  zcat "$CHM13" | awk 'BEGIN {while ((getline l < "contig2chr.tsv") > 0) {split(l, a, "\t"); c[a[1]] = a[2]}}
-    /^>/ {n = "chm13v2#1#" substr($1, 2); out = (n in c) ? "tmp/" c[n] "/chm13.fa" : ""; if (out != "") {print ">" n > out; print n > "tmp/chm13.names"; next}}
-    out != "" {print > out}'
+  zcat "$CHM13" | awk 'BEGIN {while ((getline l < "contig2chr.tsv") > 0) {split(l, a, "\t"); c[a[1]] = c[a[1]] " " a[2]}}
+    /^>/ {n = "chm13v2#1#" substr($1, 2); k = (n in c) ? split(c[n], o, " ") : 0; for (i = 1; i <= k; i++) print ">" n > ("tmp/" o[i] "/chm13.fa"); if (k) print n > "tmp/chm13.names"; next}
+    {for (i = 1; i <= k; i++) print > ("tmp/" o[i] "/chm13.fa")}'
   for b in "$SA"/*.fasta.gz; do b=$(basename "$b" .fasta.gz); log "$b: kept dropped contigs $(cat "tmp/$b.counts")"; done
   cat tmp/*.names | sort > found.txt
-  miss=$(cut -f1 contig2chr.tsv | sort | comm -23 - found.txt | wc -l)
-  [ "$miss" -eq 0 ] || { log "$miss listed contigs not found: $(cut -f1 contig2chr.tsv | sort | comm -23 - found.txt | head -5 | paste -sd,)"; exit 1; }
+  miss=$(cut -f1 contig2chr.tsv | sort -u | comm -23 - found.txt | wc -l)
+  [ "$miss" -eq 0 ] || { log "$miss listed contigs not found: $(cut -f1 contig2chr.tsv | sort -u | comm -23 - found.txt | head -5 | paste -sd,)"; exit 1; }
   printf 'chromosome\tfasta\n' > assemblies.tsv
   for c in $CHRS; do
     [ -s "$c.fa.gz.fai" ] || { cat tmp/"$c"/*.fa | bgzip -@ "$T" > "$c.fa.gz.part"; mv "$c.fa.gz.part" "$c.fa.gz"; samtools faidx "$c.fa.gz"; }

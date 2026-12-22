@@ -75,9 +75,9 @@ if [ -s "$C/impg.norm.vcf" ]; then
   python3 -I "$HERE/vcf_compare.py" "$C/impg.norm.vcf" "$C/pggb.norm.vcf" > "$C/vcf_compare.tsv"
   cat "$C/vcf_compare.tsv" >&2
   # strict haplotype-aware comparison (user 2026-12-12, experiments/indel-concordance): vcfwave + bcftools norm -f,
-  # PGGB top level, rtg vcfeval per haplotype, impg and PGGB each against minimap2 calls; writes $C/strict/strict.tsv
+  # vcfbub -l 0 -a 10000 on both VCFs, rtg vcfeval per haplotype, impg and PGGB each against minimap2 calls; writes $C/strict/strict.tsv
   D_IC=$HERE/indel-concordance
-  TOOLS="$TOOLS" bash "$D_IC/strict-compare.sh" "$C/impg.vcf" "$C/impg.gfa" "$PVCF" "$PGFA" "$C/chrV.fa.gz" "$REFP" "$C/strict" > "$C/strict.log" 2>&1 \
+  STRICT_POP=${STRICT_POP:-vcfbub} TOOLS="$TOOLS" bash "$D_IC/strict-compare.sh" "$C/impg.vcf" "$C/impg.gfa" "$PVCF" "$PGFA" "$C/chrV.fa.gz" "$REFP" "$C/strict" > "$C/strict.log" 2>&1 \
     || { failed+=(chrV.strict); log "chrV strict comparison failed, see $C/strict.log"; }
   [ -s "$C/strict/strict.tsv" ] && cat "$C/strict/strict.tsv" >&2
 fi

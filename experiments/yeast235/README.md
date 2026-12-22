@@ -1,6 +1,6 @@
 # Yeast 235: every analysis of the paper from one FASTA file
 
-Goal: run every analysis of Figures 2 to 5 and the supplement from one input, a yeast FASTA file, with every step profiled (wall time, CPU time, peak memory, disk). `run-subset.sh yeast12` runs all of it on 12 haplotypes (2026-12-11 wall times: alignments 49 min; analyses: region 48 min, graph 90 min of which 76 min were two hung `impg partition -o gfa` runs, Fig. 5 3.4 min, genotyping 3.1 min; see below); `run-subset.sh scrap135-outgroups` is the paper run, the same command on the full input.
+Goal: run every analysis of Figures 2 to 5 and the supplement from one input, a yeast FASTA file, with every step profiled (wall time, CPU time, peak memory, disk). `run-subset.sh yeast12` runs all of it on 12 haplotypes (wall times below); `run-subset.sh scrap135-outgroups` is the paper run, the same command on the full input.
 
 ## Input
 
@@ -91,7 +91,7 @@ scripts/run-subset.sh scrap135-outgroups > logs/run-subset.scrap135-outgroups.lo
 
 `run-subset.sh SUB` runs steps 2 to 8 on `input/SUB.fa` (SYNG on `input/SUB-cer.fa`). The analyses write into `analysis/SUB/`; every impg call goes through `timed` (`config.sh`), which appends name, exit status, wall s, user s, sys s, peak RSS KiB and end time to `analysis/SUB/steps.tsv`; `analysis/SUB/scripts.tsv` has one line per analysis script. An analysis script that fails does not stop the next ones, and `run-subset.sh` exits 1 at the end.
 
-Steps 3 and 5 to 8 run on the 12 alignment sets (FastGA all pairs; wfmash all pairs, `giant:0.99`, `tree:5:2:0.05`; each in PAF, 1ALN and TPA) and on the SYNG index where impg accepts it. With impg d98a430, `refine`, `similarity`, `depth` and `untangle` exit 1 on a `.syng` index ("Unsupported alignment format"), and `query -o paf` is rejected, so SYNG runs only `query`, `partition` and the genotyping.
+Steps 3 and 5 to 8 run on the 12 alignment sets (FastGA all pairs; wfmash all pairs, `giant:0.99`, `tree:5:2:0.05`; each in PAF, 1ALN and TPA) and on the SYNG index where impg accepts it. The scripts run SYNG only in `query`, `partition` and the genotyping.
 
 ### Analyses
 
@@ -117,21 +117,24 @@ Steps 3 and 5 to 8 run on the 12 alignment sets (FastGA all pairs; wfmash all pa
 
 `fig/mockups.py` draws the figures; the human panels (Fig. 4c COSIGT, Fig. S1d HPRC) are outside this experiment.
 
-## yeast12 run, 2026-12-11 (impg d98a430, lambda01)
+## yeast12 run, 2026-12-22 (impg e6a5f90, octopus06, 32 threads)
 
-Alignments and SYNG came from `run-subset.sh yeast12` (logs/run-subset.yeast12.dev.log), the analyses from the same steps run after it (logs/analyses.yeast12.log, then reruns of 05, 06 part b, 07 and 08 after the script fixes listed in the commit). Costs per impg call are in `analysis/yeast12/steps.tsv` (764 rows).
+Every one of the 766 impg, PGGB and scoring calls in `steps.tsv` exited 0, and all 65 region graphs and the chrV graph gave a VCF. Alignments and SYNG index: 47 min. Output: octopus06:/scratch/guarracino/tmp/impg-paper/quickcheck/analysis/yeast12. Wall time: 05-region 3,842 s, 06-graph 8,269 s (peak memory 35.8 GiB), 07-fig5 189 s, 08-genotype 160 s.
 
-What worked, with numbers:
-- CUP1: the 30-mer S288C#0#chrVIII:213043-213072 occurs 11 times in S288C#0, 6 in AIC#0, 2 in CIH#1, 0 elsewhere; `count_copies.py` (identity >= 0.80) gives S288C#0 11, AIC#0 6, AIS#1 4, CIH#1 3, CIH#2 3, ABA#0 1, AIS#2 1, and every copy lies inside the `impg query -d 10k` interval of its haplotype (FastGA, wfmash and SYNG).
-- Recall of 100 kb S288C tiles (`-x -m 1`): wfmash giant:0.99 0.388 of wfmash all pairs (0.921 at `-m 3`), tree:5:2:0.05 1.000; SYNG 0.987 of FastGA on the S. cerevisiae haplotypes, with 30,969,773 bp more than FastGA.
-- Introgression positive control (FastGA PAF): AIS#2 chrVI 284,000 of 285,396 bp called S. kudriavzevii, chrVII 1,077,000 of 1,082,781 bp, AIS#1 chrIV left end 45,000 of 46,370 bp, 0 bp outside the expected contigs.
-- Genotyping (SYNG panel of 7 S. cerevisiae haplotypes): windows with both haplotypes correct, by bp, 0.4735 (2X), 0.4778 (5X), 0.5278 (10X), 0.5050 (30X) for the held-out BBF; 0.6815 for the AIS reads ERR8603840 (107X).
-- chrV, 21 contigs of 12 haplotypes: `impg graph` 157 s, 2.49 GB, PGGB 136 s, 2.67 GB; every path of both graphs spells its contig.
-- Partition + lace on wfmash giant:0.99: 358 partitions, 514 partition graphs, laced graph with 299 paths all equal to their input, 143,170 bp (11 short contigs) without a path.
+- CUP1: the 30-mer S288C#0#chrVIII:213043-213072 occurs 11 times in S288C#0, 6 in AIC#0, 2 in CIH#1, 0 elsewhere. `count_copies.py` (identity >= 0.80) finds 33 copies: S288C#0 11, AIC#0 6, AIS#1 4, CIH#1 3, CIH#2 3, one each in ABA#0, AIS#2, CBS432#0, YPS138#0, CR85#0 and ZP591#0. The `impg query` interval holds 33 of 33 with FastGA, 31 with wfmash (not CR85#0 and ZP591#0) and 29 of the 29 S. cerevisiae copies with SYNG, whose index holds only S. cerevisiae.
+- Recall of 100 kb S288C tiles: wfmash giant:0.99 finds 0.3878 of the bp of wfmash all pairs at `-x -m 1` and 0.9316 at `-m 3`, tree:5:2:0.05 1.0000 and 0.9914. SYNG finds 0.9810 of the FastGA bp on the S. cerevisiae haplotypes at `-m 1`, with 31,386,436 bp more than FastGA.
+- Introgression positive control (FastGA PAF): AIS#2 chrVI 283,000 of 285,396 bp called S. kudriavzevii, chrVII 1,069,000 of 1,082,781 bp, AIS#1 chrIV left end 46,000 of 46,370 bp, 0 bp outside the expected contigs.
+- Genotyping (SYNG panel of 7 S. cerevisiae haplotypes): windows with both haplotypes correct, by bp, 0.5479 (2X), 0.5737 (5X), 0.5719 (10X), 0.5836 (30X) for the held-out BBF, 0.8190 for the AIS reads ERR8603840.
+- Partition + lace: every path of the five laced graphs spells its input.
 
-What failed in impg d98a430 (reported, not fixed here):
-- `impg partition -o gfa` (and `impg graph`) exit 1 when a partition holds only an all-N sequence: FastGA `FAtoGDB: Missing sequence entry`, wfmash `reference sketch is empty`. Hit by FastGA PAF and SYNG. Reproduction in `analysis/yeast12/graph/allN-repro/` (AIS#2#chrIV:997514-1002513, 5,000 N).
-- `impg partition -o gfa` hung on wfmash all pairs and tree:5:2:0.05: no log line for 54 and 19 min, 0% CPU, 3,489 and 7,393 threads all in `futex_wait_queue`; killed (exit 143). Peak RSS of the four runs 86 to 126 GB.
-- `impg gfa2vcf` exits 1 with "native Rust VCF extraction does not yet emit mixed variant types at one site" on 53 of 65 region graphs and on the chrV graph, so Fig. 3b concordance with PGGB is not computed.
-- On a `.syng` index `refine`, `similarity`, `depth` and `untangle` exit 1 ("Unsupported alignment format").
-- Killed partition runs leave their temp files (`.tmp*.fa`, `.tmp*.paf`) in the working directory.
+| input | partitions | `partition -o gfa` s | paths | bp without a path |
+|---|---|---|---|---|
+| FastGA all pairs | 225 | 1,530 | 300 | 57,377 |
+| wfmash all pairs | 282 | 1,078 | 300 | 57,377 |
+| wfmash giant:0.99 | 362 | 909 | 299 | 143,170 |
+| wfmash tree:5:2:0.05 | 283 | 973 | 300 | 57,377 |
+| SYNG (S. cerevisiae) | 244 | 461 | 227 | 0 |
+
+- chrV, 21 contigs of 12 haplotypes: `impg graph` 82 s, 2.77 GiB, PGGB 366 s, 2.72 GiB. Every path of both graphs spells its contig.
+- Variants on chrV after `vcfbub -l 0 -a 10000` and vcfwave on both VCFs, scored per haplotype against minimap2 (`-x asm20`) with rtg vcfeval: impg recall 0.9918, precision 0.9958, PGGB 0.9964 and 0.9965. impg and PGGB share 109,104 variants, of 116,612 in impg and 118,017 in PGGB. Fig. 3d (impg 69a9964, same sequences) has 0.9918 and 0.9958 for impg.
+- With only the top-level sites (LV=0) instead of vcfbub, impg recall is 0.9423 and PGGB recall 0.9893: impg keeps inversions since #457, and one top-level allele over 10 kb hides the sites inside it. `06-graph.sh` therefore runs vcfbub (`STRICT_POP=vcfbub`).

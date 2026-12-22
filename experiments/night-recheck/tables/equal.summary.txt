@@ -1,0 +1,72 @@
+old vs main: 286 identical of 286
+old vs tpab: 286 identical of 286
+1 vs 32 threads: 240 identical of 240
+old: PAF vs TPA: 49 identical of 71
+  differs: old paf ACT1.bedpe
+  differs: old paf ACT1.paf
+  differs: old paf ASP3.bedpe
+  differs: old paf ASP3.paf
+  differs: old paf CUP1.bedpe
+  differs: old paf CUP1.d10k.similarity.tsv
+  differs: old paf CUP1.d10k.t1.bed
+  differs: old paf CUP1.d10k.t1.gfa
+  differs: old paf CUP1.d10k.t32.bed
+  differs: old paf CUP1.d10k.t32.gfa
+  differs: old paf CUP1.d25k.similarity.tsv
+  differs: old paf CUP1.d25k.t1.bed
+  differs: old paf CUP1.d25k.t1.gfa
+  differs: old paf CUP1.d25k.t32.bed
+  differs: old paf CUP1.d25k.t32.gfa
+  differs: old paf CUP1.paf
+  differs: old paf CUP1.support.bed
+  differs: old paf ENA.bedpe
+  differs: old paf ENA.paf
+  differs: old paf MAL1.bedpe
+  differs: old paf MAL1.paf
+  differs: old paf tiles.x.bed
+main: PAF vs TPA: 49 identical of 71
+  differs: main paf ACT1.bedpe
+  differs: main paf ACT1.paf
+  differs: main paf ASP3.bedpe
+  differs: main paf ASP3.paf
+  differs: main paf CUP1.bedpe
+  differs: main paf CUP1.d10k.similarity.tsv
+  differs: main paf CUP1.d10k.t1.bed
+  differs: main paf CUP1.d10k.t1.gfa
+  differs: main paf CUP1.d10k.t32.bed
+  differs: main paf CUP1.d10k.t32.gfa
+  differs: main paf CUP1.d25k.similarity.tsv
+  differs: main paf CUP1.d25k.t1.bed
+  differs: main paf CUP1.d25k.t1.gfa
+  differs: main paf CUP1.d25k.t32.bed
+  differs: main paf CUP1.d25k.t32.gfa
+  differs: main paf CUP1.paf
+  differs: main paf CUP1.support.bed
+  differs: main paf ENA.bedpe
+  differs: main paf ENA.paf
+  differs: main paf MAL1.bedpe
+  differs: main paf MAL1.paf
+  differs: main paf tiles.x.bed
+tpab: PAF vs TPA: 49 identical of 71
+  differs: tpab paf ACT1.bedpe
+  differs: tpab paf ACT1.paf
+  differs: tpab paf ASP3.bedpe
+  differs: tpab paf ASP3.paf
+  differs: tpab paf CUP1.bedpe
+  differs: tpab paf CUP1.d10k.similarity.tsv
+  differs: tpab paf CUP1.d10k.t1.bed
+  differs: tpab paf CUP1.d10k.t1.gfa
+  differs: tpab paf CUP1.d10k.t32.bed
+  differs: tpab paf CUP1.d10k.t32.gfa
+  differs: tpab paf CUP1.d25k.similarity.tsv
+  differs: tpab paf CUP1.d25k.t1.bed
+  differs: tpab paf CUP1.d25k.t1.gfa
+  differs: tpab paf CUP1.d25k.t32.bed
+  differs: tpab paf CUP1.d25k.t32.gfa
+  differs: tpab paf CUP1.paf
+  differs: tpab paf CUP1.support.bed
+  differs: tpab paf ENA.bedpe
+  differs: tpab paf ENA.paf
+  differs: tpab paf MAL1.bedpe
+  differs: tpab paf MAL1.paf
+  differs: tpab paf tiles.x.bed

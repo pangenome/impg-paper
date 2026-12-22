@@ -7,6 +7,6 @@ impg branch `feat/tpa-edge-projection` (15d7f64, on top of `feat/tpa-record-offs
 - `depth --use-BFS` panics in both builds with TPA and .1aln (no sequence index passed), so it is not compared. The gfa rows of `yeast12.commands.tsv` failed in both builds (no FastGA beside the binary), `09-gfa.sh` repeats them with the poa engine: 8 of 8 identical.
 - Border-only: query (bed, fasta, maf, gfa), similarity, partition, transitive refine, the cut-point step of untangle.
 - Full CIGAR: paf, bedpe (gi and bi), `--min-result-identity`, untangle scoring, direct refine. Direct refine caches full CIGARs for up to thousands of flank pairs: borders per pair gave the same regions but were slower (`08-refine.sh`: y12.fastga.tpa, 20 regions, 4.65 against 52.21 s).
-- Times on HPRC, medians, full against border-only: 10 kb 1.98 and 2.05 s, 100 kb 3.10 and 2.91 s (10 regions each), 1 Mb 12.44 and 4.83 s (5 regions) (`10-time.sh`).
+- Times on HPRC, medians of full, border-only and approximate (`10-time.sh`, `time.hprc.tsv`): 10000 bp (10 regions) 1.98, 2.05, 0.10 s; 100000 bp (10 regions) 3.10, 2.91, 0.09 s; 1000000 bp (10 regions) 12.58, 4.61, 0.10 s; 10000000 bp (3 regions) 109.27, 6.96, 0.18 s.
 
 Before the implementation, `01-edge-queries.sh`, `02-compare.py` and `03-explain.py` simulated it with exact 200 bp queries at both region ends: 840,875 of 841,472 borders equal to exact, the 597 others were pairing errors of the script, approximate 512,742.

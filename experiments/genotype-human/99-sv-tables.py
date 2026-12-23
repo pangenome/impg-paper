@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Accuracy of one benchmark (95-sv-run.sh score, or a partial score) from 07-score.py: haplotype QVs > 33 per method, on
-sample-regions with exactly 2 true haplotypes. Two blocks: (1) every region: SYNG and the published COSIGT and Locityper;
+sample-regions with exactly 2 true haplotypes. Two blocks: (1) every region: the methods that finished all of them, and the published COSIGT and Locityper;
 (2) the regions that every method has finished for every sample. Same sample-regions for every method of a block.
 Usage: 99-sv-tables.py SCORE.tsv PUBLISHED.tsv.gz|- OUT.tsv"""
 import csv, gzip, sys
@@ -22,10 +22,11 @@ if pub != '-':
 run = ['cosigt', 'impg.fastga', 'impg.wfmash', 'impg.syng']; P = ['cosigt.published', 'locityper.published'] if pub != '-' else []
 bad = {k[1] for k in truth for m in run if by.get((m, k), 'unfinished') == 'unfinished'}
 reg = sorted({k[1] for k in truth})
+full = [m for m in run if all(by.get((m, k), 'unfinished') != 'unfinished' for k in truth)]
 print(f'{len(truth)} sample-regions with 2 true haplotypes, {len(reg)} regions, {len(reg) - len(bad)} finished by all of {run}', file=sys.stderr)
 with open(out, 'w') as o:
     o.write('block\tmethod\tregions\tsample_regions\thaplotypes\tno_call\thigh_qv\thigh_qv_percent\tcalls_grch38\n')
-    for b, ms, keep in (('all_regions', P + ['impg.syng'], lambda k: True), ('finished_by_all', P + run, lambda k: k[1] not in bad)):
+    for b, ms, keep in (('all_regions', P + full, lambda k: True), ('finished_by_all', P + run, lambda k: k[1] not in bad)):
         ks = sorted(k for k in truth if keep(k) and all((m, k) in by for m in ms))
         print(f'{b}: {sum(keep(k) for k in truth) - len(ks)} sample-regions dropped, absent from the published table', file=sys.stderr)
         for m in ms:

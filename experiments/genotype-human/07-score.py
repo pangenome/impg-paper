@@ -43,6 +43,7 @@ if FULL:
         METHODS = ('cosigt.ours', 'graph.cosigtmode')
     if os.environ.get('FAIR'):   # 32-fair.sh: COSIGT steps, impg graph path and impg SYNG path rerun with the same threads
         METHODS = ('cosigt', 'cosigt.ours', 'cosigt.fair', 'graph.fair', 'graph.wfmash', 'graph.wfmash.k101', 'graph.wfmash.poa', 'graph.wfmash.both', 'graph.wfmash.tux', 'graph.det', 'syng.fair') + tuple(EXTRA)
+    if os.environ.get('SCORE_PUB') == '': METHODS = tuple(m for m in METHODS if m != 'cosigt.ours')   # crossed tests: F holds HG00733 calls from another panel
     SYNGD = f'{F}/syng'
     def gdir(s): return f'{F}/graph'
 def depth_of(s): return s.split('_')[1] if '_' in s else '30X'

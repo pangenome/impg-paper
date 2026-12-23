@@ -26,7 +26,9 @@ one_reads)
   samtools quickcheck "$OUT/reads/$s/realigned.bam"; echo 0 > "$OUT/reads/$s.done";;
 one_genotype)
   t=$2; s=$3; T=$4; export $(env_of "$t"); n=$(wc -l < "$BED")
-  while [ ! -s "$H/go" ] || [ ! -s "$OUT/db.$LV.done" ] || [ ! -s "$OUT/reads/$s.done" ]; do sleep 30; done
+  # several augment instances can share a database (one lock per region): wait until every region is done
+  augmented() { [[ $LV = 1.2.0* ]] || { [ "$(ls "$OUT/db.$LV"/loci/*/haplotypes-basis.fa.gz 2>/dev/null | wc -l)" -eq "$n" ] && ! ls "$OUT/db.$LV"/loci/*/augment.lock > /dev/null 2>&1; }; }
+  while [ ! -s "$H/go" ] || [ ! -s "$OUT/db.$LV.done" ] || [ ! -s "$OUT/reads/$s.done" ] || ! augmented; do sleep 30; done
   [ "$(ls "$OUT/gt.$LV/$s"/loci/*/res.json.gz 2>/dev/null | wc -l)" -eq "$n" ] && exit 0
   bash "$H/100-locityper.sh" genotype "$s" "$T" > "$H/logs/$t.$s.genotype.$LV.log" 2>&1
   [ "$(ls "$OUT/gt.$LV/$s"/loci/*/res.json.gz | wc -l)" -eq "$n" ];;

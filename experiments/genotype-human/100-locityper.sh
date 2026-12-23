@@ -6,7 +6,7 @@
 set -euxo pipefail
 source "${CONF:-$(dirname "$0")/config.sh}"
 L=$ROOT/ci-tmp/locityper; mkdir -p "$OUT"; cd "$OUT"
-LOC="apptainer exec -B $ROOT,$OUT $L/containers/locityper-$LV.sif"
+LOC="apptainer exec -B $ROOT,/moosefs $L/containers/locityper-$LV.sif"
 JF=$L/GRCh38.primary.k25.jf; step=$1
 case $step in
   ref) timed "$L/steps.tsv" jellyfish $LOC jellyfish count --canonical --lower-count 2 --out-counter-len 2 --mer-len 25 --threads "$2" --size 3G --output "$JF" "$REF";;
@@ -17,7 +17,7 @@ case $step in
     log "$(ls -d db.$LV/loci/*/ | wc -l) regions in the database";;
   reads)
     h=$(dirname "$(readlink -f "$0")")
-    { cut -f1-3 "$BED"; echo -e 'chr17\t72062000\t76562000'; awk -v OFS='\t' '$2 < 1e7 {print $1, 0, $2}' "$REF.fai"; } > reads.bed
+    { cut -f1-3 "$BED"; echo -e 'chr17\t72062000\t76562000'; awk -v OFS='\t' '$2 < 1e7 {print $1, 0, $2}' "$REF.fai"; } > reads.bed.$$; mv reads.bed.$$ reads.bed   # several persons at a time
     READS_OUT=$OUT/reads READS_BED=$OUT/reads.bed bash "$h/03-reads.sh" "$2" "$3";;
   genotype)
     s=$2; T=$3; mkdir -p "pre.$LV" "gt.$LV"

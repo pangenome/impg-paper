@@ -712,11 +712,11 @@ CMRG results (`tables/r38.accuracy.tsv`, scored with `07-score.py`, FULL=1 FAIR=
 |---|---|---|---|
 | COSIGT published table | 23,142 (93.89%) | 12,208 of 12,324 (99.06%) | 139 |
 | COSIGT rerun | 23,113 (93.77%) | 12,324 (by definition) | 152 |
-| impg FastGA | 23,236 (94.27%) | 11,385 (92.38%) | 53 |
-| impg wfmash | 23,277 (94.44%) | 11,420 (92.66%) | 55 |
-| impg SYNG | 23,486 (95.29%) | 7,705 (62.52%) | 97 |
+| impg FastGA | 23,239 (94.28%) | 11,385 (92.38%) | 53 |
+| impg wfmash | 23,279 (94.45%) | 11,420 (92.66%) | 55 |
+| impg SYNG | 23,530 (95.46%) | 7,705 (62.52%) | 97 |
 
-On the 23 samples never run before (`new` rows): COSIGT rerun 13,935 of 14,918 (93.41%), FastGA 13,999 (93.84%), wfmash 14,020 (93.98%), SYNG 14,246 (95.50%). Reproducibility (`tables/r38.repro_r464.tsv`): on the 15 samples of r464, FastGA and wfmash call the same pair in 4,865 of 4,865 sample-regions, and SYNG in 3,242 of 3,242 (10 samples, because r464 ran SYNG on the holdout only).
+On the 23 samples never run before (`new` rows): COSIGT rerun 13,935 of 14,918 (93.41%), FastGA 14,001 (93.85%), wfmash 14,022 (93.99%), SYNG 14,265 (95.62%). Scores redone on 2026-12-23: `07-score.py` compared the soft-masked (lowercase) bases of CHM13 as mismatches, now it writes upper-case sequences. Before the fix FastGA had 23,236, wfmash 23,277 and SYNG 23,486, the COSIGT rerun does not change (23,113). The other tables scored before 2026-12-23 (`fair`, `holdout`, `idf`, `cnvar`, `r461`, `r464`) keep the old scores, which underrate CHM13 calls. Reproducibility (`tables/r38.repro_r464.tsv`): on the 15 samples of r464, FastGA and wfmash call the same pair in 4,865 of 4,865 sample-regions, and SYNG in 3,242 of 3,242 (10 samples, because r464 ran SYNG on the holdout only).
 Time and memory (`tables/r38.time.tsv`, sums of GNU time over all steps): COSIGT 27.12 h wall-sum, 67.02 CPU h, 2,452 MB peak RSS. FastGA 18.18 h, 35.27 CPU h, 2,633 MB. wfmash 18.62 h, 44.66 CPU h, 4,574 MB. SYNG 9.81 h, 23.81 CPU h, 3,097 MB (2.11 h wall of it is the one SYNG index).
 These times are contended, so they are not comparable between tools (`tables/r38.contention.tsv`): from about 17:30 CET slurm jobs of other projects (HiC-Pro bowtie2 and pigz) ran on tux06, tux08 and tux09. Outside load during each run window: COSIGT 63.94 core-hours, more than 8 outside cores in 108 of 214 minutes (peak 53.7 cores). FastGA 17.98 core-hours, 27 of 140 minutes (peak 91.1). wfmash 3.10 core-hours, 6 of 143 minutes (peak 9.2). SYNG 44.88 core-hours, 34 of 34 monitored minutes (peak 90.3). The user decided (2026-12-21) that timing on idle nodes is a later task.
 

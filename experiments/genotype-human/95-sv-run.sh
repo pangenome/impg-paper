@@ -21,7 +21,7 @@ node)
   rsync -a "$S0/" "$LS/scripts/"; rsync -a "$M4/impg" "$M4/impg.commit" "$LS/"; [ "$(cat "$LS/impg.commit")" = 9d150eceb12466aadcfa43a4e135ab757fd69c43 ]
   echo "$SAMPLES" > "$LS/samples.txt"; ln -sfn "$L/lib" "$LS/lib"; ln -sfn "$L/bin" "$LS/bin"; ln -sfn "$L/in/cosigt_smk" "$LS/in/cosigt_smk"
   [ ! -d "$L/sandbox" ] || ln -sfn "$L/sandbox" "$LS/sandbox"
-  if [ "$TEST" = sv-hgsvc ]; then rsync -a "$SV/partitions/" "$LS/in/partitions/"; else [ "$(ls "$LP"/*.fa.gz | wc -l)" -eq 22 ]; ln -sfn "$LP" "$LS/in/partitions"; fi
+  if [ "$TEST" = sv-hgsvc ]; then rsync -a "$SV/partitions/" "$LS/in/partitions/"; else for c in $(cut -f1 "$BED" | sort -u); do [ -s "$LP/$c.fa.gz" ]; done; ln -sfn "$LP" "$LS/in/partitions"; fi
   for d in minimap2 metadata impg bedtools; do rsync -a "$SV/cosigt-run/results/$d" "$LS/in/cosigt-run/results/"; done
   for c in $(ls "$LS/in/cosigt-run/results/minimap2"); do for x in "" .fai .gzi; do ln -sfn "$LS/in/cosigt-run/results/minimap2/$c/$c.fasta.gz$x" "$LS/in/graph-ref/$c.grch38.fa.gz$x"; done; done
   mkdir -p "$LS/in/recruit"; for s in $SAMPLES; do [ -s "$SV/recruit/$s.done" ] || { log "$s: reads not done"; exit 1; }

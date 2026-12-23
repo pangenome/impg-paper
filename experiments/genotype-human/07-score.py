@@ -126,7 +126,7 @@ def orientations(c, r):
 def faidx(fa, name, rc, out):
     seq = subprocess.run(['samtools', 'faidx', fa, name] + (['-i'] if rc else []), check=True, capture_output=True, text=True).stdout
     if not seq.startswith('>'): raise SystemExit(f'samtools faidx {fa} {name}: no sequence')
-    open(out, 'w').write(seq)
+    h, body = seq.split('\n', 1); open(out, 'w').write(h + '\n' + body.upper())   # CHM13 is soft-masked, compute_qv is case-sensitive
 def one_region(reg):
     c, st, en, gene = reg; r = f'{c}_{st}_{en}'
     fa = f'{R}/bedtools/getfasta/{c}/{r}/{r}.fasta.gz'

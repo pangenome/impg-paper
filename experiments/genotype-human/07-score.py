@@ -2,8 +2,8 @@
 """Score haplotype calls with COSIGT's benchmark module definitions (cosigt 4b345e6 workflow/rules/benchmark.smk,
 scripts/benchmark_prepare.sh, benchmark_qv.sh, compute_qv.cpp run from its edlib 1.2.7 container):
  - sequences come from COSIGT's region FASTA (bedtools/getfasta/CHR/REGION/REGION.fasta.gz), oriented to the reference
-   (COSIGT orients them with odgi flip --ref-flips; we reverse-complement a sequence when most of its aligned bp in
-   COSIGT's unfiltered impg projection, REGION.bedpe.gz, are on the minus strand);
+   (COSIGT orients them with odgi flip --ref-flips; we reverse-complement a sequence when its reverse complement shares
+   more 31-mers with the GRCh38 sequence of the region);
  - truth = the sample's own sequences in that FASTA, scored only when there are exactly 2;
  - QV = compute_qv (edlib NW, -10 log10(max(0.5, edit distance) / alignment length)) for both assignments of the two
    predictions to the two truths, the one with the higher QV sum kept.
@@ -23,6 +23,7 @@ import gzip, os, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 W = os.environ.get('SCORE_W', '/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/genotype-human')   # SCORE_W: a mirror on another host (48-score-tux.sh)
 R = f'{W}/cosigt-run/results'; RES = f'{W}/scripts/resources'; PART = f'{W}/partitions'
+TR = os.environ.get('SCORE_TRUTH', R)   # leave-all-out (cmrg-new, sv-new): COSIGT results of the people's own cohort, for the true haplotypes
 EDLIB = f'{W}/containers/1c32008fcf9e1486aedf4d404b226f33.simg'
 PILOT = 'HG00438 HG00621 HG00673 HG00733 HG00735'.split()
 WHOLE = 'HG00438whole'   # HG00438 realigned from the whole CRAM (03c-whole.sh): truth HG00438, graph calls in graph.whole/
@@ -43,7 +44,7 @@ if FULL:
         METHODS = ('cosigt.ours', 'graph.cosigtmode')
     if os.environ.get('FAIR'):   # 32-fair.sh: COSIGT steps, impg graph path and impg SYNG path rerun with the same threads
         METHODS = ('cosigt', 'cosigt.ours', 'cosigt.fair', 'graph.fair', 'graph.wfmash', 'graph.wfmash.k101', 'graph.wfmash.poa', 'graph.wfmash.both', 'graph.wfmash.tux', 'graph.det', 'syng.fair') + tuple(EXTRA)
-    if os.environ.get('SCORE_PUB') == '': METHODS = tuple(m for m in METHODS if m != 'cosigt.ours')   # crossed tests: F holds HG00733 calls from another panel
+    if os.environ.get('SCORE_PUB') == '' or TR != R: METHODS = tuple(m for m in METHODS if m != 'cosigt.ours')   # crossed tests: F holds HG00733 calls from another panel
     SYNGD = f'{F}/syng'
     def gdir(s): return f'{F}/graph'
 def depth_of(s): return s.split('_')[1] if '_' in s else '30X'
@@ -58,6 +59,7 @@ for d in sorted({depth_of(s) for s in SAMPLES if not s.endswith('whole')}) if os
         h = f.readline().rstrip('\n').split('\t')
         for l in f:
             x = dict(zip(h, l.rstrip('\n').split('\t')))
+            if 'hap_1_pred' in x: x.update({f'{a}_{i}{b}_cosigt': x[f'{a}_{i}_pred'] for a, b in (('hap', '_pred'), ('QV', '')) for i in (1, 2)})   # leave-all-out table
             s = x['sample'] + ('' if d == '30X' else '_' + d)
             if s in SAMPLES: pub[s, x['region']] = x
 def parse_iv(s):
@@ -114,16 +116,22 @@ def syng_call(r, s, rule, c):
     if y is None: return None, 'no call row'
     if y['status'] != 'PASS' or y['regions'] in ('', '.', 'NA'): return None, f"status {y['status']}"
     return [parse_iv(v) for v in y['regions'].split(',')], 'ok'
-def orientations(c, r):
-    """name -> '+'/'-' by aligned bp in COSIGT's unfiltered projection (bedpe: query cols 1-3, strand col 9 or 10)"""
-    bp = {}
-    with gzip.open(f'{R}/impg/{c}/{r}/{r}.bedpe.gz', 'rt') as f:
+RC = str.maketrans('ACGTN', 'TGCAN')
+def orientations(c, r, R=R):
+    """name -> '+'/'-': the strand that shares more 31-mers (one every 20 bp) with the GRCh38 sequence of the region. Aligned bp per contig in REGION.bedpe,
+    used until 2026-12-24, gave the wrong strand to 100 of 119,879 sequences (contigs with the region in both orientations)"""
+    d = {}
+    with gzip.open(f'{R}/bedtools/getfasta/{c}/{r}/{r}.fasta.gz', 'rt') as f:
         for l in f:
-            x = l.rstrip('\n').split('\t')
-            st = next((v for v in x[8:] if v in '+-'), None)
-            if st is None: raise SystemExit(f'{r}: no strand in bedpe row {x}')
-            k = (x[0], st); bp[k] = bp.get(k, 0) + int(x[2]) - int(x[1])
-    return bp
+            if l[0] == '>': n = l[1:].split()[0]; d[n] = []
+            else: d[n].append(l.strip().upper())
+    d = {n: ''.join(x) for n, x in d.items()}; g = next(x for n, x in d.items() if n.startswith('grch38#')); out = {}
+    F, V = ({s[i:i + 31] for i in range(len(s) - 30)} for s in (g, g.translate(RC)[::-1]))
+    for n, s in d.items():
+        q = [s[i:i + 31] for i in range(0, len(s) - 30, 20)]; p, m = sum(x in F for x in q), sum(x in V for x in q)
+        if p + m == 0: raise SystemExit(f'{r}: {n} shares no 31-mer with GRCh38')
+        out[n] = '-' if m > p else '+'
+    return out
 def faidx(fa, name, rc, out):
     seq = subprocess.run(['samtools', 'faidx', fa, name] + (['-i'] if rc else []), check=True, capture_output=True, text=True).stdout
     if not seq.startswith('>'): raise SystemExit(f'samtools faidx {fa} {name}: no sequence')
@@ -135,12 +143,8 @@ def one_region(reg):
     if not os.path.exists(f'{fa}.fai'):
         log(f'{r}: COSIGT made no allele FASTA'); return [[m, s, r, gene, 'no_cosigt_fasta'] + ['NA'] * 9 for s in SAMPLES for m in METHODS]
     names = [l.split('\t')[0] for l in open(f'{fa}.fai')]
-    bp = orientations(c, r)
-    def strand(n):
-        if n.startswith('grch38#'): return '+'
-        ctg = n.rsplit(':', 1)[0]; p, m = bp.get((ctg, '+'), 0), bp.get((ctg, '-'), 0)
-        if p + m == 0: raise SystemExit(f'{r}: {n} has no projection record')
-        return '-' if m > p else '+'
+    ft = f'{TR}/bedtools/getfasta/{c}/{r}/{r}.fasta.gz'; tnames = [l.split('\t')[0] for l in open(f'{ft}.fai')]
+    bp = orientations(c, r); bt = bp if TR == R else orientations(c, r, TR)
     ivs = {n: parse_iv(n) for n in names}
     def to_cosigt(ctg, a, b):
         best, bo = None, 0
@@ -154,10 +158,10 @@ def one_region(reg):
         if key not in files:
             files[key] = f'{tmp}/{len(files)}.fa'; maker(files[key])
         return files[key]
-    def cos_file(n): return seqfile(('c', n), lambda o: faidx(fa, n, strand(n) == '-', o))
+    def cos_file(n, fa=fa, bp=bp): return seqfile((fa, n), lambda o: faidx(fa, n, bp[n] == '-', o))
     def own_file(ctg, a, b, s): return seqfile(('o', ctg, a, b, s), lambda o: faidx(f'{R}/minimap2/{c}/{c}.fasta.gz' if ctg.startswith('grch38#') else f'{PART}/{c}.fa.gz', f'{ctg}:{a + 1}-{b}', s == '-', o))
     for s in SAMPLES:
-        truth = sorted(n for n in names if n.split('#')[0] == truth_of(s))
+        truth = sorted(n for n in tnames if n.split('#')[0] == truth_of(s))
         p = pub.get((s if FULL else truth_of(s), r))
         for m in METHODS:
             base = [m, s, r, gene]
@@ -177,7 +181,7 @@ def one_region(reg):
                     n = to_cosigt(ctg, a, b)
                     if n is None: preds.append(f'{ctg}:{a}-{b}({st2})'); pf.append(own_file(ctg, a, b, st2)); how.append('own_sequence')
                     else: preds.append(n); pf.append(cos_file(n)); how.append('cosigt_sequence')
-            tf = [cos_file(x) for x in truth]
+            tf = [cos_file(x, ft, bt) for x in truth]
             k = len(jobs); jobs += [(pf[0], tf[0]), (pf[1], tf[1]), (pf[0], tf[1]), (pf[1], tf[0])]
             rows.append(base + ['ok', preds[0], preds[1], truth[0], truth[1], ','.join(how), k, None] + ([p['QV_1_cosigt'], p['QV_2_cosigt']] if p else ['NA', 'NA']))
     if jobs:

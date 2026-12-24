@@ -7,11 +7,12 @@
 #   genotype N V   preproc and genotype of sample-test N with version V, calls and logs to K/TEST/gt.V
 #   submit         octopus01: Slurm arrays of reads and db, prints their job ids R and D
 #   submit-gt R D  octopus01: Slurm arrays of genotype, after R and D, 1.8.2 before 1.2.0
+#   submit-new     octopus01: genotype of the leave-all-out tests, with TS="cmrg-new sv-new" (105-new-people.sh locdb first), data in KD
 set -euxo pipefail
 S0=$(cd "$(dirname "$0")" && pwd); mode=$1; X=/moosefs/guarracino/impg-paper/genotype-human-cross; K=${K:-/moosefs/guarracino/impg-paper/genotype-human-locityper}
-SVH=/moosefs/guarracino/impg-paper/genotype-human-sv; V8=1.8.2--hd612981_0; V2=1.2.0--ha6fb395_0; LC=/scratch/guarracino/tmp/impg-paper/cross; NP=16
-bed_of() { (S0=$X/scripts; TEST=$1; source "$S0/tests.sh"; echo "$BED"); }
-list() { for t in cmrg-hprc sv-hgsvc; do (S0=$X/scripts; TEST=$t; source "$S0/tests.sh"; for s in $SAMPLES; do echo "$t $s"; done); done; }
+SVH=/moosefs/guarracino/impg-paper/genotype-human-sv; TS=${TS:-cmrg-hprc sv-hgsvc}; KD=${KD:-$K}; V8=1.8.2--hd612981_0; V2=1.2.0--ha6fb395_0; LC=/scratch/guarracino/tmp/impg-paper/cross; NP=16
+XS=$X/scripts; [ $KD = $K ] || XS=$S0; bed_of() { (S0=$XS; TEST=$1; source "$S0/tests.sh"; echo "$BED"); }
+list() { for t in $TS; do (S0=$XS; TEST=$t; source "$S0/tests.sh"; for s in $SAMPLES; do echo "$t $s"; done); done; }
 conf() {
   mkdir -p "$LC/ref" "$LC/tmp" "$LC/loc"; exec 9> "$LC/conf.lock"; flock 9
   rsync -a "$X/ref/" "$K/GRCh38.primary.k25.jf" "$LC/ref/"
@@ -47,16 +48,18 @@ reads)
   samtools quickcheck "$W1/$s/realigned.bam"; mkdir -p "$O"; rsync -a --exclude '*.fq.gz' --exclude realigned.bam.bai "$W1/$s/" "$O/"; cmp "$W1/$s/realigned.bam" "$O/realigned.bam"
   cp "$W1/$s/realigned.bam.bai" "$O/bai.part"; mv "$O/bai.part" "$O/realigned.bam.bai"; rm -r "$W1/$s" "$W1/$s.bed" "$LC/loc/conf.$$";;
 genotype)
-  read -r t s <<< "$(list | sed -n "$2p")"; v=$3; conf; T=$SLURM_CPUS_PER_TASK; G=$K/$t/gt.$v; n=$(wc -l < "$(bed_of "$t")"); a=$K/$t/reads/$s/realigned.bam
+  read -r t s <<< "$(list | sed -n "$2p")"; v=$3; conf; T=$SLURM_CPUS_PER_TASK; G=$KD/$t/gt.$v; n=$(wc -l < "$(bed_of "$t")"); a=$KD/$t/reads/$s/realigned.bam
   [ ! -s "$G/$s.done" ] || { echo "$t $s $v: done, kept"; exit 0; }
-  D=$K/$t/db.$v; [ "$t" = cmrg-hprc ] || D=$(ls -d "$D"/p*/); w=$LC/loc/$t.$s.$v; mkdir -p "$w" "$G"; I="singularity -s exec $B $K/containers/$v locityper"
+  D=$KD/$t/db.$v; [ -d "$D/loci" ] || D=$(ls -d "$D"/p*/); w=$LC/loc/$t.$s.$v; mkdir -p "$w" "$G"; I="singularity -s exec $B $K/containers/$v locityper"
   timed "$K/logs/steps.$t.$v.$s.tsv" "$s.preproc.$v" $I preproc -a "$a" -r "$REF" -j "$JF" -o "$w/pre" -@ "$T" > "$G/$s.preproc.log" 2>&1
   timed "$K/logs/steps.$t.$v.$s.tsv" "$s.genotype.$v" $I genotype -a "$a" -r "$REF" -p "$w/pre" -d $D -o "$w/gt" -s 1 -@ "$T" > "$G/$s.log" 2>&1
   k=$(ls "$w"/gt/loci/*/res.json.gz | wc -l); [ $((k + $(failed "$G/$s.log"))) -eq "$n" ]
   rsync -a --prune-empty-dirs --include '*/' --include res.json.gz --exclude '*' "$w/gt/loci" "$G/$s/"; [ "$(ls "$G/$s"/loci/*/res.json.gz | wc -l)" -eq "$k" ]
   echo 0 > "$G/$s.done"; rm -r "$w" "$LC/loc/conf.$$";;
-submit|submit-gt)
+submit|submit-gt|submit-new)
   sb() { sbatch --parsable -p workers,tux -x octopus05 -t 3-00:00:00 -o "$K/logs/%x.%a.log" "$@"; }; J="bash $S0/104-locityper-slurm.sh"
+  if [ $mode = submit-new ]; then n=$(list | wc -l)   # after the runs of the four tests, 1.8.2 before 1.2.0
+    for v in $V8 $V2; do ni=2000; [ $v = $V8 ] || ni=3000; TS="$TS" KD="$KD" sb -J "loc-new-${v%%-*}" -a "${A:-1-$n}%16" -c 8 --mem 48G --nice=$ni --export=ALL --wrap "$J genotype \$SLURM_ARRAY_TASK_ID $v"; done; exit 0; fi
   [ "$(list | wc -l)" -eq 102 ]
   if [ $mode = submit ]; then
     echo "R $(sb -J loc-reads -a 1-102%8 -c 12 --mem 48G --wrap "$J reads \$SLURM_ARRAY_TASK_ID") D $(sb -J loc-db -a 0-$((NP - 1))%8 -c 8 --mem 48G --wrap "$J db \$SLURM_ARRAY_TASK_ID")"; exit 0; fi

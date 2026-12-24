@@ -3,13 +3,21 @@
 #   cmrg-hgsvc  crossed (user 2026-12-22, not in the paper): 326 CMRG regions, 64 HGSVCv3 samples
 #   sv-hprc     crossed: 265 SV regions, 38 HPRCy1 samples
 # (the fourth, 326 CMRG regions on the 38 HPRCy1 samples, is 91-full38.sh)
+# Leave-all-out, as in the paper (user 2026-12-24, 105-new-people.sh): people whose sequences are not in the panel, without HG00733 and HG02818 (in both cohorts)
+#   cmrg-new    36 HPRCy1 samples on the CMRG panel of cmrg-hgsvc
+#   sv-new      62 HGSVCv3 samples on the SV panel of sv-hprc
+# PANEL = the test with the graphs and databases, COHORT = the test with the people's reads and true haplotypes
 TEST=${TEST:-sv-hgsvc}; MP=/moosefs/guarracino/impg-paper; TP=/scratch/guarracino/tmp/impg-paper; SVH=$MP/genotype-human-sv; X=$MP/genotype-human-cross
 SV=$X/$TEST; LS=$TP/cross/$TEST; PUB=""   # no published calls for the crossed tests
 case $TEST in sv-*) BED=$S0/resources/svs/svs_refined.hgsvcv3.bed;; cmrg-*) BED=$S0/resources/cmrgs_refined.hprcy1.bed;; *) echo "unknown TEST $TEST" >&2; exit 1;; esac
-case $TEST in
-*-hgsvc) LIST=$S0/resources/svs/1000G.hgsvcv3.txt; FLAG=$S0/resources/svs/flagger.exclude.hgsvcv3.bed; NS=64; LP=$TP/sv/in/partitions;;
-*-hprc) LIST=$S0/resources/1000G.hprcy1.txt; FLAG=$S0/resources/flagger.exclude.hprcy2.bed; NS=38; LP=$TP/fair-tux/in/partitions;;   # LP: the partitions already on the tux nodes
-*) echo "unknown TEST $TEST" >&2; exit 1;; esac
+case $TEST in cmrg-new) PANEL=cmrg-hgsvc; COHORT=cmrg-hprc;; sv-new) PANEL=sv-hprc; COHORT=sv-hgsvc;; *) PANEL=$TEST; COHORT=$TEST;; esac
+case $COHORT in *-hgsvc) LIST=$S0/resources/svs/1000G.hgsvcv3.txt; NS=64;; *-hprc) LIST=$S0/resources/1000G.hprcy1.txt; NS=38;; *) echo "unknown TEST $TEST" >&2; exit 1;; esac
+case $PANEL in   # LP: the partitions already on the tux nodes
+*-hgsvc) FLAG=$S0/resources/svs/flagger.exclude.hgsvcv3.bed; LP=$TP/sv/in/partitions;;
+*-hprc) FLAG=$S0/resources/flagger.exclude.hprcy2.bed; LP=$TP/fair-tux/in/partitions;; esac
 [ "$TEST" != sv-hgsvc ] || { SV=$SVH; LS=$TP/sv; PUB=$S0/resources/svs/cosigt_locityper_svs_hgsvcv3_30X.tsv.gz; }
 SAMPLES=$(sed 's|.*/||; s|\.final\.cram$||; s|^CT21796_\(NA24385\)_.*|\1|' "$LIST"); NR=$(wc -l < "$BED")
+if [ "$PANEL" != "$COHORT" ]; then SV=$MP/genotype-human-new/$TEST; LS=$TP/new/$TEST; PUB=$(ls "$S0"/resources/leave_all_out/cosigt_"${TEST%-new}"s_*.tsv.gz)
+  SAMPLES=$(grep -vxE 'HG00733|HG02818' <<< "$SAMPLES"); NS=$((NS - 2)); fi
 [ "$(echo "$SAMPLES" | wc -l)" -eq "$NS" ]
+SVO=$SV/out; [ -z "${ONLY:-}" ] || { SAMPLES=$(tr ' ' '\n' <<< "$ONLY"); NS=$(wc -l <<< "$SAMPLES"); SVO=$SV/out.test; }   # ONLY: a try on some people, calls apart

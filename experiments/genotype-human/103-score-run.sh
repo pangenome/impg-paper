@@ -12,11 +12,11 @@ case $a in
 cosigt) t=cosigt; f='*.cosigt_genotype.tsv'; l=cosigt; X="";;   # 07-score.py reads fair/cosigt as cosigt.fair
 published) X="";;   # new-people tests: only the published calls, scored apart from the tools
 fastga) t=impgd;; wfmash) t=impgw;;
-loc.*) v=${a#loc.}; X=$a=syng:$l/$v; GT=$B/locityper/$TEST/gt.$v; case $TEST in cmrg-hprc|sv-hgsvc) GT=$MP/genotype-human-locityper/$TEST/gt.$v;; *-new) GT=$SV/gt.$v;; esac;;
+loc.*) v=${a#loc.}; X=$a=syng:$l/$v; GT=$B/locityper/$TEST/gt.$v; case $TEST in cmrg-hprc|sv-hgsvc) GT=$MP/genotype-human-locityper/$TEST/gt.$v;; *-new|cmrg-*X) GT=$SV/gt.$v;; esac;;
 syng) t=syng; f='*.default.calls.tsv'; X=syng.x=syng:x.syng/default; n=$((NS * $(cut -f1 "$BED" | sort -u | wc -l)));; esac
 case $PANEL in *-hgsvc) P=$SVH/partitions;; *-hprc) P=$B/genotype-human/partitions;; esac
 R=$SV/cosigt-run/results; [ "$PANEL" = "$COHORT" ] || { R=$XC/$PANEL/cosigt-run/results; export SCORE_TRUTH=$SVH/cosigt-run/results; [ "$TEST" != cmrg-new ] || SCORE_TRUTH=$B/genotype-human/cosigt-run/results; }
-[ "$TEST" != cmrg-hprc ] || { R=$B/genotype-human/cosigt-run/results; PUB=$S0/resources/cosigt_locityper_cmrgs_hprcy1_30X.tsv.gz; }
+[ "$PANEL" != cmrg-hprc ] || { R=$B/genotype-human/cosigt-run/results; PUB=${PUB:-$S0/resources/cosigt_locityper_cmrgs_hprcy1_30X.tsv.gz}; }
 [ "$PANEL" = "$COHORT" ] || [ $a = published ] || PUB=""
 if [ $a = published ]; then d=$W/none; elif [[ $a = loc.* ]]; then d=$O/$k.calls; for s in $SAMPLES; do
   [ $(($(ls "$GT/$s"/loci/*/res.json.gz | wc -l) + $(failed "$GT/$s.log"))) -eq "$NR" ]; python3 -I "$S0/101-locityper-calls.py" "$GT/$s" "$s" "$d" "$v"; done

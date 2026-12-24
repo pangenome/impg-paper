@@ -724,6 +724,21 @@ SV (`93-sv-prep.sh`, `94-sv-reads.sh`, `95-sv-run.sh`): COSIGT's leave-zero-out 
 Deviation, NA24385: the paper lists a GIAB HiSeqX BAM on ENA (ERR3684866, 136,809,435,483 bytes), which ENA served at 0.3 MB/s on 2026-12-21 (about 5 days). We took the same run from the SRA copy on AWS (72,768,005,067 bytes, `vdb-validate` consistent). It is an aligned SRA run whose reads need the 2,546 GRCh38 reference sequences it lists (`align-info`), and NCBI's resolver answered HTTP 500 for them on 2026-12-21, so we downloaded the 2,545 remote ones next to the run file. We streamed the run with `fasterq-dump --split-spot` (sra-tools 3.4.1) into `bwa mem -p -Y -K 100000000`, and so realigned every read of NA24385, as the paper's Methods describe, while the other 63 samples get the subset realignment of `03-reads.sh` (pairs within 20 kb of a region, unmapped, or on ALT, decoy, HLA or EBV sequences). The whole-CRAM check on HG00438 measures what the subset leaves out.
 EBI downloads: on 2026-12-21, 60 of the 195 assembly files arrived with the manifest size but a wrong md5 (gzip CRC errors). Two downloads of HG00358 hap2 (FTP and HTTPS) differed from each other in 793 bytes, in 4 blocks of about 200 bytes. `96-ebi-patch.py` re-fetches each block 3 times with HTTP range requests and takes the byte with at least 3 of 5 votes. On HG00358 hap2 it changed 397 bytes and the md5 then matched the manifest. `93-sv-prep.sh asm` keeps the previous corrupt copy and calls it when the second download is corrupt too.
 
+SV results (`tables/sv.accuracy.tsv`, `103-score-run.sh` and `99-sv-tables.py`, 2026-12-24. 64 samples, 265 regions, 15,307 sample-regions with 2 truth haplotypes, 30,614 haplotype QVs, 0 NO_CALL for every tool that we ran):
+
+| tool | haplotype QVs > 33 | GRCh38 calls |
+|---|---|---|
+| COSIGT published table | 29,615 (96.74%) | |
+| Locityper published table | 30,072 (98.23%, 22 sample-regions without a call) | |
+| COSIGT rerun | 29,667 (96.91%) | 128 |
+| impg FastGA | 30,351 (99.14%) | 45 |
+| impg wfmash | 30,305 (98.99%) | 46 |
+| impg SYNG | 30,383 (99.25%) | 48 |
+
+The COSIGT rerun calls the published pair in 14,623 of 15,307 sample-regions (95.53%), and its 265 filtered projections and region FASTAs equal those of `cosigt-run`. Our scores of the published COSIGT calls give the published count (29,615).
+Haplotypes with QV <= 33: COSIGT rerun 947 in 66 regions, FastGA 263 in 36, wfmash 309 in 30 (100 of them in USP14, chr18:68526-280967), SYNG 231 in 80 (47 in POTEH, chr22:15326560-15928214), Locityper 542 in 59.
+Slurm jobs of 64 CPUs, elapsed time: COSIGT 30 h 41 min (tux06), FastGA 26 h 23 min (tux09), wfmash 22 h 20 min (tux08), SYNG 8 h 35 min (tux07). The nodes also ran other jobs, so these times are not comparable between tools.
+
 Crossed tests (user 2026-12-22, `tests.sh`, `98-cross.sh`): COSIGT's paper runs the CMRG regions on 38 HPRCy1 people and the SV regions on 64 HGSVCv3 people, so a difference between the two results mixes regions and people. We also run the CMRG regions on the 64 HGSVCv3 people (`TEST=cmrg-hgsvc`) and the SV regions on the 38 HPRCy1 people (`TEST=sv-hprc`), with the same steps. The paper has no numbers for these two, so the comparator is COSIGT rerun by us.
 Reads: 102 sample-tests, 97 with a new subset realignment. The other 5 use BAMs that exist: HG00733 and HG02818 are in both cohorts (one BAM per region set each, 4 sample-tests), and NA24385 is realigned whole. Check before the array: `03-reads.sh` on tux05 and on lambda01 gives the same BAM records for HG00733 on the CMRG regions (md5 e9d85508ccc49169e235a98899a52048 of `samtools view`). The array is Slurm job 2996901 (16 CPUs, 48 GB per task).
 Graph phase of `sv-hprc` (`93-sv-prep.sh cosigt sv-hprc`): 265 region FASTAs, 9,982 of 10,070 person-regions with 2 haplotypes (99.13%), worst region chr13_57039180_57417863 (19 of 38 people without 2 haplotypes). CMRG on the same people: 12,324 of 12,388 (99.48%).

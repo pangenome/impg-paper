@@ -1,7 +1,7 @@
-block	method	regions	sample_regions	haplotypes	no_call	high_qv	high_qv_percent	calls_grch38
-all_regions	cosigt.published	265	15307	30614	0	29615	96.74	NA
-all_regions	locityper.published	265	15307	30614	22	30072	98.23	NA
-all_regions	cosigt	265	15307	30614	0	29667	96.91	128
-all_regions	impg.fastga	265	15307	30614	0	30351	99.14	45
-all_regions	impg.wfmash	265	15307	30614	0	30305	98.99	46
-all_regions	impg.syng	265	15307	30614	0	30383	99.25	48
+method	regions	sample_regions	haplotypes	no_call	high_qv	high_qv_percent	calls_grch38
+cosigt.published	265	15307	30614	0	29615	96.74	NA
+locityper.published	265	15307	30614	22	30072	98.23	NA
+cosigt	265	15307	30614	0	29667	96.91	128
+impg.fastga	265	15307	30614	0	30351	99.14	45
+impg.wfmash	265	15307	30614	0	30305	98.99	46
+impg.syng	265	15307	30614	0	30383	99.25	48

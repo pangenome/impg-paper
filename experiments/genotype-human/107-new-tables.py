@@ -2,12 +2,12 @@
 """Tables of the leave-all-out tests (cmrg-new, sv-new): every method next to the best available panel sequences (106-new-best.py), on the sample-regions with
 2 true haplotypes. High quality = QV > 33. QVfrac = sum of the two called QVs / sum of the two best QVs, 2 decimals, as the COSIGT paper (class > 0.8). QV lost =
 best sum - called sum, halved (per haplotype). A region without a call counts as not high quality, QVfrac 0. Main rows: people without relatives in the panel.
-Usage: 107-new-tables.py SCORE.tsv[,SCORE.tsv...] BEST.tsv PUBLISHED.tsv.gz OUT.tsv [PERSON_WITH_RELATIVE ...]   (score files of 103-score-run.sh)"""
-import csv, gzip, statistics as st, sys
+ONLY="PERSON ..." = a try. Usage: 107-new-tables.py SCORE.tsv[,SCORE.tsv...] BEST.tsv PUBLISHED.tsv.gz OUT.tsv [PERSON_WITH_RELATIVE ...]   (score files of 103-score-run.sh)"""
+import csv, gzip, os, statistics as st, sys
 score, best, pub, out = sys.argv[1:5]; rel = set(sys.argv[5:])
 B = {}
 for r in csv.DictReader(open(best), delimiter='\t'):
-    if r['status'] == 'ok': B.setdefault((r['sample'], r['region']), []).append(float(r['QV_best']))
+    if r['status'] == 'ok' and r['sample'] in os.environ.get('ONLY', r['sample']).split(): B.setdefault((r['sample'], r['region']), []).append(float(r['QV_best']))
 P = {(r['sample'], r['region']): (float(r['QV_1_pred']), float(r['QV_2_pred'])) for r in csv.DictReader(gzip.open(pub, 'rt'), delimiter='\t')}
 name = lambda m: {'cosigt.fair': 'cosigt', 'syng.x': 'impg.syng', 'graph.x.fastga': 'impg.fastga', 'graph.x.wfmash': 'impg.wfmash'}.get(m) or (f"locityper-{m[4:].split('--')[0]}" if m.startswith('loc.') else None)
 C = {'cosigt.published': P}

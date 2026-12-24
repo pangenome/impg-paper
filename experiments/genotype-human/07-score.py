@@ -20,7 +20,7 @@ FAIR=1 (with FULL=1 FULL_SAMPLES=pilot): cosigt, cosigt.ours, and the 32-fair.sh
 (run on tux06-08, fair/impgwk etc. link to them) and .tux (graph.wfmash rerun on tux09, fair/impgw.tux), graph.det (impg --deterministic, fair/impgd), syng.fair.
 Usage: 07-score.py OUT.tsv THREADS REGION_LABEL...   (lambda01; empty label list = every region)"""
 import gzip, os, subprocess, sys, tempfile, time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 W = os.environ.get('SCORE_W', '/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/genotype-human')   # SCORE_W: a mirror on another host (48-score-tux.sh)
 R = f'{W}/cosigt-run/results'; RES = f'{W}/scripts/resources'; PART = f'{W}/partitions'
 TR = os.environ.get('SCORE_TRUTH', R)   # leave-all-out (cmrg-new, sv-new): COSIGT results of the people's own cohort, for the true haplotypes
@@ -200,7 +200,7 @@ def one_region(reg):
 TMP = f'{W}/fair/score/tmp' if os.environ.get('FAIR') else f'{F}/score/tmp' if FULL else f'{W}/score/tmp'
 os.makedirs(TMP, exist_ok=True)
 log(f'start: {len(regions)} regions, samples {SAMPLES}, {threads} threads')
-with ThreadPoolExecutor(threads) as ex: res = list(ex.map(one_region, regions))
+with ProcessPoolExecutor(threads) as ex: res = list(ex.map(one_region, regions))
 with open(out_path, 'w') as o:
     o.write('method\tsample\tregion\tgene\tstatus\tpred_1\tpred_2\ttrue_1\ttrue_2\tpred_source\tQV_1\tQV_2\tQV_1_published_cosigt\tQV_2_published_cosigt\n')
     for rows in res:

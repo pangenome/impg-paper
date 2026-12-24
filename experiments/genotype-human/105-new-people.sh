@@ -55,7 +55,8 @@ task)
     rsync -a --exclude 'paths.fa*' --exclude 'panel.*' --exclude '*.gaf' --exclude '*.gfa' --exclude '*.og' --exclude pggb --exclude '*.fasta.gz*' --exclude view --exclude idx "$o" "$SVO/all/run/$a/"; rm -r "$o"; done
   rsync -a "$D/run/steps/" "$SVO/all/run/steps/"; rm -r "$D"; echo 0 > "$dn"; log "end $TEST $a part $p";;
 submit)
-  shift; for a in "$@"; do k=$NP; o=(); [ "$a" != syng ] || { k=$(cut -f1 "$BED" | sort -u | wc -l); o=(-x tux05); }   # tux05 has no HGSVC partitions
-    sbatch --parsable -p tux "${o[@]}" -c 8 --mem 40G -t "${TL:-8:00:00}" -J "$TEST.$a" -a "1-$k%${NT:-12}" -o "$SV/logs/$a${ONLY:+.test}.%a.log" --wrap "TEST=$TEST ONLY='${ONLY:-}' bash $S0/105-new-people.sh task $a \$SLURM_ARRAY_TASK_ID"; done;;
+  shift; for a in "$@"; do k=$NP; o=(); [ "$a" != syng ] || k=$(cut -f1 "$BED" | sort -u | wc -l)
+    case $a in syng|cosigt) o=(-x tux05);; esac   # tux05: no HGSVC partitions, and singularity -H hides /scratch there (COSIGT steps)
+    sbatch --parsable -p tux "${o[@]}" -c 8 --mem 40G -t "${TL:-8:00:00}" -J "$TEST.$a" -a "${A:-1-$k}%${NT:-12}" -o "$SV/logs/$a${ONLY:+.test}.%a.log" --wrap "TEST=$TEST ONLY='${ONLY:-}' bash $S0/105-new-people.sh task $a \$SLURM_ARRAY_TASK_ID"; done;;
 *) log "unknown mode $mode"; exit 1;;
 esac

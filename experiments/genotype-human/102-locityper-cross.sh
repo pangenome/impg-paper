@@ -25,13 +25,14 @@ one_reads)
     READS_CRAM=$c bash "$H/100-locityper.sh" reads "$s" "$T" > "$H/logs/$t.$s.reads.log" 2>&1; rm "$OUT/reads/$s"/*.fq.gz; fi
   samtools quickcheck "$OUT/reads/$s/realigned.bam"; echo 0 > "$OUT/reads/$s.done";;
 one_genotype)
+  failed() { sed 's/\x1b\[[0-9;]*m//g' "$1" | grep -c "ERROR\] Error in locus" || [ $? = 1 ]; }   # regions that Locityper reports as failed, scored as no call
   t=$2; s=$3; T=$4; export $(env_of "$t"); n=$(wc -l < "$BED")
   # several augment instances can share a database (one lock per region): wait until every region is done
   augmented() { [[ $LV = 1.2.0* ]] || { [ "$(ls "$OUT/db.$LV"/loci/*/haplotypes-basis.fa.gz 2>/dev/null | wc -l)" -eq "$n" ] && ! ls "$OUT/db.$LV"/loci/*/augment.lock > /dev/null 2>&1; }; }
   while [ ! -s "$H/go" ] || [ ! -s "$OUT/db.$LV.done" ] || [ ! -s "$OUT/reads/$s.done" ] || ! augmented; do sleep 30; done
-  [ "$(ls "$OUT/gt.$LV/$s"/loci/*/res.json.gz 2>/dev/null | wc -l)" -eq "$n" ] && exit 0
+  [ ! -s "$OUT/gt.$LV/$s.done" ] || exit 0
   bash "$H/100-locityper.sh" genotype "$s" "$T" > "$H/logs/$t.$s.genotype.$LV.log" 2>&1
-  [ "$(ls "$OUT/gt.$LV/$s"/loci/*/res.json.gz | wc -l)" -eq "$n" ];;
+  [ $(($(ls "$OUT/gt.$LV/$s"/loci/*/res.json.gz | wc -l) + $(failed "$OUT/gt.$LV/$s.log"))) -eq "$n" ]; echo 0 > "$OUT/gt.$LV/$s.done";;
 reads|genotype)
   mkdir -p "$H/logs"; F=$H/logs/$mode.$LV.failed; : > "$F"; [ "$(list | wc -l)" -eq 102 ]
   list | F=$F xargs -P "$2" -L 1 bash -c 'bash "$H/102-locityper-cross.sh" one_'"$mode"' "$1" "$2" '"$3"' > "$H/logs/$1.$2.'"$mode.$LV"'.run.log" 2>&1 || echo "$1 $2" >> "$F"' _

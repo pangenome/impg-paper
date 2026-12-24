@@ -22,6 +22,7 @@ conf() {
   B="-B /scratch -B /moosefs"; [ "$(readlink -f /scratch)" = /scratch ] || B="$B -B $(readlink -f /scratch)"; BWA="singularity -s exec $B $LC/bwa-sandbox bwa"
   declare -p ROOT REF DECOY RES READS BWA > "$LC/loc/conf.$$"; echo "source $X/scripts/yeast235-config.sh; export PATH=\$PATH:\$TOOLS TMPDIR=$LC/tmp" >> "$LC/loc/conf.$$"
 }
+failed() { sed 's/\x1b\[[0-9;]*m//g' "$1" | grep -c "ERROR\] Error in locus" || [ $? = 1 ]; }   # regions that Locityper reports as failed, scored as no call
 case $mode in
 prep)
   L=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/locityper; mkdir -p "$K"/{containers,logs,cmrg-hprc/reads,sv-hgsvc/reads}
@@ -51,8 +52,8 @@ genotype)
   D=$K/$t/db.$v; [ "$t" = cmrg-hprc ] || D=$(ls -d "$D"/p*/); w=$LC/loc/$t.$s.$v; mkdir -p "$w" "$G"; I="singularity -s exec $B $K/containers/$v locityper"
   timed "$K/logs/steps.$t.$v.$s.tsv" "$s.preproc.$v" $I preproc -a "$a" -r "$REF" -j "$JF" -o "$w/pre" -@ "$T" > "$G/$s.preproc.log" 2>&1
   timed "$K/logs/steps.$t.$v.$s.tsv" "$s.genotype.$v" $I genotype -a "$a" -r "$REF" -p "$w/pre" -d $D -o "$w/gt" -s 1 -@ "$T" > "$G/$s.log" 2>&1
-  [ "$(ls "$w"/gt/loci/*/res.json.gz | wc -l)" -eq "$n" ]
-  rsync -a --prune-empty-dirs --include '*/' --include res.json.gz --exclude '*' "$w/gt/loci" "$G/$s/"; [ "$(ls "$G/$s"/loci/*/res.json.gz | wc -l)" -eq "$n" ]
+  k=$(ls "$w"/gt/loci/*/res.json.gz | wc -l); [ $((k + $(failed "$G/$s.log"))) -eq "$n" ]
+  rsync -a --prune-empty-dirs --include '*/' --include res.json.gz --exclude '*' "$w/gt/loci" "$G/$s/"; [ "$(ls "$G/$s"/loci/*/res.json.gz | wc -l)" -eq "$k" ]
   echo 0 > "$G/$s.done"; rm -r "$w" "$LC/loc/conf.$$";;
 submit|submit-gt)
   sb() { sbatch --parsable -p workers,tux -x octopus05 -t 3-00:00:00 -o "$K/logs/%x.%a.log" "$@"; }; J="bash $S0/104-locityper-slurm.sh"

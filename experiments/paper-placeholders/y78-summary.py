@@ -1,19 +1,14 @@
 #!/usr/bin/env python3
 """Y7 and Y8 from one yeast235/07-fig5.sh output directory (Fig. 5 uses fastga.none.paf).
-Y7: impg depth whole-pangenome distribution (depth.summary.txt, 'Pangenome-wide' block, every base once): bp per number of
+Y7: depth.tsv of yeast235/depth_classes.sh (impg depth -b on every sequence, every base once): bp per number of
 samples with a homolog, and three classes of N samples: all (= N), most (> N/2 and < N), few (<= N/10, depth 1 included).
 Y8: phr.tsv of phr_count.py: sequence ends with a PHR, their lengths, and the ends per chromosome arm.
 Usage: y78-summary.py FIG5_LABEL_DIR OUT_PREFIX   (writes OUT_PREFIX.y7.depth.tsv, .y7.classes.tsv, .y8.phr.tsv, .y8.arms.tsv)"""
 import collections, re, statistics, sys, time
 def log(m): print(f"[{time.strftime('%F %T %Z')}] y78-summary: {m}", file=sys.stderr, flush=True)
 D, P = sys.argv[1:3]
-txt = open(f'{D}/depth.summary.txt').read()
-blk = txt[txt.index('Pangenome-wide'):]
-tot = int(re.search(r'Total pangenome bases: (\d+)', blk).group(1))
-dep = {int(a): int(b) for a, b in re.findall(r'depth=(\d+): (\d+) bp', blk)}
-if sum(dep.values()) != tot: sys.exit(f'depth bins sum {sum(dep.values())} != total {tot}')
-N = int(re.search(r'Found (\d+) samples', open(f'{D}/depth.log').read()).group(1))   # samples given to impg depth
-if max(dep) > N: sys.exit(f'depth {max(dep)} > {N} samples')
+rows = [l.split('\t') for l in open(f'{D}/depth.tsv')][1:]
+dep = {int(r[0]): int(r[1]) for r in rows}; N, tot = int(rows[0][2]), int(rows[0][3])
 log(f'{D}: {tot} pangenome bp, depth 1..{N}')
 with open(f'{P}.y7.depth.tsv', 'w') as o:
     o.write('depth\tbp\tfraction\n')

@@ -6,7 +6,7 @@ HERE=$(cd "$(dirname "$0")" && pwd); R=$HERE/results; PP=$HERE/../paper-placehol
 L=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/sub48; A=$L/analysis/sub48; F5=$A/fig5/fastga.none.paf
 O=/moosefs/guarracino/tmp/impg-paper/sub48-y3
 mkdir -p "$R/introgression" "$R/y3"
-scp -q "lambda01:$F5/depth.summary.txt" "lambda01:$F5/depth.log" "lambda01:$F5/phr.tsv" "lambda01:$A/steps.tsv" "lambda01:$A/scripts.tsv" \
+scp -q "lambda01:$F5/depth.tsv" "lambda01:$F5/phr.tsv" "lambda01:$A/steps.tsv" "lambda01:$A/scripts.tsv" \
   "lambda01:$A/fig5/introgression.log" "lambda01:$L/logs/run.log" "$R/"
 rsync -a "lambda01:$A/fig5/introgression/" "$R/introgression/"
 for s in none giant_0.99 tree_5_2_0.05; do

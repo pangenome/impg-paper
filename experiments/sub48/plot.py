@@ -28,7 +28,7 @@ xs = [f'chr{c}' for c in ROMAN]
 for k, (a, lab, c) in enumerate((('parm', 'left end', '#4c78a8'), ('qarm', 'right end', '#f58518'))):
     ax.bar([i + (k - 0.5) * 0.4 for i in range(16)], [arms.get((x, a), 0) for x in xs], width=0.4, color=c, label=lab)
 ax.set_xticks(range(16)); ax.set_xticklabels(ROMAN, rotation=90); ax.set_xlabel('chromosome'); ax.set_ylabel('sequence ends with a PHR')
-ax.set_ylim(0, 25); ax.legend(frameon=False, ncol=2, loc='upper left'); ax.set_title('b  PHRs at chromosome ends', loc='left', weight='bold')
+ax.set_ylim(0, 28); ax.legend(frameon=False, ncol=2, loc='upper left'); ax.set_title('b  PHRs at chromosome ends', loc='left', weight='bold')
 s = tsv(f'{R}/sub48.y8.phr.tsv')[0]
 log(f"b: {s['ends_with_phr']} of {s['ends']} ends; arms outside chrI-XVI with a PHR: {[k for k, v in arms.items() if v and k[0] not in xs]}")
 # c: Y3, unique bp; solid: the 43 S. cerevisiae haplotypes (sub43, every set rerun on them), dashed: all 48 haplotypes

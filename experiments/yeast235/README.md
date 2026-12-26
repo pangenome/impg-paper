@@ -110,7 +110,7 @@ Steps 3 and 5 to 8 run on the 12 alignment sets (FastGA all pairs; wfmash all pa
 | graph vs PGGB on chrV | Fig. 3b, Fig. S1b | `impg graph` and `pggb -V S288C` on chrV of every haplotype, `impg gfa2vcf`, `bcftools norm -m -any`, `vcf_compare.py`, `gfa_check.py` | chrV contigs of `SUB.fa` | `graph/chrV/` |
 | genotyping, simulated reads | Fig. 4a | `08-genotype.sh`: `wgsim` from both haplotypes of the held-out strain BBF at 2, 5, 10, 30X, `impg map -o pack/gaf`, `impg partition --starting-sequences-file` (S288C rows first), `impg genotype-infer --ploidy 2 --stitch beam --switch-penalty 20`, `genotype_score.py` against a FastGA alignment of panel + BBF | SYNG panel of `SUB-cer.fa` without BBF | `genotype/sim.D.*`, `genotype/score/summary.tsv` |
 | genotyping, public reads | Fig. 4b | same, on ENA ERR8603840 (AIS, Illumina HiSeq 2000, 2x150 bp) | SYNG panel | `genotype/sra.AIS.*`, `genotype/score/` |
-| conservation | Fig. 5a | `07-fig5.sh`: `impg depth --window-size 10000 --ref S288C --stats` | 12 sets | `fig5/LABEL/depth.*` |
+| conservation | Fig. 5a | `07-fig5.sh`: `depth_classes.sh` (`impg depth -b` on every sequence) | 12 sets | `fig5/LABEL/depth.tsv` |
 | pseudo-homolog regions | Fig. 5b,c | `impg untangle -w 5000 -n 0 -j 0 --min-result-identity 0.95 -l 3000 --cut-points-output`, `phr_count.py` on both chromosome ends | 12 sets | `fig5/LABEL/phr.{parm,qarm,}.tsv` |
 | introgressions | Fig. 5 | `impg untangle -Q HAP -R others -w 1k -n 0` per S. cerevisiae haplotype, `introgression_call.py` (margin 0.1, bridge 5 kb, segments >= 10 kb) | 12 sets | `fig5/LABEL/untangle/`, `fig5/introgression/` |
 | cost | Table S1, Fig. S1a | `timed` and `prof.sh` | every step | `steps.tsv`, `scripts.tsv`, `align/SUB/*/prof/` |

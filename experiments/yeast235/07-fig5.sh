@@ -19,7 +19,6 @@ T=$A/steps.tsv
 mkdir -p "$F5"
 log "start 07-fig5: subset $SUB, impg $IMPG, species $(cut -f2 "$SP" | sort | uniq -c | tr -s ' ' | paste -sd,)"
 [ -s "$A/inputs.tsv" ] || { log "missing $A/inputs.tsv: run 03-index.sh first"; exit 1; }
-echo "$FA.fai" > "$F5/fai.list"
 cut -f1 "$FA.fai" | awk -F'#' '{c = $3; sub(/_[0-9]+$/, "", c); print $0 "\t" c "\tparm"}' > "$F5/chromosomes.parm.tsv"
 sed 's/\tparm$/\tqarm/' "$F5/chromosomes.parm.tsv" > "$F5/chromosomes.qarm.tsv"
 labels=()
@@ -27,8 +26,8 @@ while IFS=$'\t' read -r label file idx <&4; do
   O=$F5/$label; mkdir -p "$O/untangle"; labels+=("$label")
   src=(-a "$file" -i "$idx")
   # conservation
-  timed "$T" "fig5.$label.depth" "$IMPG" depth "${src[@]}" --window-size 10000 --ref "${REF_HAP%%#*}" --fai-list "$F5/fai.list" --stats -O "$O/depth" -t "$THREADS" > "$O/depth.log" 2>&1
-  log "$label depth: $(ls "$O"/depth* | wc -l) files; $(grep -v '^#' "$O/depth.summary.txt" | head -20 | paste -sd'|')"
+  timed "$T" "fig5.$label.depth" "$HERE/depth_classes.sh" "$IMPG" "$file" "$idx" "$FA.fai" "$O/depth.tsv" $((THREADS / 4)) 4 > "$O/depth.log" 2>&1
+  log "$label depth: $(tail -1 "$O/depth.tsv" | tr '\t' ' ') (depth, bp, samples, total bp)"
   # PHR
   timed "$T" "fig5.$label.untangle.phr" "$IMPG" untangle "${src[@]}" --sequence-files "$FA" -w 5000 -n 0 -j 0 --min-result-identity 0.95 -l 3000 --cut-points-output "$O/phr.cuts.tsv" -t "$THREADS" > "$O/phr.bedpe" 2> "$O/phr.untangle.log"
   for arm in parm qarm; do

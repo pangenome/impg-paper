@@ -14,8 +14,8 @@ Check against a known answer: on the yeast12nd tile BEDs of lambda01 analysis/ye
 Work directory: octopus:/moosefs/guarracino/tmp/impg-paper/paper-placeholders (input FASTA copy, deps-lib with the libraries of the octopus01-built wfmash).
 
 ## Y7, Y8: conservation and PHRs (Fig. 5)
-`y78-summary.py FIG5_DIR PREFIX` reads the step 07 outputs of the scrap135-outgroups paper run (experiments/scrap135-run, lambda01 yeast235/analysis/scrap135-outgroups/fig5/fastga.none.paf, the Fig. 5 alignment set): the whole-pangenome `impg depth` distribution (bp per number of samples with a homolog; classes all = N samples, most = more than N/2, few = at most N/10, private = 1) and the PHR calls of phr_count.py (sequence ends with a PHR, lengths, per chromosome arm with partner chromosomes).
-Checked on yeast12nd: the classes reproduce depth.summary.txt (all 99,105,806 of 142,934,660 bp), and 1 of 600 sequence ends carries a PHR (CIH#1#chrXI_3 qarm, 10,000 bp, with chrIII), as the Fig. 5b placeholder of plot_figures.py says.
+`y78-summary.py FIG5_DIR PREFIX` reads the step 07 outputs of the scrap135-outgroups paper run (experiments/scrap135-run, lambda01 yeast235/analysis/scrap135-outgroups/fig5/fastga.none.paf, the Fig. 5 alignment set): `depth.tsv` of `yeast235/depth_classes.sh` (`impg depth -b` on every sequence, bp per number of samples with a homolog; classes all = N samples, most = more than N/2, few = at most N/10, private = 1) and the PHR calls of phr_count.py (sequence ends with a PHR, lengths, per chromosome arm with partner chromosomes).
+Checked on yeast12nd: 1 of 600 sequence ends carries a PHR (CIH#1#chrXI_3 qarm, 10,000 bp, with chrIII), as the Fig. 5b placeholder of plot_figures.py says.
 
 ## scrap135, stopped 2026-12-21
 The user said to ignore scrap135 for now, so we stopped the wfmash all-pairs job on 2026-12-21 at about 16:35 CET (octopus06, process group 369, `y3-align.sh none 46`). wfmash had aligned 14.1% after 2 h 32 min and gave about 15.4 h more. No recall was computed, because the all-pairs baseline does not exist. Y3, Y7 and Y8 move to experiments/sub48 (another agent).

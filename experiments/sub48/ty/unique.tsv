@@ -23,3 +23,7 @@ copies_5kb	fastga.only1to1	same	1051	6575079	779314	0.1185
 copies_5kb	fastga.only1to1	other	1051	6575079	1628196	0.2476
 copies_5kb	fastga.onlyscaffold	same	1051	6575079	899085	0.1367
 copies_5kb	fastga.onlyscaffold	other	1051	6575079	758901	0.1154
+Ty_LTR	syng.46ffa18	same	14007	10622676	9423628	0.8871
+Ty_LTR	syng.46ffa18	other	14007	10622676	7193557	0.6772
+copies_5kb	syng.46ffa18	same	1051	6575079	5988362	0.9108
+copies_5kb	syng.46ffa18	other	1051	6575079	6347287	0.9654

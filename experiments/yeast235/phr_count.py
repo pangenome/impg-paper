@@ -6,8 +6,8 @@ runs one direct `impg query` per 5 kb window, from each telomere inward, and
 counts the BED lines of each chromosome (the window itself is one line of its
 own chromosome). A window passes when at least --min-diff-chrs chromosomes have
 at least --min-count lines; the scan stops after --min-consecutive-stop
-consecutive failing windows; the PHR runs from the first to the last passing
-window, failing windows in between included.
+consecutive failing windows; the PHR runs from the sequence end to the last
+passing window, failing windows in between included.
 
 This script applies the same rule to one `impg untangle` run with fixed windows
 and every target interval reported:

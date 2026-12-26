@@ -12,7 +12,48 @@ Question: how much does it cost to index all 466 HPRC release 2 TPA (tracepoint 
 - Queries run one at a time with one thread: `impg query -i INDEX --alignment-list ... -r REGION -o bed -d 10000 -t 1`, exact mode with `--sequence-list` (466 FASTA), approximate mode with `--approximate`, and `shredtools extract BUMBL -s 0 -r REGION -l LENGTHS`. GNU time 1.9 gives wall time and peak RSS.
 - Hosts: octopus09 and octopus10 (same CPU, AMD EPYC 7402P, 48 threads, 377 GB). Each impg vs Shredtools comparison ran on one host. octopus08 ran the PAF index and PAF queries (E1 only).
 
-## E2: index
+## Numbers of impg main 46ffa18 (user 2026-12-26, `scripts/14-main.sh`, `tables/main-46ffa18/`)
+
+The tables E2 below are of impg 9d150ec, which read a side file of every TPA for each record. impg main 46ffa18 stores byte offsets in its index and needs no side files. octopus09 with no other job, same 466 TPA and 400 regions.
+
+| step | impg 46ffa18 | Shredtools v0.2.0 |
+|---|---|---|
+| index, 48 threads, files out of the page cache | 168.99 s, 121,811,480 KiB | |
+| index, 48 threads, files in the page cache (2 runs) | 135.75 and 132.84 s, 123,282,728 and 123,618,260 KiB | |
+| index file | 33,477,139,154 bytes | |
+
+One query per region, 1 thread, medians of the regions that got an answer (wall time, peak memory):
+
+| region | impg approximate | impg exact | Shredtools | regions answered by Shredtools |
+|---|---|---|---|---|
+| 10 kb | 0.10 s, 85,570 KiB | 2.51 s, 528,230 KiB | 0.71 s, 123,836 KiB | 97 of 100 |
+| 100 kb | 0.09 s, 80,500 KiB | 3.16 s, 542,234 KiB | 0.71 s, 123,848 KiB | 95 of 100 |
+| 1 Mb | 0.10 s, 80,764 KiB | 3.80 s, 569,390 KiB | 0.74 s, 147,060 KiB | 99 of 100 |
+| 10 Mb | 0.15 s, 81,516 KiB | 3.95 s, 595,472 KiB | 0.74 s, 146,244 KiB | 93 of 100 |
+
+impg answered 100 of 100 regions of every size in both modes.
+
+## A smaller index (user 2026-12-26, `scripts/15` to `18`, `tables/entry-size/`)
+
+Question: impg keeps one entry per alignment in memory and on disk. Which bytes of it are not needed, and what do time, memory and disk become without them?
+Two copies of the target coordinates and 8 bytes of padding go away in memory (64 to 48 bytes per tree node, "28 byte entries"). On disk an entry then holds the difference from the previous start and the lengths instead of the ends ("shorter entries", index format IMPGIDX6). impg branch `perf/index-entry-size` (3b5073f, bb143ba), measured against impg main 46ffa18.
+The new program reads the old indexes.
+
+| | 46ffa18 | 28 byte entries | shorter entries |
+|---|---|---|---|
+| index of the 466 TPA, bytes | 33,477,139,154 | 23,980,661,546 | 19,054,688,486 |
+| index of the 466 TPA, 48 threads, median of 3 | 137.69 s, 121,199,288 KiB | 114.00 s, 92,927,904 KiB | 111.34 s, 93,155,040 KiB |
+| load every tree (`impg stats`, 48 threads), median of 3 | 9.90 s, 4,660,172 KiB | 8.39 s, 4,164,060 KiB | 7.77 s, 4,294,600 KiB |
+| approximate query, 10 kb, 100 kb, 1 Mb, 10 Mb, medians of 300 | 0.10, 0.09, 0.10, 0.14 s | 0.08, 0.08, 0.08, 0.13 s | 0.09, 0.08, 0.09, 0.13 s |
+| exact query, 10 kb, 100 kb, 1 Mb, 10 Mb, medians of 100 | 2.25, 2.81, 3.37, 3.57 s | not run | 2.26, 2.83, 3.39, 3.46 s |
+| transitive query, 2 steps, 10 kb, 48 threads, median of 100 | 0.61 s, 2,288,196 KiB | not run | 0.51 s, 1,773,222 KiB |
+| index of 48 yeast haplotypes (FastGA PAF), bytes | 50,103,538 | 36,664,304 | 29,006,888 |
+| same, 48 threads, median of 5 | 4.03 s, 433,524 KiB | 3.97 s, 366,996 KiB | 3.90 s, 369,080 KiB |
+| tiles of S288C on 48 haplotypes, 2 steps, 1 thread, median of 5 | 42.03 s, 95,636 KiB | 42.59 s, 76,944 KiB | 40.84 s, 76,972 KiB |
+
+Same output: every query of the table (`cmp`, 1,700 region sets), 111 of 111 files of all commands on yeast (`16-entry-equal.sh`, 6,326,618 rows) and 222 of 222 files of `untangle`, `depth`, MAF, FASTA, VCF and `impg graph` (`18-entry-equal-rest.sh`, 31,058,687 rows), also when the new program reads an index written by 46ffa18.
+
+## E2: index (impg 9d150ec)
 
 | host | tool | input | threads | wall | peak RSS | index bytes |
 |---|---|---|---|---|---|---|
@@ -29,7 +70,7 @@ Question: how much does it cost to index all 466 HPRC release 2 TPA (tracepoint 
 
 Cause of the TPA cost (code read, impg 9d150ec and tpa 455663a): `collision_rank` and every query read records through `with_tpa_reader`, which caches one TPA handle per thread. Each switch to another file calls `TpaReader::new`, which loads that file's whole `.tpa.idx` and string table. The 48-thread TPA index spent 20,979 s in the kernel against 673 s for PAF, and one 1 Mb TPA query read 11 GB in 80 s.
 
-## E2: queries (median wall time, `tables/query_summary.tsv`)
+## E2: queries (impg 9d150ec, median wall time, `tables/query_summary.tsv`)
 
 | region | Shredtools (octopus09) | impg TPA approximate (octopus09) | impg PAF (octopus08) |
 |---|---|---|---|
@@ -58,4 +99,4 @@ Every region gives the same number of rows. The differing rows move one end by 1
 
 ## Scripts
 
-`00-build.sh` build, `01-env.sh` Shredtools env, `02-regions.py` regions, `03-stage.sh` inputs, `04-index.sh` index runs, `05-query.sh` timed queries, `06-count-paf.sh` PAF records, `07-aggregate.py` tables, `08-run.sh` octopus09 driver, `09-e1-paf.sh` octopus08 PAF, `10-octopus10.sh` and `13-octopus10-b.sh` octopus10 drivers, `11-load-sampler.sh` load log, `12-e1-exact.sh` E1 exact queries. Run directory: `/scratch/guarracino/tmp/impg-paper/hprc-index` on each host.
+`00-build.sh` build, `01-env.sh` Shredtools env, `02-regions.py` regions, `03-stage.sh` inputs, `04-index.sh` index runs, `05-query.sh` timed queries, `06-count-paf.sh` PAF records, `07-aggregate.py` tables, `08-run.sh` octopus09 driver, `09-e1-paf.sh` octopus08 PAF, `10-octopus10.sh` and `13-octopus10-b.sh` octopus10 drivers, `11-load-sampler.sh` load log, `12-e1-exact.sh` E1 exact queries, `14-main.sh` impg main 46ffa18 against Shredtools, `15-entry-build.sh` to `18-entry-equal-rest.sh` the smaller index. Run directory: `/scratch/guarracino/tmp/impg-paper/hprc-index` on each host.

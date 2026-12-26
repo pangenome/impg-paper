@@ -23,6 +23,6 @@ score)
   mkdir -p "$W/fair/score" "$W/cosigt-run"; for x in partitions cosigt-run/results containers; do ln -sfn "$B/genotype-human/$x" "$W/$x"; done; ln -sfn "$d" "$W/fair/x.syng"
   FULL=1 FAIR=1 SCORE_W=$W SCORE_BED=$S0/resources/cmrgs_refined.hprcy1.bed SCORE_PUB=$S0/resources/cosigt_locityper_cmrgs_hprcy1_30X.tsv.gz FAIR_EXTRA=syng.x=syng:x.syng/default FULL_SAMPLES="$P" \
     taskset -c 64-127,192-255 nice python3 -I "$S0/07-score.py" "$M/$K.score.tsv" 24 2> "$M/$K.score.log"
-  awk -F'\t' -v k="$K" 'NR == 1 {for (i = 1; i <= NF; i++) c[$i] = i; next} $c["method"] == "syng.x" {n += 2; h += ($c["QV_1"] > 33) + ($c["QV_2"] > 33)} END {print "length " k ": " h " of " n " haplotypes with QV > 33"}' "$M/$K.score.tsv";;
+  awk -F'\t' -v k="$K" 'NR == 1 {for (i = 1; i <= NF; i++) c[$i] = i; next} $c["method"] == "syng.x" && $c["status"] !~ /^truth_/ {n += 2; h += ($c["QV_1"] > 33) + ($c["QV_2"] > 33)} END {print "length " k ": " h " of " n " haplotypes with QV > 33"}' "$M/$K.score.tsv";;
 *) log "unknown mode $1"; exit 1;;
 esac

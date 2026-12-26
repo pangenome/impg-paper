@@ -126,7 +126,7 @@ vg 1.72.0, `vg deconstruct -p S288C_chrV -a -t 32` (S288C#0#chrV renamed to S288
 
 ## Result 8: impg with povu b7e7f06 and `gfa2vcf --n-gaps-as-missing` (pangenome/impg#445)
 
-Branch deps/povu-b7e7f06-ngaps (cc31763, worktree /home/guarracino/git/impg-wt-povu-ngaps): povu pinned to b7e7f06 (#38 merged into fast-native-flubble-decomposition) and a `--n-gaps-as-missing` flag for `impg gfa2vcf`, off by default.
+Branch deps/povu-b7e7f06-ngaps (cc31763, clone /home/guarracino/git/impg): povu pinned to b7e7f06 (#38 merged into fast-native-flubble-decomposition) and a `--n-gaps-as-missing` flag for `impg gfa2vcf`, off by default.
 `06-impg-bump.sh`, results/impg-bump.summary.tsv, `impg gfa2vcf -r S288C#0#chrV`:
 
 | graph | records main / off / on | LV=0 main / off / on | longest LV=0 REF main / off / on |

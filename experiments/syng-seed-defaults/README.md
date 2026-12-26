@@ -145,7 +145,7 @@ Host lambda01, cores 64-127 and 192-255, W = /mnt/nvme3n1/guarracino/impg-paper/
 
 - BASE: main 9d150ec. FIX: 3bb2a37. NEW: local branch exp/syng-seed-defaults 3232a52 (3bb2a37 on the scaffold flank de62091).
 - RATIO: local branch feat/syng-min-chain-ratio 5a666f2 (3bb2a37 plus `--syng-min-chain-ratio R`, default 0 = off, ratio alone).
-- RULE: the same branch at 667353b, the filter of the answer. TILED: local branch exp/syng-chain-rule-tiled ff28454, RULE without (a). Nothing is pushed and there is no PR; git bundles in W, worktree /home/guarracino/git/impg-wt-seed-defaults.
+- RULE: the same branch at 667353b, the filter of the answer. TILED: local branch exp/syng-chain-rule-tiled ff28454, RULE without (a). Nothing is pushed and there is no PR; git bundles in W, clone /home/guarracino/git/impg.
 - `cargo test syng` on RATIO and RULE: all pass with our own TMPDIR. With /tmp one test fails on lambda01, because /tmp/impg_test_syng_render_bundle belongs to another user.
 
 ## Scripts

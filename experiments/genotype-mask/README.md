@@ -6,7 +6,7 @@ User approval: 2026-12-11.
 
 Work directory: `lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/genotype-mask/`, lanes of 8 cores on 32-39, 40-47, 48-55, 56-63, `-t 8`.
 Inputs as in genotype-candidates: k=63 SYNG index, packs and GAFs of experiments/syncmer-k, partitions `analysis/yeast12/genotype/partitions.ref-first.bed`, the 0e25462 defaults written out (span 0.3, ratio 0.02).
-impg: experimental branch `exp/genotype-mask-rules` in the worktree `/home/guarracino/git/impg-wt-mask` (base main e2283cd, local only, not pushed), rules selected by the environment variable `IMPG_MASK_RULE`; only `compute_syng_cosigt` and the mask functions in src/commands/genotype.rs change, nothing in src/commands/infer.rs.
+impg: experimental branch `exp/genotype-mask-rules` in the clone `/home/guarracino/git/impg` (base main e2283cd, local only, not pushed), rules selected by the environment variable `IMPG_MASK_RULE`; only `compute_syng_cosigt` and the mask functions in src/commands/genotype.rs change, nothing in src/commands/infer.rs.
 Control: rule `all` (the 0e25462 mask) gives byte-identical calls files to the 0e25462 sweep run `syncmer-k/cand/s0.3_r0.02` in all 9 samples (checked twice, after the first and the last build).
 
 ## Scripts

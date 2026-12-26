@@ -467,7 +467,7 @@ Conclusion. The minimum length does not help without losing real inversions: eve
 
 Question: the PGGB graph of yeast12nd chrV has 117,251 reverse path steps, the impg 32933b8 graph 0. At which step of `impg graph` does an inverted sequence stop stepping nodes in reverse?
 Test case: the 37 kb inversion of the CR85, IFO1802 and ZP591 clade, CR85 381,720-417,149 vs S288C 397,453-432,920 (nucmer SyRI INV3).
-We built local impg commits in the worktree /home/guarracino/git/impg-wt-invsteps (branch proto/inv-reverse-steps, not pushed): 0a9c9e7 = 32933b8 plus `IMPG_SMOOTH_TRACE_DIR`, which writes the input and output GFA of both smoothing passes, fa697d1 = 0a9c9e7 plus the fix below, 4eacc15 = fa697d1 plus a dump of the seqwish GFA before the sort.
+We built local impg commits in the clone /home/guarracino/git/impg (branch proto/inv-reverse-steps, not pushed): 0a9c9e7 = 32933b8 plus `IMPG_SMOOTH_TRACE_DIR`, which writes the input and output GFA of both smoothing passes, fa697d1 = 0a9c9e7 plus the fix below, 4eacc15 = fa697d1 plus a dump of the seqwish GFA before the sort.
 Graphs: `impg graph --deterministic` on octopus01 with 32 threads, default PAF (run base, md5 a17835e2 as fg_default), and the flank D 2 kb and no-rescue PAFs of the previous section (`--paf-file --no-filter`).
 
 Per graph step (invtrace.py, invtrace.tsv): reverse steps of all paths, CR85 bp in its interval stepped in reverse, bp of nodes that CR85 and S288C both step inside their intervals (shared) and of these the bp they step in opposite orientation (inverted).

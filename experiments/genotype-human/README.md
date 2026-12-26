@@ -744,3 +744,39 @@ Crossed tests (user 2026-12-22, `tests.sh`, `98-cross.sh`): COSIGT's paper runs 
 Reads: 102 sample-tests, 97 with a new subset realignment. The other 5 use BAMs that exist: HG00733 and HG02818 are in both cohorts (one BAM per region set each, 4 sample-tests), and NA24385 is realigned whole. Check before the array: `03-reads.sh` on tux05 and on lambda01 gives the same BAM records for HG00733 on the CMRG regions (md5 e9d85508ccc49169e235a98899a52048 of `samtools view`). The array is Slurm job 2996901 (16 CPUs, 48 GB per task).
 Graph phase of `sv-hprc` (`93-sv-prep.sh cosigt sv-hprc`): 265 region FASTAs, 9,982 of 10,070 person-regions with 2 haplotypes (99.13%), worst region chr13_57039180_57417863 (19 of 38 people without 2 haplotypes). CMRG on the same people: 12,324 of 12,388 (99.48%).
 `93-sv-prep.sh albed` writes the files of COSIGT's `make_alignment_bed` rule, which `impg recruit` needs and COSIGT's graph target leaves out: 326 of 326 CMRG files equal those of Snakemake.
+
+## Nine tests with COSIGT and Locityper rerun by us (2026-12-26)
+
+Question: how often do COSIGT, Locityper and impg give a high-quality haplotype (QV > 33) when the person is in the panel, when the person is new, and with few reads?
+All rows are in `tables/tests.accuracy.tsv` (`111-tests-table.py`), with the published calls of COSIGT and Locityper where the paper has them. `no_call` counts sample-regions.
+Programs: impg 9d150ec, COSIGT 4b345e6, Locityper 1.8.2 (the last version on 2026-12-23, `102-locityper-cross.sh`, `104-locityper-slurm.sh`) and Locityper 1.2.0 (the version of the published calls).
+
+Person in the panel, 30X, haplotypes with QV > 33:
+
+| test | haplotypes | COSIGT | Locityper 1.8.2 | Locityper 1.2.0 | impg FastGA | impg wfmash | impg SYNG |
+|---|---|---|---|---|---|---|---|
+| CMRG, 38 HPRCy1 people | 24,648 | 23,113 (93.77%) | 24,190 (98.14%) | 24,206 (98.21%) | 23,239 (94.28%) | 23,279 (94.45%) | 23,530 (95.46%) |
+| CMRG, 64 HGSVCv3 people | 39,922 | 36,296 (90.92%) | 38,490 (96.41%) | 38,424 (96.25%) | 37,034 (92.77%) | 37,017 (92.72%) | 37,185 (93.14%) |
+| SV regions, 64 HGSVCv3 people | 30,614 | 29,667 (96.91%) | 30,104 (98.33%) | 30,079 (98.25%) | 30,351 (99.14%) | 30,305 (98.99%) | 30,383 (99.25%) |
+| SV regions, 38 HPRCy1 people | 19,964 | 19,600 (98.18%) | 19,688 (98.62%) | 19,664 (98.50%) | 19,786 (99.11%) | 19,861 (99.48%) | 19,853 (99.44%) |
+
+Few reads, person in the panel, CMRG, 38 HPRCy1 people, 24,648 haplotypes (`samtools view -s` on the 30X reads, as in the paper):
+
+| depth | COSIGT | Locityper 1.8.2 | Locityper 1.2.0 | impg FastGA | impg wfmash | impg SYNG |
+|---|---|---|---|---|---|---|
+| 1X | 19,605 (79.54%) | 17,154 (69.60%) | 17,309 (70.22%) | 20,516 (83.24%) | 20,622 (83.67%) | 19,577 (79.43%) |
+| 2X | 21,369 (86.70%) | 21,130 (85.73%) | 21,246 (86.20%) | 21,932 (88.98%) | 21,974 (89.15%) | 21,415 (86.88%) |
+| 5X | 22,526 (91.39%) | 23,414 (94.99%) | 23,490 (95.30%) | 22,789 (92.46%) | 22,821 (92.59%) | 22,756 (92.32%) |
+
+New person, 30X (`105-new-people.sh`, `106-new-best.py`, `107-new-tables.py`): the panel comes from the other cohort, and people with a relative in the panel are left out (HG01891 and HG03453 for CMRG, HG00731, HG00732, HG01890 and HG03452 for the SV regions).
+The first number counts haplotypes with QV > 33, the second the sample-regions where the called pair has more than 0.8 of the summed QV of the best pair in the panel.
+
+| test | COSIGT | Locityper 1.8.2 | Locityper 1.2.0 | impg FastGA | impg wfmash | impg SYNG | best in the panel |
+|---|---|---|---|---|---|---|---|
+| CMRG, 34 HPRCy1 people, 22,050 haplotypes | 13,435 (60.93%) | 14,447 (65.52%) | 14,396 (65.29%) | 13,629 (61.81%) | 13,632 (61.82%) | 13,860 (62.86%) | 16,018 (72.64%) |
+| same, 11,025 sample-regions | 9,606 (87.13%) | 10,236 (92.84%) | 10,213 (92.63%) | 9,783 (88.73%) | 9,773 (88.64%) | 9,803 (88.92%) | |
+| SV regions, 58 HGSVCv3 people, 27,738 haplotypes | 11,546 (41.63%) | 11,582 (41.75%) | 11,561 (41.68%) | 11,633 (41.94%) | 11,682 (42.12%) | 11,728 (42.28%) | 13,092 (47.20%) |
+| same, 13,869 sample-regions | 12,594 (90.81%) | 12,683 (91.45%) | 12,661 (91.29%) | 12,389 (89.33%) | 12,449 (89.76%) | 12,425 (89.59%) | |
+
+Rows `impg.syng.5fac78a`: SYNG with an impg branch that is not merged (`110-syng-options.sh`). impg 9d150ec reads the unassigned contigs of one person (`SAMPLE#U#contig`) as one haplotype, and drops both when each holds a whole copy of the region. With the correction SYNG has 14,016 of 22,050 (was 13,860) on the 34 new people, 37,377 of 39,922 (was 37,185) on CMRG and 30,402 of 30,614 (was 30,383) on the SV regions of the 64 people.
+The runs shared their nodes with other jobs, so we compare no times here.

@@ -11,7 +11,7 @@
 (7) compute conservation, PHRs and introgressions (Fig.~5),
 (8) genotype simulated and public reads (Fig.~4).
 Each impg call records its wall time, CPU time and peak memory (Supplementary Table S1).}
-\authornote{Open: all steps ran without errors on 12 yeast haplotypes with impg e6a5f90 (2026-12-22), the full set is still to run. Five gene regions CUP1, ENA, ASP3, MAL1, ACT1, while Fig. 2 may show one (F2).}
+\authornote{Open: all steps ran without errors on 12 yeast haplotypes with impg e6a5f90 (2026-12-22), the full set is still to run. Five gene regions CUP1, ENA, ASP3, MAL1, ACT1, while Fig. 2 may show one (F2). Step 8 still takes the public reads of strain AIS (ERR8603840), while Fig. 4b shows strain CIH (experiments/fig4-independent-reads): change it before the final run.}
 % src: experiments/yeast235/run-subset.sh:1-7, 00-build.sh to 08-genotype.sh headers, README Steps table, 05-region.sh:5.
 
 \subsection*{Supplementary Note S2: alignment}
@@ -26,8 +26,8 @@ While building the pipeline, we fixed a read past the end of a sequence in FastG
 \authornote{Open: keep out of the submission, ready for a revision. The fork has 13 merged PRs (\#2 to \#14), including \#7 (hang in Local\_Alignment), \#8 (PAFtoALN lossless chains) and \#11 (adaptive seeds per haplotype, which changes alignments), not only these four.}
 % src: AndreaGuarracino/FASTGA PRs #2 7aa5435, #3 cae83da, #5 a9e2513, #6 571352c (replaced by #14 55a1959).
 
-\subsection*{Supplementary Note S4: proofs}
-\noindent\textbf{Insertions at the border of a region.}
+% old: Supplementary Note S4: proofs, with the bold title "Insertions at the border of a region."
+\subsection*{Supplementary Note S4: \proposal{insertions at the border of a region}}
 \proposal{The CIGAR can hold a query insertion exactly at a border of the region $[a,b)$, where it belongs to no target base. impg keeps the insertion at both borders. Let $Q^-(x)$ be the number of query bases consumed before the walk reaches target position $x$, and $Q^+(x)$ the same number plus the insertions at $x$. On the forward strand the region projects to $[q_s+Q^-(a),\,q_s+Q^+(b))$, and on the reverse strand to $[q_e-Q^+(b),\,q_e-Q^-(a))$. Without an insertion at $a$ or $b$, $Q^-=Q^+=Q$ and this is the formula of the main text. Two adjacent regions $[a,b)$ and $[b,c)$ therefore both contain an insertion at $b$. For example, with a CIGAR of 10 matches, 2 inserted bases, 10 matches, 3 inserted bases and 10 matches, region $[10,20)$ projects to $[10,25)$: 2 + 10 + 3 bases.}
 % src: impg e6a5f90 src/impg.rs:3602 project_target_range_through_alignment, insertion branch :3649-3663 (target_pos >= a, target_pos <= min(b, t_e)). Example run with impg 0.5.0 on both strands, 2026-12-22.
 
@@ -46,16 +46,16 @@ While building the pipeline, we fixed a read past the end of a sequence in FastG
 % src: impg 9d150ec README.md:691-699, checked in sweepga b2ebf62 src/knn_graph.rs (Connectivity, Auto).
 
 \subsection*{Supplementary Note S6: validation of PHR calling}
-\proposal{We simulated 48 subtelomeric flanks: the p-arm and q-arm flanks of four chromosomes in six haplotypes, 100\,kb each (98.5\,kb in one haplotype), with 0.2\% substitutions and 0.05\% 1\,bp indels per haplotype, and planted four shared blocks with 1\% divergence between chromosome copies, two of them reverse-complemented and two carrying exchanges between haplotypes.
+\proposal{We simulated 48 subtelomeric flanks: the p-arm and q-arm flanks of four chromosomes in six haplotypes, 100\,kb each (98.5\,kb in one haplotype), with 0.2\% substitutions and 0.05\% 1\,bp indels per haplotype, and planted three shared blocks, each at the ends of two chromosomes. We substituted 1\% of the bases of each copy independently, so the two copies of a block differ at 1.8\% to 2.1\% of their bases. Two of the blocks are reverse-complemented in one chromosome, and in two blocks one or two haplotypes have the copy of the other chromosome. As a negative control we put an exact 20\,kb copy of a segment in only 3 of the 6 haplotypes.
 We aligned all flanks with wfmash (\texttt{-p 95 -s 1000 -l 5000}) and called PHRs with the 2026 caller on impg f773342 and with \texttt{impg untangle} and the chromosome-count script, and both gave the same calls and the same per-window counts, 36 flanks with a PHR, equal to the planted design.}
-\authornote{Open: block D is a negative control (a copy in 3 of 6 haplotypes, below the 5-alignment rule), worth one clause. The 2023 entropy rule gave the 2 expected calls with the same borders and no other one. Outputs are local, not committed.}
+\authornote{Open: the 2023 entropy rule gave the 2 expected calls with the same borders and no other one. Outputs are local, not committed.}
 % src: experiments/phr-untangle/make_test_set.py:1-27, align.sh:3,19, run_validation.sh, run_validation.log 2026-12-18 (impg f9bab7f).
 
 \subsection*{Supplementary Figure S1: cost and speed}
 \proposal{(a) Wall time and peak memory of each step on the 176 yeast haplotypes: alignment, index, partition, partition graphs and lace.
 (b) The laced graph and the PGGB graph: wall time, peak memory and graph size.
 (c) Base-pair recall of ``sparse, 2 nearest'' and ``sparse, 5 nearest'' against all pairs, at transitive depth 1 to 3.
-(d) Human pangenome: index cost, and query time against region size for impg and Shredtools, with the same threads on one host.}
+(d) Human pangenome: index cost, and query time against region size for impg and Shredtools, with the same threads on one host. The published Shredtools index has 476 haplotypes, 10 more than the 466 of the impg index.}
 \authornote{Figure fig/figS1-cost.pdf to draw from Y1, Y5, Y3, H2. vg chunk removed (user 2026-12-21: compare with Shredtools only).}
 At human scale, we indexed the alignments of the Human Pangenome Reference Consortium release 2~\citep{Lucas2026hprc2}.
 The index took \pending{H2}{wall time, peak memory, index bytes}, and a 10 kb query took \pending{H2}{median wall time} against \pending{H2}{median wall time} for Shredtools~\citep{Shivakumar2026shredtools}.
@@ -76,22 +76,47 @@ CMRG, 38 HPRC samples, 30X & 24,648 & 23,113 (93.8\%) & \textbf{24,190} (98.1\%)
 CMRG, 38 HPRC samples, 5X & 24,648 & 22,526 (91.4\%) & \textbf{23,414} (95.0\%) & 22,789 (92.5\%) & 22,821 (92.6\%) & 22,756 (92.3\%) & \\
 CMRG, 38 HPRC samples, 2X & 24,648 & 21,369 (86.7\%) & 21,130 (85.7\%) & 21,932 (89.0\%) & \textbf{21,974} (89.2\%) & 21,415 (86.9\%) & \\
 CMRG, 38 HPRC samples, 1X & 24,648 & 19,605 (79.5\%) & 17,154 (69.6\%) & 20,516 (83.2\%) & \textbf{20,622} (83.7\%) & 19,577 (79.4\%) & \\
-CMRG, 64 HGSVC samples, 30X & 39,922 & 36,296 (90.9\%) & \textbf{38,490} (96.4\%) & 37,034 (92.8\%) & 37,017 (92.7\%) & 37,377 (93.6\%) & \\
-SV, 64 HGSVC samples, 30X & 30,614 & 29,667 (96.9\%) & 30,104 (98.3\%) & 30,351 (99.1\%) & 30,305 (99.0\%) & \textbf{30,402} (99.3\%) & \\
-SV, 38 HPRC samples, 30X & 19,964 & 19,600 (98.2\%) & 19,688 (98.6\%) & 19,786 (99.1\%) & \textbf{19,861} (99.5\%) & 19,853 (99.4\%) & \\
+CMRG, 63 HGSVC samples, 30X & 39,338 & 35,778 (91.0\%) & \textbf{37,952} (96.5\%) & 36,512 (92.8\%) & 36,496 (92.8\%) & 36,865 (93.7\%) & \\
 CMRG, 34 new HPRC samples, 30X & 22,050 & 13,435 (60.9\%) & \textbf{14,447} (65.5\%) & 13,629 (61.8\%) & 13,632 (61.8\%) & 14,016 (63.6\%) & 16,018\\
-SV, 58 new HGSVC samples, 30X & 27,738 & 11,546 (41.6\%) & 11,582 (41.8\%) & 11,633 (41.9\%) & 11,682 (42.1\%) & \textbf{11,728} (42.3\%) & 13,092\\
+SV, 38 HPRC samples, 30X & 19,964 & 19,600 (98.2\%) & 19,688 (98.6\%) & 19,786 (99.1\%) & \textbf{19,861} (99.5\%) & 19,853 (99.4\%) & \\
+SV, 63 HGSVC samples, 30X & 30,142 & 29,213 (96.9\%) & 29,644 (98.3\%) & 29,887 (99.2\%) & 29,842 (99.0\%) & \textbf{29,948} (99.4\%) & \\
+SV, 57 new HGSVC samples, 30X & 27,266 & 11,342 (41.6\%) & 11,384 (41.8\%) & 11,429 (41.9\%) & 11,477 (42.1\%) & \textbf{11,523} (42.3\%) & 12,846\\
 \midrule
 \multicolumn{8}{@{}l}{\textit{Sample-regions where the called pair has more than 0.8 of the summed quality value of the best pair in the panel}}\\
 CMRG, 34 new HPRC samples, 30X & 11,025 & 9,606 (87.1\%) & \textbf{10,236} (92.8\%) & 9,783 (88.7\%) & 9,773 (88.6\%) & 9,901 (89.8\%) & \\
-SV, 58 new HGSVC samples, 30X & 13,869 & 12,594 (90.8\%) & \textbf{12,683} (91.4\%) & 12,389 (89.3\%) & 12,449 (89.8\%) & 12,425 (89.6\%) & \\
+SV, 57 new HGSVC samples, 30X & 13,633 & 12,374 (90.8\%) & \textbf{12,466} (91.4\%) & 12,179 (89.3\%) & 12,236 (89.8\%) & 12,214 (89.6\%) & \\
 \bottomrule
 \end{tabular}}}
 
 \vspace{4pt}
-\noindent\proposal{We ran COSIGT 4b345e6, Locityper 1.8.2 and impg 9d150ec (5fac78a for the SYNG calls with the HGSVC panel, which holds contigs without a haplotype number) on the 326 CMRG regions and the 265 SV regions of the COSIGT benchmark~\citep{Bolognini2026cosigt,Prodanov2025locityper}.
+\noindent\proposal{We ran COSIGT 4b345e6, Locityper 1.8.2 and impg 9d150ec (with the change of commit e4cc5a4 for the SYNG calls with the HGSVC panel, which holds contigs without a haplotype number) on the 326 CMRG regions and the 265 SV regions of the COSIGT benchmark~\citep{Bolognini2026cosigt,Prodanov2025locityper}.
 The largest number of each row is in bold.
-The haplotypes of a sample are in the panel, except for the new samples, for which we took the panel from the other cohort and left out the samples with a relative in it.
+The haplotypes of a sample are in the panel, except for the new samples, for which we took the panel from the other cohort and left out the samples with a relative in it, following the pedigree of the 1000 Genomes Project~\citep{IGSR2020data}.
 We sampled the 1X, 2X and 5X reads from the 30X reads.
-We counted a sample-region without a call as wrong: with impg and a SYNG index 2 on the CMRG regions of the 64 samples, 1 at 1X and 1 for the 34 new samples, and none elsewhere.}
-% src: experiments/genotype-human/tables/tests.accuracy.tsv (7ec1e92), README section "Nine tests with COSIGT and Locityper rerun by us", rows cosigt, locityper-1.8.2, impg.fastga, impg.wfmash, impg.syng, and impg.syng.5fac78a for cmrg-hgsvc, sv-hgsvc and cmrg-new. The HPRC panel has only numbered haplotypes (4,830 of 4,830 names), so the correction cannot change its calls.
+As in the published table of COSIGT, we scored only the sample-regions where the assemblies of the sample have exactly two haplotypes, for example 12,324 of 12,388 on the CMRG regions of the 38 HPRC samples and 15,071 of 16,695 on the SV regions of the 63 HGSVC samples.
+We counted a sample-region without a call as wrong. This happened only with impg and a SYNG index, in 2 sample-regions of the 63 HGSVC samples (CMRG), in 1 of the 38 HPRC samples at 1X and in 1 of the 34 new HPRC samples.}
+\proposal{We left sample HG00514 out of the tests, because the HGSVC withdrew the three assembly files that we and the authors of COSIGT used for it, and released corrected ones. Its two haplotypes are still in the HGSVC panel. We called them for 0.2\% to 0.6\% of the haplotypes of the other samples, depending on the program and the test.}
+% src: withdrawn files: https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC3/working/20241218_phase3-main-pub_data/20241218_phase3-main-pub_data.README.txt ("THIS VERSION OF THE ASSEMBLY SHOULD NOT BE USED!"), corrected assembly GCA_964659605.1. Calls of its haplotypes in other samples (COSIGT, Locityper, FastGA, wfmash, SYNG): CMRG 161, 247, 132, 130, 129 of 39,338, SV 148, 149, 51, 47, 80 of 30,142, 34 new HPRC samples 100, 132, 73, 69, 67 of 22,050. Rows removed with experiments/genotype-human/119-without-hg00514.sh.
+% src: experiments/genotype-human/tables/tests.accuracy.tsv (without HG00514), README section "Nine tests with COSIGT and Locityper rerun by us", rows cosigt, locityper-1.8.2, impg.fastga, impg.wfmash, impg.syng, and impg.syng.5fac78a for cmrg-hgsvc, sv-hgsvc and cmrg-new. The HPRC panel has only numbered haplotypes (4,830 of 4,830 names), so the correction cannot change its calls.
+
+\subsection*{\proposal{Supplementary Note S7: data sets}}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\noindent\proposal{\begin{tabular}{@{}p{0.40\textwidth}p{0.56\textwidth}@{}}
+\toprule
+Data set & Accession or address\\
+\midrule
+139 of the 156 ScRAP haplotypes & PRJEB59869~\citep{ScRAP2023data}\\
+17 more ScRAP haplotypes & PRJEB38713 (8), PRJEB7245 (7), PRJNA429985 (BY4742), PRJNA398797 (CEN.PK113-7D)~\citep{Stockholm2020data,Sanger2014data,Frasergen2018data,UAMS2018data}\\
+20 outgroup strains & PRJEB7245 (5), PRJNA514804 (4), PRJEB57075 (4), PRJNA828354 (2), PRJNA578372 (2), PRJNA480800, PRJNA243390, PRJNA88533~\citep{Laval2019data,Dublin2022data,Laval2022data,Santiago2020data,Delft2018data,Wisconsin2015data,Nottingham2012data}\\
+Reads of yeast strain CIH & ERR1309301 (PRJEB13017), ERR8603902 (PRJEB50706)~\citep{Genoscope2018data}\\
+Annotation of S288C & Saccharomyces Genome Database, file of 2026-12-03~\citep{SGD2026data}\\
+466 assemblies of HPRC release 2 & PRJNA730822 (422 of them)~\citep{HPRC2021data}\\
+Alignments of HPRC release 2 & 466 TPA files, 25,272 random haplotype pairs aligned with wfmash~\citep{HPRC2026resources,Lucas2026hprc2}\\
+HGSVC assemblies of 65 samples & PRJEB76276~\citep{HGSVC2024data}\\
+Reads of 99 human samples & PRJEB37677~\citep{NYGC2020data,ByrskaBishop2022g1k}\\
+Reads of sample NA24385 & ERR3684866 (PRJEB35491), 272 Gbp against a median of 114 Gbp~\citep{Illumina2019data}\\
+COSIGT benchmark & 10.5281/zenodo.21620008~\citep{Bolognini2026data}\\
+Shredtools index of HPRC release 2 & file of 2026-07-14, 476 haplotypes~\citep{Shivakumar2026index}\\
+\bottomrule
+\end{tabular}}}
+% src: identifiers collected and checked on 2026-12-26 (notes/memory.md). HPRC: 422 of 466 under PRJNA730822, the other 44 listed in the release table. Outgroups 5+4+4+2+2+1+1+1 = 20, ScRAP 139+8+7+1+1 = 156.

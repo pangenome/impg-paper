@@ -8,7 +8,7 @@ impg is written in Rust and reads three inputs, builds its index automatically, 
 Sequences come as FASTA or AGC files, named with PanSN~\citep{Garrison2022pansn,Deorowicz2023agc}.
 % Alignments.
 Pairwise alignments come as PAF, 1ALN or TPA~\citep{Durbin2024onecode,Guarracino2026tpa}.
-\texttt{impg align} computes them from the sequences with FastGA or wfmash~\citep{Myers2025fastga,Guarracino2024wfmash}.
+\texttt{impg align} computes them from the sequences with FastGA or wfmash~\citep{Myers2025fastga,Guarracino2024wfmash} \proposal{(Supplementary Note S2)}.
 FastGA aligns every pair of sequences in one run, so \texttt{impg align} accepts sparsification only with wfmash.
 % src: pangenome/impg PR #347, merge bf41121 (2026-12-04)
 With wfmash, \texttt{-{}-sparsify} selects haplotype pairs by Mash distance, and \texttt{giant:0.99}, which we call ``sparse, 2 nearest'', keeps the 2 nearest and the farthest haplotype of each haplotype plus 1\% random pairs, rather than an Erd\H{o}s--R\'enyi graph (Supplementary Note S5)~\citep{Ondov2016mash,Erdos1959random}.
@@ -18,8 +18,8 @@ A syncmer graph comes from \texttt{impg syng}, which stores closed syncmers in a
 
 \subsection{Index}
 impg indexes each alignment in both directions, so a query reaches a sequence whether it was the query or the target of the alignment.
-\proposal{The index holds one cache-oblivious interval tree per sequence, whose nodes store the coordinates of an alignment record and the file position of its CIGAR or tracepoints (the byte offset in PAF and TPA, the record number in 1ALN), not the CIGAR itself, so a record takes 64 bytes per direction in memory, and 41 bytes per direction on disk for the yeast FastGA alignments (43,902 records, 1.9 MB)~\citep{Jones2024coitrees}.}
-\authornote{Open: disk sizes come from yeast12 indexes. Replace with the scrap135 and HPRC (H2) numbers.}
+\proposal{The index holds one cache-oblivious interval tree per sequence, whose nodes store the coordinates of an alignment record and the file position of its CIGAR or tracepoints (the byte offset in PAF and TPA, the record number in 1ALN), not the CIGAR itself, so an entry, one direction of one alignment, takes 64 bytes in memory, and 41 bytes on disk for the yeast FastGA alignments (47,338 entries, 1.9 MB)~\citep{Jones2024coitrees}.}
+\authornote{Open: disk sizes come from yeast12 indexes. Replace with the scrap135 and HPRC (H2) numbers. With the index branch perf/index-entry-size (3b5073f, not merged) an entry takes 48 bytes in memory and 24 bytes on disk.}
 % src: impg 9d150ec src/impg.rs:211-220 QueryMetadata (40 bytes), :393-398 (24 bytes overhead), :780-781 both directions. coitrees 0.4.0 node 20 bytes + 40, padded to 64. lambda01 ci-tmp/idxbytes, impg 46ffa18: FastGA 1,946,412 bytes, 43,902 records, 47,338 entries (FastGA reports most alignments in both directions, impg drops 40,466 doubles), wfmash 310,074 bytes, 3,837 records, 7,674 entries, 40.4 bytes each.
 
 \subsection{Kernel: region projection}
@@ -41,7 +41,7 @@ Graph building & \texttt{query}, \texttt{graph}, \texttt{gfa2vcf} & local graph 
 Partitioning & \texttt{partition}, \texttt{lace} & whole-pangenome graph\\
 Genotyping & \texttt{map}, \texttt{recruit}, \texttt{project}, \texttt{genotype} & haplotype pair per region\\
 Similarity & \texttt{similarity} & identity matrix and PCA\\
-Conservation & \texttt{depth} & homologs per window\\
+Conservation & \texttt{depth} & \proposal{haplotypes with a homolog per window}\\
 PHR calling & \texttt{untangle} & pseudo-homolog regions\\
 Refinement & \texttt{refine} & region boundaries\\
 \bottomrule

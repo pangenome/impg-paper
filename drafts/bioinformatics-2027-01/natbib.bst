@@ -871,6 +871,21 @@ FUNCTION {misc}
   fin.entry
 }
 
+FUNCTION {dataset}
+{ output.bibitem
+  "[dataset] " write$
+  format.authors output
+  author format.key output
+  format.date "year" output.check
+  new.block
+  format.title output
+  new.block
+  howpublished output
+  new.block
+  note output
+  fin.entry
+}
+
 FUNCTION {phdthesis}
 { output.bibitem
   format.authors "author" output.check

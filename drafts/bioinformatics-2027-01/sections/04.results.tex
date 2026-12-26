@@ -22,7 +22,8 @@ The cost of every step, and the comparisons of speed with other tools, are in Su
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig/fig2-region.pdf}
-\caption{One region across 176 haplotypes.
+% old: One region across 176 haplotypes.
+\caption{\proposal{Two regions, CUP1 and ENA, across 12 yeast haplotypes.}
 (a) How \texttt{impg query} works: it finds the homologous intervals of the region, in the interval tree of the alignments or through the syncmers shared in the SYNG graph, projects the region onto them, base by base through the CIGAR of each alignment or by aligning the ends of each SYNG hit, and can repeat from each projected region.
 (b) Homologs of \pending{F2}{gene} in each haplotype, found by \texttt{impg query} from its S288C coordinates: copies and identity.
 (c) Graph of the region built from the query output.
@@ -30,7 +31,7 @@ The cost of every step, and the comparisons of speed with other tools, are in Su
 (e) The region before and after \texttt{impg refine}, with the haplotypes that span both of its ends.}
 \label{fig:region}
 \end{figure*}
-\texttt{impg query} takes the coordinates of a region on one sequence and returns its homologs in every other sequence, directly through alignments, transitively through chains of alignments, or through the shared syncmers of the syncmer graph.
+\texttt{impg query} takes the coordinates of a region on one sequence and returns its homologs in every other sequence, directly through alignments, transitively through chains of alignments, or through the shared syncmers of the syncmer graph \proposal{(Fig.~\ref{fig:region}a)}.
 From the S288C coordinates of \pending{F2}{gene}, \texttt{impg query} found \pending{F2}{copies per haplotype, range of lengths and identity} (Fig.~\ref{fig:region}b).
 The same output gives the sequences of the homologs and a graph of the region (Fig.~\ref{fig:region}c).
 \texttt{impg similarity} computes the pairwise identity of the homologs and their principal components, and \pending{F2}{grouping of the haplotypes} (Fig.~\ref{fig:region}d).
@@ -45,72 +46,92 @@ The same output gives the sequences of the homologs and a graph of the region (F
 \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{fig/fig3-graph.pdf}
 \caption{From one FASTA file to a pangenome graph.
 (a) The pipeline: \texttt{impg partition} cuts all sequences into regions of homologous sequence, not into chromosomes, so a segment translocated to another chromosome joins its homologs, \texttt{impg graph} builds one graph per region, and \texttt{impg lace} joins the graphs and their variants (\texttt{impg gfa2vcf}).
-(b) Regions along chromosome V from wfmash alignments of all pairs and of two sparse pair sets, with the fraction of base pairs kept in one region as with all pairs; right, the CIH contig with a chrVIII-chrXII translocation, coloured by the chromosome of its region partners.
-(c) Haplotypes that share each node along chromosome V in the impg graph, the PGGB graph and the laced graph (mean: haplotypes per base), and the bases private to each haplotype.
+% old: , with the fraction of base pairs kept in one region as with all pairs; right, the CIH contig
+(b) Regions along chromosome V from wfmash alignments of all pairs and of two sparse pair sets. \proposal{The percentage is the share of the pairs of bases that lie in one region with all pairs and also lie in one region with the sparse set. Right,} the CIH contig with a chrVIII-chrXII translocation, coloured by the chromosome of its region partners.
+(c) Haplotypes that share each node along chromosome V in the impg graph, the PGGB graph and the laced graph \proposal{from the ``sparse, 2 nearest'' alignments} (mean: haplotypes per base), and the bases private to each haplotype.
 (d) Variants of the impg graph against the PGGB graph of chromosome V.
 (e) Variants of each region, called from its graph.}
 \label{fig:graph}
 \end{figure*}
 \texttt{impg partition} cuts all sequences into regions that the implicit graph links, \texttt{impg graph} builds the graph of each region, and \texttt{impg lace} joins them into one graph (Fig.~\ref{fig:graph}a,b).
 Partitioning gave \pending{Y5}{partitions, uncovered bp, bp owned twice}.
-The laced graph and the PGGB graph agreed on \pending{Y5}{variant concordance} (Fig.~\ref{fig:graph}c,d)~\citep{Garrison2024pggb}.
-For a single region, \texttt{impg query}, \texttt{impg graph} and \texttt{impg gfa2vcf} give its graph and variants, from 37 variants in ASP3 to 2,210 in ENA, of which 63\% to 84\% are SNVs (Fig.~\ref{fig:graph}e)~\citep{Garrison2023seqwish,Mwaniki2024povu}.
+% old: The laced graph and the PGGB graph agreed on [Y5: variant concordance] (Fig. 3c,d)
+\proposal{The impg graph of chromosome V} and the PGGB graph agreed on \pending{Y5}{variant concordance} (Fig.~\ref{fig:graph}d)~\citep{Garrison2024pggb}.
+\proposal{On average 8.8 haplotypes share a base in the impg graph of chromosome V, 8.7 in the laced graph from the FastGA alignments of all pairs, and 9.1 in the PGGB graph. From wfmash alignments it is 7.9 in the laced graph of all pairs and 3.8 in that of the ``sparse, 2 nearest'' pairs, which Fig.~\ref{fig:graph}c shows.
+Against the variants that we called with minimap2, the graph of impg had a precision of 0.996 and a recall of 0.992, and the graph of PGGB 0.997 and 0.997.}
+% src: means printed in fig/fig3-graph.pdf (12 haplotypes), laced set wfmash.giant_0.99.paf (plot_figures.py GRAPH_INPUT). Laced graph of fastga.none.paf (lambda01 analysis/yeast12nd/graph, graph_var.py, 2026-12-26): mean 8.74, 28.2% in all 12. wfmash all pairs 7.85, 5 nearest 7.95, 2 nearest 3.82.
+% src: experiments/fig3-impg-main/results/strict-vcfbub/strict.tsv, rows ti all (0.9958, 0.9918) and tp all (0.9966, 0.9965), impg 69a9964
+% old: For a single region, impg query, impg graph and impg gfa2vcf give its graph and variants, from 37 variants in ASP3 to 2,210 in ENA, of which
+For a single region, \proposal{\texttt{impg query} gives its graph and \texttt{impg gfa2vcf} its variants, on 12 haplotypes from 37 variants in ASP3 to 2,210 in ENA}, of which 63\% to 84\% are SNVs (Fig.~\ref{fig:graph}e)~\citep{Garrison2023seqwish,Mwaniki2024povu}.
 % src: experiments/paper-placeholders/tables/y4.types.tsv (96ce4f1), impg 69a9964 region VCFs: ACT1 1,750 (SNV 1,196), ASP3 37 (31), CUP1 1,689 (1,070), ENA 2,210 (1,537), MAL1 992 (779).
 
 \subsection{Which haplotypes does a sample carry?}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig/fig4-genotype.pdf}
+% old: (a) Yeast reads simulated from haplotypes left out of the panel: haplotype pairs called correctly. (b) Public yeast reads: haplotypes called along the chromosomes of one sample. (c) Human: the COSIGT benchmark.
 \caption{Genotyping.
-(a) Yeast reads simulated from haplotypes left out of the panel: haplotype pairs called correctly.
-(b) Public yeast reads: haplotypes called along the chromosomes of one sample.
-(c) Human: the COSIGT benchmark.}
+\proposal{(a) Yeast reads that we simulated from strain BBF, which is not in the panel, and public reads of strain CIH, whose two haplotypes are in the panel. Bars: share of the window bases where both, one or none of the two called haplotypes are correct.
+(b) The two haplotypes that we called with the public reads of CIH along S288C (white: no call). We do not draw 4 windows on the mitochondrial chromosome and 5 on contigs of AIS and CIH.
+(c) Human reads on the regions of the COSIGT benchmark: share of the haplotypes that we called with a quality value above 33, which is fewer than 1 edit per 1,995 aligned bases against the true haplotype, against read depth (left) and at 30X (right), for \textit{n} samples whose haplotypes are in the panel or not. We ran impg with FastGA alignments, with wfmash alignments or with a SYNG index. Best pair: the two haplotypes of the panel closest to the true ones, the most that any program can reach. The y axes do not start at 0. All numbers are in Supplementary Table S2.}}
 \label{fig:genotype}
 \end{figure*}
 \texttt{impg map} and \texttt{impg genotype} call the haplotype pair of a sample in each region.
-Genotypes of reads simulated from left-out haplotypes matched the true haplotype in 0.55 to 0.58 of the window bp with both haplotypes correct (2X to 30X, Fig.~\ref{fig:genotype}a), and public reads gave both haplotypes correct on 0.82 of the bp (Fig.~\ref{fig:genotype}b).
+% old: Genotypes of reads simulated from left-out haplotypes matched the true haplotype in 0.55 to 0.58 of the window bp with both haplotypes correct
+\proposal{With reads that we simulated from haplotypes outside the panel, both called haplotypes were as close to the true ones as any haplotype of the panel} in 0.55 to 0.58 of the window bp (2X to 30X, Fig.~\ref{fig:genotype}a), and public reads gave both haplotypes correct on 0.82 of the bp (Fig.~\ref{fig:genotype}b).
+\proposal{The panel has 7 haplotypes. We simulated the reads from the two haplotypes of strain BBF, which are not in the panel, and we counted a called haplotype as correct when no haplotype of the panel is closer to the true one by more than 0.001 of identity.}
+% src: experiments/yeast235/config.sh HELDOUT=BBF, genotype_score.py TOL = 0.001.
 % src: experiments/fig4-nodeweight/data/r464/score12nd/summary.tsv (impg 9d150ec, defaults): sim.2 0.5473, sim.5 0.5730, sim.10 0.5713, sim.30 0.5830, public reads sra.CIH 0.8185 from experiments/fig4-independent-reads (same impg and panel).
-\proposal{The public reads are 2$\times$101 bp Illumina reads of strain CIH (ENA run ERR1309301, study PRJEB13017, 2.77 Gbp, about 228$\times$)~\citep{Peter2018genomes}, which no step of the CIH assembly used~\citep{ODonnell2023scrap}. With the Illumina reads that ScRAP used to phase and polish that assembly, both haplotypes were correct on 0.86 of the bp. On the 284 regions that we also gave to COSIGT, both haplotypes were correct on 0.86 of the bp with impg and on 0.65 with COSIGT.}
+\proposal{The public reads are 2$\times$101 bp Illumina reads of strain CIH (PB12, ENA run ERR1309301, study PRJEB13017, 2.77 Gbp, about 228$\times$)~\citep{Peter2018genomes}, which no step of the CIH assembly used~\citep{ODonnell2023scrap}. On the 284 regions where we also gave these reads to COSIGT, both haplotypes were correct on 0.86 of the bp with impg and on 0.65 with COSIGT. With the Illumina reads that ScRAP used to phase and polish the assembly, both haplotypes were correct on 0.86 of the bp of all regions.}
 % src: experiments/fig4-independent-reads/README.md: sra.CIH 0.8185, ctl.CIH-ScRAP 0.8630 (all windows, 12,132,812 bp); 284 regions, 10,682,267 bp, data/cosigt284.{impg,cosigt}.summary.tsv: 0.8639 and 0.6546
 On the COSIGT benchmark, COSIGT reached 93.9\% (CMRG) and 96.7\% (SV regions) high-quality calls at 30X~\citep{Bolognini2026cosigt}.
-\texttt{impg genotype} follows the steps of COSIGT, and on COSIGT's own region graphs we obtained the same haplotype pair with both tools in 1,630 of 1,630 sample-regions with \texttt{--node-weight none} and without edge features, and in 1,489 with the defaults (rarity weight and edge features).
+\texttt{impg genotype} follows the steps of COSIGT, and on COSIGT's own region graphs we obtained the same haplotype pair with both tools in 1,630 of 1,630 sample-regions with \texttt{-{}-node-weight none} and without edge features, and in 1,489 with the defaults (rarity weight and edge features).
 On 5 samples at 30X and the 326 CMRG regions, with 4 jobs of 8 threads for each tool on hosts with the same CPU and memory, we called \proposal{3,110} of 3,246 haplotypes with a quality value above 33 with COSIGT and 3,127 with impg, and on 10 more samples \proposal{6,068} and \proposal{6,111} of 6,484.
 With a SYNG index instead of alignments, impg called \proposal{3,082} and \proposal{6,183} of the haplotypes with a quality value above 33.
-The impg calls took 3.6 h of summed wall time against 10.8 h for COSIGT on the 5 samples, and 5.6 h against 13.5 h on the 10 samples (Fig.~\ref{fig:genotype}c).
-\proposal{We also reran COSIGT and Locityper 1.8.2~\citep{Prodanov2025locityper}, and counted the haplotypes that we called with a quality value above 33 in nine tests (Supplementary Table S2).
+The impg calls took 3.6 h of summed wall time against 10.8 h for COSIGT on the 5 samples, and 5.6 h against 13.5 h on the 10 samples.
+% old: the citation of Fig. 4c was here, but the panel shows accuracy, not time.
+\proposal{We also reran COSIGT and Locityper 1.8.2~\citep{Prodanov2025locityper}, and counted the haplotypes that we called with a quality value above 33 in nine tests (Fig.~\ref{fig:genotype}c, Supplementary Table S2).
 On all 38 samples at 30X and the 326 CMRG regions, we called 24,190 of 24,648 haplotypes with Locityper, 23,530 with impg and a SYNG index, 23,279 with impg and wfmash alignments, 23,239 with impg and FastGA alignments, and 23,113 with COSIGT.
-On the 64 samples and the 265 SV regions of the same benchmark, we called 30,402 of 30,614 haplotypes with impg and a SYNG index, 30,351 with impg and FastGA alignments, 30,305 with impg and wfmash alignments, 30,104 with Locityper, and 29,667 with COSIGT.
-With 1X of reads on the CMRG regions, we called 20,622 of 24,648 haplotypes with impg and wfmash alignments, 19,605 with COSIGT and 17,154 with Locityper, and with 5X 22,821, 22,526 and 23,414.
+On 63 of the 64 samples and the 265 SV regions of the same benchmark, we called 29,948 of 30,142 haplotypes with impg and a SYNG index, 29,887 with impg and FastGA alignments, 29,842 with impg and wfmash alignments, 29,644 with Locityper, and 29,213 with COSIGT.
+With 1X of reads on the CMRG regions, we called 20,622 of 24,648 haplotypes with impg and wfmash alignments, 19,605 with COSIGT, 19,577 with impg and a SYNG index, and 17,154 with Locityper, and with 5X 22,821, 22,526, 22,756 and 23,414.
 For 34 samples whose haplotypes are not in the panel, we called 14,447 of 22,050 haplotypes with Locityper, 14,016 with impg and a SYNG index and 13,435 with COSIGT, where the best pair in the panel gives 16,018.
+For 57 such samples on the SV regions, we called 11,523 of 27,266 haplotypes with impg and a SYNG index, 11,384 with Locityper and 11,342 with COSIGT, where the best pair gives 12,846. There the called pair has more than 0.8 of the summed quality value of the best pair in 12,466 of 13,633 sample-regions with Locityper, 12,374 with COSIGT and 12,214 with impg and a SYNG index.
 We looked at the CMRG calls of the 38 samples at 30X that are wrong with impg.
 In 905 of the 1,207 sample-regions that are wrong with FastGA alignments, the called and the true pair differ only in graph nodes that we leave out, as in COSIGT, for low complexity or outlier coverage.
 With a SYNG index, fewer than half of the expected reads carry the 63\,bp syncmers that tell the true haplotypes apart from the most similar other haplotype of the panel in 546 of 986 wrong sample-regions, and in 1,024 of 11,328 right ones.}
 \authornote{Open: COSIGT counts on 5 and 10 samples are from the r38 rerun (3,110 and 6,068); the earlier r461 run gave 3,106 and 6,078, and the times in the next sentence are still from r461.}
 % src: experiments/genotype-human/tables/r38.accuracy.tsv (431d47f, rescored 2026-12-23, impg 9d150ec, COSIGT 4b345e6): all cosigt 23,113, impg.fastga 23,239, impg.wfmash 23,279, impg.syng 23,530 of 24,648, no_call 0; pilot cosigt 3,110, impg.fastga 3,127, impg.syng 3,082; holdout cosigt 6,068, impg.fastga 6,111, impg.syng 6,183
-% src: nine tests: experiments/genotype-human/tables/tests.accuracy.tsv (7ec1e92), SYNG on the HGSVC panel from the rows impg.syng.5fac78a (impg PR 471, merged as e311b66). Wrong calls: lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/rescore/new/maskall.txt (FastGA cmrg-hprc: 905 of 1,207 masked) and near.SYNG.cmrg-hprc.tsv with nearsum.py in the same directory (546 of 986 wrong, 1,024 of 11,328 right, 10 of the 996 wrong ones without such a haplotype or candidate), 2026-12-26, impg 9d150ec
+% src: nine tests: experiments/genotype-human/tables/tests.accuracy.tsv (without HG00514, 119-without-hg00514.sh), SYNG on the HGSVC panel from the rows impg.syng.5fac78a (impg PR 471, merged as e311b66). Wrong calls: experiments/genotype-human/causes/results/maskall.txt (FastGA cmrg-hprc: 905 of 1,207 masked) and nearsum.txt (546 of 986 wrong, 1,024 of 11,328 right, 10 of the 996 wrong ones without such a haplotype or candidate), 2026-12-26, impg 9d150ec
 % src: Same pair on COSIGT graphs 1,489 (r464 README). Times still from r461 (impg 50e977a, no edge features) until an idle-node remeasure. Previous src: experiments/genotype-human/tables/r461.accuracy.tsv and r461.time.tsv (a322c3d, impg 50e977a, tux06-09 AMD EPYC 9274F): pilot cosigt.fair.tux 3,106 (10.791 h), r461.impg.fastga 3,118 (pilot.impgd 3.626 h), wfmash 3,120, wfmash.k101 3,119; holdout cosigt.fair 6,078 (13.542 h), impg FastGA 6,098 (5.579 h), wfmash 6,115 (6.372 h). Same pair on COSIGT graphs: idf.pr_check.tsv 1,630 (none) and 1,512 (sqrt-idf).
 
 \subsection{What is conserved, what varies, and what moves between chromosomes?}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{fig/fig5-yeast.pdf}
-\caption{Conservation and pseudo-homolog regions in yeast.
-(a) Homologs per window along the chromosomes of three references (\texttt{impg depth}), with one chromosome enlarged: regions shared by all haplotypes and regions carried by few.
-(b) Pseudo-homolog regions at chromosome ends (\texttt{impg untangle}).
-(c) One chromosome end: the chromosomes that its segments are homologous to, per haplotype.
-(d) Introgression: the species of the best homolog of each window of three contigs with known \textit{S. kudriavzevii} segments (\texttt{impg untangle}).}
+% old: Conservation and pseudo-homolog regions in yeast. (a) Homologs per window along the chromosomes of three references (impg depth), with one chromosome enlarged: regions shared by all haplotypes and regions carried by few. (b) Pseudo-homolog regions at chromosome ends (impg untangle). (c) One chromosome end: the chromosomes that its segments are homologous to, per haplotype. (d) Introgression: the species of the best homolog of each window of three contigs with known S. kudriavzevii segments (impg untangle).
+\caption{\proposal{Conservation and pseudo-homolog regions (PHRs) in 48 haplotypes of 47 yeast strains.
+(a) Haplotypes with a homolog along three references (\texttt{impg depth}), from bottom to top \textit{S.~cerevisiae}, \textit{S.~paradoxus}, \textit{S.~kudriavzevii} and \textit{S.~eubayanus}. The last three are thin lines in the tracks, so we enlarged chromosome VI. Its gap left of the centromere is a Ty2 retrotransposon that aligns only between S288C and BY4742. We took the centromeres of S288C from the Saccharomyces Genome Database (SGD) and projected them through the alignments on the other two references. Bottom: bases by number of strains with a homolog, the strain itself included.
+(b) PHRs at sequence ends (\texttt{impg untangle}). Translocated: sequences that join two chromosomes. One 12\,kb piece of haplotype CIC\#2 has the left PHR and one of the two right PHRs of chromosome XII.
+(c) Left end of chromosome VI: chromosomes with at least five homologous intervals in each window (white: none). The PHR runs from the sequence end to the last window with two or more chromosomes, and windows with fewer can lie in between.
+(d) Introgression in strain AIS: species of the best homolog (\texttt{impg untangle}, white: none), and bases of each known segment in calls of at least 10\,kb.}}
 \label{fig:yeast}
 \end{figure*}
-\texttt{impg depth} counts, for each window, how many haplotypes carry a homolog, and reports every base once (Fig.~\ref{fig:yeast}a).
+% old: how many haplotypes carry a homolog, and reports every base once (Fig. 5a).
+\texttt{impg depth} counts, for each window, how many \proposal{haplotypes or strains} carry a homolog, and \proposal{covers every base of the sequences} (Fig.~\ref{fig:yeast}a).
 % src: pangenome/impg PR #125 comment: chrV, 8 sequences, 4,619,204 bp reported once at -t 1, 4 and 8 (2026-12-03)
-\proposal{Of 572.4 Mb, 71\% had a homolog in all 47 samples, 21\% in 24 to 46 samples, and 6\% in at most 4 samples.}
-\authornote{Open: measured on sub48 (48 haplotypes of 47 strains, 572.1 Mb), not on the 176 haplotypes named above; the 252 kb above 572.1 Mb are bases homologous to two S288C sequences, counted once for each.}
-% src: experiments/sub48/results/sub48.y7.classes.tsv and sub48.y7.depth.tsv (cd2a1ad, impg 9d150ec, FastGA default PAF): all 47 0.7123, 24-46 0.2058, 5-23 0.0197, 1-4 0.0622 of 572,353,756 bp
+\proposal{Of 572.1 Mb, 58\% had a homolog in all 47 strains, 36\% in 24 to 46 strains, 2\% in 5 to 23 strains, and 4\% in at most 4 strains, counting the strain itself.}
+\authornote{Open: measured on sub48 (48 haplotypes of 47 strains, 572.1 Mb), not on the 176 haplotypes named above.}
+% src: impg depth -b on every sequence (region mode, impg e311b66, FastGA default PAF, 2026-12-26): all 47 0.5794, 24-46 0.3602, 5-23 0.0233, 1-4 0.0370 of 572,101,780 bp, 259,297 bp of 37 sequences without an alignment counted as 1. experiments/depth-check/README.md: a count of the same alignments without impg code gives the same number at 571,842,483 of 571,842,483 bases.
+% old: 71, 21, 2 and 6 percent of 572.4 Mb (impg depth --stats, wrong: --merge-tolerance 0.05 joins intervals and takes the highest number, and each base is reported once)
 Pseudo-homolog regions (PHRs) are regions shared between different chromosomes~\citep{Guarracino2023acrocentric}.
 \texttt{impg untangle} scores, for each segment of a sequence, the best homologous regions on a set of reference sequences, as odgi untangle does on a graph~\citep{Guarracino2022odgi}.
 Two short scripts call PHRs from its output, one with the entropy rule of \citet{Guarracino2023acrocentric} and one with the chromosome-count rule of \proposal{\citet{Guarracino2026subtelomeres}}.
-On 48 synthetic subtelomeric flanks with planted exchanges, the second script gave the same calls as the original caller, 36 flanks with a PHR.
+On 48 synthetic subtelomeric flanks with planted exchanges, the second script gave the same calls as the original caller, 36 flanks with a PHR \proposal{(Supplementary Note S6)}.
 % src: experiments/phr-untangle/run_validation.sh, run 2026-12-03 18:34 MST with impg feat/untangle b428278, rerun 2026-12-18 with impg main f9bab7f (0647d36): calls, per-window counts and entropy identical
-In yeast, we found \proposal{PHRs at 130 of 2,394 sequence ends in 43 of 48 haplotypes, 5 to 55 kb long (median 20 kb), most at the left ends of chromosomes VI, X, XV and XVI} (Fig.~\ref{fig:yeast}b,c).
+% old: 130 of 2,394 ends (error in phr_count.py, right ends of sequences above 500 kb were not scanned)
+In yeast, we found \proposal{PHRs at 227 of 2,394 sequence ends, in all 43 \textit{S.~cerevisiae} haplotypes, 5 to 55 kb long (median 15 kb), most at the right end of chromosome XIII and at the left ends of chromosomes VI, X, XV and XVI. The rule needs five hits on each of two chromosomes, so it can miss PHRs of the other species, of which we have only three, one and one haplotypes} (Fig.~\ref{fig:yeast}b,c).
 \authornote{Open: measured on sub48 (48 haplotypes), not on the 176 haplotypes named above.}
-% src: experiments/sub48/results/sub48.y8.phr.tsv and sub48.y8.arms.tsv (9265100, impg 9d150ec): 130 ends of 2,394, 43 of 48 haplotypes, 2,605,000 bp, length 5,000-55,000 bp, median 20,000; left ends chrVI 20, chrXV 19, chrXVI 19, chrX 18
+% src: experiments/sub48/results/sub48.y8.phr.tsv and sub48.y8.arms.tsv (corrected 2026-12-26, impg 9d150ec): 227 ends of 2,394 (107 left, 120 right), 43 of 48 haplotypes, 4,055,000 bp, length 5,000-55,000 bp, median 15,000; right end chrXIII 22, left ends chrVI 20, chrXV 19, chrXVI 19, chrX 18
+\proposal{With the same command we looked for introgressions, giving each window of 100 bp the species of its most similar haplotype outside the clade of the strain. In four Alpechin strains we found all 173 introgressed intervals from \textit{S.~paradoxus} of \citet{DAngiolo2020ancestor} that contain a gene that \citet{Peter2018genomes} also trace to that species, with 97.2\% of their bases. We also called 495,004 bp outside them inside the chromosomes and 471,415 bp within 30 kb of a contig end. In strain AIS, whose \textit{S.~kudriavzevii} segments are known~\citep{ODonnell2023scrap}, our calls of at least 10 kb cover 1,373,000 of the 1,414,547 bases of the three segments, and we called no base elsewhere in the two haplotypes of this strain (Fig.~\ref{fig:yeast}d).}
+% src: experiments/introgression/README.md, final main table (rule (c), impg align default, 2026-12-12): 173 of 173, recall 0.9721, false 495,004 inside and 471,415 near ends. Both papers use the same reads, so the confirmation is by another method, not by other data.
+% src: panel d: experiments/sub48/results/introgression/positive_control.tsv (impg 9d150ec, step 07 rule), 275,000 of 285,396, 1,053,000 of 1,082,781 and 45,000 of 46,370 bp, 0 bp outside. Segments read from Fig. 4e of ODonnell2023scrap (experiments/yeast235/introgression_call.py line 23).

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Copy the small tables of one yeast235 subset from lambda01 into data/SUB/ and draw Fig. 2-5 and Supp. Fig. S1.
 # Usage: run.sh SUB   (yeast12 now; scrap135-outgroups for the paper run)
+# plot_figures.py draws Fig. 5 from data/sub48/ (made by run-sub48.sh), so it does not draw the Fig. 5 tables made here.
 # GFA, PAF and FASTA stay on lambda01: only the region graphs are binned there (gfa_bins.py) and the bins copied.
 set -euxo pipefail
 SUB=$1
@@ -10,13 +11,13 @@ A=$ROOT/analysis/$SUB
 D=$HERE/data/$SUB
 OUT=${OUT:-$(cd "$HERE/../../drafts/bioinformatics-2027-01/fig" && pwd)}   # set OUT to preview elsewhere
 REGION_INPUT=fastga.none.paf   # must match REGION_INPUT in plot_figures.py
-FIG5_INPUT=fastga.none.paf     # must match FIG5_INPUT in plot_figures.py
+FIG5_INPUT=fastga.none.paf     # not drawn
 NBINS=200
 GRAPH_INPUT=wfmash.giant_0.99.paf   # laced graph of Fig. 3d, must match GRAPH_INPUT in plot_figures.py
-INTRO_SETS="fastga.none.paf wfmash.none.paf wfmash.giant_0.99.paf"   # must match INTRO_SETS in plot_figures.py
-INTRO_CONTIGS='AIS#2#chrVI AIS#2#chrVII AIS#1#chrIV'                 # must match INTROGRESSION in plot_figures.py
+INTRO_SETS="fastga.none.paf wfmash.none.paf wfmash.giant_0.99.paf"   # not drawn
+INTRO_CONTIGS='AIS#2#chrVI AIS#2#chrVII AIS#1#chrIV'                 # not drawn
 REF=S288C#0         # reference haplotype, must match REF in plot_figures.py
-FIG5_REFS="S288C#0 CBS432#0 IFO1802#0"  # Fig. 5a references, must match FIG5_REFS in plot_figures.py
+FIG5_REFS="S288C#0 CBS432#0 IFO1802#0"  # not drawn
 SGD=$ROOT/ref/sgd/saccharomyces_cerevisiae.gff.gz   # SGD R64 annotation, downloaded by yeast235/05-region.sh
 echo "[$(date -Is)] start run.sh: subset $SUB, lambda01:$A -> $D, figures -> $OUT"
 mkdir -p "$D/input" "$D/align" "$D/syng"

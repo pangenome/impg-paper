@@ -1,18 +1,19 @@
+% Proposed text of 2026-12-26, for the authors to rewrite. Facts checked: article type and section (author guidelines of Bioinformatics), use of impg in the two other works (COSIGT Methods, PMC13551797, and bioRxiv 10.64898/2026.07.10.737660).
 Dear Editor,
 
-Please consider our manuscript, ``IMPG: querying pangenomes in alignment space,'' as an Applications Note in \textit{Bioinformatics}.
+We submit our manuscript ``Implicit pangenome graphs'' as an Original Paper for the section Genome analysis of \textit{Bioinformatics}.
 
-Whole-genome alignments encode the homology relationships later materialized in pangenome graphs, yet most workflows require construction of the complete graph before a locus can be explored. IMPG makes the alignment collection itself queryable. From coordinates on any indexed assembly, it follows direct and transitive alignments, extracts homologous sequence, partitions assemblies at aligned-interval resolution, and materializes local graphs when topology is required.
+Programs such as PGGB and Minigraph-Cactus build the graph of a whole chromosome or genome before one region can be studied. With impg we project a region of one sequence onto all the other sequences directly from pairwise alignments or from a syncmer graph, and we build a graph only for the regions that need one. We use it on yeast to build graphs, compare haplotypes, genotype samples and find regions that chromosomes share, and on human data to index the alignments of the Human Pangenome Reference Consortium and to compare our genotypes with those of COSIGT and Locityper.
 
-The software unifies tasks that are otherwise handled as separate stages: population-wide coordinate projection, interval-level partitioning, selective graph construction, read projection, and regional haplotype inference. It supports common and compact alignment formats, compressed sequence archives, a syncmer-based GBWT backend, and GFA generation through POA-, seqwish-, and pggb-based engines. Coordinate transformations are validated by synthetic tests covering strand, indel, multi-hop, and interval-separation cases.
+impg is free software under the MIT license, at \url{https://github.com/pangenome/impg}, archived as \pending{C1}{Zenodo version DOI}.
 
-IMPG is implemented in Rust, released under the MIT license, and available at \url{https://github.com/pangenome/impg}. The manuscript is not under consideration elsewhere. B.K. is an employee of Illumina; the remaining disclosures are stated in the manuscript.
+We posted this manuscript on bioRxiv as \pending{C3}{DOI}. This manuscript describes impg itself. Two other works of our group use it: the paper on the genotyping program COSIGT (Bolognini et al. 2026, 10.1186/s13059-026-04242-4) and our preprint on human subtelomeres (Guarracino et al. 2026, 10.64898/2026.07.10.737660).
 
-% TODO(author): Confirm the complete author list, declarations, suggested
-% reviewers, and the repository/archive containing the paper analyses.
+% Needed, written by the authors: the statement on the use of AI (which tool, for which text, figures and code, who checked). The journal asks for it here.
+% Needed: suggested reviewers, and the confirmation that all authors approve the submission.
 
-Thank you for your consideration.
+The manuscript is not under consideration elsewhere. B.K. is an employee of Illumina Inc. The other authors declare no conflict of interest.
 
 \medskip
 \noindent Best regards,\\
-Andrea Guarracino, Bryce Kille, and Erik Garrison
+Andrea Guarracino, Bryce Kille, Pjotr Prins and Erik Garrison

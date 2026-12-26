@@ -786,3 +786,10 @@ The runs shared their nodes with other jobs, so we compare no times here.
 Question: main has 8 commits after the 9d150ec of every human number (SYNG seeds, tpa, sweepga and FastGA pins). Do the 5 pilot people keep their calls?
 FastGA, wfmash and SYNG run again on the 326 CMRG regions with `--deterministic` graphs, against the same 5 people of the 38-person run (`91-full38.sh`).
 Calls, graph checksums and `check.tsv` in `/moosefs/guarracino/impg-paper/genotype-human-main-46ffa18/`.
+
+## SYNG with shorter syncmers on the human regions (user 2026-12-26, `113-syng-length.sh`)
+
+Question: a read counts for a syncmer only if it holds all its bases without a difference. Do syncmers of 41 or 31 bases give more right calls than the default 63?
+The 5 pilot people, 326 CMRG regions, 30X, impg 9d150ec, smer length 8. Only `impg syng --syncmer-length` changes, `impg map` and `impg genotype-infer` read the length from the index.
+Calls and scores in `/moosefs/guarracino/impg-paper/genotype-human-syng-length/`, the calls with 63 are those of the 38-person run.
+On yeast, 31 bases helped one strain and hurt another (`experiments/syncmer-k/README.md`).

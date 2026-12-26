@@ -18,9 +18,9 @@ A syncmer graph comes from \texttt{impg syng}, which stores closed syncmers in a
 
 \subsection{Index}
 impg indexes each alignment in both directions, so a query reaches a sequence whether it was the query or the target of the alignment.
-\proposal{The index holds one cache-oblivious interval tree per sequence, whose nodes store the coordinates of an alignment record and the file offset of its CIGAR or tracepoints, not the CIGAR itself, so a record takes 64 bytes per direction in memory, and the yeast FastGA alignments took 44 bytes per record on disk (43,902 records, 1.9 MB)~\citep{Jones2024coitrees}.}
-\authornote{Open: disk sizes come from yeast12 indexes built with impg d98a430, not 9d150ec, and are not committed. Why wfmash records take 81 bytes on disk and FastGA 44 is not checked. The 24-byte coitrees node overhead is a code comment, not checked. Replace with the scrap135 and HPRC (H2) numbers.}
-% src: impg 9d150ec src/impg.rs:211-220 QueryMetadata (40 bytes), :393-398 (24 bytes overhead), :780-781 both directions. lambda01 analysis/yeast12/index/fastga.none.paf.impg 1,946,412 bytes for 43,902 records.
+\proposal{The index holds one cache-oblivious interval tree per sequence, whose nodes store the coordinates of an alignment record and the file offset of its CIGAR or tracepoints, not the CIGAR itself, so a record takes 64 bytes per direction in memory, and 41 bytes per direction on disk for the yeast FastGA alignments (43,902 records, 1.9 MB)~\citep{Jones2024coitrees}.}
+\authornote{Open: disk sizes come from yeast12 indexes. Replace with the scrap135 and HPRC (H2) numbers.}
+% src: impg 9d150ec src/impg.rs:211-220 QueryMetadata (40 bytes), :393-398 (24 bytes overhead), :780-781 both directions. coitrees 0.4.0 node 20 bytes + 40, padded to 64. lambda01 ci-tmp/idxbytes, impg 46ffa18: FastGA 1,946,412 bytes, 43,902 records, 47,338 entries (FastGA reports most alignments in both directions, impg drops 40,466 doubles), wfmash 310,074 bytes, 3,837 records, 7,674 entries, 40.4 bytes each.
 
 \subsection{Kernel: region projection}
 \texttt{impg query} projects a region onto all sequences, directly or transitively, and returns intervals, alignments or sequences.

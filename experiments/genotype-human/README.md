@@ -778,7 +778,8 @@ The first number counts haplotypes with QV > 33, the second the sample-regions w
 | SV regions, 58 HGSVCv3 people, 27,738 haplotypes | 11,546 (41.63%) | 11,582 (41.75%) | 11,561 (41.68%) | 11,633 (41.94%) | 11,682 (42.12%) | 11,728 (42.28%) | 13,092 (47.20%) |
 | same, 13,869 sample-regions | 12,594 (90.81%) | 12,683 (91.45%) | 12,661 (91.29%) | 12,389 (89.33%) | 12,449 (89.76%) | 12,425 (89.59%) | |
 
-Rows `impg.syng.5fac78a`: SYNG with an impg branch that is not merged (`110-syng-options.sh`). impg 9d150ec reads the unassigned contigs of one person (`SAMPLE#U#contig`) as one haplotype, and drops both when each holds a whole copy of the region. With the correction SYNG has 14,016 of 22,050 (was 13,860) on the 34 new people, 37,377 of 39,922 (was 37,185) on CMRG and 30,402 of 30,614 (was 30,383) on the SV regions of the 64 people.
+Rows `impg.syng.5fac78a`: SYNG with the label correction of impg PR 471, merged as e311b66 (`110-syng-options.sh`). impg 9d150ec reads the unassigned contigs of one person (`SAMPLE#U#contig`) as one haplotype, and drops both when each holds a whole copy of the region. With the correction SYNG has 14,016 of 22,050 (was 13,860) on the 34 new people, 37,377 of 39,922 (was 37,185) on CMRG and 30,402 of 30,614 (was 30,383) on the SV regions of the 64 people.
+The other six tests use the HPRC panel, where all 4,830 names have a haplotype number, so the correction cannot change them. The draft shows the corrected numbers.
 The runs shared their nodes with other jobs, so we compare no times here.
 
 ## Same calls with impg main 46ffa18? (user 2026-12-26, `112-rerun-main.sh`)

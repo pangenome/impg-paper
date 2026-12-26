@@ -905,6 +905,7 @@ Same inputs, 5 pilot people, 326 CMRG regions, 30X, old program impg e311b66.
 
 - FastGA graphs, scored by nodes and by edges: 3,260 of 3,260 tables equal. wfmash graphs: 3,260 of 3,260.
 - SYNG, best 200 candidates in both: 1,630 of 1,630 calls equal, 5,659 s with the old and 5,605 s with the new command (110 runs, tux06).
+- The final code, after four reviewers, gives the same: 6,520 of 6,520 tables on the graphs, 1,630 of 1,630 calls with SYNG (`118-syng-equal-final.sh`, lambda01) and 6,849 of 6,849 windows on 12 yeast haplotypes.
 - The new command scores all the candidates. Only 1 CMRG and 4 SV regions have more than 200. On the 64 people 0 of 320 haplotype pairs change, median time 37.14 against 37.84 s in the slowest region of chr11.
 
 ## SYNG with shorter syncmers on the human regions (user 2026-12-26, `113-syng-length.sh`)

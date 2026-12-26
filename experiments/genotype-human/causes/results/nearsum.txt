@@ -1,0 +1,94 @@
+program	test	calls	n	no_contrast	median	under_0.5	pct	q10	q90
+FastGA	cmrg-1X	right	8830	217	1.33	1053	12.2	0.40	2.50
+FastGA	cmrg-1X	right, called = true	5139	135	1.43	237	4.7	0.73	2.42
+FastGA	cmrg-1X	wrong	3494	190	1.00	790	23.9	0.00	2.83
+FastGA	cmrg-1X	wrong, masked	389	10	1.48	62	16.4	0.00	3.33
+FastGA	cmrg-2X	right	9985	38	1.21	906	9.1	0.50	2.00
+FastGA	cmrg-2X	right, called = true	6694	33	1.25	281	4.2	0.74	2.00
+FastGA	cmrg-2X	wrong	2339	25	1.00	495	21.4	0.17	2.17
+FastGA	cmrg-2X	wrong, masked	570	0	1.17	83	14.6	0.33	2.50
+FastGA	cmrg-5X	right	10723	0	1.04	564	5.3	0.67	1.49
+FastGA	cmrg-5X	right, called = true	7947	0	1.05	229	2.9	0.73	1.45
+FastGA	cmrg-5X	wrong	1601	1	1.00	211	13.2	0.43	1.75
+FastGA	cmrg-5X	wrong, masked	753	0	1.00	76	10.1	0.50	1.71
+FastGA	cmrg-hgsvc	right	17503	1	0.99	447	2.6	0.74	1.23
+FastGA	cmrg-hgsvc	right, called = true	12192	1	1.00	98	0.8	0.80	1.21
+FastGA	cmrg-hgsvc	wrong	2458	4	0.99	195	7.9	0.56	1.39
+FastGA	cmrg-hgsvc	wrong, masked	1377	0	1.01	28	2.0	0.71	1.35
+FastGA	cmrg-hprc	right	11117	0	1.00	138	1.2	0.80	1.22
+FastGA	cmrg-hprc	right, called = true	8970	0	1.00	58	0.6	0.82	1.20
+FastGA	cmrg-hprc	wrong	1207	1	0.98	78	6.5	0.63	1.36
+FastGA	cmrg-hprc	wrong, masked	905	0	1.00	30	3.3	0.71	1.33
+FastGA	cmrg-new	right	8951	1	0.84	1509	16.9	0.38	1.23
+FastGA	cmrg-new	right, called = true	2693	0	0.94	74	2.7	0.67	1.26
+FastGA	cmrg-new	wrong	2074	3	0.78	487	23.5	0.29	1.31
+FastGA	cmrg-new	wrong, masked	450	0	1.00	19	4.2	0.70	1.47
+FastGA	sv-hgsvc	right	15064	0	1.00	167	1.1	0.89	1.08
+FastGA	sv-hgsvc	right, called = true	13851	0	1.00	19	0.1	0.90	1.08
+FastGA	sv-hgsvc	wrong	243	0	0.88	42	17.3	0.34	1.13
+FastGA	sv-hgsvc	wrong, masked	2	0	1.03	0	0.0	0.00	0.00
+FastGA	sv-hprc	right	9838	0	1.01	21	0.2	0.92	1.08
+FastGA	sv-hprc	right, called = true	9615	0	1.01	16	0.2	0.92	1.08
+FastGA	sv-hprc	wrong	144	0	0.98	17	11.8	0.43	1.17
+FastGA	sv-hprc	wrong, masked	1	0	1.03	0	0.0	0.00	0.00
+FastGA	sv-new	right	12513	0	0.71	2380	19.0	0.39	0.96
+FastGA	sv-new	right, called = true	3383	0	0.84	53	1.6	0.64	1.00
+FastGA	sv-new	wrong	1356	0	0.65	379	27.9	0.33	0.91
+FastGA	sv-new	wrong, masked	1	0	0.87	0	0.0	0.00	0.00
+SYNG	cmrg-hgsvc	right	17726	3	0.86	2889	16.3	0.34	1.23
+SYNG	cmrg-hgsvc	right, called = true	13192	0	0.89	1298	9.8	0.50	1.23
+SYNG	cmrg-hgsvc	wrong	2233	29	0.44	1167	52.9	-0.53	1.22
+SYNG	cmrg-hgsvc	wrong, masked	23	0	1.08	1	4.3	0.56	1.81
+SYNG	cmrg-hprc	right	11328	0	0.93	1024	9.0	0.52	1.29
+SYNG	cmrg-hprc	right, called = true	9906	0	0.94	671	6.8	0.58	1.28
+SYNG	cmrg-hprc	wrong	996	10	0.40	546	55.4	-0.64	1.21
+SYNG	cmrg-hprc	wrong, masked	15	0	0.83	1	6.7	0.39	1.22
+SYNG	cmrg-new	right	9214	31	0.66	3244	35.3	0.07	1.22
+SYNG	cmrg-new	right, called = true	3452	0	0.84	447	12.9	0.45	1.32
+SYNG	cmrg-new	wrong	1810	29	0.48	910	51.1	-0.15	1.18
+SYNG	cmrg-new	wrong, masked	10	0	1.06	0	0.0	0.58	2.10
+SYNG	sv-hgsvc	right	15106	1	0.87	1233	8.2	0.54	1.01
+SYNG	sv-hgsvc	right, called = true	13508	0	0.88	576	4.3	0.62	1.01
+SYNG	sv-hgsvc	wrong	201	6	0.62	78	40.0	-0.03	0.91
+SYNG	sv-hprc	right	9876	0	0.92	254	2.6	0.70	1.03
+SYNG	sv-hprc	right, called = true	9658	0	0.92	217	2.2	0.71	1.03
+SYNG	sv-hprc	wrong	106	0	0.69	30	28.3	0.19	0.95
+SYNG	sv-new	right	12580	3	0.61	4099	32.6	0.25	0.89
+SYNG	sv-new	right, called = true	3572	0	0.73	379	10.6	0.49	0.94
+SYNG	sv-new	wrong	1289	1	0.52	609	47.3	0.17	0.82
+wfmash	cmrg-1X	right	8904	201	1.34	1069	12.3	0.40	2.50
+wfmash	cmrg-1X	right, called = true	5196	133	1.43	246	4.9	0.73	2.40
+wfmash	cmrg-1X	wrong	3420	163	1.00	778	23.9	0.00	2.75
+wfmash	cmrg-1X	wrong, masked	374	8	1.33	57	15.6	0.00	3.38
+wfmash	cmrg-2X	right	10012	39	1.20	899	9.0	0.50	2.00
+wfmash	cmrg-2X	right, called = true	6721	34	1.25	282	4.2	0.73	1.96
+wfmash	cmrg-2X	wrong	2312	27	1.00	481	21.1	0.17	2.15
+wfmash	cmrg-2X	wrong, masked	542	0	1.16	82	15.1	0.33	2.48
+wfmash	cmrg-5X	right	10737	0	1.04	569	5.3	0.67	1.49
+wfmash	cmrg-5X	right, called = true	7988	0	1.05	234	2.9	0.73	1.45
+wfmash	cmrg-5X	wrong	1587	3	1.00	227	14.3	0.39	1.71
+wfmash	cmrg-5X	wrong, masked	739	0	1.00	77	10.4	0.50	1.67
+wfmash	cmrg-hgsvc	right	17488	0	0.99	450	2.6	0.74	1.22
+wfmash	cmrg-hgsvc	right, called = true	12231	0	1.00	83	0.7	0.80	1.20
+wfmash	cmrg-hgsvc	wrong	2473	0	0.97	202	8.2	0.55	1.35
+wfmash	cmrg-hgsvc	wrong, masked	1401	0	1.00	28	2.0	0.71	1.34
+wfmash	cmrg-hprc	right	11143	0	1.00	146	1.3	0.80	1.21
+wfmash	cmrg-hprc	right, called = true	9009	0	1.00	60	0.7	0.82	1.20
+wfmash	cmrg-hprc	wrong	1181	3	0.98	80	6.8	0.61	1.36
+wfmash	cmrg-hprc	wrong, masked	901	0	1.00	32	3.6	0.70	1.33
+wfmash	cmrg-new	right	8952	0	0.84	1535	17.1	0.37	1.22
+wfmash	cmrg-new	right, called = true	2706	0	0.94	73	2.7	0.67	1.26
+wfmash	cmrg-new	wrong	2073	0	0.78	491	23.7	0.28	1.29
+wfmash	cmrg-new	wrong, masked	462	0	1.00	20	4.3	0.71	1.48
+wfmash	sv-hgsvc	right	15055	0	1.00	166	1.1	0.89	1.08
+wfmash	sv-hgsvc	right, called = true	13839	0	1.00	17	0.1	0.90	1.08
+wfmash	sv-hgsvc	wrong	252	0	0.91	34	13.5	0.38	1.16
+wfmash	sv-hgsvc	wrong, masked	3	0	0.99	0	0.0	0.00	0.00
+wfmash	sv-hprc	right	9886	0	1.01	23	0.2	0.92	1.08
+wfmash	sv-hprc	right, called = true	9664	0	1.01	18	0.2	0.93	1.08
+wfmash	sv-hprc	wrong	96	0	0.94	11	11.5	0.48	1.10
+wfmash	sv-hprc	wrong, masked	1	0	1.03	0	0.0	0.00	0.00
+wfmash	sv-new	right	12545	0	0.71	2368	18.9	0.39	0.96
+wfmash	sv-new	right, called = true	3384	0	0.84	55	1.6	0.64	1.00
+wfmash	sv-new	wrong	1324	0	0.65	362	27.3	0.33	0.91
+wfmash	sv-new	wrong, masked	1	0	0.89	0	0.0	0.00	0.00

@@ -1,0 +1,19 @@
+cmrg-hgsvc COSIGT other regions regions 319 wrong 3504 of 39122 (9.0%) Locityper wrong 1354 (3.5%)
+cmrg-hgsvc COSIGT upper limit under 1 (common nodes thrown away) regions 7 wrong 122 of 800 (15.2%) Locityper wrong 78 (9.8%)
+cmrg-hgsvc FastGA other regions regions 325 wrong 2808 of 39798 (7.1%) Locityper wrong 1411 (3.5%)
+cmrg-hgsvc FastGA upper limit under 1 (common nodes thrown away) regions 1 wrong 80 of 124 (64.5%) Locityper wrong 21 (16.9%)
+cmrg-hgsvc wfmash other regions regions 326 wrong 2905 of 39922 (7.3%) Locityper wrong 1432 (3.6%)
+cmrg-hprc COSIGT other regions regions 322 wrong 1455 of 24370 (6.0%) Locityper wrong 413 (1.7%)
+cmrg-hprc COSIGT upper limit under 1 (common nodes thrown away) regions 4 wrong 80 of 278 (28.8%) Locityper wrong 45 (16.2%)
+cmrg-hprc FastGA other regions regions 325 wrong 1384 of 24596 (5.6%) Locityper wrong 434 (1.8%)
+cmrg-hprc FastGA upper limit under 1 (common nodes thrown away) regions 1 wrong 25 of 52 (48.1%) Locityper wrong 24 (46.2%)
+cmrg-hprc wfmash other regions regions 325 wrong 1346 of 24596 (5.5%) Locityper wrong 434 (1.8%)
+cmrg-hprc wfmash upper limit under 1 (common nodes thrown away) regions 1 wrong 23 of 52 (44.2%) Locityper wrong 24 (46.2%)
+sv-hgsvc FastGA other regions regions 265 wrong 263 of 30614 (0.9%) Locityper wrong 510 (1.7%)
+sv-hgsvc wfmash other regions regions 265 wrong 309 of 30614 (1.0%) Locityper wrong 510 (1.7%)
+sv-hprc COSIGT other regions regions 265 wrong 364 of 19964 (1.8%) Locityper wrong 276 (1.4%)
+sv-hprc FastGA other regions regions 265 wrong 178 of 19964 (0.9%) Locityper wrong 276 (1.4%)
+sv-hprc wfmash other regions regions 265 wrong 103 of 19964 (0.5%) Locityper wrong 276 (1.4%)
+chr16_76429_86429 MPG {('cmrg-hgsvc', 'impgd'): (307, 1094, 132, -0.4225, 0.7248, 233), ('cmrg-hgsvc', 'impgw'): (132, 692, 132, -1.4806, 2.4884, 31), ('cmrg-hgsvc', 'cosigt'): (0, 1163, 0, -1.2635658914728682, 2.2093023255813957, 21)}
+chr16_152245_166764 HBM {('cmrg-hgsvc', 'impgd'): (629, 1988, 627, -1.4805, 2.4883, 131), ('cmrg-hgsvc', 'impgw'): (978, 1737, 978, -1.4219, 2.3906, 93), ('cmrg-hgsvc', 'cosigt'): (0, 1791, 0, -1.2421875, 2.3828125, 14)}
+chr1_161649046_161681047 FCGR2B {('cmrg-hgsvc', 'impgd'): (430, 3337, 430, -1.4015, 2.4167, 3), ('cmrg-hgsvc', 'impgw'): (383, 2568, 383, -1.447, 2.4924, 0), ('cmrg-hgsvc', 'cosigt'): (0, 2173, 0, -1.446969696969697, 2.492424242424242, 0)}

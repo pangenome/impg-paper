@@ -1,0 +1,2 @@
+## sv-hgsvc
+length <1000000000: COSIGT exact 87.9% QV>33 96.9% <=5 edits 90.7% <=20 edits 93.4% median edits of the others 26; Locityper exact 89.6% QV>33 98.3% <=5 edits 92.6% <=20 edits 95.4% median edits of the others 16; FastGA exact 94.1% QV>33 99.1% <=5 edits 96.4% <=20 edits 98.1% median edits of the others 9; wfmash exact 94.0% QV>33 99.0% <=5 edits 96.2% <=20 edits 98.0% median edits of the others 10; SYNG exact 93.4% QV>33 99.2% <=5 edits 95.6% <=20 edits 97.6% median edits of the others 12

@@ -1,0 +1,4 @@
+cmrg-hprc person-chromosomes 836 of 836
+wrong sample-regions 996 {'visible': (969, '97.3%'), 'masked': (15, '1.5%'), 'no candidate': (9, '0.9%'), 'same': (2, '0.2%'), 'weight0': (1, '0.1%')}
+visible {'dropout': (791, '79.4%'), 'either': (111, '11.1%'), 'excess': (27, '2.7%'), 'other': (27, '2.7%'), 'both': (11, '1.1%'), 'true pair wins here': (2, '0.2%')}
+right {'same': 9906, 'visible': 1362, 'masked': 60}

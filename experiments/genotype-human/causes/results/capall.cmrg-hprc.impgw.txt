@@ -1,0 +1,24 @@
+wfmash cmrg-hprc pairs scored 12324 called pair first again 12050 (97.8%) wrong 1181 right 11143 | top 5 features hold over half of the signal: wrong 13.6% right 4.9%
+   reads as they are: wrong calls where the reference pair is first 887 (75.1%), right calls where neither the called nor the reference pair is first 174 (1.6%)
+   reads cut at 1.5 x: wrong calls where the reference pair is first 894 (75.7%), right calls where neither the called nor the reference pair is first 176 (1.6%)
+   reads cut at 2 x: wrong calls where the reference pair is first 889 (75.3%), right calls where neither the called nor the reference pair is first 177 (1.6%)
+   reads cut at 3 x: wrong calls where the reference pair is first 888 (75.2%), right calls where neither the called nor the reference pair is first 175 (1.6%)
+   reads cut at 5 x: wrong calls where the reference pair is first 887 (75.1%), right calls where neither the called nor the reference pair is first 174 (1.6%)
+wfmash cmrg-1X pairs scored 12324 called pair first again 10825 (87.8%) wrong 3420 right 8904 | top 5 features hold over half of the signal: wrong 45.4% right 20.7%
+   reads as they are: wrong calls where the reference pair is first 447 (13.1%), right calls where neither the called nor the reference pair is first 759 (8.5%)
+   reads cut at 1.5 x: wrong calls where the reference pair is first 650 (19.0%), right calls where neither the called nor the reference pair is first 975 (11.0%)
+   reads cut at 2 x: wrong calls where the reference pair is first 575 (16.8%), right calls where neither the called nor the reference pair is first 835 (9.4%)
+   reads cut at 3 x: wrong calls where the reference pair is first 515 (15.1%), right calls where neither the called nor the reference pair is first 766 (8.6%)
+   reads cut at 5 x: wrong calls where the reference pair is first 491 (14.4%), right calls where neither the called nor the reference pair is first 753 (8.5%)
+wfmash cmrg-2X pairs scored 12324 called pair first again 11206 (90.9%) wrong 2312 right 10012 | top 5 features hold over half of the signal: wrong 35.7% right 15.0%
+   reads as they are: wrong calls where the reference pair is first 599 (25.9%), right calls where neither the called nor the reference pair is first 604 (6.0%)
+   reads cut at 1.5 x: wrong calls where the reference pair is first 670 (29.0%), right calls where neither the called nor the reference pair is first 663 (6.6%)
+   reads cut at 2 x: wrong calls where the reference pair is first 621 (26.9%), right calls where neither the called nor the reference pair is first 601 (6.0%)
+   reads cut at 3 x: wrong calls where the reference pair is first 603 (26.1%), right calls where neither the called nor the reference pair is first 602 (6.0%)
+   reads cut at 5 x: wrong calls where the reference pair is first 600 (26.0%), right calls where neither the called nor the reference pair is first 603 (6.0%)
+wfmash cmrg-5X pairs scored 12324 called pair first again 11586 (94.0%) wrong 1587 right 10737 | top 5 features hold over half of the signal: wrong 23.8% right 9.1%
+   reads as they are: wrong calls where the reference pair is first 729 (45.9%), right calls where neither the called nor the reference pair is first 437 (4.1%)
+   reads cut at 1.5 x: wrong calls where the reference pair is first 750 (47.3%), right calls where neither the called nor the reference pair is first 431 (4.0%)
+   reads cut at 2 x: wrong calls where the reference pair is first 738 (46.5%), right calls where neither the called nor the reference pair is first 430 (4.0%)
+   reads cut at 3 x: wrong calls where the reference pair is first 730 (46.0%), right calls where neither the called nor the reference pair is first 435 (4.1%)
+   reads cut at 5 x: wrong calls where the reference pair is first 730 (46.0%), right calls where neither the called nor the reference pair is first 437 (4.1%)

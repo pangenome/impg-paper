@@ -1,0 +1,8 @@
+sv-hprc {'regions without a COSIGT list': 0, 'impg sequences': 20558, 'not in COSIGT': 0, 'COSIGT sequences': 20558}
+sequences over 2x or under half of the median 6 in 5 regions, in COSIGT 6
+COSIGT {'over 2x': '0 wrong of 1', '1.2-2x': '21 wrong of 291', 'within 20%': '283 wrong of 19347', '0.5-0.8x': '60 wrong of 322', 'under half': '0 wrong of 3'}
+FastGA {'over 2x': '0 wrong of 2', '1.2-2x': '5 wrong of 292', 'within 20%': '169 wrong of 19388', '0.5-0.8x': '4 wrong of 279', 'under half': '0 wrong of 3'}
+Locityper {'over 2x': '0 wrong of 3', '1.2-2x': '11 wrong of 275', 'within 20%': '250 wrong of 19403', '0.5-0.8x': '15 wrong of 280', 'under half': '0 wrong of 3'}
+SYNG {'over 2x': '0 wrong of 3', '1.2-2x': '4 wrong of 306', 'within 20%': '103 wrong of 19371', '0.5-0.8x': '3 wrong of 280', 'under half': '1 wrong of 4'}
+wfmash {'over 2x': '0 wrong of 2', '1.2-2x': '5 wrong of 293', 'within 20%': '95 wrong of 19388', '0.5-0.8x': '3 wrong of 278', 'under half': '0 wrong of 3'}
+1 SYNG POLR2J2 HG00621#2#JAHBCC020000003.1:40557289-40757257 in COSIGT

@@ -1,0 +1,4 @@
+cmrg-new person-chromosomes 748 of 748
+wrong sample-regions 1810 {'visible': (1774, '98.0%'), 'no candidate': (18, '1.0%'), 'masked': (10, '0.6%'), 'same': (8, '0.4%')}
+visible {'dropout': (1028, '56.8%'), 'either': (514, '28.4%'), 'excess': (176, '9.7%'), 'both': (37, '2.0%'), 'other': (14, '0.8%'), 'true pair wins here': (5, '0.3%')}
+right {'visible': 5721, 'same': 3452, 'masked': 30, 'no candidate': 11}

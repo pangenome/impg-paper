@@ -1,0 +1,14 @@
+cmrg-hgsvc impgd HBM people without a very long sequence 60 | very long one in the first pair, with rarity weights 58 without weights 0
+cmrg-hgsvc impgd MPG people without a very long sequence 61 | very long one in the first pair, with rarity weights 58 without weights 12
+cmrg-hgsvc impgd CYP4F12 people without a very long sequence 58 | very long one in the first pair, with rarity weights 1 without weights 1
+cmrg-hgsvc impgd FCGR2B people without a very long sequence 60 | very long one in the first pair, with rarity weights 9 without weights 0
+cmrg-hgsvc impgd MUC20 people without a very long sequence 46 | very long one in the first pair, with rarity weights 0 without weights 2
+cmrg-hgsvc impgw SPRN people without a very long sequence 60 | very long one in the first pair, with rarity weights 1 without weights 2
+cmrg-hgsvc impgw HBM people without a very long sequence 60 | very long one in the first pair, with rarity weights 60 without weights 46
+cmrg-hgsvc impgw MPG people without a very long sequence 61 | very long one in the first pair, with rarity weights 61 without weights 36
+cmrg-hgsvc impgw CYP4F12 people without a very long sequence 58 | very long one in the first pair, with rarity weights 1 without weights 1
+cmrg-hgsvc impgw FCGR2B people without a very long sequence 60 | very long one in the first pair, with rarity weights 59 without weights 31
+cmrg-hprc impgd CYP4F12 people without a very long sequence 34 | very long one in the first pair, with rarity weights 0 without weights 1
+cmrg-hprc impgd FCGR2B people without a very long sequence 36 | very long one in the first pair, with rarity weights 19 without weights 0
+cmrg-hprc impgw FCGR2B people without a very long sequence 36 | very long one in the first pair, with rarity weights 1 without weights 0
+{('cmrg-hgsvc', 'impgd'): (488, 126, 15), ('cmrg-hgsvc', 'impgw'): (488, 182, 116), ('cmrg-hprc', 'impgd'): (171, 19, 1), ('cmrg-hprc', 'impgw'): (171, 1, 0)}

@@ -1,0 +1,6 @@
+person-regions 1635 syncmers whose central bases are in one syncmer only at every length, low 321145 other 3309314
+63 bases: reads per copy, low 2.80 other 11.17 ratio 0.25
+51 bases: reads per copy, low 4.39 other 12.99 ratio 0.34
+41 bases: reads per copy, low 6.21 other 14.59 ratio 0.43
+31 bases: reads per copy, low 9.13 other 16.34 ratio 0.56
+21 bases: reads per copy, low 15.76 other 18.94 ratio 0.83

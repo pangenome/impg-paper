@@ -1,0 +1,24 @@
+FastGA cmrg-hprc pairs scored 12324 called pair first again 12033 (97.6%) wrong 1207 right 11117 | top 5 features hold over half of the signal: wrong 13.3% right 5.1%
+   reads as they are: wrong calls where the reference pair is first 888 (73.6%), right calls where neither the called nor the reference pair is first 183 (1.6%)
+   reads cut at 1.5 x: wrong calls where the reference pair is first 894 (74.1%), right calls where neither the called nor the reference pair is first 182 (1.6%)
+   reads cut at 2 x: wrong calls where the reference pair is first 890 (73.7%), right calls where neither the called nor the reference pair is first 184 (1.7%)
+   reads cut at 3 x: wrong calls where the reference pair is first 891 (73.8%), right calls where neither the called nor the reference pair is first 183 (1.6%)
+   reads cut at 5 x: wrong calls where the reference pair is first 888 (73.6%), right calls where neither the called nor the reference pair is first 183 (1.6%)
+FastGA cmrg-1X pairs scored 12324 called pair first again 10757 (87.3%) wrong 3494 right 8830 | top 5 features hold over half of the signal: wrong 45.7% right 20.9%
+   reads as they are: wrong calls where the reference pair is first 471 (13.5%), right calls where neither the called nor the reference pair is first 779 (8.8%)
+   reads cut at 1.5 x: wrong calls where the reference pair is first 661 (18.9%), right calls where neither the called nor the reference pair is first 981 (11.1%)
+   reads cut at 2 x: wrong calls where the reference pair is first 592 (16.9%), right calls where neither the called nor the reference pair is first 867 (9.8%)
+   reads cut at 3 x: wrong calls where the reference pair is first 526 (15.1%), right calls where neither the called nor the reference pair is first 777 (8.8%)
+   reads cut at 5 x: wrong calls where the reference pair is first 516 (14.8%), right calls where neither the called nor the reference pair is first 770 (8.7%)
+FastGA cmrg-2X pairs scored 12324 called pair first again 11146 (90.4%) wrong 2339 right 9985 | top 5 features hold over half of the signal: wrong 36.3% right 14.9%
+   reads as they are: wrong calls where the reference pair is first 616 (26.3%), right calls where neither the called nor the reference pair is first 649 (6.5%)
+   reads cut at 1.5 x: wrong calls where the reference pair is first 681 (29.1%), right calls where neither the called nor the reference pair is first 705 (7.1%)
+   reads cut at 2 x: wrong calls where the reference pair is first 636 (27.2%), right calls where neither the called nor the reference pair is first 651 (6.5%)
+   reads cut at 3 x: wrong calls where the reference pair is first 621 (26.5%), right calls where neither the called nor the reference pair is first 650 (6.5%)
+   reads cut at 5 x: wrong calls where the reference pair is first 617 (26.4%), right calls where neither the called nor the reference pair is first 649 (6.5%)
+FastGA cmrg-5X pairs scored 12324 called pair first again 11552 (93.7%) wrong 1601 right 10723 | top 5 features hold over half of the signal: wrong 23.9% right 9.2%
+   reads as they are: wrong calls where the reference pair is first 735 (45.9%), right calls where neither the called nor the reference pair is first 464 (4.3%)
+   reads cut at 1.5 x: wrong calls where the reference pair is first 755 (47.2%), right calls where neither the called nor the reference pair is first 457 (4.3%)
+   reads cut at 2 x: wrong calls where the reference pair is first 745 (46.5%), right calls where neither the called nor the reference pair is first 459 (4.3%)
+   reads cut at 3 x: wrong calls where the reference pair is first 738 (46.1%), right calls where neither the called nor the reference pair is first 461 (4.3%)
+   reads cut at 5 x: wrong calls where the reference pair is first 736 (46.0%), right calls where neither the called nor the reference pair is first 464 (4.3%)

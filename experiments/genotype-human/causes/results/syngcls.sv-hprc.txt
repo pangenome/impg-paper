@@ -1,0 +1,4 @@
+sv-hprc person-chromosomes 836 of 836
+wrong sample-regions 106 {'visible': (106, '100.0%')}
+visible {'dropout': (50, '47.2%'), 'excess': (33, '31.1%'), 'either': (22, '20.8%'), 'both': (1, '0.9%')}
+right {'same': 9658, 'visible': 218}

@@ -1,0 +1,2 @@
+## sv-hprc
+length <1000000000: COSIGT exact 97.1% QV>33 98.2% <=5 edits 97.6% <=20 edits 98.0% median edits of the others 2033; Locityper exact 97.9% QV>33 98.6% <=5 edits 98.3% <=20 edits 98.5% median edits of the others 24462; FastGA exact 98.1% QV>33 99.1% <=5 edits 98.5% <=20 edits 98.9% median edits of the others 42; wfmash exact 98.5% QV>33 99.5% <=5 edits 98.8% <=20 edits 99.3% median edits of the others 15; SYNG exact 98.4% QV>33 99.4% <=5 edits 98.8% <=20 edits 99.1% median edits of the others 29

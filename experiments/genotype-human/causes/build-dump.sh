@@ -1,0 +1,1 @@
+set -euxo pipefail; source /mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/env.sh; cd /mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-dump; rm -f dump.done; taskset -c 64-127,192-255 nice cargo build --release -j 40; echo 0 > dump.done

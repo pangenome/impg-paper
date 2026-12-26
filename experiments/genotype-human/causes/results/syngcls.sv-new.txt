@@ -1,0 +1,4 @@
+sv-new person-chromosomes 1273 of 1273
+wrong sample-regions 1289 {'visible': (1289, '100.0%')}
+visible {'either': (809, '62.8%'), 'dropout': (422, '32.7%'), 'excess': (48, '3.7%'), 'true pair wins here': (6, '0.5%'), 'both': (4, '0.3%')}
+right {'visible': 9008, 'same': 3572}

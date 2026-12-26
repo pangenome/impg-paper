@@ -1,0 +1,7 @@
+cmrg-new visible wrong 1774
+ true pair short of reads (<0.5): 1162 (65.5%) median seen/expected on the true-only syncmers 0.3
+ true pair with its reads (>=0.5): 560 (31.6%) median seen/expected on the true-only syncmers 0.62
+ true pair has no syncmer of its own: 49 (2.8%) median seen/expected on the true-only syncmers none
+ no differing syncmer, only edges: 3 (0.2%) median seen/expected on the true-only syncmers none
+ regions 280 top [('chr16_81081641_81096825', 27, 'gc500 0.77', 'rep 0.008'), ('chr9_136428432_136439870', 27, 'gc500 0.784', 'rep 0.046'), ('chr3_196317962_196338503', 24, 'gc500 0.694', 'rep 0.026'), ('chr17_78991716_79010392', 23, 'gc500 0.724', 'rep 0.045'), ('chr9_128702503_128720916', 23, 'gc500 0.76', 'rep 0.011'), ('chr1_155184370_155194793', 22, 'gc500 0.814', 'rep 0.216'), ('chr19_41082264_41111700', 21, 'gc500 0.822', 'rep 0.016'), ('chr2_74457982_74472528', 21, 'gc500 0.738', 'rep 0.005')]
+ median number of true-only syncmers 26.0 called-only 21.0

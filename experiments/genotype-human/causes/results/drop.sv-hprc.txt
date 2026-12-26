@@ -1,0 +1,5 @@
+sv-hprc visible wrong 106
+ true pair with its reads (>=0.5): 81 (76.4%) median seen/expected on the true-only syncmers 0.59
+ true pair short of reads (<0.5): 25 (23.6%) median seen/expected on the true-only syncmers 0.38
+ regions 38 top [('chr22_15326560_15928214', 32, 'gc500 0.756', 'rep 0.056'), ('chr19_54124799_54378752', 9, 'gc500 0.776', 'rep 0.073'), ('chr19_36095680_36409928', 8, 'gc500 0.706', 'rep 0.173'), ('chr11_36436922_36654191', 5, 'gc500 0.722', 'rep 0.025'), ('chr2_86805224_87015295', 5, 'gc500 0.94', 'rep 0.089'), ('chr13_57039180_57417863', 3, 'gc500 0.718', 'rep 0.101'), ('chr15_84069272_84428216', 3, 'gc500 0.774', 'rep 0.512'), ('chr18_46862104_47119927', 3, 'gc500 0.782', 'rep 0.276')]
+ median number of true-only syncmers 489.0 called-only 735.0

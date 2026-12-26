@@ -789,6 +789,92 @@ FastGA, wfmash and SYNG run again on the 326 CMRG regions with `--deterministic`
 Calls, graph checksums and `check.tsv` in `/moosefs/guarracino/impg-paper/genotype-human-main-46ffa18/`.
 Result: yes. FastGA and wfmash 326 of 326 graphs with the same md5, and 1,630 of 1,630 calls equal for FastGA, wfmash and SYNG.
 
+## Where and why impg loses (user 2026-12-25 and 2026-12-26, `causes/`)
+
+Question: in which regions do the impg calls differ from the person, and what hides the right pair of haplotypes?
+A sample-region is one person in one region. It is wrong when at least one of the two called haplotypes has QV <= 33. The true pair is the pair of the person, for a new person the best pair of the panel.
+Example: in ORC6 (chr16, 38 people) FastGA has 34 of 76 good haplotypes and Locityper 76. In the 29 people with a wrong call the called and the true pair differ only in nodes that the COSIGT mask removes, so both pairs get the same score.
+SYNG has the calls after the label correction of impg PR 471 in the three tests with the HGSVC panel. `causes/results/where.tsv` has the haplotypes with QV > 33 of the five programs in each region of the nine tests (2,751 rows, the sums equal the table of the nine tests in 54 of 54 cells).
+
+Where, against Locityper 1.8.2 (a negative number means that impg has more):
+
+| test | program | haplotypes that Locityper has more | regions worse | regions better | regions equal | half of the loss is in | worst regions |
+|---|---|---|---|---|---|---|---|
+| CMRG, 38 people | FastGA | 951 | 162 | 25 | 139 | 25 | ORC6 42, FLAD1 32, DSPP 31, SH2B1 28, CYP4F3 27 |
+| CMRG, 38 people | wfmash | 911 | 152 | 29 | 145 | 24 | ORC6 42, FLAD1 32, DSPP 31, SH2B1 28, CYP4F3 27 |
+| CMRG, 38 people | SYNG | 660 | 145 | 29 | 152 | 18 | GPIHBP1 37, MUC2 37, GALR1 34, TCF3 31, P2RX5 29 |
+| CMRG, 64 people | FastGA | 1,456 | 159 | 65 | 102 | 22 | ORC6 85, HBM 67, PHKG2 67, MPG 59, SLC22A12 49 |
+| CMRG, 64 people | wfmash | 1,473 | 162 | 66 | 98 | 23 | ORC6 85, PHKG2 67, MPG 67, HBM 56, SLC22A12 48 |
+| CMRG, 64 people | SYNG | 1,113 | 174 | 58 | 94 | 22 | GCSH 63, GALR1 53, SLC6A3 52, MUC2 44, CBS 41 |
+| CMRG, 34 new people | FastGA | 818 | 175 | 71 | 80 | 32 | ORC6 43, PHKG2 32, COX14 24, P2RX2 23, HBM 23 |
+| CMRG, 34 new people | wfmash | 815 | 174 | 68 | 84 | 31 | ORC6 43, PHKG2 32, P2RX2 24, COX14 24, DSPP 21 |
+| CMRG, 34 new people | SYNG | 431 | 155 | 81 | 90 | 32 | GCSH 28, INPP5E 16, ESRRA 13, MOGS 13, ORC6 13 |
+| SV, 64 people | FastGA | -247 | 19 | 43 | 203 | 3 | USP14 38, C1QTNF3 21, POTEH 12, CLEC18B 10, TRIM49C 10 |
+| SV, 64 people | wfmash | -201 | 16 | 43 | 206 | 1 | USP14 100, C1QTNF3 21, POTEH 13, CLEC18B 12, TRIM49C 10 |
+| SV, 64 people | SYNG | -298 | 42 | 38 | 185 | 9 | CAPN8 9, RGPD1 7, POTEH 7, COMMD10 4, CHD5 3 |
+| SV, 38 people | FastGA | -98 | 19 | 20 | 226 | 1 | USP14 65, CLEC18B 21, POTEH 17, TRIM49C 5, WASHC2C 3 |
+| SV, 38 people | wfmash | -173 | 15 | 20 | 230 | 2 | CLEC18B 21, POTEH 17, TRIM49C 5, WASHC2C 2, MGAM 1 |
+| SV, 38 people | SYNG | -165 | 26 | 22 | 217 | 4 | POTEH 10, LILRA6 9, RAG1 5, RGPD1 5, THEG 3 |
+| SV, 58 new people | FastGA | -51 | 73 | 113 | 79 | 12 | USP14 41, ANKRD30B 10, RYR1 9, RGPD1 6, CLEC18B 6 |
+| SV, 58 new people | wfmash | -100 | 72 | 111 | 82 | 17 | ANKRD30B 10, RYR1 8, MLXIPL 6, CLEC18B 6, GOLGA6L4 6 |
+| SV, 58 new people | SYNG | -146 | 71 | 123 | 71 | 17 | POTEA 9, ANKRD30B 8, MTX1 8, CLEC18A 6, C4A 5 |
+
+FastGA, wfmash and COSIGT lose mostly in short CMRG regions: under 12 kb (41 regions, 38 people) QV > 33 is FastGA 86.2%, wfmash 86.2%, COSIGT 86.1%, SYNG 94.3%, Locityper 96.8% (`exact.py`). On the SV regions every impg input has more good haplotypes than Locityper and COSIGT.
+
+Why, count of the wrong sample-regions (`mxsum.py`). "Masked nodes only": without the masked nodes the called and the true pair are equal. "Reads missing": under half of the expected reads on the copies that only the true pair has. "Extra reads": at least half of the expected reads on the copies that only the called pair has. "Other": no candidate in the panel, or equal pairs:
+
+| test | program | wrong | masked nodes only | reads missing | reads missing and extra reads | extra reads | reads favour the true pair | other |
+|---|---|---|---|---|---|---|---|---|
+| CMRG, 38 people | FastGA | 1,207 | 905 | 142 | 50 | 67 | 42 | 1 |
+| CMRG, 38 people | wfmash | 1,181 | 901 | 132 | 50 | 59 | 39 | 0 |
+| CMRG, 38 people | SYNG | 996 | 15 | 808 | 72 | 22 | 67 | 12 |
+| CMRG, 64 people | FastGA | 2,458 | 1,377 | 358 | 154 | 317 | 243 | 9 |
+| CMRG, 64 people | wfmash | 2,473 | 1,401 | 342 | 156 | 364 | 209 | 1 |
+| CMRG, 64 people | SYNG | 2,233 | 23 | 1,627 | 188 | 153 | 205 | 37 |
+| CMRG, 34 new people | FastGA | 2,074 | 450 | 218 | 1,016 | 242 | 146 | 2 |
+| CMRG, 34 new people | wfmash | 2,073 | 462 | 193 | 1,038 | 262 | 118 | 0 |
+| CMRG, 34 new people | SYNG | 1,810 | 10 | 836 | 662 | 123 | 153 | 26 |
+| SV, 64 people | FastGA | 243 | 2 | 115 | 53 | 55 | 18 | 0 |
+| SV, 64 people | wfmash | 252 | 3 | 91 | 55 | 83 | 20 | 0 |
+| SV, 64 people | SYNG | 201 | 0 | 119 | 51 | 2 | 22 | 7 |
+| SV, 38 people | FastGA | 144 | 1 | 45 | 40 | 44 | 14 | 0 |
+| SV, 38 people | wfmash | 96 | 1 | 37 | 42 | 9 | 7 | 0 |
+| SV, 38 people | SYNG | 106 | 0 | 43 | 30 | 16 | 17 | 0 |
+| SV, 58 new people | FastGA | 1,356 | 1 | 96 | 965 | 198 | 96 | 0 |
+| SV, 58 new people | wfmash | 1,324 | 1 | 88 | 981 | 156 | 98 | 0 |
+| SV, 58 new people | SYNG | 1,289 | 0 | 463 | 695 | 63 | 68 | 0 |
+
+Control without the bias of the call (`near.py`, `nearsum.py`): for every sample-region, right or wrong, we count the reads on what tells the true haplotypes apart from the most similar other haplotype of the panel. Sample-regions with under half of the expected reads:
+
+| test | FastGA wrong | FastGA right | wfmash wrong | wfmash right | SYNG wrong | SYNG right |
+|---|---|---|---|---|---|---|
+| CMRG, 38 people | 78 of 1,206 (6.5%) | 138 of 11,117 (1.2%) | 80 of 1,178 (6.8%) | 146 of 11,143 (1.3%) | 546 of 986 (55.4%) | 1,024 of 11,328 (9.0%) |
+| CMRG, 64 people | 195 of 2,454 (7.9%) | 447 of 17,502 (2.6%) | 202 of 2,473 (8.2%) | 450 of 17,488 (2.6%) | 1,167 of 2,204 (52.9%) | 2,889 of 17,723 (16.3%) |
+| CMRG, 34 new people | 487 of 2,071 (23.5%) | 1,509 of 8,950 (16.9%) | 491 of 2,073 (23.7%) | 1,535 of 8,952 (17.1%) | 910 of 1,781 (51.1%) | 3,244 of 9,183 (35.3%) |
+| SV, 64 people | 42 of 243 (17.3%) | 167 of 15,064 (1.1%) | 34 of 252 (13.5%) | 166 of 15,055 (1.1%) | 78 of 195 (40.0%) | 1,233 of 15,105 (8.2%) |
+| SV, 38 people | 17 of 144 (11.8%) | 21 of 9,838 (0.2%) | 11 of 96 (11.5%) | 23 of 9,886 (0.2%) | 30 of 106 (28.3%) | 254 of 9,876 (2.6%) |
+| SV, 58 new people | 379 of 1,356 (27.9%) | 2,380 of 12,513 (19.0%) | 362 of 1,324 (27.3%) | 2,368 of 12,545 (18.9%) | 609 of 1,288 (47.3%) | 4,099 of 12,577 (32.6%) |
+
+What we measured on each cause:
+
+- **Mask (FastGA, wfmash, COSIGT).** On the CMRG regions of the 38 people it explains 905 of 1,207 and 901 of 1,181 wrong sample-regions, on the 64 people 1,377 of 2,458 and 1,401 of 2,473, on the SV regions 3 at most. In these errors the reads do not miss (30 of 905 have under half). Without the mask the calls are worse (section on the IDF weight), and masked nodes used only to break ties move 10.6 to 32.7% of the right calls (`tieall.py`), so we keep the mask.
+- **One very long sequence (FastGA, wfmash).** HG00512#2 has 151,547 bases in the 10 kb region of MPG and 157,105 in the 15 kb region of HBM. Its extra part collects reads of other places, and the rarity weights raise it. FastGA calls a sequence over twice the median length wrongly 120 times in 180, wfmash 185 in 248, Locityper 98 in 164, COSIGT 1 in 61, SYNG 1 in 65 (`lenout.py`, `longwhy.py`, `longidf.py`).
+- **USP14 (FastGA, wfmash, SV regions).** Eight nodes of 1 or 2 bases in a beta satellite get 79 to 133 times the normal depth and hold 57% of the signal (`usp.py`, `usp2.py`). A limit of 1.5 times the expected reads per node repairs this region and no other (`capall.py`), so we did not add it.
+- **Reads that miss (SYNG).** A read counts for a syncmer only if it has its 63 bases without a difference. In the 1,635 wrong sample-regions of the 64 people where the true pair is short of reads, SYNG counts 0.24 of the expected and a direct count of the exact 63 bases gives 0.24, so SYNG drops no read. Reads with 1 to 6 differences bring 63.3% of these syncmers over half of the expected (`exactreads.py`). GC content alone does not explain it: syncmers with 80 to 90% GC get 0.96 of the expected reads in the right and 0.57 in the wrong sample-regions (`gcnode.py`).
+- **SYNG errors with enough reads on the nearest haplotype.** 440 (38 people) and 1,037 (64 people) wrong sample-regions remain. Their people have more unread syncmers than the right people of the same region (27.1% of the weight against 19.6%, mean rank 0.657, and rank 0.649, where 0.5 means no difference, `rest.py`, `lowsum.py`).
+
+Not measured: why the reads differ from the panel in these regions, why a few sequences attract many people in PKN3, DRD4 and ORC6, and why 59 of 61 people are wrong in chr16_81081641_81096825.
+The scripts read the calls and the reads on lambda01 (`/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/rescore/new`), the `go-*.sh` files hold the commands.
+
+## One genotyping command against the two old ones (user 2026-12-26, `114-one-command.sh`, `115-topk.sh`, `116-syng-equal.sh`)
+
+Question: impg had `impg genotype cos` for a graph and `impg genotype-infer` for a SYNG index. Does one command `impg genotype` give the same calls?
+Same inputs, 5 pilot people, 326 CMRG regions, 30X, old program impg e311b66.
+
+- FastGA graphs, scored by nodes and by edges: 3,260 of 3,260 tables equal. wfmash graphs: 3,260 of 3,260.
+- SYNG, best 200 candidates in both: 1,630 of 1,630 calls equal, 5,659 s with the old and 5,605 s with the new command (110 runs, tux06).
+- The new command scores all the candidates. Only 1 CMRG and 4 SV regions have more than 200. On the 64 people 0 of 320 haplotype pairs change, median time 37.14 against 37.84 s in the slowest region of chr11.
+
 ## SYNG with shorter syncmers on the human regions (user 2026-12-26, `113-syng-length.sh`)
 
 Question: a read counts for a syncmer only if it holds all its bases without a difference. Do syncmers of 41 or 31 bases give more right calls than the default 63?

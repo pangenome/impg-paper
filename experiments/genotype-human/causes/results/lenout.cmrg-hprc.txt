@@ -1,0 +1,17 @@
+cmrg-hprc {'regions without a COSIGT list': 0, 'impg sequences': 25369, 'not in COSIGT': 0, 'COSIGT sequences': 25369}
+sequences over 2x or under half of the median 65 in 9 regions, in COSIGT 65
+Locityper {'over 2x': '53 wrong of 105', '1.2-2x': '13 wrong of 63', 'within 20%': '389 wrong of 24380', '0.5-0.8x': '3 wrong of 92', 'under half': '0 wrong of 8'}
+COSIGT {'over 2x': '1 wrong of 51', '1.2-2x': '23 wrong of 62', 'within 20%': '1494 wrong of 24429', '0.5-0.8x': '17 wrong of 98', 'under half': '0 wrong of 8'}
+FastGA {'over 2x': '18 wrong of 69', '1.2-2x': '19 wrong of 65', 'within 20%': '1362 wrong of 24407', '0.5-0.8x': '10 wrong of 100', 'under half': '0 wrong of 7'}
+wfmash {'over 2x': '1 wrong of 50', '1.2-2x': '19 wrong of 64', 'within 20%': '1338 wrong of 24428', '0.5-0.8x': '11 wrong of 99', 'under half': '0 wrong of 7'}
+SYNG {'over 2x': '0 wrong of 52', '1.2-2x': '2 wrong of 43', 'within 20%': '1110 wrong of 24450', '0.5-0.8x': '6 wrong of 97', 'under half': '0 wrong of 6'}
+21 Locityper FCGR2B HG01978#1#JAGYVR020000015.1:22315666-22429473 in COSIGT
+14 Locityper MUC20 HG01243#2#JAHEOX020000062.1:105233208-105504009 in COSIGT
+10 FastGA FCGR2B HG00621#1#CM087847.1:158369232-158483054 in COSIGT
+8 Locityper FCGR2B HG00621#1#CM087847.1:158369232-158483054 in COSIGT
+8 FastGA FCGR2B HG01978#1#JAGYVR020000015.1:22315666-22429473 in COSIGT
+7 Locityper MUC20 HG01361#2#CM089037.1:201319826-201448608 in COSIGT
+2 Locityper MUC20 HG00621#2#CM087862.1:197708066-197867323 in COSIGT
+1 Locityper CYP4F12 HG02818#2#JAHEOR020000065.1:15682111-15772401 in COSIGT
+1 wfmash FCGR2B HG01978#1#JAGYVR020000015.1:22315666-22429473 in COSIGT
+1 COSIGT HLA-DRB5 HG03098#2#CM092219.1:32449770-32652451 in COSIGT

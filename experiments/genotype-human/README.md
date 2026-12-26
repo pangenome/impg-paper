@@ -793,7 +793,7 @@ Result: yes. FastGA and wfmash 326 of 326 graphs with the same md5, and 1,630 of
 
 Question: in which regions do the impg calls differ from the person, and what hides the right pair of haplotypes?
 A sample-region is one person in one region. It is wrong when at least one of the two called haplotypes has QV <= 33. The true pair is the pair of the person, for a new person the best pair of the panel.
-Example: in ORC6 (chr16, 38 people) FastGA has 34 of 76 good haplotypes and Locityper 76. In the 29 people with a wrong call the called and the true pair differ only in nodes that the COSIGT mask removes, so both pairs get the same score.
+Example: in ORC6 (chr16, 38 people) FastGA has 34 of 76 good haplotypes and Locityper 76. In 29 of the 31 people with a wrong call the called and the true pair differ only in nodes that the COSIGT mask removes, so both pairs get the same score.
 SYNG has the calls after the label correction of impg PR 471 in the three tests with the HGSVC panel. `causes/results/where.tsv` has the haplotypes with QV > 33 of the five programs in each region of the nine tests (2,751 rows, the sums equal the table of the nine tests in 54 of 54 cells).
 
 Where, against Locityper 1.8.2 (a negative number means that impg has more):
@@ -865,6 +865,38 @@ What we measured on each cause:
 
 Not measured: why the reads differ from the panel in these regions, why a few sequences attract many people in PKN3, DRD4 and ORC6, and why 59 of 61 people are wrong in chr16_81081641_81096825.
 The scripts read the calls and the reads on lambda01 (`/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/rescore/new`), the `go-*.sh` files hold the commands.
+
+### How often known limits of the genotyping code cause a wrong call (2026-12-26, `causes/syngcls.py`)
+
+Question: a review of the genotyping code found haplotypes that are dropped before the scoring and differences between haplotypes that get no weight. How many wrong calls on the human data can come from them?
+Example: a haplotype whose region has a tandem duplication longer than half of the region is dropped before the scoring, so impg cannot call it.
+We counted the 6,635 wrong sample-regions of SYNG in the six 30X tests (`causes/results/syngcls.*.txt`):
+
+| test | wrong | true haplotype dropped before the scoring | the pairs differ only in masked nodes | the pairs differ only in nodes with weight 0 |
+|---|---|---|---|---|
+| CMRG, 38 people | 996 | 9 | 15 | 1 |
+| CMRG, 64 people | 2,233 | 22 | 23 | 0 |
+| CMRG, 34 new people | 1,810 | 18 | 10 | 0 |
+| SV, 64 people | 201 | 6 | 0 | 0 |
+| SV, 38 people | 106 | 0 | 0 | 0 |
+| SV, 58 new people | 1,289 | 0 | 0 | 0 |
+| sum | 6,635 | 55 | 48 | 1 |
+
+The three columns together are 104 of 6,635 wrong sample-regions (1.6%). Not measured: which filter drops the 55 haplotypes.
+
+### Less strict mask of the shared syncmers in SYNG (2026-12-26, `causes/go-ratio.sh`, `causes/go-ratio64.sh`, `causes/ratiocmp.py`)
+
+Question: the default leaves out of the score every syncmer that the panel also has outside of the region. Is it better to keep those that are mostly inside?
+Example: with ratio 0.2 a syncmer with 100 copies in the region and 15 outside is scored, with ratio 0 (the default) it is not.
+Trial option `--max-outside-ratio` on the local branch `try/genotype-outside-ratio` (c07c919, not in impg). Haplotypes with QV > 33:
+
+| test | ratio 0 | 0.05 | 0.2 | 0.5 | 1 |
+|---|---|---|---|---|---|
+| CMRG, 34 new people (22,050), used to choose the ratio | 14,016 | 14,087 | 14,102 | 14,086 | 14,096 |
+| CMRG, 64 people (39,922), holdout | 37,377 | | 37,428 | | |
+| SV, 64 people (30,614), holdout | 30,402 | | 30,371 | | |
+
+The two holdouts disagree: 51 haplotypes more on the CMRG regions (234 sample-regions better, 187 worse), 31 fewer on the SV regions (20 better, 47 worse, GOLGA6L4 alone loses 26). The default stays at ratio 0.
 
 ## One genotyping command against the two old ones (user 2026-12-26, `114-one-command.sh`, `115-topk.sh`, `116-syng-equal.sh`)
 

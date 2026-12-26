@@ -18,7 +18,8 @@ and every target interval reported:
 An untangle target interval is what `impg query -d 0` prints as one BED line:
 the records of one target sequence that pass the identity and length filters,
 merged when they overlap or touch, on either strand. Windows are anchored at
-position 0 as in the 2026 caller (a q-arm scan starts at the last full window).
+position 0 as in the 2026 caller (a q-arm scan starts at the last full window of
+the sequence, also when the sequence is longer than --max).
 Sequence lengths and the list of sequences come from the cut points file.
 
 Chromosome and arm of a sequence: --chromosome-map (sequence, chromosome,
@@ -163,7 +164,7 @@ def main():
     ap.add_argument('--bedpe', required=True, help='impg untangle BEDPE (-w WINDOW -n 0 -j 0)')
     ap.add_argument('--cut-points', required=True, help='impg untangle --cut-points-output of the same run')
     ap.add_argument('--window', type=int, default=5000, help='window size, the untangle -w (default: 5000)')
-    ap.add_argument('--max', type=int, default=500000, help='scan at most this far from position 0 (default: 500000)')
+    ap.add_argument('--max', type=int, default=500000, help='scan at most this far from the sequence end (default: 500000)')
     ap.add_argument('--min-count', type=int, default=5, help='hits for a chromosome to count (default: 5)')
     ap.add_argument('--min-diff-chrs', type=int, default=2, help='chromosomes for a window to pass (default: 2)')
     ap.add_argument('--min-consecutive-stop', type=int, default=4, help='failing windows that stop a scan (default: 4)')
@@ -219,10 +220,10 @@ def main():
         if seq_max < a.window:
             skipped_short += 1
             continue
-        n_windows = (seq_max - a.window) // a.window + 1
-        windows = [(i * a.window, i * a.window + a.window) for i in range(n_windows)]
+        windows = [(i * a.window, i * a.window + a.window) for i in range(lengths[seq] // a.window)]
         if arm == 'qarm':
             windows.reverse()
+        windows = windows[:seq_max // a.window]
         region, pending, chrs_all, arms_all, fails = [], [], set(), set(), 0
         for start, end in windows:
             queried += 1
@@ -243,7 +244,7 @@ def main():
             passes = len(chrs) >= a.min_diff_chrs and (not a.require_own_chromosome or self_chr in chrs)
             if a.per_window_output:
                 window_rows.append((seq, arm, self_chr, start, end,
-                                    start if arm == 'parm' else seq_max - end, len(chrs), len(arms),
+                                    start if arm == 'parm' else lengths[seq] - end, len(chrs), len(arms),
                                     ','.join(sorted(chrs, key=chr_sort_key)) or '.',
                                     ','.join(sorted(arms, key=chr_sort_key)) or '.', passes))
             w = {'start': start, 'end': end, 'chrs': chrs, 'arms': arms}

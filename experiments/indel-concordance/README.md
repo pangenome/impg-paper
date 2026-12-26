@@ -7,7 +7,7 @@ We test whether the gap comes from how the variants are written, from the impg g
 ## Inputs
 
 impg graph and VCF: impg 14b4840 `impg graph` (FastGA, transitive closure, impg smoothing, gfaffix), then `impg gfa2vcf -r S288C#0#chrV` (povu bf2630b, native Rust writer `povu-rs/src/native_gfa.rs`).
-PGGB graph and VCF: PGGB 0.7.2 `-n 12 -p 75`, `vg deconstruct -P S288C -H # -e -a` (all nesting levels, LV and PS tags, no vcfbub and no vcfwave).
+PGGB graph and VCF: PGGB 0.7.4 (the program prints v0.7.2) `-n 12 -p 75`, `vg deconstruct -P S288C -H # -e -a` (all nesting levels, LV and PS tags, no vcfbub and no vcfwave).
 Both VCFs are on the path S288C#0#chrV (583,092 bp), and both have every REF equal to the reference (`bcftools norm -c w`).
 `yeast235/06-graph.sh` made `vcf_compare.tsv` with `bcftools norm -m -any` only (no `-f`, so no trimming and no left-alignment) and `yeast235/vcf_compare.py`, whose "indel" is any record with a 1-bp REF or ALT.
 

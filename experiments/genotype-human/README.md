@@ -820,6 +820,7 @@ Where, against Locityper 1.8.2 (a negative number means that impg has more):
 | SV, 58 new people | SYNG | -146 | 71 | 123 | 71 | 17 | POTEA 9, ANKRD30B 8, MTX1 8, CLEC18A 6, C4A 5 |
 
 FastGA, wfmash and COSIGT lose mostly in short CMRG regions: under 12 kb (41 regions, 38 people) QV > 33 is FastGA 86.2%, wfmash 86.2%, COSIGT 86.1%, SYNG 94.3%, Locityper 96.8% (`exact.py`). On the SV regions every impg input has more good haplotypes than Locityper and COSIGT.
+The mask explains the short regions. With FastGA (38 people) the called and the true pair differ only in masked nodes in 318 of 343 wrong sample-regions under 12 kb, 469 of 581 from 12 to 30 kb, 110 of 209 from 30 to 100 kb and 8 of 74 above. The wrong calls that the mask does not explain are 1.6, 2.6, 2.2 and 3.3% of all sample-regions (`maskall.tsv` on lambda01, by region length).
 
 Why, count of the wrong sample-regions (`mxsum.py`). "Masked nodes only": without the masked nodes the called and the true pair are equal. "Reads missing": under half of the expected reads on the copies that only the true pair has. "Extra reads": at least half of the expected reads on the copies that only the called pair has. "Other": no candidate in the panel, or equal pairs:
 

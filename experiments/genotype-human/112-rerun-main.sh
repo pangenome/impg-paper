@@ -33,7 +33,7 @@ check)
     [ "$t" = syng ] || { g=$(wc -l < "$M/$t.gfa.md5"); e=$(comm -12 <(sort "$M/$t.gfa.md5") <(sort "$O/$h/$t.gfa.md5") | wc -l); }
     f=0; fs=0; r=0; rs=0
     for c in $(cd "$M/$t/$t"; for s in $P; do ls */"$s".cos.tsv */"$s".default.calls.tsv 2> /dev/null || [ $? = 2 ]; done); do
-      read -r n s < <(paste -d'\001' <(grep -v '^#' "$M/$t/$t/$c") <(grep -v '^#' "$O/$h/run/$t/$c") | awk -F'\001' '{n++; s += ($1 == $2)} END {print n + 0, s + 0}')
+      read -r n s < <(awk 'NR == FNR {a[FNR] = $0; next} {n++; s += ($0 == a[FNR])} END {print n + 0, s + 0}' <(grep -v '^#' "$O/$h/run/$t/$c") <(grep -v '^#' "$M/$t/$t/$c"))
       f=$((f + 1)); fs=$((fs + (n == s && n > 0))); r=$((r + n)); rs=$((rs + s)); done
     printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$t" "$g" "$e" $f $fs $r $rs; done; } > "$M/check.tsv"; column -t "$M/check.tsv";;
 *) log "unknown mode $1"; exit 1;;

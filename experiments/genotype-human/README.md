@@ -786,6 +786,7 @@ The runs shared their nodes with other jobs, so we compare no times here.
 Question: main has 8 commits after the 9d150ec of every human number (SYNG seeds, tpa, sweepga and FastGA pins). Do the 5 pilot people keep their calls?
 FastGA, wfmash and SYNG run again on the 326 CMRG regions with `--deterministic` graphs, against the same 5 people of the 38-person run (`91-full38.sh`).
 Calls, graph checksums and `check.tsv` in `/moosefs/guarracino/impg-paper/genotype-human-main-46ffa18/`.
+Result: yes. FastGA and wfmash 326 of 326 graphs with the same md5, and 1,630 of 1,630 calls equal for FastGA, wfmash and SYNG.
 
 ## SYNG with shorter syncmers on the human regions (user 2026-12-26, `113-syng-length.sh`)
 

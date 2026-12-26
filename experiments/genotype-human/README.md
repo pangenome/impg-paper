@@ -501,7 +501,7 @@ Attempts (tuned on the pilot only, QV > 33 of 3,246; holdout of 6,484 scored aft
 | sqrt-idf | 3,110 | 3,118 | yes | 6,085 | 6,113 |
 | idf, `--node-mask none` | 2,985 | 2,988 | no | 5,992 | 6,005 |
 | SYNG path, none (impg 50e977a `genotype-infer`, 2026-12-20; FastGA columns hold the SYNG numbers) | 2,664 | | | 5,357 | |
-| SYNG path, sqrt-idf on syncmer nodes (proto/syng-idf 2b48dc5, 2026-12-20) | 3,049 | | yes (pilot +385) | 6,117 | |
+| SYNG path, sqrt-idf on syncmer nodes (proto/syng-idf d7996ae, 2026-12-20) | 3,049 | | yes (pilot +385) | 6,117 | |
 
 | method | pilot QV > 33 of 3,246 | holdout QV > 33 of 6,484 | holdout even / odd | holdout same pair as cosigt.fair of 3,242 | holdout GRCh38 calls | holdout sample-regions more / fewer QVs > 33 than baseline |
 |---|---|---|---|---|---|---|
@@ -560,7 +560,7 @@ Not done: which nodes carry the weight in each swap.
 Question: with impg main 50e977a (#461 merged: `impg genotype cos` weights each graph node by its rarity among the candidate paths, w = ln(H/n), by default), how do the impg graph path, the impg SYNG path and COSIGT compare on the 5 pilot samples and the 10 holdout samples? And does the same weight help the SYNG path, whose cosine counts whole syncmers?
 Example: TERT (chr5_1253147_1295068), HG00438. The SYNG path calls HG00741#2 and GRCh38 (QVs 11.25 and 12.18), the true pair ranks 1,226th of the SYNG pairs. With the rarity weight on syncmer nodes it calls both HG00438 haplotypes (QVs 49.49 and 49.45).
 
-impg: pangenome/impg main 50e977a (binary md5 d5154e43, lambda01 build, run in the Ubuntu 24.04 sandbox of the tux runs). SYNG prototype: branch proto/syng-idf = 50e977a + 2b48dc5 in `/home/guarracino/git/impg` (not pushed): `impg genotype-infer --node-weight none|sqrt-idf`, default none. After the shared-node mask, we count for each syncmer node the candidates that carry it (n), set w = ln(H / n) with H candidates, and multiply the sample count and every candidate count of the node by √w, as `--node-weight sqrt-idf` of the graph path. `--node-weight none` gives the 50e977a calls in 330 of 330 chromosome-samples (`tables/r461.syngidf_check.tsv`).
+impg: pangenome/impg main 50e977a (binary md5 d5154e43, lambda01 build, run in the Ubuntu 24.04 sandbox of the tux runs). SYNG prototype: branch proto/syng-idf = 50e977a + d7996ae in `/home/guarracino/git/impg` (not pushed): `impg genotype-infer --node-weight none|sqrt-idf`, default none. After the shared-node mask, we count for each syncmer node the candidates that carry it (n), set w = ln(H / n) with H candidates, and multiply the sample count and every candidate count of the node by √w, as `--node-weight sqrt-idf` of the graph path. `--node-weight none` gives the 50e977a calls in 330 of 330 chromosome-samples (`tables/r461.syngidf_check.tsv`).
 Hosts: lambda01 was busy on every core (per-core use 25% to 100% at 10:22 CET, erikg's unpinned `range_fragment` at 9,433% CPU), so we ran everything on tux07 to tux09 (AMD EPYC 9274F), 4 jobs x 8 threads per runner, the layout of the holdout (`81-rerun461.sh`, which calls `54-holdout-run.sh` with the new binary):
 - pilot, as the fair run (Hogwild sort, 5 samples, COSIGT's recruited reads), tux09, one runner per tool: FastGA default (cores 24-39,72-87), wfmash (0-15,48-63), then wfmash + `--min-match-len 101` (24-39,72-87).
 - holdout, as `54-holdout-run.sh` (`--deterministic`, 15 samples), two runners per node: FastGA on tux07, wfmash on tux08, then SYNG on tux07 (one SYNG index per chromosome of the 77 haplotype sequences plus GRCh38, `impg map` pack and GAF, `genotype-infer --stitch none`, as `32-fair.sh syng`). The pilot SYNG numbers come from this run: SYNG does not sort a graph, and its calls on the 5 pilot samples equal the fair run's calls row for row (md5 of the call rows of 22 chromosomes x 5 samples, d0dce99a on lambda01 and on tux07).
@@ -780,3 +780,9 @@ The first number counts haplotypes with QV > 33, the second the sample-regions w
 
 Rows `impg.syng.5fac78a`: SYNG with an impg branch that is not merged (`110-syng-options.sh`). impg 9d150ec reads the unassigned contigs of one person (`SAMPLE#U#contig`) as one haplotype, and drops both when each holds a whole copy of the region. With the correction SYNG has 14,016 of 22,050 (was 13,860) on the 34 new people, 37,377 of 39,922 (was 37,185) on CMRG and 30,402 of 30,614 (was 30,383) on the SV regions of the 64 people.
 The runs shared their nodes with other jobs, so we compare no times here.
+
+## Same calls with impg main 46ffa18? (user 2026-12-26, `112-rerun-main.sh`)
+
+Question: main has 8 commits after the 9d150ec of every human number (SYNG seeds, tpa, sweepga and FastGA pins). Do the 5 pilot people keep their calls?
+FastGA, wfmash and SYNG run again on the 326 CMRG regions with `--deterministic` graphs, against the same 5 people of the 38-person run (`91-full38.sh`).
+Calls, graph checksums and `check.tsv` in `/moosefs/guarracino/impg-paper/genotype-human-main-46ffa18/`.

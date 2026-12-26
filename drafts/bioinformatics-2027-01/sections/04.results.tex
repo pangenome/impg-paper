@@ -12,8 +12,8 @@ Right, seven applications, each labelled with its pipeline of impg commands.}
 \end{figure*}
 
 We run every application of Fig.~\ref{fig:overview} on 176 haplotypes of 155 yeast strains, starting from a single FASTA file (Supplementary Note S1).
-The file holds the 135 \textit{Saccharomyces cerevisiae} strains of ScRAP with a complete public assembly (156 haplotypes), including the S288C assembly that ScRAP uses as reference, and 20 strains of five other \textit{Saccharomyces} species as outgroups~\citep{ODonnell2023scrap}.
-% src: experiments/yeast235/01b-scrap135.sh, lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.fa.fai: 176 haplotypes, 155 strains, 4,667 contigs, 2,091,237,845 bp, scrap135.fa.fai: 156 haplotypes, 135 strains (checked 2026-12-18). SGDref (R64) left out: the S288C assembly has 28 of 32 telomeres (SGDref 21) and the 11-copy CUP1 array (SGDref 2).
+The file holds the 135 \textit{Saccharomyces cerevisiae} strains of ScRAP with a complete public assembly (156 haplotypes), including the S288C assembly that ScRAP uses as reference, and 20 strains of six other \textit{Saccharomyces} species as outgroups~\citep{ODonnell2023scrap}.
+% src: experiments/yeast235/01b-scrap135.sh, lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.fa.fai: 176 haplotypes, 155 strains, 4,667 contigs, 2,091,237,845 bp, scrap135.fa.fai: 156 haplotypes, 135 strains (checked 2026-12-18), scrap135-outgroups.species.tsv: six outgroup species, 20 strains (checked 2026-12-26). SGDref (R64) left out: the S288C assembly has 28 of 32 telomeres (SGDref 21) and the 11-copy CUP1 array (SGDref 2).
 The FASTA file holds 4,667 contigs and 2,091,237,845 bp.
 Each subsection below starts from a question a user asks about these sequences and shows what impg returns.
 The cost of every step, and the comparisons of speed with other tools, are in Supplementary Figure S1 and Supplementary Table S1.

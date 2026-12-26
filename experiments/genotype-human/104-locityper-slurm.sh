@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Locityper on COSIGT's two published designs, cmrg-hprc (326 CMRG regions, 38 people) and sv-hgsvc (265 SV regions, 64 people), so that our own runs of
+# Locityper on COSIGT's two published designs, cmrg-hprc (326 CMRG regions, 38 people) and sv-hgsvc (265 SV regions, 63 people), so that our own runs of
 # COSIGT, Locityper and impg cover all four tests (user 2026-12-24). The crossed tests run on lambda01 (102-locityper-cross.sh), with the same steps.
 #   prep           lambda01: containers as sandboxes (singularity 2.6), k-mer counts and the pilot databases of cmrg-hprc to K
 #   db PART        one of 16 parts of the sv-hgsvc databases, both versions (target, and augment for 1.8.2)
@@ -60,11 +60,11 @@ submit|submit-gt|submit-new)
   sb() { sbatch --parsable -p workers,tux -x octopus05 -t 3-00:00:00 -o "$K/logs/%x.%a.log" "$@"; }; J="bash $S0/104-locityper-slurm.sh"
   if [ $mode = submit-new ]; then n=$(list | wc -l)   # after the runs of the four tests, 1.8.2 before 1.2.0
     for v in $V8 $V2; do ni=2000; [ $v = $V8 ] || ni=3000; TS="$TS" KD="$KD" sb -J "loc-new-${v%%-*}" -a "${A:-1-$n}%16" -c 8 --mem 48G --nice=$ni --export=ALL --wrap "$J genotype \$SLURM_ARRAY_TASK_ID $v"; done; exit 0; fi
-  [ "$(list | wc -l)" -eq 102 ]
+  [ "$(list | wc -l)" -eq 101 ]
   if [ $mode = submit ]; then
-    echo "R $(sb -J loc-reads -a 1-102%8 -c 12 --mem 48G --wrap "$J reads \$SLURM_ARRAY_TASK_ID") D $(sb -J loc-db -a 0-$((NP - 1))%8 -c 8 --mem 48G --wrap "$J db \$SLURM_ARRAY_TASK_ID")"; exit 0; fi
+    echo "R $(sb -J loc-reads -a 1-101%8 -c 12 --mem 48G --wrap "$J reads \$SLURM_ARRAY_TASK_ID") D $(sb -J loc-db -a 0-$((NP - 1))%8 -c 8 --mem 48G --wrap "$J db \$SLURM_ARRAY_TASK_ID")"; exit 0; fi
   for v in $V8 $V2; do ni=0; [ $v = $V8 ] || ni=1000
     sb -J "loc-cmrg-${v%%-*}" -a 1-38%8 -c 8 --mem 32G --nice=$ni -d "aftercorr:$2" --wrap "$J genotype \$SLURM_ARRAY_TASK_ID $v"
-    sb -J "loc-sv-${v%%-*}" -a 39-102%16 -c 8 --mem 48G --nice=$ni -d "aftercorr:$2,afterok:$3" --wrap "$J genotype \$SLURM_ARRAY_TASK_ID $v"; done;;
+    sb -J "loc-sv-${v%%-*}" -a 39-101%16 -c 8 --mem 48G --nice=$ni -d "aftercorr:$2,afterok:$3" --wrap "$J genotype \$SLURM_ARRAY_TASK_ID $v"; done;;
 *) echo "unknown mode $mode" >&2; exit 1;;
 esac

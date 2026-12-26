@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Locityper on the crossed tests cmrg-hgsvc and sv-hprc (user 2026-12-23), where no published calls exist. lambda01, work directory ci-tmp/locityper/TEST.
 #   db TEST T       locityper target on COSIGT's region sequences, then locityper augment (recommended by its documentation, 1.2.0 has no augment)
-#   reads N T       102 sample-tests, N at a time with T threads (NA24385 has its whole BAM)
+#   reads N T       101 sample-tests, N at a time with T threads (NA24385 has its whole BAM)
 #   genotype N T    preproc and genotype of the sample-tests whose reads are done, waits for the databases and for the file go
 # Versions: 1.8.2, then 1.2.0, the version of the published calls (user 2026-12-23).
 # Usage: LV=VERSION 102-locityper-cross.sh MODE ...
@@ -34,7 +34,7 @@ one_genotype)
   bash "$H/100-locityper.sh" genotype "$s" "$T" > "$H/logs/$t.$s.genotype.$LV.log" 2>&1
   [ $(($(ls "$OUT/gt.$LV/$s"/loci/*/res.json.gz | wc -l) + $(failed "$OUT/gt.$LV/$s.log"))) -eq "$n" ]; echo 0 > "$OUT/gt.$LV/$s.done";;
 reads|genotype)
-  mkdir -p "$H/logs"; F=$H/logs/$mode.$LV.failed; : > "$F"; [ "$(list | wc -l)" -eq 102 ]
+  mkdir -p "$H/logs"; F=$H/logs/$mode.$LV.failed; : > "$F"; [ "$(list | wc -l)" -eq 101 ]
   list | F=$F xargs -P "$2" -L 1 bash -c 'bash "$H/102-locityper-cross.sh" one_'"$mode"' "$1" "$2" '"$3"' > "$H/logs/$1.$2.'"$mode.$LV"'.run.log" 2>&1 || echo "$1 $2" >> "$F"' _
   log "$mode: $(wc -l < "$F") failed"; echo "$(wc -l < "$F")" > "$H/$mode.$LV.done";;
 esac

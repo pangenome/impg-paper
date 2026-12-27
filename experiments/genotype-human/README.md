@@ -969,6 +969,14 @@ Same inputs, 5 pilot people, 326 CMRG regions, 30X, old program impg e311b66.
 - The final code, after four reviewers, gives the same: 6,520 of 6,520 tables on the graphs, 1,630 of 1,630 calls with SYNG (`118-syng-equal-final.sh`, lambda01) and 6,849 of 6,849 windows on 12 yeast haplotypes.
 - The new command scores all the candidates. Only 1 CMRG and 4 SV regions have more than 200. On the 64 people 0 of 320 haplotype pairs change, median time 37.14 against 37.84 s in the slowest region of chr11.
 
+## Do the older bugs of `impg genotype` change the human calls? (2026-12-27, `122-old-bugs.sh`, `123-old-bugs-count.py`)
+
+We ran the 38 people on the 326 CMRG regions at 30X with SYNG again, with impg main 5816381 and with the same code plus our tested fixes of the older genotyping bugs (branch `try/genotype-old-bugs`, not in impg).
+The calls of main are byte for byte the stored ones in 836 of 836 files.
+With the fixes 25 of 12,324 sample-regions get another pair of haplotypes: 7 become better, 2 become worse, and the haplotypes with QV above 33 go from 23,530 to 23,536 of 24,648.
+A node weight of 1 + ln(H/n) in place of ln(H/n) gives 22,440, so we dropped it.
+The read packs are those of the older `impg map`, so this run does not test the fix that counts every occurrence of a node in a read.
+
 ## SYNG with shorter syncmers on the human regions (user 2026-12-26, `113-syng-length.sh`)
 
 Question: a read counts for a syncmer only if it holds all its bases without a difference. Do syncmers of 41 or 31 bases give more right calls than the default 63?

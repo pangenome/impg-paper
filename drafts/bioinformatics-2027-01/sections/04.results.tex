@@ -16,7 +16,7 @@ The file holds the 135 \textit{Saccharomyces cerevisiae} strains of ScRAP with a
 % src: experiments/yeast235/01b-scrap135.sh, lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/input/scrap135-outgroups.fa.fai: 176 haplotypes, 155 strains, 4,667 contigs, 2,091,237,845 bp, scrap135.fa.fai: 156 haplotypes, 135 strains (checked 2026-12-18), scrap135-outgroups.species.tsv: six outgroup species, 20 strains (checked 2026-12-26). SGDref (R64) left out: the S288C assembly has 28 of 32 telomeres (SGDref 21) and the 11-copy CUP1 array (SGDref 2).
 The FASTA file holds 4,667 contigs and 2,091,237,845 bp.
 Each subsection below starts from a question a user asks about these sequences and shows what impg returns.
-The cost of every step, and the comparisons of speed with other tools, are in Supplementary Figure S1 and Supplementary Table S1.
+The cost of every step, and the comparisons of speed with other tools, are in Supplementary Figure S1\proposal{, Supplementary Figure S2} and Supplementary Table S1.
 
 \subsection{Where is a region in every other sequence, and how does it vary?}
 \begin{figure*}[t]
@@ -34,6 +34,10 @@ The cost of every step, and the comparisons of speed with other tools, are in Su
 \label{fig:region}
 \end{figure*}
 \texttt{impg query} takes the coordinates of a region on one sequence and returns its homologs in every other sequence, directly through alignments, transitively through chains of alignments, or through the shared syncmers of the syncmer graph \proposal{(Fig.~\ref{fig:region}a)}.
+\proposal{With impg we found 97.7\% (FastGA alignments) and 95.1\% (SYNG index) of the homologs that minimap2 gives for 4,031 regions of S288C in 42 other \textit{S.~cerevisiae} haplotypes, but only 69.3\% and 79.6\% of those in subtelomeres and 79.7\% and 92.4\% of those at Ty elements (retrotransposons, Supplementary Figure~S2a)~\citep{Li2018minimap2}. Of the bases that impg returned, 0.8\% and 39.7\% lay outside the copy of the region that minimap2 aligns best, and with the SYNG index 65.0\% of these lay in other copies (Supplementary Figure~S2b).}
+% src: experiments/supp-correctness-cost/tables/correctness.tsv, impg a5e607e (merged as aba9afa), default options, -d 10k, FastGA and SYNG. Found (one interval covers both ends and overlaps the homolog): 154,359 and 150,130 of 157,922, subtelomeres 5,903 and 6,783 of 8,522, Ty 1,134 and 1,314 of 1,422. Outside: 4,935,833 of 583,248,648 bp and 385,470,741 of 970,017,763 bp, of which 250,508,365 bp in other copies (SYNG, tables/copies.tsv).
+\proposal{With one thread, a query of 10\,kb to 10\,Mb on the alignments of 466 human assemblies took us a median of 3.2 to 4.9\,s (2.0 to 3.1\,s with the sequences in memory), against 0.72 to 0.75\,s with Shredtools~\citep{Shivakumar2026shredtools} and 0.07 to 0.12\,s with \texttt{impg query -{}-approximate}, which does not read the sequences and gives 99.98\% of the intervals with ends within 113\,bp of the exact ones (Supplementary Figure~S2c).}
+% src: experiments/supp-correctness-cost/tables/cost.tsv (medians of the 4 region lengths) and human-ends.tsv (420,736 of 420,817 intervals, largest shift 113 bp), from experiments/hprc-index/tables/main-a5e607e (scripts/14-main.sh a5e607e, octopus09 with no other job). With the sequences in memory: second-pass.tsv, medians 1.975, 2.555, 2.96 and 3.05 s.
 From the S288C coordinates of \pending{F2}{gene}, \texttt{impg query} found \pending{F2}{copies per haplotype, range of lengths and identity} (Fig.~\ref{fig:region}b).
 The same output gives the sequences of the homologs and a graph of the region (Fig.~\ref{fig:region}c).
 \texttt{impg similarity} computes the pairwise identity of the homologs and their principal components, and \pending{F2}{grouping of the haplotypes} (Fig.~\ref{fig:region}d).

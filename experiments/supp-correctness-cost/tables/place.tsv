@@ -1,0 +1,93 @@
+truth	setting	haplotypes	half	stratum	homologs	found	elsewhere	nothing	part	other
+minimap2 asm20	paf.d10k	cer42	holdout	all	157922	154359	288	2369	854	52
+minimap2 asm20	paf.d10k	cer42	holdout	subtelomere	8522	5903	268	2103	201	47
+minimap2 asm20	paf.d10k	cer42	holdout	ty	1422	1134	0	53	233	2
+minimap2 asm20	paf.d10k	cer42	holdout	unique	147978	147322	20	213	420	3
+minimap2 asm20	paf.d10k	cer42	tuning	all	123391	120494	220	1831	801	45
+minimap2 asm20	paf.d10k	cer42	tuning	subtelomere	8249	5936	205	1680	388	40
+minimap2 asm20	paf.d10k	cer42	tuning	ty	786	615	2	43	121	5
+minimap2 asm20	paf.d10k	cer42	tuning	unique	114356	113943	13	108	292	0
+minimap2 asm20	paf.d10k	other5	holdout	all	10264	9879	10	223	152	0
+minimap2 asm20	paf.d10k	other5	holdout	subtelomere	414	201	8	198	7	0
+minimap2 asm20	paf.d10k	other5	holdout	ty	81	62	0	9	10	0
+minimap2 asm20	paf.d10k	other5	holdout	unique	9769	9616	2	16	135	0
+minimap2 asm20	paf.d10k	other5	tuning	all	7742	7488	1	163	90	0
+minimap2 asm20	paf.d10k	other5	tuning	subtelomere	371	206	1	158	6	0
+minimap2 asm20	paf.d10k	other5	tuning	ty	26	23	0	2	1	0
+minimap2 asm20	paf.d10k	other5	tuning	unique	7345	7259	0	3	83	0
+minimap2 asm20	syng.g50000.d10k	cer42	holdout	all	157922	150130	752	1305	5682	53
+minimap2 asm20	syng.g50000.d10k	cer42	holdout	subtelomere	8522	6783	651	332	722	34
+minimap2 asm20	syng.g50000.d10k	cer42	holdout	ty	1422	1314	16	5	85	2
+minimap2 asm20	syng.g50000.d10k	cer42	holdout	unique	147978	142033	85	968	4875	17
+minimap2 asm20	syng.g50000.d10k	cer42	tuning	all	123391	116299	587	1587	4877	41
+minimap2 asm20	syng.g50000.d10k	cer42	tuning	subtelomere	8249	6203	536	584	889	37
+minimap2 asm20	syng.g50000.d10k	cer42	tuning	ty	786	692	18	0	76	0
+minimap2 asm20	syng.g50000.d10k	cer42	tuning	unique	114356	109404	33	1003	3912	4
+minimap2 asm20	syng.g50000.d10k	other5	holdout	all	10264	170	18	9738	314	24
+minimap2 asm20	syng.g50000.d10k	other5	holdout	subtelomere	414	7	6	364	28	9
+minimap2 asm20	syng.g50000.d10k	other5	holdout	ty	81	0	0	70	11	0
+minimap2 asm20	syng.g50000.d10k	other5	holdout	unique	9769	163	12	9304	275	15
+minimap2 asm20	syng.g50000.d10k	other5	tuning	all	7742	132	2	7341	254	13
+minimap2 asm20	syng.g50000.d10k	other5	tuning	subtelomere	371	29	1	301	35	5
+minimap2 asm20	syng.g50000.d10k	other5	tuning	ty	26	0	0	17	8	1
+minimap2 asm20	syng.g50000.d10k	other5	tuning	unique	7345	103	1	7023	211	7
+minimap2 asm5	paf.d10k	cer42	holdout	all	155938	153233	299	1723	660	23
+minimap2 asm5	paf.d10k	cer42	holdout	subtelomere	7325	5387	279	1521	120	18
+minimap2 asm5	paf.d10k	cer42	holdout	ty	1354	1122	0	26	204	2
+minimap2 asm5	paf.d10k	cer42	holdout	unique	147259	146724	20	176	336	3
+minimap2 asm5	paf.d10k	cer42	tuning	all	121467	119386	174	1267	626	14
+minimap2 asm5	paf.d10k	cer42	tuning	subtelomere	7018	5418	162	1158	267	13
+minimap2 asm5	paf.d10k	cer42	tuning	ty	708	590	3	21	93	1
+minimap2 asm5	paf.d10k	cer42	tuning	unique	113741	113378	9	88	266	0
+minimap2 asm5	paf.d10k	other5	holdout	all	54	51	0	0	3	0
+minimap2 asm5	paf.d10k	other5	holdout	subtelomere	4	4	0	0	0	0
+minimap2 asm5	paf.d10k	other5	holdout	unique	50	47	0	0	3	0
+minimap2 asm5	paf.d10k	other5	tuning	all	45	41	0	4	0	0
+minimap2 asm5	paf.d10k	other5	tuning	subtelomere	19	15	0	4	0	0
+minimap2 asm5	paf.d10k	other5	tuning	unique	26	26	0	0	0	0
+minimap2 asm5	syng.g50000.d10k	cer42	holdout	all	155938	149429	375	939	5175	20
+minimap2 asm5	syng.g50000.d10k	cer42	holdout	subtelomere	7325	6412	330	118	458	7
+minimap2 asm5	syng.g50000.d10k	cer42	holdout	ty	1354	1285	4	0	64	1
+minimap2 asm5	syng.g50000.d10k	cer42	holdout	unique	147259	141732	41	821	4653	12
+minimap2 asm5	syng.g50000.d10k	cer42	tuning	all	121467	115689	297	1047	4420	14
+minimap2 asm5	syng.g50000.d10k	cer42	tuning	subtelomere	7018	5921	275	218	593	11
+minimap2 asm5	syng.g50000.d10k	cer42	tuning	ty	708	657	5	0	46	0
+minimap2 asm5	syng.g50000.d10k	cer42	tuning	unique	113741	109111	17	829	3781	3
+minimap2 asm5	syng.g50000.d10k	other5	holdout	all	54	16	3	25	9	1
+minimap2 asm5	syng.g50000.d10k	other5	holdout	subtelomere	4	4	0	0	0	0
+minimap2 asm5	syng.g50000.d10k	other5	holdout	unique	50	12	3	25	9	1
+minimap2 asm5	syng.g50000.d10k	other5	tuning	all	45	25	0	18	2	0
+minimap2 asm5	syng.g50000.d10k	other5	tuning	subtelomere	19	12	0	5	2	0
+minimap2 asm5	syng.g50000.d10k	other5	tuning	unique	26	13	0	13	0	0
+wfmash	paf.d10k	cer42	holdout	all	154790	153341	180	426	827	16
+wfmash	paf.d10k	cer42	holdout	subtelomere	6005	5342	176	334	144	9
+wfmash	paf.d10k	cer42	holdout	ty	1456	1134	0	40	280	2
+wfmash	paf.d10k	cer42	holdout	unique	147329	146865	4	52	403	5
+wfmash	paf.d10k	cer42	tuning	all	120826	119497	124	466	732	7
+wfmash	paf.d10k	cer42	tuning	subtelomere	6168	5372	121	402	266	7
+wfmash	paf.d10k	cer42	tuning	ty	787	608	0	33	146	0
+wfmash	paf.d10k	cer42	tuning	unique	113871	113517	3	31	320	0
+wfmash	paf.d10k	other5	holdout	all	10033	9763	0	32	238	0
+wfmash	paf.d10k	other5	holdout	subtelomere	139	120	0	7	12	0
+wfmash	paf.d10k	other5	holdout	ty	80	60	0	9	11	0
+wfmash	paf.d10k	other5	holdout	unique	9814	9583	0	16	215	0
+wfmash	paf.d10k	other5	tuning	all	7810	7597	0	29	184	0
+wfmash	paf.d10k	other5	tuning	subtelomere	161	129	0	21	11	0
+wfmash	paf.d10k	other5	tuning	ty	35	27	0	2	6	0
+wfmash	paf.d10k	other5	tuning	unique	7614	7441	0	6	167	0
+wfmash	syng.g50000.d10k	cer42	holdout	all	154790	147952	285	1096	5408	49
+wfmash	syng.g50000.d10k	cer42	holdout	subtelomere	6005	5134	192	156	505	18
+wfmash	syng.g50000.d10k	cer42	holdout	ty	1456	1318	26	7	95	10
+wfmash	syng.g50000.d10k	cer42	holdout	unique	147329	141500	67	933	4808	21
+wfmash	syng.g50000.d10k	cer42	tuning	all	120826	114758	232	1178	4629	29
+wfmash	syng.g50000.d10k	cer42	tuning	subtelomere	6168	5087	182	225	655	19
+wfmash	syng.g50000.d10k	cer42	tuning	ty	787	686	20	1	76	4
+wfmash	syng.g50000.d10k	cer42	tuning	unique	113871	108985	30	952	3898	6
+wfmash	syng.g50000.d10k	other5	holdout	all	10033	198	11	9481	329	14
+wfmash	syng.g50000.d10k	other5	holdout	subtelomere	139	1	1	131	6	0
+wfmash	syng.g50000.d10k	other5	holdout	ty	80	0	0	68	12	0
+wfmash	syng.g50000.d10k	other5	holdout	unique	9814	197	10	9282	311	14
+wfmash	syng.g50000.d10k	other5	tuning	all	7810	151	4	7377	270	8
+wfmash	syng.g50000.d10k	other5	tuning	subtelomere	161	17	1	131	12	0
+wfmash	syng.g50000.d10k	other5	tuning	ty	35	0	0	25	9	1
+wfmash	syng.g50000.d10k	other5	tuning	unique	7614	134	3	7221	249	7

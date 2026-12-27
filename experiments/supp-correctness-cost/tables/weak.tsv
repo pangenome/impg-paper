@@ -1,0 +1,17 @@
+setting	half	stratum	homologs	missed_nothing	missed_nothing_in_paf	missed_elsewhere	missed_part	outside_other_chromosome	outside_same_chromosome
+paf.d10k	holdout	all	157922	2369	2369	55	851	1962123	2973710
+paf.d10k	holdout	subtelomere	8522	2103	2103	50	198	1840438	738690
+paf.d10k	holdout	ty	1422	53	53	2	233	34876	934799
+paf.d10k	holdout	unique	147978	213	213	3	420	86809	1300221
+paf.d10k	tuning	all	123391	1831	1831	45	803	900648	3099005
+paf.d10k	tuning	subtelomere	8249	1680	1680	40	388	829052	720151
+paf.d10k	tuning	ty	786	43	43	5	121	18	963884
+paf.d10k	tuning	unique	114356	108	108	0	294	71578	1414970
+syng.g50000.d10k	holdout	all	157922	1305	-	59	5676	349953701	35517040
+syng.g50000.d10k	holdout	subtelomere	8522	332	-	35	721	97308898	5983473
+syng.g50000.d10k	holdout	ty	1422	5	-	2	85	231926835	20630273
+syng.g50000.d10k	holdout	unique	147978	968	-	22	4870	20717968	8903294
+syng.g50000.d10k	tuning	all	123391	1587	-	41	4877	217954572	19660130
+syng.g50000.d10k	tuning	subtelomere	8249	584	-	37	889	48126851	4060637
+syng.g50000.d10k	tuning	ty	786	0	-	0	76	152324475	13067099
+syng.g50000.d10k	tuning	unique	114356	1003	-	4	3912	17503246	2532394

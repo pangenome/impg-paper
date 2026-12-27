@@ -26,12 +26,36 @@ One query per region, 1 thread, medians of the regions that got an answer (wall 
 
 | region | impg approximate | impg exact | Shredtools | regions answered by Shredtools |
 |---|---|---|---|---|
-| 10 kb | 0.10 s, 85,570 KiB | 2.51 s, 528,230 KiB | 0.71 s, 123,836 KiB | 97 of 100 |
-| 100 kb | 0.09 s, 80,500 KiB | 3.16 s, 542,234 KiB | 0.71 s, 123,848 KiB | 95 of 100 |
-| 1 Mb | 0.10 s, 80,764 KiB | 3.80 s, 569,390 KiB | 0.74 s, 147,060 KiB | 99 of 100 |
-| 10 Mb | 0.15 s, 81,516 KiB | 3.95 s, 595,472 KiB | 0.74 s, 146,244 KiB | 93 of 100 |
+| 10 kb | 0.10 s, 85,570 KiB | 2.51 s, 528,230 KiB | 0.71 s, 123,872 KiB | 93 of 100 |
+| 100 kb | 0.09 s, 80,500 KiB | 3.16 s, 542,234 KiB | 0.71 s, 123,672 KiB | 91 of 100 |
+| 1 Mb | 0.10 s, 80,764 KiB | 3.80 s, 569,390 KiB | 0.74 s, 147,160 KiB | 96 of 100 |
+| 10 Mb | 0.15 s, 81,516 KiB | 3.95 s, 595,472 KiB | 0.74 s, 146,642 KiB | 90 of 100 |
 
 impg answered 100 of 100 regions of every size in both modes.
+
+## Numbers of impg a5e607e, for the paper (2026-12-27, `scripts/14-main.sh`, `tables/main-a5e607e/`)
+
+`14-main.sh submit a5e607e` runs the same measurement with another impg commit. a5e607e is the head of pull request 473 (the smaller index), merged into main as aba9afa with the same source tree. octopus09 with no other job, same 466 TPA and 400 regions, tables read with `experiments/supp-correctness-cost/08-figure.py`.
+The binary `/moosefs/guarracino/tools/impg-main-a5e607e/impg` is the portable build impg-idx5816381, whose source tree is that of a5e607e (git tree 11ec85921182b99af3855cd181a61aff46b410b9, `BUILD.txt` beside it).
+
+| step | impg 46ffa18 | impg a5e607e |
+|---|---|---|
+| index, 48 threads, files out of the page cache | 168.99 s, 121,811,480 KiB | 146.50 s, 95,040,792 KiB |
+| index, 48 threads, files in the page cache (2 runs) | 135.75 and 132.84 s, 123,282,728 and 123,618,260 KiB | 107.51 and 110.16 s, 100,623,424 and 97,010,472 KiB |
+| index, median of the 3 runs | 135.75 s, 123,282,728 KiB | 110.16 s, 97,010,472 KiB |
+| index file | 33,477,139,154 bytes | 19,054,688,486 bytes |
+
+One query per region, 1 thread, medians of the regions that got an answer (wall time, peak memory):
+
+| region | impg approximate | impg exact | Shredtools v0.2.0 | regions answered by Shredtools |
+|---|---|---|---|---|
+| 10 kb | 0.08 s, 73,616 KiB | 3.23 s, 528,140 KiB | 0.73 s, 123,760 KiB | 93 of 100 |
+| 100 kb | 0.07 s, 69,754 KiB | 3.87 s, 534,122 KiB | 0.72 s, 123,716 KiB | 91 of 100 |
+| 1 Mb | 0.08 s, 69,518 KiB | 4.80 s, 560,116 KiB | 0.72 s, 147,200 KiB | 96 of 100 |
+| 10 Mb | 0.12 s, 70,140 KiB | 4.87 s, 582,224 KiB | 0.75 s, 146,300 KiB | 90 of 100 |
+
+impg answered 100 of 100 regions of every size in both modes. All 1,200 BED files are the same as with 46ffa18.
+The exact mode took longer than with 46ffa18 (3.23, 3.87, 4.80 and 4.87 s against 2.51, 3.16, 3.80 and 3.95 s). The reading of the sequences from network storage causes this, not impg. The measurement is in `experiments/supp-correctness-cost/README.md`.
 
 ## A smaller index (user 2026-12-26, `scripts/15` to `20`, `tables/entry-size/`)
 
@@ -106,7 +130,7 @@ Cause of the TPA cost (code read, impg 9d150ec and tpa 455663a): `collision_rank
 | 1 Mb | 0.69 s | 9.98 s | 0.49 s |
 | 10 Mb | 0.68 s | stopped, defect build (partial rows in raw table) | 1.47 s |
 
-- Shredtools found no bounding multi-MUMs for 16 of 400 regions (10 kb 3, 100 kb 5, 1 Mb 1, 10 Mb 7). Its median margin is 0 bp, but 20 of 97 answered 10 kb regions have margins of at least 10 kb.
+- Shredtools gave no interval for 30 of 400 regions. For 16 (10 kb 3, 100 kb 5, 1 Mb 1, 10 Mb 7, all our regions on chromosome X) it found no multi-MUM on at least one side. For 14 (10 kb 4, 100 kb 4, 1 Mb 3, 10 Mb 3) the two closest lay on two chromosomes. Its median margin is 0 bp, but in 16 of the 93 answered 10 kb regions the two margins add up to at least 10 kb.
 - Peak RSS per query: Shredtools 120-143 MB median, impg 79-127 MB median.
 - impg exact TPA timed queries: stopped (user decision 2026-12-21, driver `13-octopus10-b.sh` killed before they started, no rows). The 10 Mb approximate queries were stopped too (user, 2026-12-21: stopped, defect build), partial rows in `tables/raw/octopus09/query.impg.tpa.approx.tsv`.
 - Contention: other jobs (cooler, wfmash, bowtie2) ran on octopus09 in 171 of 292 load samples and on octopus10 in 257 of 290 after 15:58 UTC (`logs/*/load.*.tsv`). The octopus09 Shredtools and 10 kb and 100 kb approximate runs finished before 15:58. The octopus10 Shredtools replicate gave medians 0.69-0.70 s.
@@ -126,4 +150,4 @@ Every region gives the same number of rows. The differing rows move one end by 1
 
 ## Scripts
 
-`00-build.sh` build, `01-env.sh` Shredtools env, `02-regions.py` regions, `03-stage.sh` inputs, `04-index.sh` index runs, `05-query.sh` timed queries, `06-count-paf.sh` PAF records, `07-aggregate.py` tables, `08-run.sh` octopus09 driver, `09-e1-paf.sh` octopus08 PAF, `10-octopus10.sh` and `13-octopus10-b.sh` octopus10 drivers, `11-load-sampler.sh` load log, `12-e1-exact.sh` E1 exact queries, `14-main.sh` impg main 46ffa18 against Shredtools, `15-entry-build.sh` to `18-entry-equal-rest.sh` the smaller index. Run directory: `/scratch/guarracino/tmp/impg-paper/hprc-index` on each host.
+`00-build.sh` build, `01-env.sh` Shredtools env, `02-regions.py` regions, `03-stage.sh` inputs, `04-index.sh` index runs, `05-query.sh` timed queries, `06-count-paf.sh` PAF records, `07-aggregate.py` tables, `08-run.sh` octopus09 driver, `09-e1-paf.sh` octopus08 PAF, `10-octopus10.sh` and `13-octopus10-b.sh` octopus10 drivers, `11-load-sampler.sh` load log, `12-e1-exact.sh` E1 exact queries, `14-main.sh` one impg commit against Shredtools (`submit COMMIT`), `15-entry-build.sh` to `18-entry-equal-rest.sh` the smaller index. Run directory: `/scratch/guarracino/tmp/impg-paper/hprc-index` on each host.

@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# H2 numbers of the paper: impg main 46ffa18 on the 466 HPRC r2 TPA against Shredtools v0.2.0, octopus09 with no other job (Slurm --exclusive).
+# H2 numbers of the paper: impg COMMIT (built by 00-build.sh) on the 466 HPRC r2 TPA against Shredtools v0.2.0, octopus09 with no other job (Slurm --exclusive).
 # Index with 48 threads 3 times (run 1 with the input files out of the page cache), then one query per region, one at a time, 1 thread, GNU time.
-# Usage: 14-main.sh submit (octopus01) | 14-main.sh run (octopus09). Tables in $O/tables, load in $O/tables/load.tsv
+# Usage: 14-main.sh submit COMMIT (octopus01) | 14-main.sh run COMMIT (octopus09). Tables in $O/tables, load in $O/tables/load.tsv, exit status in $W/$N/run.done
 set -euxo pipefail
-W=/moosefs/guarracino/tmp/impg-paper/hprc-index
-if [[ $1 == submit ]]; then mkdir -p $W/main-46ffa18; cp $(dirname $0)/{config.sh,14-main.sh} $W/main-46ffa18/; sbatch --parsable -w octopus09 --exclusive -J h2.main -o $W/main-46ffa18/run.log --wrap "bash $W/main-46ffa18/14-main.sh run"; exit; fi
+W=/moosefs/guarracino/tmp/impg-paper/hprc-index; C=${2:0:7}; N=main-$C
+if [[ $1 == submit ]]; then mkdir -p $W/$N; cp $(dirname $0)/{config.sh,14-main.sh} $W/$N/; rm -f $W/$N/run.done; sbatch --parsable -w octopus09 --exclusive -J h2.$C -o $W/$N/run.log --wrap "bash $W/$N/14-main.sh run $C"; exit; fi
 source $(dirname $0)/config.sh
-IMPG=/moosefs/guarracino/tools/impg-main-46ffa18/impg; O=$R/main-46ffa18; mkdir -p $O/{tpa,tables,time,out,logs}
+IMPG=/moosefs/guarracino/tools/impg-main-$C/impg; O=$R/$N; mkdir -p $O/{tpa,tables,time,out,logs}; grep -q "^impg $C" $(dirname $IMPG)/BUILD.txt
 log "start on $(hostname), $($IMPG --version), $(cat $(dirname $IMPG)/BUILD.txt), load $(cut -d' ' -f1-3 /proc/loadavg)"
-(while [ ! -e $O/load.stop ]; do echo -e "$(date '+%F %T %Z')\t$(cut -d' ' -f1-3 /proc/loadavg)\t$(who | wc -l)"; sleep 30; done > $O/tables/load.tsv) & trap "touch $O/load.stop" EXIT
+(while [ ! -e $O/load.stop ]; do echo -e "$(date '+%F %T %Z')\t$(cut -d' ' -f1-3 /proc/loadavg)\t$(who | wc -l)"; sleep 30; done > $O/tables/load.tsv) & trap "echo \$? > $W/$N/run.done; touch $O/load.stop" EXIT
 # links in a directory without .tpa.idx, so a side file that impg reads or writes would show there
 while read f; do ln -sfn $f $O/tpa/; done < $R/lists/tpa.txt; ls $O/tpa/*.tpa > $O/tpa.txt; [ $(wc -l < $O/tpa.txt) -eq 466 ]
 secs() { awk -F': ' '/Elapsed \(wall clock\)/ {n = split($2, a, ":"); s = 0; for (i = 1; i <= n; i++) s = s * 60 + a[i]; print s}' $1; }
@@ -31,4 +31,4 @@ Q="$IMPG query -i $O/tpa.1.impg --alignment-list $O/tpa.txt -o bed -d 10000 -t 1
 for z in 10000 100000 1000000 10000000; do
   query shred $z env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 $ENV/bin/shredtools extract $R/shred/$BUMBL.bumbl -s 0 -l $R/shred/hprcv2.lengths
   query approx $z $Q --approximate; query exact $z $Q --sequence-list $R/lists/fa.txt; done
-mkdir -p $W/main-46ffa18/tables; cp $O/tables/*.tsv $W/main-46ffa18/tables/; log "all done"
+mkdir -p $W/$N/tables; cp $O/tables/*.tsv $W/$N/tables/; log "all done"

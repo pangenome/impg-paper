@@ -33,7 +33,7 @@ One query per region, 1 thread, medians of the regions that got an answer (wall 
 
 impg answered 100 of 100 regions of every size in both modes.
 
-## A smaller index (user 2026-12-26, `scripts/15` to `18`, `tables/entry-size/`)
+## A smaller index (user 2026-12-26, `scripts/15` to `20`, `tables/entry-size/`)
 
 Question: impg keeps one entry per alignment in memory and on disk. Which bytes of it are not needed, and what do time, memory and disk become without them?
 Two copies of the target coordinates and 8 bytes of padding go away in memory (64 to 48 bytes per tree node, "28 byte entries"). On disk an entry then holds the difference from the previous start and the lengths instead of the ends ("shorter entries", index format IMPGIDX6). impg branch `perf/index-entry-size` (3b5073f, bb143ba), measured against impg main 46ffa18.
@@ -52,6 +52,33 @@ The new program reads the old indexes.
 | tiles of S288C on 48 haplotypes, 2 steps, 1 thread, median of 5 | 42.03 s, 95,636 KiB | 42.59 s, 76,944 KiB | 40.84 s, 76,972 KiB |
 
 Same output: every query of the table (`cmp`, 1,700 region sets), 111 of 111 files of all commands on yeast (`16-entry-equal.sh`, 6,326,618 rows) and 222 of 222 files of `untangle`, `depth`, MAF, FASTA, VCF and `impg graph` (`18-entry-equal-rest.sh`, 31,058,687 rows), also when the new program reads an index written by 46ffa18.
+
+### Final code on every pangenome that we tried (user 2026-12-27, impg PR 473, `scripts/19-entry-final.sh`, `scripts/20-entry-yeast.sh`)
+
+impg main 5816381 against the branch at a5e607e. Index of the 466 HPRC files on octopus09 alone, 48 threads, median of 3: 130.01 s and 120,746,592 KiB against 107.42 s and 95,737,108 KiB.
+
+| pangenome | alignments | format | index of main, bytes | index of the branch, bytes | change |
+|---|---|---|---|---|---|
+| 466 files of HPRC release 2 | as published | TPA | 33,477,139,154 | 19,054,688,486 | -43.1% |
+| 48 yeast haplotypes | fastga.none | PAF | 50,103,530 | 29,006,880 | -42.1% |
+| 48 yeast haplotypes | wfmash.giant_0.99 | PAF | 524,223 | 384,747 | -26.6% |
+| 48 yeast haplotypes | wfmash.none | PAF | 7,132,381 | 4,879,479 | -31.6% |
+| 48 yeast haplotypes | wfmash.tree_5_2_0.05 | PAF | 1,342,902 | 948,386 | -29.4% |
+| 12 yeast haplotypes, `impg align` of 2026-12-12 | fastga.none | 1ALN | 5,129,108 | 2,756,520 | -46.3% |
+| 12 yeast haplotypes, `impg align` of 2026-12-12 | fastga.none | PAF | 5,363,934 | 3,002,112 | -44.0% |
+| 12 yeast haplotypes, `impg align` of 2026-12-12 | fastga.none | TPA | 5,133,758 | 2,737,120 | -46.7% |
+| 12 yeast haplotypes, `impg align` of 2026-12-11 | fastga.none | 1ALN | 1,848,460 | 1,002,272 | -45.8% |
+| 12 yeast haplotypes, `impg align` of 2026-12-11 | fastga.none | PAF | 1,946,412 | 1,138,674 | -41.5% |
+| 12 yeast haplotypes, `impg align` of 2026-12-11 | fastga.none | TPA | 1,867,900 | 1,041,088 | -44.3% |
+| 12 yeast haplotypes, `impg align` of 2026-12-11 | wfmash.giant_0.99 | 1ALN | 531,690 | 312,592 | -41.2% |
+| 12 yeast haplotypes, `impg align` of 2026-12-11 | wfmash.giant_0.99 | PAF | 114,430 | 82,948 | -27.5% |
+| 12 yeast haplotypes, `impg align` of 2026-12-11 | wfmash.giant_0.99 | TPA | 108,952 | 76,386 | -29.9% |
+| 12 yeast haplotypes, `impg align` of 2026-12-11 | wfmash.none | 1ALN | 1,680,404 | 936,570 | -44.3% |
+| 12 yeast haplotypes, `impg align` of 2026-12-11 | wfmash.none | PAF | 310,074 | 216,420 | -30.2% |
+| 12 yeast haplotypes, `impg align` of 2026-12-11 | wfmash.none | TPA | 292,458 | 195,426 | -33.2% |
+| 12 yeast haplotypes, `impg align` of 2026-12-11 | wfmash.tree_5_2_0.05 | 1ALN | 1,256,349 | 710,175 | -43.5% |
+| 12 yeast haplotypes, `impg align` of 2026-12-11 | wfmash.tree_5_2_0.05 | PAF | 251,357 | 176,277 | -29.9% |
+| 12 yeast haplotypes, `impg align` of 2026-12-11 | wfmash.tree_5_2_0.05 | TPA | 237,795 | 160,291 | -32.6% |
 
 ## E2: index (impg 9d150ec)
 

@@ -29,13 +29,16 @@ FIG5_INPUT = 'fastga.none.paf'       # alignment set of Fig. 5
 FIG5_RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sub48', 'results')  # the 48 haplotypes of Fig. 5, tables of experiments/sub48
 FIG5_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'figures', 'data', 'sub48')  # the tables of Fig. 5 made by run-sub48.sh
 GENOTYPE_SAMPLE = 'sra.AIS'          # public reads of Fig. 4b
-HUMAN_TSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'genotype-human', 'tables', 'tests.accuracy.tsv')  # Fig. 4c
-HUMAN_DEPTH = [('cmrg-1X', '38', 1), ('cmrg-2X', '38', 2), ('cmrg-5X', '38', 5), ('cmrg-hprc', '38', 30)]  # Fig. 4c left: test and samples (keys of HUMAN_TSV), read depth
-HUMAN_30X = [('in the panel', (90, 100), [('cmrg-hprc', '38'), ('cmrg-hgsvc', '63'), ('sv-hprc', '38'), ('sv-hgsvc', '63')]),
-             ('not in the panel', (40, 75), [('cmrg-new', '34'), ('sv-new', '57')])]  # Fig. 4c right: haplotypes of the samples, y axis, tests
-HUMAN_TOOLS = [('cosigt', 'COSIGT', dict(color='#8a8a8a', marker='s')), ('locityper-1.8.2', 'Locityper', dict(color='#191919', marker='D')),
-               ('impg.fastga', 'impg, FastGA', dict(color='#0b3d82', marker='o')), ('impg.wfmash', 'impg, wfmash', dict(color='#257de0', marker='^')),
-               ('impg.syng', 'impg, SYNG', dict(color='#257de0', marker='o', markerfacecolor='white'))]  # filled: alignments, hollow: SYNG index
+HUMAN_TSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'genotype-human', 'tables', 'tests.accuracy.tsv')  # Fig. 4c and d
+HUMAN_TOOLS = [('cosigt', 'COSIGT'), ('locityper-1.8.2', 'Locityper'), ('impg.fastga', 'impg, FastGA'), ('impg.wfmash', 'impg, wfmash'), ('impg.syng', 'impg, SYNG')]
+# Classes and colours of the COSIGT paper (its Fig. 2b and 2c), with its two lowest QV ratios in one class (at most 1% of the sample-regions)
+QV = [('high_qv', '#44AA99', 'above 33'), ('qv_23_33', '#117733', '23 to 33'), ('qv_17_23', '#999933', '17 to 23'), ('qv_to_17', '#DDCC77', 'up to 17')]
+QVR = [('qvfrac_over_0.8', '#382A54', '0.8 to 1'), ('qvfrac_0.6_0.8', '#3B5698', '0.6 to 0.8'), ('qvfrac_0.4_0.6', '#3488A6', '0.4 to 0.6'), ('qvfrac_to_0.2 qvfrac_0.2_0.4', '#B9C4E3', 'up to 0.4')]
+HUMAN = [  # one entry per axis of Fig. 4c and d: left (inches), first bar, bars between two tests, percent after the break of the axis, step of the ticks, label, tests: (test, samples (keys of HUMAN_TSV), title, classes)
+    (0.79, 0, 2.4, 60, 10, 'haplotypes (%)', [('cmrg-1X', '38', 'CMRG, 1X, n = 38', QV), ('cmrg-2X', '38', 'CMRG, 2X, n = 38', QV), ('cmrg-5X', '38', 'CMRG, 5X, n = 38', QV), ('cmrg-hprc', '38', 'CMRG, 30X, n = 38', QV)]),
+    (3.12, 0, 2.4, 85, 5, 'haplotypes (%)', [('cmrg-hgsvc', '63', 'CMRG, 30X, n = 63', QV), ('sv-hprc', '38', 'SV, 30X, n = 38', QV), ('sv-hgsvc', '63', 'SV, 30X, n = 63', QV)]),
+    (5.44, 0, 0.6, 40, 20, 'haplotypes (%)', [('cmrg-new', '34', 'CMRG, 30X, n = 34', QV), ('sv-new', '57', 'SV, 30X, n = 57', QV)]),
+    (5.44, 19.4, 0.6, 85, 5, 'sample-regions (%)', [('cmrg-new', '34', 'CMRG, 30X, n = 34, QV ratio', QVR), ('sv-new', '57', 'SV, 30X, n = 57, QV ratio', QVR)])]
 INTROGRESSION = [('AIS#2#chrVI', None), ('AIS#2#chrVII', None), ('AIS#1#chrIV', 100000)]  # Fig. 5d: contig, bp shown (None: all)
 REF = 'S288C#0'
 FIG5_REFS = ['S288C#0', 'YPS138#0', 'CR85#0']  # Fig. 5a references, one per species
@@ -394,8 +397,8 @@ refbp = sum(int(r[2]) - int(r[1]) for r in tsv('region/tiles.bed', header=False)
 def depth_x(sample):
     rs = tsv(f'genotype/{sample}.readstats.tsv', header=False)[0]
     return int(rs[1]) / refbp
-TOP4, HC4 = 3.92, 1.7  # inches: top and height of c
-H4 = TOP4 + HC4 + 0.66
+TOP4, PITCH = 3.62, 0.108  # inches: top of c and d, height of one bar
+H4 = TOP4 + 33.2 * PITCH + 0.76  # 33.2 bars from the first title to the last axis
 fig = plt.figure(figsize=(W, H4))
 ax = axin(0.525, 0.79, 1.95, 1.683)
 samples = sorted((s for s in summ if s.startswith('sim.')), key=lambda s: int(s.split('.')[1])) + [GENOTYPE_SAMPLE]
@@ -442,35 +445,32 @@ ax.set_title(f"{GENOTYPE_SAMPLE.split('.')[1]} reads, {len(panel)}-haplotype SYN
 ax.legend(handles=[Patch(color=hcol[h], label=h) for h in panel], loc='upper left', bbox_to_anchor=(-0.13, -0.2), frameon=False, ncol=len(panel), fontsize=FN, handlelength=0.8, columnspacing=1)
 letter(ax, 'b', x=-0.05)
 log(f'Fig. 4b {GENOTYPE_SAMPLE}: {len(drawn)} windows drawn on {REF}, {len(skipped)} windows not drawn, on {dict(collections.Counter(skipped.values()))}; bp per called haplotype (two phases) {dict(bp)}')
-# c: human tests: share of the haplotypes called with a quality value above 33, against read depth (left) and at 30X (right)
+# c, d: human tests, stacked bars: haplotypes by quality value (QV), and sample-regions by the QV of the called pair over the QV of the best pair
 hum = tsv(HUMAN_TSV); human = {(r['test'], r['people'], r['method']): r for r in hum}
 if len(human) != len(hum): sys.exit(f'{HUMAN_TSV}: {len(hum)} rows, but {len(human)} different test, people, method')
-def shares(t, p, lim):  # percent of every program, and of the best pair of the panel where the table has it
-    rs = {m: human.get((t, p, m + '.5fac78a')) or human[(t, p, m)] for m, _, _ in HUMAN_TOOLS}  # SYNG: the row with corrected haplotype names (impg PR 471) where the table has it
-    n, best = int(rs['cosigt']['haplotypes']), rs['cosigt']['best_high_qv']
-    v = {m: 100 * int(r['high_qv']) / int(r['haplotypes']) for m, r in rs.items()}
-    if len({(r['haplotypes'], r['sample_regions'], r['best_high_qv']) for r in rs.values()}) != 1 or any(abs(v[m] - float(r['high_qv_percent'])) > 0.0051 for m, r in rs.items()):
-        sys.exit(f'Fig. 4c {t} {p}: the programs differ in haplotypes, regions or best pair, or a percent is not its count: {rs}')
-    b = None if best == 'NA' else 100 * int(best) / n
-    if any(not lim[0] < x < lim[1] for x in [*v.values()] + ([b] if b else [])): sys.exit(f'Fig. 4c {t} {p}: a value is outside the axis {lim}: {v}, best pair {b}')
-    log(f'Fig. 4c {t}, {p} samples, {n} haplotypes: ' + ', '.join(f"{rs[m]['method']} {rs[m]['high_qv']} ({x:.2f}%)" for m, x in v.items()) + f'; best pair {best}')
-    return v, b
-def axis_c(x, w, lim, step, title):
-    ax = axin(x, TOP4, w, HC4); ax.set_ylim(*lim); ax.yaxis.set_major_locator(plt.MultipleLocator(step)); ax.grid(axis='y', color='#e4e4e4', linewidth=0.5); ax.set_axisbelow(True); ax.set_title(title, loc='left'); return ax
-ax = axis_c(0.525, 1.95, (65, 100), 5, 'CMRG, n = 38, in the panel')
-pts = [(d, shares(t, p, (65, 100))[0]) for t, p, d in HUMAN_DEPTH]
-for m, _, st in HUMAN_TOOLS: ax.plot([d for d, _ in pts], [v[m] for _, v in pts], linewidth=1.2, markersize=4.2, clip_on=False, zorder=3, **st)
-ax.set_xscale('log'); ax.set_xticks([d for d, _ in pts]); ax.set_xticklabels([f'{d}X' for d, _ in pts]); ax.minorticks_off(); ax.set_xlabel('read depth'); ax.set_ylabel('haplotypes (%)')
-letter(ax, 'c', x=-0.17, y=1.17); ax.text(0, 1.17, 'human reads: haplotypes called with a quality value above 33', transform=ax.transAxes)
-for (what, lim, tests), x, w, step in zip(HUMAN_30X, (3.15, 5.83), (2.2, 1.1), (2, 5)):
-    ax = axis_c(x, w, lim, step, f'30X, {what}')
-    for k, (t, p) in enumerate(tests):
-        v, b = shares(t, p, lim)
-        for j, (m, _, st) in enumerate(HUMAN_TOOLS): ax.plot(k + (j - 2) * 0.15, v[m], markersize=5, linestyle='none', zorder=3, **st)
-        if b: ax.plot([k - 0.4, k + 0.4], [b, b], color=INK, linewidth=1, linestyle=(0, (3, 1.5)))
-    ax.set_xlim(-0.55, len(tests) - 0.45); ax.set_xticks(range(len(tests))); ax.set_xticklabels([f"{t.split('-')[0].upper()}\nn = {p}" for t, p in tests]); ax.tick_params(axis='x', length=0)
-fig.legend(handles=[Line2D([], [], linestyle='-', linewidth=1.2, markersize=4.6, label=l, **st) for _, l, st in HUMAN_TOOLS] + [Line2D([], [], color=INK, linewidth=1, linestyle=(0, (3, 1.5)), label='best pair in the panel')],
-           loc='lower center', bbox_to_anchor=(0.53, 0), ncol=6, frameon=False, handlelength=1.8, columnspacing=1.4, handletextpad=0.5, borderaxespad=0.1)
+for x, top, gap, lo, step, label, tests in HUMAN:
+    rows = [[(l, human.get((t, p, m + '.5fac78a')) or human[(t, p, m)]) for m, l in HUMAN_TOOLS] + ([('best pair', human[(t, p, 'best.pair')])] if cls is QV and (t, p, 'best.pair') in human else []) for t, p, _, cls in tests]  # SYNG: the row with corrected haplotype names (impg PR 471) where the table has it
+    h = sum(1.4 + len(rs) + gap for rs in rows) - gap + 0.4; ax = axin(x, TOP4 + top * PITCH, 1.46, h * PITCH); ax.set_xlim(0, 1); ax.set_ylim(h, 0); y, names = 0, {}
+    at = lambda v: 0.1 + 0.9 * (v - lo) / (100 - lo)  # place of a percent on the broken axis: 0, break, lo to 100
+    for (t, p, title, cls), rs in zip(tests, rows):
+        if len({(r['haplotypes'], r['sample_regions'], r['best_high_qv']) for _, r in rs}) != 1: sys.exit(f'Fig. 4 {t} {p}: the programs differ in haplotypes, regions or best pair: {rs}')
+        n = int(rs[0][1]['haplotypes' if cls is QV else 'sample_regions']); ax.text(0, y + 1.25, title, va='bottom')
+        for j, (lab, r) in enumerate(rs):
+            v, yb = [sum(int(r[c]) for c in cs.split()) for cs, _, _ in cls], y + 1.9 + j; names[yb] = lab
+            if sum(v) + (2 * int(r['no_call']) if cls is QV else 0) != n or 100 * v[0] / n <= lo: sys.exit(f'Fig. 4 {t} {p} {lab}: classes {v}, no call {r["no_call"]}, not {n}, or a first class under {lo}%')
+            for i in reversed(range(len(v))): ax.barh(yb, at(100 * sum(v[:i + 1]) / n), height=0.84, color=cls[i][1], linewidth=0)  # longest first, so that no white line shows between two classes
+            ax.plot([0.04, 0.07], [yb + 0.42, yb - 0.42], color='white', linewidth=1.4, solid_capstyle='butt')
+            log(f"Fig. 4 {title}, {r['method']}: " + ', '.join(f'{l} {c} ({100 * c / n:.2f}%)' for (_, _, l), c in zip(cls, v)) + f' of {n}')
+        y += 1.4 + len(rs) + gap
+    ax.set_yticks(list(names)); ax.set_yticklabels(names.values()); ax.tick_params(axis='y', length=0, pad=2); ax.spines['left'].set_visible(False)
+    ticks = range(lo, 101, step); ax.set_xticks([0] + [at(v) for v in ticks]); ax.set_xticklabels([0, *ticks]); ax.text(0.55, h + 2.7, label, ha='center', va='center')
+    ax.plot([0.045, 0.065], [h, h], color='white', linewidth=2, zorder=5, clip_on=False, solid_capstyle='butt')
+    for d in (0.045, 0.065): ax.plot([d - 0.012, d + 0.012], [h + 0.4, h - 0.4], color=INK, linewidth=0.5, zorder=6, clip_on=False)
+    if top == 0 and x != 3.12: letter(ax, 'cd'[x > 5], x=-0.42, y=1 + 0.6 / h); ax.text(0, -1, 'human reads, haplotypes of the samples in the panel' if x < 5 else 'not in the panel', va='bottom')
+def leg(x, title, cls):  # classes in the order of the bars
+    fig.text(x / W, 0.25 / H4, title); fig.legend(handles=[Patch(color=c, label=l) for _, c, l in cls], loc='lower left', bbox_to_anchor=(x / W, 0.04 / H4), ncol=4, frameon=False, handlelength=0.8, columnspacing=1, handletextpad=0.4, borderaxespad=0, borderpad=0)
+leg(0.1, 'quality value (QV) of the called haplotype', QV)
+leg(3.75, 'QV ratio: QV of the called pair over QV of the best pair', QVR)
 save(fig, 'fig4-genotype', 0.25)  # no figure title
 
 # Fig. 5: the 48 haplotypes of sub48, a haplotypes with a homolog along three references, by species, one chromosome enlarged, distribution of samples;

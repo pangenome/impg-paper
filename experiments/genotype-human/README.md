@@ -785,6 +785,23 @@ The first number counts haplotypes with QV > 33, the second the sample-regions w
 
 Rows `impg.syng.5fac78a`: SYNG with the label correction of impg PR 471, merged as e311b66 (`110-syng-options.sh`). impg 9d150ec reads the unassigned contigs of one person (`SAMPLE#U#contig`) as one haplotype, and drops both when each holds a whole copy of the region. With the correction SYNG has 14,016 of 22,050 (was 13,860) on the 34 new people, 36,865 of 39,338 (was 36,673) on CMRG and 29,948 of 30,142 (was 29,930) on the SV regions of the 63 people.
 The other six tests use the HPRC panel, where all 4,830 names have a haplotype number, so the correction cannot change them. The draft shows the corrected numbers.
+How wrong are the wrong haplotypes? `tests.accuracy.tsv` also holds the classes of the COSIGT paper (its Fig. 2b and 2c): haplotypes with QV up to 17 (1 edit in 50 bases or more), 17 to 23, 23 to 33 and above 33, and for new people the sample-regions by the QV of the called pair over that of the best pair, in steps of 0.2.
+Fig. 4c and 4d of the draft show them as stacked bars, as the COSIGT paper does (user 2026-12-27), with the horizontal axes broken after 0. Haplotypes with QV up to 17 (SYNG with the label correction):
+
+| test | haplotypes | COSIGT | Locityper 1.8.2 | impg FastGA | impg wfmash | impg SYNG | best in the panel |
+|---|---|---|---|---|---|---|---|
+| CMRG, 38 people, 1X | 24,648 | 734 (2.98%) | 2,642 (10.72%) | 503 (2.04%) | 493 (2.00%) | 828 (3.36%) |  |
+| CMRG, 38 people, 2X | 24,648 | 509 (2.07%) | 1,125 (4.56%) | 326 (1.32%) | 330 (1.34%) | 618 (2.51%) |  |
+| CMRG, 38 people, 5X | 24,648 | 356 (1.44%) | 202 (0.82%) | 209 (0.85%) | 208 (0.84%) | 501 (2.03%) |  |
+| CMRG, 38 people | 24,648 | 245 (0.99%) | 119 (0.48%) | 167 (0.68%) | 161 (0.65%) | 437 (1.77%) |  |
+| CMRG, 63 people | 39,338 | 675 (1.72%) | 285 (0.72%) | 397 (1.01%) | 438 (1.11%) | 896 (2.28%) |  |
+| SV regions, 38 people | 19,964 | 226 (1.13%) | 246 (1.23%) | 58 (0.29%) | 49 (0.25%) | 41 (0.21%) |  |
+| SV regions, 63 people | 30,142 | 558 (1.85%) | 313 (1.04%) | 147 (0.49%) | 135 (0.45%) | 54 (0.18%) |  |
+| CMRG, 34 new people | 22,050 | 1,092 (4.95%) | 816 (3.70%) | 941 (4.27%) | 949 (4.30%) | 1,135 (5.15%) | 147 (0.67%) |
+| SV regions, 57 new people | 27,266 | 1,809 (6.63%) | 1,791 (6.57%) | 2,017 (7.40%) | 1,988 (7.29%) | 2,055 (7.54%) | 442 (1.62%) |
+
+With 1X of reads, 2,642 haplotypes of Locityper are in this class, against 503 of impg with FastGA. On the CMRG regions at 30X SYNG has the most of them (437 of 24,648), although it has more haplotypes above 33 than COSIGT and the two alignment runs.
+
 The runs shared their nodes with other jobs, so we compare no times here.
 
 ## Same calls with impg main 46ffa18? (user 2026-12-26, `112-rerun-main.sh`)

@@ -73,7 +73,8 @@ For a single region, \proposal{\texttt{impg query} gives its graph and \texttt{i
 \caption{Genotyping.
 \proposal{(a) Yeast reads that we simulated from strain BBF, which is not in the panel, and public reads of strain CIH, whose two haplotypes are in the panel. Bars: share of the window bases where both, one or none of the two called haplotypes are correct.
 (b) The two haplotypes that we called with the public reads of CIH along S288C (white: no call). We do not draw 4 windows on the mitochondrial chromosome and 5 on contigs of AIS and CIH.
-(c) Human reads on the regions of the COSIGT benchmark: share of the haplotypes that we called with a quality value above 33, which is fewer than 1 edit per 1,995 aligned bases against the true haplotype, against read depth (left) and at 30X (right), for \textit{n} samples whose haplotypes are in the panel or not. We ran impg with FastGA alignments, with wfmash alignments or with a SYNG index. Best pair: the two sequences closest to the true haplotypes among those that COSIGT extracts from the panel for the region. The y axes do not start at 0. All numbers are in Supplementary Table S2.}}
+(c) Human reads on the 326 challenging medically relevant genes (CMRG) and the 265 structurally variable (SV) regions of the COSIGT benchmark, for \textit{n} samples whose haplotypes are in the panel: the haplotypes that we called, by quality value (QV) against the true haplotype, in the classes of COSIGT~\citep{Bolognini2026cosigt}. A QV of 33 is 1 edit per 1,995 aligned bases. We ran impg with FastGA alignments, with wfmash alignments or with a SYNG index.
+(d) The same for \textit{n} samples whose haplotypes are not in the panel. Best pair: the two sequences closest to the true haplotypes among those that COSIGT extracts from the panel for the region. QV ratio: the summed QV of the called pair over that of the best pair. The horizontal axes are broken after 0. Supplementary Table S2 gives the counts of the highest class of each bar.}}
 \label{fig:genotype}
 \end{figure*}
 \texttt{impg map} and \texttt{impg genotype} call the haplotype pair of a sample in each region.
@@ -90,7 +91,7 @@ On 5 samples at 30X and the 326 CMRG regions, with 4 jobs of 8 threads for each 
 With a SYNG index instead of alignments, impg called \proposal{3,082} and \proposal{6,183} of the haplotypes with a quality value above 33.
 The impg calls took 3.6 h of summed wall time against 10.8 h for COSIGT on the 5 samples, and 5.6 h against 13.5 h on the 10 samples.
 % old: the citation of Fig. 4c was here, but the panel shows accuracy, not time.
-\proposal{We also reran COSIGT and Locityper 1.8.2~\citep{Prodanov2025locityper}, and counted the haplotypes that we called with a quality value above 33 in nine tests (Fig.~\ref{fig:genotype}c, Supplementary Table S2).
+\proposal{We also reran COSIGT and Locityper 1.8.2~\citep{Prodanov2025locityper}, and counted the haplotypes that we called with a quality value above 33 in nine tests (Fig.~\ref{fig:genotype}c,d, Supplementary Table S2).
 On all 38 samples at 30X and the 326 CMRG regions, we called 24,190 of 24,648 haplotypes with Locityper, 23,530 with impg and a SYNG index, 23,279 with impg and wfmash alignments, 23,239 with impg and FastGA alignments, and 23,113 with COSIGT.
 On 63 of the 64 samples and the 265 SV regions of the same benchmark, we called 29,948 of 30,142 haplotypes with impg and a SYNG index, 29,887 with impg and FastGA alignments, 29,842 with impg and wfmash alignments, 29,644 with Locityper, and 29,213 with COSIGT.
 With 1X of reads on the CMRG regions, we called 20,622 of 24,648 haplotypes with impg and wfmash alignments, 19,605 with COSIGT, 19,577 with impg and a SYNG index, and 17,154 with Locityper, and with 5X 22,821, 22,526, 22,756 and 23,414.

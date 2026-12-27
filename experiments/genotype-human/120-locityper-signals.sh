@@ -4,7 +4,7 @@
 #   submit       octopus01: one Slurm array, 304 tasks (test, person, skew), 8 threads on 4 CPUs (measured: a task uses 2.9 CPUs at 1X and 3.7 at 30X)
 #   task N       one task: preproc and genotype, res.json.gz of every region to OUT/TEST/SKEW/PERSON
 #   score        lambda01: haplotypes with QV > 33 by test and skew (103-score-run.sh, two runs at a time, 24 threads each)
-#   table        lambda01: the counts next to the default run, by region length
+# The counts next to the default run, by region length: 121-locityper-signals.py
 set -euxo pipefail
 S0=$(cd "$(dirname "$0")" && pwd); MP=/moosefs/guarracino/impg-paper; K=$MP/genotype-human-locityper; OUT=$MP/genotype-human-locityper-signals; V=1.8.2--hd612981_0
 LC=/scratch/guarracino/tmp/impg-paper/cross; mkdir -p "$OUT/logs"; log() { echo "[$(date -Is)] $*" >&2; }

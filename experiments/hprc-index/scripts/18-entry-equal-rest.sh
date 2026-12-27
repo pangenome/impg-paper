@@ -4,13 +4,13 @@
 # A = impg 46ffa18, C = shorter entries (IMPGIDX6), CA = C reading the IMPGIDX5 index of A.
 # Usage: 18-entry-equal-rest.sh submit (octopus01) | run A|C|CA | compare
 set -euxo pipefail
-P=/moosefs/guarracino/tmp/impg-paper/hprc-index; W=$P/entry28/equal-rest; I=/moosefs/guarracino/tmp/impg-paper/night-recheck/input; T=$P/shredtools-env/bin/time
+P=/moosefs/guarracino/tmp/impg-paper/hprc-index; EQ=${EQ:-equal}; W=$P/entry28/$EQ-rest; I=/moosefs/guarracino/tmp/impg-paper/night-recheck/input; T=$P/shredtools-env/bin/time
 S=/moosefs/guarracino/tmp/impg-paper
 log() { echo "[$(date '+%F %T %Z')] $*"; }
 case $1 in
 submit) mkdir -p $W; for x in A:octopus06 C:octopus07 CA:octopus08; do sbatch --parsable -w ${x#*:} --exclusive -J e28.rest.${x%:*} -o $W/${x%:*}.log --wrap "bash $(realpath $0) run ${x%:*}"; done;;
-run) b=$2; declare -A V=([A]=46ffa18 [C]=short28 [CA]=short28); X=$P/build-${V[$b]}/target/release/impg
-  D=/scratch/guarracino/tmp/impg-paper/entry28.rest.$b; mkdir -p $D/aln $D/out; log "$b $X $($X --version) $(md5sum < $X) $(hostname)"
+run) b=$2; declare -A V=([A]=${VA:-46ffa18} [C]=${VC:-short28} [CA]=${VC:-short28}); X=$P/build-${V[$b]}/target/release/impg
+  D=/scratch/guarracino/tmp/impg-paper/entry28.$EQ-rest.$b; mkdir -p $D/aln $D/out; log "$b $X $($X --version) $(md5sum < $X) $(hostname)"
   cp $I/{yeast12.fa,yeast12.fa.fai,sub48.fa,sub48.fa.fai} $D/; for f in y12.paf y12.fastga.tpa sub48.paf; do ln -sfn $I/$f $D/aln/$f; done; ln -sfn $P/y12-1aln/y12.fastga.1aln $D/aln/y12.fastga.1aln
   cp $S/quickcheck/input/yeast12.species.tsv $S/sub48-y3/input/sub48.species.tsv $D/
   echo -e "binary\tinput\tstep\texit\twall_s\tuser_s\tsys_s\tmax_rss_kb" > $D/time.tsv
@@ -18,7 +18,7 @@ run) b=$2; declare -A V=([A]=46ffa18 [C]=short28 [CA]=short28); X=$P/build-${V[$
   for i in y12.paf y12.fastga.tpa y12.fastga.1aln sub48.paf; do
     N=yeast12; [ $i = sub48.paf ] && N=sub48; FA=$D/$N.fa; echo $FA.fai > $D/fai.list
     cd $D/aln; o=$D/out/$i; s=(-a $i -i $i.impg --sequence-files $FA); L=$D/out/$i.log
-    if [ $b = C ]; then t index $X index -a $i -i $i.impg -f --sequence-files $FA -t 32 > $L 2>&1; else cp $P/entry28/equal/idx/$i.impg .; fi
+    if [ $b = C ]; then t index $X index -a $i -i $i.impg -f --sequence-files $FA -t 32 > $L 2>&1; else cp $P/entry28/$EQ/idx/$i.impg .; fi
     head -c 8 $i.impg; stat -c ' %s %n' $i.impg
     t untangle.phr $X untangle "${s[@]}" -w 5000 -n 0 -j 0 --min-result-identity 0.95 -l 3000 --cut-points-output $o.phr.cuts -t 32 > $o.phr.bedpe 2>> $L
     t untangle.auto $X untangle "${s[@]}" -w auto -m 1k -o paf -t 32 > $o.auto.paf 2>> $L

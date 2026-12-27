@@ -2,7 +2,7 @@
 # Takes HG00514 out of the human tests (user 2026-12-26: its assembly files are corrupted, and the HGSVC replaced them), then makes the tables and the summaries of causes/ again
 # Usage, on lambda01, in this order: bash 119-without-hg00514.sh rows | tables | causes
 set -euxo pipefail
-R=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/rescore; K=$R/with-HG00514; S=$R/new/scripts2; SV=$R/../sv-prelim/scripts; L1=loc.1.2.0--ha6fb395_0; L2=loc.1.8.2--hd612981_0
+R=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/rescore; K=$R/with-HG00514; S=$R/new/scripts2; SV=$R/../sv-prelim/scripts; L=loc.1.8.2--hd612981_0
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; P="taskset -c 64-127,192-255 nice python3"; date
 case $1 in
 rows)   # the person is a whole field of the row, the original files stay in with-HG00514
@@ -14,11 +14,11 @@ rows)   # the person is a whole field of the row, the original files stay in wit
   done;;
 tables)
   cd "$R"; PUB=$SV/resources/svs/cosigt_locityper_svs_hgsvcv3_30X.tsv.gz
-  $P -I $SV/99-sv-tables.py cmrg-hgsvc.cosigt.score.tsv,cmrg-hgsvc.$L1.score.tsv,cmrg-hgsvc.$L2.score.tsv,cmrg-hgsvc.fastga.score.tsv,cmrg-hgsvc.wfmash.score.tsv,cmrg-hgsvc.syng.score.tsv - cmrg-hgsvc.tables.tsv
-  $P -I $SV/99-sv-tables.py sv.complete.score.tsv,sv-hgsvc.$L1.score.tsv,sv-hgsvc.$L2.score.tsv "$PUB" sv-hgsvc.tables.tsv
+  $P -I $SV/99-sv-tables.py cmrg-hgsvc.cosigt.score.tsv,cmrg-hgsvc.$L.score.tsv,cmrg-hgsvc.fastga.score.tsv,cmrg-hgsvc.wfmash.score.tsv,cmrg-hgsvc.syng.score.tsv - cmrg-hgsvc.tables.tsv
+  $P -I $SV/99-sv-tables.py sv.complete.score.tsv,sv-hgsvc.$L.score.tsv "$PUB" sv-hgsvc.tables.tsv
   $P -I $SV/99-sv-tables.py new/un64/cmrg-hgsvc.syng.score.tsv - new/un64/cmrg-hgsvc.tables.tsv
   $P -I $SV/99-sv-tables.py new/un64/sv-hgsvc.syng.score.tsv "$PUB" new/un64/sv-hgsvc.tables.tsv
-  cd new; $P -I $S/107-new-tables.py sv-new.cosigt.score.tsv,sv-new.fastga.score.tsv,sv-new.$L1.score.tsv,sv-new.$L2.score.tsv,sv-new.syng.score.tsv,sv-new.wfmash.score.tsv sv-new.best.tsv $S/resources/leave_all_out/cosigt_svs_*.tsv.gz sv-new.tables.tsv HG00731 HG00732 HG01890 HG03452;;
+  cd new; $P -I $S/107-new-tables.py sv-new.cosigt.score.tsv,sv-new.fastga.score.tsv,sv-new.$L.score.tsv,sv-new.syng.score.tsv,sv-new.wfmash.score.tsv sv-new.best.tsv $S/resources/leave_all_out/cosigt_svs_*.tsv.gz sv-new.tables.tsv HG00731 HG00732 HG01890 HG03452;;
 causes)   # in new514, a mirror of new without the results, because other jobs read new
   M=$R/new514; mkdir "$M"; cd "$M"; ln -s ../new/* .; rm -f -- *.txt *.pkl mx.SYNG.sv-hgsvc.tsv {syngcls,where}.*.tsv {maskall,exactreads,shortk,edits,outrule}.tsv; H=feat.hgsvc.cmrg.tsv; V=feat.hprc.sv.tsv
   C=un64/cmrg-hgsvc.syng.score.tsv; D=un64/sv-hgsvc.syng.score.tsv

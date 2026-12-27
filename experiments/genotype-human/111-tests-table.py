@@ -12,7 +12,7 @@ REL={'cmrg-new':{'HG01891','HG03453'},'sv-new':{'HG00731','HG00732','HG01890','H
 def files(t,f,un):   # score files of one test, each with the programs that it holds (a file has NO_CALL rows for the others)
     if un: return [(f'{f.rsplit("/",1)[0]}/{t}.syng.score.tsv',['impg.syng'])]
     P={'cosigt':'cosigt','fastga':'impg.fastga','wfmash':'impg.wfmash','syng':'impg.syng'}; one={'cmrg-hprc':'r38.score.tsv','sv-hgsvc':'sv.complete.score.tsv'}.get(t)
-    return ([(one,P.values())] if one else [(f'{f}.{x}.score.tsv',[m]) for x,m in P.items()])+[(f'{f}.loc.{v}.score.tsv',['locityper-'+v.split('--')[0]]) for v in ('1.2.0--ha6fb395_0','1.8.2--hd612981_0')]
+    return ([(one,P.values())] if one else [(f'{f}.{x}.score.tsv',[m]) for x,m in P.items()])+[(f'{f}.loc.1.8.2--hd612981_0.score.tsv',['locityper-1.8.2'])]
 def name(m):
     if m=='cosigt.fair': return 'cosigt'
     x=re.fullmatch(r'graph\.(?:r38|sv|x)\.(fastga|wfmash)|loc\.([\d.]+)--\w+|(syng)\.(?:r38|sv|x)',m)

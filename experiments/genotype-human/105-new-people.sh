@@ -25,11 +25,12 @@ graphs)
   rsync "${O[@]}" "$src" "$GR/$a/"; d=$(rsync "${O[@]}" -c -n -i "$src" "$GR/$a/" | grep -c '^>f' || [ $? = 1 ]); [ "$d" -eq 0 ]
   k=$NR; [ "$a" != syng ] || k=$(cut -f1 "$BED" | sort -u | wc -l); n=$(ls -d "$GR/$a"/chr*/graph.done | wc -l); [ "$n" -eq "$k" ]; echo 0 > "$GR/$a.done"; log "$TEST $a: $n graph folders, $(du -sh "$GR/$a" | cut -f1), checksums equal";;
 locdb)
+  v=1.8.2--hd612981_0
   if [ -n "$FRAC" ]; then K=$MP/genotype-human-locityper/cmrg-hprc   # reads sampled from the BAMs of the 30X run
-    for v in 1.8.2--hd612981_0 1.2.0--ha6fb395_0; do ln -sfn "$K/db.$v" "$SV/db.$v"; done; export K SV FRAC
+    ln -sfn "$K/db.$v" "$SV/db.$v"; export K SV FRAC
     xargs -P 6 -I{} bash -c 'set -euo pipefail; o=$SV/reads/{}; [ ! -s "$o/realigned.bam.bai" ] || exit 0; mkdir -p "$o"; nice samtools view -@ 4 -b -s $FRAC -o "$o/realigned.bam" "$K/reads/{}/realigned.bam"; samtools index -@ 4 "$o/realigned.bam"' <<< "$SAMPLES"
     log "$TEST: $(ls "$SV"/reads/*/realigned.bam.bai | wc -l) BAMs at $FRAC"; exit 0; fi
-  for v in 1.8.2--hd612981_0 1.2.0--ha6fb395_0; do d=$ROOT/ci-tmp/locityper/$PANEL/db.$v; rsync -a "$d/" "$SV/db.$v/"; n=$(rsync -a -c -n -i "$d/" "$SV/db.$v/" | grep -c '^>f' || [ $? = 1 ]); [ "$n" -eq 0 ]; [ "$(ls "$SV/db.$v"/loci/*/success | wc -l)" -eq "$NR" ]; done
+  d=$ROOT/ci-tmp/locityper/$PANEL/db.$v; rsync -a "$d/" "$SV/db.$v/"; n=$(rsync -a -c -n -i "$d/" "$SV/db.$v/" | grep -c '^>f' || [ $? = 1 ]); [ "$n" -eq 0 ]; [ "$(ls "$SV/db.$v"/loci/*/success | wc -l)" -eq "$NR" ]
   ln -sfn "$MP/genotype-human-locityper/$COHORT/reads" "$SV/reads"; log "$TEST: databases copied, $(ls "$SV"/reads/*/realigned.bam.bai | wc -l) BAMs there";;
 recruit)
   export B=$W/holdout/impg-target/release/impg T=$3 NR SV REF BR=$SVH/reads FRAC TB=$W/lowcov; [ "$COHORT" != cmrg-hprc ] || BR=$READS

@@ -19,7 +19,7 @@ for r in (r for p in score.split(',') for r in csv.DictReader(open(p), delimiter
 if pub != '-':
     for r in csv.DictReader(gzip.open(pub, 'rt'), delimiter='\t'):
         for t in ('cosigt', 'locityper'): by[f'{t}.published', (r['sample'], r['region'])] = q(r, f'QV_1_{t}', f'QV_2_{t}')
-run = ['cosigt', 'locityper-1.2.0', 'locityper-1.8.2', 'impg.fastga', 'impg.wfmash', 'impg.syng']; P = ['cosigt.published', 'locityper.published'] if pub != '-' else []
+run = ['cosigt', 'locityper-1.8.2', 'impg.fastga', 'impg.wfmash', 'impg.syng']; P = ['cosigt.published', 'locityper.published'] if pub != '-' else []
 reg = sorted({k[1] for k in truth})
 full = [m for m in run if all(by.get((m, k), 'unfinished') != 'unfinished' for k in truth)]
 ms = P + full; ks = sorted(k for k in truth if all((m, k) in by for m in ms))

@@ -2,7 +2,7 @@
 # Locityper on COSIGT's region sequences (paper, Methods "Locityper comparison": locityper add, preproc, genotype on the COSIGT haplotypes of each region).
 # Steps: ref (k-mer counts), db (one database with all regions), reads SAMPLE, genotype SAMPLE.
 # Reads: 03-reads.sh on the regions plus what Locityper fetches from an indexed BAM: its background region and every contig under 10 Mb.
-# Usage: LV=1.2.0--ha6fb395_0 OUT=DIR BED=REGIONS RESULTS=COSIGT_RESULTS 100-locityper.sh ref|db|reads SAMPLE|genotype SAMPLE THREADS
+# Usage: LV=1.8.2--hd612981_0 OUT=DIR BED=REGIONS RESULTS=COSIGT_RESULTS 100-locityper.sh ref|db|reads SAMPLE|genotype SAMPLE THREADS
 set -euxo pipefail
 source "${CONF:-$(dirname "$0")/config.sh}"
 L=$ROOT/ci-tmp/locityper; mkdir -p "$OUT"; cd "$OUT"

@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 # Locityper on the crossed tests cmrg-hgsvc and sv-hprc (user 2026-12-23), where no published calls exist. lambda01, work directory ci-tmp/locityper/TEST.
-#   db TEST T       locityper target on COSIGT's region sequences, then locityper augment (recommended by its documentation, 1.2.0 has no augment)
+#   db TEST T       locityper target on COSIGT's region sequences, then locityper augment (recommended by its documentation)
 #   reads N T       101 sample-tests, N at a time with T threads (NA24385 has its whole BAM)
 #   genotype N T    preproc and genotype of the sample-tests whose reads are done, waits for the databases and for the file go
-# Versions: 1.8.2, then 1.2.0, the version of the published calls (user 2026-12-23).
-# Usage: LV=VERSION 102-locityper-cross.sh MODE ...
+# Usage: LV=1.8.2--hd612981_0 102-locityper-cross.sh MODE ...
 set -euxo pipefail
 S0=$(cd "$(dirname "$0")" && pwd); H=$S0; mode=$1
 XS=/moosefs/guarracino/impg-paper/genotype-human-cross/scripts
@@ -14,7 +13,7 @@ export CONF=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/genotype-human/sc
 case $mode in
 db)
   export $(env_of "$2"); bash "$H/100-locityper.sh" db "$3"; cd "$OUT"
-  [[ $LV = 1.2.0* ]] || timed steps.tsv "augment.$LV" apptainer exec -B "$ROOT" "$H/containers/locityper-$LV.sif" locityper augment -d "db.$LV" -@ "$3" > "augment.$LV.log" 2>&1
+  timed steps.tsv "augment.$LV" apptainer exec -B "$ROOT" "$H/containers/locityper-$LV.sif" locityper augment -d "db.$LV" -@ "$3" > "augment.$LV.log" 2>&1
   echo 0 > "db.$LV.done";;
 one_reads)
   t=$2; s=$3; T=$4; export $(env_of "$t"); mkdir -p "$OUT/reads" "$H/logs"; R=/moosefs/guarracino/impg-paper
@@ -28,7 +27,7 @@ one_genotype)
   failed() { sed 's/\x1b\[[0-9;]*m//g' "$1" | grep -c "ERROR\] Error in locus" || [ $? = 1 ]; }   # regions that Locityper reports as failed, scored as no call
   t=$2; s=$3; T=$4; export $(env_of "$t"); n=$(wc -l < "$BED")
   # several augment instances can share a database (one lock per region): wait until every region is done
-  augmented() { [[ $LV = 1.2.0* ]] || { [ "$(ls "$OUT/db.$LV"/loci/*/haplotypes-basis.fa.gz 2>/dev/null | wc -l)" -eq "$n" ] && ! ls "$OUT/db.$LV"/loci/*/augment.lock > /dev/null 2>&1; }; }
+  augmented() { [ "$(ls "$OUT/db.$LV"/loci/*/haplotypes-basis.fa.gz 2>/dev/null | wc -l)" -eq "$n" ] && ! ls "$OUT/db.$LV"/loci/*/augment.lock > /dev/null 2>&1; }
   while [ ! -s "$H/go" ] || [ ! -s "$OUT/db.$LV.done" ] || [ ! -s "$OUT/reads/$s.done" ] || ! augmented; do sleep 30; done
   [ ! -s "$OUT/gt.$LV/$s.done" ] || exit 0
   bash "$H/100-locityper.sh" genotype "$s" "$T" > "$H/logs/$t.$s.genotype.$LV.log" 2>&1

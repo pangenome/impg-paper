@@ -55,7 +55,7 @@ Same output: every query of the table (`cmp`, 1,700 region sets), 111 of 111 fil
 
 ### Final code on every pangenome that we tried (user 2026-12-27, impg PR 473, `scripts/19-entry-final.sh`, `scripts/20-entry-yeast.sh`)
 
-impg main 5816381 against the branch at a5e607e. Index of the 466 HPRC files on octopus09 alone, 48 threads, median of 3: 130.01 s and 120,746,592 KiB against 107.42 s and 95,737,108 KiB.
+impg main 5816381 against the branch at a5e607e (merged into main as aba9afa on 2026-12-27). Index of the 466 HPRC files on octopus09 alone, 48 threads, median of 3: 130.01 s and 120,746,592 KiB against 107.42 s and 95,737,108 KiB.
 
 | pangenome | alignments | format | index of main, bytes | index of the branch, bytes | change |
 |---|---|---|---|---|---|

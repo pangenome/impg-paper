@@ -1,4 +1,4 @@
-sv-hgsvc person-chromosomes 1405 of 1405
-wrong sample-regions 201 {'visible': (194, '96.5%'), 'no candidate': (6, '3.0%'), 'same': (1, '0.5%')}
-visible {'dropout': (124, '61.7%'), 'either': (37, '18.4%'), 'excess': (30, '14.9%'), 'true pair wins here': (2, '1.0%'), 'both': (1, '0.5%')}
-right {'same': 13508, 'visible': 1583, 'masked': 14, 'no candidate': 1}
+sv-hgsvc person-chromosomes 1383 of 1383
+wrong sample-regions 186 {'visible': (179, '96.2%'), 'no candidate': (6, '3.2%'), 'same': (1, '0.5%')}
+visible {'dropout': (111, '59.7%'), 'either': (36, '19.4%'), 'excess': (29, '15.6%'), 'true pair wins here': (2, '1.1%'), 'both': (1, '0.5%')}
+right {'same': 13502, 'visible': 1368, 'masked': 14, 'no candidate': 1}

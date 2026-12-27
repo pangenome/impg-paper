@@ -1,0 +1,8 @@
+FastGA cmrg-hgsvc pairs scored 19669 called pair first again 18736 (95.3%) wrong 2407 right 17262 | top 5 features hold over half of the signal: wrong 15.1% right 5.6%
+   reads as they are: wrong calls where the reference pair is first 1355 (56.3%), right calls where neither the called nor the reference pair is first 583 (3.4%)
+   reads as they are, ties ordered by all the nodes: wrong calls where the reference pair is first 576 (23.9%), right calls where neither the called nor the reference pair is first 3578 (20.7%)
+   reads cut at 1.5 x: wrong calls where the reference pair is first 1361 (56.5%), right calls where neither the called nor the reference pair is first 588 (3.4%)
+FastGA cmrg-new pairs scored 11025 called pair first again 9892 (89.7%) wrong 2074 right 8951 | top 5 features hold over half of the signal: wrong 10.1% right 5.7%
+   reads as they are: wrong calls where the reference pair is first 452 (21.8%), right calls where neither the called nor the reference pair is first 787 (8.8%)
+   reads as they are, ties ordered by all the nodes: wrong calls where the reference pair is first 164 (7.9%), right calls where neither the called nor the reference pair is first 2903 (32.4%)
+   reads cut at 1.5 x: wrong calls where the reference pair is first 456 (22.0%), right calls where neither the called nor the reference pair is first 804 (9.0%)

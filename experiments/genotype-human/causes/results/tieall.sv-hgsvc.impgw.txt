@@ -1,0 +1,4 @@
+wfmash sv-hgsvc pairs scored 15071 called pair first again 14873 (98.7%) wrong 245 right 14826 | top 5 features hold over half of the signal: wrong 2.0% right 0.9%
+   reads as they are: wrong calls where the reference pair is first 7 (2.9%), right calls where neither the called nor the reference pair is first 113 (0.8%)
+   reads as they are, ties ordered by all the nodes: wrong calls where the reference pair is first 5 (2.0%), right calls where neither the called nor the reference pair is first 554 (3.7%)
+   reads cut at 1.5 x: wrong calls where the reference pair is first 64 (26.1%), right calls where neither the called nor the reference pair is first 105 (0.7%)

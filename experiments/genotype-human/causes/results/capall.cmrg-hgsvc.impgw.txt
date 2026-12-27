@@ -1,9 +1,9 @@
-wfmash cmrg-hgsvc pairs scored 19961 called pair first again 19060 (95.5%) wrong 2473 right 17488 | top 5 features hold over half of the signal: wrong 15.0% right 6.0%
-   reads as they are: wrong calls where the reference pair is first 1361 (55.0%), right calls where neither the called nor the reference pair is first 574 (3.3%)
-   reads cut at 1.5 x: wrong calls where the reference pair is first 1371 (55.4%), right calls where neither the called nor the reference pair is first 578 (3.3%)
-   reads cut at 2 x: wrong calls where the reference pair is first 1365 (55.2%), right calls where neither the called nor the reference pair is first 586 (3.4%)
-   reads cut at 3 x: wrong calls where the reference pair is first 1361 (55.0%), right calls where neither the called nor the reference pair is first 578 (3.3%)
-   reads cut at 5 x: wrong calls where the reference pair is first 1361 (55.0%), right calls where neither the called nor the reference pair is first 574 (3.3%)
+wfmash cmrg-hgsvc pairs scored 19669 called pair first again 18788 (95.5%) wrong 2422 right 17247 | top 5 features hold over half of the signal: wrong 15.0% right 6.0%
+   reads as they are: wrong calls where the reference pair is first 1349 (55.7%), right calls where neither the called nor the reference pair is first 562 (3.3%)
+   reads cut at 1.5 x: wrong calls where the reference pair is first 1359 (56.1%), right calls where neither the called nor the reference pair is first 565 (3.3%)
+   reads cut at 2 x: wrong calls where the reference pair is first 1353 (55.9%), right calls where neither the called nor the reference pair is first 573 (3.3%)
+   reads cut at 3 x: wrong calls where the reference pair is first 1349 (55.7%), right calls where neither the called nor the reference pair is first 565 (3.3%)
+   reads cut at 5 x: wrong calls where the reference pair is first 1349 (55.7%), right calls where neither the called nor the reference pair is first 562 (3.3%)
 wfmash cmrg-new pairs scored 11025 called pair first again 9918 (90.0%) wrong 2073 right 8952 | top 5 features hold over half of the signal: wrong 10.1% right 6.1%
    reads as they are: wrong calls where the reference pair is first 444 (21.4%), right calls where neither the called nor the reference pair is first 777 (8.7%)
    reads cut at 1.5 x: wrong calls where the reference pair is first 450 (21.7%), right calls where neither the called nor the reference pair is first 784 (8.8%)

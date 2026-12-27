@@ -11,16 +11,16 @@
   node 1954 offset 41434 length 1 share 0.030 cum 0.625 reads per copy depth x73.6 copies called 2.0 true 0.0 on 13 of 78 paths T
   node 1960 offset 41437 length 1 share 0.030 cum 0.655 reads per copy depth x73.3 copies called 2.0 true 0.0 on 13 of 78 paths T
   node 2109 offset 41391 length 1 share 0.030 cum 0.685 reads per copy depth x74.3 copies called 2.0 true 0.0 on 13 of 78 paths A
-## sv-hgsvc wfmash wrong people 60 share of the squared weighted reads on called-side nodes, mean 0.766
-  node 2079 offset 41654 length 1 share 0.088 cum 0.088 reads per copy depth x114.0 copies called 2.0 true 0.0 on 30 of 129 paths A
-  node 2077 offset 41648 length 1 share 0.087 cum 0.175 reads per copy depth x112.7 copies called 2.0 true 0.0 on 30 of 129 paths A
-  node 2074 offset 41639 length 2 share 0.085 cum 0.260 reads per copy depth x111.8 copies called 2.0 true 0.0 on 30 of 129 paths TG
-  node 2071 offset 41630 length 1 share 0.083 cum 0.343 reads per copy depth x110.5 copies called 2.0 true 0.0 on 30 of 129 paths A
-  node 2067 offset 41627 length 1 share 0.082 cum 0.425 reads per copy depth x109.7 copies called 2.0 true 0.0 on 30 of 129 paths T
-  node 2065 offset 41616 length 1 share 0.076 cum 0.501 reads per copy depth x106.1 copies called 2.0 true 0.0 on 30 of 129 paths G
-  node 2062 offset 41612 length 1 share 0.071 cum 0.572 reads per copy depth x101.9 copies called 2.0 true 0.0 on 30 of 129 paths G
-  node 2058 offset 41607 length 2 share 0.061 cum 0.633 reads per copy depth x94.6 copies called 2.0 true 0.0 on 30 of 129 paths CA
-  node 2056 offset 41599 length 1 share 0.046 cum 0.679 reads per copy depth x82.0 copies called 2.0 true 0.0 on 30 of 129 paths T
-  node 2052 offset 41589 length 3 share 0.028 cum 0.707 reads per copy depth x63.9 copies called 2.0 true 0.0 on 30 of 129 paths ATT
-  node 2050 offset 41585 length 1 share 0.021 cum 0.728 reads per copy depth x55.0 copies called 2.0 true 0.0 on 30 of 129 paths G
-  node 2046 offset 41579 length 1 share 0.012 cum 0.740 reads per copy depth x41.9 copies called 2.0 true 0.0 on 30 of 129 paths A
+## sv-hgsvc wfmash wrong people 59 share of the squared weighted reads on called-side nodes, mean 0.779
+  node 2079 offset 41654 length 1 share 0.090 cum 0.090 reads per copy depth x114.0 copies called 2.0 true 0.0 on 30 of 129 paths A
+  node 2077 offset 41648 length 1 share 0.088 cum 0.178 reads per copy depth x112.7 copies called 2.0 true 0.0 on 30 of 129 paths A
+  node 2074 offset 41639 length 2 share 0.086 cum 0.264 reads per copy depth x111.8 copies called 2.0 true 0.0 on 30 of 129 paths TG
+  node 2071 offset 41630 length 1 share 0.084 cum 0.348 reads per copy depth x110.5 copies called 2.0 true 0.0 on 30 of 129 paths A
+  node 2067 offset 41627 length 1 share 0.083 cum 0.432 reads per copy depth x109.7 copies called 2.0 true 0.0 on 30 of 129 paths T
+  node 2065 offset 41616 length 1 share 0.078 cum 0.510 reads per copy depth x106.1 copies called 2.0 true 0.0 on 30 of 129 paths G
+  node 2062 offset 41612 length 1 share 0.072 cum 0.582 reads per copy depth x101.9 copies called 2.0 true 0.0 on 30 of 129 paths G
+  node 2058 offset 41607 length 2 share 0.062 cum 0.644 reads per copy depth x94.6 copies called 2.0 true 0.0 on 30 of 129 paths CA
+  node 2056 offset 41599 length 1 share 0.046 cum 0.691 reads per copy depth x82.0 copies called 2.0 true 0.0 on 30 of 129 paths T
+  node 2052 offset 41589 length 3 share 0.029 cum 0.719 reads per copy depth x63.9 copies called 2.0 true 0.0 on 30 of 129 paths ATT
+  node 2050 offset 41585 length 1 share 0.021 cum 0.740 reads per copy depth x55.0 copies called 2.0 true 0.0 on 30 of 129 paths G
+  node 2046 offset 41579 length 1 share 0.012 cum 0.752 reads per copy depth x41.9 copies called 2.0 true 0.0 on 30 of 129 paths A

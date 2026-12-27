@@ -1,0 +1,4 @@
+FastGA sv-hgsvc pairs scored 15071 called pair first again 14849 (98.5%) wrong 237 right 14834 | top 5 features hold over half of the signal: wrong 16.9% right 0.8%
+   reads as they are: wrong calls where the reference pair is first 6 (2.5%), right calls where neither the called nor the reference pair is first 131 (0.9%)
+   reads as they are, ties ordered by all the nodes: wrong calls where the reference pair is first 4 (1.7%), right calls where neither the called nor the reference pair is first 576 (3.9%)
+   reads cut at 1.5 x: wrong calls where the reference pair is first 38 (16.0%), right calls where neither the called nor the reference pair is first 110 (0.7%)

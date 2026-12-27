@@ -1,0 +1,8 @@
+## sv-hprc FastGA nodes 6509 kept 4374 with weight 2903 bp kept 173797 bp with weight 10820 of 212173
+ people 38 wrong 38 median: differing kept nodes 731.5 bp 867.0 differing masked bp 2565.5 depth 19.1 | called-side nodes: seen 38483.4 expected if the true pair is right 2600.7 | true-side nodes: seen 17111.0 expected 10870.7
+## sv-hgsvc wfmash nodes 6601 kept 4573 with weight 3115 bp kept 170237 bp with weight 10648 of 214038
+ people 60 wrong 59 median: differing kept nodes 781 bp 915 differing masked bp 2542 depth 18.6 | called-side nodes: seen 28585.8 expected if the true pair is right 3789.0 | true-side nodes: seen 36313.6 expected 12035.7
+## sv-hprc wfmash nodes 5830 kept 4283 with weight 2863 bp kept 173126 bp with weight 10617 of 214249
+ people 38 wrong 1 median: differing kept nodes 443 bp 469 differing masked bp 2112 depth 17.4 | called-side nodes: seen 5054.8 expected if the true pair is right 157.0 | true-side nodes: seen 5874.9 expected 7554.1
+## sv-hgsvc FastGA nodes 7061 kept 4745 with weight 3147 bp kept 171287 bp with weight 11078 of 209680
+ people 60 wrong 34 median: differing kept nodes 252.0 bp 285.5 differing masked bp 408.0 depth 19.0 | called-side nodes: seen 12405.7 expected if the true pair is right 1467.4 | true-side nodes: seen 3399.7 expected 3830.8

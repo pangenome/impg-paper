@@ -1,16 +1,16 @@
 ## sv-hgsvc regions 265 without features 0
-repeated 31-mers 1: <0.01: regions 69, haplotypes 8244, COSIGT 98.8%, Locityper 99.9%, FastGA 99.6%, wfmash 99.6%, SYNG 99.8% | behind Locityper: FastGA 21 wfmash 21 SYNG 4 COSIGT 84
-repeated 31-mers 2: <0.05: regions 118, haplotypes 13774, COSIGT 98.6%, Locityper 99.7%, FastGA 99.4%, wfmash 98.9%, SYNG 99.6% | behind Locityper: FastGA 42 wfmash 106 SYNG 13 COSIGT 146
-repeated 31-mers 3: >=0.05: regions 78, haplotypes 8596, COSIGT 92.3%, Locityper 94.7%, FastGA 98.3%, wfmash 98.5%, SYNG 98.2% | behind Locityper: FastGA -310 wfmash -328 SYNG -296 COSIGT 207
-GC max in 500 bp 0: <0.6: regions 42, haplotypes 4988, COSIGT 98.5%, Locityper 100.0%, FastGA 99.7%, wfmash 100.0%, SYNG 99.8% | behind Locityper: FastGA 12 wfmash 0 SYNG 8 COSIGT 76
-GC max in 500 bp 1: <0.7: regions 47, haplotypes 5576, COSIGT 97.7%, Locityper 98.8%, FastGA 99.9%, wfmash 99.9%, SYNG 99.5% | behind Locityper: FastGA -65 wfmash -62 SYNG -42 COSIGT 61
-GC max in 500 bp 2: <0.8: regions 121, haplotypes 13958, COSIGT 95.4%, Locityper 97.3%, FastGA 98.5%, wfmash 98.0%, SYNG 99.1% | behind Locityper: FastGA -158 wfmash -98 SYNG -247 COSIGT 264
-GC max in 500 bp 3: >=0.8: regions 55, haplotypes 6092, COSIGT 98.3%, Locityper 98.9%, FastGA 99.5%, wfmash 99.6%, SYNG 98.9% | behind Locityper: FastGA -36 wfmash -41 SYNG 2 COSIGT 36
-length sd in panel (bp) 1: <50: regions 2, haplotypes 230, COSIGT 100.0%, Locityper 100.0%, FastGA 100.0%, wfmash 100.0%, SYNG 100.0% | behind Locityper: FastGA 0 wfmash 0 SYNG 0 COSIGT 0
-length sd in panel (bp) 2: <200: regions 15, haplotypes 1776, COSIGT 99.9%, Locityper 99.9%, FastGA 100.0%, wfmash 99.9%, SYNG 99.8% | behind Locityper: FastGA -2 wfmash -1 SYNG 2 COSIGT -1
-length sd in panel (bp) 3: >=200: regions 248, haplotypes 28608, COSIGT 96.7%, Locityper 98.2%, FastGA 99.1%, wfmash 98.9%, SYNG 99.2% | behind Locityper: FastGA -245 wfmash -200 SYNG -281 COSIGT 438
-region length 3: >=50000: regions 265, haplotypes 30614, COSIGT 96.9%, Locityper 98.3%, FastGA 99.1%, wfmash 99.0%, SYNG 99.2% | behind Locityper: FastGA -247 wfmash -201 SYNG -279 COSIGT 437
-repeats and GC repeat<1% GC<70%: regions 34, haplotypes 4040, COSIGT 99.4%, Locityper 100.0%, FastGA 100.0%, wfmash 100.0%, SYNG 99.8% | behind Locityper: FastGA 0 wfmash 0 SYNG 8 COSIGT 26
-repeats and GC repeat<1% GC>=70%: regions 35, haplotypes 4204, COSIGT 98.3%, Locityper 99.7%, FastGA 99.2%, wfmash 99.2%, SYNG 99.8% | behind Locityper: FastGA 21 wfmash 21 SYNG -4 COSIGT 58
-repeats and GC repeat>=1% GC<70%: regions 55, haplotypes 6524, COSIGT 97.2%, Locityper 98.9%, FastGA 99.7%, wfmash 99.9%, SYNG 99.6% | behind Locityper: FastGA -53 wfmash -62 SYNG -42 COSIGT 111
-repeats and GC repeat>=1% GC>=70%: regions 141, haplotypes 15846, COSIGT 95.8%, Locityper 97.3%, FastGA 98.7%, wfmash 98.3%, SYNG 98.8% | behind Locityper: FastGA -215 wfmash -160 SYNG -241 COSIGT 242
+repeated 31-mers 1: <0.01: regions 69, haplotypes 8120, COSIGT 98.8%, Locityper 99.9%, FastGA 99.6%, wfmash 99.6%, SYNG 99.8% | behind Locityper: FastGA 22 wfmash 22 SYNG 4 COSIGT 84
+repeated 31-mers 2: <0.05: regions 118, haplotypes 13560, COSIGT 98.7%, Locityper 99.7%, FastGA 99.4%, wfmash 98.9%, SYNG 99.7% | behind Locityper: FastGA 42 wfmash 106 SYNG 7 COSIGT 143
+repeated 31-mers 3: >=0.05: regions 78, haplotypes 8462, COSIGT 92.3%, Locityper 94.7%, FastGA 98.3%, wfmash 98.6%, SYNG 98.2% | behind Locityper: FastGA -307 wfmash -326 SYNG -297 COSIGT 204
+GC max in 500 bp 0: <0.6: regions 42, haplotypes 4912, COSIGT 98.5%, Locityper 100.0%, FastGA 99.7%, wfmash 100.0%, SYNG 99.8% | behind Locityper: FastGA 12 wfmash 0 SYNG 7 COSIGT 74
+GC max in 500 bp 1: <0.7: regions 47, haplotypes 5494, COSIGT 97.7%, Locityper 98.8%, FastGA 99.9%, wfmash 99.9%, SYNG 99.5% | behind Locityper: FastGA -63 wfmash -61 SYNG -42 COSIGT 62
+GC max in 500 bp 2: <0.8: regions 121, haplotypes 13730, COSIGT 95.5%, Locityper 97.3%, FastGA 98.5%, wfmash 98.0%, SYNG 99.2% | behind Locityper: FastGA -156 wfmash -96 SYNG -249 COSIGT 259
+GC max in 500 bp 3: >=0.8: regions 55, haplotypes 6006, COSIGT 98.3%, Locityper 98.9%, FastGA 99.5%, wfmash 99.6%, SYNG 99.0% | behind Locityper: FastGA -36 wfmash -41 SYNG -2 COSIGT 36
+length sd in panel (bp) 1: <50: regions 2, haplotypes 226, COSIGT 100.0%, Locityper 100.0%, FastGA 100.0%, wfmash 100.0%, SYNG 100.0% | behind Locityper: FastGA 0 wfmash 0 SYNG 0 COSIGT 0
+length sd in panel (bp) 2: <200: regions 15, haplotypes 1750, COSIGT 99.9%, Locityper 99.9%, FastGA 100.0%, wfmash 99.9%, SYNG 99.8% | behind Locityper: FastGA -2 wfmash -1 SYNG 2 COSIGT -1
+length sd in panel (bp) 3: >=200: regions 248, haplotypes 28166, COSIGT 96.7%, Locityper 98.2%, FastGA 99.1%, wfmash 98.9%, SYNG 99.3% | behind Locityper: FastGA -241 wfmash -197 SYNG -288 COSIGT 432
+region length 3: >=50000: regions 265, haplotypes 30142, COSIGT 96.9%, Locityper 98.3%, FastGA 99.2%, wfmash 99.0%, SYNG 99.3% | behind Locityper: FastGA -243 wfmash -198 SYNG -286 COSIGT 431
+repeats and GC repeat<1% GC<70%: regions 34, haplotypes 3984, COSIGT 99.4%, Locityper 100.0%, FastGA 100.0%, wfmash 100.0%, SYNG 99.8% | behind Locityper: FastGA 0 wfmash 0 SYNG 7 COSIGT 25
+repeats and GC repeat<1% GC>=70%: regions 35, haplotypes 4136, COSIGT 98.3%, Locityper 99.7%, FastGA 99.2%, wfmash 99.2%, SYNG 99.8% | behind Locityper: FastGA 22 wfmash 22 SYNG -3 COSIGT 59
+repeats and GC repeat>=1% GC<70%: regions 55, haplotypes 6422, COSIGT 97.2%, Locityper 98.9%, FastGA 99.7%, wfmash 99.9%, SYNG 99.6% | behind Locityper: FastGA -51 wfmash -61 SYNG -42 COSIGT 111
+repeats and GC repeat>=1% GC>=70%: regions 141, haplotypes 15600, COSIGT 95.8%, Locityper 97.3%, FastGA 98.7%, wfmash 98.3%, SYNG 98.9% | behind Locityper: FastGA -214 wfmash -159 SYNG -248 COSIGT 236

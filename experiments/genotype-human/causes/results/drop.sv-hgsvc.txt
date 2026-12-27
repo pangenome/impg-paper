@@ -1,5 +1,5 @@
-sv-hgsvc visible wrong 194
- true pair short of reads (<0.5): 145 (74.7%) median seen/expected on the true-only syncmers 0.37
- true pair with its reads (>=0.5): 49 (25.3%) median seen/expected on the true-only syncmers 0.66
- regions 65 top [('chr22_15326560_15928214', 44, 'gc500 0.756', 'rep 0.056'), ('chr1_155089880_155330966', 10, 'gc500 0.816', 'rep 0.079'), ('chr1_223458930_223708935', 10, 'gc500 0.65', 'rep 0.210'), ('chr5_587019_879082', 9, 'gc500 0.826', 'rep 0.353'), ('chr17_43136966_43423832', 7, 'gc500 0.706', 'rep 0.272'), ('chr17_82806352_83148816', 6, 'gc500 0.852', 'rep 0.064'), ('chr18_46862104_47119927', 6, 'gc500 0.782', 'rep 0.276'), ('chr2_86805224_87015295', 6, 'gc500 0.94', 'rep 0.089')]
- median number of true-only syncmers 175.0 called-only 119.5
+sv-hgsvc visible wrong 179
+ true pair short of reads (<0.5): 132 (73.7%) median seen/expected on the true-only syncmers 0.38
+ true pair with its reads (>=0.5): 47 (26.3%) median seen/expected on the true-only syncmers 0.66
+ regions 56 top [('chr22_15326560_15928214', 43, 'gc500 0.756', 'rep 0.056'), ('chr1_155089880_155330966', 10, 'gc500 0.816', 'rep 0.079'), ('chr1_223458930_223708935', 9, 'gc500 0.65', 'rep 0.210'), ('chr5_587019_879082', 9, 'gc500 0.826', 'rep 0.353'), ('chr17_43136966_43423832', 7, 'gc500 0.706', 'rep 0.272'), ('chr2_86805224_87015295', 6, 'gc500 0.94', 'rep 0.089'), ('chr15_84069272_84428216', 5, 'gc500 0.774', 'rep 0.512'), ('chr17_82806352_83148816', 5, 'gc500 0.852', 'rep 0.064')]
+ median number of true-only syncmers 173.0 called-only 120.0

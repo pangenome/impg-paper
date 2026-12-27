@@ -1,16 +1,14 @@
 ## cmrg-hgsvc: --max-outside-ratio 0 (first) against 0.2 (second)
-# un64/cmrg-hgsvc.syng.score.tsv
-sample-regions 19961 19961 same keys True
-good haplotypes 37377 37428
-sample-regions better 234 worse 187 changed call 1308 of 19961
+sample-regions 19669 19669 same keys True
+good haplotypes 36865 36919
+sample-regions better 234 worse 184 changed call 1291 of 19669
 regions better 35 worse 23 equal 268
-most lost [('FCGR2B', -21), ('DNMT3L', -20), ('TCF3', -10), ('MUC20', -10), ('CYP2R1', -9), ('JAG2', -5)]
+most lost [('FCGR2B', -20), ('DNMT3L', -20), ('TCF3', -10), ('MUC20', -10), ('CYP2R1', -9), ('JAG2', -5)]
 most gained [('MOGS', 17), ('KCNK7', 16), ('SBK3', 15), ('HBM', 13), ('MYOT', 9), ('OPRL1', 9)]
 ## sv-hgsvc: --max-outside-ratio 0 (first) against 0.2 (second)
-# un64/sv-hgsvc.syng.score.tsv
-sample-regions 15307 15307 same keys True
-good haplotypes 30402 30371
-sample-regions better 20 worse 47 changed call 576 of 15307
+sample-regions 15071 15071 same keys True
+good haplotypes 29948 29917
+sample-regions better 19 worse 46 changed call 565 of 15071
 regions better 7 worse 10 equal 248
-most lost [('GOLGA6L4', -26), ('ZNF146', -4), ('KATNAL2', -2), ('POLR2J2', -2), ('ARHGEF35', -2), ('CLEC18B', -1)]
+most lost [('GOLGA6L4', -25), ('ZNF146', -5), ('KATNAL2', -2), ('POLR2J2', -2), ('ARHGEF35', -2), ('CLEC18B', -1)]
 most gained [('TPPP', 3), ('ANKRD36C', 2), ('B3GNTL1', 1), ('SCAPER', 1), ('TRIM49C', 1), ('PGA4', 1)]

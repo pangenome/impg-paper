@@ -1,19 +1,19 @@
 cmrg-hgsvc {'regions without a COSIGT list': 0, 'impg sequences': 42069, 'not in COSIGT': 0, 'COSIGT sequences': 42069}
 sequences over 2x or under half of the median 89 in 13 regions, in COSIGT 89
-COSIGT {'over 2x': '1 wrong of 61', '1.2-2x': '5 wrong of 84', 'within 20%': '3602 wrong of 39631', '0.5-0.8x': '17 wrong of 129', 'under half': '1 wrong of 17'}
-FastGA {'over 2x': '120 wrong of 180', '1.2-2x': '26 wrong of 108', 'within 20%': '2734 wrong of 39497', '0.5-0.8x': '8 wrong of 123', 'under half': '0 wrong of 14'}
-Locityper {'over 2x': '98 wrong of 164', '1.2-2x': '2 wrong of 85', 'within 20%': '1331 wrong of 39542', '0.5-0.8x': '1 wrong of 115', 'under half': '0 wrong of 16'}
-SYNG {'over 2x': '1 wrong of 65', '1.2-2x': '3 wrong of 81', 'within 20%': '2712 wrong of 39632', '0.5-0.8x': '11 wrong of 123', 'under half': '2 wrong of 13'}
-wfmash {'over 2x': '185 wrong of 248', '1.2-2x': '0 wrong of 73', 'within 20%': '2718 wrong of 39474', '0.5-0.8x': '2 wrong of 112', 'under half': '0 wrong of 15'}
-61 FastGA MPG HG00512#2#haplotype2-0000267:71879-223426 in COSIGT
-61 wfmash FCGR2B NA18989#2#haplotype2-0000152:16777963-16891769 in COSIGT
-61 wfmash MPG HG00512#2#haplotype2-0000267:71879-223426 in COSIGT
-60 wfmash HBM HG00512#2#haplotype2-0000267:147755-304860 in COSIGT
-55 FastGA HBM HG00512#2#haplotype2-0000267:147755-304860 in COSIGT
-39 Locityper FCGR2B NA18989#2#haplotype2-0000152:16777963-16891769 in COSIGT
+COSIGT {'over 2x': '1 wrong of 61', '1.2-2x': '5 wrong of 83', 'within 20%': '3537 wrong of 39051', '0.5-0.8x': '16 wrong of 128', 'under half': '1 wrong of 15'}
+FastGA {'over 2x': '118 wrong of 178', '1.2-2x': '26 wrong of 106', 'within 20%': '2674 wrong of 38919', '0.5-0.8x': '8 wrong of 123', 'under half': '0 wrong of 12'}
+Locityper {'over 2x': '96 wrong of 162', '1.2-2x': '2 wrong of 83', 'within 20%': '1287 wrong of 38964', '0.5-0.8x': '1 wrong of 115', 'under half': '0 wrong of 14'}
+SYNG {'over 2x': '1 wrong of 65', '1.2-2x': '3 wrong of 79', 'within 20%': '2640 wrong of 39052', '0.5-0.8x': '11 wrong of 123', 'under half': '2 wrong of 11'}
+wfmash {'over 2x': '182 wrong of 245', '1.2-2x': '0 wrong of 72', 'within 20%': '2658 wrong of 38896', '0.5-0.8x': '2 wrong of 112', 'under half': '0 wrong of 13'}
+60 FastGA MPG HG00512#2#haplotype2-0000267:71879-223426 in COSIGT
+60 wfmash FCGR2B NA18989#2#haplotype2-0000152:16777963-16891769 in COSIGT
+60 wfmash MPG HG00512#2#haplotype2-0000267:71879-223426 in COSIGT
+59 wfmash HBM HG00512#2#haplotype2-0000267:147755-304860 in COSIGT
+54 FastGA HBM HG00512#2#haplotype2-0000267:147755-304860 in COSIGT
+38 Locityper FCGR2B NA18989#2#haplotype2-0000152:16777963-16891769 in COSIGT
 13 Locityper MPG HG00512#2#haplotype2-0000267:71879-223426 in COSIGT
 13 Locityper MUC20 HG02818#2#haplotype2-0000113:2799124-3052025 in COSIGT
-11 Locityper MUC20 HG03248#2#haplotype2-0000152:103136405-103278920 in COSIGT
+10 Locityper MUC20 HG03248#2#haplotype2-0000152:103136405-103278920 in COSIGT
 7 Locityper FCGR2B HG02018#2#haplotype2-0000110:87470165-87583975 in COSIGT
 6 Locityper FCGR2B HG01573#1#haplotype1-0000025:87378651-87492465 in COSIGT
 5 Locityper SPRN HG01457#1#haplotype1-0000022:318270-496564 in COSIGT

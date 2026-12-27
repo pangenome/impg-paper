@@ -1,0 +1,8 @@
+FastGA sv-hprc pairs scored 9982 called pair first again 9924 (99.4%) wrong 144 right 9838 | top 5 features hold over half of the signal: wrong 8.3% right 0.4%
+   reads as they are: wrong calls where the reference pair is first 5 (3.5%), right calls where neither the called nor the reference pair is first 28 (0.3%)
+   reads as they are, ties ordered by all the nodes: wrong calls where the reference pair is first 5 (3.5%), right calls where neither the called nor the reference pair is first 85 (0.9%)
+   reads cut at 1.5 x: wrong calls where the reference pair is first 44 (30.6%), right calls where neither the called nor the reference pair is first 27 (0.3%)
+FastGA sv-new pairs scored 13633 called pair first again 12252 (89.9%) wrong 1318 right 12315 | top 5 features hold over half of the signal: wrong 0.9% right 0.6%
+   reads as they are: wrong calls where the reference pair is first 13 (1.0%), right calls where neither the called nor the reference pair is first 1052 (8.5%)
+   reads as they are, ties ordered by all the nodes: wrong calls where the reference pair is first 12 (0.9%), right calls where neither the called nor the reference pair is first 1183 (9.6%)
+   reads cut at 1.5 x: wrong calls where the reference pair is first 22 (1.7%), right calls where neither the called nor the reference pair is first 1061 (8.6%)

@@ -96,6 +96,9 @@ while IFS=$'\t' read -r label file idx <&4; do
     if [ "$label" != syng ]; then
       timed "$T" "$n.$name.query.d0.paf" "$IMPG" query "${src[@]}" -r "$r" -d 0 -o paf -t "$THREADS" > "$p.d0.paf" 2> "$p.d0.paf.log"
       timed "$T" "$n.$name.refine" "$IMPG" refine "${src[@]}" -r "$r" -d "$D" --pansn-mode haplotype --support-output "$p.refine.support.bed" -t "$THREADS" > "$p.refine.tsv" 2> "$p.refine.log"
+      # Fig. 2e: the haplotypes that span both ends before the refinement, and the alignments of the region with 3 kb on each side
+      "$IMPG" refine "${src[@]}" -r "$r" -d "$D" --max-extension 0 --pansn-mode haplotype --support-output "$p.refine.before.bed" -t "$THREADS" > "$p.refine.before.tsv" 2> "$p.refine.before.log"
+      "$IMPG" query "${src[@]}" -r "$ctg:$((a > 3000 ? a - 3000 : 0))-$((b + 3000))" -d 0 -o paf -t "$THREADS" 2> "$p.refine.pieces.log" | cut -f1-11 > "$p.refine.pieces.paf"
       timed "$T" "$n.$name.similarity" "$IMPG" similarity "${src[@]}" -r "$r" -d "$D" --gfa-engine poa --delim '#' --delim-pos 2 -t "$THREADS" > "$p.similarity.tsv" 2> "$p.similarity.log"
       timed "$T" "$n.$name.pca" "$IMPG" similarity "${src[@]}" -r "$r" -d "$D" --gfa-engine poa --delim '#' --delim-pos 2 --pca -t "$THREADS" > "$p.pca.tsv" 2> "$p.pca.log"
     fi

@@ -17,6 +17,7 @@ from pypdf import PdfReader, PdfWriter, Transformation
 # Settings: change these, not the code below
 REGIONS = ['CUP1', 'ENA']            # Fig. 2 rows (names of region/candidates.bed)
 REGION_INPUT = 'fastga.none.paf'     # alignment set of Fig. 2
+REFINE = 'ACT1'                      # region of Fig. 2e
 PARTITION_INPUTS = [('wfmash.none.paf', 'wfmash, all pairs'), ('wfmash.tree_5_2_0.05.paf', 'wfmash, sparse, 5 nearest'),  # Fig. 3b columns; the first is
                     ('wfmash.giant_0.99.paf', 'wfmash, sparse, 2 nearest')]  # the reference of the bp-pair agreement (user, 2026-12-18)
 TRANSLOC = ('CIH#1#chrVIII_chrXII', 'chrVIII', 'chrXII', (253383, 259293))  # Fig. 3b right: translocated contig, its two chromosomes, Ty at the junction
@@ -135,7 +136,7 @@ fig = plt.figure(figsize=(W, H))
 # columns b, c, d heatmap, d PCA, e with a spacer column before each (inches, scaled to fit): the gaps hold the tick labels
 gs = fig.add_gridspec(len(REGIONS), 9, width_ratios=[0.65, 1.1, 0.85, 0.45, 0.65, 0.5, 0.5, 0.2, 0.6], left=0.105, right=0.865,
                       top=1 - (0.85 + SA) / H, bottom=0.95 / H, wspace=0, hspace=0.62)
-HEAD = [(0, 'b', 'impg query: copies, identity'), (2, 'c', 'graph of the region'), (4, 'd', 'impg similarity'), (8, 'e', 'impg refine')]
+HEAD = [(0, 'b', 'impg query: copies, identity'), (2, 'c', 'graph of the region'), (4, 'd', 'impg similarity'), (8, 'e', f'impg refine, {REFINE}')]
 for i, name in enumerate(REGIONS):
     ctg, a, b = cands[name][0], int(cands[name][1]), int(cands[name][2])
     rows = {r['haplotype']: r for r in hrows if r['candidate'] == name}
@@ -202,19 +203,22 @@ for i, name in enumerate(REGIONS):
     ax.set_xlabel('PC1'); ax.set_ylabel('PC2', labelpad=0); ax.margins(0.15)
     ax.xaxis.set_major_locator(MaxNLocator(2)); ax.yaxis.set_major_locator(MaxNLocator(4))
     log(f'Fig. 2d {name} PCA: ' + '; '.join(f'{h} {v[1]:.3f},{v[2]:.3f}' for h, v in pcs.items()))
-    # e: refine, homologs that span both ends
-    ax = fig.add_subplot(gs[i, 8])
+# e: refine, aligned pieces of each haplotype on the region before (top) and after (bottom), filled if the haplotype spans both ends
+pc = collections.defaultdict(list)
+for r in tsv(f'region/{REGION_INPUT}/{REFINE}.refine.pieces.paf', header=False): pc[hap(r[0])].append((int(r[7]) / 1e3, int(r[8]) / 1e3))
+rctg, rs, re_, rname, nold, nnew = tsv(f'region/{REGION_INPUT}/{REFINE}.refine.tsv', header=False)[0][:6]; old = [int(x) / 1e3 for x in rname.rsplit(':', 1)[1].split('-')]
+for i, (when, f, (s, e), n) in enumerate((('before', 'before', old, nold), ('after', 'support', (int(rs) / 1e3, int(re_) / 1e3), nnew))):
+    ax = fig.add_subplot(gs[i, 8]); span = {hap(r[0]) for r in tsv(f'region/{REGION_INPUT}/{REFINE}.refine.{f}.bed', header=False)}
+    if len(span) != int(n): sys.exit(f'Fig. 2e: {len(span)} haplotypes in {REFINE}.refine.{f}.bed, {n} in {REFINE}.refine.tsv')
+    ax.axvspan(s, e, color='#e4e4e4', linewidth=0, zorder=0)
     for k, h in enumerate(HAPS):
-        c = SPECIES_COLOR[SPECIES[h]]; span = rows[h]['refine_spans_both_ends'] == 'yes'
-        if h == REF:  # the query region itself: refine does not count it in the support
-            ax.barh(k, int(rows[h]['d10k_bp']) / 1e3, height=0.7, color='#d9d9d9', edgecolor=GREY, hatch='/////', linewidth=0.5)
-        else:
-            ax.barh(k, int(rows[h]['d10k_bp']) / 1e3, height=0.7, color=c if span else 'white', edgecolor=c, linewidth=0.7)
-    ax.set_yticks(range(NHAP)); ax.set_yticklabels(HAPS); ax.yaxis.tick_right(); ax.set_ylim(NHAP - 0.5, -0.5)
-    ax.set_xlabel('homolog length (kb)')
-    ax.set_title(f"span both ends: {g['refine_support_before']} before,\n{g['refine_support_after']} after; extension\n"
-                 f"{g['refine_left_ext_bp']} + {g['refine_right_ext_bp']} bp", loc='left', fontsize=FN, color=GREY)
-    log(f"Fig. 2e {name}: support before {g['refine_support_before']} after {g['refine_support_after']}, extension {g['refine_left_ext_bp']} {g['refine_right_ext_bp']}")
+        c = SPECIES_COLOR[SPECIES[h]]
+        for x0, x1 in pc[h]: ax.barh(k, x1 - x0, left=x0, height=0.62, color=c if h in span else 'white', edgecolor=c, linewidth=0.6)
+        if h == REF: ax.barh(k, e - s, left=s, height=0.62, color='#d9d9d9', edgecolor=GREY, hatch='/////', linewidth=0.5)
+    ax.set_yticks(range(NHAP)); ax.set_yticklabels(HAPS); ax.yaxis.tick_right(); ax.set_ylim(NHAP - 0.5, -0.5); ax.set_xlim(old[0] - 3, old[1] + 3)
+    ax.set_xticks([50, 60]); ax.set_xlabel(f'{REF.split("#")[0]} {rctg.split("#")[-1]} (kb)')
+    ax.set_title(f'{when}: {s:.1f} to {e:.1f} kb,\n{n} of {NHAP - 1} span both ends', loc='left', fontsize=FN, color=GREY)
+    log(f'Fig. 2e {REFINE} {when}: {s} to {e} kb, {n} span both ends: ' + ' '.join(sorted(span)))
 for col, l, t in HEAD:
     x0 = gs[0, col].get_position(fig).x0
     fig.text(x0 - 0.012, 1 - (0.42 + SA) / H, l, fontsize=FL, weight='bold', ha='right', va='bottom')
@@ -225,7 +229,7 @@ fig.legend(handles=[Patch(color=c, label=short(s)) for s, c in SPECIES_COLOR.ite
            [Patch(color=GREY, label='b: copies inside the impg region'),
             Line2D([], [], marker='o', linestyle='', markerfacecolor='none', markeredgecolor=INK, markersize=3.5, label='b: copies anywhere (identity >= 0.80)'),
             Patch(facecolor='white', edgecolor=GREY, label='e: hollow, does not span both ends'),
-            Patch(facecolor='#d9d9d9', edgecolor=GREY, hatch='/////', label=f'e: query ({REF}), not counted')],
+            Patch(facecolor='#d9d9d9', edgecolor=GREY, hatch='/////', label=f'e: the region itself ({REF}), not counted')],
            loc='lower center', bbox_to_anchor=(0.5, 0), ncol=3, frameon=False, handlelength=1, columnspacing=1.5)
 T2 = 0.2  # inches cut from the top, no figure title
 save(fig, 'fig2-region', T2)
@@ -358,7 +362,7 @@ xd = gsc[0, 4].get_position(fig).x0  # d and e: axes placed in inches below the 
 log(f"Fig. 3d: laced graph ({GRAPH_INPUT}) {lc['paths_equal']} of {lc['paths']} paths spell their sequence")
 if nfail: sys.exit(f'Fig. 3e: impg gfa2vcf has no VCF for {nfail} of {len(regs)} region graphs')
 VT = [('snv', 'SNV'), ('indel', 'indel'), ('other', 'other')]
-ax = fig.add_axes([xd, yf(7.35), 0.985 - xd, 0.3 / H3]); letter(ax, 'd', x=-0.08, y=1.75)  # Fig. 3d: impg graph vs PGGB on REF_HAP chrV, strict level (vcfwave)
+ax = fig.add_axes([xd, yf(7.1), 0.985 - xd, 0.3 / H3]); letter(ax, 'd', x=-0.08, y=1.75)  # Fig. 3d: impg graph vs PGGB on REF_HAP chrV, strict level (vcfwave)
 st = tsv(f'graph/{GRAPH_CHROM}/strict/strict.tsv', header=False)  # two tables, each with a 'level' header row
 hd = [k for k, r in enumerate(st) if r[0] == 'level'] + [len(st)]
 if len(hd) != 3: sys.exit(f'Fig. 3d: strict.tsv has {len(hd) - 1} header rows, expected 2')
@@ -369,14 +373,19 @@ for i, (t, lab) in enumerate(VS):
     r = site[('strict', t)]; a, sh, b = (int(r[k]) for k in ('only_impg', 'shared', 'only_pggb'))
     for x0, w, c in ((0, a, SERIES[0]), (a, sh, GREY), (a + sh, b, SERIES[1])): ax.barh(i, w / 1e3, left=x0 / 1e3, height=0.6, color=c, linewidth=0)
     log(f"Fig. 3d {GRAPH_CHROM} strict {t}: impg {r['impg']} PGGB {r['pggb']} shared {sh} only impg {a} only PGGB {b}")
-prec = {tool: float(hev[(lv, 'indel')]['precision']) for tool, lv in (('impg', 'ti'), ('PGGB', 'tp'))}
-log(f"Fig. 3d indel precision against minimap2 asm20 calls (rtg vcfeval per haplotype): impg {prec['impg']:.4f} (ti), PGGB {prec['PGGB']:.4f} (tp)")
 ax.set_yticks(range(len(VS))); ax.set_yticklabels([l for _, l in VS]); ax.set_ylim(len(VS) - 0.5, -0.5)
 ax.set_xlabel(f'{GRAPH_CHROM} VCF records (thousands)', labelpad=1)
-ax.text(-0.2, -1.35, f"indel precision vs minimap2:\nimpg {prec['impg']:.2f}, PGGB {prec['PGGB']:.2f}", transform=ax.transAxes, ha='left', va='top', fontsize=FN, color=INK)
 ax.set_title('impg graph vs PGGB', loc='left', pad=13)
 ax.legend(handles=[Patch(color=SERIES[0], label='impg only'), Patch(color=GREY, label='shared'), Patch(color=SERIES[1], label='PGGB only')],
           loc='lower left', bbox_to_anchor=(-0.2, 1.0), ncol=3, frameon=False, fontsize=FN, handlelength=0.8, columnspacing=0.6, handletextpad=0.3, borderaxespad=0.1)
+for j, m in enumerate(('precision', 'recall')):  # both graphs against the variants of minimap2 asm20 alignments (rtg vcfeval per haplotype)
+    ax = fig.add_axes([xd + j * (0.985 - xd) * 0.54, yf(7.72), (0.985 - xd) * 0.46, 0.2 / H3])
+    for k, (tool, lv, mk) in enumerate((('impg', 'ti', 'o'), ('PGGB', 'tp', 's'))):
+        v = [float(hev[(lv, t)][m]) for t, _ in VS]; ax.scatter(v, range(len(VS)), s=12, marker=mk, color=SERIES[k], linewidth=0, zorder=3, clip_on=False)
+        log(f'Fig. 3d {m} against minimap2 asm20, {tool}: ' + ', '.join(f'{l} {x:.4f}' for x, (_, l) in zip(v, VS)))
+    ax.set_xlim(0.965, 1); ax.set_xticks([0.97, 0.985, 1]); ax.set_xticklabels(['0.97', '', '1']); ax.set_ylim(len(VS) - 0.5, -0.5); ax.set_yticks(range(len(VS))); ax.set_yticklabels([l for _, l in VS] if j == 0 else []); ax.grid(axis='y', color='#eeeeee', linewidth=0.5)
+    ax.set_title(m, loc='left', pad=1.5, fontsize=FN)
+fig.text((xd + 0.985) / 2, yf(7.96), 'against the minimap2 variants', fontsize=FS, ha='center', va='center')
 ax = fig.add_axes([xd, yf(8.97), 0.985 - xd, 0.55 / H3]); letter(ax, 'e', x=-0.08, y=1.45)  # Fig. 3e: impg gfa2vcf records of each Fig. 2 region graph
 er = [r for r in regs if r['input'] == REGION_INPUT]
 for i, r in enumerate(er):

@@ -28,7 +28,9 @@ The cost of every step, and the comparisons of speed with other tools, are in Su
 (b) Homologs of \pending{F2}{gene} in each haplotype, found by \texttt{impg query} from its S288C coordinates: copies and identity.
 (c) Graph of the region built from the query output.
 (d) Pairwise identity of the homologs and its principal components (\texttt{impg similarity}).
-(e) The region before and after \texttt{impg refine}, with the haplotypes that span both of its ends.}
+% old: (e) The region before and after \texttt{impg refine}, with the haplotypes that span both of its ends.
+% src: experiments/figures/plot_figures.py, ACT1.refine.tsv, ACT1.refine.before.bed, ACT1.refine.support.bed, ACT1.refine.pieces.paf (experiments/yeast235/05-region.sh)
+\proposal{(e) Alignments of each haplotype to the \textit{ACT1} region of S288C (grey band) before and after \texttt{impg refine}, which moved its left end by 2\,kb. Filled: the haplotype spans both ends, with alignments over the whole first and last 1\,kb of the region.}}
 \label{fig:region}
 \end{figure*}
 \texttt{impg query} takes the coordinates of a region on one sequence and returns its homologs in every other sequence, directly through alignments, transitively through chains of alignments, or through the shared syncmers of the syncmer graph \proposal{(Fig.~\ref{fig:region}a)}.
@@ -49,7 +51,9 @@ The same output gives the sequences of the homologs and a graph of the region (F
 % old: , with the fraction of base pairs kept in one region as with all pairs; right, the CIH contig
 (b) Regions along chromosome V from wfmash alignments of all pairs and of two sparse pair sets. \proposal{The percentage is the share of the pairs of bases that lie in one region with all pairs and also lie in one region with the sparse set. Right,} the CIH contig with a chrVIII-chrXII translocation, coloured by the chromosome of its region partners.
 (c) Haplotypes that share each node along chromosome V in the impg graph, the PGGB graph and the laced graph \proposal{from the ``sparse, 2 nearest'' alignments} (mean: haplotypes per base), and the bases private to each haplotype.
-(d) Variants of the impg graph against the PGGB graph of chromosome V.
+% old: (d) Variants of the impg graph against the PGGB graph of chromosome V.
+% src: experiments/fig3-impg-main/results/strict-vcfbub/strict.tsv
+(d) Variants of the impg graph against the PGGB graph of chromosome V\proposal{, and precision and recall of both graphs against the variants that we called from minimap2 alignments}.
 (e) Variants of each region, called from its graph.}
 \label{fig:graph}
 \end{figure*}

@@ -1,0 +1,9 @@
+coverage	calls	count	the true pair has k-mers that the called pair has not	only the called pair has other k-mers	only the number of copies differs	same k-mers	median k-mers only in the true pair	median k-mers only in the called pair	not in the database
+1X	wrong with alignments only, right with the default	1202	891	306	5	0	31	448	0
+1X	wrong with the default, right with alignments only	3373	3313	50	10	0	448	438	0
+2X	wrong with alignments only, right with the default	1407	831	549	27	0	13	431	0
+2X	wrong with the default, right with alignments only	1876	1807	46	22	1	207	153	0
+5X	wrong with alignments only, right with the default	1174	462	688	24	0	0	465	0
+5X	wrong with the default, right with alignments only	554	472	52	29	1	47	36	0
+30X	wrong with alignments only, right with the default	910	203	697	10	0	0	493	0
+30X	wrong with the default, right with alignments only	79	40	16	22	1	2	1	0

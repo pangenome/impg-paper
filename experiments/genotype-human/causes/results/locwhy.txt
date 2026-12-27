@@ -1,0 +1,17 @@
+coverage	sample-regions	count	called pair longer by more than 100 bases	within 100 bases	shorter by more than 100 bases	lower quartile, bases	median, bases	upper quartile, bases	same haplotype called twice
+1X	repaired by the depth, call of alignments only	1390	175	1068	147	-25	-5	15	1
+1X	spoiled by the depth, call of the default	3892	300	1652	1940	-3704	-97	4	332
+1X	all, call of alignments only	12324	558	11235	531	-1	0	0	25
+1X	all, call of the default	12324	485	9383	2456	-23	0	1	635
+2X	repaired by the depth, call of alignments only	1502	189	1152	161	-24	-5	14	0
+2X	spoiled by the depth, call of the default	2032	164	918	950	-8781	-54	6	58
+2X	all, call of alignments only	12324	409	11551	364	0	0	0	4
+2X	all, call of the default	12324	280	10834	1210	-1	0	0	395
+5X	repaired by the depth, call of alignments only	1228	181	894	153	-27	-5	18	0
+5X	spoiled by the depth, call of the default	593	76	392	125	-71	-6	36	13
+5X	all, call of alignments only	12324	315	11757	252	0	0	0	2
+5X	all, call of the default	12324	183	11923	218	0	0	0	308
+30X	repaired by the depth, call of alignments only	935	155	657	123	-27	-1	30	0
+30X	spoiled by the depth, call of the default	85	19	50	16	-47	0	83	0
+30X	all, call of alignments only	12324	268	11871	185	0	0	0	0
+30X	all, call of the default	12324	131	12124	69	0	0	0	218

@@ -904,6 +904,44 @@ Trial option `--max-outside-ratio` on the local branch `try/genotype-outside-rat
 
 The two holdouts disagree: 54 haplotypes more on the CMRG regions (234 sample-regions better, 184 worse), 31 fewer on the SV regions (19 better, 46 worse, GOLGA6L4 alone loses 25). The default stays at ratio 0.
 
+## Why Locityper passes impg above 2X (user 2026-12-26, `120-locityper-signals.sh`)
+
+Question: Locityper 1.8.2 has fewer good haplotypes than impg at 1X and 2X and more at 5X and 30X. Which part of its score makes the difference?
+Locityper adds two signals. Read alignments say how well each read fits one of the two haplotypes of a pair. Read depth says whether each window of 100 bases of the pair holds the expected number of reads.
+With the default (`--skew 0.85`) the read depth weighs 1.85 and the alignments 0.15, so 12 times less (`src/model/assgn.rs` of v1.8.2).
+We ran Locityper again on the same reads with alignments only (`--skew -0.999`) and with read depth only (`--skew 0.999`): 38 people, 326 CMRG regions, 304 runs, 326 regions called in each.
+
+Haplotypes with QV > 33 of 24,648. The last two columns come from the distribution that Locityper fits to each person and logs (reads whose middle lies in a window of 100 bases, GC content 40%, median of the 38 people): the mean for one haplotype, and the share of windows of a right haplotype that get no read by chance.
+
+| depth | Locityper, default | alignments only | read depth only | impg FastGA | reads in a window | windows without reads |
+|---|---|---|---|---|---|---|
+| 1X | 17,154 (69.60%) | 20,481 (83.09%) | 785 (3.18%) | 20,516 (83.24%) | 0.40 | 67% |
+| 2X | 21,130 (85.73%) | 21,812 (88.49%) | 1,049 (4.26%) | 21,932 (88.98%) | 0.81 | 45% |
+| 5X | 23,414 (94.99%) | 22,769 (92.38%) | 1,862 (7.55%) | 22,789 (92.46%) | 2.05 | 13% |
+| 30X | 24,190 (98.14%) | 23,327 (94.64%) | 12,100 (49.09%) | 23,239 (94.28%) | 12.39 | 0.002% |
+
+The read depth makes the difference. With alignments only Locityper and FastGA differ by 35, 120, 20 and 88 haplotypes. The read depth takes 3,327 haplotypes away at 1X and 682 at 2X, and adds 645 at 5X and 863 at 30X.
+The direction is the same in 38 of 38 people at 1X, 5X and 30X and in 31 of 38 at 2X. `causes/results/locityper-signals.txt` has the counts by region length.
+The COSIGT paper (https://doi.org/10.1186/s13059-026-04242-4) says that likelihood models based on alignments lose accuracy with few reads. In our runs the alignments alone keep 83.09% at 1X (COSIGT 79.54%), and the loss comes from the read depth.
+
+- **Why the read depth hurts at 1X and 2X.** At 1X 67 of 100 windows of a right haplotype are empty by chance, and an empty window looks like sequence that the person does not have. In the 3,892 sample-regions that the read depth spoils at 1X, the called pair is over 100 bases shorter than the true pair in 1,940 and longer in 300 (`causes/locwhy.py`). In 3,313 of the 3,373 where alignments only have both haplotypes right, the true pair has 31-mers that the called pair lacks (`causes/lockmer.py`). There the reads contradict the call, but they weigh 12 times less.
+- **Why it helps at 5X and 30X.** At 30X it repairs 935 sample-regions and spoils 85. In 707 of the 910 where the default has both haplotypes right, the pair called with alignments only holds every 31-mer of the true pair. In 697 of them it also has 31-mers that the person does not have (median 493 over the 910), in 10 only another number of copies. All the reads fit this wrong pair, and only the lack of reads on the additional sequence shows the error.
+
+Where impg stays behind: haplotypes that Locityper has right and FastGA not, and the reverse (`causes/locsig.py`):
+
+| depth | Locityper run | Locityper right, FastGA wrong | of which the COSIGT mask hides the true pair | FastGA right, Locityper wrong |
+|---|---|---|---|---|
+| 1X | default | 1,485 | 147 | 4,847 |
+| 2X | default | 1,432 | 330 | 2,234 |
+| 5X | default | 1,273 | 579 | 648 |
+| 30X | default | 1,141 | 889 | 190 |
+| 30X | alignments only | 1,054 | 831 | 966 |
+
+So two facts make the lead at 30X. The read depth removes errors of Locityper (966 to 190), and the mask keeps errors of impg.
+More reads do not help under the mask: the wrong sample-regions of FastGA with the true pair hidden by the mask are 389, 570, 753 and 905 at 1X, 2X, 5X and 30X, the others 3,105, 1,769, 848 and 302 (`causes/results/mxsum.txt`).
+wfmash gives the same picture (911 behind at 30X, 48 with alignments only). SYNG is 660 behind the default and 203 ahead of alignments only.
+impg counts reads too, on each node of the graph, and compares the whole region at once. Not measured: whether this is the reason why few reads hurt it less.
+
 ## One genotyping command against the two old ones (user 2026-12-26, `114-one-command.sh`, `115-topk.sh`, `116-syng-equal.sh`)
 
 Question: impg had `impg genotype cos` for a graph and `impg genotype-infer` for a SYNG index. Does one command `impg genotype` give the same calls?

@@ -1,0 +1,13 @@
+test	run	all: good, haplotypes, percent	under 12 kb: good, haplotypes, percent	12 to 50 kb: good, haplotypes, percent	50 kb or more: good, haplotypes, percent	own pair called	people with more and with fewer good haplotypes than with the default weights
+cmrg-1X	default	17,154 of 24,648 (69.60%)	2,128 of 3,106 (68.51%)	9,081 of 13,220 (68.69%)	5,945 of 8,322 (71.44%)	2623	0 and 0
+cmrg-1X	alignments only	20,481 of 24,648 (83.09%)	2,196 of 3,106 (70.70%)	10,529 of 13,220 (79.64%)	7,756 of 8,322 (93.20%)	5103	38 and 0
+cmrg-1X	depth only	785 of 24,648 (3.18%)	122 of 3,106 (3.93%)	515 of 13,220 (3.90%)	148 of 8,322 (1.78%)	0	0 and 38
+cmrg-2X	default	21,130 of 24,648 (85.73%)	2,571 of 3,106 (82.78%)	11,306 of 13,220 (85.52%)	7,253 of 8,322 (87.15%)	4366	0 and 0
+cmrg-2X	alignments only	21,812 of 24,648 (88.49%)	2,495 of 3,106 (80.33%)	11,364 of 13,220 (85.96%)	7,953 of 8,322 (95.57%)	6366	31 and 7
+cmrg-2X	depth only	1,049 of 24,648 (4.26%)	163 of 3,106 (5.25%)	694 of 13,220 (5.25%)	192 of 8,322 (2.31%)	2	0 and 38
+cmrg-5X	default	23,414 of 24,648 (94.99%)	2,862 of 3,106 (92.14%)	12,453 of 13,220 (94.20%)	8,099 of 8,322 (97.32%)	6615	0 and 0
+cmrg-5X	alignments only	22,769 of 24,648 (92.38%)	2,691 of 3,106 (86.64%)	11,990 of 13,220 (90.70%)	8,088 of 8,322 (97.19%)	7557	0 and 38
+cmrg-5X	depth only	1,862 of 24,648 (7.55%)	314 of 3,106 (10.11%)	1,181 of 13,220 (8.93%)	367 of 8,322 (4.41%)	3	0 and 38
+cmrg-hprc	default	24,190 of 24,648 (98.14%)	3,007 of 3,106 (96.81%)	12,907 of 13,220 (97.63%)	8,276 of 8,322 (99.45%)	8718	0 and 0
+cmrg-hprc	alignments only	23,327 of 24,648 (94.64%)	2,818 of 3,106 (90.73%)	12,361 of 13,220 (93.50%)	8,148 of 8,322 (97.91%)	8192	0 and 38
+cmrg-hprc	depth only	12,100 of 24,648 (49.09%)	1,412 of 3,106 (45.46%)	5,987 of 13,220 (45.29%)	4,701 of 8,322 (56.49%)	913	0 and 38

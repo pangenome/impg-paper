@@ -1,5 +1,5 @@
 # The benchmark chosen with TEST = region set - cohort (sourced by 93, 94, 95 and 98, S0 = the scripts directory):
-#   sv-hgsvc    published design: 265 SV regions, 63 of its 64 HGSVCv3 samples (default). HG00514 is out (user 2026-12-26), because the HGSVC withdrew its assembly
+#   sv-hgsvc    published design: 265 SV regions, 63 of its 64 HGSVCv3 samples (default). HG00514 is out (user 2026-12-26), because its assembly files are corrupted and the HGSVC replaced them
 #   cmrg-hgsvc  crossed (user 2026-12-22, not in the paper): 326 CMRG regions, the same 63 HGSVCv3 samples
 #   sv-hprc     crossed: 265 SV regions, 38 HPRCy1 samples
 # (the fourth, 326 CMRG regions on the 38 HPRCy1 samples, is 91-full38.sh)

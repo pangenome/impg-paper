@@ -82,7 +82,7 @@ SV, 38 HPRC samples, 30X & 19,964 & 19,600 (98.2\%) & 19,688 (98.6\%) & 19,786 (
 SV, 63 HGSVC samples, 30X & 30,142 & 29,213 (96.9\%) & 29,644 (98.3\%) & 29,887 (99.2\%) & 29,842 (99.0\%) & \textbf{29,948} (99.4\%) & \\
 SV, 57 new HGSVC samples, 30X & 27,266 & 11,342 (41.6\%) & 11,384 (41.8\%) & 11,429 (41.9\%) & 11,477 (42.1\%) & \textbf{11,523} (42.3\%) & 12,846\\
 \midrule
-\multicolumn{8}{@{}l}{\textit{Sample-regions where the called pair has more than 0.8 of the summed quality value of the best pair in the panel}}\\
+\multicolumn{8}{@{}l}{\textit{Sample-regions where the called pair has more than 0.8 of the summed quality value of the best pair in the panel (ratio rounded to two decimals, as in the scripts of COSIGT)}}\\
 CMRG, 34 new HPRC samples, 30X & 11,025 & 9,606 (87.1\%) & \textbf{10,236} (92.8\%) & 9,783 (88.7\%) & 9,773 (88.6\%) & 9,901 (89.8\%) & \\
 SV, 57 new HGSVC samples, 30X & 13,633 & 12,374 (90.8\%) & \textbf{12,466} (91.4\%) & 12,179 (89.3\%) & 12,236 (89.8\%) & 12,214 (89.6\%) & \\
 \bottomrule
@@ -95,8 +95,8 @@ The haplotypes of a sample are in the panel, except for the new samples, for whi
 We sampled the 1X, 2X and 5X reads from the 30X reads.
 As in the published table of COSIGT, we scored only the sample-regions where the assemblies of the sample have exactly two haplotypes, for example 12,324 of 12,388 on the CMRG regions of the 38 HPRC samples and 15,071 of 16,695 on the SV regions of the 63 HGSVC samples.
 We counted a sample-region without a call as wrong. This happened only with impg and a SYNG index, in 2 sample-regions of the 63 HGSVC samples (CMRG), in 1 of the 38 HPRC samples at 1X and in 1 of the 34 new HPRC samples.}
-\proposal{We left sample HG00514 out of the tests, because the HGSVC withdrew the three assembly files that we and the authors of COSIGT used for it, and released corrected ones. Its two haplotypes are still in the HGSVC panel. We called them for 0.2\% to 0.6\% of the haplotypes of the other samples, depending on the program and the test.}
-% src: withdrawn files: https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC3/working/20241218_phase3-main-pub_data/20241218_phase3-main-pub_data.README.txt ("THIS VERSION OF THE ASSEMBLY SHOULD NOT BE USED!"), corrected assembly GCA_964659605.1. Calls of its haplotypes in other samples (COSIGT, Locityper, FastGA, wfmash, SYNG): CMRG 161, 247, 132, 130, 129 of 39,338, SV 148, 149, 51, 47, 80 of 30,142, 34 new HPRC samples 100, 132, 73, 69, 67 of 22,050. Rows removed with experiments/genotype-human/119-without-hg00514.sh.
+\proposal{We left sample HG00514 out of the tests, because the three assembly files that we and the authors of COSIGT used for it are corrupted. The HGSVC released corrected ones and says that the old ones should not be used. The sequences of HG00514 are still in the HGSVC panel. We called them for 0.2\% to 0.6\% of the haplotypes of the other samples, depending on the program and the test.}
+% src: corrupted files: https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC3/working/20241218_phase3-main-pub_data/20241218_phase3-main-pub_data.README.txt ("THIS VERSION OF THE ASSEMBLY SHOULD NOT BE USED!"), corrected assembly GCA_964659605.1. Calls of its sequences (two haplotypes and unassigned contigs) in other samples (COSIGT, Locityper, FastGA, wfmash, SYNG): CMRG 161, 247, 132, 130, 129 of 39,338, SV 148, 149, 51, 47, 80 of 30,142, 34 new HPRC samples 100, 132, 73, 69, 67 of 22,050. Rows removed with experiments/genotype-human/119-without-hg00514.sh.
 % src: experiments/genotype-human/tables/tests.accuracy.tsv (without HG00514), README section "Nine tests with COSIGT and Locityper rerun by us", rows cosigt, locityper-1.8.2, impg.fastga, impg.wfmash, impg.syng, and impg.syng.5fac78a for cmrg-hgsvc, sv-hgsvc and cmrg-new. The HPRC panel has only numbered haplotypes (4,830 of 4,830 names), so the correction cannot change its calls.
 
 \subsection*{\proposal{Supplementary Note S7: data sets}}
@@ -113,7 +113,7 @@ Annotation of S288C & Saccharomyces Genome Database, file of 2026-12-03~\citep{S
 466 assemblies of HPRC release 2 & PRJNA730822 (422 of them)~\citep{HPRC2021data}\\
 Alignments of HPRC release 2 & 466 TPA files, 25,272 random haplotype pairs aligned with wfmash~\citep{HPRC2026resources,Lucas2026hprc2}\\
 HGSVC assemblies of 65 samples & PRJEB76276~\citep{HGSVC2024data}\\
-Reads of 99 human samples & PRJEB37677~\citep{NYGC2020data,ByrskaBishop2022g1k}\\
+Reads of 98 human samples & PRJEB37677~\citep{NYGC2020data,ByrskaBishop2022g1k}\\
 Reads of sample NA24385 & ERR3684866 (PRJEB35491), 272 Gbp against a median of 114 Gbp~\citep{Illumina2019data}\\
 COSIGT benchmark & 10.5281/zenodo.21620008~\citep{Bolognini2026data}\\
 Shredtools index of HPRC release 2 & file of 2026-07-14, 476 haplotypes~\citep{Shivakumar2026index}\\

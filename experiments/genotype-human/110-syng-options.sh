@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SYNG calls of a test with the HGSVC panel again on lambda01, with another impg binary (IMPG) or other options of impg genotype-infer: same reads, index and options as the first run (impg 9d150ec).
 # Usage: TEST=cmrg-new|cmrg-hgsvc|sv-hgsvc 110-syng-options.sh OUT_DIR JOBS "CHR..." [OPTION of genotype-infer...]
-# Calls in OUT_DIR/all/run/syng/CHR/PERSON.default.calls.tsv, then 103-score-run.sh with SVO=OUT_DIR (cmrg-new, cmrg-hgsvc and sv-hgsvc share the panel, so the index is the one of cmrg-new)
+# Calls in OUT_DIR/all/run/syng/CHR/PERSON.default.calls.tsv, then 103-score-run.sh with SVOX=OUT_DIR (cmrg-new, cmrg-hgsvc and sv-hgsvc share the panel, so the index is the one of cmrg-new)
 set -euxo pipefail
 export O=$1 T=4; J=$2; CH=$3; shift 3; export OPT="$*" M=/moosefs/guarracino/impg-paper; export A0=$M/genotype-human-new/cmrg-new/graphs/syng BED=""
 case ${TEST:=cmrg-new} in cmrg-new) R=$M/genotype-human-new/cmrg-new; L=$R/out/all;; cmrg-hgsvc) R=$M/genotype-human-cross/cmrg-hgsvc; L=$R/out/tux07;; sv-hgsvc) R=$M/genotype-human-sv; L=$R/out/tux07; BED=$M/genotype-human-new/scripts/resources/svs/svs_refined.hgsvcv3.bed;; *) echo "unknown TEST $TEST" >&2; exit 1;; esac

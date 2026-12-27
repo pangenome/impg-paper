@@ -1,4 +1,4 @@
-# what separates the wrong call from the true haplotype, against what separates the true haplotype from all other panel sequences at the same distance (1 to 20 edits), CMRG regions under 50 kb, cmrg-hgsvc (64 people in the panel)
+# what separates the wrong call from the true haplotype, against what separates the true haplotype from all other panel sequences at the same distance (1 to 20 edits), CMRG regions under 50 kb, cmrg-hgsvc (63 people in the panel)
 import csv,collections,glob,gzip,sys,math
 sys.path.insert(0,'pylib'); import edlib,re
 from concurrent.futures import ProcessPoolExecutor

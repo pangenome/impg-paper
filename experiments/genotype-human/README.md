@@ -738,7 +738,7 @@ SV results (`tables/sv.accuracy.tsv`, `103-score-run.sh` and `99-sv-tables.py`, 
 The COSIGT rerun calls the published pair in 14,623 of 15,307 sample-regions (95.53%), and its 265 filtered projections and region FASTAs equal those of `cosigt-run`. Our scores of the published COSIGT calls give the published count (29,615).
 Haplotypes with QV <= 33: COSIGT rerun 947 in 66 regions, FastGA 263 in 36, wfmash 309 in 30 (100 of them in USP14, chr18:68526-280967), SYNG 231 in 80 (47 in POTEH, chr22:15326560-15928214), Locityper 542 in 59.
 Slurm jobs of 64 CPUs, elapsed time: COSIGT 30 h 41 min (tux06), FastGA 26 h 23 min (tux09), wfmash 22 h 20 min (tux08), SYNG 8 h 35 min (tux07). The nodes also ran other jobs, so these times are not comparable between tools.
-Strand of the scored sequences (2026-12-24): `07-score.py` scores every sequence on the strand that shares more 31-mers (one every 20 bp) with the GRCh38 sequence of the region. The rule used before (aligned bp summed per contig) gave the wrong strand to 100 of 119,879 panel sequences, in 9 regions. We rescored these regions for every tool: on the SV regions 53 QVs change for the 64 people (COSIGT 20, FastGA 11, wfmash 10, SYNG 12) and 3 for the 38 people, and no haplotype crosses QV 33, so the table above does not change.
+Strand of the scored sequences (2026-12-24): `07-score.py` scores every sequence on the strand that shares more 31-mers (one every 20 bp) with the GRCh38 sequence of the region. The rule used before (aligned bp summed per contig) gave the wrong strand to 100 of 119,879 panel sequences, in 9 regions. We rescored these regions for every tool: on the SV regions 29 QVs change for the 64 people (COSIGT rerun 12, published COSIGT calls 8, FastGA 3, wfmash 2, SYNG 4) and 3 for the 38 people, and no haplotype crosses QV 33, so the table above does not change.
 
 Crossed tests (user 2026-12-22, `tests.sh`, `98-cross.sh`): COSIGT's paper runs the CMRG regions on 38 HPRCy1 people and the SV regions on 64 HGSVCv3 people, so a difference between the two results mixes regions and people. We also run the CMRG regions on the 64 HGSVCv3 people (`TEST=cmrg-hgsvc`) and the SV regions on the 38 HPRCy1 people (`TEST=sv-hprc`), with the same steps. The paper has no numbers for these two, so the comparator is COSIGT rerun by us.
 Reads: 102 sample-tests, 97 with a new subset realignment. The other 5 use BAMs that exist: HG00733 and HG02818 are in both cohorts (one BAM per region set each, 4 sample-tests), and NA24385 is realigned whole. Check before the array: `03-reads.sh` on tux05 and on lambda01 gives the same BAM records for HG00733 on the CMRG regions (md5 e9d85508ccc49169e235a98899a52048 of `samtools view`). The array is Slurm job 2996901 (16 CPUs, 48 GB per task).
@@ -750,10 +750,10 @@ Graph phase of `sv-hprc` (`93-sv-prep.sh cosigt sv-hprc`): 265 region FASTAs, 9,
 Question: how often do COSIGT, Locityper and impg give a high-quality haplotype (QV > 33) when the person is in the panel, when the person is new, and with few reads?
 All rows are in `tables/tests.accuracy.tsv` (`111-tests-table.py`), with the published calls of COSIGT and Locityper where the paper has them. `no_call` counts sample-regions.
 HG00514 is out of the tests with the HGSVC people (user 2026-12-26, `119-without-hg00514.sh`), so they count 63 people on both sets of regions and 57 new people on the SV regions.
-Reason: our three files of HG00514 (folder `20240201_verkko_batch3`) are an assembly that the HGSVC withdrew, as its README of 2024-12-18 says (https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC3/working/20241218_phase3-main-pub_data/20241218_phase3-main-pub_data.README.txt).
-The two haplotypes of HG00514 stay in the HGSVC panel until the final rerun. COSIGT, Locityper, FastGA, wfmash and SYNG call them for other people in 161, 247, 132, 130 and 129 of 39,338 haplotypes (CMRG, 63 people), 148, 149, 51, 47 and 80 of 30,142 (SV, 63 people), and 100, 132, 73, 69 and 67 of 22,050 (CMRG, 34 new people).
+Reason: our three files of HG00514 (folder `20240201_verkko_batch3`) are corrupted. The HGSVC released corrected ones, and its README of 2024-12-18 says that the old ones should not be used (https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC3/working/20241218_phase3-main-pub_data/20241218_phase3-main-pub_data.README.txt).
+The sequences of HG00514 (two haplotypes and unassigned contigs) stay in the HGSVC panel until the final rerun. COSIGT, Locityper, FastGA, wfmash and SYNG call them for other people in 161, 247, 132, 130 and 129 of 39,338 haplotypes (CMRG, 63 people), 148, 149, 51, 47 and 80 of 30,142 (SV, 63 people), and 100, 132, 73, 69 and 67 of 22,050 (CMRG, 34 new people).
 With HG00514 the five programs, in the same order and with the corrected SYNG, had 36,296, 38,490, 37,034, 37,017 and 37,377 of 39,922 haplotypes (CMRG), 29,667, 30,104, 30,351, 30,305 and 30,402 of 30,614 (SV), and 11,546, 11,582, 11,633, 11,682 and 11,728 of 27,738 (SV, new people). The order of the programs does not change.
-The sections with an earlier date still count HG00514 (64 people, and 58 new people).
+The sections with an earlier date still count HG00514 (64 people), and so does the test of the best 200 candidates in "One genotyping command against the two old ones".
 Programs: impg 9d150ec, COSIGT 4b345e6, Locityper 1.8.2 (the last version on 2026-12-23, `102-locityper-cross.sh`, `104-locityper-slurm.sh`) and Locityper 1.2.0 (the version of the published calls).
 
 Person in the panel, 30X, haplotypes with QV > 33:
@@ -774,7 +774,7 @@ Few reads, person in the panel, CMRG, 38 HPRCy1 people, 24,648 haplotypes (`samt
 | 5X | 22,526 (91.39%) | 23,414 (94.99%) | 23,490 (95.30%) | 22,789 (92.46%) | 22,821 (92.59%) | 22,756 (92.32%) |
 
 New person, 30X (`105-new-people.sh`, `106-new-best.py`, `107-new-tables.py`): the panel comes from the other cohort, and people with a relative in the panel are left out (HG01891 and HG03453 for CMRG, HG00731, HG00732, HG01890 and HG03452 for the SV regions).
-The first number counts haplotypes with QV > 33, the second the sample-regions where the called pair has more than 0.8 of the summed QV of the best pair in the panel.
+The first number counts haplotypes with QV > 33, the second the sample-regions where the called pair has more than 0.8 of the summed QV of the best pair in the panel, after we round the ratio to 2 decimals as the scripts of COSIGT do.
 
 | test | COSIGT | Locityper 1.8.2 | Locityper 1.2.0 | impg FastGA | impg wfmash | impg SYNG | best in the panel |
 |---|---|---|---|---|---|---|---|
@@ -797,7 +797,7 @@ Result: yes. FastGA and wfmash 326 of 326 graphs with the same md5, and 1,630 of
 ## Where and why impg loses (user 2026-12-25 and 2026-12-26, `causes/`)
 
 Question: in which regions do the impg calls differ from the person, and what hides the right pair of haplotypes?
-A sample-region is one person in one region. It is wrong when at least one of the two called haplotypes has QV <= 33. The true pair is the pair of the person, for a new person the best pair of the panel.
+A sample-region is one person in one region. It is wrong when at least one of the two called haplotypes has QV <= 33. The true pair is the pair of the person, for a new person the best pair of the panel. For a new person the sample-region is wrong when the called pair has fewer haplotypes with QV > 33 than the best pair.
 Example: in ORC6 (chr16, 38 people) FastGA has 34 of 76 good haplotypes and Locityper 76. In 29 of the 31 people with a wrong call the called and the true pair differ only in nodes that the COSIGT mask removes, so both pairs get the same score.
 SYNG has the calls after the label correction of impg PR 471 in the three tests with the HGSVC panel. `causes/results/where.tsv` has the haplotypes with QV > 33 of the five programs in each region of the nine tests (2,751 rows, the sums equal the table of the nine tests in 54 of 54 cells).
 
@@ -827,7 +827,7 @@ Where, against Locityper 1.8.2 (a negative number means that impg has more):
 FastGA, wfmash and COSIGT lose mostly in short CMRG regions: under 12 kb (41 regions, 38 people) QV > 33 is FastGA 86.2%, wfmash 86.2%, COSIGT 86.1%, SYNG 94.3%, Locityper 96.8% (`exact.py`). On the SV regions every impg input has more good haplotypes than Locityper and COSIGT.
 The mask explains the short regions. With FastGA (38 people) the called and the true pair differ only in masked nodes in 318 of 343 wrong sample-regions under 12 kb, 469 of 581 from 12 to 30 kb, 110 of 209 from 30 to 100 kb and 8 of 74 above. The wrong calls that the mask does not explain are 1.6, 2.6, 2.2 and 3.3% of all sample-regions (`maskall.tsv` on lambda01, by region length).
 
-Why, count of the wrong sample-regions (`mxsum.py`). "Masked nodes only": without the masked nodes the called and the true pair are equal. "Reads missing": under half of the expected reads on the copies that only the true pair has. "Extra reads": at least half of the expected reads on the copies that only the called pair has. "Other": no candidate in the panel, or equal pairs:
+Why, count of the wrong sample-regions with a call (`mxsum.py`). "Masked nodes only": without the masked nodes the called and the true pair are equal. "Reads missing": under half of the expected reads on the copies that only the true pair has. "Extra reads": at least half of the expected reads on the copies that only the called pair has. "Other": no candidate in the panel, or equal pairs:
 
 | test | program | wrong | masked nodes only | reads missing | reads missing and extra reads | extra reads | reads favour the true pair | other |
 |---|---|---|---|---|---|---|---|---|
@@ -876,7 +876,7 @@ The scripts read the calls and the reads on lambda01 (`/mnt/nvme3n1/guarracino/i
 
 Question: a review of the genotyping code found haplotypes that are dropped before the scoring and differences between haplotypes that get no weight. How many wrong calls on the human data can come from them?
 Example: a haplotype whose region has a tandem duplication longer than half of the region is dropped before the scoring, so impg cannot call it.
-We counted the 6,525 wrong sample-regions of SYNG in the six 30X tests (`causes/results/syngcls.*.txt`):
+We counted the 6,525 wrong sample-regions of SYNG with a call in the six 30X tests (3 more have no call, 2 of the 63 people and 1 of the 34 new people in chr11_65589416_65599628) (`causes/results/syngcls.*.txt`):
 
 | test | wrong | true haplotype dropped before the scoring | the pairs differ only in masked nodes | the pairs differ only in nodes with weight 0 |
 |---|---|---|---|---|

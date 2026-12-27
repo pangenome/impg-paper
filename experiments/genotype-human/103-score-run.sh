@@ -3,7 +3,7 @@
 # Usage: 103-score-run.sh TEST cosigt|fastga|wfmash|syng|loc.VERSION|published OUT_DIR THREADS [REGION...]   (TEST of tests.sh, cmrg-hprc, cmrg-new or sv-new, calls in $SV/out;
 # loc.VERSION = Locityper (LOC_GT = another folder of its calls, 120-locityper-signals.sh), crossed tests from 102-locityper-cross.sh, the other two from 104-locityper-slurm.sh)
 set -euxo pipefail
-S0=$(cd "$(dirname "$0")" && pwd); export TEST=$1; a=$2; O=$3; T=$4; shift 4; source "$S0/tests.sh"; XC=$X
+S0=$(cd "$(dirname "$0")" && pwd); export TEST=$1; a=$2; O=$3; T=$4; shift 4; source "$S0/tests.sh"; XC=$X; SVO=${SVOX:-$SVO}   # SVOX = another folder of calls (110-syng-options.sh, 122-old-bugs.sh)
 B=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp; k=$TEST.$a; W=$O/$k; mkdir -p "$W/fair/score" "$W/cosigt-run"
 failed() { sed 's/\x1b\[[0-9;]*m//g' "$1" | grep -c "ERROR\] Error in locus" || [ $? = 1 ]; }   # regions that Locityper reports as failed, scored as no call
 rm -f "$O/$k.done"; trap 'echo "failed line $LINENO" > "$O/$k.done"' ERR

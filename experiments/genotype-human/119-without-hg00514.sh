@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Takes HG00514 out of the human tests (user 2026-12-26: the HGSVC withdrew this assembly), then makes the tables and the summaries of causes/ again
+# Takes HG00514 out of the human tests (user 2026-12-26: its assembly files are corrupted, and the HGSVC replaced them), then makes the tables and the summaries of causes/ again
 # Usage, on lambda01, in this order: bash 119-without-hg00514.sh rows | tables | causes
 set -euxo pipefail
 R=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/rescore; K=$R/with-HG00514; S=$R/new/scripts2; SV=$R/../sv-prelim/scripts; L1=loc.1.2.0--ha6fb395_0; L2=loc.1.8.2--hd612981_0

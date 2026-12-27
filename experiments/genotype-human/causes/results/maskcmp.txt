@@ -1,0 +1,37 @@
+regions with all six counts 326 of 326
+example names ['chr9:2716310-2730037'] [('chr1_1020120_1058573', 'AGRN')]
+63 bases: masked share median 0.0238 mean 0.0583 regions over 0.5: 11 nodes median 2495.5 scored and not on every candidate, median 1580.0
+41 bases: masked share median 0.0781 mean 0.1127 regions over 0.5: 15 nodes median 3080.0 scored and not on every candidate, median 1445.0
+31 bases: masked share median 0.1246 mean 0.1609 regions over 0.5: 16 nodes median 3748.5 scored and not on every candidate, median 1372.0
+41 down 38 regions, haplotypes -53 | masked share at 63 median 0.0232 | increase of the share median 0.0673 mean 0.0708
+41 same 255 regions, haplotypes 0 | masked share at 63 median 0.0241 | increase of the share median 0.0447 mean 0.0509
+41 up 33 regions, haplotypes 36 | masked share at 63 median 0.0214 | increase of the share median 0.0602 mean 0.0627
+41 rank of down against same: increase 0.606 share at 63 0.528 | up against same: increase 0.576 share at 63 0.504
+   41 KLF11 -4 share 63 0.023 41 0.086 scored nodes that differ 570 541
+   41 COX14 -3 share 63 0.109 41 0.223 scored nodes that differ 593 483
+   41 PCBP1 -3 share 63 0.0 41 0.042 scored nodes that differ 375 370
+   41 UVSSA -3 share 63 0.007 41 0.019 scored nodes that differ 1912 1981
+   41 ESRRA -2 share 63 0.025 41 0.14 scored nodes that differ 428 302
+   41 HNF1A -2 share 63 0.013 41 0.062 scored nodes that differ 845 794
+   41 VKORC1 -2 share 63 0.08 41 0.176 scored nodes that differ 755 623
+   41 ORC6 -2 share 63 0.383 41 0.551 scored nodes that differ 401 216
+   41 CYP2S1 -2 share 63 0.045 41 0.13 scored nodes that differ 686 555
+   41 ETHE1 -2 share 63 0.024 41 0.108 scored nodes that differ 1027 922
+   41 CFHR5 -1 share 63 0.028 41 0.09 scored nodes that differ 1153 1149
+   41 KISS1 -1 share 63 0.618 41 0.746 scored nodes that differ 267 234
+31 down 52 regions, haplotypes -89 | masked share at 63 median 0.0353 | increase of the share median 0.1251 mean 0.1215
+31 same 243 regions, haplotypes 0 | masked share at 63 median 0.0236 | increase of the share median 0.0849 mean 0.0993
+31 up 31 regions, haplotypes 42 | masked share at 63 median 0.0167 | increase of the share median 0.0783 mean 0.097
+31 rank of down against same: increase 0.602 share at 63 0.6 | up against same: increase 0.492 share at 63 0.497
+   31 COX14 -6 share 63 0.109 31 0.311 scored nodes that differ 593 380
+   31 VKORC1 -5 share 63 0.08 31 0.299 scored nodes that differ 755 482
+   31 GCSH -5 share 63 0.049 31 0.169 scored nodes that differ 1241 1126
+   31 KLF11 -5 share 63 0.023 31 0.125 scored nodes that differ 570 507
+   31 TYK2 -4 share 63 0.038 31 0.254 scored nodes that differ 1787 1077
+   31 ESRRA -3 share 63 0.025 31 0.19 scored nodes that differ 428 297
+   31 ORC6 -3 share 63 0.383 31 0.598 scored nodes that differ 401 165
+   31 CYP4F3 -3 share 63 0.059 31 0.165 scored nodes that differ 2208 1609
+   31 KCNE1 -3 share 63 0.563 31 0.723 scored nodes that differ 3413 3004
+   31 UVSSA -3 share 63 0.007 31 0.031 scored nodes that differ 1912 2090
+   31 APOBEC1 -2 share 63 0.103 31 0.266 scored nodes that differ 1851 1049
+   31 P2RX2 -2 share 63 0.016 31 0.052 scored nodes that differ 468 456

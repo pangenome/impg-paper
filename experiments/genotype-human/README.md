@@ -920,3 +920,15 @@ Question: a read counts for a syncmer only if it holds all its bases without a d
 The 5 pilot people, 326 CMRG regions, 30X, impg 9d150ec, smer length 8. Only `impg syng --syncmer-length` changes, `impg map` and `impg genotype-infer` read the length from the index.
 Calls and scores in `/moosefs/guarracino/impg-paper/genotype-human-syng-length/`, the calls with 63 are those of the 38-person run.
 On yeast, 31 bases helped one strain and hurt another (`experiments/syncmer-k/README.md`).
+
+| Syncmer length | haplotypes with QV > 33 of 3,246 | sample-regions better / worse than with 63 | sign test p | syncmers left out of the cosine, median of the 326 regions |
+|---|---|---|---|---|
+| 63 bases (default) | 3,082 (94.9%) | | | 2.4% |
+| 41 bases | 3,065 (94.4%) | 43 / 57 | 0.19 | 7.8% |
+| 31 bases | 3,035 (93.5%) | 52 / 89 | 0.002 | 12.5% |
+
+The default stays at 63. Same people and regions: COSIGT 3,110, FastGA 3,127, wfmash 3,132, Locityper 1.8.2 3,173.
+
+Cause, in part (`117-mask-length.sh`, `causes/maskcmp.py`, `causes/results/maskcmp.txt`): a shorter syncmer is found more often outside the region too, and `impg genotype` leaves such syncmers out of the cosine.
+The regions that lose haplotypes lose more syncmers in this way than the regions without a change. With 31 bases the share left out grows by 12.5 points (median of 52 regions) against 8.5 (243 regions), rank 0.60, p 0.02. With 41 bases it grows by 6.7 points (38 regions) against 4.5 (255 regions), rank 0.61, p 0.04.
+The two groups overlap, so this explains a part of the losses at most. The rest is unknown, and we did not run the shorter syncmers without the mask.

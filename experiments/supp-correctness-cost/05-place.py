@@ -1,9 +1,9 @@
 """Homologs that we find with impg, by place (panel a): an interval of impg refine that covers both ends of the region must overlap a homolog. A name in the list is not enough, because the interval can lie on another copy.
-Homologs: the rule of experiments/syng-vs-paf-settings/03-truth.py, with every contig and strand that meets it (truth.tsv keeps the best one). One row per aligner that gives the homologs, input, haplotypes (cer42: the other S. cerevisiae, other5: S. paradoxus, S. kudriavzevii and S. eubayanus), half and stratum.
+Homologs: the rule of experiments/syng-vs-paf-settings/03-truth.py, with every contig and strand that meets it (truth.tsv keeps the best one). One row per aligner that gives the homologs, finished run of 02-yeast.sh, haplotypes (cer42: the other S. cerevisiae, other5: S. paradoxus, S. kudriavzevii and S. eubayanus), half and stratum.
 homologs = found + elsewhere (refine lists the haplotype, no interval on a homolog) + nothing (impg query has no interval in the haplotype) + part (an interval on a homolog does not reach both ends) + other (intervals, none on a homolog).
-We read rs.sup: refine that counts sequences never stops early, so it lists every interval.
-Usage: python3 -I 05-place.py S W SPECIES_TSV OUT_TSV NAME=PAF_DIR...   (S = syng-vs-paf-settings. NAME wfmash: all records, that PAF marks no primary ones)"""
-import sys
+gained: found here and not with the default filter of impg align at the same -d. lost: the reverse.
+Usage: python3 -I 05-place.py S W SPECIES_TSV OUT_TSV NAME=PAF_DIR...   (S = syng-vs-paf-settings. NAME wfmash: all records, that PAF marks no primary ones. Also writes $W/homologs.tsv for 10-filter.py: each homolog of minimap2 asm20 with its places and its class in each run)"""
+import glob, os, sys
 from collections import Counter, defaultdict
 S, W, species, out, *truths = sys.argv[1:]
 sys.path.insert(0, f"{S}/scripts")
@@ -34,9 +34,10 @@ def intervals(p):
     return d
 
 
-RUNS = {r: (intervals(f"{W}/runs/{r}/rs.sup"), intervals(f"{W}/runs/{r}/q.bed")) for r in ("paf.d10k", "syng.g50000.d10k")}
-KEYS = ("homologs", "found", "elsewhere", "nothing", "part", "other")
-with open(out, "w") as o:
+RUNS = {os.path.basename(p)[:-5]: (intervals(f"{p[:-5]}/r0.sup"), intervals(f"{p[:-5]}/q.bed")) for p in sorted(glob.glob(f"{W}/runs/*.done"))}
+KEYS = ("homologs", "found", "elsewhere", "nothing", "part", "other", "gained", "lost")
+with open(out, "w") as o, open(f"{W}/homologs.tsv", "w") as w20:
+    w20.write("region\thaplotype\thaplotypes\thalf\tstratum\tplaces\t" + "\t".join(RUNS) + "\n")
     o.write("truth\tsetting\thaplotypes\thalf\tstratum\t" + "\t".join(KEYS) + "\n")
     for name, d in (t.split("=") for t in truths):
         n = defaultdict(Counter)
@@ -46,9 +47,13 @@ with open(out, "w") as o:
                 P = places(recs.get(c, []), s, e); on = lambda v: any(t == q and a < z and y < b for t, a, b in P for q, y, z in v)
                 if d == f"{S}/truth": assert best[x, h] in P if best[x, h] else not P, (x, h, best[x, h], P)
                 if not P: continue
+                k = {}
                 for r, (sup, q) in RUNS.items():
                     v, w = sup.get((x, h), []), q.get((x, h), [])
-                    k = "found" if on(v) else "elsewhere" if v else "nothing" if not w else "part" if on(w) else "other"
-                    for z in ("all", stratum): n[r, group, half, z] += Counter(("homologs", k))
+                    k[r] = "found" if on(v) else "elsewhere" if v else "nothing" if not w else "part" if on(w) else "other"
+                for r in RUNS:
+                    a, b = k[r] == "found", k[f"paf.{r.split('.')[-1]}"] == "found"
+                    for z in ("all", stratum): n[r, group, half, z] += Counter(["homologs", k[r]] + ["gained"] * (a > b) + ["lost"] * (a < b))
+                if d == f"{S}/truth": w20.write("\t".join((x, h, group, half, stratum, ",".join(f"{t}:{a}-{b}" for t, a, b in P), *k.values())) + "\n")
         for k, c in sorted(n.items()): o.write("\t".join((name, *k, *(str(c[y]) for y in KEYS))) + "\n")
 print("done", file=sys.stderr)

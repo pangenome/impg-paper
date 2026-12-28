@@ -3,6 +3,7 @@
 # Usage: run.sh SUB   (yeast12 now; scrap135-outgroups for the paper run)
 # plot_figures.py draws Fig. 5 from data/sub48/ (made by run-sub48.sh), so it does not draw the Fig. 5 tables made here.
 # GFA, PAF and FASTA stay on lambda01: only the region graphs are binned there (gfa_bins.py) and the bins copied.
+# Not for yeast12nd: data/yeast12nd/region and graph are newer (impg 71b79f3, -d 25k, experiments/fig3-impg-main/README.md) than lambda01:analysis/yeast12nd.
 set -euxo pipefail
 SUB=$1
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -75,7 +76,7 @@ ssh lambda01 python3 -I - "$SGD" "$ROOT/input/$SUB.fa" "'$REF#'" < "$HERE/place_
 scp -q "$D/input/$SUB.cen.bed" "lambda01:$F5/cen.${REF/\#/-}.bed"
 ssh lambda01 "set -euo pipefail; source $ROOT/scripts/config.sh
   idx=\$(awk -F'\t' '\$1 == \"$FIG5_INPUT\" {print \$2, \$3}' $A/inputs.tsv)
-  \$IMPG query -a \${idx% *} -i \${idx#* } -b $F5/cen.${REF/\#/-}.bed -x -d 1000 -o bedpe -t \$THREADS 2> $F5/cen.projected.log" > "$D/fig5/$FIG5_INPUT/cen.projected.bedpe"
+  \$IMPG query -a \${idx% *} -i \${idx#* } -b $F5/cen.${REF/\#/-}.bed -x -d 25k -o bedpe -t \$THREADS 2> $F5/cen.projected.log" > "$D/fig5/$FIG5_INPUT/cen.projected.bedpe"
 wc -l "$D"/graph/var/*.tsv "$D"/fig5/introgression/best/*.tsv "$D/fig5/$FIG5_INPUT"/species_depth.*1kb.tsv "$D/input/$SUB.cen.bed" "$D/fig5/$FIG5_INPUT/cen.projected.bedpe"
 echo "[$(date -Is)] copied $(find "$D" -type f | wc -l) files, $(du -sh "$D" | cut -f1)"
 python3 "$HERE/plot_figures.py" "$D" "$OUT"

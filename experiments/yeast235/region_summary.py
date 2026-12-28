@@ -4,7 +4,7 @@
 Reads REGION_DIR/inputs.tsv (label, file, index), candidates.bed, copies.tsv, cup1.30mer.tsv, tiles.bed and, per input
 label, LABEL/NAME.{d0.bed,bed,x.bed,gfa,vcf} (+ d0.paf, refine.tsv, refine.support.bed, pca.tsv for alignment inputs)
 and LABEL/tiles.x.m{1,2,3}.bed. Writes into REGION_DIR:
-  haplotypes.tsv  input x candidate x haplotype: intervals and bp at -d 0, -d (40k alignments, 10k SYNG), -x; PAF identity; gene copies inside
+  haplotypes.tsv  input x candidate x haplotype: intervals and bp at -d 0, -d $MERGE_D (merged_*), -x; PAF identity; gene copies inside
                   the -d intervals (a copy counts when half of it overlaps; N90/N80 = identity to R64 >= 0.90/0.80);
                   copies genome-wide; refine support; PC1, PC2; most visits of one haplotype to a GFA segment
   regions.tsv     input x candidate: refine before/after, GFA segments/bp/links/paths, VCF records by type
@@ -101,7 +101,7 @@ for label, _, _ in inputs:
                           ('yes' if h in support else 'no') if aln else 'NA', pcs.get(h, {}).get(1, 'NA'), pcs.get(h, {}).get(2, 'NA'), depth.get(h, 0)])
     log(f'{label}: done')
 with open(f'{R}/haplotypes.tsv', 'w') as o:
-    o.write('input\tcandidate\thaplotype\tspecies\td0_intervals\td0_bp\td10k_intervals\td10k_bp\td10k_intervals_list\tx_intervals\tx_bp\t'
+    o.write('input\tcandidate\thaplotype\tspecies\td0_intervals\td0_bp\tmerged_intervals\tmerged_bp\tmerged_intervals_list\tx_intervals\tx_bp\t'
             'd0_paf_identity\tcopies_in_impg_interval(N90/N80,identity_range)\tcopies_genome_wide(N90/N80,identity_range)\trefine_spans_both_ends\tPC1\tPC2\tgfa_max_segment_visits\n')
     for r in hrows: o.write('\t'.join(map(str, r)) + '\n')
 with open(f'{R}/regions.tsv', 'w') as o:

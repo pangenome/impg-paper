@@ -123,7 +123,8 @@ In CUP1 (chrVIII:213042-233213, 20171 bp) COSIGT's BBF call CIH#1/CIH#1 scores 0
 
 ### COSIGT vs impg
 
-The 284 regions (`00-regions.sh`) are impg's own genotyping windows.
+The 284 regions (`00-regions.sh`) are impg's own genotyping windows, with impg d98a430 on partitions of `impg partition -d 20k`.
+Since 2026-12-27 the draft compares the two programs on the 538 windows of impg 71b79f3 with `-d 25k` (`/home/guarracino/git/impg-paper/experiments/fig4-independent-reads`), 257 of them the same as here.
 impg genotype-infer turns each of the 124 partitions of partitions.ref-first.bed into windows from the rows on the contig of its first row (the longest S288C#0 row when the partition has one), merging rows that touch and naming separate blocks `<partition>#part<i>`; 113 partitions start with an S288C#0 row, which gives 289 S288C#0 windows, 2 of them on chrMT.
 The other 446 of the 735 S288C#0 rows lie on another S288C#0 contig than the first row of their partition and give no window.
 all.bed keeps the 284 windows with a d98a430 sim.30 call, after leaving out chrMT; the 3 windows without a sim.30 call are chrIV:1030749-1030770 (21 bp), chrX:459749-459769 (20 bp) and chrXV:3177-10984 (7807 bp).

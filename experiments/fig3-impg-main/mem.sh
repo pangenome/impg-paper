@@ -22,17 +22,17 @@ refp=$(awk -F'\t' '$1 == "P" && index($2, "S288C#0#chrV") == 1 {print $2; exit}'
 m chrV.gfa2vcf impg gfa2vcf -g "$M/chrV.gfa" -r "$refp" -o "$M/chrV.vcf" -t "$T"
 m index.giant impg index -a "$I/in/wfmash.giant_0.99.paf" -i "$M/giant.impg" --sequence-files "$FA" -f -t "$T"
 mkdir -p "$M/gfa"
-m partition.gfa impg partition -a "$I/in/wfmash.giant_0.99.paf" -i "$M/giant.impg" --sequence-files "$FA" -w 100000 -d 20k -o gfa --separate-files --output-folder "$M/gfa" --deterministic -t "$T"
+m partition.gfa impg partition -a "$I/in/wfmash.giant_0.99.paf" -i "$M/giant.impg" --sequence-files "$FA" -w 100000 -d 25k -o gfa --separate-files --output-folder "$M/gfa" --deterministic -t "$T"
 find "$M/gfa" -name '*.gfa' | sort -V > "$M/gfa.list"
 m lace impg lace -l "$M/gfa.list" -o "$M/laced.gfa" --compress none --sequence-files "$FA" --fill-gaps 2 --deterministic -t "$T"
 rm -r "$M/gfa" "$M/laced.gfa"
 m index.fastga impg index -a "$I/in/fastga.none.paf" -i "$M/fastga.impg" --sequence-files "$FA" -f -t "$T"
 while IFS=$'\t' read -r ctg a b name gs ge <&5; do
-  m region.$name.gfa impg query -a "$I/in/fastga.none.paf" -i "$M/fastga.impg" --sequence-files "$FA" -r "$ctg:$a-$b" -d 10k -o gfa --deterministic --force-large-region -O "$M/$name" -t "$T"
+  m region.$name.gfa impg query -a "$I/in/fastga.none.paf" -i "$M/fastga.impg" --sequence-files "$FA" -r "$ctg:$a-$b" -d 25k -o gfa --deterministic --force-large-region -O "$M/$name" -t "$T"
 done 5< "$I/in/candidates.bed"
 for s in none tree_5_2_0.05 giant_0.99; do
   m part.$s.index impg index -a "$I/part/in/wfmash.$s.paf" -i "$M/$s.impg" --sequence-files "$I/part/in/yeast12nd.fa" -f -t "$T"
-  m part.$s.bed impg partition -a "$I/part/in/wfmash.$s.paf" -i "$M/$s.impg" --sequence-files "$I/part/in/yeast12nd.fa" -w 100000 -d 20k -o bed --output-folder "$M/part.$s" -t "$T"
+  m part.$s.bed impg partition -a "$I/part/in/wfmash.$s.paf" -i "$M/$s.impg" --sequence-files "$I/part/in/yeast12nd.fa" -w 100000 -d 25k -o bed --output-folder "$M/part.$s" -t "$T"
 done
 cat mem.tsv >&2
 log "end mem.sh"

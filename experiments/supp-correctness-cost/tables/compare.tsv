@@ -1,13 +1,19 @@
 a	b	rows_a	rows_b	rows_equal	half	pairs_a	pairs_b	only_a	only_a_right	only_b	only_b_right
-FastGA, a5e607e	FastGA, 9d150ec	331334	331334	331334	tuning	121427	121427	0	0	0	0
-FastGA, a5e607e	FastGA, 9d150ec	331334	331334	331334	holdout	155292	155292	0	0	0	0
-SYNG with gap 30000, a5e607e	SYNG, prototype (9042ca6 and offline join)	461752	461752	461752	tuning	119784	119784	0	0	0	0
-SYNG with gap 30000, a5e607e	SYNG, prototype (9042ca6 and offline join)	461752	461752	461752	holdout	154802	154801	1	1	0	0
-SYNG with gap 30000, a5e607e	SYNG with gap 30000, 7c5922d (PR 470)	461752	461752	461752	tuning	119784	119784	0	0	0	0
-SYNG with gap 30000, a5e607e	SYNG with gap 30000, 7c5922d (PR 470)	461752	461752	461752	holdout	154802	154802	0	0	0	0
-SYNG, default gap 50000	SYNG with gap 30000, a5e607e	461991	461752	461000	tuning	119791	119784	8	2	1	1
-SYNG, default gap 50000	SYNG with gap 30000, a5e607e	461991	461752	461000	holdout	154803	154802	2	1	1	0
-FastGA, refine counts haplotypes	FastGA, refine counts sequences	331334	331334	331334	tuning	121427	121429	0	0	2	2
-FastGA, refine counts haplotypes	FastGA, refine counts sequences	331334	331334	331334	holdout	155292	155292	0	0	0	0
-SYNG, refine counts haplotypes	SYNG, refine counts sequences	461991	461991	461991	tuning	119791	119791	0	0	0	0
-SYNG, refine counts haplotypes	SYNG, refine counts sequences	461991	461991	461991	holdout	154803	154803	0	0	0	0
+FastGA, -d 10k, a5e607e	FastGA, -d 10k	331334	331334	331334	tuning	121427	121429	0	0	2	2
+FastGA, -d 10k, a5e607e	FastGA, -d 10k	331334	331334	331334	holdout	155292	155292	0	0	0	0
+SYNG, gap 30000, -d 10k, a5e607e	SYNG, gap 30000, -d 10k	461752	461752	461752	tuning	119784	119784	0	0	0	0
+SYNG, gap 30000, -d 10k, a5e607e	SYNG, gap 30000, -d 10k	461752	461752	461752	holdout	154802	154802	0	0	0	0
+FastGA, -d 10k	FastGA, -d 25k	331334	330999	330671	tuning	121429	121487	0	0	58	52
+FastGA, -d 10k	FastGA, -d 25k	331334	330999	330671	holdout	155292	155368	0	0	76	71
+FastGA without filter, -d 10k	FastGA without filter, -d 25k	421186	419204	417376	tuning	124242	124378	0	0	136	121
+FastGA without filter, -d 10k	FastGA without filter, -d 25k	421186	419204	417376	holdout	158603	158691	0	0	88	76
+SYNG, gap 30000, -d 10k	SYNG, gap 30000, -d 25k	461752	456630	446529	tuning	119784	119803	21	9	40	5
+SYNG, gap 30000, -d 10k	SYNG, gap 30000, -d 25k	461752	456630	446529	holdout	154802	154796	44	12	38	7
+SYNG, default gap 50000, -d 25k	SYNG, gap 30000, -d 25k	456762	456630	455408	tuning	119812	119803	9	1	0	0
+SYNG, default gap 50000, -d 25k	SYNG, gap 30000, -d 25k	456762	456630	455408	holdout	154798	154796	3	1	1	0
+FastGA, -d 25k	FastGA with only the 1:1 filter, -d 25k	330999	339196	330830	tuning	121487	122233	8	2	754	516
+FastGA, -d 25k	FastGA with only the 1:1 filter, -d 25k	330999	339196	330830	holdout	155368	156455	5	0	1092	662
+FastGA, -d 25k	FastGA with only the scaffold filter, -d 25k	330999	346860	328991	tuning	121487	122805	11	8	1329	1001
+FastGA, -d 25k	FastGA with only the scaffold filter, -d 25k	330999	346860	328991	holdout	155368	157011	3	0	1646	1078
+FastGA, -d 25k	FastGA without filter, -d 25k	330999	419204	328428	tuning	121487	124378	0	0	2891	1731
+FastGA, -d 25k	FastGA without filter, -d 25k	330999	419204	328428	holdout	155368	158691	0	0	3323	1801

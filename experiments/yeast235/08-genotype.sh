@@ -3,7 +3,7 @@
 # Samples: (a) reads simulated from both haplotypes of HELDOUT (a ScRAP strain left out of the panel) at SIM_DEPTHS,
 # wgsim 2x150 bp, insert 400 +- 50 bp, base error 0.001, no mutations, fixed seeds; (b) the public Illumina reads of
 # SRA_STRAIN (ENA SRA_RUN), a panel strain. Pipeline per sample: impg map -o pack and -o gaf, then impg genotype-infer
-# on the panel partitions (impg partition of the SYNG panel from the REF_HAP contigs, -w 100 kb -d 20k, rows reordered so
+# on the panel partitions (impg partition of the SYNG panel from the REF_HAP contigs, -w 100 kb -d $MERGE_D, rows reordered so
 # that each partition is typed on its longest REF_HAP row), ploidy 2, beam stitching (settings of the genotype-infer
 # benchmark, notes 2026-12-07). Scoring (genotype_score.py): a call is correct when each called haplotype is, within
 # 0.001 identity, the panel haplotype closest to one true haplotype (identity from a FastGA alignment of the panel and the
@@ -65,7 +65,7 @@ done
 
 # 3. panel partitions, typed on REF_HAP
 grep "^$REF_HAP#" "$PFA.fai" | cut -f1 > "$GT/start.txt"
-timed "$T" genotype.partition "$IMPG" partition -a "$PANEL" --sequence-files "$PFA" --starting-sequences-file "$GT/start.txt" -w 100000 -d 20k -o bed --output-folder "$GT" -t "$THREADS" > "$GT/partition.log" 2>&1
+timed "$T" genotype.partition "$IMPG" partition -a "$PANEL" --sequence-files "$PFA" --starting-sequences-file "$GT/start.txt" -w 100000 -d $MERGE_D -o bed --output-folder "$GT" -t "$THREADS" > "$GT/partition.log" 2>&1
 python3 -I - "$GT/partitions.bed" "$REF_HAP#" > "$GT/partitions.ref-first.bed" <<'EOF'
 import sys, collections
 rows, order = collections.defaultdict(list), []

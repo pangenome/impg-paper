@@ -1,50 +1,64 @@
 #!/usr/bin/env bash
-# Fig. 4b with Illumina reads independent of the assembly: strain CIH (PB12), panel haplotypes CIH#1 and CIH#2.
-# Reads: 1,011 Genomes run ERR1309301 (PRJEB13017, Peter 2018), not used by ScRAP to build, phase or polish CIH.
-# Control: ScRAP's own CIH run ERR8603902 (PRJEB50706), the reads ScRAP used for Pilon, phasing and Hapo-G (circular, as AIS).
-# Same panel, partitions and genotype-infer command as fig4-nodeweight r464 (impg 9d150ec defaults); sra.AIS remapped with
-# 9d150ec to check that the 22ea631 packs and GAFs of r464 are reproduced. Scored against the draft truth as fallback.sh.
-# lambda01, cores 64-127, 32 threads. Usage: run.sh
+# Fig. 4a and 4b: impg genotype (71b79f3, defaults) on the SYNG panel of 7 S. cerevisiae haplotypes (panel of ../fig4-nodeweight/run.sh).
+# Samples: reads simulated from the left-out strain BBF (sim.*, made by ../yeast235/08-genotype.sh), public reads of CIH (PB12) that no step of
+# its assembly used (sra.CIH, 1,011 Genomes run ERR1309301, PRJEB13017, Peter 2018) and their first pairs (sra.CIH.sub, sub.sh), and two
+# circular controls, the reads that ScRAP used for Pilon, phasing and Hapo-G: ctl.CIH-ScRAP (ERR8603902, PRJEB50706) and sra.AIS (ERR8603840).
+# Positive controls: reads simulated from two strains of the panel (pos.*, ../genotype-cosigt/01-positive-control.sh).
+# Regions: impg partition with -d $MERGE_D (25k, the figure) and -d 20k (the figure until 2026-12-27), the same impg for both.
+# Truth of the figure: FastGA alignment of panel and BBF (yeast12nd eval, impg e1aad21), read with impg d98a430.
+# lambda01, cores 64-127 and 192-255, 32 threads. Usage: run.sh   (after fetch.sh)
 set -euxo pipefail
-source /mnt/nvme3n1/guarracino/impg-paper/yeast235/scripts/config.sh
-CORES=64-127
-IMPG=$ROOT/impg-9d150ec/target/release/impg; IMPG0=$ROOT/impg-d98a430/target/release/impg
-W=$ROOT/analysis/yeast12/genotype-22ea631; R464=$W/r464; G=$ROOT/analysis/yeast12nd/genotype
-PFA=$ROOT/input/yeast12-cer.fa; PANEL=$W/syng/yeast12-cer.syng; PART=$W/partitions.ref-first.bed
-O=$ROOT/analysis/yeast12/fig4-indep; T=$O/steps.tsv; RD=$ROOT/reads
-mkdir -p "$O"
-log "start fig4-independent-reads: impg $IMPG ($("$IMPG" --version), commit $(git -C "$ROOT/impg-9d150ec" rev-parse HEAD), md5 $(md5sum < "$IMPG" | cut -c1-8)), panel $PANEL, partitions $PART, out $O, cores $CORES, threads $THREADS"
-# 1. reads from ENA, md5 checked
+S=$(cd "$(dirname "$0")" && pwd); source "$S/../yeast235/config.sh"
+export IMPG=$ROOT/ci-tmp/d25k/impg-71b79f3/target/release/impg; IMPG0=$ROOT/impg-d98a430/target/release/impg
+export PFA=$ROOT/input/yeast12-cer.fa PANEL=$ROOT/analysis/yeast12/genotype-22ea631/syng/yeast12-cer.syng CPUS=64-127,192-255
+export Y=$ROOT/analysis/yeast12/genotype O=$ROOT/analysis/yeast12/fig4-indep W=$ROOT/ci-tmp/d25k/fig4 T=$ROOT/ci-tmp/d25k/fig4/steps.tsv
+export P=$ROOT/ci-tmp/genotype-check/posctl; G=$ROOT/analysis/yeast12nd/genotype; RD=$ROOT/reads
+SAMPLES="sim.2 sim.5 sim.10 sim.30 sra.AIS sra.CIH sra.CIH.sub ctl.CIH-ScRAP pos.AIS.10 pos.AIS.30 pos.S288C.10 pos.S288C.30"
+mkdir -p "$O" "$W/map"
+log "start fig4: impg $("$IMPG" --version), commit $(git -C "${IMPG%/target/*}" rev-parse HEAD), md5 $(md5sum < "$IMPG" | cut -c1-8), panel $PANEL, truth $G/eval, samples $SAMPLES, out $W, CPUs $CPUS"
+# 1. reads of CIH from the ENA files (md5 checked)
 declare -A RUN=([sra.CIH]=ERR1309301 [ctl.CIH-ScRAP]=ERR8603902)
 declare -A MD5=([ERR1309301]="9254541e14092eccfd4ceb8624c5f121 80017132c61bd1fcfde4b61bb01619b1" [ERR8603902]="44badf4cc8996fc36138add78db2823a a7f32d205a20390a9f6774603b9011ae")
 for s in sra.CIH ctl.CIH-ScRAP; do
+  [ ! -s "$O/$s.readstats.tsv" ] || { log "$s: reads exist, $(paste -sd' ' "$O/$s.readstats.tsv") (reads, bp)"; continue; }
   r=${RUN[$s]}
-  for i in 1 2; do
-    f=$RD/${r}_$i.fastq.gz; want=$(echo ${MD5[$r]} | cut -d' ' -f$i)
-    [ -s "$f" ] && [ "$(md5sum "$f" | cut -d' ' -f1)" = "$want" ] || curl -fsS --retry 5 -o "$f" "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/${r:0:6}/00${r: -1}/$r/${r}_$i.fastq.gz"
-    [ "$(md5sum "$f" | cut -d' ' -f1)" = "$want" ] || { log "$f: md5 differs from ENA $want"; exit 1; }
-  done
+  for i in 1 2; do [ "$(md5sum "$RD/${r}_$i.fastq.gz" | cut -d' ' -f1)" = "$(echo ${MD5[$r]} | cut -d' ' -f$i)" ] || { log "$r $i: md5 differs from ENA"; exit 1; }; done
   cat "$RD/${r}"_[12].fastq.gz > "$O/$s.fq.gz"
   zcat "$O/$s.fq.gz" | awk 'NR % 4 == 2 {n++; bp += length($0); l[length($0)]++} END {print n "\t" bp; for (k in l) print "len\t" k "\t" l[k] > "/dev/stderr"}' > "$O/$s.readstats.tsv" 2> "$O/$s.readlen.tsv"
-  log "$s ($r): $(cut -f1 "$O/$s.readstats.tsv") reads, $(cut -f2 "$O/$s.readstats.tsv") bp, read lengths (top 3): $(sort -k3,3nr "$O/$s.readlen.tsv" | head -3 | cut -f2,3 | tr '\t\n' ': ')"
 done
-ln -sf "$ROOT/analysis/yeast12/genotype/sra.AIS.fq.gz" "$O/sra.AIS.fq.gz"; cp "$W/sra.AIS.readstats.tsv" "$O/"
-# 2. map and genotype-infer, as run.sh step 3 and fallback.sh
-for s in sra.AIS sra.CIH ctl.CIH-ScRAP; do
-  timed "$T" "$s.map.pack" taskset -c $CORES "$IMPG" map -a "$PANEL" -q "$O/$s.fq.gz" -o pack -O "$O/$s.pack" -t "$THREADS" > "$O/$s.map.pack.log" 2>&1
-  timed "$T" "$s.map.gaf" taskset -c $CORES "$IMPG" map -a "$PANEL" -q "$O/$s.fq.gz" -o gaf -O "$O/$s.gaf" -t "$THREADS" > "$O/$s.map.gaf.log" 2>&1
-  timed "$T" "$s.infer" taskset -c $CORES "$IMPG" genotype-infer -a "$PANEL" -p "$O/$s.pack" --gaf "$O/$s.gaf" --partitions "$PART" --ploidy 2 --stitch beam --switch-penalty 20 \
-    --emit-mosaic "$O/$s.mosaic.tsv" --sequence-files "$PFA" -t "$THREADS" -O "$O/$s.calls.tsv" > "$O/$s.infer.log" 2>&1
-  log "$s: $(grep -vc '^#' "$O/$s.calls.tsv") calls, NO_CALL $(grep -c NO_CALL "$O/$s.calls.tsv"), fallback warnings $(awk '/ranking with the unweighted cosine/ {n++} END {print n + 0}' "$O/$s.infer.log")"
+bash "$S/sub.sh"
+# 2. regions: one row of S288C#0 (the longest) first in each partition, so that impg genotype types S288C#0 where it can
+regions() {
+  mkdir -p "$W/$1"
+  timed "$T" "partition.$1" taskset -c $CPUS nice -n 10 "$IMPG" partition -a "$PANEL" --sequence-files "$PFA" --starting-sequences-file "$Y/start.txt" -w 100000 -d "$1" -o bed --output-folder "$W/$1" -t "$THREADS" > "$W/$1/partition.log" 2>&1
+  python3 -I - "$W/$1/partitions.bed" "$REF_HAP#" > "$W/$1/partitions.ref-first.bed" <<'EOF'
+import sys, collections
+rows = collections.defaultdict(list)
+for l in open(sys.argv[1]): f = l.rstrip('\n').split('\t'); rows[f[3]].append(f)
+n = 0
+for r in rows.values():
+    s = [x for x in r if x[0].startswith(sys.argv[2])]
+    if s: n += 1; first = max(s, key=lambda x: int(x[2]) - int(x[1])); r = [first] + [x for x in r if x is not first]
+    for x in r: print('\t'.join(x))
+print(f'{len(rows)} partitions, {n} typed on {sys.argv[2]}', file=sys.stderr)
+EOF
+  log "-d $1: $(wc -l < "$W/$1/partitions.ref-first.bed") rows"
+}
+for d in 20k $MERGE_D; do regions $d; done
+# 3. map every sample once, 4 at a time; 4. impg genotype on both sets of regions, 8 at a time
+fq() { case $1 in sim.*) echo "$Y/$1.fq";; sra.AIS) echo "$Y/$1.fq.gz";; pos.*) echo "$P/$1.fq";; *) echo "$O/$1.fq.gz";; esac; }
+map() { timed "$T" "map.$1.$2" taskset -c $CPUS nice -n 10 "$IMPG" map -a "$PANEL" -q "$(fq "$1")" -o "$2" -O "$W/map/$1.$2" -t 8 > "$W/map/$1.$2.log" 2>&1; }
+genotype() {
+  timed "$T" "genotype.$2.$1" taskset -c $CPUS nice -n 10 "$IMPG" genotype -a "$PANEL" -p "$W/map/$1.pack" --gaf "$W/map/$1.gaf" --partitions "$W/$2/partitions.ref-first.bed" --ploidy 2 --stitch beam --switch-penalty 20 \
+    --emit-mosaic "$W/$2/$1.mosaic.tsv" -t 4 -O "$W/$2/$1.calls.tsv" > "$W/$2/$1.genotype.log" 2>&1
+  log "$1 -d $2: $(grep -vc '^#' "$W/$2/$1.calls.tsv") windows, NO_CALL $(awk '/NO_CALL/ {n++} END {print n + 0}' "$W/$2/$1.calls.tsv")"; }
+export -f log timed fq map genotype
+for s in $SAMPLES; do printf '%s\n' "$s pack" "$s gaf"; done | xargs -P 4 -L 1 bash -euc 'map "$0" "$1"'
+for s in $SAMPLES; do printf '%s\n' "$s 20k" "$s $MERGE_D"; done | xargs -P 8 -L 1 bash -euc 'genotype "$0" "$1"'
+# 5. score
+for d in 20k $MERGE_D; do
+  spec=""; for s in $SAMPLES; do case $s in sim.*) t="$HELDOUT#1,$HELDOUT#2";; *AIS*) t="AIS#1,AIS#2";; *CIH*) t="CIH#1,CIH#2";; *) t="$REF_HAP,$REF_HAP";; esac; spec+="$s=$W/$d/$s.mosaic.tsv=$t "; done
+  timed "$T" "score.$d" taskset -c $CPUS nice -n 10 python3 -I "$HERE/genotype_score.py" "$IMPG0" "$G/eval/aln/alignments.paf" "$G/eval/eval.impg" "$G/eval.fa" "$G/panel.haplotypes.txt" "$W/$d/score" "$spec" > "$W/$d/score.log" 2>&1
+  log "-d $d: $(cut -f1,14 "$W/$d/score/summary.tsv" | tail -n +2 | tr '\t\n' ' ,')"
 done
-# check: 9d150ec map of AIS = 22ea631 map of r464 (sorted, map row order is not deterministic), and the same calls as r464
-for x in pack gaf; do log "sra.AIS $x sorted md5: 9d150ec $(sort "$O/sra.AIS.$x" | md5sum | cut -c1-8), 22ea631 $(sort "$W/sra.AIS.$x" | md5sum | cut -c1-8)"; done
-log "sra.AIS calls rows not in r464: $(awk '/^#/ {next} NR == FNR {a[$0]; next} !($0 in a) {n++} END {print n + 0}' "$R464/sra.AIS.calls.tsv" "$O/sra.AIS.calls.tsv")"
-# 3. score: r464 simulated mosaics + the three read sets, truth of the draft (yeast12nd eval, impg d98a430)
-for s in sim.2 sim.5 sim.10 sim.30; do cp "$R464/$s.mosaic.tsv" "$R464/$s.calls.tsv" "$O/"; cp "$W/$s.readstats.tsv" "$O/"; done
-spec=""; for s in sim.2 sim.5 sim.10 sim.30; do spec+="$s=$O/$s.mosaic.tsv=$HELDOUT#1,$HELDOUT#2 "; done
-spec+="sra.AIS=$O/sra.AIS.mosaic.tsv=AIS#1,AIS#2 sra.CIH=$O/sra.CIH.mosaic.tsv=CIH#1,CIH#2 ctl.CIH-ScRAP=$O/ctl.CIH-ScRAP.mosaic.tsv=CIH#1,CIH#2"
-timed "$T" score taskset -c $CORES python3 -I "$HERE/genotype_score.py" "$IMPG0" "$G/eval/aln/alignments.paf" "$G/eval/eval.impg" "$G/eval.fa" "$G/panel.haplotypes.txt" "$O/score" "$spec" > "$O/score.log" 2>&1
-log "summary: $(cut -f1,14 "$O/score/summary.tsv" | tail -n +2 | tr '\n' ' '); r464: $(cut -f1,14 "$R464/score12nd/summary.tsv" | tail -n +2 | tr '\n' ' ')"
-echo 0 > "$O/done"
-log "end fig4-independent-reads"
+log "end fig4"

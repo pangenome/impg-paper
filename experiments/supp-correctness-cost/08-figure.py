@@ -17,8 +17,10 @@ plt.rcParams.update({'font.size': FS, 'axes.titlesize': FS, 'axes.labelsize': FS
                      'xtick.major.size': 2, 'ytick.major.size': 2, 'axes.spines.top': False, 'axes.spines.right': False,
                      'pdf.fonttype': 42, 'font.family': 'DejaVu Sans', 'text.color': INK, 'axes.labelcolor': INK})
 W, H = 7.0, 1.95
-INPUTS = [('paf.d10k', 'FastGA alignments', dict(color='#0b3d82', marker='o')), ('syng.g50000.d10k', 'SYNG index', dict(color='#257de0', marker='o', markerfacecolor='white'))]
+INPUTS = [('paf.d25k', 'FastGA alignments', dict(color='#0b3d82', marker='o')), ('syng.g30000.d25k', 'SYNG index', dict(color='#257de0', marker='o', markerfacecolor='white'))]
+TABLE = INPUTS + [('syng.g50000.d25k', 'SYNG index, default gap 50000', None), ('paf.raw.d25k', 'FastGA alignments before the filter', None)]   # the last two only in tables/correctness.tsv
 STRATA = [('all', 'all regions'), ('unique', 'unique sequence'), ('ty', 'Ty elements'), ('subtelomere', 'subtelomeres')]
+DODGE = {'exact': 1, 'shred': 1.15, 'approx': 1 / 1.15}   # sideways shift, so that symbols and bars do not touch
 PROGRAMS = [('exact', 'impg, exact', dict(color='#0b3d82', marker='o')), ('shred', 'Shredtools', dict(color='#8a8a8a', marker='s')), ('approx', 'impg, approximate', dict(color='#0b3d82', marker='^', linestyle=(0, (3, 1.5))))]
 SIZES = [(10000, '10 kb'), (100000, '100 kb'), (1000000, '1 Mb'), (10000000, '10 Mb')]
 metrics, place, copies, human, out = sys.argv[1:]
@@ -31,7 +33,7 @@ cp = {(r['setting'], r['stratum']): r for r in rd(copies)}
 v = {}
 with open(f'{out}/tables/correctness.tsv', 'w') as f:
     f.write('input\tstratum\tregions\thomologs\tfound\tfound_pct\tlisted_elsewhere\textra_calls\treturned_bases\tbases_outside\toutside_pct\toutside_in_copies\tin_copies_pct\n')
-    for s, name, _ in INPUTS:
+    for s, name, _ in TABLE:
         for t, _ in STRATA:
             r = {k: int(m[s, t][k]) for k in ('regions', 'truth_span', 'tp', 'fp', 'out_bp', 'overlap_bp')}; miss = r['out_bp'] - r['overlap_bp']
             found, other, n, c = (int(x) for x in (pl[s, t]['found'], pl[s, t]['elsewhere'], pl[s, t]['homologs'], cp[s, t]['outside_in_copies']))
@@ -60,7 +62,7 @@ for i, (x, lim, step, lab) in enumerate(((0.95, (60, 100), 10, 'minimap2 homolog
 fig.legend(*ax.get_legend_handles_labels(), loc='upper center', bbox_to_anchor=(2.53 / W, 1 - 0.23 / H), ncol=2, frameon=False, handletextpad=0.1, columnspacing=1.5, borderaxespad=0, borderpad=0)
 ax = box(4.86, 1.36, 0.25)
 for p, name, st in PROGRAMS:
-    x, y = [z for z, _ in SIZES], np.array([c[p, z] for z, _ in SIZES])
+    x, y = [z * DODGE[p] for z, _ in SIZES], np.array([c[p, z] for z, _ in SIZES])
     ax.vlines(x, y[:, 1], y[:, 2], color=st['color'], linewidth=0.8, zorder=2); ax.plot(x, y[:, 0], markersize=4, linewidth=1.2, markeredgewidth=0, zorder=3, clip_on=False, **st)
     ax.annotate(name.replace(', ', ',\n'), (x[-1], y[-1, 0]), xytext=(6, 0), textcoords='offset points', va='center', fontsize=FN, annotation_clip=False)
 ax.set_xscale('log'); ax.set_yscale('log'); ax.minorticks_off(); ax.set_xticks([z for z, _ in SIZES]); ax.set_xticklabels([l for _, l in SIZES]); ax.set_yticks([0.1, 1, 10]); ax.set_yticklabels(['0.1', '1', '10'])

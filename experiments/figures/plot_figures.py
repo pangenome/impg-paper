@@ -29,7 +29,7 @@ QUERY_PDF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fig2
 FIG5_INPUT = 'fastga.none.paf'       # alignment set of Fig. 5
 FIG5_RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sub48', 'results')  # the 48 haplotypes of Fig. 5, tables of experiments/sub48
 FIG5_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'figures', 'data', 'sub48')  # the tables of Fig. 5 made by run-sub48.sh
-GENOTYPE_SAMPLE = 'sra.AIS'          # public reads of Fig. 4b
+GENOTYPE_SAMPLE = 'sra.CIH'          # public reads of Fig. 4b (experiments/fig4-independent-reads)
 HUMAN_TSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'genotype-human', 'tables', 'tests.accuracy.tsv')  # Fig. 4c and d
 HUMAN_TOOLS = [('cosigt', 'COSIGT'), ('locityper-1.8.2', 'Locityper'), ('impg.fastga', 'impg, FastGA'), ('impg.wfmash', 'impg, wfmash'), ('impg.syng', 'impg, SYNG')]
 # Classes and colours of the COSIGT paper (its Fig. 2b and 2c), with its two lowest QV ratios in one class (at most 1% of the sample-regions)
@@ -52,7 +52,7 @@ COST_STEPS = [  # Supp. Fig. S1a: label, step (align:ALIGNER/SPARSIFY/FORMAT, sy
     ('align, wfmash, sparse, 5 nearest', 'align:wfmash/tree_5_2_0.05/paf'),
     ('SYNG index', 'syng'),
     ('impg index, FastGA PAF', 'index.fastga.none.paf'),
-    ('query, CUP1', 'region.fastga.none.paf.CUP1.query.d10k'),
+    ('query, CUP1', 'region.fastga.none.paf.CUP1.query.d25k'),
     ('partition, BED', f'graph.{GRAPH_INPUT}.partition.bed'),
     ('partition, graphs', f'graph.{GRAPH_INPUT}.partition.gfa'),
     ('lace', f'graph.{GRAPH_INPUT}.lace'),
@@ -143,7 +143,7 @@ for i, name in enumerate(REGIONS):
     g = regrows[name]
     y = {h: k for k, h in enumerate(HAPS)}
     log(f'Fig. 2 {name} {ctg}:{a}-{b}: ' + '; '.join(f"{h} copies {ncopies(rows[h]['copies_in_impg_interval(N90/N80,identity_range)'])} "
-        f"genome-wide {ncopies(rows[h]['copies_genome_wide(N90/N80,identity_range)'])} bp {rows[h]['d10k_bp']} id {rows[h]['d0_paf_identity']} "
+        f"genome-wide {ncopies(rows[h]['copies_genome_wide(N90/N80,identity_range)'])} bp {rows[h]['merged_bp']} id {rows[h]['d0_paf_identity']} "
         f"spans {rows[h]['refine_spans_both_ends']}" for h in HAPS))
     # b: copies and identity
     ax = fig.add_subplot(gs[i, 0])
@@ -154,7 +154,7 @@ for i, name in enumerate(REGIONS):
     xmax = max(call + cin) + 0.5
     for k, h in enumerate(HAPS):
         idn = rows[h]['d0_paf_identity']
-        lab = 'query' if h == REF else ('none' if rows[h]['d10k_intervals'] == '0' else f'{100 * float(idn):.1f}%')
+        lab = 'query' if h == REF else ('none' if rows[h]['merged_intervals'] == '0' else f'{100 * float(idn):.1f}%')
         ax.text(1.04, k, lab, va='center', fontsize=FN, color=GREY, transform=ax.get_yaxis_transform(), clip_on=False)
     ax.text(1.04, -1.1, 'identity', va='bottom', fontsize=FN, color=GREY, transform=ax.get_yaxis_transform(), clip_on=False)
     ax.set_yticks(range(NHAP)); ax.set_yticklabels(HAPS); ax.set_ylim(NHAP - 0.5, -0.5); ax.set_xlim(0, xmax)

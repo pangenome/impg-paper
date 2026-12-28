@@ -16,7 +16,7 @@ FA=$ROOT/input/$SUB.fa
 SFA=$ROOT/input/$SUB-cer.fa
 SYNG=$ROOT/syng/$SUB-cer/$SUB-cer.syng
 W=100000
-D=20k
+D=$MERGE_D
 T=$A/steps.tsv
 mkdir -p "$G"
 log "start 06-graph: subset $SUB, partition -w $W -d $D, impg $IMPG, PGGB $TOOLS/pggb"

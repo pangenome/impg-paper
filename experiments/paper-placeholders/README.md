@@ -1,11 +1,10 @@
 # paper-placeholders: numbers for the draft placeholders Y3, Y4, Y7, Y8
 
 ## Y4: variants by type (Fig. 3d, 3e)
-`y4-run.sh` (octopus07) runs `y4-types.py` on the Fig. 3 VCFs of impg 69a9964 (experiments/fig3-impg-main, commits a023a1f, e7af3b9): the chrV strict VCFs after `vcfbub -l 0 -a 10000` and vcfwave (impg and PGGB), and the 5 impg region VCFs of Fig. 3e (raw gfa2vcf).
+`y4-run.sh` (octopus07) runs `y4-types.py` on the Fig. 3 VCFs of experiments/fig3-impg-main: the chrV strict VCFs after `vcfbub -l 0 -a 10000` and vcfwave (impg 69a9964 and PGGB, commits a023a1f, e7af3b9), and the 5 region VCFs of Fig. 3e (raw gfa2vcf, impg 71b79f3 with `-d 25k`).
 Counts are unique (POS, REF, ALT) alleles. Types as indel-concordance/compare.py, with its `other` split into mnp (same length > 1) and complex; `_gt50` = length change > 50 bp.
-The chrV rows equal results/strict-vcfbub/strict.tsv (strict all, snv, indel, indel_>50, other = mnp + complex), and the region rows equal results/regions.vcf.tsv (snv; indel + other).
-Table: tables/y4.types.tsv, log tables/y4-run.log.
-The run log (y4-run.log) stays on octopus07:/scratch/guarracino/tmp/impg-paper/paper-placeholders/ (*.log is gitignored).
+The chrV rows equal strict.tsv (strict all, snv, indel, indel_>50, other = mnp + complex) of experiments/figures/data/yeast12nd/graph/chrV/strict/, and the region rows equal region/regions.tsv of the same folder (snv, and indel + other), except CUP1, where regions.tsv counts one allele twice (1,690 against 1,689).
+Table: tables/y4.types.tsv (2026-12-27). The run log is octopus:/moosefs/guarracino/tmp/impg-paper/d25k-fig2and3/y4/y4-run.log (*.log is gitignored).
 
 ## Y3: bp recall of sparse wfmash sets against all pairs, per transitive depth (Supp. Fig. S1c)
 `y3-align.sh SPARSIFY THREADS` (octopus06 none, octopus07 giant:0.99, octopus10 tree:5:2:0.05, 46 threads, impg 9d150ec with the wfmash of the 69a9964 build, same Cargo.lock apart from gfasort) aligns scrap135-outgroups.fa (sha256 2dd851a6ae7b) as yeast235/02-align.sh, indexes the PAF, and projects the 128 100-kb tiles of S288C#0 (nuclear) with `impg query -b tiles.bed -d 0 -x -m 1,2,3 -o bed`, as yeast235/05-region.sh.

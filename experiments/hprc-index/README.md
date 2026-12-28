@@ -5,11 +5,11 @@ Question: how much does it cost to index all 466 HPRC release 2 TPA (tracepoint 
 ## Setup
 
 - impg main 9d150ec (`/moosefs/guarracino/tools/impg-main-9d150ec/impg`, built on octopus01 by `scripts/00-build.sh`, PORTABLE=1).
-- Shredtools v0.2.0 (GitHub tag, 3962c32, 2026-12-18) with mumemto 1.4.2 and numpy 2.4.6, conda env `/moosefs/guarracino/tmp/impg-paper/hprc-index/shredtools-env` (`scripts/01-env.sh`). Bioconda has only 0.1.0.
+- Shredtools v0.2.0 (GitHub tag, 3962c32, 2026-12-18) with mumemto 1.4.2 and numpy 2.4.6, conda env `/moosefs/guarracino/tmp/impg-paper/hprc-index/shredtools-env` (`scripts/01-env.sh`). Bioconda has only 0.1.0. For `tables/main-a5e607e/` it ran from a copy of this environment on the local disk, and for the other tables from the network storage, where it waits 0.20 s per query for its Python files (part B of `experiments/supp-correctness-cost/README.md`).
 - impg input: the 466 released TPA files (`/moosefs/guarracino/HPRCv2/tpas`, 25,070,431,026 bytes, 389,234,668 records), copied to local disk. PAF input for E1: the 466 merged PAF (`/moosefs/guarracino/tracepoints/hprcv2-25k-pafs`, 389,234,668 records, `tables/paf_records.tsv`).
 - Shredtools input: the published HPRC r2 index `s3://genome-idx/mumemto/hprc/hprcv2_enhanced_merged.bumbl` (31,371,728,522 bytes, 8,103,249 multi-MUMs, 476 sequences), `.bumbl.bi` and `hprcv2.lengths`. This is the index of the Shredtools README demo.
 - Regions: 100 random CHM13 regions per size, 10 kb, 100 kb, 1 Mb, 10 Mb, chr1-22 and X, seed 42 (`scripts/02-regions.py`, `tables/regions.tsv`). Shredtools uses `-s 0` (CHM13 is sequence 0).
-- Queries run one at a time with one thread: `impg query -i INDEX --alignment-list ... -r REGION -o bed -d 10000 -t 1`, exact mode with `--sequence-list` (466 FASTA), approximate mode with `--approximate`, and `shredtools extract BUMBL -s 0 -r REGION -l LENGTHS`. GNU time 1.9 gives wall time and peak RSS.
+- Queries run one at a time with one thread: `impg query -i INDEX --alignment-list ... -r REGION -o bed -d 10000 -t 1` (`-d 25000` in `tables/main-a5e607e/`), exact mode with `--sequence-list` (466 FASTA), approximate mode with `--approximate`, and `shredtools extract BUMBL -s 0 -r REGION -l LENGTHS`. GNU time 1.9 gives wall time and peak RSS.
 - Hosts: octopus09 and octopus10 (same CPU, AMD EPYC 7402P, 48 threads, 377 GB). Each impg vs Shredtools comparison ran on one host. octopus08 ran the PAF index and PAF queries (E1 only).
 
 ## Numbers of impg main 46ffa18 (user 2026-12-26, `scripts/14-main.sh`, `tables/main-46ffa18/`)
@@ -45,17 +45,8 @@ The binary `/moosefs/guarracino/tools/impg-main-a5e607e/impg` is the portable bu
 | index, median of the 3 runs | 135.75 s, 123,282,728 KiB | 110.16 s, 97,010,472 KiB |
 | index file | 33,477,139,154 bytes | 19,054,688,486 bytes |
 
-One query per region, 1 thread, medians of the regions that got an answer (wall time, peak memory):
-
-| region | impg approximate | impg exact | Shredtools v0.2.0 | regions answered by Shredtools |
-|---|---|---|---|---|
-| 10 kb | 0.08 s, 73,616 KiB | 3.23 s, 528,140 KiB | 0.73 s, 123,760 KiB | 93 of 100 |
-| 100 kb | 0.07 s, 69,754 KiB | 3.87 s, 534,122 KiB | 0.72 s, 123,716 KiB | 91 of 100 |
-| 1 Mb | 0.08 s, 69,518 KiB | 4.80 s, 560,116 KiB | 0.72 s, 147,200 KiB | 96 of 100 |
-| 10 Mb | 0.12 s, 70,140 KiB | 4.87 s, 582,224 KiB | 0.75 s, 146,300 KiB | 90 of 100 |
-
-impg answered 100 of 100 regions of every size in both modes. All 1,200 BED files are the same as with 46ffa18.
-The exact mode took longer than with 46ffa18 (3.23, 3.87, 4.80 and 4.87 s against 2.51, 3.16, 3.80 and 3.95 s). The reading of the sequences from network storage causes this, not impg. The measurement is in `experiments/supp-correctness-cost/README.md`.
+We ran the queries of `tables/main-a5e607e/` later with `-d 25000`, on octopus02 with no other job and with a copy of this index (`14-main.sh run a5e607e d25k`), and those of Shredtools in a second job on the same node (`d25k.shred`). `load.tsv` is of these two jobs, and the load during the index runs is in `load.tsv` of commit dd9523b.
+Their times, what each program answers and what the distance changes are in part B of `experiments/supp-correctness-cost/README.md`.
 
 ## A smaller index (user 2026-12-26, `scripts/15` to `20`, `tables/entry-size/`)
 
@@ -150,4 +141,4 @@ Every region gives the same number of rows. The differing rows move one end by 1
 
 ## Scripts
 
-`00-build.sh` build, `01-env.sh` Shredtools env, `02-regions.py` regions, `03-stage.sh` inputs, `04-index.sh` index runs, `05-query.sh` timed queries, `06-count-paf.sh` PAF records, `07-aggregate.py` tables, `08-run.sh` octopus09 driver, `09-e1-paf.sh` octopus08 PAF, `10-octopus10.sh` and `13-octopus10-b.sh` octopus10 drivers, `11-load-sampler.sh` load log, `12-e1-exact.sh` E1 exact queries, `14-main.sh` one impg commit against Shredtools (`submit COMMIT`), `15-entry-build.sh` to `18-entry-equal-rest.sh` the smaller index. Run directory: `/scratch/guarracino/tmp/impg-paper/hprc-index` on each host.
+`00-build.sh` build, `01-env.sh` Shredtools env, `02-regions.py` regions, `03-stage.sh` inputs, `04-index.sh` index runs, `05-query.sh` timed queries, `06-count-paf.sh` PAF records, `07-aggregate.py` tables, `08-run.sh` octopus09 driver, `09-e1-paf.sh` octopus08 PAF, `10-octopus10.sh` and `13-octopus10-b.sh` octopus10 drivers, `11-load-sampler.sh` load log, `12-e1-exact.sh` E1 exact queries, `14-main.sh` one impg commit against Shredtools (`submit COMMIT`, or `submit COMMIT NAME` for only the queries on the index of that commit), `15-entry-build.sh` to `18-entry-equal-rest.sh` the smaller index. Run directory: `/scratch/guarracino/tmp/impg-paper/hprc-index` on each host.

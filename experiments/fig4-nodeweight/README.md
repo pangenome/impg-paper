@@ -6,7 +6,8 @@ Example: at 30X, the fraction of window bp where both called haplotypes are corr
 
 ## Inputs and commands
 
-The draft Fig. 4 comes from `lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12nd/genotype` (impg a39d01a, `experiments/hapseeds/figures-run/data/yeast12nd`).
+On 2026-12-20 the draft Fig. 4 came from `lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12nd/genotype` (impg a39d01a, `experiments/hapseeds/figures-run/data/yeast12nd`).
+Since 2026-12-27 the regions and the numbers of Fig. 4a and 4b come from `/home/guarracino/git/impg-paper/experiments/fig4-independent-reads` (impg 71b79f3, `impg partition -d 25k`), and every number of this README is from `-d 20k`.
 We reran `experiments/yeast235/08-genotype.sh` with impg 22ea631 (`lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/impg-22ea631`) on the same FASTA, reads, packs and partitions (md5 equal), once with `--node-weight none` and once with the default (`run.sh`).
 We scored both against the truth of the draft (FastGA eval alignment of impg e1aad21, scored with impg d98a430, `rescore12nd.sh`).
 Check: 22ea631 `--node-weight none` gives the draft calls and mosaics row for row in 5 of 5 samples, and its Fig. 4 PDF renders pixel-identical to the draft PDF.
@@ -23,7 +24,7 @@ Host: lambda01, cores 64-127, 32 threads, every run.
 | AIS 106X | 0.7959 | 0.7959 | 0.8147 | 95 / 130 | 31.91 / 33.91 |
 
 Peak RSS of genotype-infer: 371 to 386 MB with both weights. Fig. 4b: 597 windows drawn on S288C#0 and 30 on other contigs (draft) against 559 and 9 (sqrt-idf).
-The new Fig. 4 (`drafts/bioinformatics-2027-01/fig/fig4-genotype.pdf`) is drawn by `fig4_only.py` (the Fig. 4 block of `experiments/figures/plot_figures.py`, unchanged) from `data/sqrt-idf`.
+The Fig. 4 of 2026-12-20 (`drafts/bioinformatics-2027-01/fig/fig4-genotype.pdf`) was drawn by `fig4_only.py` (the Fig. 4 block of `experiments/figures/plot_figures.py`, unchanged) from `data/sqrt-idf`.
 
 ## NO_CALL rows caused by the weight (`nocall.py`, `data/nocall.summary.tsv`, `data/nocall.windows.tsv`)
 

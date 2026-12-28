@@ -21,7 +21,7 @@ done
 python3 -I place_cen.py "$Y/ref/sgd/saccharomyces_cerevisiae.gff.gz" "$W/input/sub48.fa" 'S288C#0#' > small/sub48.cen.bed
 # a: the Ty2 element in the dip of the enlarged chromosome VI
 python3 -I place_cen.py "$Y/ref/sgd/saccharomyces_cerevisiae.gff.gz" "$W/input/sub48.fa" 'S288C#0#' YFLWTy2-1 > small/ty2.bed
-"$IMPG" query -a "$paf" -i "$idx" -b small/sub48.cen.bed -x -d 1000 -o bedpe -t 32 2> cen.projected.log > cen.projected.all.bedpe
+"$IMPG" query -a "$paf" -i "$idx" -b small/sub48.cen.bed -x -d 25k -o bedpe -t 32 2> cen.projected.log > cen.projected.all.bedpe
 awk -F'\t' '$1 ~ /^(YPS138|CR85)#0#/' cen.projected.all.bedpe > small/cen.projected.bedpe
 # c: chromosomes of every 5 kb window of the first 60 kb of each sequence, rule of the PHR calls without the early stop;
 # every window that the PHR calls also have must be the same line

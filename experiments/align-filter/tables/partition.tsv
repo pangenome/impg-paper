@@ -1,0 +1,6 @@
+filter	partitions	intervals	bases_in_none	bases_in_two_or_more	partitions_of_10_or_more_haplotypes	partitions_with_several_chromosomes	their_bases	their_S288C_bases	longest_partition_bases	median_bases_per_haplotype_of_the_longest
+def	357	13281	259297	0	168	24	129170624	2858426	12812955	269342
+either	255	15734	240846	0	156	34	211226443	4564993	12906950	271497
+n2	314	16517	259297	0	181	35	226139126	4880363	10691184	223940
+n3	306	17919	259297	0	180	39	258332601	5588850	10750131	224533
+none	304	45097	0	0	257	38	288439407	6431293	16467960	339516

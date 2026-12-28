@@ -6,7 +6,7 @@ We answer two questions.
 
 ## A. Is it the right region? (lambda01, `02-yeast.sh`, `03-score.sh`)
 
-impg is commit 71b79f359c8762921d6dde538c5e045a91f58448 (main of 2026-12-27) with `-d 25k`: impg joins two pieces of one sequence when at most 25 kb lie between them.
+impg is commit 71b79f359c8762921d6dde538c5e045a91f58448 (main of 2026-12-27) for the FastGA alignments and 323d95723a24901c68ee74b5aafd586e3d4e4c96 (2026-12-28) for the SYNG index, which differ only in the chains on a SYNG index, with `-d 25k`: impg joins two pieces of one sequence when at most 25 kb lie between them.
 With the SYNG index we also give `--syng-max-chain-gap 30000`, as in the other commands of the paper (`/home/guarracino/git/impg-paper/experiments/yeast235/config.sh`).
 impg then chains the matches on one sequence across gaps of at most 30 kb, and its default is 50 kb.
 All other options have their defaults.
@@ -27,21 +27,21 @@ SGD notes that this gene lies over a tRNA gene (tI(AAU)N2).
 
 | regions | number | homologs | found, FastGA alignments | found, SYNG index | returned bases outside, FastGA alignments | returned bases outside, SYNG index |
 |---|---|---|---|---|---|---|
-| all | 4,031 | 157,922 | 154,430 (97.8%) | 150,124 (95.1%) | 6,552,370 of 586,473,361 (1.1%) | 436,473,459 of 1,021,078,599 (42.7%) |
-| unique sequence | 3,616 | 147,978 | 147,360 (99.6%) | 142,027 (96.0%) | 2,784,272 of 422,551,134 (0.7%) | 32,881,789 of 449,867,915 (7.3%) |
-| Ty elements | 146 | 1,422 | 1,153 (81.1%) | 1,313 (92.3%) | 1,039,308 of 96,634,038 (1.1%) | 297,745,272 of 393,441,150 (75.7%) |
-| subtelomeres | 269 | 8,522 | 5,917 (69.4%) | 6,784 (79.6%) | 2,728,790 of 67,288,189 (4.1%) | 105,846,398 of 177,769,534 (59.5%) |
+| all | 4,031 | 157,922 | 154,430 (97.8%) | 150,139 (95.1%) | 6,552,370 of 586,473,361 (1.1%) | 433,635,100 of 1,018,362,248 (42.6%) |
+| unique sequence | 3,616 | 147,978 | 147,360 (99.6%) | 142,042 (96.0%) | 2,784,272 of 422,551,134 (0.7%) | 33,045,718 of 450,043,590 (7.3%) |
+| Ty elements | 146 | 1,422 | 1,153 (81.1%) | 1,313 (92.3%) | 1,039,308 of 96,634,038 (1.1%) | 293,613,572 of 389,313,473 (75.4%) |
+| subtelomeres | 269 | 8,522 | 5,917 (69.4%) | 6,784 (79.6%) | 2,728,790 of 67,288,189 (4.1%) | 106,975,810 of 179,005,185 (59.8%) |
 
 `tables/correctness.tsv` holds this table, with the same rows for the default gap of 50 kb and for the alignments before the filter.
 `tables/metrics.tsv` holds both halves and every setting (there `tp` counts the names in the list of refine).
 On all 7,191 regions, with the FastGA alignments we find 274,976 of 281,313 homologs (97.7%), 11,885 of 16,771 (70.9%) in subtelomeres and 1,770 of 2,208 (80.2%) at Ty elements, and 1.0% of the returned bases are outside.
-With the SYNG index we find 266,419 (94.7%), 12,991 (77.5%) and 2,004 (90.8%), and 40.6% are outside.
+With the SYNG index we find 266,444 (94.7%), 12,993 (77.5%) and 2,004 (90.8%), and 40.4% are outside.
 The bases outside are not all wrong.
 We aligned each of the 4,031 regions to each haplotype again and kept every copy (`05-copies.sh`, minimap2 `-P`, `tables/copies.tsv`).
-Of the bases outside, 2,955,056 of 6,552,370 (45.1%) with the FastGA alignments and 248,626,511 of 436,473,459 (57.0%) with the SYNG index lie in another copy of the region.
+Of the bases outside, 2,955,056 of 6,552,370 (45.1%) with the FastGA alignments and 251,170,843 of 433,635,100 (57.9%) with the SYNG index lie in another copy of the region.
 With the FastGA alignments another 2,993,908 (45.7%) lie in no single alignment, and impg returns them because `-d` joins two alignments across them.
-refine also lists haplotypes that have no homolog, 650 pairs of region and haplotype with the FastGA alignments and 3,920 with the SYNG index.
-In 379 and in 2,340 of them minimap2 `-P` aligns at least 90% of both ends of the region to that place.
+refine also lists haplotypes that have no homolog, 650 pairs of region and haplotype with the FastGA alignments and 3,943 with the SYNG index.
+In 379 and in 2,353 of them minimap2 `-P` aligns at least 90% of both ends of the region to that place.
 The index also holds 5 haplotypes of other species (three of S. paradoxus, one of S. kudriavzevii, one of S. eubayanus), which the table leaves out.
 There we find 9,882 of 10,264 homologs (96.3%) with the FastGA alignments and 170 (1.7%) with the SYNG index.
 
@@ -72,9 +72,9 @@ The other choices of the rule, each one changed alone (4,031 regions, 42 haploty
 
 - FastGA alignments: impg missed 3,492 homologs, 2,605 in subtelomeres, 269 at Ty elements and 618 in unique sequence.
   The last section of part A gives the reasons.
-- SYNG index: impg missed 7,798 homologs.
-  For 5,682 of them its interval on the homolog does not reach both ends, for 1,305 it returned nothing in that haplotype, and for 811 only another place.
-- SYNG index: 394,401,412 of the 436,473,459 bases outside (90.4%) lie on another chromosome than the region, and 403,591,670 (92.5%) come from the 415 regions in subtelomeres and at Ty elements.
+- SYNG index: impg missed 7,783 homologs.
+  For 5,676 of them its interval on the homolog does not reach both ends, for 1,305 it returned nothing in that haplotype, and for 802 only another place.
+- SYNG index: 391,915,461 of the 433,635,100 bases outside (90.4%) lie on another chromosome than the region, and 400,589,382 (92.4%) come from the 415 regions in subtelomeres and at Ty elements.
 
 ### What comes from the distance, from the impg version and from the SYNG gap (`04-compare.py`, `tables/compare.tsv`)
 
@@ -85,8 +85,9 @@ We changed one thing at a time (4,031 regions, all strata).
 |---|---|---|---|---|
 | `-d 10k`, SYNG gap 50 kb, a5e607e (the figure before, tables of commit dd9523b) | 154,359 (97.7%) | 4,935,833 of 583,248,648 (0.8%) | 150,130 (95.1%) | 385,470,741 of 970,017,763 (39.7%) |
 | `-d 10k`, SYNG gap 30 kb, a5e607e and 71b79f3 | the same | the same | 150,129 (95.1%) | 381,714,603 of 966,215,384 (39.5%) |
-| `-d 25k`, SYNG gap 30 kb, 71b79f3 (the figure) | 154,430 (97.8%) | 6,552,370 of 586,473,361 (1.1%) | 150,124 (95.1%) | 436,473,459 of 1,021,078,599 (42.7%) |
-| `-d 25k`, SYNG gap 50 kb, 71b79f3 | the same | the same | 150,125 (95.1%) | 444,660,038 of 1,029,356,814 (43.2%) |
+| `-d 25k`, SYNG gap 30 kb, 71b79f3 | 154,430 (97.8%) | 6,552,370 of 586,473,361 (1.1%) | 150,124 (95.1%) | 436,473,459 of 1,021,078,599 (42.7%) |
+| `-d 25k`, SYNG gap 30 kb, 323d957 (the figure) | the same | the same | 150,139 (95.1%) | 433,635,100 of 1,018,362,248 (42.6%) |
+| `-d 25k`, SYNG gap 50 kb, 323d957 | the same | the same | 150,140 (95.1%) | 437,386,370 of 1,022,159,759 (42.8%) |
 
 - impg version: it changes no number of the figure.
   With `-d 10k` a5e607e and 71b79f3 give the same rows of `impg query`, byte by byte (331,334 with the FastGA alignments, 461,752 with the SYNG index).
@@ -97,29 +98,12 @@ We changed one thing at a time (4,031 regions, all strata).
   The figure before came from refine without `--pansn-mode`, where a5e607e gives all these intervals too.
 - Distance, FastGA alignments: with `-d 25k` we find 71 homologs more (38 in unique sequence, 19 at Ty elements, 14 in subtelomeres) and lose none.
   impg returns 1,616,537 bases more outside, and 1,576,416 of them lie in no single alignment.
-- Distance, SYNG index: with `-d 25k` we lose 13 homologs and find 8 others.
-  impg returns 54,758,856 bases more outside, 48,590,517 of them at Ty elements.
-  The bases in other copies of the region do not grow (249,705,717 and 248,626,511), so the joining adds sequence that is no copy of the region.
-- With the SYNG index a larger `-d` also loses bases (`11-syng-gap.sh`, `tables/syng-gap.tsv`).
-  On the 7,191 regions impg returns 1,622,970,419 bases with `-d 0`.
-  Of these it does not return 5,066,073 (0.3%) with `-d 10k` and 13,498,647 (0.8%) with `-d 25k`.
-  With the FastGA alignments it returns with `-d 25k` every base of `-d 10k`.
-  Cause: `-d` also enters the gap that impg allows in a chain of matches (region length plus `-d`, or plus 1 kb when `-d` is smaller, at least 3 kb and at most `--syng-max-chain-gap`, `query_scaled_chain_limits` in `/home/guarracino/git/impg/src/syng_transitive.rs`), so with a larger `-d` two copies fall into one chain.
-  Pull request 200 of impg (2026-05-18) put `-d` there on purpose, and a unit test of impg asks for it.
-  We ran `-d 25k` again and gave each region the gap that it has with `-d 0`.
-  Then impg returns every base of `-d 0`, and we find 150,139 homologs instead of 150,124, among them the 13 that we lose above (`refgap.sh` in `lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/d25k/regions/review`).
-  In the 90 tiles of 100 kb the gap is 30 kb with every `-d`, and there impg loses no base.
-  Example: gene YAR029W (chrI:185450-187196) has two copies in AAR#0, chrI:164210-165264 (only a part of the gene) and chrI:166769-168514.
-  impg returns both with `-d 0`, the stretch 164210-168514 with `-d 10k`, and with `-d 25k` only 165264-166769, the sequence between the copies.
-  A chain may step back on the homolog by a fifth of its gap (`merge_mappings_into_chains` of sweepga).
-  From `-d 14614` on this is 3,272 bases, enough to step back from the second copy to the first.
-  The region then begins in the second copy and ends in the first, and impg swaps the two points and returns what lies between them (`refine_by_linear_projection` in `/home/guarracino/git/impg/src/syng_transitive.rs`).
-  With `-d 14613` it still returns both copies.
-  In this way 189 of the 456,630 rows with `-d 25k` begin at the last base of one interval of `-d 0` and end at the first base of a later one, and with `-d 10k` 13 of 461,752.
-  The filter of weak chains loses bases too.
-  impg drops a chain that spans less than 5 kb of the region when it has fewer than a tenth of the matches of the best chain of the haplotype and better chains cover at least half of its span (`--syng-min-chain-ratio`, default 0.1).
-  With the longer gap other chains fall under this limit.
-  Without this filter impg returns with `-d 25k` 5,314,751 of the 13,498,647 bases (`ratio.sh` in the same folder).
+- Distance, SYNG index: with `-d 25k` impg 323d957 (main since 2026-12-28) returns every base of `-d 0` on the 7,191 regions (1,622,970,419 bases, `/home/guarracino/git/impg-paper/code.md` has the command).
+  Until 71b79f3, `-d` also entered the gap that impg allows in a chain of matches, so with a larger `-d` two copies fell into one chain.
+  impg then lost 13,498,647 of these bases (0.8%), and 189 of its 456,630 rows were the sequence between two copies.
+  Example: gene YAR029W (chrI:185450-187196) has two copies in AAR#0, chrI:164210-165264 (only a part of the gene) and chrI:166769-168514, and 71b79f3 returned only 165264-166769.
+  323d957 returns 164210-168514, both copies joined across less than 25 kb.
+  In the figure this changes 15 homologs (150,139 instead of 150,124 found) and the bases outside (42.6% instead of 42.7%).
 
 ### Alignments before the filter of `impg align` (`09-seeds.sh`, `09-filter-cost.sh`, `10-filter.py`, `tables/filter.tsv`, `tables/filter-cost.tsv`)
 
@@ -151,7 +135,7 @@ Homologs that we find with `-d 25k`, and the share of the returned bases outside
 
 Without the filter 100,271,621 of the 686,122,036 returned bases lie outside, 66,247,713 of them (66.1%) in another copy of the region and 23,037,198 (23.0%) in no single alignment.
 refine lists 2,172 pairs of region and haplotype that have no homolog, against 650 with the default filter, and in 1,577 of them minimap2 `-P` has a copy at that place.
-In subtelomeres we find more homologs without the filter than with the SYNG index (7,169 against 6,784), and fewer of the returned bases lie outside (38.8% against 59.5%).
+In subtelomeres we find more homologs without the filter than with the SYNG index (7,169 against 6,784), and fewer of the returned bases lie outside (38.8% against 59.8%).
 
 Which step removes the homologs that come back without the filter:
 
@@ -311,7 +295,7 @@ Fonts and sizes are those of `experiments/figures/plot_figures.py`. That script 
 01-build.sh WARM_TREE                                                             # lambda01, all steps of part A. WARM_TREE: an impg tree with a target directory. Not needed while $IMPG of config.sh exists
 02-yeast.sh index 32                                                              # paf.raw, paf.only1to1 and paf.onlyscaffold of config.sh are copies of octopus10:/scratch/guarracino/tmp/impg-paper/ty48/*/alignments.paf
 for n in syng.g30000.d25k syng.g50000.d25k syng.g30000.d10k; do 02-yeast.sh run $n 24; done & for n in paf.d25k paf.d10k paf.raw.d25k paf.raw.d10k paf.only1to1.d25k paf.onlyscaffold.d25k; do 02-yeast.sh run $n 8; done & wait
-05-copies.sh && 03-score.sh && 09-seeds.sh 30 && 11-syng-gap.sh 30
+05-copies.sh && 03-score.sh && 09-seeds.sh 30
 09-filter-cost.sh submit NODE                                                     # octopus01, a node with no other job
 python3 -I 10-filter.py S W /moosefs/guarracino/tmp/impg-paper/d25k-regions/cost.tsv tables   # lambda01, S and W of config.sh
 ../hprc-index/scripts/14-main.sh submit a5e607e d25k                              # octopus01, part B, the queries on the index of main-a5e607e. On octopus02 we ran this script and the next one with `run` in one job, and only the Shredtools queries of both in a second job (main-a5e607e.d25k.shred)

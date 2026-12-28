@@ -1,16 +1,16 @@
 a	b	rows_a	rows_b	rows_equal	half	pairs_a	pairs_b	only_a	only_a_right	only_b	only_b_right
 FastGA, -d 10k, a5e607e	FastGA, -d 10k	331334	331334	331334	tuning	121427	121429	0	0	2	2
 FastGA, -d 10k, a5e607e	FastGA, -d 10k	331334	331334	331334	holdout	155292	155292	0	0	0	0
-SYNG, gap 30000, -d 10k, a5e607e	SYNG, gap 30000, -d 10k	461752	461752	461752	tuning	119784	119784	0	0	0	0
-SYNG, gap 30000, -d 10k, a5e607e	SYNG, gap 30000, -d 10k	461752	461752	461752	holdout	154802	154802	0	0	0	0
+SYNG, gap 30000, -d 10k, a5e607e	SYNG, gap 30000, -d 10k	461752	462620	458011	tuning	119784	119767	20	14	3	1
+SYNG, gap 30000, -d 10k, a5e607e	SYNG, gap 30000, -d 10k	461752	462620	458011	holdout	154802	154783	20	7	1	0
 FastGA, -d 10k	FastGA, -d 25k	331334	330999	330671	tuning	121429	121487	0	0	58	52
 FastGA, -d 10k	FastGA, -d 25k	331334	330999	330671	holdout	155292	155368	0	0	76	71
 FastGA without filter, -d 10k	FastGA without filter, -d 25k	421186	419204	417376	tuning	124242	124378	0	0	136	121
 FastGA without filter, -d 10k	FastGA without filter, -d 25k	421186	419204	417376	holdout	158603	158691	0	0	88	76
-SYNG, gap 30000, -d 10k	SYNG, gap 30000, -d 25k	461752	456630	446529	tuning	119784	119803	21	9	40	5
-SYNG, gap 30000, -d 10k	SYNG, gap 30000, -d 25k	461752	456630	446529	holdout	154802	154796	44	12	38	7
-SYNG, default gap 50000, -d 25k	SYNG, gap 30000, -d 25k	456762	456630	455408	tuning	119812	119803	9	1	0	0
-SYNG, default gap 50000, -d 25k	SYNG, gap 30000, -d 25k	456762	456630	455408	holdout	154798	154796	3	1	1	0
+SYNG, gap 30000, -d 10k	SYNG, gap 30000, -d 25k	462620	457545	452787	tuning	119767	119816	0	0	49	18
+SYNG, gap 30000, -d 10k	SYNG, gap 30000, -d 25k	462620	457545	452787	holdout	154783	154831	0	0	48	14
+SYNG, default gap 50000, -d 25k	SYNG, gap 30000, -d 25k	457773	457545	456806	tuning	119823	119816	7	1	0	0
+SYNG, default gap 50000, -d 25k	SYNG, gap 30000, -d 25k	457773	457545	456806	holdout	154832	154831	2	1	1	0
 FastGA, -d 25k	FastGA with only the 1:1 filter, -d 25k	330999	339196	330830	tuning	121487	122233	8	2	754	516
 FastGA, -d 25k	FastGA with only the 1:1 filter, -d 25k	330999	339196	330830	holdout	155368	156455	5	0	1092	662
 FastGA, -d 25k	FastGA with only the scaffold filter, -d 25k	330999	346860	328991	tuning	121487	122805	11	8	1329	1001

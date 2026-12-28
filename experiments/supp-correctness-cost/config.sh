@@ -1,8 +1,8 @@
 # Shared settings of supp-correctness-cost, part A (yeast, lambda01). Part B (human, octopus02) is experiments/hprc-index/scripts/14-main.sh COMMIT NAME.
 Y=/mnt/nvme3n1/guarracino/impg-paper/yeast235
 W=$Y/ci-tmp/d25k/regions                                      # this experiment's work directory
-C=71b79f359c8762921d6dde538c5e045a91f58448                    # impg main, 2026-12-27
-SRC=$Y/ci-tmp/d25k/impg-${C:0:7}; IMPG=$SRC/target/release/impg
+C=323d95723a24901c68ee74b5aafd586e3d4e4c96                    # impg main, 2026-12-28. The FastGA runs come from 71b79f3 (2026-12-27): between the two only the chains on a SYNG index changed
+SRC=$Y/ci-tmp/chaingap/impg; IMPG=$SRC/target/release/impg
 S=$Y/ci-tmp/syng-vs-paf-settings                              # 7,191 regions, minimap2 truth, scoring script (experiments/syng-vs-paf-settings), read only
 FA=$Y/ci-tmp/sub48/input/sub48.fa                             # 48 haplotypes, read only
 SPECIES=$Y/ci-tmp/sub48/input/sub48.species.tsv

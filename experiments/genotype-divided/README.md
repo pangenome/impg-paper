@@ -39,10 +39,24 @@ Two haplotypes make 16 of the 24 calls.
 HG00735#2 is called in 9 people in chr13:57039180-57417863, and NA19650#1 in 7 people in chr12:121429096-121581023.
 The two contigs of NA19650#1 have 149,983 bases, and the other haplotype of the same calls has 153,689 to 153,744, so about 3.7 kb (2.4%) are missing between the contigs.
 This gives a QV of 16, which is what we measure (16.02 to 16.07).
-We did not measure why the score prefers a haplotype that lacks this sequence.
+
+## Why the score prefers a haplotype that lacks sequence
+
+`why-divided.py` compares, for each of the 24 calls, the divided haplotype with the panel haplotype of one contig that has the highest QV for the same true haplotype (`data/human/why.tsv`).
+The divided haplotype has the higher score in 24 of 24.
+The reads of the missing part do not reach the region: in the 11 calls where the panel holds a right haplotype, the syncmers that the divided haplotype lacks have 10% to 48% of the expected coverage (median 27%).
+So a haplotype without this part fits the reads better than the right one.
+When we add the missing syncmers to the divided haplotype its score falls in 23 of the 24 calls.
+In the other 13 calls the panel haplotypes of one contig have a QV of at most 28.7, so no program can be right there with a sequence of one contig.
+
+## After the trial
+
+The user decided that impg must never score one thing and write another, so this goes into the pull request itself.
+Commit 305664c also gives one value per contig in the columns of the haplotype, anchors and span fraction and in the report, and uses all contigs when reads link two regions.
+On the 12 yeast read sets, with `-d 25k` and with `-d 0`, its calls equal those of 4eb5c07 in 24 of 24, and the right share differs by at most 0.0001.
 
 ## Files
 
-- `build.sh`, `yeast.sh` (lambda01) and `human-regions.sh` (`divided.sh` on the server), `human-run.py`, `human-count.py`, `human-table.py`, `human-paper.py` (Slurm, tux06) in the order of use. `human-count.py` needs samtools in the PATH.
+- `build.sh`, `yeast.sh` (lambda01) and `human-regions.sh` (`divided.sh` on the server), `human-run.py`, `human-count.py`, `human-table.py`, `human-paper.py`, `why-divided.py` (Slurm, tux06) in the order of use. `human-count.py` needs samtools in the PATH.
 - `table.py` makes `data/yeast.tsv`, `lost.py` makes `data/bbf-lost.txt` (the windows that BBF loses), `divided-calls.py` counts how often a divided haplotype is right.
 - `data/human/changed.tsv` has every call that differs between base and half, with the QV of the four programs.

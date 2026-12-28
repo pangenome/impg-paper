@@ -453,7 +453,7 @@ Command: `$IMPG similarity -a $PAF -i $IDX --sequence-files $FA -d 25k --gfa-eng
 Fixed in impg 26e3327: impg no longer updates `prev_state` on a column where both have a gap.
 We ran the fixed impg on the 5 gene regions and the 1,225 windows, and its identity equals our count with every gap once in 1,363,767 of 1,363,767 pairs of sequences (32-gaps.py).
 Pairs of the windows more than 0.01 from ksw2 go from 261,747 to 139,037, and no identity is lower than before.
-For pairs of haplotypes on the 5 gene regions, and its identity equals our count with every gap once in 5,499 of 5,500 pairs of haplotypes.
+For pairs of haplotypes on the 5 gene regions the identity equals our count in 5,499 of 5,500 pairs.
 In the other pair (CQS_1a#0 and CRL#0 in ASP3) both haplotypes have two homologs, and impg counts one match more than we do, the other error of the haplotypes with several homologs.
 
 ### SPOA returns alignments below its own best score (dependency, called in src/graph.rs:473-486 and :498)

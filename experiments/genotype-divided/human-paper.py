@@ -4,7 +4,7 @@ Usage: human-paper.py COUNT_PY_DIR COUNT_DIR  (Slurm, python of genotype-above-2
 import csv, sys; sys.path.insert(0, sys.argv[1]); import count as c; from collections import defaultdict
 D = sys.argv[2]; S = {}; N = defaultdict(lambda: defaultdict(int)); high = lambda v: sum(x not in ('NA', None) and float(x) > 33 for x in v)
 for r in csv.DictReader(open(f'{D}/changed.tsv'), delimiter='\t'):
-    t = r['test']; S.setdefault(t, c.h.stored(t)); x = S[t]['syng'].get((r['sample'], r['region']))
+    t = r['test']; S.setdefault(t, c.stored(t)); x = S[t].get((r['sample'], r['region']))   # stored() of count.py: the version of the paper in every test
     if ';' not in r['half_call']: continue
     d = next(x for x in r['half_call'].split(',') if ';' in x).split('#haplotype')[0]
     for k in ((r['region'], d), ('all', '.')):

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # COSIGT 4b345e6 next to impg (run.sh, impg partition and impg genotype with -d $MERGE_D) on the same regions, for the 12 samples of run.sh.
-# Regions: the S288C#0 windows that impg typed for sim.30, chrMT left out (rule of ../genotype-cosigt/00-regions.sh).
+# Regions: every S288C#0 window of run.sh, with or without a call of impg, chrMT left out.
 # 1. bwa-mem2 BAMs of the three CIH samples on the COSIGT reference, as ../genotype-cosigt/03-cosigt-inputs.sh, which made the other 9
 # 2. one COSIGT run for all samples with ../genotype-cosigt/04-cosigt-run.sh, in a clone of ours
 # 3. COSIGT calls -> mosaics, impg mosaics cut to the regions, a region without a call = NO_CALL row, both scored as in run.sh
@@ -10,11 +10,11 @@ set -euxo pipefail
 S=$(cd "$(dirname "$0")" && pwd); source "$S/../yeast235/config.sh"
 CPUS=64-127,192-255; RUNCPU="taskset -c $CPUS nice -n 10"
 GC=$ROOT/ci-tmp/genotype-check; G=$ROOT/analysis/yeast12nd/genotype; O=$ROOT/analysis/yeast12/fig4-indep; W=$ROOT/ci-tmp/fig4-d25k; C=$W/cosigt; T=$C/steps.tsv
-IMPG=$ROOT/ci-tmp/d25k/impg-71b79f3/target/release/impg; IMPG0=$ROOT/impg-d98a430/target/release/impg; PANEL=$ROOT/analysis/yeast12/genotype-22ea631/syng/yeast12-cer.syng
+IMPG=$ROOT/ci-tmp/main-38c87e2/impg/target/release/impg; IMPG0=$ROOT/impg-d98a430/target/release/impg; PANEL=$ROOT/analysis/yeast12/genotype-22ea631/syng/yeast12-cer.syng
 BED=$C/regions.bed; K=$C/clone; REF=$GC/cosigt-inputs/ref.fa; TY=/moosefs/guarracino/tmp/impg-paper/ty48/out/repeats.bed   # copies of the SGD repeats, ../sub48/ty/01-run.sh
 export PATH=$TOOLS:$PATH
 mkdir -p "$C/inputs" "$C/bam" "$C/mosaic/cosigt" "$C/mosaic/impg"
-grep -v '^#' "$W/$MERGE_D/sim.30.mosaic.tsv" | awk -F'\t' -v OFS='\t' '$3 ~ /^S288C#0#/ && $3 != "S288C#0#chrMT" {c = $3; sub(/^S288C#0#/, "", c); l = $2; gsub(/#/, "_", l); print c, $4, $5, "p" l}' | sort -u | sort -k1,1V -k2,2n > "$BED"
+grep -v '^#' "$W/$MERGE_D/sim.30.calls.tsv" | awk -F'\t' -v OFS='\t' '$3 ~ /^S288C#0#/ && $3 != "S288C#0#chrMT" {c = $3; sub(/^S288C#0#/, "", c); l = $2; gsub(/#/, "_", l); print c, $4, $5, "p" l}' | sort -u | sort -k1,1V -k2,2n > "$BED"
 log "start cosigt: reference $REF, regions $BED ($(awk '{n++; bp += $3 - $2; s += $3 - $2 < 1000} END {print n " regions, " bp " bp, " s " under 1 kb"}' "$BED")), out $C, CPUs $CPUS"
 # 1. BAMs
 [ -e "$C/inputs/ref.fa" ] || ln -s "$REF" "$REF.fai" "$C/inputs/"   # a new link makes Snakemake redo every step

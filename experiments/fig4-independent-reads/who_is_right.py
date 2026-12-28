@@ -41,28 +41,31 @@ log('homologous intervals done')
 
 def interval(x):  # path:start-end(strand)
     p, iv = x.rsplit(':', 1); s, e = iv.split('(')[0].split('-'); return p, int(s), int(e)
-def pairs(name):  # region -> [(rank, score, [intervals], anchors, spans)], region -> reason of the NO_CALL
+pieces = lambda x: tuple(interval(y) for y in x.split(';'))  # a called haplotype: one interval, or one per contig where its contig breaks
+def pairs(name):  # region -> [(rank, score, [haplotypes], anchors, spans)], region -> reason of the NO_CALL. Reads: first the pair of the mosaic, which picks one of the pairs with the best score
     P, no = collections.defaultdict(list), {}
     for r in rows(f'{C}/pairs/{name}.calls.tsv'):
         w = f'{r[2]}:{r[3]}-{r[4]}'
         if r[-1].startswith('NO_CALL'): no[w] = r[-1][8:]
-        else: P[w].append((int(r[0]), float(r[7]), [interval(x) for x in r[10].split(',')], r[11], r[12]))
+        else: P[w].append((int(r[0]), float(r[7]), [pieces(x) for x in r[10].split(',')], r[11], r[12]))
+    if name in truth:
+        for r in rows(f'{C}/mosaic/impg/{name}.mosaic.tsv'): P[f'{r[2]}:{r[3]}-{r[4]}'].sort(key=lambda p: (p[0] != int(r[9]), p[0]))
     return P, no
-at_home = lambda w, x: any(p == x[0] and min(e, x[2]) > max(s, x[1]) for p, s, e in homo[w])
+at_home = lambda w, x: all(any(p == y[0] and min(e, y[2]) > max(s, y[1]) for p, s, e in homo[w]) for y in x)
 best = lambda w, t: {h for h, v in ident[w, t].items() if v >= max(ident[w, t].values()) - TOL}
-def right(w, pr, T): return any(hap(pr[0][0]) in best(w, a) and hap(pr[1][0]) in best(w, b) for a, b in (T, T[::-1])) and all(at_home(w, x) for x in pr)
-def gap(w, pr, T): return min(max(max(ident[w, t].values()) - ident[w, t][hap(x[0])] for x, t in zip(pr, o)) for o in (T, T[::-1]))
+def right(w, pr, T): return any(hap(pr[0][0][0]) in best(w, a) and hap(pr[1][0][0]) in best(w, b) for a, b in (T, T[::-1])) and all(at_home(w, x) for x in pr)
+def gap(w, pr, T): return min(max(max(ident[w, t].values()) - ident[w, t][hap(x[0][0])] for x, t in zip(pr, o)) for o in (T, T[::-1]))
 def covered(w, x):
-    h = [(s, e) for p, s, e in homo[w] if p == x[0]]; return sum(max(0, min(e, x[2]) - max(s, x[1])) for s, e in h) / sum(e - s for s, e in h)
+    h = [i for i in homo[w] if i[0] in {y[0] for y in x}]; return sum(max(0, min(e, y[2]) - max(s, y[1])) for p, s, e in h for y in x if y[0] == p) / sum(e - s for _, s, e in h)
 ty = {w: f'{sum(i in ltr[p] for i in range(x, y)) / (y - x):.3f}' for w in windows for p, x, y in [interval(w)]}
-name = lambda pr: ','.join(f'{p}:{s}-{e}' for p, s, e in pr)
+name = lambda pr: ','.join(';'.join(f'{p}:{s}-{e}' for p, s, e in x) for x in pr)
 strains = sorted({T[0].split('#')[0] for T in truth.values()})
 even = {k: pairs(f'even.{k}') for k in strains}
 free = collections.defaultdict(dict)  # (region, haplotype) -> interval -> anchors, span
 for k in strains:
     for w, P in pairs(f'candidates.{k}')[0].items():
         for p in P:
-            if w in homo and at_home(w, p[2][0]): free[w, hap(p[2][0][0])][p[2][0]] = (int(p[3]), float(p[4]))
+            if w in homo and at_home(w, p[2][0]): free[w, hap(p[2][0][0][0])][p[2][0]] = (sum(map(int, p[3].split(';'))), sum(map(float, p[4].split(';'))))
 log(f'even reads and candidates of {strains} read')
 
 n, bp, why = (collections.defaultdict(collections.Counter) for _ in range(3))
@@ -70,7 +73,7 @@ with open(out, 'w') as o:
     o.write('sample\tregion\tbp\tty\timpg\tcosigt\twho\tcause\tdetail\teven_reads\tgap\tcovered\tcalled_pair\tcalled_score\tright_pair\tright_score\tright_rank\tpairs\tcosigt_pair\timpg_bp\tcosigt_bp\n')
     for s, T in truth.items():
         P, reason = pairs(s); E = even[T[0].split('#')[0]][0]; cos = collections.defaultdict(list)
-        for r in rows(f'{C}/mosaic/cosigt/{s}.mosaic.tsv'): cos[f'{r[2]}:{r[3]}-{r[4]}'].append((r[5], int(r[6]), int(r[7])))
+        for r in rows(f'{C}/mosaic/cosigt/{s}.mosaic.tsv'): cos[f'{r[2]}:{r[3]}-{r[4]}'].append(((r[5], int(r[6]), int(r[7])),))
         for w in windows:
             a, b = status['impg'][s, w], status['cosigt'][s, w]; p, x, y = interval(w); L = y - x
             who = 'not_scored' if a == 'true_haplotype_absent' else {(1, 1): 'both', (1, 0): 'only_impg', (0, 1): 'only_cosigt', (0, 0): 'none'}[a == 'both_correct', b == 'both_correct']
@@ -84,7 +87,7 @@ with open(out, 'w') as o:
                     c = P[w][0]; R = next((p for p in P[w] if right(w, p[2], T)), None); g = gap(w, c[2], T); v = min(covered(w, i) for i in R[2]) if R else None
                     away = [i for i in c[2] if not at_home(w, i)]
                     if R is None:
-                        have = {hap(i[0]) for p in P[w] for i in p[2] if at_home(w, i)}
+                        have = {hap(i[0][0]) for p in P[w] for i in p[2] if at_home(w, i)}
                         lost = [h for h in sorted(set().union(*(best(w, t) for t in T)) - have)]
                         f['cause'], f['detail'] = 'no_candidate', '; '.join(f'{h}: ' + (', '.join(f'{k} anchors span {q:.3f}' for k, q in free[w, h].values()) or 'no unique shared syncmer') for h in lost)
                     elif R[1] == c[1]: f['cause'] = 'equal_score'

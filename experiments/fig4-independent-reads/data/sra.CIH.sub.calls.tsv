@@ -9,11 +9,11 @@
 #read_link_model	adjacent-candidate-walk-links;min_anchors=2;weight=1.000000;resync_bp=syncmer
 #rank	partition	chrom	start	end	method	ploidy	similarity	qv	haplotypes	regions	candidate_anchors	candidate_span_fractions	status
 1	115#part0	AIS#1#chrIV	370	45968	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	140#part0	AIS#1#chrVIII	534965	541936	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	140#part1	AIS#1#chrX	0	5625	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	140#part2	AIS#1#chrX	741004	746704	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	140#part3	AIS#1#chrXIII	0	7000	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	115#part1	AIS#1#chrXIV	736170	740767	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	140#part0	AIS#1#chrVIII	534965	541936	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 5 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	140#part1	AIS#1#chrX	0	5625	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 5 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	140#part2	AIS#1#chrX	741004	746704	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 2 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	140#part3	AIS#1#chrXIII	0	7000	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 4 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	115#part1	AIS#1#chrXIV	736170	740767	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 1 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	122#part0	AIS#2#chrVI	17537	20615	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
 1	127#part0	AIS#2#chrVI	20615	47248	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
 1	126#part0	AIS#2#chrVI	254541	281252	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
@@ -21,29 +21,29 @@
 1	126#part1	AIS#2#chrVII	700174	702440	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
 1	131#part1	AIS#2#chrVII	798525	817127	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
 1	127#part1	AIS#2#chrVII	1063060	1064686	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	122#part1	AIS#2#chrVII	1065626	1095498	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	122#part1	AIS#2#chrVII	1065626	1095498	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 2 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	126#part2	AIS#2#chrVII	1100312	1103527	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
 1	142	CIH#1#chrVI_2	103338	109619	cos	2	0.847773074	8.175	ABA#0#chrVI,ABA#0#chrVI	ABA#0#chrVI:259545-265798(+),ABA#0#chrVI:259545-265798(+)	236,236	1.000000,1.000000	PASS
 1	138#part0	CIH#1#chrXII_4	2967	6208	cos	2	0.230089497	1.136	CIH#1#chrXII_4,CIH#1#chrXII_4	CIH#1#chrXII_4:3007-6174(+),CIH#1#chrXII_4:3007-6174(+)	117,117	1.000000,1.000000	PASS
 1	138#part1	CIH#1#chrXII_5	0	5485	cos	2	0.576565788	3.732	CIH#2#chrXII_6,CIH#2#chrXII_6	CIH#2#chrXII_6:21118-24979(+),CIH#2#chrXII_6:21118-24979(+)	21,21	0.703317,0.703317	PASS
 1	0#part0	S288C#0#chrI	0	100174	cos	2	0.729647270	5.681	CIH#1#chrI_1,CIH#2#chrI_1	CIH#1#chrI_1:9475-93583(+),CIH#2#chrI_1:1316-87032(+)	2113,2048	0.975432,0.988889	PASS
-1	1#part0	S288C#0#chrI	100174	204079	cos	2	0.741213332	5.871	CIH#2#chrI_1,CIH#1#chrI_1	CIH#2#chrI_1:87004-164000(+),CIH#1#chrI_1:93555-168833(+)	2207,2115	0.801594,0.781805	PASS
+1	1#part0	S288C#0#chrI	100174	204079	cos	2	0.729739178	5.682	CIH#1#chrI_1;CIH#1#chrI_2;CIH#1#chrI_3,CIH#2#chrI_1;CIH#2#chrI_2	CIH#1#chrI_1:93555-168833(+);CIH#1#chrI_2:567-5309(+);CIH#1#chrI_3:99-33511(+),CIH#2#chrI_1:87004-164000(+);CIH#2#chrI_2:36-22079(+)	2115;24;289,2207;268	0.781805;0.045535;0.212506,0.801594;0.214653	PASS
 1	0#part1	S288C#0#chrI	204079	219929	cos	2	0.848329909	8.191	CIH#1#chrI_3,CIH#1#chrI_3	CIH#1#chrI_3:33621-50078(+),CIH#1#chrI_3:33621-50078(+)	66,66	0.903083,0.903083	PASS
-1	2#part0	S288C#0#chrII	0	7908	cos	2	0.611762871	4.109	CIH#1#chrXII_6,CIH#1#chrXII_6	CIH#1#chrXII_6:265775-273179(-),CIH#1#chrXII_6:265775-273179(-)	16,16	0.832699,0.832699	PASS
+1	2#part0	S288C#0#chrII	0	7908	cos	2	0.612361992	4.116	CIH#1#chrXII_6,CIH#1#chrXII_6	CIH#1#chrXII_6:265775-273179(-),CIH#1#chrXII_6:265775-273179(-)	16,16	0.832699,0.832699	PASS
 1	0#part2	S288C#0#chrII	7908	8458	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:every syncmer node of the candidates also occurs elsewhere in the panel
 1	1#part1	S288C#0#chrII	8458	35932	cos	2	0.821694996	7.488	CIH#1#chrII_1,CIH#1#chrII_1	CIH#1#chrII_1:9332-30263(+),CIH#1#chrII_1:9332-30263(+)	559,559	0.781750,0.781750	PASS
 1	2#part1	S288C#0#chrII	35932	100160	cos	2	0.812810060	7.277	CIH#2#chrII_1,CIH#1#chrII_1	CIH#2#chrII_1:40650-104286(+),CIH#1#chrII_1:30444-94079(+)	1695,1693	0.997134,0.997134	PASS
-1	3#part0	S288C#0#chrII	100160	198154	cos	2	0.805861948	7.119	CIH#1#chrII_1,CIH#1#chrII_1	CIH#1#chrII_1:94064-192062(+),CIH#1#chrII_1:94064-192062(+)	3319,3319	1.000000,1.000000	PASS
+1	3#part0	S288C#0#chrII	100160	198154	cos	2	0.797411474	6.934	CIH#1#chrII_1,CIH#2#chrII_1;CIH#2#chrII_2;CIH#2#chrII_3	CIH#1#chrII_1:94064-192062(+),CIH#2#chrII_1:104271-164142(+);CIH#2#chrII_2:47-31579(+);CIH#2#chrII_3:17-5184(+)	3319,2006;1107;175	1.000000,0.611374;0.321956;0.052105	PASS
 1	1#part2	S288C#0#chrII	198154	227663	cos	2	0.800895436	7.009	CIH#2#chrII_3,CIH#2#chrII_3	CIH#2#chrII_3:5159-28760(+),CIH#2#chrII_3:5159-28760(+)	887,887	1.000000,1.000000	PASS
 1	4#part0	S288C#0#chrII	227663	300135	cos	2	0.759079720	6.181	CIH#1#chrII_1,CIH#2#chrII_3	CIH#1#chrII_1:215628-282071(+),CIH#2#chrII_3:28752-95223(+)	2038,2058	0.999641,0.999641	PASS
-1	1#part3	S288C#0#chrII	260041	265973	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	5#part0	S288C#0#chrII	300135	400140	cos	2	0.648118295	4.536	CIH#2#chrII_3,CIH#1#chrII_2	CIH#2#chrII_3:95323-195312(+),CIH#1#chrII_2:4266-76809(+)	2781,2077	0.999410,0.725763	PASS
+1	1#part3	S288C#0#chrII	260041	265973	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 246 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	5#part0	S288C#0#chrII	300135	400140	cos	2	0.689043486	5.073	CIH#1#chrII_1;CIH#1#chrII_2,CIH#2#chrII_3	CIH#1#chrII_1:282171-309356(+);CIH#1#chrII_2:4266-76809(+),CIH#2#chrII_3:95323-195312(+)	695;2077,2781	0.271887;0.725763,0.999410	PASS
 1	2#part2	S288C#0#chrII	347893	348196	cos	2	0.704706259	5.297	S288C#0#chrII,ABA#0#chrII	S288C#0#chrII:347900-348249(+),ABA#0#chrII:329613-329816(+)	11,4	1.000000,0.685811	PASS
-1	6#part0	S288C#0#chrII	400140	500155	cos	2	0.725166180	5.609	CIH#1#chrII_2,CIH#2#chrII_3	CIH#1#chrII_2:76862-175035(+),CIH#2#chrII_3:195365-275013(+)	2980,2351	0.999160,0.792947	PASS
+1	6#part0	S288C#0#chrII	400140	500155	cos	2	0.744349900	5.924	CIH#1#chrII_2,CIH#2#chrII_3;CIH#2#chrII_4	CIH#1#chrII_2:76862-175035(+),CIH#2#chrII_3:195365-275013(+);CIH#2#chrII_4:25-19536(+)	2980,2351;596	0.999160,0.792947;0.194585	PASS
 1	3#part1	S288C#0#chrII	414523	414826	cos	2	0.707106781	5.333	ABA#0#chrII,ABA#0#chrII	ABA#0#chrII:396188-396547(+),ABA#0#chrII:396188-396547(+)	12,12	1.000000,1.000000	PASS
 1	7#part0	S288C#0#chrII	500155	600177	cos	2	0.680060368	4.949	CIH#1#chrII_2,CIH#2#chrII_4	CIH#1#chrII_2:175069-275033(+),CIH#2#chrII_4:19570-119527(+)	2909,2864	0.999580,0.999580	PASS
 1	8#part0	S288C#0#chrII	600177	700167	cos	2	0.695781047	5.168	CIH#2#chrII_4,AIS#1#chrII	CIH#2#chrII_4:119756-224059(+),AIS#1#chrII:565250-664649(+)	2715,2533	0.997639,0.998139	PASS
-1	2#part3	S288C#0#chrII	643903	644295	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	2#part3	S288C#0#chrII	643903	644295	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 6 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	9#part0	S288C#0#chrII	700167	813597	cos	2	0.734644964	5.762	CIH#2#chrII_4,CIH#1#chrII_2	CIH#2#chrII_4:224005-328835(+),CIH#1#chrII_2:374565-477370(+)	3081,3042	0.923675,0.904453	PASS
 1	10#part0	S288C#0#chrIII	0	100182	cos	2	0.755058974	6.109	CIH#2#chrIII,CIH#1#chrIII	CIH#2#chrIII:1627-88899(+),CIH#1#chrIII:3839-94982(+)	2055,1999	0.987421,0.963751	PASS
 1	1#part4	S288C#0#chrIII	82301	96390	cos	2	0.827095807	7.622	CIH#1#chrIII,CIH#1#chrIII	CIH#1#chrIII:83093-91230(+),CIH#1#chrIII:83093-91230(+)	24,24	1.000000,1.000000	PASS
@@ -51,76 +51,76 @@
 1	1#part5	S288C#0#chrIII	129305	194540	cos	2	0.759917989	6.196	CIH#2#chrIII,CIH#1#chrIII	CIH#2#chrIII:118034-162701(+),CIH#1#chrIII:124118-173039(+)	1263,1333	1.000000,1.000000	PASS
 1	11#part1	S288C#0#chrIII	194540	200157	cos	2	0.698381682	5.205	CIH#1#chrIII,CIH#2#chrIII	CIH#1#chrIII:173461-178976(+),CIH#2#chrIII:162691-168304(+)	165,181	0.982993,1.000000	PASS
 1	12#part0	S288C#0#chrIII	200157	341580	cos	2	0.737556611	5.810	CIH#2#chrIII,CIH#1#chrIII	CIH#2#chrIII:168295-303002(+),CIH#1#chrIII:178967-314497(+)	3528,3511	0.937418,0.995644	PASS
-1	10#part1	S288C#0#chrIII	223472	226180	cos	2	0.855139391	8.390	CIH#1#chrIII,CIH#2#chrIII	CIH#1#chrIII:202281-204919(+),CIH#2#chrIII:191613-194356(+)	17,29	1.000000,1.000000	PASS
+1	10#part1	S288C#0#chrIII	223472	226180	cos	2	0.927284589	11.384	CIH#1#chrIII,CIH#2#chrIII	CIH#1#chrIII:202281-204919(+),CIH#2#chrIII:191613-194356(+)	17,29	1.000000,1.000000	PASS
 1	10#part2	S288C#0#chrIII	317822	320275	cos	2	0.799687657	6.983	CIH#2#chrIII,ABA#0#chrIII	CIH#2#chrIII:287413-289612(+),ABA#0#chrIII:284750-286844(+)	35,26	0.903120,0.860427	PASS
 1	4#part1	S288C#0#chrIII	320275	320578	cos	2	0.577350269	3.740	S288C#0#chrIII,S288C#0#chrIII	S288C#0#chrIII:320278-320622(+),S288C#0#chrIII:320278-320622(+)	10,10	1.000000,1.000000	PASS
-1	2#part4	S288C#0#chrIII	332274	332846	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	9#part1	S288C#0#chrIV	0	2874	cos	2	0.864237951	8.672	CIH#1#chrVII_8,CIH#2#chrIV_1	CIH#1#chrVII_8:91368-93355(-),CIH#2#chrIV_1:850-3116(+)	12,32	0.644723,0.768373	PASS
+1	2#part4	S288C#0#chrIII	332274	332846	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 26 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	9#part1	S288C#0#chrIV	0	2874	cos	2	0.860737123	8.562	CIH#1#chrVII_8,CIH#2#chrIV_1	CIH#1#chrVII_8:91368-93355(-),CIH#2#chrIV_1:850-3116(+)	12,32	0.644723,0.768373	PASS
 1	12#part1	S288C#0#chrIV	2874	18375	cos	2	0.883747263	9.346	CIH#2#chrIV_1,CIH#1#chrV_1	CIH#2#chrIV_1:3069-18321(+),CIH#1#chrV_1:1413-16870(+)	303,21	0.984181,0.593363	PASS
 1	13#part0	S288C#0#chrIV	18375	100173	cos	2	0.730658242	5.697	CIH#2#chrIV_1,CIH#1#chrIV_1	CIH#2#chrIV_1:18822-100728(+),CIH#1#chrIV_1:49-81029(+)	2312,2306	0.997517,0.986409	PASS
 1	14	S288C#0#chrIV	100173	228477	cos	2	0.658832109	4.670	CIH#2#chrIV_1,CIH#1#chrIV_1	CIH#2#chrIV_1:100769-228901(+),CIH#1#chrIV_1:81070-209245(+)	3795,3834	0.999571,0.999571	PASS
 1	15	S288C#0#chrIV	228477	300166	cos	2	0.702045408	5.258	CIH#1#chrIV_1,CIH#2#chrIV_1	CIH#1#chrIV_1:209237-280749(+),CIH#2#chrIV_1:228893-300420(+)	2116,2103	0.998269,0.998269	PASS
 1	16#part0	S288C#0#chrIV	300166	400138	cos	2	0.669704618	4.811	CIH#1#chrIV_1,ABA#0#chrIV	CIH#1#chrIV_1:280877-380582(+),ABA#0#chrIV:300063-400574(+)	2911,2827	0.999750,1.000000	PASS
-1	17#part0	S288C#0#chrIV	400138	500154	cos	2	0.703065112	5.273	CIH#2#chrIV_1,CIH#1#chrIV_2	CIH#2#chrIV_1:400325-499408(+),CIH#1#chrIV_2:2416-72153(+)	2862,1928	0.999450,0.646663	PASS
+1	17#part0	S288C#0#chrIV	400138	500154	cos	2	0.667249724	4.779	CIH#1#chrIV_1;CIH#1#chrIV_2,CIH#2#chrIV_1	CIH#1#chrIV_1:380663-415324(+);CIH#1#chrIV_2:2416-72153(+),CIH#2#chrIV_1:400325-499408(+)	973;1928,2862	0.347988;0.646663,0.999450	PASS
 1	4#part2	S288C#0#chrIV	434093	437607	cos	2	0.747117116	5.971	CIH#1#chrIV_2,CIH#2#chrIV_1	CIH#1#chrIV_2:2416-4094(+),CIH#2#chrIV_1:434255-436864(+)	23,33	0.592635,0.980150	PASS
-1	1#part6	S288C#0#chrIV	437607	437910	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	1#part6	S288C#0#chrIV	437607	437910	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 4 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	5#part1	S288C#0#chrIV	471689	492175	cos	2	0.710266710	5.380	CIH#2#chrIV_1,CIH#1#chrIV_2	CIH#2#chrIV_1:471055-491470(+),CIH#1#chrIV_2:43708-64215(+)	652,693	0.997311,1.000000	PASS
 1	18#part0	S288C#0#chrIV	500154	600182	cos	2	0.722715623	5.571	CIH#2#chrIV_1,CIH#1#chrIV_2	CIH#2#chrIV_1:499400-577180(+),CIH#1#chrIV_2:72145-154579(+)	2061,2317	1.000000,1.000000	PASS
-1	11#part2	S288C#0#chrIV	513158	521107	cos	2	0.530913842	3.287	S288C#0#chrIV,AIS#2#chrIV	S288C#0#chrIV:513204-521135(+),AIS#2#chrIV:517980-519945(+)	118,75	0.999114,0.999114	PASS
+1	11#part2	S288C#0#chrIV	513158	521107	cos	2	0.452223144	2.614	S288C#0#chrIV,CIH#1#chrIV_2	S288C#0#chrIV:513204-521135(+),CIH#1#chrIV_2:85179-87142(+)	118,52	0.999114,0.999114	PASS
 1	4#part3	S288C#0#chrIV	513236	513603	cos	2	1.000000000	999.000	AIC#0#chrIV,AIC#0#chrIV	AIC#0#chrIV:510192-510558(+),AIC#0#chrIV:510192-510558(+)	4,4	0.801187,0.801187	PASS
 1	1#part7	S288C#0#chrIV	513603	519672	cos	2	0.353553391	1.895	S288C#0#chrIV,S288C#0#chrIV	S288C#0#chrIV:513638-519714(+),S288C#0#chrIV:513638-519714(+)	21,21	1.000000,1.000000	PASS
 1	2#part5	S288C#0#chrIV	519672	519889	cos	2	0.735965005	5.783	AIS#2#chrIV,AIS#1#chrIV	AIS#2#chrIV:518518-518754(+),AIS#1#chrIV:514771-515008(+)	35,37	1.000000,1.000000	PASS
 1	6#part1	S288C#0#chrIV	576478	576867	cos	2	0.843707482	8.061	S288C#0#chrIV,S288C#0#chrIV	S288C#0#chrIV:576493-576896(+),S288C#0#chrIV:576493-576896(+)	10,10	1.000000,1.000000	PASS
-1	19#part0	S288C#0#chrIV	600182	700178	cos	2	0.723245811	5.579	CIH#1#chrIV_2,CIH#1#chrIV_2	CIH#1#chrIV_2:154598-254555(+),CIH#1#chrIV_2:154598-254555(+)	2995,2995	0.999450,0.999450	PASS
+1	19#part0	S288C#0#chrIV	600182	700178	cos	2	0.722197460	5.563	CIH#1#chrIV_2,CIH#2#chrIV_1;CIH#2#chrIV_2	CIH#1#chrIV_2:154598-254555(+),CIH#2#chrIV_1:577150-629786(+);CIH#2#chrIV_2:5948-47004(+)	2995,1677;1302	0.999450,0.528083;0.409831	PASS
 1	11#part3	S288C#0#chrIV	652749	652871	cos	2	0.863153528	8.638	AIC#0#chrIV,AIC#0#chrIV	AIC#0#chrIV:631885-632054(+),AIC#0#chrIV:631885-632054(+)	12,12	1.000000,1.000000	PASS
 1	1#part8	S288C#0#chrIV	652871	676236	cos	2	0.712917733	5.420	CIH#2#chrIV_2,CIH#1#chrIV_2	CIH#2#chrIV_2:5948-23065(+),CIH#1#chrIV_2:207184-230614(+)	556,557	0.730776,1.000000	PASS
 1	20#part0	S288C#0#chrIV	700178	800149	cos	2	0.831621055	7.737	CIH#1#chrIV_2,CIH#1#chrIV_2	CIH#1#chrIV_2:254547-354371(+),CIH#1#chrIV_2:254547-354371(+)	2814,2814	1.000000,1.000000	PASS
 1	2#part6	S288C#0#chrIV	786358	786670	cos	2	0.433012702	2.464	AIS#2#chrIV,AIC#0#chrIV	AIS#2#chrIV:775305-775442(+),AIC#0#chrIV:764055-764378(+)	5,22	0.315961,1.000000	PASS
-1	21#part0	S288C#0#chrIV	800149	900160	cos	2	0.794903206	6.880	CIH#2#chrIV_2,CIH#2#chrIV_2	CIH#2#chrIV_2:146761-238584(+),CIH#2#chrIV_2:146761-238584(+)	2311,2311	1.000000,1.000000	PASS
+1	21#part0	S288C#0#chrIV	800149	900160	cos	2	0.794218163	6.866	CIH#2#chrIV_2,CIH#2#chrIV_2	CIH#2#chrIV_2:146761-238584(+),CIH#2#chrIV_2:146761-238584(+)	2311,2311	1.000000,1.000000	PASS
 1	11#part4	S288C#0#chrIV	810332	810552	cos	2	0.915706457	10.742	CIH#1#chrIV_2,CIH#1#chrIV_2	CIH#1#chrIV_2:364521-364662(+),CIH#1#chrIV_2:364521-364662(+)	2,2	0.458824,0.458824	PASS
-1	4#part4	S288C#0#chrIV	810552	810741	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	4#part4	S288C#0#chrIV	810552	810741	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 5 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	1#part9	S288C#0#chrIV	810741	813444	cos	2	0.331571814	1.749	ABA#0#chrIV,ABA#0#chrIV	ABA#0#chrIV:805942-808670(+),ABA#0#chrIV:805942-808670(+)	49,49	1.000000,1.000000	PASS
 1	2#part7	S288C#0#chrIV	879445	892045	cos	2	0.272844739	1.384	S288C#0#chrIV,S288C#0#chrIV	S288C#0#chrIV:879468-892104(+),S288C#0#chrIV:879468-892104(+)	53,53	1.000000,1.000000	PASS
 1	1#part10	S288C#0#chrIV	879464	892026	cos	2	0.272844739	1.384	S288C#0#chrIV,S288C#0#chrIV	S288C#0#chrIV:879468-892077(+),S288C#0#chrIV:879468-892077(+)	52,52	1.000000,1.000000	PASS
 1	22#part0	S288C#0#chrIV	900160	988588	cos	2	0.816139125	7.355	CIH#1#chrIV_3,CIH#2#chrIV_2	CIH#1#chrIV_3:11727-99715(+),CIH#2#chrIV_2:238576-326558(+)	2358,2350	0.999050,0.999050	PASS
-1	1#part11	S288C#0#chrIV	953598	953978	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	3#part2	S288C#0#chrIV	953978	954028	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	11#part5	S288C#0#chrIV	954028	954117	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	1#part11	S288C#0#chrIV	953598	953978	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 10 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	3#part2	S288C#0#chrIV	953978	954028	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 3 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	11#part5	S288C#0#chrIV	954028	954117	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (7 copies with anchors, 7 below --min-anchors, 0 below --min-span-fraction)
 1	1#part12	S288C#0#chrIV	988588	1000451	cos	2	0.500000000	3.010	CIH#2#chrVI_2,CIH#2#chrVI_2	CIH#2#chrVI_2:257-4279(-),CIH#2#chrVI_2:257-4279(-)	7,7	0.325652,0.325652	PASS
-1	2#part8	S288C#0#chrIV	1000451	1000470	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	23#part0	S288C#0#chrIV	1000470	1100138	cos	2	0.819663054	7.439	CIH#2#chrIV_3,CIH#2#chrIV_3	CIH#2#chrIV_3:33-100615(+),CIH#2#chrIV_3:33-100615(+)	2177,2177	0.898711,0.898711	PASS
-1	19#part1	S288C#0#chrIV	1030749	1030770	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
-1	11#part6	S288C#0#chrIV	1030770	1030964	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	3#part3	S288C#0#chrIV	1030964	1031267	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	24#part0	S288C#0#chrIV	1100138	1214332	cos	2	0.817912114	7.397	CIH#1#chrIV_4,CIH#1#chrIV_4	CIH#1#chrIV_4:80899-188931(+),CIH#1#chrIV_4:80899-188931(+)	2640,2640	0.999510,0.999510	PASS
-1	11#part7	S288C#0#chrIV	1103421	1103495	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	2#part8	S288C#0#chrIV	1000451	1000470	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 2 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	23#part0	S288C#0#chrIV	1000470	1100138	cos	2	0.808752502	7.184	CIH#2#chrIV_2;CIH#2#chrIV_3,CIH#2#chrIV_2;CIH#2#chrIV_3	CIH#2#chrIV_2:328682-337197(+);CIH#2#chrIV_3:33-100615(+),CIH#2#chrIV_2:328682-337197(+);CIH#2#chrIV_3:33-100615(+)	194;2177,194;2177	0.085438;0.898711,0.085438;0.898711	PASS
+1	19#part1	S288C#0#chrIV	1030749	1030770	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
+1	11#part6	S288C#0#chrIV	1030770	1030964	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 5 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	3#part3	S288C#0#chrIV	1030964	1031267	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 8 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	24#part0	S288C#0#chrIV	1100138	1214332	cos	2	0.818200283	7.404	CIH#1#chrIV_4,CIH#1#chrIV_4	CIH#1#chrIV_4:80899-188931(+),CIH#1#chrIV_4:80899-188931(+)	2640,2640	0.999510,0.999510	PASS
+1	11#part7	S288C#0#chrIV	1103421	1103495	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 3 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	1#part13	S288C#0#chrIV	1103495	1109508	cos	2	1.000000000	999.000	CIH#2#chrVII_5,CIH#2#chrVII_5	CIH#2#chrVII_5:82956-87084(-),CIH#2#chrVII_5:82956-87084(-)	8,8	0.653823,0.653823	PASS
 1	4#part5	S288C#0#chrIV	1158761	1183362	cos	2	0.831072199	7.723	CIH#2#chrIV_3,CIH#2#chrIV_3	CIH#2#chrIV_3:153397-177346(+),CIH#2#chrIV_3:153397-177346(+)	409,409	0.983746,0.983746	PASS
-1	1#part14	S288C#0#chrIV	1214332	1220453	cos	2	0.801592334	7.024	ABA#0#chrIV,ABA#0#chrIV	ABA#0#chrIV:1204328-1204530(+),ABA#0#chrIV:1204328-1204530(+)	5,5	1.000000,1.000000	PASS
-1	25#part0	S288C#0#chrIV	1220453	1300138	cos	2	0.828619223	7.660	CIH#1#chrIV_4,CIH#1#chrIV_4	CIH#1#chrIV_4:189089-268838(+),CIH#1#chrIV_4:189089-268838(+)	2648,2648	1.000000,1.000000	PASS
-1	26#part0	S288C#0#chrIV	1300138	1400178	cos	2	0.787370630	6.724	CIH#1#chrIV_4,CIH#1#chrIV_4	CIH#1#chrIV_4:268800-369996(+),CIH#1#chrIV_4:268800-369996(+)	3295,3295	1.000000,1.000000	PASS
+1	1#part14	S288C#0#chrIV	1214332	1220453	cos	2	0.500000000	3.010	CIH#2#chrVI_2,CIH#2#chrVI_2	CIH#2#chrVI_2:257-5738(+),CIH#2#chrVI_2:257-5738(+)	14,14	0.867255,0.867255	PASS
+1	25#part0	S288C#0#chrIV	1220453	1300138	cos	2	0.812630344	7.273	CIH#1#chrIV_4,CIH#1#chrIV_4	CIH#1#chrIV_4:189089-268838(+),CIH#1#chrIV_4:189089-268838(+)	2648,2648	1.000000,1.000000	PASS
+1	26#part0	S288C#0#chrIV	1300138	1400178	cos	2	0.787886698	6.734	CIH#1#chrIV_4,CIH#1#chrIV_4	CIH#1#chrIV_4:268800-369996(+),CIH#1#chrIV_4:268800-369996(+)	3295,3295	1.000000,1.000000	PASS
 1	1#part15	S288C#0#chrIV	1313250	1313553	cos	2	0.930081686	11.554	CIH#1#chrIV_4,CIH#1#chrIV_4	CIH#1#chrIV_4:281887-282208(+),CIH#1#chrIV_4:281887-282208(+)	12,12	1.000000,1.000000	PASS
 1	25#part1	S288C#0#chrIV	1359827	1360019	cos	2	0.894334806	9.761	AIS#1#chrIV,AIS#1#chrIV	AIS#1#chrIV:1323011-1323235(+),AIS#1#chrIV:1323011-1323235(+)	4,4	1.000000,1.000000	PASS
 1	2#part9	S288C#0#chrIV	1360019	1360565	cos	2	0.707106781	5.333	AIC#0#chrIV,AIC#0#chrIV	AIC#0#chrIV:1321497-1321734(+),AIC#0#chrIV:1321497-1321734(+)	6,6	1.000000,1.000000	PASS
 1	1#part16	S288C#0#chrIV	1360038	1360480	cos	2	0.707106781	5.333	AIC#0#chrIV,AIC#0#chrIV	AIC#0#chrIV:1321497-1321646(+),AIC#0#chrIV:1321497-1321646(+)	3,3	1.000000,1.000000	PASS
-1	27#part0	S288C#0#chrIV	1400178	1530685	cos	2	0.803095659	7.057	CIH#1#chrIV_4,CIH#1#chrIV_4	CIH#1#chrIV_4:369981-506803(+),CIH#1#chrIV_4:369981-506803(+)	3422,3422	0.999747,0.999747	PASS
-1	9#part2	S288C#0#chrIV	1530685	1530712	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	27#part0	S288C#0#chrIV	1400178	1530685	cos	2	0.804718563	7.093	CIH#1#chrIV_4,CIH#1#chrIV_4	CIH#1#chrIV_4:369981-506803(+),CIH#1#chrIV_4:369981-506803(+)	3422,3422	0.999747,0.999747	PASS
+1	9#part2	S288C#0#chrIV	1530685	1530712	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (1 copies with anchors, 1 below --min-anchors, 0 below --min-span-fraction)
 1	2#part10	S288C#0#chrIV	1530712	1566853	cos	2	0.146612848	0.689	S288C#0#chrIV,S288C#0#chrIV	S288C#0#chrIV:1530750-1566824(+),S288C#0#chrIV:1530750-1566824(+)	111,111	0.993042,0.993042	PASS
-1	0#part3	S288C#0#chrIV	1530877	1531180	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	2#part11	S288C#0#chrIX	0	9217	cos	2	0.922245579	11.093	CIH#1#chrIX,CIH#1#chrIX	CIH#1#chrIX:429915-434782(-),CIH#1#chrIX:429915-434782(-)	8,8	0.567215,0.567215	PASS
+1	0#part3	S288C#0#chrIV	1530877	1531180	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 7 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	2#part11	S288C#0#chrIX	0	9217	cos	2	0.930892423	11.605	CIH#1#chrIX,CIH#1#chrIX	CIH#1#chrIX:429915-434782(-),CIH#1#chrIX:429915-434782(-)	8,8	0.567215,0.567215	PASS
 1	0#part4	S288C#0#chrIX	8445	8888	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:every syncmer node of the candidates also occurs elsewhere in the panel
 1	12#part2	S288C#0#chrIX	9217	9787	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:every syncmer node of the candidates also occurs elsewhere in the panel
-1	50#part0	S288C#0#chrIX	9787	100178	cos	2	0.619488282	4.196	CIH#1#chrIX,CIH#1#chrIX	CIH#1#chrIX:18210-88649(+),CIH#1#chrIX:18210-88649(+)	1816,1816	0.779518,0.779518	PASS
+1	50#part0	S288C#0#chrIX	9787	100178	cos	2	0.635794936	4.387	CIH#1#chrIX,CIH#2#chrIX_1;CIH#2#chrIX_3	CIH#1#chrIX:18210-88649(+),CIH#2#chrIX_1:308-17374(+);CIH#2#chrIX_3:30-60417(+)	1816,325;1629	0.779518,0.195964;0.668138	PASS
 1	51	S288C#0#chrIX	100178	183400	cos	2	0.730060879	5.687	CIH#1#chrIX,CIH#2#chrIX_3	CIH#1#chrIX:88697-172025(+),CIH#2#chrIX_3:60465-143896(+)	2259,2228	0.999748,0.999748	PASS
-1	4#part6	S288C#0#chrIX	174994	175297	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	4#part6	S288C#0#chrIX	174994	175297	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 5 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	3#part4	S288C#0#chrIX	183400	210938	cos	2	0.739684400	5.845	CIH#2#chrIX_3,CIH#2#chrIX_3	CIH#2#chrIX_3:143923-165832(+),CIH#2#chrIX_3:143923-165832(+)	694,694	0.994111,0.994111	PASS
 1	2#part12	S288C#0#chrIX	196631	197223	cos	2	0.878771909	9.164	CIH#1#chrIX,CIH#1#chrIX	CIH#1#chrIX:185221-185856(+),CIH#1#chrIX:185221-185856(+)	10,10	1.000000,1.000000	PASS
-1	1#part17	S288C#0#chrIX	205185	210812	cos	2	0.840851440	7.982	CIH#1#chrXIII_1,CIH#2#chrIV_3	CIH#1#chrXIII_1:191580-195200(-),CIH#2#chrIV_3:14648-19595(+)	22,32	0.634485,0.819558	PASS
-1	32#part0	S288C#0#chrIX	210938	210944	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	1#part17	S288C#0#chrIX	205185	210812	cos	2	0.868850943	8.822	CIH#1#chrXIII_1,CIH#2#chrIV_3	CIH#1#chrXIII_1:191580-195200(-),CIH#2#chrIV_3:14648-19595(+)	22,32	0.634485,0.819558	PASS
+1	32#part0	S288C#0#chrIX	210938	210944	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	52	S288C#0#chrIX	210944	300197	cos	2	0.687319938	5.049	CIH#2#chrIX_3,CIH#1#chrIX	CIH#2#chrIX_3:165974-254847(+),CIH#1#chrIX:199548-288808(+)	2530,2620	0.999653,1.000000	PASS
 1	31#part0	S288C#0#chrIX	231579	232021	cos	2	0.561650830	3.582	AIS#1#chrIX,AIS#1#chrIX	AIS#1#chrIX:216339-216802(+),AIS#1#chrIX:216339-216802(+)	10,10	1.000000,1.000000	PASS
-1	2#part13	S288C#0#chrIX	246204	246223	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
-1	1#part18	S288C#0#chrIX	246223	246665	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	2#part13	S288C#0#chrIX	246204	246223	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
+1	1#part18	S288C#0#chrIX	246223	246665	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 16 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	28#part0	S288C#0#chrIX	246665	246696	cos	2	0.876061702	9.068	ABA#0#chrIX,ABA#0#chrIX	ABA#0#chrIX:258812-258879(+),ABA#0#chrIX:258812-258879(+)	2,2	1.000000,1.000000	PASS
 1	30#part0	S288C#0#chrIX	246696	249132	cos	2	0.741246948	5.871	CIH#1#chrIX,CIH#2#chrIX_3	CIH#1#chrIX:235309-237756(+),CIH#2#chrIX_3:201405-203855(+)	67,48	1.000000,1.000000	PASS
 1	25#part2	S288C#0#chrIX	300197	300503	cos	2	0.828042339	7.646	CIH#2#chrIX_3,CIH#2#chrIX_3	CIH#2#chrIX_3:254899-255220(+),CIH#2#chrIX_3:254899-255220(+)	7,7	1.000000,1.000000	PASS
@@ -128,65 +128,65 @@
 1	53#part0	S288C#0#chrIX	318009	431762	cos	2	0.754701219	6.103	CIH#1#chrIX,CIH#2#chrIX_3	CIH#1#chrIX:306607-424579(+),CIH#2#chrIX_3:280307-393619(+)	3061,3092	1.000000,0.999824	PASS
 1	6#part2	S288C#0#chrIX	324270	336619	cos	2	0.687489584	5.051	CIH#2#chrIX_3,AIS#1#chrIX	CIH#2#chrIX_3:286548-298801(+),AIS#1#chrIX:308745-325757(+)	324,277	0.965171,0.965171	PASS
 1	4#part7	S288C#0#chrIX	325715	326018	cos	2	0.978019294	16.580	CIH#2#chrIX_3,CIH#2#chrIX_3	CIH#2#chrIX_3:288338-288644(+),CIH#2#chrIX_3:288338-288644(+)	9,9	1.000000,1.000000	PASS
-1	35#part0	S288C#0#chrIX	431762	437637	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	0#part5	S288C#0#chrIX	433459	433762	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	35#part0	S288C#0#chrIX	431762	437637	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 76 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	0#part5	S288C#0#chrIX	433459	433762	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (12 copies with anchors, 4 below --min-anchors, 8 below --min-span-fraction)
 1	33#part0	S288C#0#chrIX	437637	438753	cos	2	0.132453236	0.617	S288C#0#chrIX,S288C#0#chrIX	S288C#0#chrIX:437637-438763(+),S288C#0#chrIX:437637-438763(+)	34,34	1.000000,1.000000	PASS
-1	28#part1	S288C#0#chrIX	438753	439302	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	28#part1	S288C#0#chrIX	438753	439302	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 2 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	27#part1	S288C#0#chrIX	439302	440036	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
 1	112	S288C#0#chrMT	0	85793	cos	2	0.524550364	3.229	S288C#0#chrMT,S288C#0#chrMT	S288C#0#chrMT:7-85751(+),S288C#0#chrMT:7-85751(+)	3868,3868	1.000000,1.000000	PASS
 1	54#part0	S288C#0#chrMT	12483	12553	cos	2	0.919585873	10.947	S288C#0#chrMT,S288C#0#chrMT	S288C#0#chrMT:12500-12611(+),S288C#0#chrMT:12500-12611(+)	5,5	1.000000,1.000000	PASS
 1	50#part1	S288C#0#chrMT	12553	12948	cos	2	0.786452455	6.705	S288C#0#chrMT,S288C#0#chrMT	S288C#0#chrMT:12603-13002(+),S288C#0#chrMT:12603-13002(+)	7,7	0.463768,0.463768	PASS
-1	2#part14	S288C#0#chrV	0	6537	cos	2	0.771827631	6.417	CIH#1#chrIX,CIH#1#chrIX	CIH#1#chrIX:3629-7336(+),CIH#1#chrIX:3629-7336(+)	2,2	0.547124,0.547124	PASS
-1	28#part2	S288C#0#chrV	6537	52934	cos	2	0.769014637	6.364	CIH#1#chrV_1,CIH#1#chrV_1	CIH#1#chrV_1:1288-47338(+),CIH#1#chrV_1:1288-47338(+)	1090,1090	0.992301,0.992301	PASS
-1	13#part1	S288C#0#chrV	21837	23093	cos	2	0.884555845	9.376	CIH#2#chrIV_1,CIH#1#chrV_1	CIH#2#chrIV_1:11981-12942(+),CIH#1#chrV_1:16202-16721(+)	4,8	0.771268,0.416533	PASS
+1	2#part14	S288C#0#chrV	0	6537	cos	2	0.944732447	12.575	CIH#1#chrIX,CIH#1#chrIX	CIH#1#chrIX:429860-434528(-),CIH#1#chrIX:429860-434528(-)	5,5	0.730722,0.730722	PASS
+1	28#part2	S288C#0#chrV	6537	52934	cos	2	0.760647085	6.210	CIH#1#chrV_1,CIH#1#chrV_1	CIH#1#chrV_1:1288-47338(+),CIH#1#chrV_1:1288-47338(+)	1090,1090	0.992301,0.992301	PASS
+1	13#part1	S288C#0#chrV	21837	23093	cos	2	0.884741396	9.383	CIH#2#chrIV_1,CIH#1#chrV_1	CIH#2#chrIV_1:11981-12942(+),CIH#1#chrV_1:16202-16721(+)	4,8	0.771268,0.416533	PASS
 1	26#part1	S288C#0#chrV	52934	62269	cos	2	0.700095974	5.230	CIH#2#chrV_1,CIH#1#chrV_1	CIH#2#chrV_1:29251-38617(+),CIH#1#chrV_1:47303-56674(+)	281,278	1.000000,1.000000	PASS
-1	2#part15	S288C#0#chrV	62269	62288	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	2#part15	S288C#0#chrV	62269	62288	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	1#part19	S288C#0#chrV	62288	87029	cos	2	0.659910148	4.684	CIH#2#chrV_1,ABA#0#chrV	CIH#2#chrV_1:38663-68973(+),ABA#0#chrV:62540-87154(+)	745,700	0.984140,0.996197	PASS
 1	28#part3	S288C#0#chrV	87029	100173	cos	2	0.688654157	5.068	ABA#0#chrV,CIH#2#chrV_1	ABA#0#chrV:87364-100462(+),CIH#2#chrV_1:68927-82134(+)	368,377	0.991554,1.000000	PASS
-1	29#part0	S288C#0#chrV	100173	200164	cos	2	0.776231666	6.502	CIH#2#chrV_2,CIH#2#chrV_1	CIH#2#chrV_2:7224-71147(+),CIH#2#chrV_1:82091-129600(+)	1873,992	0.639180,0.355619	PASS
+1	29#part0	S288C#0#chrV	100173	200164	cos	2	0.747218245	5.973	CIH#2#chrV_1;CIH#2#chrV_2,CIH#2#chrV_1;CIH#2#chrV_2	CIH#2#chrV_1:82091-129600(+);CIH#2#chrV_2:7224-71147(+),CIH#2#chrV_1:82091-129600(+);CIH#2#chrV_2:7224-71147(+)	992;1873,992;1873	0.355619;0.639180,0.355619;0.639180	PASS
 1	25#part3	S288C#0#chrV	135539	135722	cos	2	0.707106781	5.333	CIH#1#chrV_1,CIH#1#chrV_1	CIH#1#chrV_1:147586-147669(+),CIH#1#chrV_1:147586-147669(+)	2,2	0.394161,0.394161	PASS
-1	2#part16	S288C#0#chrV	135722	136268	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	1#part20	S288C#0#chrV	135807	136249	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	2#part16	S288C#0#chrV	135722	136268	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 18 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	1#part20	S288C#0#chrV	135807	136249	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 14 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	6#part3	S288C#0#chrV	136268	139078	cos	2	0.799087142	6.970	CIH#2#chrV_2,CIH#2#chrV_2	CIH#2#chrV_2:7241-10089(+),CIH#2#chrV_2:7241-10089(+)	71,71	1.000000,1.000000	PASS
 1	30#part1	S288C#0#chrV	200164	300154	cos	2	0.808833889	7.186	CIH#2#chrV_2,CIH#2#chrV_2	CIH#2#chrV_2:71091-168778(+),CIH#2#chrV_2:71091-168778(+)	2512,2512	1.000000,1.000000	PASS
 1	1#part21	S288C#0#chrV	250075	250400	cos	2	0.408248290	2.279	S288C#0#chrV,S288C#0#chrV	S288C#0#chrV:250094-250423(+),S288C#0#chrV:250094-250423(+)	5,5	1.000000,1.000000	PASS
 1	11#part8	S288C#0#chrV	250400	250706	cos	2	0.380254508	2.078	S288C#0#chrV,S288C#0#chrV	S288C#0#chrV:250411-250753(+),S288C#0#chrV:250411-250753(+)	9,9	1.000000,1.000000	PASS
-1	31#part1	S288C#0#chrV	300154	400153	cos	2	0.810476163	7.223	CIH#1#chrV_2,CIH#1#chrV_2	CIH#1#chrV_2:160279-259913(+),CIH#1#chrV_2:160279-259913(+)	2697,2697	1.000000,1.000000	PASS
+1	31#part1	S288C#0#chrV	300154	400153	cos	2	0.807555702	7.157	CIH#1#chrV_2,CIH#1#chrV_2	CIH#1#chrV_2:160279-259913(+),CIH#1#chrV_2:160279-259913(+)	2697,2697	1.000000,1.000000	PASS
 1	1#part22	S288C#0#chrV	312141	312445	cos	2	0.737579889	5.810	CIH#1#chrV_2,CIH#1#chrV_2	CIH#1#chrV_2:172364-172615(+),CIH#1#chrV_2:172364-172615(+)	3,3	0.656566,0.656566	PASS
-1	8#part1	S288C#0#chrV	354543	354777	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	8#part1	S288C#0#chrV	354543	354777	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 6 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	2#part17	S288C#0#chrV	354777	364031	cos	2	0.813006708	7.282	CIH#1#chrV_2,CIH#1#chrV_2	CIH#1#chrV_2:214783-223757(+),CIH#1#chrV_2:214783-223757(+)	224,224	0.974256,0.974256	PASS
 1	2#part18	S288C#0#chrV	397545	397873	cos	2	0.707106781	5.333	CIH#1#chrV_2,CIH#1#chrV_2	CIH#1#chrV_2:257277-257613(+),CIH#1#chrV_2:257277-257613(+)	6,6	1.000000,1.000000	PASS
-1	32#part1	S288C#0#chrV	400153	576314	cos	2	0.796870820	6.922	CIH#1#chrV_3,CIH#1#chrV_3	CIH#1#chrV_3:7363-129200(+),CIH#1#chrV_3:7363-129200(+)	3343,3343	0.755552,0.755552	PASS
+1	32#part1	S288C#0#chrV	400153	576314	cos	2	0.797702536	6.940	CIH#1#chrV_2;CIH#1#chrV_3,CIH#1#chrV_2;CIH#1#chrV_3	CIH#1#chrV_2:259866-313603(+);CIH#1#chrV_3:7363-129200(+),CIH#1#chrV_2:259866-313603(+);CIH#1#chrV_3:7363-129200(+)	1195;3343,1195;3343	0.241914;0.755552,0.241914;0.755552	PASS
 1	28#part4	S288C#0#chrV	431608	431694	cos	2	0.816024481	7.352	CIH#1#chrV_2,CIH#1#chrV_2	CIH#1#chrV_2:291275-291351(+),CIH#1#chrV_2:291275-291351(+)	3,3	0.904762,0.904762	PASS
-1	1#part23	S288C#0#chrV	431694	455479	cos	2	0.767845775	6.342	CIH#1#chrV_2,CIH#1#chrV_3	CIH#1#chrV_2:291398-313603(+),CIH#1#chrV_3:7363-7870(+)	271,9	0.449907,0.519117	PASS
-1	10#part3	S288C#0#chrV	455479	455509	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
-1	2#part19	S288C#0#chrV	493553	493572	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	1#part23	S288C#0#chrV	431694	455479	cos	2	0.713488861	5.429	CIH#1#chrV_2,CIH#1#chrV_2	CIH#1#chrV_2:291398-313603(+),CIH#1#chrV_2:291398-313603(+)	271,271	0.449907,0.449907	PASS
+1	10#part3	S288C#0#chrV	455479	455509	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
+1	2#part19	S288C#0#chrV	493553	493572	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	1#part24	S288C#0#chrV	493572	504240	cos	2	0.823691641	7.537	CIH#1#chrV_3,CIH#1#chrV_3	CIH#1#chrV_3:52707-57144(+),CIH#1#chrV_3:52707-57144(+)	141,141	0.399437,0.399437	PASS
-1	11#part9	S288C#0#chrV	504240	504424	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	22#part1	S288C#0#chrV	504424	504445	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	11#part9	S288C#0#chrV	504240	504424	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 6 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	22#part1	S288C#0#chrV	504424	504445	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	3#part5	S288C#0#chrV	556984	557295	cos	2	0.772709553	6.434	CIH#1#chrV_3,CIH#1#chrV_3	CIH#1#chrV_3:109874-110206(+),CIH#1#chrV_3:109874-110206(+)	8,8	1.000000,1.000000	PASS
-1	28#part5	S288C#0#chrV	576314	576377	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
-1	27#part2	S288C#0#chrV	576377	576462	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
-1	2#part20	S288C#0#chrV	576462	583092	cos	2	0.796043836	6.905	CIH#1#chrXII_6,CIH#1#chrIX	CIH#1#chrXII_6:267410-273177(+),CIH#1#chrIX:3629-7477(-)	19,5	0.854602,0.531201	PASS
-1	2#part21	S288C#0#chrVI	0	5918	cos	2	0.760683877	6.210	CIH#1#chrXII_6,CIH#1#chrXII_6	CIH#1#chrXII_6:267499-273177(-),CIH#1#chrXII_6:267499-273177(-)	15,15	0.716972,0.716972	PASS
-1	9#part3	S288C#0#chrVI	5918	9139	cos	2	0.860916626	8.567	CIH#1#chrX_1,CIH#1#chrVII_8	CIH#1#chrX_1:93-2697(+),CIH#1#chrVII_8:90851-93161(-)	9,4	0.806652,0.716506	PASS
-1	13#part2	S288C#0#chrVI	9139	15664	cos	2	0.587127254	3.842	S288C#0#chrVI,S288C#0#chrVI	S288C#0#chrVI:9154-15688(+),S288C#0#chrVI:9154-15688(+)	114,114	1.000000,1.000000	PASS
+1	28#part5	S288C#0#chrV	576314	576377	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
+1	27#part2	S288C#0#chrV	576377	576462	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
+1	2#part20	S288C#0#chrV	576462	583092	cos	2	0.801591172	7.024	CIH#1#chrXII_6,CIH#1#chrXII_6	CIH#1#chrXII_6:267410-273177(+),CIH#1#chrXII_6:267410-273177(+)	19,19	0.854602,0.854602	PASS
+1	2#part21	S288C#0#chrVI	0	5918	cos	2	0.599330535	3.972	CIH#1#chrXII_6,CIH#1#chrXII_6	CIH#1#chrXII_6:267499-273177(-),CIH#1#chrXII_6:267499-273177(-)	15,15	0.716972,0.716972	PASS
+1	9#part3	S288C#0#chrVI	5918	9139	cos	2	0.843799612	8.063	CIH#1#chrX_1,CIH#1#chrX_1	CIH#1#chrX_1:93-2697(+),CIH#1#chrX_1:93-2697(+)	9,9	0.806652,0.806652	PASS
+1	13#part2	S288C#0#chrVI	9139	15664	cos	2	0.601154140	3.992	S288C#0#chrVI,S288C#0#chrVI	S288C#0#chrVI:9154-15688(+),S288C#0#chrVI:9154-15688(+)	114,114	1.000000,1.000000	PASS
 1	12#part3	S288C#0#chrVI	15664	16285	cos	2	0.768391201	6.352	S288C#0#chrVI,S288C#0#chrVI	S288C#0#chrVI:15680-16346(+),S288C#0#chrVI:15680-16346(+)	17,17	1.000000,1.000000	PASS
 1	33#part1	S288C#0#chrVI	16285	100323	cos	2	0.735867977	5.782	CIH#2#chrVI_1,CIH#1#chrVI_1	CIH#2#chrVI_1:457-84473(+),CIH#1#chrVI_1:18845-88928(+)	2440,2041	1.000000,0.822361	PASS
 1	1#part25	S288C#0#chrVI	100323	100626	cos	2	0.935359995	11.895	CIH#2#chrVI_1,AIC#0#chrVI	CIH#2#chrVI_1:84461-84761(+),AIC#0#chrVI:85887-86187(+)	9,9	1.000000,1.000000	PASS
-1	34#part1	S288C#0#chrVI	100626	271539	cos	2	0.785836606	6.693	CIH#2#chrVI_2,CIH#1#chrVI_1	CIH#2#chrVI_2:6316-110486(+),CIH#1#chrVI_1:89208-145392(+)	2837,1474	0.612952,0.364674	PASS
+1	34#part1	S288C#0#chrVI	100626	271539	cos	2	0.758937486	6.179	CIH#1#chrVI_1;CIH#1#chrVI_2,CIH#2#chrVI_1;CIH#2#chrVI_2	CIH#1#chrVI_1:89208-145392(+);CIH#1#chrVI_2:16-103218(+),CIH#2#chrVI_1:84753-147639(+);CIH#2#chrVI_2:6316-110486(+)	1474;2819,1482;2837	0.364674;0.607727,0.368436;0.612952	PASS
 1	30#part2	S288C#0#chrVI	118508	119194	cos	2	0.838153144	7.909	CIH#1#chrVI_1,CIH#1#chrVI_1	CIH#1#chrVI_1:107414-108070(+),CIH#1#chrVI_1:107414-108070(+)	15,15	1.000000,1.000000	PASS
-1	2#part22	S288C#0#chrVI	138939	138958	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
-1	1#part26	S288C#0#chrVI	138958	145027	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	2#part22	S288C#0#chrVI	138939	138958	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
+1	1#part26	S288C#0#chrVI	138958	145027	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 272 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	10#part4	S288C#0#chrVI	145027	145057	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	24#part1	S288C#0#chrVI	192533	192845	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	24#part1	S288C#0#chrVI	192533	192845	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 4 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	25#part4	S288C#0#chrVI	227700	228006	cos	2	0.707106781	5.333	CIH#1#chrVI_2,CIH#1#chrVI_2	CIH#1#chrVI_2:62820-63065(+),CIH#1#chrVI_2:62820-63065(+)	5,5	0.601375,0.601375	PASS
 1	9#part4	S288C#0#chrVII	0	584	cos	2	0.361518061	1.949	AIS#1#chrXII,S288C#0#chrVII	AIS#1#chrXII:6182-6362(+),S288C#0#chrVII:13-599(+)	5,23	0.315236,0.966725	PASS
 1	12#part4	S288C#0#chrVII	584	1026	cos	2	0.977621918	16.502	CIH#1#chrXI_3,CIH#1#chrXI_3	CIH#1#chrXI_3:215785-215962(-),CIH#1#chrXI_3:215785-215962(-)	4,4	0.406897,0.406897	PASS
 1	35#part1	S288C#0#chrVII	1026	100165	cos	2	0.719632377	5.523	CIH#1#chrVII_1,CIH#2#chrVII_1	CIH#1#chrVII_1:1919-95572(+),CIH#2#chrVII_1:2115-95403(+)	2434,2357	0.946542,0.945442	PASS
 1	0#part6	S288C#0#chrVII	6333	6665	cos	2	0.867941901	8.792	S288C#0#chrVII,CIH#1#chrVII_1	S288C#0#chrVII:6344-6710(+),CIH#1#chrVII_1:1919-2285(+)	5,5	1.000000,1.000000	PASS
 1	2#part23	S288C#0#chrVII	6665	6726	cos	2	0.844904910	8.094	CIH#1#chrVII_1,CIH#1#chrVII_1	CIH#1#chrVII_1:2247-2312(+),CIH#1#chrVII_1:2247-2312(+)	2,2	1.000000,1.000000	PASS
-1	27#part3	S288C#0#chrVII	6726	6781	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	27#part3	S288C#0#chrVII	6726	6781	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (3 copies with anchors, 3 below --min-anchors, 0 below --min-span-fraction)
 1	32#part2	S288C#0#chrVII	73881	74184	cos	2	0.873419074	8.976	CIH#1#chrVII_1,CIH#1#chrVII_1	CIH#1#chrVII_1:69598-69917(+),CIH#1#chrVII_1:69598-69917(+)	6,6	1.000000,1.000000	PASS
 1	36#part0	S288C#0#chrVII	100165	200174	cos	2	0.654310131	4.613	CIH#2#chrVII_1,CIH#1#chrVII_1	CIH#2#chrVII_1:95562-201424(+),CIH#1#chrVII_1:95731-195718(+)	2829,2813	0.998830,0.998830	PASS
 1	30#part3	S288C#0#chrVII	110673	110901	cos	2	0.936008827	11.939	S288C#0#chrVII,S288C#0#chrVII	S288C#0#chrVII:110673-110921(+),S288C#0#chrVII:110673-110921(+)	9,9	1.000000,1.000000	PASS
@@ -197,84 +197,84 @@
 1	16#part1	S288C#0#chrVII	115401	115870	cos	2	0.859924272	8.536	CIH#1#chrVII_1,S288C#0#chrVII	CIH#1#chrVII_1:110876-111379(+),S288C#0#chrVII:115415-115918(+)	12,12	1.000000,1.000000	PASS
 1	25#part5	S288C#0#chrVII	115870	122621	cos	2	0.693820717	5.140	CIH#1#chrVII_1,S288C#0#chrVII	CIH#1#chrVII_1:111338-117834(+),S288C#0#chrVII:115877-122667(+)	173,244	0.963078,1.000000	PASS
 1	25#part6	S288C#0#chrVII	185764	186070	cos	2	0.316227766	1.651	S288C#0#chrVII,S288C#0#chrVII	S288C#0#chrVII:185811-186086(+),S288C#0#chrVII:185811-186086(+)	8,8	1.000000,1.000000	PASS
-1	37#part0	S288C#0#chrVII	200174	300138	cos	2	0.721135531	5.546	CIH#1#chrVII_2,CIH#2#chrVII_2	CIH#1#chrVII_2:1363-87792(+),CIH#2#chrVII_2:6047-100600(+)	2298,2538	0.863464,0.946474	PASS
+1	37#part0	S288C#0#chrVII	200174	300138	cos	2	0.722913882	5.574	CIH#1#chrVII_2;CIH#1#chrVII_3,CIH#2#chrVII_2	CIH#1#chrVII_2:1363-87792(+);CIH#1#chrVII_3:3216-16977(+),CIH#2#chrVII_2:6047-100600(+)	2298;356,2538	0.863464;0.134364,0.946474	PASS
 1	1#part28	S288C#0#chrVII	205625	205928	cos	2	0.838932903	7.930	CIH#2#chrVII_2,CIH#2#chrVII_2	CIH#2#chrVII_2:6174-6513(+),CIH#2#chrVII_2:6174-6513(+)	7,7	1.000000,1.000000	PASS
 1	38#part0	S288C#0#chrVII	300138	401667	cos	2	0.725067980	5.608	CIH#1#chrVII_3,CIH#2#chrVII_2	CIH#1#chrVII_3:17010-118207(+),CIH#2#chrVII_2:100633-201838(+)	2704,2804	1.000000,1.000000	PASS
-1	1#part29	S288C#0#chrVII	319526	319829	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	1#part29	S288C#0#chrVII	319526	319829	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 9 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	11#part10	S288C#0#chrVII	319829	320022	cos	2	0.577350269	3.740	S288C#0#chrVII,S288C#0#chrVII	S288C#0#chrVII:319839-320076(+),S288C#0#chrVII:319839-320076(+)	2,2	1.000000,1.000000	PASS
-1	19#part2	S288C#0#chrVII	320022	320043	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	19#part2	S288C#0#chrVII	320022	320043	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (1 copies with anchors, 1 below --min-anchors, 0 below --min-span-fraction)
 1	30#part4	S288C#0#chrVII	320043	320135	cos	2	0.447213595	2.574	S288C#0#chrVII,S288C#0#chrVII	S288C#0#chrVII:320082-320179(+),S288C#0#chrVII:320082-320179(+)	2,2	1.000000,1.000000	PASS
-1	32#part3	S288C#0#chrVII	320135	320141	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
-1	8#part2	S288C#0#chrVII	385536	387233	cos	2	0.786025438	6.696	CIH#1#chrVII_3,ABA#0#chrVII	CIH#1#chrVII_3:102068-103801(+),ABA#0#chrVII:395247-396980(+)	34,46	1.000000,1.000000	PASS
-1	19#part3	S288C#0#chrVII	401667	401688	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	11#part11	S288C#0#chrVII	401688	401743	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	3#part6	S288C#0#chrVII	401743	401827	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	32#part3	S288C#0#chrVII	320135	320141	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
+1	8#part2	S288C#0#chrVII	385536	387233	cos	2	0.783783730	6.651	CIH#1#chrVII_3,ABA#0#chrVII	CIH#1#chrVII_3:102068-103801(+),ABA#0#chrVII:395247-396980(+)	34,46	1.000000,1.000000	PASS
+1	19#part3	S288C#0#chrVII	401667	401688	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 8 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	11#part11	S288C#0#chrVII	401688	401743	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 5 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	3#part6	S288C#0#chrVII	401743	401827	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	1#part30	S288C#0#chrVII	401827	423502	cos	2	0.675791684	4.892	CIH#2#chrVII_3,CIH#1#chrVII_4	CIH#2#chrVII_3:2-20514(+),CIH#1#chrVII_4:4350-22375(+)	566,544	0.989024,0.822342	PASS
-1	39#part0	S288C#0#chrVII	423502	500182	cos	2	0.736505160	5.792	CIH#2#chrVII_4,CIH#1#chrVII_5	CIH#2#chrVII_4:5215-64257(+),CIH#1#chrVII_5:3777-72676(+)	1892,2167	0.769389,0.895542	PASS
+1	39#part0	S288C#0#chrVII	423502	500182	cos	2	0.738090322	5.818	CIH#2#chrVII_3;CIH#2#chrVII_4,CIH#1#chrVII_4;CIH#1#chrVII_5	CIH#2#chrVII_3:20574-38124(+);CIH#2#chrVII_4:5215-64257(+),CIH#1#chrVII_4:22435-30135(+);CIH#1#chrVII_5:3777-72676(+)	520;1892,202;2167	0.229658;0.769389,0.097061;0.895542	PASS
 1	34#part2	S288C#0#chrVII	440769	441094	cos	2	1.000000000	999.000	CIH#1#chrVII_5,CIH#1#chrVII_5	CIH#1#chrVII_5:13327-13565(+),CIH#1#chrVII_5:13327-13565(+)	8,8	0.820144,0.820144	PASS
 1	40#part0	S288C#0#chrVII	500182	531747	cos	2	0.750656049	6.032	CIH#2#chrVII_4,ABA#0#chrVII	CIH#2#chrVII_4:64295-95710(+),ABA#0#chrVII:506969-538444(+)	957,941	0.998668,0.998668	PASS
 1	6#part4	S288C#0#chrVII	531747	535390	cos	2	0.652465584	4.590	S288C#0#chrVII,CIH#2#chrVII_4	S288C#0#chrVII:531797-535428(+),CIH#2#chrVII_4:95739-99291(+)	130,97	1.000000,0.989981	PASS
 1	4#part9	S288C#0#chrVII	535390	535595	cos	2	0.691783823	5.111	S288C#0#chrVII,S288C#0#chrVII	S288C#0#chrVII:535392-535641(+),S288C#0#chrVII:535392-535641(+)	4,4	1.000000,1.000000	PASS
 1	1#part31	S288C#0#chrVII	535595	574887	cos	2	0.579925795	3.767	CIH#2#chrVII_4,ABA#0#chrVII	CIH#2#chrVII_4:99446-120395(+),ABA#0#chrVII:542147-563286(+)	647,598	0.837883,0.833819	PASS
-1	2#part25	S288C#0#chrVII	574887	575044	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	40#part1	S288C#0#chrVII	575044	600172	cos	2	0.679344423	4.940	CIH#2#chrVII_4,S288C#0#chrVII	CIH#2#chrVII_4:120872-146033(+),S288C#0#chrVII:575071-600230(+)	751,957	1.000000,1.000000	PASS
-1	41#part0	S288C#0#chrVII	600172	700143	cos	2	0.588028609	3.851	CIH#2#chrVII_5,S288C#0#chrVII	CIH#2#chrVII_5:121-81700(+),S288C#0#chrVII:600222-700197(+)	2455,3902	0.816095,1.000000	PASS
+1	2#part25	S288C#0#chrVII	574887	575044	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 4 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	40#part1	S288C#0#chrVII	575044	600172	cos	2	0.679276272	4.939	CIH#2#chrVII_4,S288C#0#chrVII	CIH#2#chrVII_4:120872-146033(+),S288C#0#chrVII:575071-600230(+)	751,957	1.000000,1.000000	PASS
+1	41#part0	S288C#0#chrVII	600172	700143	cos	2	0.621940286	4.224	CIH#2#chrVII_4;CIH#2#chrVII_5,CIH#1#chrVII_6;CIH#1#chrVII_7	CIH#2#chrVII_4:146025-163371(+);CIH#2#chrVII_5:121-81700(+),CIH#1#chrVII_6:22844-96040(+);CIH#1#chrVII_7:18-25514(+)	538;2455,2250;756	0.173617;0.816095,0.732799;0.254651	PASS
 1	42#part0	S288C#0#chrVII	700143	707240	cos	2	0.663208047	4.726	CIH#1#chrVII_7,CIH#2#chrVII_5	CIH#1#chrVII_7:25556-38537(+),CIH#2#chrVII_5:81686-94684(+)	241,246	0.990931,1.000000	PASS
 1	8#part3	S288C#0#chrVII	707240	707326	cos	2	0.756860491	6.141	CIH#1#chrVII_7,ABA#0#chrVII	CIH#1#chrVII_7:38572-38639(+),ABA#0#chrVII:702332-702399(+)	5,5	0.542857,0.957143	PASS
 1	1#part32	S288C#0#chrVII	707326	736653	cos	2	0.724198757	5.594	CIH#1#chrVII_7,CIH#2#chrVII_5	CIH#1#chrVII_7:39057-62308(+),CIH#2#chrVII_5:95660-119113(+)	623,696	0.803841,0.799774	PASS
 1	3#part7	S288C#0#chrVII	736653	739561	cos	2	0.731355492	5.708	CIH#1#chrVII_7,AIS#1#chrVII	CIH#1#chrVII_7:62282-65219(+),AIS#1#chrVII:729142-732080(+)	82,109	1.000000,1.000000	PASS
-1	42#part1	S288C#0#chrVII	739561	794545	cos	2	0.738655910	5.828	CIH#1#chrVII_7,CIH#2#chrVII_6	CIH#1#chrVII_7:65163-126375(+),CIH#2#chrVII_6:2441-20454(+)	1445,421	1.000000,0.314242	PASS
+1	42#part1	S288C#0#chrVII	739561	794545	cos	2	0.751249421	6.042	CIH#1#chrVII_7,CIH#2#chrVII_5;CIH#2#chrVII_6	CIH#1#chrVII_7:65163-126375(+),CIH#2#chrVII_5:121967-161268(+);CIH#2#chrVII_6:2441-20454(+)	1445,906;421	1.000000,0.713350;0.314242	PASS
 1	17#part1	S288C#0#chrVII	774473	774776	cos	2	0.863050010	8.634	CIH#1#chrVII_7,CIH#1#chrVII_7	CIH#1#chrVII_7:100197-100426(+),CIH#1#chrVII_7:100197-100426(+)	6,6	0.498305,0.498305	PASS
 1	1#part33	S288C#0#chrVII	794545	823485	cos	2	0.759244526	6.184	CIH#2#chrVII_6,CIH#1#chrVII_7	CIH#2#chrVII_6:20440-37554(+),CIH#1#chrVII_7:126361-143232(+)	613,570	0.613977,0.613977	PASS
 1	4#part10	S288C#0#chrVII	823485	823628	cos	2	0.886942313	9.467	CIH#1#chrVII_7,CIH#1#chrVII_7	CIH#1#chrVII_7:143245-143347(+),CIH#1#chrVII_7:143245-143347(+)	2,2	0.312500,0.312500	PASS
 1	18#part2	S288C#0#chrVII	823628	828859	cos	2	0.805844790	7.119	CIH#1#chrVII_7,S288C#0#chrVII	CIH#1#chrVII_7:143291-148570(+),S288C#0#chrVII:823634-828914(+)	177,218	1.000000,1.000000	PASS
 1	6#part5	S288C#0#chrVII	828859	829162	cos	2	0.680569997	4.956	CIH#1#chrVII_7,CIH#2#chrVII_6	CIH#1#chrVII_7:148523-148858(+),CIH#2#chrVII_6:42844-43178(+)	4,7	1.000000,1.000000	PASS
-1	43#part0	S288C#0#chrVII	829162	900165	cos	2	0.725033951	5.607	CIH#1#chrVII_7,CIH#2#chrVII_6	CIH#1#chrVII_7:148850-225755(+),CIH#2#chrVII_6:43170-99277(+)	2019,1448	1.000000,0.706786	PASS
+1	43#part0	S288C#0#chrVII	829162	900165	cos	2	0.717539013	5.490	CIH#1#chrVII_7,CIH#2#chrVII_6;CIH#2#chrVII_7	CIH#1#chrVII_7:148850-225755(+),CIH#2#chrVII_6:43170-99277(+);CIH#2#chrVII_7:324-27753(+)	2019,1448;565	1.000000,0.706786;0.303035	PASS
 1	10#part5	S288C#0#chrVII	857552	857856	cos	2	0.918855845	10.907	CIH#2#chrVII_6,AIS#1#chrVII	CIH#2#chrVII_6:71591-71855(+),AIS#1#chrVII:838341-838568(+)	8,5	0.804636,0.751656	PASS
 1	25#part7	S288C#0#chrVII	876523	876829	cos	2	0.938599763	12.118	AIC#0#chrVII,CIH#1#chrVII_7	AIC#0#chrVII:858113-858452(+),CIH#1#chrVII_7:202331-202471(+)	3,2	1.000000,0.305556	PASS
 1	37#part1	S288C#0#chrVII	876829	879185	cos	2	0.754445703	6.099	CIH#2#chrVII_6,CIH#1#chrVII_7	CIH#2#chrVII_6:90815-93048(+),CIH#1#chrVII_7:202421-204803(+)	57,60	0.921410,1.000000	PASS
-1	44#part0	S288C#0#chrVII	900165	1076761	cos	2	0.713328504	5.426	CIH#2#chrVII_7,CIH#1#chrVII_7	CIH#2#chrVII_7:27745-186543(+),CIH#1#chrVII_7:225747-311894(+)	4619,2398	0.902848,0.488044	PASS
-1	17#part2	S288C#0#chrVII	931318	931373	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	44#part0	S288C#0#chrVII	900165	1076761	cos	2	0.730592127	5.696	CIH#1#chrVII_7;CIH#1#chrVII_8,CIH#2#chrVII_7;CIH#2#chrVII_8	CIH#1#chrVII_7:225747-311894(+);CIH#1#chrVII_8:11-79900(+),CIH#2#chrVII_7:27745-186543(+);CIH#2#chrVII_8:31-7933(+)	2398;2486,4619;263	0.488044;0.456224,0.902848;0.044761	PASS
+1	17#part2	S288C#0#chrVII	931318	931373	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (2 copies with anchors, 2 below --min-anchors, 0 below --min-span-fraction)
 1	8#part4	S288C#0#chrVII	931373	932008	cos	2	1.000000000	999.000	AIC#0#chrVII,AIC#0#chrVII	AIC#0#chrVII:912967-913217(+),AIC#0#chrVII:912967-913217(+)	5,5	0.309061,0.309061	PASS
 1	1#part34	S288C#0#chrVII	932008	932358	cos	2	0.978244359	16.624	AIC#0#chrVII,AIC#0#chrVII	AIC#0#chrVII:913293-913585(+),AIC#0#chrVII:913293-913585(+)	9,9	0.496815,0.496815	PASS
 1	41#part1	S288C#0#chrVII	1004347	1004650	cos	2	1.000000000	999.000	CIH#1#chrVII_8,CIH#1#chrVII_8	CIH#1#chrVII_8:15341-15584(+),CIH#1#chrVII_8:15341-15584(+)	6,6	0.650794,0.650794	PASS
-1	9#part5	S288C#0#chrVII	1076761	1080648	cos	2	0.727357215	5.644	CIH#1#chrVII_8,CIH#1#chrX_1	CIH#1#chrVII_8:86128-88595(+),CIH#1#chrX_1:3551-7112(-)	22,38	0.639523,0.886151	PASS
-1	2#part26	S288C#0#chrVII	1080648	1091538	cos	2	0.789194196	6.761	CIH#1#chrXII_6,CIH#1#chrIX	CIH#1#chrXII_6:267865-273177(+),CIH#1#chrIX:3629-7477(-)	16,5	0.468813,0.313247	PASS
-1	0#part7	S288C#0#chrVII	1080709	1081041	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	2#part27	S288C#0#chrVIII	0	12806	cos	2	0.806129378	7.125	CIH#1#chrVIII_1,CIH#1#chrVIII_1	CIH#1#chrVIII_1:2748-7299(+),CIH#1#chrVIII_1:2748-7299(+)	91,91	0.355502,0.355502	PASS
+1	9#part5	S288C#0#chrVII	1076761	1080648	cos	2	0.693743944	5.139	CIH#1#chrVII_8,CIH#1#chrVII_8	CIH#1#chrVII_8:86128-88595(+),CIH#1#chrVII_8:86128-88595(+)	22,22	0.639523,0.639523	PASS
+1	2#part26	S288C#0#chrVII	1080648	1091538	cos	2	0.794053620	6.862	CIH#1#chrXII_6,CIH#1#chrXII_6	CIH#1#chrXII_6:267865-273177(+),CIH#1#chrXII_6:267865-273177(+)	16,16	0.468813,0.468813	PASS
+1	0#part7	S288C#0#chrVII	1080709	1081041	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 10 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	2#part27	S288C#0#chrVIII	0	12806	cos	2	0.800525956	7.001	CIH#1#chrVIII_1,CIH#1#chrVIII_1	CIH#1#chrVIII_1:2748-7299(+),CIH#1#chrVIII_1:2748-7299(+)	91,91	0.355502,0.355502	PASS
 1	0#part8	S288C#0#chrVIII	12338	12641	cos	2	0.306186218	1.588	S288C#0#chrVIII,S288C#0#chrVIII	S288C#0#chrVIII:12361-12702(+),S288C#0#chrVIII:12361-12702(+)	12,12	1.000000,1.000000	PASS
-1	9#part6	S288C#0#chrVIII	12806	12833	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	9#part6	S288C#0#chrVIII	12806	12833	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	27#part4	S288C#0#chrVIII	12833	12888	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	45#part0	S288C#0#chrVIII	12888	63149	cos	2	0.817126961	7.379	CIH#1#chrVIII_1,CIH#1#chrVIII_1	CIH#1#chrVIII_1:8243-58131(+),CIH#1#chrVIII_1:8243-58131(+)	1443,1443	0.991976,0.991976	PASS
+1	45#part0	S288C#0#chrVIII	12888	63149	cos	2	0.804504030	7.089	CIH#1#chrVIII_1,CIH#1#chrVIII_1	CIH#1#chrVIII_1:8243-58131(+),CIH#1#chrVIII_1:8243-58131(+)	1443,1443	0.991976,0.991976	PASS
 1	30#part5	S288C#0#chrVIII	63149	85834	cos	2	0.710171883	5.379	CIH#1#chrVIII_1,CIH#2#chrVIII_2	CIH#1#chrVIII_1:58308-80805(+),CIH#2#chrVIII_2:11598-34322(+)	643,651	0.991181,1.000000	PASS
-1	1#part35	S288C#0#chrVIII	85834	147133	cos	2	0.696016792	5.172	CIH#2#chrVIII_2,CIH#1#chrVIII_1	CIH#2#chrVIII_2:34529-101318(+),CIH#1#chrVIII_1:81012-123519(+)	1467,1159	0.887104,0.686741	PASS
+1	1#part35	S288C#0#chrVIII	85834	147133	cos	2	0.692622814	5.123	CIH#2#chrVIII_2,CIH#1#chrVIII_1;CIH#1#chrVIII_2	CIH#2#chrVIII_2:34529-101318(+),CIH#1#chrVIII_1:81012-123519(+);CIH#1#chrVIII_2:6072-17982(+)	1467,1159;311	0.887104,0.686741;0.195009	PASS
 1	3#part8	S288C#0#chrVIII	147133	147183	cos	2	0.802224630	7.038	ABA#0#chrVIII,ABA#0#chrVIII	ABA#0#chrVIII:136206-136277(+),ABA#0#chrVIII:136206-136277(+)	2,2	1.000000,1.000000	PASS
 1	11#part12	S288C#0#chrVIII	147183	147272	cos	2	0.974640591	15.959	CIH#1#chrVIII_2,CIH#1#chrVIII_2	CIH#1#chrVIII_2:18369-18487(+),CIH#1#chrVIII_2:18369-18487(+)	2,2	1.000000,1.000000	PASS
-1	22#part2	S288C#0#chrVIII	147272	147293	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	22#part2	S288C#0#chrVIII	147272	147293	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (2 copies with anchors, 2 below --min-anchors, 0 below --min-span-fraction)
 1	46#part0	S288C#0#chrVIII	147293	200167	cos	2	0.694833840	5.155	CIH#2#chrVIII_3,CIH#1#chrVIII_2	CIH#2#chrVIII_3:4795-57376(+),CIH#1#chrVIII_2:18449-70087(+)	1489,1426	0.997957,1.000000	PASS
-1	47	S288C#0#chrVIII	200167	300169	cos	2	0.663765314	4.734	CIH#2#chrVIII_3,CIH#2#chrVIII_5	CIH#2#chrVIII_3:57500-95944(+),CIH#2#chrVIII_5:2840-39569(+)	1042,1212	0.561381,0.361435	PASS
+1	47	S288C#0#chrVIII	200167	300169	cos	2	0.663944527	4.736	CIH#2#chrVIII_3;CIH#2#chrVIII_4;CIH#2#chrVIII_5,CIH#1#chrVIII_2;CIH#1#chrVIII_chrXII	CIH#2#chrVIII_3:57500-95944(+);CIH#2#chrVIII_4:3168-10700(+);CIH#2#chrVIII_5:2840-39569(+),CIH#1#chrVIII_2:70211-108170(+);CIH#1#chrVIII_chrXII:564-47290(+)	1042;199;1212,909;1510	0.561381;0.069850;0.361435,0.540853;0.467241	PASS
 1	23#part1	S288C#0#chrVIII	248365	248695	cos	2	0.729756472	5.682	CIH#2#chrVIII_3,AIS#2#chrVIII	CIH#2#chrVIII_3:87888-88139(+),AIS#2#chrVIII:217747-218087(+)	9,15	0.814935,1.000000	PASS
 1	34#part3	S288C#0#chrVIII	256229	256554	cos	2	0.906847239	10.308	CIH#2#chrVIII_3,CIH#1#chrVIII_chrXII	CIH#2#chrVIII_3:95821-95944(+),CIH#1#chrVIII_chrXII:3400-3676(+)	3,13	0.380805,0.749226	PASS
 1	48	S288C#0#chrVIII	300169	400167	cos	2	0.642966500	4.473	CIH#2#chrVIII_5,CIH#1#chrVIII_chrXII	CIH#2#chrVIII_5:39561-151724(+),CIH#1#chrVIII_chrXII:47282-153087(+)	3411,3438	1.000000,1.000000	PASS
 1	34#part4	S288C#0#chrVIII	376860	377185	cos	2	0.819753925	7.441	CIH#2#chrVIII_5,ABA#0#chrVIII	CIH#2#chrVIII_5:116246-116575(+),ABA#0#chrVIII:351869-352049(+)	11,4	1.000000,0.463333	PASS
-1	49#part0	S288C#0#chrVIII	400167	543830	cos	2	0.766000517	6.308	CIH#2#chrVIII_5,CIH#1#chrVIII_chrXII	CIH#2#chrVIII_5:151746-246081(+),CIH#1#chrVIII_chrXII:153109-253350(+)	2791,2813	0.656029,0.654219	PASS
+1	49#part0	S288C#0#chrVIII	400167	543830	cos	2	0.765702755	6.302	CIH#1#chrVIII_chrXII,CIH#2#chrVIII_5;CIH#2#chrVIII_6;CIH#2#chrVIII_7	CIH#1#chrVIII_chrXII:153109-253350(+),CIH#2#chrVIII_5:151746-246081(+);CIH#2#chrVIII_6:29-28474(+);CIH#2#chrVIII_7:20-17149(+)	2813,2791;831;552	0.654219,0.656029;0.198037;0.118915	PASS
 1	28#part6	S288C#0#chrVIII	407559	407645	cos	2	0.832559399	7.761	AIC#0#chrVIII,S288C#0#chrVIII	AIC#0#chrVIII:389498-389592(+),S288C#0#chrVIII:407563-407698(+)	2,5	1.000000,1.000000	PASS
-1	1#part36	S288C#0#chrVIII	407645	408087	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	2#part28	S288C#0#chrVIII	408087	408106	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	1#part36	S288C#0#chrVIII	407645	408087	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 17 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	2#part28	S288C#0#chrVIII	408087	408106	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	44#part1	S288C#0#chrVIII	470108	470877	cos	2	0.887743105	9.498	AIS#2#chrVIII,AIS#2#chrVIII	AIS#2#chrVIII:439704-440509(+),AIS#2#chrVIII:439704-440509(+)	29,29	1.000000,1.000000	PASS
 1	23#part2	S288C#0#chrVIII	494084	494387	cos	2	0.434699196	2.477	ABA#0#chrVIII,ABA#0#chrVIII	ABA#0#chrVIII:475104-475427(+),ABA#0#chrVIII:475104-475427(+)	11,11	1.000000,1.000000	PASS
 1	1#part37	S288C#0#chrVIII	543830	568064	cos	2	0.841297386	7.994	CIH#1#chrI_3,ABA#0#chrI	CIH#1#chrI_3:33409-50078(+),ABA#0#chrI:215274-231846(+)	64,61	0.544845,0.642818	PASS
 1	0#part9	S288C#0#chrVIII	544123	557855	cos	2	0.862356867	8.612	CIH#1#chrI_3,CIH#1#chrI_3	CIH#1#chrI_3:33621-50078(+),CIH#1#chrI_3:33621-50078(+)	61,61	0.940554,0.940554	PASS
-1	2#part29	S288C#0#chrVIII	568064	581049	cos	2	0.682062409	4.977	CIH#1#chrXII_6,CIH#1#chrXII_6	CIH#1#chrXII_6:266016-273124(+),CIH#1#chrXII_6:266016-273124(+)	14,14	0.458118,0.458118	PASS
-1	2#part30	S288C#0#chrX	0	9408	cos	2	0.922326560	11.097	CIH#1#chrIX,CIH#1#chrIX	CIH#1#chrIX:429696-434782(-),CIH#1#chrIX:429696-434782(-)	11,11	0.552058,0.552058	PASS
+1	2#part29	S288C#0#chrVIII	568064	581049	cos	2	0.280570793	1.430	CIH#1#chrIX,ABA#0#chrVI	CIH#1#chrIX:3629-16545(-),ABA#0#chrVI:751-7558(-)	138,132	0.967652,0.524589	PASS
+1	2#part30	S288C#0#chrX	0	9408	cos	2	0.930975702	11.610	CIH#1#chrIX,CIH#1#chrIX	CIH#1#chrIX:429696-434782(-),CIH#1#chrIX:429696-434782(-)	11,11	0.552058,0.552058	PASS
 1	0#part10	S288C#0#chrX	8636	9079	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:every syncmer node of the candidates also occurs elsewhere in the panel
 1	12#part5	S288C#0#chrX	9408	9978	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:every syncmer node of the candidates also occurs elsewhere in the panel
 1	50#part2	S288C#0#chrX	9978	21250	cos	2	0.876715117	9.091	CIH#1#chrXV,CIH#1#chrXV	CIH#1#chrXV:3291-14259(+),CIH#1#chrXV:3291-14259(+)	214,214	0.969907,0.969907	PASS
-1	54#part1	S288C#0#chrX	21250	100157	cos	2	0.750330732	6.026	CIH#2#chrX_1,S288C#0#chrX	CIH#2#chrX_1:19369-98185(+),S288C#0#chrX:21303-100215(+)	2443,3066	0.999201,1.000000	PASS
+1	54#part1	S288C#0#chrX	21250	100157	cos	2	0.725790228	5.619	CIH#2#chrX_1,S288C#0#chrX	CIH#2#chrX_1:19369-98185(+),S288C#0#chrX:21303-100215(+)	2443,3066	0.999201,1.000000	PASS
 1	4#part11	S288C#0#chrX	59107	59410	cos	2	0.821249291	7.478	ABA#0#chrX,CIH#1#chrX_1	ABA#0#chrX:76908-77243(+),CIH#1#chrX_1:47873-48166(+)	36,17	1.000000,1.000000	PASS
 1	12#part6	S288C#0#chrX	59410	74682	cos	2	0.765531569	6.299	CIH#1#chrX_2,S288C#0#chrX	CIH#1#chrX_2:4559-19575(+),S288C#0#chrX:59411-74738(+)	498,608	0.980028,1.000000	PASS
 1	55#part0	S288C#0#chrX	100157	197509	cos	2	0.695416100	5.163	CIH#1#chrX_2,CIH#2#chrX_1	CIH#1#chrX_2:45007-142337(+),CIH#2#chrX_1:98150-195487(+)	2791,2878	0.999671,0.999671	PASS
-1	1#part38	S288C#0#chrX	197509	210351	cos	2	0.805187483	7.104	CIH#1#chrXI_1,CIH#1#chrXI_1	CIH#1#chrXI_1:74449-80653(+),CIH#1#chrXI_1:74449-80653(+)	111,111	0.415050,0.415050	PASS
+1	1#part38	S288C#0#chrX	197509	210351	cos	2	0.799107495	6.970	CIH#1#chrXI_1,CIH#1#chrXI_1	CIH#1#chrXI_1:74449-80653(+),CIH#1#chrXI_1:74449-80653(+)	111,111	0.415050,0.415050	PASS
 1	6#part6	S288C#0#chrX	210351	210840	cos	2	0.987825975	19.146	AIS#1#chrX,AIS#1#chrX	AIS#1#chrX:216756-217201(+),AIS#1#chrX:216756-217201(+)	7,7	0.819302,0.819302	PASS
 1	56	S288C#0#chrX	210840	300150	cos	2	0.764571707	6.281	CIH#1#chrX_2,CIH#2#chrX_2	CIH#1#chrX_2:144033-233388(+),CIH#2#chrX_2:4342-47279(+)	2425,1182	0.999899,0.480086	PASS
 1	57#part0	S288C#0#chrX	300150	344698	cos	2	0.780505217	6.586	CIH#2#chrX_2,CIH#1#chrX_2	CIH#2#chrX_2:47299-91946(+),CIH#1#chrX_2:233408-278006(+)	1173,1209	1.000000,1.000000	PASS
@@ -285,20 +285,20 @@
 1	57#part1	S288C#0#chrX	384463	400151	cos	2	0.746703201	5.964	CIH#1#chrX_2,CIH#2#chrX_3	CIH#1#chrX_2:323383-339035(+),CIH#2#chrX_3:23433-39085(+)	516,512	0.994772,0.994772	PASS
 1	24#part2	S288C#0#chrX	396842	397145	cos	2	0.857254123	8.454	CIH#1#chrX_2,CIH#1#chrX_2	CIH#1#chrX_2:335695-335881(+),CIH#1#chrX_2:335695-335881(+)	7,7	0.648084,0.648084	PASS
 1	58#part0	S288C#0#chrX	400151	459749	cos	2	0.626414114	4.276	CIH#2#chrX_3,ABA#0#chrX	CIH#2#chrX_3:39051-98903(+),ABA#0#chrX:405816-466019(+)	1762,1837	1.000000,1.000000	PASS
-1	36#part1	S288C#0#chrX	420752	420763	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	36#part1	S288C#0#chrX	420752	420763	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	25#part8	S288C#0#chrX	420763	421069	cos	2	0.770137280	6.385	CIH#2#chrX_3,S288C#0#chrX	CIH#2#chrX_3:59926-60202(+),S288C#0#chrX:420794-421100(+)	2,9	1.000000,1.000000	PASS
 1	37#part2	S288C#0#chrX	421069	422074	cos	2	0.686840366	5.042	CIH#2#chrX_3,AIC#0#chrX	CIH#2#chrX_3:60194-61224(+),AIC#0#chrX:422523-423444(+)	24,23	1.000000,0.897149	PASS
 1	24#part3	S288C#0#chrX	428740	430229	cos	2	0.711281627	5.395	CIH#1#chrX_2,ABA#0#chrX	CIH#1#chrX_2:373500-374971(+),ABA#0#chrX:434626-436172(+)	40,43	0.987903,1.000000	PASS
 1	2#part31	S288C#0#chrX	430229	430532	cos	2	0.821656035	7.487	S288C#0#chrX,CIH#1#chrX_2	S288C#0#chrX:430239-430573(+),CIH#1#chrX_2:374999-375332(+)	10,8	1.000000,1.000000	PASS
-1	57#part2	S288C#0#chrX	459749	459769	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	57#part2	S288C#0#chrX	459749	459769	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (7 copies with anchors, 7 below --min-anchors, 0 below --min-span-fraction)
 1	43#part2	S288C#0#chrX	459769	478304	cos	2	0.708191646	5.349	CIH#2#chrX_3,CIH#1#chrX_2	CIH#2#chrX_3:98900-117519(+),CIH#1#chrX_2:404529-423082(+)	628,636	1.000000,1.000000	PASS
-1	4#part12	S288C#0#chrX	478304	478378	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	4#part12	S288C#0#chrX	478304	478378	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 4 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	1#part40	S288C#0#chrX	478378	489990	cos	2	0.500000000	3.010	CIH#2#chrVI_2,CIH#2#chrVI_2	CIH#2#chrVI_2:1096-4279(+),CIH#2#chrVI_2:1096-4279(+)	5,5	0.778807,0.778807	PASS
 1	58#part1	S288C#0#chrX	489990	500166	cos	2	0.677301113	4.912	CIH#1#chrX_2,CIH#1#chrX_2	CIH#1#chrX_2:423252-433449(+),CIH#1#chrX_2:423252-433449(+)	321,321	1.000000,1.000000	PASS
 1	59#part0	S288C#0#chrX	500166	523606	cos	2	0.720883714	5.542	CIH#2#chrX_3,ABA#0#chrX	CIH#2#chrX_3:127838-151288(+),ABA#0#chrX:494896-518336(+)	723,723	1.000000,1.000000	PASS
 1	29#part1	S288C#0#chrX	523606	529813	cos	2	0.802249290	7.039	CIH#1#chrX_2,CIH#1#chrX_2	CIH#1#chrX_2:456842-462964(+),CIH#1#chrX_2:456842-462964(+)	189,189	0.989204,0.989204	PASS
 1	1#part41	S288C#0#chrX	529813	547423	cos	2	0.757074286	6.145	CIH#1#chrX_2,CIH#2#chrX_3	CIH#1#chrX_2:463037-479990(+),CIH#2#chrX_3:157472-174439(+)	558,548	0.999830,0.964042	PASS
-1	2#part32	S288C#0#chrX	547423	547442	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	2#part32	S288C#0#chrX	547423	547442	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	6#part8	S288C#0#chrX	547442	547610	cos	2	0.889246017	9.556	CIH#1#chrX_2,CIH#1#chrX_2	CIH#1#chrX_2:480001-480168(+),CIH#1#chrX_2:480001-480168(+)	2,2	1.000000,1.000000	PASS
 1	22#part3	S288C#0#chrX	547610	549049	cos	2	0.719549642	5.521	CIH#1#chrX_2,CIH#1#chrX_2	CIH#1#chrX_2:480152-481386(+),CIH#1#chrX_2:480152-481386(+)	38,38	0.859833,0.859833	PASS
 1	59#part1	S288C#0#chrX	549049	600159	cos	2	0.690179326	5.089	CIH#2#chrX_4,CIH#1#chrX_2	CIH#2#chrX_4:7995-58947(+),CIH#1#chrX_2:482127-533310(+)	1476,1476	0.996282,0.996282	PASS
@@ -307,24 +307,24 @@
 1	13#part3	S288C#0#chrX	734429	748888	cos	2	0.882016594	9.282	CIH#2#chrIV_1,CIH#1#chrV_1	CIH#2#chrIV_1:2949-17206(-),CIH#1#chrV_1:1413-16870(-)	285,22	0.977366,0.636049	PASS
 1	9#part7	S288C#0#chrX	748888	750876	cos	2	0.917021951	10.810	CIH#1#chrVII_8,CIH#2#chrIV_1	CIH#1#chrVII_8:91368-93254(+),CIH#2#chrIV_1:1145-2958(-)	12,38	0.940874,0.935219	PASS
 1	2#part33	S288C#0#chrX	750876	751611	cos	2	0.702543874	5.266	AIC#0#chrX,AIC#0#chrX	AIC#0#chrX:739027-739490(+),AIC#0#chrX:739027-739490(+)	5,5	0.547337,0.547337	PASS
-1	0#part11	S288C#0#chrXI	0	2741	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	0#part11	S288C#0#chrXI	0	2741	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 75 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	50#part3	S288C#0#chrXI	2741	2823	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
 1	61#part0	S288C#0#chrXI	2823	100174	cos	2	0.804017011	7.078	CIH#2#chrXI_1,CIH#1#chrXI_1	CIH#2#chrXI_1:740-103717(+),CIH#1#chrXI_1:3699-106675(+)	2771,2771	0.994277,0.994277	PASS
-1	2#part34	S288C#0#chrXI	84116	84419	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	62	S288C#0#chrXI	100174	202568	cos	2	0.795506210	6.893	CIH#1#chrXI_1,CIH#1#chrXI_1	CIH#1#chrXI_1:106623-209204(+),CIH#1#chrXI_1:106623-209204(+)	3276,3276	1.000000,1.000000	PASS
+1	2#part34	S288C#0#chrXI	84116	84419	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 6 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	62	S288C#0#chrXI	100174	202568	cos	2	0.799269621	6.974	CIH#1#chrXI_1,CIH#1#chrXI_1	CIH#1#chrXI_1:106623-209204(+),CIH#1#chrXI_1:106623-209204(+)	3276,3276	1.000000,1.000000	PASS
 1	6#part9	S288C#0#chrXI	162383	162686	cos	2	0.981883372	17.419	AIS#1#chrXI,AIS#1#chrXI	AIS#1#chrXI:163155-163420(+),AIS#1#chrXI:163155-163420(+)	7,7	1.000000,1.000000	PASS
-1	1#part42	S288C#0#chrXI	202568	203107	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	25#part9	S288C#0#chrXI	203107	203194	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
-1	46#part1	S288C#0#chrXI	203194	220100	cos	2	0.820702219	7.464	CIH#1#chrXI_1,CIH#1#chrXI_1	CIH#1#chrXI_1:209467-226253(+),CIH#1#chrXI_1:209467-226253(+)	386,386	0.991716,0.991716	PASS
-1	63	S288C#0#chrXI	220100	302404	cos	2	0.816283689	7.359	CIH#1#chrXI_1,CIH#1#chrXI_1	CIH#1#chrXI_1:226471-308721(+),CIH#1#chrXI_1:226471-308721(+)	2270,2270	0.998955,0.998955	PASS
+1	1#part42	S288C#0#chrXI	202568	203107	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 14 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	25#part9	S288C#0#chrXI	203107	203194	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (7 copies with anchors, 7 below --min-anchors, 0 below --min-span-fraction)
+1	46#part1	S288C#0#chrXI	203194	220100	cos	2	0.822341815	7.504	CIH#1#chrXI_1,CIH#1#chrXI_1	CIH#1#chrXI_1:209467-226253(+),CIH#1#chrXI_1:209467-226253(+)	386,386	0.991716,0.991716	PASS
+1	63	S288C#0#chrXI	220100	302404	cos	2	0.816823425	7.371	CIH#1#chrXI_1,CIH#1#chrXI_1	CIH#1#chrXI_1:226471-308721(+),CIH#1#chrXI_1:226471-308721(+)	2270,2270	0.998955,0.998955	PASS
 1	4#part13	S288C#0#chrXI	302404	302707	cos	2	1.000000000	999.000	AIC#0#chrXI,AIC#0#chrXI	AIC#0#chrXI:302444-302638(+),AIC#0#chrXI:302444-302638(+)	4,4	0.472325,0.472325	PASS
 1	11#part13	S288C#0#chrXI	302707	314164	cos	2	0.811873306	7.255	CIH#1#chrXI_1,CIH#1#chrXI_1	CIH#1#chrXI_1:309005-320128(+),CIH#1#chrXI_1:309005-320128(+)	187,187	0.993365,0.993365	PASS
-1	1#part43	S288C#0#chrXI	314164	314467	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	42#part2	S288C#0#chrXI	314467	314592	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	64	S288C#0#chrXI	314592	400182	cos	2	0.802581933	7.046	CIH#1#chrXI_1,CIH#2#chrXI_4	CIH#1#chrXI_1:320307-404073(+),CIH#2#chrXI_4:90198-175849(+)	2289,2346	0.978453,1.000000	PASS
-1	57#part3	S288C#0#chrXI	379564	379572	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	1#part43	S288C#0#chrXI	314164	314467	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 1 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	42#part2	S288C#0#chrXI	314467	314592	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 2 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	64	S288C#0#chrXI	314592	400182	cos	2	0.802361140	7.041	CIH#1#chrXI_1;CIH#1#chrXI_2,CIH#2#chrXI_4	CIH#1#chrXI_1:320307-404073(+);CIH#1#chrXI_2:38-1362(+),CIH#2#chrXI_4:90198-175849(+)	2289;43,2346	0.978453;0.015015,1.000000	PASS
+1	57#part3	S288C#0#chrXI	379564	379572	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	32#part5	S288C#0#chrXI	379572	379875	cos	2	0.922897021	11.129	CIH#1#chrXI_1,CIH#1#chrXI_1	CIH#1#chrXI_1:385319-385659(+),CIH#1#chrXI_1:385319-385659(+)	10,10	1.000000,1.000000	PASS
-1	65	S288C#0#chrXI	400182	513226	cos	2	0.714103726	5.438	CIH#2#chrXI_4,AIS#1#chrXI	CIH#2#chrXI_4:175831-288555(+),AIS#1#chrXI:400510-513258(+)	3422,3410	1.000000,1.000000	PASS
+1	65	S288C#0#chrXI	400182	513226	cos	2	0.624804750	4.257	CIH#1#chrXI_2;CIH#1#chrXI_3,AIS#1#chrXI	CIH#1#chrXI_2:1344-59158(+);CIH#1#chrXI_3:5969-60860(+),AIS#1#chrXI:400510-513258(+)	1768;1630,3410	0.511825;0.488069,1.000000	PASS
 1	46#part2	S288C#0#chrXI	432392	432837	cos	2	0.748811606	6.000	AIC#0#chrXI,AIC#0#chrXI	AIC#0#chrXI:432259-432697(+),AIC#0#chrXI:432259-432697(+)	6,6	1.000000,1.000000	PASS
 1	1#part44	S288C#0#chrXI	458027	458345	cos	2	0.830481439	7.708	CIH#2#chrXI_4,CIH#2#chrXI_4	CIH#2#chrXI_4:233630-233720(+),CIH#2#chrXI_4:233630-233720(+)	3,3	0.358566,0.358566	PASS
 1	4#part14	S288C#0#chrXI	458345	458550	cos	2	0.914300642	10.670	AIS#1#chrXI,AIS#1#chrXI	AIS#1#chrXI:458445-458529(+),AIS#1#chrXI:458445-458529(+)	2,2	0.521739,0.521739	PASS
@@ -337,109 +337,109 @@
 1	55#part1	S288C#0#chrXI	554940	556285	cos	2	0.856447964	8.430	CIH#2#chrXI_4,AIC#0#chrXI	CIH#2#chrXI_4:330188-331541(+),AIC#0#chrXI:554453-555806(+)	14,14	1.000000,1.000000	PASS
 1	16#part2	S288C#0#chrXI	578845	579192	cos	2	0.779948824	6.575	CIH#1#chrXI_3,CIH#1#chrXI_3	CIH#1#chrXI_3:126361-126728(+),CIH#1#chrXI_3:126361-126728(+)	7,7	1.000000,1.000000	PASS
 1	50#part4	S288C#0#chrXI	617895	618198	cos	2	0.716344508	5.472	CIH#1#chrXI_3,CIH#1#chrXI_3	CIH#1#chrXI_3:165385-165731(+),CIH#1#chrXI_3:165385-165731(+)	8,8	1.000000,1.000000	PASS
-1	10#part7	S288C#0#chrXI	658509	666862	cos	2	0.690747105	5.097	CIH#2#chrXI_4,CIH#2#chrIII	CIH#2#chrXI_4:433423-436676(+),CIH#2#chrIII:4821-8027(-)	12,9	0.386505,0.382071	PASS
-1	2#part35	S288C#0#chrXII	0	13917	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	10#part7	S288C#0#chrXI	658509	666862	cos	2	0.661538844	4.705	CIH#2#chrXI_4,CIH#1#chrXI_3	CIH#2#chrXI_4:433423-436676(+),CIH#1#chrXI_3:205719-210408(+)	12,10	0.386505,0.558965	PASS
+1	2#part35	S288C#0#chrXII	0	13917	cos	2	0.185695338	0.892	S288C#0#chrXII,S288C#0#chrXII	S288C#0#chrXII:35-13946(+),S288C#0#chrXII:35-13946(+)	59,59	0.998487,0.998487	PASS
 1	0#part12	S288C#0#chrXII	12586	13447	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:every syncmer node of the candidates also occurs elsewhere in the panel
 1	35#part2	S288C#0#chrXII	13917	14066	cos	2	0.950541641	13.058	CIH#1#chrVIII_chrXII,CIH#1#chrVIII_chrXII	CIH#1#chrVIII_chrXII:337923-338004(-),CIH#1#chrVIII_chrXII:337923-338004(-)	2,2	0.632812,0.632812	PASS
-1	67	S288C#0#chrXII	14066	100181	cos	2	0.773782816	6.455	CIH#1#chrVIII_chrXII,CIH#1#chrVIII_chrXII	CIH#1#chrVIII_chrXII:259318-337868(-),CIH#1#chrVIII_chrXII:259318-337868(-)	2044,2044	0.910344,0.910344	PASS
+1	67	S288C#0#chrXII	14066	100181	cos	2	0.774110055	6.461	CIH#1#chrVIII_chrXII,CIH#2#chrXII_1;CIH#2#chrXII_2	CIH#1#chrVIII_chrXII:259318-337868(-),CIH#2#chrXII_1:2989-80895(+);CIH#2#chrXII_2:1389-9812(+)	2044,2032;188	0.910344,0.901065;0.098076	PASS
 1	45#part1	S288C#0#chrXII	48297	48600	cos	2	0.941880976	12.357	CIH#1#chrVIII_chrXII,CIH#1#chrVIII_chrXII	CIH#1#chrVIII_chrXII:302952-303290(-),CIH#1#chrVIII_chrXII:302952-303290(-)	12,12	0.929766,0.929766	PASS
-1	1#part46	S288C#0#chrXII	95746	97355	cos	2	0.842279658	8.021	CIH#2#chrXII_2,CIH#2#chrXII_2	CIH#2#chrXII_2:5443-6582(+),CIH#2#chrXII_2:5443-6582(+)	3,3	0.621742,0.621742	PASS
-1	68	S288C#0#chrXII	100181	200133	cos	2	0.705778310	5.313	CIH#2#chrXII_2,CIH#2#chrXII_3	CIH#2#chrXII_2:9858-78241(+),CIH#2#chrXII_3:331-32083(+)	2035,981	0.679715,0.317473	PASS
+1	1#part46	S288C#0#chrXII	95746	97355	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 73 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	68	S288C#0#chrXII	100181	200133	cos	2	0.687692920	5.054	CIH#2#chrXII_2;CIH#2#chrXII_3,CIH#1#chrXII_1;CIH#1#chrXII_2	CIH#2#chrXII_2:9858-78241(+);CIH#2#chrXII_3:331-32083(+),CIH#1#chrXII_1:15869-61369(+);CIH#1#chrXII_2:8-54791(+)	2035;981,1364;1654	0.679715;0.317473,0.453030;0.545419	PASS
 1	1#part47	S288C#0#chrXII	167869	168172	cos	2	0.772939549	6.439	CIH#1#chrXII_2,CIH#2#chrXII_2	CIH#1#chrXII_2:22474-22784(+),CIH#2#chrXII_2:77986-78241(+)	11,10	1.000000,0.844371	PASS
 1	69#part0	S288C#0#chrXII	200133	300144	cos	2	0.721273016	5.548	CIH#1#chrXII_2,CIH#2#chrXII_3	CIH#1#chrXII_2:54746-148815(+),CIH#2#chrXII_3:32038-126105(+)	2734,2726	1.000000,1.000000	PASS
-1	1#part48	S288C#0#chrXII	214808	221042	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	1#part48	S288C#0#chrXII	214808	221042	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 220 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	11#part14	S288C#0#chrXII	221042	221116	cos	2	0.986777080	18.787	ABA#0#chrXII,ABA#0#chrXII	ABA#0#chrXII:204561-204691(+),ABA#0#chrXII:204561-204691(+)	3,3	1.000000,1.000000	PASS
-1	70	S288C#0#chrXII	300144	400178	cos	2	0.824724340	7.563	CIH#1#chrXII_2,CIH#1#chrXII_3	CIH#1#chrXII_2:148807-214225(+),CIH#1#chrXII_3:7223-41302(+)	1806,843	0.654325,0.343625	PASS
-1	22#part4	S288C#0#chrXII	373922	373943	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
-1	11#part15	S288C#0#chrXII	373943	374032	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	3#part9	S288C#0#chrXII	374032	374082	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
-1	1#part49	S288C#0#chrXII	374082	374385	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	71	S288C#0#chrXII	400178	500169	cos	2	0.240786948	1.196	AIC#0#chrXII,CIH#1#chrXII_4	AIC#0#chrXII:390921-477261(+),CIH#1#chrXII_4:23-2699(+)	2112,69	1.000000,0.345258	PASS
+1	70	S288C#0#chrXII	300144	400178	cos	2	0.811038995	7.236	CIH#1#chrXII_2;CIH#1#chrXII_3,CIH#2#chrXII_3;CIH#2#chrXII_4	CIH#1#chrXII_2:148807-214225(+);CIH#1#chrXII_3:7223-41302(+),CIH#2#chrXII_3:126097-191513(+);CIH#2#chrXII_4:7233-41312(+)	1806;843,1803;843	0.654325;0.343625,0.654325;0.343625	PASS
+1	22#part4	S288C#0#chrXII	373922	373943	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
+1	11#part15	S288C#0#chrXII	373943	374032	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 3 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	3#part9	S288C#0#chrXII	374032	374082	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
+1	1#part49	S288C#0#chrXII	374082	374385	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 6 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	71	S288C#0#chrXII	400178	500169	cos	2	0.223587387	1.099	AIC#0#chrXII,CIH#1#chrXII_3;CIH#1#chrXII_5	AIC#0#chrXII:390921-477261(+),CIH#1#chrXII_3:41252-95967(+);CIH#1#chrXII_5:6411-23184(+)	2112,1514;418	1.000000,0.487418;0.486568	PASS
 1	6#part11	S288C#0#chrXII	427054	427357	cos	2	0.915360442	10.724	CIH#1#chrXII_3,CIH#1#chrXII_3	CIH#1#chrXII_3:74135-74440(+),CIH#1#chrXII_3:74135-74440(+)	7,7	0.909091,0.909091	PASS
 1	18#part4	S288C#0#chrXII	427357	448568	cos	2	0.815570802	7.342	CIH#1#chrXII_3,CIH#1#chrXII_3	CIH#1#chrXII_3:74419-95628(+),CIH#1#chrXII_3:74419-95628(+)	727,727	1.000000,1.000000	PASS
 1	11#part16	S288C#0#chrXII	448568	448879	cos	2	0.883463656	9.335	CIH#1#chrXII_3,CIH#1#chrXII_3	CIH#1#chrXII_3:95620-95967(+),CIH#1#chrXII_3:95620-95967(+)	11,11	1.000000,1.000000	PASS
-1	72	S288C#0#chrXII	500169	600135	cos	2	0.814974251	7.328	CIH#1#chrXII_5,CIH#1#chrXII_5	CIH#1#chrXII_5:23156-117232(+),CIH#1#chrXII_5:23156-117232(+)	2904,2904	1.000000,1.000000	PASS
+1	72	S288C#0#chrXII	500169	600135	cos	2	0.795112831	6.885	CIH#1#chrXII_5,CIH#1#chrXII_5	CIH#1#chrXII_5:23156-117232(+),CIH#1#chrXII_5:23156-117232(+)	2904,2904	1.000000,1.000000	PASS
 1	1#part50	S288C#0#chrXII	587094	593230	cos	2	0.500000000	3.010	CIH#2#chrVI_2,CIH#2#chrVI_2	CIH#2#chrVI_2:380-5738(+),CIH#2#chrVI_2:380-5738(+)	6,6	0.856491,0.856491	PASS
 1	21#part1	S288C#0#chrXII	593230	599623	cos	2	0.825824297	7.590	CIH#1#chrXII_5,CIH#1#chrXII_5	CIH#1#chrXII_5:110321-116735(+),CIH#1#chrXII_5:110321-116735(+)	202,202	1.000000,1.000000	PASS
-1	73#part0	S288C#0#chrXII	600135	700145	cos	2	0.789891590	6.776	CIH#1#chrXII_5,CIH#1#chrXII_5	CIH#1#chrXII_5:117224-211628(+),CIH#1#chrXII_5:117224-211628(+)	2548,2548	1.000000,1.000000	PASS
-1	2#part36	S288C#0#chrXII	644773	644792	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	73#part0	S288C#0#chrXII	600135	700145	cos	2	0.789262308	6.763	CIH#1#chrXII_5,CIH#1#chrXII_5	CIH#1#chrXII_5:117224-211628(+),CIH#1#chrXII_5:117224-211628(+)	2548,2548	1.000000,1.000000	PASS
+1	2#part36	S288C#0#chrXII	644773	644792	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 2 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	1#part51	S288C#0#chrXII	644792	650881	cos	2	0.500000000	3.010	CIH#2#chrVI_2,CIH#2#chrVI_2	CIH#2#chrVI_2:380-4279(+),CIH#2#chrVI_2:380-4279(+)	11,11	0.629360,0.629360	PASS
 1	17#part3	S288C#0#chrXII	650881	651179	cos	2	0.705383579	5.307	CIH#1#chrXII_5,CIH#1#chrXII_5	CIH#1#chrXII_5:162093-162349(+),CIH#1#chrXII_5:162093-162349(+)	6,6	0.871324,0.871324	PASS
 1	32#part6	S288C#0#chrXII	681795	682098	cos	2	1.000000000	999.000	CIH#1#chrXII_5,CIH#1#chrXII_5	CIH#1#chrXII_5:193028-193137(+),CIH#1#chrXII_5:193028-193137(+)	2,2	0.375862,0.375862	PASS
-1	57#part4	S288C#0#chrXII	682098	682106	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	57#part4	S288C#0#chrXII	682098	682106	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	74	S288C#0#chrXII	700145	787855	cos	2	0.804261332	7.083	CIH#1#chrXII_5,CIH#1#chrXII_5	CIH#1#chrXII_5:211650-298973(+),CIH#1#chrXII_5:211650-298973(+)	2343,2343	0.999669,0.999669	PASS
-1	45#part2	S288C#0#chrXII	725658	725689	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
-1	1#part52	S288C#0#chrXII	725689	726131	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	2#part37	S288C#0#chrXII	726131	726150	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	45#part2	S288C#0#chrXII	725658	725689	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (1 copies with anchors, 1 below --min-anchors, 0 below --min-span-fraction)
+1	1#part52	S288C#0#chrXII	725689	726131	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 15 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	2#part37	S288C#0#chrXII	726131	726150	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (1 copies with anchors, 1 below --min-anchors, 0 below --min-span-fraction)
 1	3#part10	S288C#0#chrXII	726150	729044	cos	2	0.815566407	7.342	CIH#1#chrXII_5,CIH#1#chrXII_5	CIH#1#chrXII_5:237266-240194(+),CIH#1#chrXII_5:237266-240194(+)	98,98	1.000000,1.000000	PASS
 1	24#part4	S288C#0#chrXII	778300	778612	cos	2	0.863730435	8.656	CIH#1#chrXII_5,CIH#1#chrXII_5	CIH#1#chrXII_5:289473-289783(+),CIH#1#chrXII_5:289473-289783(+)	6,6	1.000000,1.000000	PASS
 1	6#part12	S288C#0#chrXII	787855	788158	cos	2	0.871424283	8.908	CIH#1#chrXII_6,CIH#1#chrXII_6	CIH#1#chrXII_6:5622-5966(+),CIH#1#chrXII_6:5622-5966(+)	21,21	1.000000,1.000000	PASS
 1	18#part5	S288C#0#chrXII	788158	812454	cos	2	0.814685071	7.321	CIH#2#chrXII_10,CIH#2#chrXII_10	CIH#2#chrXII_10:5921-30253(+),CIH#2#chrXII_10:5921-30253(+)	810,810	1.000000,1.000000	PASS
-1	4#part16	S288C#0#chrXII	812454	812528	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	4#part16	S288C#0#chrXII	812454	812528	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 3 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	1#part53	S288C#0#chrXII	812528	818556	cos	2	0.500000000	3.010	CIH#2#chrVI_2,CIH#2#chrVI_2	CIH#2#chrVI_2:120-4279(+),CIH#2#chrVI_2:120-4279(+)	14,14	0.676723,0.676723	PASS
 1	75	S288C#0#chrXII	818556	900173	cos	2	0.800388534	6.998	CIH#2#chrXII_10,CIH#1#chrXII_6	CIH#2#chrXII_10:30402-112031(+),CIH#1#chrXII_6:30407-112038(+)	2136,2138	1.000000,1.000000	PASS
 1	16#part3	S288C#0#chrXII	875229	875576	cos	2	0.853406749	8.339	ABA#0#chrXII,ABA#0#chrXII	ABA#0#chrXII:846034-846269(+),ABA#0#chrXII:846034-846269(+)	3,3	0.693215,0.693215	PASS
 1	76#part0	S288C#0#chrXII	900173	941077	cos	2	0.793195609	6.844	CIH#1#chrXII_6,CIH#1#chrXII_6	CIH#1#chrXII_6:112025-152950(+),CIH#1#chrXII_6:112025-152950(+)	1227,1227	1.000000,1.000000	PASS
 1	2#part38	S288C#0#chrXII	941077	981786	cos	2	0.816453443	7.363	CIH#1#chrXII_6,CIH#1#chrXII_6	CIH#1#chrXII_6:152942-182728(+),CIH#1#chrXII_6:152942-182728(+)	844,844	1.000000,1.000000	PASS
-1	1#part54	S288C#0#chrXII	941096	947165	cos	2	0.967522357	14.884	ABA#0#chrXII,ABA#0#chrXII	ABA#0#chrXII:911896-912035(+),ABA#0#chrXII:911896-912035(+)	4,4	1.000000,1.000000	PASS
-1	1#part55	S288C#0#chrXII	976214	981767	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	1#part54	S288C#0#chrXII	941096	947165	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 269 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	1#part55	S288C#0#chrXII	976214	981767	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 317 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	49#part2	S288C#0#chrXII	981786	1003830	cos	2	0.799188512	6.972	CIH#2#chrXII_10,CIH#2#chrXII_10	CIH#2#chrXII_10:182713-204770(+),CIH#2#chrXII_10:182713-204770(+)	741,741	1.000000,1.000000	PASS
-1	76#part1	S288C#0#chrXII	1003830	1051941	cos	2	0.731322634	5.708	CIH#2#chrXII_10,CIH#1#chrXII_6	CIH#2#chrXII_10:204762-239048(+),CIH#1#chrXII_6:204769-252841(+)	977,1371	0.713659,1.000000	PASS
-1	3#part11	S288C#0#chrXII	1051941	1052252	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	76#part1	S288C#0#chrXII	1003830	1051941	cos	2	0.746157488	5.954	CIH#2#chrXII_10;CIH#2#chrXII_11,CIH#1#chrXII_6	CIH#2#chrXII_10:204762-239048(+);CIH#2#chrXII_11:36-12624(+),CIH#1#chrXII_6:204769-252841(+)	977;356,1371	0.713659;0.261441,1.000000	PASS
+1	3#part11	S288C#0#chrXII	1051941	1052252	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 5 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	32#part7	S288C#0#chrXII	1052252	1060004	cos	2	0.819172627	7.427	CIH#2#chrXII_11,CIH#1#chrXII_6	CIH#2#chrXII_11:13390-20327(+),CIH#1#chrXII_6:253607-260542(+)	139,139	0.897801,0.897801	PASS
 1	12#part7	S288C#0#chrXII	1060004	1062760	cos	2	0.127519825	0.592	ABA#0#chrXII,ABA#0#chrXII	ABA#0#chrXII:1019530-1022500(+),ABA#0#chrXII:1019530-1022500(+)	27,27	0.966909,0.966909	PASS
 1	0#part13	S288C#0#chrXII	1062760	1063797	cos	2	0.714142819	5.439	ABA#0#chrIV,ABA#0#chrIV	ABA#0#chrIV:1521193-1521613(+),ABA#0#chrIV:1521193-1521613(+)	3,3	0.346525,0.346525	PASS
-1	2#part39	S288C#0#chrXII	1063797	1075542	cos	2	0.904534192	10.202	CIH#1#chrIX,CIH#1#chrIX	CIH#1#chrIX:427723-434528(+),CIH#1#chrIX:427723-434528(+)	6,6	0.671634,0.671634	PASS
+1	2#part39	S288C#0#chrXII	1063797	1075542	cos	2	0.904863838	10.217	CIH#1#chrIX,CIH#1#chrIX	CIH#1#chrIX:427723-434528(+),CIH#1#chrIX:427723-434528(+)	6,6	0.671634,0.671634	PASS
 1	2#part40	S288C#0#chrXIII	0	5700	cos	2	0.950717999	13.073	CIH#1#chrIV_4,CIH#1#chrIV_4	CIH#1#chrIV_4:508911-512060(-),CIH#1#chrIV_4:508911-512060(-)	10,10	0.497980,0.497980	PASS
-1	9#part8	S288C#0#chrXIII	5700	8587	cos	2	0.890223951	9.595	CIH#1#chrX_1,CIH#1#chrX_1	CIH#1#chrX_1:109-2186(+),CIH#1#chrX_1:109-2186(+)	9,9	0.747475,0.747475	PASS
-1	33#part2	S288C#0#chrXIII	8587	8629	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	9#part8	S288C#0#chrXIII	5700	8587	cos	2	0.890082207	9.589	CIH#1#chrX_1,CIH#1#chrX_1	CIH#1#chrX_1:109-2186(+),CIH#1#chrX_1:109-2186(+)	9,9	0.747475,0.747475	PASS
+1	33#part2	S288C#0#chrXIII	8587	8629	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (4 copies with anchors, 4 below --min-anchors, 0 below --min-span-fraction)
 1	77	S288C#0#chrXIII	8629	100141	cos	2	0.725358731	5.612	CIH#2#chrXIII_1,CIH#1#chrXIII_1	CIH#2#chrXIII_1:1019-92637(+),CIH#1#chrXIII_1:15338-106551(+)	2626,2537	0.997552,0.998863	PASS
 1	2#part41	S288C#0#chrXIII	86881	87220	cos	2	0.923959536	11.190	CIH#2#chrXIII_1,CIH#2#chrXIII_1	CIH#2#chrXIII_1:79165-79527(+),CIH#2#chrXIII_1:79165-79527(+)	12,12	1.000000,1.000000	PASS
-1	20#part1	S288C#0#chrXIII	87220	87221	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	20#part1	S288C#0#chrXIII	87220	87221	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	78	S288C#0#chrXIII	100141	162722	cos	2	0.690545052	5.094	CIH#1#chrXIII_1,CIH#2#chrXIII_1	CIH#1#chrXIII_1:106620-169173(+),CIH#2#chrXIII_1:92882-160774(+)	1845,1874	0.999360,0.998833	PASS
 1	6#part13	S288C#0#chrXIII	131754	132057	cos	2	0.811465457	7.246	CIH#2#chrXIII_1,CIH#1#chrXIII_1	CIH#2#chrXIII_1:129947-130114(+),CIH#1#chrXIII_1:138217-138468(+)	4,4	0.394737,0.894737	PASS
 1	76#part2	S288C#0#chrXIII	162722	168333	cos	2	0.658361676	4.664	CIH#2#chrXIII_1,CIH#1#chrXIII_1	CIH#2#chrXIII_1:160756-166348(+),CIH#1#chrXIII_1:169155-175081(+)	200,171	1.000000,1.000000	PASS
-1	28#part7	S288C#0#chrXIII	168333	168364	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	28#part7	S288C#0#chrXIII	168333	168364	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 2 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	1#part56	S288C#0#chrXIII	168364	208000	cos	2	0.706126737	5.318	CIH#1#chrXIII_1,CIH#2#chrXIII_1	CIH#1#chrXIII_1:175222-202046(+),CIH#2#chrXIII_1:166586-188264(+)	669,676	0.833388,0.987015	PASS
 1	79	S288C#0#chrXIII	208000	300181	cos	2	0.728275079	5.659	CIH#2#chrXIII_1,CIH#1#chrXIII_1	CIH#2#chrXIII_1:188243-280438(+),CIH#1#chrXIII_1:202464-294529(+)	2789,2783	1.000000,0.998578	PASS
 1	1#part57	S288C#0#chrXIII	264820	265123	cos	2	0.949483988	12.966	CIH#2#chrXIII_1,CIH#2#chrXIII_1	CIH#2#chrXIII_1:245074-245328(+),CIH#2#chrXIII_1:245074-245328(+)	3,3	0.815436,0.815436	PASS
-1	80	S288C#0#chrXIII	300181	400174	cos	2	0.637766965	4.410	CIH#1#chrXIII_1,CIH#2#chrXIII_1	CIH#1#chrXIII_1:294479-375329(+),CIH#2#chrXIII_1:280388-347828(+)	2456,2194	0.927910,0.733903	PASS
-1	4#part17	S288C#0#chrXIII	362662	362677	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
-1	1#part58	S288C#0#chrXIII	362677	384397	cos	2	0.736524895	5.793	ABA#0#chrXIII,CIH#1#chrXIII_1	ABA#0#chrXIII:352351-361898(+),CIH#1#chrXIII_1:357124-366727(+)	250,229	0.440517,0.443793	PASS
-1	11#part17	S288C#0#chrXIII	384397	384471	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	80	S288C#0#chrXIII	300181	400174	cos	2	0.644621890	4.493	CIH#1#chrXIII_1,CIH#2#chrXIII_1;CIH#2#chrXIII_2	CIH#1#chrXIII_1:294479-375329(+),CIH#2#chrXIII_1:280388-347828(+);CIH#2#chrXIII_2:4149-19471(+)	2456,2194;468	0.927910,0.733903;0.152981	PASS
+1	4#part17	S288C#0#chrXIII	362662	362677	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (7 copies with anchors, 7 below --min-anchors, 0 below --min-span-fraction)
+1	1#part58	S288C#0#chrXIII	362677	384397	cos	2	0.716009040	5.467	ABA#0#chrXIII,CIH#1#chrXIII_1	ABA#0#chrXIII:352351-361898(+),CIH#1#chrXIII_1:357124-366727(+)	250,229	0.440517,0.443793	PASS
+1	11#part17	S288C#0#chrXIII	384397	384471	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 5 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	37#part3	S288C#0#chrXIII	384471	385305	cos	2	0.853748627	8.349	CIH#1#chrXIII_1,CIH#1#chrXIII_1	CIH#1#chrXIII_1:366856-367726(+),CIH#1#chrXIII_1:366856-367726(+)	9,9	1.000000,1.000000	PASS
 1	81	S288C#0#chrXIII	400174	469214	cos	2	0.710847086	5.389	CIH#2#chrXIII_2,CIH#1#chrXIII_2	CIH#2#chrXIII_2:19435-88353(+),CIH#1#chrXIII_2:26856-86820(+)	1892,1587	0.994988,0.865251	PASS
 1	32#part8	S288C#0#chrXIII	426250	426553	cos	2	0.826787195	7.614	ABA#0#chrXIII,CIH#1#chrXIII_2	ABA#0#chrXIII:409808-409994(+),CIH#1#chrXIII_2:52962-53240(+)	3,7	0.537415,0.823129	PASS
 1	6#part14	S288C#0#chrXIII	469214	469517	cos	2	0.685648785	5.026	AIC#0#chrXIII,CIH#2#chrXIII_2	AIC#0#chrXIII:434853-435218(+),CIH#2#chrXIII_2:89091-89401(+)	11,10	1.000000,0.818482	PASS
 1	53#part1	S288C#0#chrXIII	469517	486282	cos	2	0.662044819	4.711	CIH#2#chrXIII_2,AIS#1#chrXIII	CIH#2#chrXIII_2:89348-105878(+),AIS#1#chrXIII:444377-461181(+)	540,574	0.986274,1.000000	PASS
 1	25#part10	S288C#0#chrXIII	486282	486588	cos	2	0.771695040	6.415	CIH#2#chrXIII_2,ABA#0#chrXIII	CIH#2#chrXIII_2:106227-106395(+),ABA#0#chrXIII:470004-470155(+)	2,3	0.601504,0.567669	PASS
-1	36#part2	S288C#0#chrXIII	486588	509428	cos	2	0.742300431	5.889	CIH#1#chrXIII_3,CIH#2#chrXIII_3	CIH#1#chrXIII_3:13127-35816(+),CIH#2#chrXIII_3:102-12108(+)	608,288	0.994523,0.525896	PASS
+1	36#part2	S288C#0#chrXIII	486588	509428	cos	2	0.697170286	5.188	CIH#1#chrXIII_3,CIH#2#chrXIII_2;CIH#2#chrXIII_3	CIH#1#chrXIII_3:13127-35816(+),CIH#2#chrXIII_2:106431-115983(+);CIH#2#chrXIII_3:102-12108(+)	608,286;288	0.994523,0.419332;0.525896	PASS
 1	2#part42	S288C#0#chrXIII	509428	510611	cos	2	0.805923989	7.120	CIH#1#chrXIII_3,CIH#1#chrXIII_3	CIH#1#chrXIII_3:36041-36600(+),CIH#1#chrXIII_3:36041-36600(+)	6,6	0.487784,0.487784	PASS
 1	1#part59	S288C#0#chrXIII	510611	510914	cos	2	0.733837549	5.749	S288C#0#chrXIII,S288C#0#chrXIII	S288C#0#chrXIII:510620-510954(+),S288C#0#chrXIII:510620-510954(+)	7,7	1.000000,1.000000	PASS
 1	82	S288C#0#chrXIII	510914	600158	cos	2	0.703373292	5.278	CIH#1#chrXIII_3,CIH#2#chrXIII_3	CIH#1#chrXIII_3:37006-126137(+),CIH#2#chrXIII_3:13298-102564(+)	2638,2632	0.999630,0.999630	PASS
 1	69#part1	S288C#0#chrXIII	515704	516007	cos	2	0.709182330	5.364	CIH#1#chrXIII_3,CIH#1#chrXIII_3	CIH#1#chrXIII_3:41860-42110(+),CIH#1#chrXIII_3:41860-42110(+)	8,8	0.879562,0.879562	PASS
-1	58#part2	S288C#0#chrXIII	578534	578542	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	58#part2	S288C#0#chrXIII	578534	578542	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	24#part5	S288C#0#chrXIII	578542	578845	cos	2	0.760459282	6.206	S288C#0#chrXIII,CIH#1#chrXIII_3	S288C#0#chrXIII:578574-578853(+),CIH#1#chrXIII_3:104669-104817(+)	13,4	1.000000,0.546125	PASS
 1	57#part5	S288C#0#chrXIII	578845	592299	cos	2	0.723460418	5.582	CIH#1#chrXIII_3,S288C#0#chrXIII	CIH#1#chrXIII_3:104990-118411(+),S288C#0#chrXIII:578845-592334(+)	432,492	0.994871,1.000000	PASS
 1	32#part9	S288C#0#chrXIII	592299	592602	cos	2	0.999630383	34.322	ABA#0#chrXIII,ABA#0#chrXIII	ABA#0#chrXIII:576206-576362(+),ABA#0#chrXIII:576206-576362(+)	6,6	0.463768,0.463768	PASS
 1	83#part0	S288C#0#chrXIII	600158	700167	cos	2	0.757314302	6.150	CIH#2#chrXIII_3,CIH#1#chrXIII_3	CIH#2#chrXIII_3:102610-202763(+),CIH#1#chrXIII_3:126183-226047(+)	2707,2729	1.000000,1.000000	PASS
-1	84	S288C#0#chrXIII	700167	800128	cos	2	0.797714260	6.940	CIH#1#chrXIII_3,CIH#1#chrXIII_3	CIH#1#chrXIII_3:226110-325613(+),CIH#1#chrXIII_3:226110-325613(+)	2493,2493	0.999450,0.999450	PASS
+1	84	S288C#0#chrXIII	700167	800128	cos	2	0.798978990	6.968	CIH#1#chrXIII_3,CIH#1#chrXIII_3	CIH#1#chrXIII_3:226110-325613(+),CIH#1#chrXIII_3:226110-325613(+)	2493,2493	0.999450,0.999450	PASS
 1	6#part15	S288C#0#chrXIII	753556	753859	cos	2	0.825052496	7.571	CIH#1#chrXIII_3,CIH#1#chrXIII_3	CIH#1#chrXIII_3:279452-279618(+),CIH#1#chrXIII_3:279452-279618(+)	2,2	0.610294,0.610294	PASS
 1	18#part6	S288C#0#chrXIII	753859	774224	cos	2	0.803466472	7.066	CIH#1#chrXIII_3,CIH#1#chrXIII_3	CIH#1#chrXIII_3:279733-300045(+),CIH#1#chrXIII_3:279733-300045(+)	503,503	1.000000,1.000000	PASS
-1	2#part43	S288C#0#chrXIII	774224	774770	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	1#part60	S288C#0#chrXIII	774243	774685	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	85#part0	S288C#0#chrXIII	800128	928725	cos	2	0.768847823	6.361	CIH#2#chrXIII_5,CIH#2#chrXIII_5	CIH#2#chrXIII_5:16-125774(+),CIH#2#chrXIII_5:16-125774(+)	3154,3154	0.883785,0.883785	PASS
+1	2#part43	S288C#0#chrXIII	774224	774770	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 14 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	1#part60	S288C#0#chrXIII	774243	774685	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 11 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	85#part0	S288C#0#chrXIII	800128	928725	cos	2	0.777000923	6.517	CIH#2#chrXIII_4;CIH#2#chrXIII_5,CIH#2#chrXIII_4;CIH#2#chrXIII_5	CIH#2#chrXIII_4:10328-23825(+);CIH#2#chrXIII_5:16-125774(+),CIH#2#chrXIII_4:10328-23825(+);CIH#2#chrXIII_5:16-125774(+)	269;3154,269;3154	0.105091;0.883785,0.105091;0.883785	PASS
 1	31#part2	S288C#0#chrXIII	814210	814265	cos	2	0.985387747	18.353	CIH#1#chrXIII_3,CIH#1#chrXIII_3	CIH#1#chrXIII_3:339633-339697(+),CIH#1#chrXIII_3:339633-339697(+)	2,2	1.000000,1.000000	PASS
 1	8#part5	S288C#0#chrXIII	814265	814393	cos	2	0.577350269	3.740	AIS#1#chrXIII,AIS#1#chrXIII	AIS#1#chrXIII:795280-795457(+),AIS#1#chrXIII:795280-795457(+)	3,3	0.868852,0.868852	PASS
 1	2#part44	S288C#0#chrXIII	814393	814802	cos	2	0.500000000	3.010	AIS#1#chrXIII,AIS#1#chrXIII	AIS#1#chrXIII:795411-795835(+),AIS#1#chrXIII:795411-795835(+)	10,10	1.000000,1.000000	PASS
 1	34#part5	S288C#0#chrXIII	843614	843917	cos	2	0.911435074	10.527	CIH#1#chrXIII_3,CIH#1#chrXIII_3	CIH#1#chrXIII_3:368734-368931(+),CIH#1#chrXIII_3:368734-368931(+)	6,6	0.528777,0.528777	PASS
 1	12#part8	S288C#0#chrXIII	928725	930506	cos	2	0.644515588	4.492	ABA#0#chrXV,ABA#0#chrXV	ABA#0#chrXV:1075792-1077284(+),ABA#0#chrXV:1075792-1077284(+)	24,24	0.838964,0.838964	PASS
-1	2#part45	S288C#0#chrXIV	0	927	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	2#part45	S288C#0#chrXIV	0	927	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 33 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	9#part9	S288C#0#chrXIV	927	3440	cos	2	0.729568831	5.679	S288C#0#chrXIV,CIH#1#chrVII_8	S288C#0#chrXIV:945-3492(+),CIH#1#chrVII_8:90851-93161(-)	26,10	1.000000,0.929058	PASS
-1	12#part9	S288C#0#chrXIV	3440	10526	cos	2	0.673003708	4.855	S288C#0#chrXIV,CIH#2#chrXIV_1	S288C#0#chrXIV:3447-10557(+),CIH#2#chrXIV_1:5769-9571(+)	121,75	1.000000,0.532702	PASS
+1	12#part9	S288C#0#chrXIV	3440	10526	cos	2	0.673358241	4.859	S288C#0#chrXIV,CIH#2#chrXIV_1	S288C#0#chrXIV:3447-10557(+),CIH#2#chrXIV_1:5769-9571(+)	121,75	1.000000,0.532702	PASS
 1	86#part0	S288C#0#chrXIV	10526	100165	cos	2	0.623495741	4.242	CIH#2#chrXIV_1,AIS#1#chrXIV	CIH#2#chrXIV_1:9563-89088(+),AIS#1#chrXIV:18858-101772(+)	2303,2336	0.885846,0.989991	PASS
 1	31#part3	S288C#0#chrXIV	89878	89919	cos	2	0.973515680	15.770	S288C#0#chrXIV,S288C#0#chrXIV	S288C#0#chrXIV:89893-89975(+),S288C#0#chrXIV:89893-89975(+)	2,2	1.000000,1.000000	PASS
-1	17#part4	S288C#0#chrXIV	89919	90007	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	17#part4	S288C#0#chrXIV	89919	90007	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (2 copies with anchors, 2 below --min-anchors, 0 below --min-span-fraction)
 1	1#part61	S288C#0#chrXIV	90007	95969	cos	2	0.761676772	6.228	CIH#1#chrIX,CIH#2#chrVI_2	CIH#1#chrIX:313324-319189(+),CIH#2#chrVI_2:195-2642(-)	29,8	0.704826,0.407186	PASS
 1	4#part18	S288C#0#chrXIV	95969	98507	cos	2	0.685330149	5.021	CIH#1#chrXIV_2,CIH#2#chrXIV_2	CIH#1#chrXIV_2:7444-10286(+),CIH#2#chrXIV_2:6511-8751(+)	55,56	0.970273,0.889021	PASS
 1	87	S288C#0#chrXIV	100165	200145	cos	2	0.753523106	6.082	CIH#1#chrXIV_2,CIH#2#chrXIV_2	CIH#1#chrXIV_2:11893-111858(+),CIH#2#chrXIV_2:10477-110463(+)	2837,2812	1.000000,1.000000	PASS
@@ -448,21 +448,21 @@
 1	89	S288C#0#chrXIV	300181	400151	cos	2	0.714574533	5.445	CIH#1#chrXIV_2,CIH#2#chrXIV_2	CIH#1#chrXIV_2:211870-311835(+),CIH#2#chrXIV_2:210470-310442(+)	2758,2851	1.000000,1.000000	PASS
 1	49#part3	S288C#0#chrXIV	325377	325680	cos	2	0.707106781	5.333	ABA#0#chrXIV,ABA#0#chrXIV	ABA#0#chrXIV:339463-339776(+),ABA#0#chrXIV:339463-339776(+)	8,8	1.000000,1.000000	PASS
 1	90	S288C#0#chrXIV	400151	500141	cos	2	0.683581736	4.997	CIH#1#chrXIV_2,CIH#2#chrXIV_2	CIH#1#chrXIV_2:311806-411735(+),CIH#2#chrXIV_2:310413-410345(+)	3112,3092	1.000000,1.000000	PASS
-1	10#part8	S288C#0#chrXIV	436413	436469	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	10#part8	S288C#0#chrXIV	436413	436469	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (6 copies with anchors, 6 below --min-anchors, 0 below --min-span-fraction)
 1	1#part62	S288C#0#chrXIV	436469	436772	cos	2	0.764961088	6.289	CIH#2#chrXIV_2,CIH#1#chrXIV_2	CIH#2#chrXIV_2:346667-346992(+),CIH#1#chrXIV_2:348059-348326(+)	3,5	1.000000,0.908163	PASS
 1	37#part4	S288C#0#chrXIV	493324	493627	cos	2	0.822868446	7.517	AIS#2#chrXIV,AIS#2#chrXIV	AIS#2#chrXIV:494831-495170(+),AIS#2#chrXIV:494831-495170(+)	10,10	1.000000,1.000000	PASS
-1	91#part0	S288C#0#chrXIV	500141	512587	cos	2	0.761680080	6.228	CIH#1#chrXIV_2,CIH#2#chrXIV_2	CIH#1#chrXIV_2:411727-424116(+),CIH#2#chrXIV_2:410337-422722(+)	301,203	0.997265,0.992841	PASS
-1	2#part46	S288C#0#chrXIV	512587	512606	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
-1	1#part63	S288C#0#chrXIV	512606	561598	cos	2	0.618844461	4.189	CIH#1#chrXIV_3,ABA#0#chrXIV	CIH#1#chrXIV_3:5453-40596(+),ABA#0#chrXIV:527063-574848(+)	990,937	0.725205,0.739315	PASS
-1	2#part47	S288C#0#chrXIV	561598	561617	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	91#part0	S288C#0#chrXIV	500141	512587	cos	2	0.801415228	7.021	CIH#1#chrXIV_2,CIH#2#chrXIV_2	CIH#1#chrXIV_2:411727-424116(+),CIH#2#chrXIV_2:410337-422722(+)	301,203	0.997265,0.992841	PASS
+1	2#part46	S288C#0#chrXIV	512587	512606	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
+1	1#part63	S288C#0#chrXIV	512606	561598	cos	2	0.631484635	4.335	CIH#2#chrXIV_3;CIH#2#chrXIV_4,CIH#1#chrXIV_4;CIH#1#chrXIV_3	CIH#2#chrXIV_3:6920-28435(+);CIH#2#chrXIV_4:3577-17385(+),CIH#1#chrXIV_4:68065-71021(+);CIH#1#chrXIV_3:5453-40596(+)	623;352,9;990	0.439464;0.282044,0.058851;0.725205	PASS
+1	2#part47	S288C#0#chrXIV	561598	561617	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	3#part12	S288C#0#chrXIV	561617	563583	cos	2	0.636353149	4.393	S288C#0#chrXIV,CIH#1#chrXIV_4	S288C#0#chrXIV:561625-563599(+),CIH#1#chrXIV_4:3768-5287(+)	86,36	1.000000,0.737487	PASS
-1	4#part19	S288C#0#chrXIV	563583	569621	cos	2	0.737295207	5.805	CIH#2#chrXIV_5,CIH#1#chrXIV_4	CIH#2#chrXIV_5:11972-14406(+),CIH#1#chrXIV_4:5534-9373(+)	63,84	0.400995,0.631177	PASS
+1	4#part19	S288C#0#chrXIV	563583	569621	cos	2	0.749324843	6.009	CIH#2#chrXIV_5,CIH#1#chrXIV_4	CIH#2#chrXIV_5:11972-14406(+),CIH#1#chrXIV_4:31475-35575(-)	63,70	0.400995,0.674461	PASS
 1	91#part1	S288C#0#chrXIV	569621	600182	cos	2	0.713168040	5.424	CIH#1#chrXIV_4,CIH#2#chrXIV_5	CIH#1#chrXIV_4:5360-31483(-),CIH#2#chrXIV_5:14398-44937(+)	721,818	0.853631,0.999836	PASS
 1	3#part13	S288C#0#chrXIV	595718	596029	cos	2	0.904315688	10.192	CIH#2#chrXIV_5,CIH#2#chrXIV_5	CIH#2#chrXIV_5:8133-8329(-),CIH#2#chrXIV_5:8133-8329(-)	4,4	0.487097,0.487097	PASS
-1	92	S288C#0#chrXIV	600182	766160	cos	2	0.673264391	4.858	CIH#1#chrXIV_5,CIH#2#chrXIV_6	CIH#1#chrXIV_5:4220-144381(+),CIH#2#chrXIV_6:2043-91629(+)	4375,2613	0.846705,0.538035	PASS
+1	92	S288C#0#chrXIV	600182	766160	cos	2	0.712047038	5.407	CIH#1#chrXIV_4;CIH#1#chrXIV_5,CIH#2#chrXIV_5;CIH#2#chrXIV_6;CIH#2#chrXIV_7	CIH#1#chrXIV_4:42105-67481(+);CIH#1#chrXIV_5:4220-144381(+),CIH#2#chrXIV_5:44992-70343(+);CIH#2#chrXIV_6:2043-91629(+);CIH#2#chrXIV_7:84-49528(+)	783;4375,779;2613;1670	0.152566;0.846705,0.152566;0.538035;0.299708	PASS
 1	11#part18	S288C#0#chrXIV	625258	625669	cos	2	0.708325741	5.351	CIH#1#chrXIV_4,ABA#0#chrXIV	CIH#1#chrXIV_4:67225-67481(+),ABA#0#chrXIV:639046-639483(+)	5,9	0.677249,1.000000	PASS
 1	2#part48	S288C#0#chrXIV	625669	626133	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:every syncmer node of the candidates also occurs elsewhere in the panel
-1	76#part3	S288C#0#chrXIV	719526	719527	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	76#part3	S288C#0#chrXIV	719526	719527	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	2#part49	S288C#0#chrXIV	719527	720570	cos	2	0.817443410	7.386	CIH#1#chrXIV_5,CIH#1#chrXIV_5	CIH#1#chrXIV_5:98117-98822(+),CIH#1#chrXIV_5:98117-98822(+)	11,11	1.000000,1.000000	PASS
 1	1#part64	S288C#0#chrXIV	719858	720551	cos	2	0.734672459	5.762	CIH#1#chrXIV_5,CIH#1#chrXIV_5	CIH#1#chrXIV_5:98538-98822(+),CIH#1#chrXIV_5:98538-98822(+)	7,7	0.789809,0.789809	PASS
 1	50#part5	S288C#0#chrXIV	744108	748517	cos	2	0.864767889	8.689	CIH#1#chrXIV_5,CIH#2#chrXIV_7	CIH#1#chrXIV_5:122552-126785(+),CIH#2#chrXIV_7:27545-31878(+)	109,122	0.953562,0.976326	PASS
@@ -471,21 +471,21 @@
 1	13#part5	S288C#0#chrXIV	766643	767308	cos	2	0.829311314	7.678	CIH#2#chrXIV_7,CIH#2#chrXIV_7	CIH#2#chrXIV_7:50038-50663(+),CIH#2#chrXIV_7:50038-50663(+)	19,19	0.914197,0.914197	PASS
 1	2#part50	S288C#0#chrXIV	775224	775486	cos	2	0.921096233	11.029	CIH#1#chrXIV_5,CIH#1#chrXIV_5	CIH#1#chrXIV_5:153448-153585(+),CIH#1#chrXIV_5:153448-153585(+)	2,2	0.317829,0.317829	PASS
 1	0#part14	S288C#0#chrXIV	775486	777615	cos	2	0.786875140	6.714	CIH#2#chrXIII_5,CIH#1#chrXIV_5	CIH#2#chrXIII_5:127016-128286(+),CIH#1#chrXIV_5:154041-155511(+)	7,5	0.657854,0.761016	PASS
-1	4#part20	S288C#0#chrXV	0	3177	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	93	S288C#0#chrXV	3177	91959	cos	2	0.776759563	6.512	CIH#1#chrXV,CIH#1#chrXV	CIH#1#chrXV:10467-79739(+),CIH#1#chrXV:10467-79739(+)	1602,1602	0.775857,0.775857	PASS
-1	50#part6	S288C#0#chrXV	10984	29393	cos	2	0.750454834	6.029	CIH#1#chrX_2,CIH#1#chrXV	CIH#1#chrX_2:676874-692691(-),CIH#1#chrXV:10467-16956(+)	233,44	0.861122,0.343415	PASS
-1	2#part51	S288C#0#chrXV	11055	11918	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	0#part15	S288C#0#chrXV	11539	11842	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	4#part20	S288C#0#chrXV	0	3177	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 123 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	93	S288C#0#chrXV	3177	91959	cos	2	0.761009915	6.216	CIH#1#chrXV,CIH#1#chrXV	CIH#1#chrXV:10467-79739(+),CIH#1#chrXV:10467-79739(+)	1602,1602	0.775857,0.775857	PASS
+1	50#part6	S288C#0#chrXV	10984	29393	cos	2	0.716440491	5.474	CIH#1#chrX_2,CIH#2#chrX_1	CIH#1#chrX_2:676874-692691(-),CIH#2#chrX_1:4410-18783(+)	233,247	0.861122,0.782462	PASS
+1	2#part51	S288C#0#chrXV	11055	11918	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 22 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	0#part15	S288C#0#chrXV	11539	11842	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 10 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	44#part2	S288C#0#chrXV	23897	24209	cos	2	0.333333333	1.761	S288C#0#chrXV,S288C#0#chrXV	S288C#0#chrXV:23902-24259(+),S288C#0#chrXV:23902-24259(+)	7,7	1.000000,1.000000	PASS
 1	86#part1	S288C#0#chrXV	91959	113714	cos	2	0.693570677	5.137	S288C#0#chrXV,CIH#2#chrXV_2	S288C#0#chrXV:91993-113726(+),CIH#2#chrXV_2:4774-26586(+)	818,637	1.000000,0.995120	PASS
 1	4#part21	S288C#0#chrXV	113714	117732	cos	2	0.713232908	5.425	S288C#0#chrXV,CIH#2#chrXV_2	S288C#0#chrXV:113718-117786(+),CIH#2#chrXV_2:26696-30740(+)	159,134	1.000000,0.992775	PASS
 1	1#part65	S288C#0#chrXV	117732	123775	cos	2	0.500000000	3.010	CIH#2#chrVI_2,CIH#2#chrVI_2	CIH#2#chrVI_2:380-5018(+),CIH#2#chrVI_2:380-5018(+)	15,15	0.739471,0.739471	PASS
 1	94	S288C#0#chrXV	123775	200150	cos	2	0.736175907	5.787	CIH#2#chrXV_2,CIH#1#chrXV	CIH#2#chrXV_2:30910-107255(+),CIH#1#chrXV:105928-182214(+)	2083,2141	0.999149,0.999149	PASS
 1	85#part1	S288C#0#chrXV	160151	160547	cos	2	0.898436749	9.933	CIH#1#chrXV,CIH#2#chrXV_2	CIH#1#chrXV:142395-142733(+),CIH#2#chrXV_2:67374-67712(+)	4,5	0.469231,0.469231	PASS
-1	95	S288C#0#chrXV	200150	300169	cos	2	0.702997679	5.272	CIH#2#chrXV_3,CIH#1#chrXV	CIH#2#chrXV_3:3586-76333(+),CIH#1#chrXV:182291-283051(+)	2244,3012	0.726549,1.000000	PASS
+1	95	S288C#0#chrXV	200150	300169	cos	2	0.724439727	5.598	CIH#2#chrXV_2;CIH#2#chrXV_3,CIH#1#chrXV	CIH#2#chrXV_2:107332-134098(+);CIH#2#chrXV_3:3586-76333(+),CIH#1#chrXV:182291-283051(+)	736;2244,3012	0.267661;0.726549,1.000000	PASS
 1	61#part1	S288C#0#chrXV	228237	228540	cos	2	0.865985526	8.728	AIC#0#chrXV,AIC#0#chrXV	AIC#0#chrXV:199353-199658(+),AIC#0#chrXV:199353-199658(+)	7,7	1.000000,1.000000	PASS
 1	24#part6	S288C#0#chrXV	274596	274908	cos	2	0.837809677	7.900	S288C#0#chrXV,S288C#0#chrXV	S288C#0#chrXV:274613-274958(+),S288C#0#chrXV:274613-274958(+)	9,9	1.000000,1.000000	PASS
-1	96	S288C#0#chrXV	300169	400171	cos	2	0.780555824	6.587	CIH#1#chrXV,CIH#1#chrXV	CIH#1#chrXV:283043-383261(+),CIH#1#chrXV:283043-383261(+)	2988,2988	1.000000,1.000000	PASS
+1	96	S288C#0#chrXV	300169	400171	cos	2	0.782519005	6.626	CIH#1#chrXV,CIH#2#chrXV_3;CIH#2#chrXV_4	CIH#1#chrXV:283043-383261(+),CIH#2#chrXV_3:76325-143886(+);CIH#2#chrXV_4:10-31012(+)	2988,1920;977	1.000000,0.677082;0.309781	PASS
 1	4#part22	S288C#0#chrXV	353955	354258	cos	2	0.852296490	8.306	CIH#1#chrXV,CIH#1#chrXV	CIH#1#chrXV:337044-337266(+),CIH#1#chrXV:337044-337266(+)	7,7	0.870588,0.870588	PASS
 1	97	S288C#0#chrXV	400171	500145	cos	2	0.791674893	6.813	CIH#2#chrXV_4,CIH#1#chrXV	CIH#2#chrXV_4:31004-131344(+),CIH#1#chrXV:383253-483587(+)	3472,3461	1.000000,1.000000	PASS
 1	16#part4	S288C#0#chrXV	438541	438888	cos	2	0.845815879	8.120	CIH#1#chrXV,CIH#1#chrXV	CIH#1#chrXV:422072-422347(+),CIH#1#chrXV:422072-422347(+)	3,3	0.411576,0.411576	PASS
@@ -493,11 +493,11 @@
 1	98	S288C#0#chrXV	500145	571873	cos	2	0.795784182	6.899	CIH#2#chrXV_4,CIH#1#chrXV	CIH#2#chrXV_4:131336-203085(+),CIH#1#chrXV:483579-555326(+)	2263,2263	1.000000,1.000000	PASS
 1	6#part16	S288C#0#chrXV	571873	572176	cos	2	0.184698762	0.887	AIC#0#chrXV,AIC#0#chrXV	AIC#0#chrXV:549570-549895(+),AIC#0#chrXV:549570-549895(+)	8,8	1.000000,1.000000	PASS
 1	18#part7	S288C#0#chrXV	572176	594778	cos	2	0.803230554	7.060	CIH#1#chrXV,CIH#1#chrXV	CIH#1#chrXV:555631-577900(+),CIH#1#chrXV:555631-577900(+)	621,621	0.986269,0.986269	PASS
-1	4#part23	S288C#0#chrXV	594778	594921	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	4#part23	S288C#0#chrXV	594778	594921	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 3 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	1#part66	S288C#0#chrXV	594921	600853	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:every syncmer node of the candidates also occurs elsewhere in the panel
-1	99	S288C#0#chrXV	600853	698940	cos	2	0.796998197	6.925	CIH#1#chrXV,CIH#1#chrXV	CIH#1#chrXV:584578-688032(+),CIH#1#chrXV:584578-688032(+)	2940,2940	0.997553,0.997553	PASS
+1	99	S288C#0#chrXV	600853	698940	cos	2	0.796896028	6.923	CIH#1#chrXV,CIH#1#chrXV	CIH#1#chrXV:584578-688032(+),CIH#1#chrXV:584578-688032(+)	2940,2940	0.997553,0.997553	PASS
 1	32#part10	S288C#0#chrXV	663729	664744	cos	2	0.856076545	8.419	CIH#1#chrXV,CIH#2#chrXV_4	CIH#1#chrXV:653671-654161(+),CIH#2#chrXV_4:294933-295361(+)	9,8	0.476285,0.425889	PASS
-1	2#part52	S288C#0#chrXV	664744	664763	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	2#part52	S288C#0#chrXV	664744	664763	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	1#part67	S288C#0#chrXV	664763	665110	cos	2	0.250000000	1.249	S288C#0#chrXV,S288C#0#chrXV	S288C#0#chrXV:664763-665171(+),S288C#0#chrXV:664763-665171(+)	7,7	1.000000,1.000000	PASS
 1	28#part9	S288C#0#chrXV	665110	665291	cos	2	0.844051125	8.070	ABA#0#chrXV,ABA#0#chrXV	ABA#0#chrXV:665392-665522(+),ABA#0#chrXV:665392-665522(+)	6,6	0.604317,0.604317	PASS
 1	73#part1	S288C#0#chrXV	698940	703684	cos	2	0.812796740	7.277	CIH#1#chrXV,CIH#1#chrXV	CIH#1#chrXV:688202-692516(+),CIH#1#chrXV:688202-692516(+)	77,77	0.912310,0.912310	PASS
@@ -505,61 +505,61 @@
 1	1#part68	S288C#0#chrXV	704161	710136	cos	2	0.729124757	5.672	CIH#2#chrVIII_5,CIH#2#chrVIII_5	CIH#2#chrVIII_5:123558-126438(-),CIH#2#chrVIII_5:123558-126438(-)	4,4	0.511182,0.511182	PASS
 1	29#part2	S288C#0#chrXV	710155	710425	cos	2	0.852383815	8.309	CIH#1#chrXV,CIH#1#chrXV	CIH#1#chrXV:692746-693014(+),CIH#1#chrXV:692746-693014(+)	7,7	0.941704,0.941704	PASS
 1	100#part0	S288C#0#chrXV	710425	800141	cos	2	0.799662683	6.982	CIH#2#chrXV_5,CIH#1#chrXV	CIH#2#chrXV_5:5225-94946(+),CIH#1#chrXV:692960-782680(+)	2593,2591	1.000000,1.000000	PASS
-1	101	S288C#0#chrXV	800141	900134	cos	2	0.818801160	7.418	CIH#2#chrXV_6,CIH#2#chrXV_5	CIH#2#chrXV_6:59-49838(+),CIH#2#chrXV_5:95009-144662(+)	1580,1594	0.497279,0.496999	PASS
+1	101	S288C#0#chrXV	800141	900134	cos	2	0.808580501	7.180	CIH#2#chrXV_5;CIH#2#chrXV_6,CIH#2#chrXV_5;CIH#2#chrXV_6	CIH#2#chrXV_5:95009-144662(+);CIH#2#chrXV_6:59-49838(+),CIH#2#chrXV_5:95009-144662(+);CIH#2#chrXV_6:59-49838(+)	1594;1580,1594;1580	0.496999;0.497279,0.496999;0.497279	PASS
 1	1#part69	S288C#0#chrXV	854111	854715	cos	2	0.904360786	10.194	CIH#2#chrXV_6,CIH#2#chrXV_6	CIH#2#chrXV_6:3768-4416(+),CIH#2#chrXV_6:3768-4416(+)	14,14	1.000000,1.000000	PASS
-1	102	S288C#0#chrXV	900134	1070166	cos	2	0.799249566	6.973	CIH#1#chrXV,CIH#1#chrXV	CIH#1#chrXV:882617-1046271(+),CIH#1#chrXV:882617-1046271(+)	4198,4198	0.999882,0.999882	PASS
-1	2#part54	S288C#0#chrXV	970224	970243	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
-1	1#part70	S288C#0#chrXV	970243	980512	cos	2	0.822969966	7.520	CIH#1#chrXV,CIH#1#chrXV	CIH#1#chrXV:952764-956813(+),CIH#1#chrXV:952764-956813(+)	88,88	0.977721,0.977721	PASS
-1	4#part24	S288C#0#chrXV	980512	980643	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	35#part3	S288C#0#chrXV	1070166	1082857	cos	2	0.553964173	3.506	CIH#2#chrXIII_5,CIH#1#chrXVI	CIH#2#chrXIII_5:115204-125774(+),CIH#1#chrXVI:1173-9458(-)	263,83	0.849546,0.656016	PASS
+1	102	S288C#0#chrXV	900134	1070166	cos	2	0.804139242	7.081	CIH#1#chrXV,CIH#1#chrXV	CIH#1#chrXV:882617-1046271(+),CIH#1#chrXV:882617-1046271(+)	4198,4198	0.999882,0.999882	PASS
+1	2#part54	S288C#0#chrXV	970224	970243	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
+1	1#part70	S288C#0#chrXV	970243	980512	cos	2	0.817859256	7.396	CIH#1#chrXV,CIH#1#chrXV	CIH#1#chrXV:952764-956813(+),CIH#1#chrXV:952764-956813(+)	88,88	0.977721,0.977721	PASS
+1	4#part24	S288C#0#chrXV	980512	980643	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 2 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	35#part3	S288C#0#chrXV	1070166	1082857	cos	2	0.551164545	3.479	CIH#2#chrXIII_5,CIH#1#chrXVI	CIH#2#chrXIII_5:115204-125774(+),CIH#1#chrXVI:1173-9458(-)	263,83	0.849546,0.656016	PASS
 1	12#part11	S288C#0#chrXV	1082857	1083966	cos	2	0.860705194	8.561	ABA#0#chrXV,ABA#0#chrXV	ABA#0#chrXV:1076130-1076515(+),ABA#0#chrXV:1076130-1076515(+)	2,2	0.593509,0.593509	PASS
-1	2#part55	S288C#0#chrXV	1083966	1091343	cos	2	0.829721751	7.688	CIH#1#chrXII_6,CIH#1#chrIX	CIH#1#chrXII_6:268846-272827(+),CIH#1#chrIX:3629-8472(-)	6,5	0.524210,0.638709	PASS
-1	2#part56	S288C#0#chrXVI	0	7463	cos	2	0.829813997	7.691	CIH#1#chrXII_6,CIH#1#chrIX	CIH#1#chrXII_6:267865-273045(-),CIH#1#chrIX:3629-7477(+)	16,5	0.694509,0.464096	PASS
+1	2#part55	S288C#0#chrXV	1083966	1091343	cos	2	0.804965814	7.099	CIH#1#chrXII_6,CIH#1#chrXII_6	CIH#1#chrXII_6:268846-272827(+),CIH#1#chrXII_6:268846-272827(+)	6,6	0.524210,0.524210	PASS
+1	2#part56	S288C#0#chrXVI	0	7463	cos	2	0.843842666	8.064	CIH#1#chrXII_6,CIH#1#chrXII_6	CIH#1#chrXII_6:267865-273045(-),CIH#1#chrXII_6:267865-273045(-)	16,16	0.694509,0.694509	PASS
 1	12#part12	S288C#0#chrXVI	7463	8572	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:every syncmer node of the candidates also occurs elsewhere in the panel
-1	85#part2	S288C#0#chrXVI	8572	26400	cos	2	0.677691241	4.917	CIH#2#chrXIII_5,CIH#1#chrXVI	CIH#2#chrXIII_5:109874-125774(-),CIH#1#chrXVI:1173-16190(+)	272,88	0.885610,0.827937	PASS
+1	85#part2	S288C#0#chrXVI	8572	26400	cos	2	0.652493779	4.590	CIH#2#chrXIII_5,CIH#1#chrXVI	CIH#2#chrXIII_5:109874-125774(-),CIH#1#chrXVI:1173-16190(+)	272,88	0.885610,0.827937	PASS
 1	103	S288C#0#chrXVI	26400	100178	cos	2	0.808929179	7.188	CIH#1#chrXVI,CIH#2#chrXVI_1	CIH#1#chrXVI:16460-86400(+),CIH#2#chrXVI_1:2534-72478(+)	1624,1624	0.996244,0.996244	PASS
-1	37#part5	S288C#0#chrXVI	56301	56597	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	37#part5	S288C#0#chrXVI	56301	56597	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 7 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	1#part71	S288C#0#chrXVI	56597	62995	cos	2	0.632017998	4.342	CIH#2#chrVI_2,CIH#2#chrVI_2	CIH#2#chrVI_2:20-5927(+),CIH#2#chrVI_2:20-5927(+)	17,17	0.835960,0.835960	PASS
-1	10#part9	S288C#0#chrXVI	62995	63025	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	10#part9	S288C#0#chrXVI	62995	63025	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (0 copies with anchors, 0 below --min-anchors, 0 below --min-span-fraction)
 1	83#part1	S288C#0#chrXVI	96904	98680	cos	2	0.801830501	7.030	ABA#0#chrXVI,ABA#0#chrXVI	ABA#0#chrXVI:91776-93543(+),ABA#0#chrXVI:91776-93543(+)	32,32	1.000000,1.000000	PASS
-1	104	S288C#0#chrXVI	100178	200170	cos	2	0.811573347	7.249	CIH#1#chrXVI,CIH#1#chrXVI	CIH#1#chrXVI:86376-186119(+),CIH#1#chrXVI:86376-186119(+)	2704,2704	0.997339,0.997339	PASS
+1	104	S288C#0#chrXVI	100178	200170	cos	2	0.803399174	7.064	CIH#1#chrXVI,CIH#2#chrXVI_1;CIH#2#chrXVI_2	CIH#1#chrXVI:86376-186119(+),CIH#2#chrXVI_1:72454-135858(+);CIH#2#chrXVI_2:75-33612(+)	2704,1751;889	0.997339,0.634175;0.335174	PASS
 1	37#part6	S288C#0#chrXVI	135949	136777	cos	2	0.894261295	9.758	CIH#1#chrXVI,CIH#1#chrXVI	CIH#1#chrXVI:122237-123026(+),CIH#1#chrXVI:122237-123026(+)	5,5	0.929847,0.929847	PASS
 1	38#part1	S288C#0#chrXVI	174242	174987	cos	2	0.863054998	8.635	CIH#1#chrXVI,CIH#1#chrXVI	CIH#1#chrXVI:160467-161138(+),CIH#1#chrXVI:160467-161138(+)	12,12	0.931944,0.931944	PASS
 1	105	S288C#0#chrXVI	200170	300169	cos	2	0.818773247	7.418	CIH#1#chrXVI,CIH#1#chrXVI	CIH#1#chrXVI:186443-286093(+),CIH#1#chrXVI:186443-286093(+)	2604,2604	0.999600,0.999600	PASS
-1	2#part57	S288C#0#chrXVI	211714	212175	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	1#part72	S288C#0#chrXVI	211777	212080	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	2#part57	S288C#0#chrXVI	211714	212175	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 10 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	1#part72	S288C#0#chrXVI	211777	212080	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 8 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	100#part1	S288C#0#chrXVI	281419	281729	cos	2	0.905444879	10.243	CIH#1#chrXVI,CIH#1#chrXVI	CIH#1#chrXVI:267338-267660(+),CIH#1#chrXVI:267338-267660(+)	11,11	1.000000,1.000000	PASS
-1	106	S288C#0#chrXVI	300169	400156	cos	2	0.804358122	7.085	CIH#1#chrXVI,CIH#1#chrXVI	CIH#1#chrXVI:286085-386048(+),CIH#1#chrXVI:286085-386048(+)	2719,2719	1.000000,1.000000	PASS
+1	106	S288C#0#chrXVI	300169	400156	cos	2	0.804099675	7.080	CIH#1#chrXVI,CIH#1#chrXVI	CIH#1#chrXVI:286085-386048(+),CIH#1#chrXVI:286085-386048(+)	2719,2719	1.000000,1.000000	PASS
 1	29#part3	S288C#0#chrXVI	338964	339267	cos	2	0.738333240	5.823	CIH#1#chrXVI,CIH#1#chrXVI	CIH#1#chrXVI:324823-325024(+),CIH#1#chrXVI:324823-325024(+)	3,3	0.667774,0.667774	PASS
-1	7#part1	S288C#0#chrXVI	377476	378330	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	107	S288C#0#chrXVI	400156	500174	cos	2	0.713330571	5.426	CIH#2#chrXVI_4,CIH#1#chrXVI	CIH#2#chrXVI_4:9345-100433(+),CIH#1#chrXVI:386040-479823(+)	2746,3032	0.913469,1.000000	PASS
+1	7#part1	S288C#0#chrXVI	377476	378330	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 26 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	107	S288C#0#chrXVI	400156	500174	cos	2	0.723654218	5.585	CIH#2#chrXVI_4;CIH#2#chrXVI_5,CIH#1#chrXVI	CIH#2#chrXVI_4:9345-100433(+);CIH#2#chrXVI_5:12-8469(+),CIH#1#chrXVI:386040-479823(+)	2746;287,3032	0.913469;0.084311,1.000000	PASS
 1	8#part6	S288C#0#chrXVI	405614	405917	cos	2	0.884470279	9.373	ABA#0#chrXVI,ABA#0#chrXVI	ABA#0#chrXVI:400137-400491(+),ABA#0#chrXVI:400137-400491(+)	13,13	1.000000,1.000000	PASS
 1	8#part7	S288C#0#chrXVI	436016	437025	cos	2	0.800629031	7.003	CIH#1#chrXVI,CIH#2#chrXVI_4	CIH#1#chrXVI:421882-422900(+),CIH#2#chrXVI_4:51560-52178(+)	28,16	1.000000,0.603568	PASS
 1	2#part58	S288C#0#chrXVI	437025	443470	cos	2	0.895379692	9.804	CIH#2#chrVIII_2,S288C#0#chrXVI	CIH#2#chrVIII_2:54764-59310(-),S288C#0#chrXVI:437026-443490(+)	13,14	0.687306,1.000000	PASS
 1	39#part1	S288C#0#chrXVI	485302	485605	cos	2	0.757689184	6.156	CIH#1#chrXVI,CIH#1#chrXVI	CIH#1#chrXVI:464957-465259(+),CIH#1#chrXVI:464957-465259(+)	10,10	1.000000,1.000000	PASS
-1	108	S288C#0#chrXVI	500174	622665	cos	2	0.733236866	5.739	CIH#2#chrXVI_6,CIH#2#chrXVI_5	CIH#2#chrXVI_6:3339-54218(+),CIH#2#chrXVI_5:8490-80163(+)	1137,2047	0.415581,0.582859	PASS
+1	108	S288C#0#chrXVI	500174	622665	cos	2	0.718354732	5.503	CIH#2#chrXVI_5;CIH#2#chrXVI_6,CIH#1#chrXVI	CIH#2#chrXVI_5:8490-80163(+);CIH#2#chrXVI_6:3339-54218(+),CIH#1#chrXVI:479844-602195(+)	2047;1137,3291	0.582859;0.415581,0.999289	PASS
 1	34#part6	S288C#0#chrXVI	560321	560713	cos	2	0.813256808	7.288	CIH#2#chrXVI_5,S288C#0#chrXVI	CIH#2#chrXVI_5:68686-68946(+),S288C#0#chrXVI:560330-560773(+)	3,14	0.689295,1.000000	PASS
-1	4#part25	S288C#0#chrXVI	560713	560788	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	4#part25	S288C#0#chrXVI	560713	560788	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (2 copies with anchors, 2 below --min-anchors, 0 below --min-span-fraction)
 1	1#part73	S288C#0#chrXVI	560788	561091	cos	2	0.911236717	10.518	S288C#0#chrXVI,AIC#0#chrXVI	S288C#0#chrXVI:560802-561129(+),AIC#0#chrXVI:540259-540586(+)	9,6	0.823529,1.000000	PASS
-1	32#part11	S288C#0#chrXVI	561091	582182	cos	2	0.744269537	5.922	CIH#2#chrXVI_6,CIH#2#chrXVI_5	CIH#2#chrXVI_6:3339-13858(+),CIH#2#chrXVI_5:69022-80163(+)	255,275	0.497486,0.497581	PASS
-1	25#part11	S288C#0#chrXVI	582182	582488	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	32#part11	S288C#0#chrXVI	561091	582182	cos	2	0.756946828	6.143	CIH#2#chrXVI_5;CIH#2#chrXVI_6,CIH#1#chrXVI	CIH#2#chrXVI_5:69022-80163(+);CIH#2#chrXVI_6:3339-13858(+),CIH#1#chrXVI:540709-561814(+)	275;255,616	0.497581;0.497486,1.000000	PASS
+1	25#part11	S288C#0#chrXVI	582182	582488	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 7 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	34#part7	S288C#0#chrXVI	622665	622990	cos	2	0.926654143	11.346	CIH#2#chrXVI_6,CIH#2#chrXVI_6	CIH#2#chrXVI_6:54361-54640(+),CIH#2#chrXVI_6:54361-54640(+)	5,5	0.824615,0.824615	PASS
-1	39#part2	S288C#0#chrXVI	622990	622995	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range
+1	39#part2	S288C#0#chrXVI	622990	622995	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:no syng genotype candidates were found for the requested range (4 copies with anchors, 4 below --min-anchors, 0 below --min-span-fraction)
 1	109	S288C#0#chrXVI	622995	700721	cos	2	0.680327433	4.953	CIH#2#chrXVI_6,CIH#1#chrXVI	CIH#2#chrXVI_6:54682-132413(+),CIH#1#chrXVI:602659-680357(+)	2407,2418	0.999356,0.999356	PASS
 1	30#part6	S288C#0#chrXVI	689699	690002	cos	2	1.000000000	999.000	ABA#0#chrXVI,ABA#0#chrXVI	ABA#0#chrXVI:683739-683983(+),ABA#0#chrXVI:683739-683983(+)	7,7	0.472325,0.472325	PASS
 1	6#part17	S288C#0#chrXVI	700721	702295	cos	2	0.865128475	8.701	CIH#1#chrXVI,ABA#0#chrXVI	CIH#1#chrXVI:680511-682024(+),ABA#0#chrXVI:694669-696256(+)	9,12	0.952073,1.000000	PASS
 1	110	S288C#0#chrXVI	702295	769325	cos	2	0.654875940	4.620	CIH#2#chrXVI_6,CIH#1#chrXVI	CIH#2#chrXVI_6:134041-201108(+),CIH#1#chrXVI:681985-749048(+)	1768,1768	1.000000,1.000000	PASS
 1	41#part2	S288C#0#chrXVI	731477	744706	cos	2	0.633889994	4.364	ABA#0#chrXVI,S288C#0#chrXVI	ABA#0#chrXVI:725388-738542(+),S288C#0#chrXVI:731481-744734(+)	300,462	0.994858,1.000000	PASS
-1	16#part5	S288C#0#chrXVI	769325	769553	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	3#part14	S288C#0#chrXVI	769553	769856	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
-1	42#part3	S288C#0#chrXVI	769856	804766	cos	2	0.799688696	6.983	CIH#1#chrXVI,CIH#2#chrXVI_9	CIH#1#chrXVI:749262-779774(+),CIH#2#chrXVI_9:4501-28287(+)	710,545	0.996816,0.803689	PASS
-1	8#part8	S288C#0#chrXVI	775890	776193	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	16#part5	S288C#0#chrXVI	769325	769553	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 5 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	3#part14	S288C#0#chrXVI	769553	769856	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 4 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
+1	42#part3	S288C#0#chrXVI	769856	804766	cos	2	0.801575495	7.024	CIH#1#chrXVI,CIH#2#chrXVI_7;CIH#2#chrXVI_9	CIH#1#chrXVI:749262-779774(+),CIH#2#chrXVI_7:0-5259(+);CIH#2#chrXVI_9:4501-28287(+)	710,135;545	0.996816,0.150898;0.803689	PASS
+1	8#part8	S288C#0#chrXVI	775890	776193	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 6 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	1#part74	S288C#0#chrXVI	804766	810902	cos	2	0.500000000	3.010	CIH#2#chrVI_2,CIH#2#chrVI_2	CIH#2#chrVI_2:257-5738(-),CIH#2#chrVI_2:257-5738(-)	5,5	0.864570,0.864570	PASS
 1	19#part4	S288C#0#chrXVI	810902	844579	cos	2	0.770017345	6.383	CIH#1#chrXVI,CIH#2#chrXVI_9	CIH#1#chrXVI:780070-814137(+),CIH#2#chrXVI_9:28583-62329(+)	889,857	1.000000,1.000000	PASS
 1	3#part15	S288C#0#chrXVI	819650	819961	cos	2	0.290190500	1.489	ABA#0#chrXVI,AIC#0#chrXVI	ABA#0#chrXVI:808021-808298(+),AIC#0#chrXVI:793554-793832(+)	19,13	1.000000,1.000000	PASS
-1	11#part19	S288C#0#chrXVI	844579	844653	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	11#part19	S288C#0#chrXVI	844579	844653	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 3 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)
 1	1#part75	S288C#0#chrXVI	844653	857210	cos	2	0.849578670	8.227	CIH#1#chrXVI,CIH#2#chrXVI_10	CIH#1#chrXVI:814171-814528(+),CIH#2#chrXVI_10:5516-5873(+)	3,5	0.649161,0.650142	PASS
 1	3#part16	S288C#0#chrXVI	857210	880728	cos	2	0.785549975	6.687	CIH#1#chrXVI,CIH#2#chrXVI_10	CIH#1#chrXVI:814577-838002(+),CIH#2#chrXVI_10:5865-29343(+)	662,661	0.996173,0.998554	PASS
 1	111	S288C#0#chrXVI	880728	932767	cos	2	0.811403445	7.245	CIH#1#chrXVI,CIH#1#chrXVI	CIH#1#chrXVI:838529-890034(+),CIH#1#chrXVI:838529-890034(+)	1227,1227	0.991136,0.991136	PASS
 1	9#part10	S288C#0#chrXVI	932767	943077	cos	2	0.915966934	10.755	CIH#2#chrXVI_10,CIH#2#chrXVI_10	CIH#2#chrXVI_10:81402-91115(+),CIH#2#chrXVI_10:81402-91115(+)	186,186	0.942768,0.942768	PASS
-1	2#part59	S288C#0#chrXVI	943077	954457	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:sample pack has zero coverage over candidate graph features
+1	2#part59	S288C#0#chrXVI	943077	954457	cos	2	0.000000000	0.000	.	.	.	.	NO_CALL:the sample has reads only on masked nodes, 201 of them (the panel also carries them elsewhere, --keep-shared-nodes scores them)

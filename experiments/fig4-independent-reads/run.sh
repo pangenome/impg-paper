@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fig. 4a and 4b: impg genotype (71b79f3, defaults) on the SYNG panel of 7 S. cerevisiae haplotypes (panel of ../fig4-nodeweight/run.sh).
+# Fig. 4a and 4b: impg genotype (38c87e2, defaults) on the SYNG panel of 7 S. cerevisiae haplotypes (panel of ../fig4-nodeweight/run.sh).
 # Samples: reads simulated from the left-out strain BBF (sim.*, made by ../yeast235/08-genotype.sh), public reads of CIH (PB12) that no step of
 # its assembly used (sra.CIH, 1,011 Genomes run ERR1309301, PRJEB13017, Peter 2018) and their first pairs (sra.CIH.sub, sub.sh), and two
 # circular controls, the reads that ScRAP used for Pilon, phasing and Hapo-G: ctl.CIH-ScRAP (ERR8603902, PRJEB50706) and sra.AIS (ERR8603840).
@@ -9,7 +9,7 @@
 # lambda01, cores 64-127 and 192-255, 32 threads. Usage: run.sh   (after fetch.sh)
 set -euxo pipefail
 S=$(cd "$(dirname "$0")" && pwd); source "$S/../yeast235/config.sh"
-export IMPG=$ROOT/ci-tmp/d25k/impg-71b79f3/target/release/impg; IMPG0=$ROOT/impg-d98a430/target/release/impg
+export IMPG=$ROOT/ci-tmp/main-38c87e2/impg/target/release/impg; IMPG0=$ROOT/impg-d98a430/target/release/impg
 export PFA=$ROOT/input/yeast12-cer.fa PANEL=$ROOT/analysis/yeast12/genotype-22ea631/syng/yeast12-cer.syng CPUS=64-127,192-255
 export Y=$ROOT/analysis/yeast12/genotype O=$ROOT/analysis/yeast12/fig4-indep W=$ROOT/ci-tmp/fig4-d25k T=$ROOT/ci-tmp/fig4-d25k/steps.tsv
 export P=$ROOT/ci-tmp/genotype-check/posctl; G=$ROOT/analysis/yeast12nd/genotype; RD=$ROOT/reads

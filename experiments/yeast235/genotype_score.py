@@ -12,9 +12,11 @@ A mosaic row (phase, window, path, path interval) is correct for t when its hapl
 best(t) - 0.001 and its path interval overlaps an interval of W in h (homologous position). A window is correct when
 the rows of phase 0 are all correct for one true haplotype and the rows of phase 1 for the other. Windows where a true
 haplotype has no interval are not scored. Windows that genotype-infer wrote as NO_CALL in SAMPLE.calls.tsv (next to
-MOSAIC.tsv) are scored as no_call, so the scored bp are all bp of all windows. Writes OUT_DIR/identity.tsv, rows.tsv,
-windows.tsv, summary.tsv."""
-import collections, concurrent.futures, os, subprocess, sys, tempfile, time
+MOSAIC.tsv) are scored as no_call, so the scored bp are all bp of all windows.
+bp: a called haplotype counts only on the bases of the window where the called sequence aligns, or where its haplotype has no alignment at all
+(both_bp: both haplotypes correct there, one_bp: one). A haplotype split over two contigs of which one is called counts on the part of that contig (user 2026-12-28).
+Writes OUT_DIR/identity.tsv, rows.tsv (covered: the parts of the window that count for the row), windows.tsv, summary.tsv."""
+import collections, concurrent.futures, os, re, subprocess, sys, tempfile, time
 
 TOL = 0.001
 impg, paf, idx, fa, panel_txt, out = sys.argv[1:7]
@@ -55,6 +57,9 @@ def per_window(w):
     proj = collections.defaultdict(list)
     for l in run(['query', '-r', f'{c}:{s}-{e}', '-d', '0', '-o', 'bed'], absent_ok=True).splitlines():
         f = l.split('\t'); proj[hap(f[0])].append((f[0], int(f[1]), int(f[2])))
+    aln = [(c, s, e, s, e, True)]  # sequence, start, end, start and end on the window, same strand; the window is its own homolog
+    for l in run(['query', '-r', f'{c}:{s}-{e}', '-d', '0', '-o', 'bedpe'], absent_ok=True).splitlines():
+        f = l.split('\t'); assert f[3] == c, l; aln.append((f[0], int(f[1]), int(f[2]), int(f[4]), int(f[5]), f[8] == f[9]))
     ident = {}
     for t in truths:
         ivs = proj.get(t, [])
@@ -66,28 +71,44 @@ def per_window(w):
             f = l.split('\t'); m[hap(f[0])][0] += int(f[9]); m[hap(f[0])][1] += int(f[10])
         os.unlink(b.name)
         ident[t] = {h: 1.0 if h == t else (m[h][0] / m[h][1] if m[h][1] else 0.0) for h in panel}
-    return w, proj, ident
+    return w, proj, ident, aln
+
+def mask(L, iv):  # one byte per base of the window
+    b = bytearray(L)
+    for x, y in iv: x, y = max(0, round(x)), min(L, round(y)); b[x:y] = b'\1' * max(0, y - x)
+    return int.from_bytes(b, 'big')
+
+def covered(w, rs):  # bases of the window that count for these rows, each alignment cut in proportion
+    s, L, A = w[1], w[2] - w[1], res[w][2]; hs = {hap(r[0]) for r in rs}; got = []
+    for p, x, y, a, z, fwd in A:
+        for r in rs:
+            if p == r[0] and min(y, r[2]) > max(x, r[1]):
+                k = (z - a) / (y - x); u, v = (max(x, r[1]) - x) * k, (min(y, r[2]) - x) * k
+                got.append((a - s + u, a - s + v) if fwd else (z - s - v, z - s - u))
+    return mask(L, [(0, L)]) & ~(mask(L, [(a - s, z - s) for p, _, _, a, z, _ in A if hap(p) in hs]) & ~mask(L, got))
+
+def runs(w, m): return ','.join(f'{w[1] + x.start()}-{w[1] + x.end()}' for x in re.finditer(b'\1+', m.to_bytes(w[2] - w[1], 'big')))
 
 res = {}
 with concurrent.futures.ThreadPoolExecutor(16) as ex:
-    for w, proj, ident in ex.map(per_window, windows):
-        res[w] = (proj, ident)
+    for w, proj, ident, aln in ex.map(per_window, windows):
+        res[w] = (proj, ident, aln)
 log('identities done')
 with open(f'{out}/identity.tsv', 'w') as o:
     o.write('window\ttrue_haplotype\t' + '\t'.join(panel) + '\tbest\n')
-    for (c, s, e), (proj, ident) in res.items():
+    for (c, s, e), (proj, ident, _) in res.items():
         for t, d in ident.items():
             o.write(f'{c}:{s}-{e}\t{t}\t' + '\t'.join(f'{d[h]:.5f}' for h in panel) + f'\t{max(d.values()):.5f}\n')
 
 STATUS = ('both_correct', 'one_correct', 'none_correct', 'not_two_phases', 'no_call')
 summ = []
 with open(f'{out}/rows.tsv', 'w') as orow, open(f'{out}/windows.tsv', 'w') as ow:
-    orow.write('sample\tpartition\tphase\twindow\tpath\tpath_start\tpath_end\thaplotype\tok_true1\tok_true2\n')
-    ow.write('sample\tpartition\twindow\twindow_bp\tstatus\tphase0\tphase1\n')
+    orow.write('sample\tpartition\tphase\twindow\tpath\tpath_start\tpath_end\thaplotype\tok_true1\tok_true2\tcovered\n')
+    ow.write('sample\tpartition\twindow\twindow_bp\tstatus\tphase0\tphase1\tboth_bp\tone_bp\n')
     for sample, (rows, part, T, nocall) in mos.items():
         n, bp = collections.Counter(), collections.Counter()
         for w, phases in rows.items():
-            proj, ident = res[w]; c, s, e = w; L = e - s
+            proj, ident, _ = res[w]; c, s, e = w; L = e - s; count = lambda m: m.to_bytes(L, 'big').count(1)
             def ok(row, t):
                 h = hap(row[0])
                 if t not in ident or h not in ident[t]: return False
@@ -97,27 +118,30 @@ with open(f'{out}/rows.tsv', 'w') as orow, open(f'{out}/windows.tsv', 'w') as ow
             flags = {ph: [[ok(r, t) for t in T] for r in rs] for ph, rs in phases.items()}
             for ph, rs in phases.items():
                 for r, fl in zip(rs, flags[ph]):
-                    orow.write(f'{sample}\t{part[w]}\t{ph}\t{c}:{s}-{e}\t{r[0]}\t{r[1]}\t{r[2]}\t{hap(r[0])}\t{fl[0]}\t{fl[1]}\n')
+                    orow.write(f'{sample}\t{part[w]}\t{ph}\t{c}:{s}-{e}\t{r[0]}\t{r[1]}\t{r[2]}\t{hap(r[0])}\t{fl[0]}\t{fl[1]}\t{runs(w, covered(w, [r]))}\n')
+            both = one_bp = 0
             if any(t not in ident for t in T): status = 'true_haplotype_absent'
             elif sorted(phases) != ['0', '1']: status = 'not_two_phases'
             else:
                 a = all(f[0] for f in flags['0']) and all(f[1] for f in flags['1'])
                 b = all(f[1] for f in flags['0']) and all(f[0] for f in flags['1'])
-                one = any(all(f[i] for f in flags[ph]) for ph in '01' for i in (0, 1))
+                one = [covered(w, phases[ph]) for ph in '01' if any(all(f[i] for f in flags[ph]) for i in (0, 1))]
                 status = 'both_correct' if a or b else 'one_correct' if one else 'none_correct'
-            n[status] += 1; bp[status] += L
-            ow.write(f"{sample}\t{part[w]}\t{c}:{s}-{e}\t{L}\t{status}\t{','.join(sorted({hap(r[0]) for r in phases.get('0', [])}))}\t{','.join(sorted({hap(r[0]) for r in phases.get('1', [])}))}\n")
+                if a or b: both, one_bp = count(one[0] & one[1]), count(one[0] ^ one[1])
+                elif one: one_bp = count(one[0] | one[-1])
+            n[status] += 1; bp[status] += L; bp['both_bp'] += both
+            ow.write(f"{sample}\t{part[w]}\t{c}:{s}-{e}\t{L}\t{status}\t{','.join(sorted({hap(r[0]) for r in phases.get('0', [])}))}\t{','.join(sorted({hap(r[0]) for r in phases.get('1', [])}))}\t{both}\t{one_bp}\n")
         for w, pt in nocall.items():
             ident, (c, s, e) = res[w][1], w
             status = 'true_haplotype_absent' if any(t not in ident for t in T) else 'no_call'
             n[status] += 1; bp[status] += e - s
-            ow.write(f"{sample}\t{pt}\t{c}:{s}-{e}\t{e - s}\t{status}\t\t\n")
+            ow.write(f"{sample}\t{pt}\t{c}:{s}-{e}\t{e - s}\t{status}\t\t\t0\t0\n")
         scored, sbp = sum(n[k] for k in STATUS), sum(bp[k] for k in STATUS)
         summ.append([sample, ','.join(T), len(rows), n['true_haplotype_absent'], bp['true_haplotype_absent'], scored, n['both_correct'], n['one_correct'],
-                     n['none_correct'], n['not_two_phases'], n['no_call'], sbp, bp['both_correct'], f"{bp['both_correct'] / sbp:.4f}" if sbp else 'NA'])
+                     n['none_correct'], n['not_two_phases'], n['no_call'], sbp, bp['both_bp'], f"{bp['both_bp'] / sbp:.4f}" if sbp else 'NA', bp['both_correct']])
         log(f'{sample}: windows {dict(n)}; bp {dict(bp)}')
 with open(f'{out}/summary.tsv', 'w') as o:
     o.write('sample\ttrue_haplotypes\twindows_called\twindows_true_absent\tbp_true_absent\twindows_scored\tboth_correct\tone_correct\tnone_correct\t'
-            'not_two_phases\tno_call\tscored_bp\tboth_correct_bp\tboth_correct_bp_fraction\n')
+            'not_two_phases\tno_call\tscored_bp\tboth_correct_bp\tboth_correct_bp_fraction\tboth_correct_whole_window_bp\n')
     for r in summ: o.write('\t'.join(map(str, r)) + '\n')
 log('done')

@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Per sample and region: why COSIGT is wrong, and how much of the region the called sequences of each program cover.
+"""Per sample and region: why COSIGT is wrong.
 Usage: why_cosigt.py IMPG EVAL_DIR COSIGT_DIR OUT.tsv   (after cosigt.sh, same inputs as who_is_right.py)
-genotype_score.py counts the whole region as right when the called sequence is right at a homologous position, also when it covers a part of the region.
 cause (COSIGT wrong, first that holds): no_call. no_candidate = no right pair among the pairs that COSIGT scored (sorted_combos), detail = the right haplotypes that it left out:
   split = no contig of the haplotype aligns to both the first and the last 1,000 bp of the region, short = one does, but not to the first and the last base, which COSIGT asks for,
-  covers = one does in our alignments, and COSIGT, which makes its own with minimap2, still left it out, pair = each true haplotype has a right sequence, but the two are not in one pair. lower_score = a right pair is there with a lower score.
-impg_cover, cosigt_cover: fraction of the bp of the region where each of the two called sequences aligns, or where its haplotype has no alignment at all."""
+  covers = one does in our alignments, and COSIGT, which makes its own with minimap2, still left it out, pair = each true haplotype has a right sequence, but the two are not in one pair. lower_score = a right pair is there with a lower score."""
 import collections, concurrent.futures, glob, gzip, subprocess, sys
 impg, G, C, out = sys.argv[1:5]; TOL, END = 0.001, 1000
 hap = lambda s: '#'.join(s.split('#')[:2])
@@ -22,22 +20,6 @@ def query(w):  # alignments of the region: sequence, start, end, start and end o
     c, s, e = span(w); return w, [(f[0], int(f[1]), int(f[2]), int(f[4]), int(f[5]), f[8] == f[9]) for f in F] + [(c, s, e, s, e, True)]   # the region is its own homolog
 with concurrent.futures.ThreadPoolExecutor(16) as ex: aln = dict(ex.map(query, windows))
 print(f'{len(windows)} regions, {sum(map(len, aln.values()))} alignments', file=sys.stderr)
-def on_region(w, seq, s, e):  # bp of the region under the part s-e of a sequence, each alignment cut in proportion
-    b = set()
-    for p, x, y, a, z, fwd in aln[w]:
-        if p != seq or min(e, y) <= max(s, x): continue
-        k = (z - a) / (y - x); u, v = (max(s, x) - x) * k, (min(e, y) - x) * k
-        b.update(range(int(a + u), round(a + v)) if fwd else range(int(z - v), round(z - u)))
-    return b
-allh = {}
-def of_hap(w, h):
-    if (w, h) not in allh: allh[w, h] = set().union(*(range(a, z) for p, _, _, a, z, _ in aln[w] if hap(p) == h), ())
-    return allh[w, h]
-def cover(w, pr):
-    _, s, e = span(w); bad = set()
-    for h in {hap(x[0]) for x in pr}:   # a haplotype called twice covers with either call
-        got = set().union(*(on_region(w, *x) for x in pr if hap(x[0]) == h)); bad |= of_hap(w, h) - got
-    return 1 - len(bad) / (e - s)
 def ends(w, h):  # rule of COSIGT (bedpe_merge_filter.sh): one contig from the first to the last base of the region
     _, s, e = span(w); k = min(END, (e - s) // 2); on = lambda q: {p for p, _, _, a, z, _ in aln[w] if hap(p) == h and q(a, z)}
     return 'covers' if on(lambda a, z: a <= s) & on(lambda a, z: z >= e) else 'short' if on(lambda a, z: a < s + k) & on(lambda a, z: z > e - k) else 'split'
@@ -49,11 +31,8 @@ def combos(s, w):
     iv = lambda x: (x.rsplit(':', 1)[0], *map(int, x.rsplit(':', 1)[1].split('-')))
     return [(iv(f[0]), iv(f[1])) for f in (l.rstrip('\n').split('\t') for l in gzip.open(F[0], 'rt').readlines()[1:])] if F else []
 with open(out, 'w') as o:
-    o.write('sample\tregion\tbp\timpg\tcosigt\tcause\tdetail\tright_rank\tpairs\timpg_cover\tcosigt_cover\n')
+    o.write('sample\tregion\tbp\timpg\tcosigt\tcause\tdetail\tright_rank\tpairs\n')
     for s, T in truth.items():
-        call = {t: collections.defaultdict(list) for t in ('impg', 'cosigt')}
-        for t in call:
-            for r in rows(f'{C}/mosaic/{t}/{s}.mosaic.tsv'): call[t][f'{r[2]}:{r[3]}-{r[4]}'].append((r[5], int(r[6]), int(r[7])))
         for w in windows:
             a, b = status['impg'][s, w], status['cosigt'][s, w]; _, x, y = span(w); cause = detail = rank = ''; P = []
             if a == 'true_haplotype_absent': continue
@@ -64,6 +43,5 @@ with open(out, 'w') as o:
                 else:
                     have = {hap(i[0]) for p in P for i in p if at_home(w, i)}; lost = [t for t in T if not best(w, t) & have]
                     cause = 'no_candidate'; detail = min((min(ends(w, h) for h in best(w, t)) for t in lost), key=['split', 'short', 'covers'].index, default='pair')
-            k = {t: f'{cover(w, call[t][w]):.4f}' if call[t].get(w) else '' for t in call}
-            o.write('\t'.join(map(str, (s, w, y - x, a, b, cause, detail, rank, len(P) or '', k['impg'], k['cosigt']))) + '\n')
+            o.write('\t'.join(map(str, (s, w, y - x, a, b, cause, detail, rank, len(P) or ''))) + '\n')
         print(s, 'done', file=sys.stderr)

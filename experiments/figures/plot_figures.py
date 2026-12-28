@@ -414,7 +414,10 @@ samples = sorted((s for s in summ if s.startswith('sim.')), key=lambda s: int(s.
 cols = [('both_correct', SEQ(0.85), 'both correct'), ('one_correct', SEQ(0.45), 'one correct'), ('none_correct', '#d9d9d9', 'none correct'),
         ('not_two_phases', '#ababab', 'one phase'), ('no_call', '#ffffff', 'no call')]  # every scored status of genotype_score.py
 wbp = collections.defaultdict(collections.Counter)
-for w in tsv('genotype/score/windows.tsv'): wbp[w['sample']][w['status']] += int(w['window_bp'])
+for w in tsv('genotype/score/windows.tsv'):  # a base counts for a haplotype only where the called sequence covers it
+    c, L, b, o = wbp[w['sample']], int(w['window_bp']), int(w['both_bp']), int(w['one_bp'])
+    if w['status'] in ('both_correct', 'one_correct', 'none_correct'): c['both_correct'] += b; c['one_correct'] += o; c['none_correct'] += L - b - o
+    else: c[w['status']] += L
 for k, sname in enumerate(samples):
     r, base, sc = summ[sname], 0, sum(wbp[sname][key] for key, _, _ in cols)
     if sc != int(r['scored_bp']) or wbp[sname]['both_correct'] != int(r['both_correct_bp']):
@@ -434,17 +437,19 @@ ax.set_title(f'simulated ({truth} left out) | public;\nnumber: both correct', lo
 ax.legend(handles=[Patch(facecolor=c, edgecolor='#999999' if key == 'no_call' else c, hatch='////' if key == 'no_call' else None, label=l) for key, c, l in cols if any(wbp[x][key] for x in samples)], loc='upper left', bbox_to_anchor=(-0.17, -0.25), ncol=2, frameon=False, handlelength=0.8, columnspacing=0.6)
 letter(ax, 'a', x=-0.17)
 ax = axin(3.15, 0.79, 3.78, 1.683)
-mos = tsv(f'genotype/{GENOTYPE_SAMPLE}.mosaic.tsv', header=False)  # the column header starts with '#'
 refctg = [c for c in clen if hap(c) == REF and not c.endswith('chrMT')]
 y = {c: k for k, c in enumerate(refctg)}
 panel = [h for h in HAPS if SPECIES[h] == 'Saccharomyces cerevisiae']
 hcol = {h: SERIES[k] for k, h in enumerate(panel)}
 drawn, skipped, bp = set(), {}, collections.Counter()
-for r in mos:
-    ph, win, c, s, e, path = r[0], r[1], r[2], int(r[3]), int(r[4]), r[5]
+for r in tsv('genotype/score/rows.tsv'):
+    if r['sample'] != GENOTYPE_SAMPLE: continue
+    win, c = r['window'], r['window'].rsplit(':', 1)[0]
     if c not in y: skipped[win] = c; continue
-    drawn.add(win); bp[hap(path)] += e - s
-    ax.add_patch(Rectangle((s / 1e6, y[c] - 0.38 + 0.4 * int(ph)), (e - s) / 1e6, 0.36, color=hcol[hap(path)], linewidth=0))
+    drawn.add(win)
+    for s, e in (map(int, x.split('-')) for x in r['covered'].split(',') if x):  # white where the called sequence does not cover the window
+        bp[r['haplotype']] += e - s
+        ax.add_patch(Rectangle((s / 1e6, y[c] - 0.38 + 0.4 * int(r['phase'])), (e - s) / 1e6, 0.36, color=hcol[r['haplotype']], linewidth=0))
 for c in refctg: ax.add_patch(Rectangle((0, y[c] - 0.38), clen[c] / 1e6, 0.76, facecolor='none', edgecolor='#bbbbbb', linewidth=0.4))
 ax.set_yticks(range(len(refctg))); ax.set_yticklabels([c.split('#')[-1] for c in refctg]); ax.set_ylim(len(refctg) - 0.5, -0.5)
 ax.set_xlim(0, max(clen[c] for c in refctg) / 1e6 * 1.01); ax.set_xlabel(f'position on {REF} (Mb)')

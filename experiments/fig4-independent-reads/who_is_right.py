@@ -13,6 +13,7 @@ cause, first that holds:
   short_candidate  the interval that impg scores for a right haplotype covers less than 0.9 of its homologous bases (column covered)
   almost_same      a right pair has a lower score, and the called pair loses less than 0.01 of identity (column gap)
   unknown          none of these
+impg_bp, cosigt_bp: bp of the region where both haplotypes are right and the called sequences align (both_bp of genotype_score.py).
 gap: identity to the true haplotype that the called pair loses against the best panel haplotype, the larger of its two haplotypes.
 even_reads: right = impg calls a right pair with even reads, so the real reads cause the loss. wrong or no_call = impg loses without any read error."""
 import collections, concurrent.futures, subprocess, sys, time
@@ -24,6 +25,7 @@ def rows(p):
     with open(p) as f: return [l.rstrip('\n').split('\t') for l in f if not l.startswith('#')]
 truth = {r[0]: r[1].split(',') for r in rows(f'{C}/score-impg/summary.tsv')[1:]}
 status = {t: {(r[0], r[2]): r[4] for r in rows(f'{C}/score-{t}/windows.tsv')[1:]} for t in ('impg', 'cosigt')}
+both = {t: {(r[0], r[2]): r[7] for r in rows(f'{C}/score-{t}/windows.tsv')[1:]} for t in ('impg', 'cosigt')}  # bp where both haplotypes are right and covered
 if set(status['impg']) != set(status['cosigt']): sys.exit('the two scores have different regions')
 I = rows(f'{C}/score-impg/identity.tsv'); H = I[0][2:-1]; ident = {(r[0], r[1]): dict(zip(H, map(float, r[2:-1]))) for r in I[1:]}
 windows = sorted({w for _, w in status['impg']}); ltr = collections.defaultdict(set)
@@ -65,7 +67,7 @@ log(f'even reads and candidates of {strains} read')
 
 n, bp, why = (collections.defaultdict(collections.Counter) for _ in range(3))
 with open(out, 'w') as o:
-    o.write('sample\tregion\tbp\tty\timpg\tcosigt\twho\tcause\tdetail\teven_reads\tgap\tcovered\tcalled_pair\tcalled_score\tright_pair\tright_score\tright_rank\tpairs\tcosigt_pair\n')
+    o.write('sample\tregion\tbp\tty\timpg\tcosigt\twho\tcause\tdetail\teven_reads\tgap\tcovered\tcalled_pair\tcalled_score\tright_pair\tright_score\tright_rank\tpairs\tcosigt_pair\timpg_bp\tcosigt_bp\n')
     for s, T in truth.items():
         P, reason = pairs(s); E = even[T[0].split('#')[0]][0]; cos = collections.defaultdict(list)
         for r in rows(f'{C}/mosaic/cosigt/{s}.mosaic.tsv'): cos[f'{r[2]}:{r[3]}-{r[4]}'].append((r[5], int(r[6]), int(r[7])))
@@ -91,6 +93,6 @@ with open(out, 'w') as o:
                     f.update(gap=f'{g:.5f}', called=name(c[2]), cs=f'{c[1]:.9f}', pairs=str(len(P[w])))
                     if R: f.update(covered=f'{v:.3f}', right=name(R[2]), rs=f'{R[1]:.9f}', rank=str(R[0]))
                 why[s][f['cause'], f['even']] += 1
-            o.write('\t'.join([s, w, str(L), ty[w], a, b, who, *f.values()]) + '\n')
+            o.write('\t'.join([s, w, str(L), ty[w], a, b, who, *f.values(), both['impg'][s, w], both['cosigt'][s, w]]) + '\n')
         log(f'{s}: regions {dict(n[s])}, bp {dict(bp[s])}, causes {dict(why[s])}')
 log('done')

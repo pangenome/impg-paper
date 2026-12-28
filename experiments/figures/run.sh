@@ -30,8 +30,8 @@ rsync -a --prune-empty-dirs --include='*/' \
   --include="/region/$REGION_INPUT/*.refine.before.bed" --include="/region/$REGION_INPUT/*.refine.pieces.paf" \
   --include='/graph/*/partition.stats.tsv' --include='/graph/*/partitions.bed' --include='/graph/*/laced.check.tsv' \
   --include='/graph/chrV/gfa.check.tsv' --include='/graph/chrV/vcf_compare.tsv' --include='/graph/chrV/strict/strict.tsv' \
-  --include='/genotype/score/summary.tsv' --include='/genotype/score/windows.tsv' \
-  --include='/genotype/*.mosaic.tsv' --include='/genotype/*.readstats.tsv' \
+  --include='/genotype/score/summary.tsv' --include='/genotype/score/windows.tsv' --include='/genotype/score/rows.tsv' \
+  --include='/genotype/*.readstats.tsv' \
   --include="/fig5/$FIG5_INPUT/depth.summary.txt" \
   --include="/fig5/$FIG5_INPUT/phr.tsv" --include='/fig5/introgression/positive_control.tsv' --include='/fig5/introgression/segments.*.tsv' \
   --exclude='*' "lambda01:$A/" "$D/"

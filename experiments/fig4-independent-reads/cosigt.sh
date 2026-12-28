@@ -80,4 +80,5 @@ for k in $(tail -n +2 "$S1" | cut -f2 | cut -d"#" -f1 | sort -u); do   # strains
   even $k; pairs even.$k "$C/even/$k" --ploidy 2; pairs candidates.$k "$C/even/$k" --ploidy 1 --min-span-fraction 0 --min-anchors 1 --min-anchor-ratio 0
 done
 $RUNCPU python3 -I "$S/who_is_right.py" "$IMPG0" "$G" "$C" <(grep -P "^S288C#0#\S+\t\d+\t\d+\t(Ty|LTR)\t" "$TY") "$C/regions.tsv"
+$RUNCPU python3 -I "$S/why_cosigt.py" "$IMPG0" "$G" "$C" "$C/why_cosigt.tsv"   # why COSIGT is wrong, and the part of the region that each call covers
 log "end cosigt"

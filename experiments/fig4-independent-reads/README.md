@@ -111,7 +111,7 @@ The other 28 (1,781 to 170,913 bp, 13 of them of 10 kb or more) lie at most 10,9
 With `impg genotype -d 0` (2026-12-27) the rule gave 538 regions (12,028,886 bp), and both haplotypes of sra.CIH were correct on 0.6109 of the bp with COSIGT and on 0.8433 with impg.
 303 regions are in both runs, and there COSIGT gives the same call in 3,630 of 3,636 cases.
 So the longer regions lower COSIGT, and not the run: 39 of the 362 scored regions of sra.CIH are longer than 100 kb now (8 of 491 before), and COSIGT is right on 1,787,786 of their 4,592,468 bp.
-We did not measure why COSIGT is wrong there.
+The section "Why COSIGT is wrong in long regions" says why.
 
 ### Who is right
 
@@ -134,6 +134,45 @@ In brackets we count the regions where only impg is right and COSIGT gives no ca
 | pos.S288C.30 | 222 | 177 (168) | 1 | 6 |
 
 `data/cosigt.regions.tsv` has one row per read set and region, with the status of both programs, and with calls, scores and cause where only COSIGT is right.
+
+### Why COSIGT is wrong in long regions (`why_cosigt.py`, `data/why_cosigt.tsv`)
+
+COSIGT keeps a haplotype as a candidate only when one contig aligns from the first to the last base of the region (alignments joined within 200 kb, `bedpe_merge_filter.sh`).
+The longer the region, the more often a haplotype is split over two contigs there, and COSIGT cannot call it.
+Example: in chrVII:900165-1076761 the haplotype CIH#1 lies on two contigs, chrVII_7 up to 986,378 and chrVII_8 from 988,471. COSIGT scores only ABA#0, AIC#0, AIS#1 and S288C#0, and calls ABA#0 and S288C#0.
+
+Regions where COSIGT is wrong, by cause (first that holds), regions and bp:
+
+| cause | sra.CIH, all 362 | sra.CIH, 39 longer than 100 kb | 12 read sets, 4,407 cases |
+|---|---|---|---|
+| no call | 141, 696,773 | 3, 412,518 | 1,755, 8,896,221 |
+| a right haplotype is no candidate, no contig reaches both ends of the region | 49, 3,868,303 | 16, 1,965,184 | 251, 15,904,679 |
+| a right haplotype is no candidate, a contig reaches both ends within 1,000 bp but not the first and the last base | 12, 396,067 | 1, 113,753 | 77, 2,889,073 |
+| a right haplotype is no candidate, though a contig covers both ends in our alignments (COSIGT makes its own with minimap2) | 6, 216,685 | 1, 100,174 | 75, 3,885,481 |
+| the right pair is there with a lower score | 51, 1,039,644 | 2, 213,053 | 557, 23,413,435 |
+
+- With `impg genotype -d 0` (538 shorter regions) a right haplotype of sra.CIH was no candidate on 2,574,704 bp, now on 4,481,055.
+- For BBF, which is not in the panel, the main cause is the lower score: 66 of the 90 wrong cases longer than 100 kb.
+- Where COSIGT has the right pair among its candidates, both haplotypes of sra.CIH are right on 0.8549 of 7,165,269 bp with COSIGT and on 0.8974 with impg, and in the 12 read sets on 0.7989 and 0.8409 of 116,436,722 bp.
+
+### The score counts the whole region, also where impg calls a part of it
+
+impg calls one contig per haplotype and asks that it spans at least 0.3 of the region, and `genotype_score.py` counts all bases of the region as right when the called sequence is right.
+In the example above impg calls chrVII_7 for CIH#1, which covers 86 of the 177 kb, and gets all 177 kb.
+When we count only the bases where the called sequences align (or where the haplotype has no alignment at all), COSIGT stays the same and impg loses:
+
+| read set | impg, whole region | impg, covered bases | COSIGT, whole region | COSIGT, covered bases | impg with `-d 0`, covered bases |
+|---|---|---|---|---|---|
+| sim.2 | 0.5893 | 0.5654 | 0.4572 | 0.4572 | 0.5432 |
+| sim.5 | 0.5921 | 0.5708 | 0.4976 | 0.4976 | 0.5760 |
+| sim.10 | 0.6219 | 0.5972 | 0.4892 | 0.4892 | 0.5762 |
+| sim.30 | 0.6073 | 0.5862 | 0.4930 | 0.4930 | 0.5872 |
+| sra.CIH | 0.8307 | 0.7630 | 0.4963 | 0.4952 | 0.8137 |
+| sra.AIS | 0.8822 | 0.8687 | 0.7126 | 0.7125 | 0.8286 |
+| all 12 read sets | 0.8031 | 0.7742 | 0.6285 | 0.6282 | 0.7786 |
+
+The regions of the last column are the 538 of the run with `-d 0`.
+For sra.CIH the called sequences of impg cover less than 0.9 of the region in 79 regions that count as right (2,526,978 bp).
 
 ### Where and why impg loses to COSIGT
 

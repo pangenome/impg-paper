@@ -1,0 +1,32 @@
+diff --git a/src/commands/genotype.rs b/src/commands/genotype.rs
+index 79f0929..59390d3 100644
+--- a/src/commands/genotype.rs
++++ b/src/commands/genotype.rs
+@@ -1468,6 +1468,27 @@ pub fn compute_syng_cosigt(
+     } else {
+         FxHashSet::default()
+     };
++    // Debug: walks, masked nodes and sample counts of the region, IMPG_DUMP = directory
++    if let Ok(dir) = std::env::var("IMPG_DUMP") {
++        use std::io::Write as _;
++        let mut o = io::BufWriter::new(File::create(format!("{dir}/{}.tsv", region_name.replace([':', '-', '#'], "_")))?);
++        let mut nodes = std::collections::BTreeSet::new();
++        for c in &candidates {
++            let w: Vec<_> = c.oriented_walk.iter().map(|s| s.signed_node as i64).collect();
++            nodes.extend(w.iter().map(|n| n.unsigned_abs() as u32));
++            if std::env::var("IMPG_DUMP_WALKS").is_ok() {
++                writeln!(o, "W\t{}\t{}\t{}\t{}\t{}", c.path_name, c.start, c.end, c.strand, c.oriented_walk.iter().map(|s| format!("{}:{}", s.signed_node, s.bp_pos)).collect::<Vec<_>>().join(","))?;
++            }
++            for k in walk_edges(&w, &FxHashSet::default()).keys() {
++                if let Some(v) = query.sample_edges.and_then(|e| e.get(k)) {
++                    writeln!(o, "E\t{},{}\t{v}", k.0, k.1)?;
++                }
++            }
++        }
++        for n in nodes {
++            writeln!(o, "N\t{n}\t{}\t{}", coverage.counts.get(&n).copied().unwrap_or(0), shared.contains(&n) as u8)?;
++        }
++    }
+     if !shared.is_empty() {
+         for c in &mut candidates {
+             c.features.retain(|(node, _)| !shared.contains(node));

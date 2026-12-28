@@ -1,0 +1,997 @@
+diff --git a/src/commands/genotype.rs b/src/commands/genotype.rs
+index c8b5c00..b9f2c78 100644
+--- a/src/commands/genotype.rs
++++ b/src/commands/genotype.rs
+@@ -28,6 +28,8 @@ pub struct HaplotypeCandidate {
+     pub strand: char,
+     pub anchors: usize,
+     pub query_span_fraction: f64,
++    /// Its contig ends inside the region
++    pub piece: bool,
+     pub features: Vec<(u32, u64)>,
+     pub oriented_walk: Vec<syng::SyngWalkStep>,
+     single_similarity: f64,
+@@ -43,6 +45,7 @@ impl HaplotypeCandidate {
+             strand,
+             anchors: 10,
+             query_span_fraction: 1.0,
++            piece: false,
+             features: Vec::new(),
+             oriented_walk: Vec::new(),
+             single_similarity: 1.0,
+@@ -56,13 +59,13 @@ struct CandidateFeatures {
+ }
+ 
+ #[derive(Debug)]
+-struct SyngCandidateGroup {
+-    start: u64,
+-    end: u64,
++pub(crate) struct SyngCandidateGroup {
++    pub(crate) start: u64,
++    pub(crate) end: u64,
+     anchors: Vec<syng::Anchor>,
+ }
+ 
+-type PathHits = BTreeMap<(String, char), Vec<(u64, u64, Vec<syng::Anchor>)>>;
++pub(crate) type PathHits = BTreeMap<(String, char), Vec<(u64, u64, Vec<syng::Anchor>)>>;
+ 
+ /// Hits per path and strand, keeping only anchors whose node occurs at one
+ /// position of the query window and at one position of each haplotype
+@@ -74,7 +77,7 @@ type PathHits = BTreeMap<(String, char), Vec<(u64, u64, Vec<syng::Anchor>)>>;
+ /// elsewhere that shares only such syncmers with the window loses every
+ /// anchor, while the allele keeps those of its single-copy sequence. A hit
+ /// left without anchors is dropped.
+-fn unique_anchor_hits(hits: &[syng::HomologousIntervalWithAnchors]) -> PathHits {
++pub(crate) fn unique_anchor_hits(hits: &[syng::HomologousIntervalWithAnchors]) -> PathHits {
+     let haplotypes: Vec<String> = hits
+         .iter()
+         .map(|hit| {
+@@ -129,16 +132,12 @@ fn unique_anchor_hits(hits: &[syng::HomologousIntervalWithAnchors]) -> PathHits
+ /// anchors, taken greedily; any other hit is a distinct copy (a paralog, a
+ /// repeat elsewhere, even a nearby one). Each copy becomes its own candidate,
+ /// and the stitch picks the one continuing the adjacent blocks.
+-fn spanning_copies(
++pub(crate) fn spanning_copies(
+     mut hits: Vec<(u64, u64, Vec<syng::Anchor>)>,
+     strand: char,
+-    max_gap: u64,
++    runs: &[u64],
+     syncmer_len: u64,
+ ) -> Vec<SyngCandidateGroup> {
+-    let diagonal = |a: &syng::Anchor| match strand {
+-        '-' => a.target_pos as i64 + a.query_pos as i64,
+-        _ => a.target_pos as i64 - a.query_pos as i64,
+-    };
+     hits.sort_by_key(|&(start, end, _)| (start, end));
+     let ends: Vec<_> = hits
+         .iter()
+@@ -160,22 +159,14 @@ fn spanning_copies(
+             '-' => first.query_pos < last.query_pos,
+             _ => first.query_pos > last.query_pos,
+         };
+-        start <= end.saturating_add(max_gap)
+-            && advances
+-            && diagonal(first).abs_diff(diagonal(last)) <= max_gap
++        advances
+     };
+-    // A predecessor starts at most `reach` bp before the hit (hits are sorted by start)
+-    let reach = hits
+-        .iter()
+-        .map(|(s, e, _)| e.saturating_sub(*s))
+-        .max()
+-        .unwrap_or(0)
+-        + max_gap.max(syncmer_len);
++    let run: Vec<usize> = hits.iter().map(|h| runs.partition_point(|&start| start <= h.0)).collect();
+     let mut score = vec![0usize; hits.len()];
+     let mut pred: Vec<Option<usize>> = vec![None; hits.len()];
+     for i in 0..hits.len() {
+         for j in (0..i).rev() {
+-            if hits[j].0.saturating_add(reach) < hits[i].0 {
++            if run[j] != run[i] {
+                 break;
+             }
+             if pred[i].is_none_or(|p| score[j] > score[p]) && precedes(j, i) {
+@@ -224,15 +215,70 @@ fn spanning_copies(
+     copies
+ }
+ 
++fn chk_env(name: &str, default: f64) -> f64 {
++    std::env::var(name).map_or(default, |v| v.parse().unwrap())
++}
++
++fn chk_weight(h: f64, n: f64) -> f64 {
++    match chk_env("CHK_W", 1.0) as u32 {
++        0 => (h / n).ln(),
++        1 => 1.0 + (h / n).ln(),
++        2 => ((h + 1.0) / n).ln(),
++        _ => 0.1 + (h / n).ln(),
++    }
++}
++
++/// PanSN `sample#haplotype` of a path, or its whole name without a haplotype number.
++fn haplotype_of(path: &str) -> String {
++    let numbered = path.split('#').nth(1).is_some_and(|h| h.parse::<u32>().is_ok());
++    sweepga::pansn::extract_pansn_key(path, sweepga::pansn::PanSnLevel::Haplotype).filter(|_| numbered).unwrap_or_else(|| path.to_string())
++}
++
++/// Contribution model that a pack declares, raw for a pack that declares none.
++pub fn pack_contribution_model(path: &str) -> io::Result<GraphContributionModel> {
++    let declared = read_graph_pack_metadata(path)?.contribution_model;
++    Ok(declared.and_then(|m| <GraphContributionModel as clap::ValueEnum>::from_str(&m, false).ok()).unwrap_or(GraphContributionModel::Raw))
++}
++
++/// `#weight_queries true` in the header of a pack of `impg project --weight-queries`.
++fn pack_metadata_weight_queries(path: &str) -> io::Result<bool> {
++    let mut lines = crate::fasta::open_reader(Path::new(path))?.lines().take_while(|l| l.as_ref().map_or(true, |l| l.starts_with('#')));
++    lines.try_fold(false, |found, l| Ok(found || l? == "#weight_queries\ttrue"))
++}
++
++/// Starts of the runs of hits on each path and strand: in a run no hole is longer than `max_gap`. Hits on repeated
++/// syncmers count, so the copies of a tandem array longer than the region still link its two flanks.
++pub(crate) fn hit_runs(hits: &[syng::HomologousIntervalWithAnchors], max_gap: u64) -> BTreeMap<(String, char), Vec<u64>> {
++    let mut intervals: BTreeMap<(String, char), Vec<(u64, u64)>> = BTreeMap::new();
++    for h in hits.iter().filter(|h| h.end > h.start) {
++        intervals.entry((h.genome.clone(), h.strand)).or_default().push((h.start, h.end));
++    }
++    let runs = |mut v: Vec<(u64, u64)>| {
++        v.sort_unstable();
++        let (mut starts, mut end) = (Vec::new(), 0);
++        for (s, e) in v {
++            if starts.is_empty() || s > end + max_gap {
++                starts.push(s);
++            }
++            end = end.max(e);
++        }
++        starts
++    };
++    intervals.into_iter().map(|(k, v)| (k, runs(v))).collect()
++}
++
+ /// One panel path fills ploidy slots with one copy: the same candidate twice
+ /// is a homozygous call, and a tandem duplication is one candidate whose
+ /// features count both copies, but two different copies of one path would
+ /// place that haplotype at two loci at once.
+ fn uses_two_copies_of_one_path(candidates: &[HaplotypeCandidate], combination: &[usize]) -> bool {
+     combination.iter().enumerate().any(|(i, &a)| {
+-        combination[..i]
+-            .iter()
+-            .any(|&b| b != a && candidates[b].path_name == candidates[a].path_name)
++        combination[..i].iter().any(|&b| {
++            let (x, y) = (&candidates[a], &candidates[b]);
++            // Two contigs that end inside the region are the two halves of one haplotype
++            let halves = x.piece && y.piece && x.path_name != y.path_name;
++            b != a && !halves && haplotype_of(&x.path_name) == haplotype_of(&y.path_name)
++        })
+     })
+ }
+ 
+@@ -258,6 +304,8 @@ pub struct SyngCosigtQuery<'a> {
+     /// Keep in the cosine the nodes the panel also carries outside the
+     /// candidates (by default they are left out).
+     pub keep_shared_nodes: bool,
++    /// Keep every genotype tied at rank 1, also beyond top_n (for stitching)
++    pub keep_ties: bool,
+     /// Syncmer node weight in the cosine (as `--node-weight` of the graph backend).
+     pub node_weight: GraphNodeWeight,
+     /// Edge counts of the read walks (adjacent syncmer pairs), added as features; None = syncmer nodes only.
+@@ -407,6 +455,9 @@ pub fn read_gaf_edges(path: &str, resolve: &dyn Fn(&str) -> io::Result<i64>, wei
+         let w = if weight_queries { 1.0 / per_query[&key(&f)] as f64 } else { 1.0 };
+         steps.clear();
+         let p = f[5];
++        if p == "*" {
++            continue;
++        }
+         let mut i = 0;
+         if !p.starts_with(['>', '<']) {
+             // Comma-separated walk
+@@ -637,15 +688,14 @@ fn retain_anchor_ratio(candidates: &mut Vec<HaplotypeCandidate>, min_ratio: f64)
+ /// inside the candidates are counted once per path position.
+ fn nodes_outside_candidates(
+     candidates: &[HaplotypeCandidate],
++    cut: &[(String, Vec<syng::SyngWalkStep>)],
+     gbwt_occurrences: impl Fn(u32) -> io::Result<u32>,
+ ) -> io::Result<FxHashSet<u32>> {
+     let mut inside: FxHashMap<u32, FxHashSet<(&str, u64)>> = FxHashMap::default();
+-    for c in candidates {
+-        for step in &c.oriented_walk {
+-            inside
+-                .entry(step.signed_node.unsigned_abs())
+-                .or_default()
+-                .insert((c.path_name.as_str(), step.bp_pos));
++    let walks = candidates.iter().map(|c| (c.path_name.as_str(), &c.oriented_walk));
++    for (path, walk) in walks.chain(cut.iter().map(|(path, walk)| (path.as_str(), walk))) {
++        for step in walk {
++            inside.entry(step.signed_node.unsigned_abs()).or_default().insert((path, step.bp_pos));
+         }
+     }
+     let mut shared = FxHashSet::default();
+@@ -707,6 +757,7 @@ fn collect_syng_candidates(
+     min_span_fraction: f64,
+     min_anchor_ratio: f64,
+     max_copy_gap: u64,
++    cut: &mut Vec<(String, Vec<syng::SyngWalkStep>)>,
+ ) -> io::Result<Vec<HaplotypeCandidate>> {
+     let syncmer_len = syng_index.syncmer_length_bp() as u64;
+     let hits = syng_index.query_region_with_anchors_ext(
+@@ -738,6 +789,7 @@ fn collect_syng_candidates(
+                     strand: hit.strand,
+                     anchors: hit.anchors.len(),
+                     query_span_fraction,
++                    piece: false,
+                     features: features.unoriented,
+                     oriented_walk: features.oriented_walk,
+                     single_similarity: 0.0,
+@@ -754,12 +806,23 @@ fn collect_syng_candidates(
+                 gap => gap.min(region_len),
+             };
+ 
++            let runs = hit_runs(&hits, max_gap.max(syncmer_len).max(chk_env("CHK_GAP", 0.0) as u64));
+             for ((path_name, strand), path_hits) in by_path {
+-                for group in spanning_copies(path_hits, strand, max_gap, syncmer_len) {
++                let runs = &runs[&(path_name.clone(), strand)];
++                let path_length = syng_index.name_map.name_to_path.get(&path_name).map_or(u64::MAX, |&p| syng_index.name_map.path_to_length[p as usize]);
++                for group in spanning_copies(path_hits, strand, runs, syncmer_len) {
+                     let query_span_fraction =
+                         anchor_span_fraction(&group.anchors, reach_start, reach_end, syncmer_len);
++                    // The contig ends inside the region: this copy is a piece of the allele, not a copy elsewhere
++                    let missing_left = group.anchors[0].query_pos.saturating_sub(region_start);
++                    let missing_right = region_end.saturating_sub(group.anchors[group.anchors.len() - 1].query_pos + syncmer_len);
++                    let (before, after) = if strand == '-' { (missing_right, missing_left) } else { (missing_left, missing_right) };
++                    let piece = group.start < before || path_length.saturating_sub(group.end) < after;
+                     if group.anchors.len() < min_anchors || query_span_fraction < min_span_fraction
+                     {
++                        if piece {
++                            cut.push((path_name.clone(), syng_candidate_features(syng_index, &path_name, group.start, group.end)?.oriented_walk));
++                        }
+                         continue;
+                     }
+                     let features =
+@@ -774,6 +837,7 @@ fn collect_syng_candidates(
+                         strand,
+                         anchors: group.anchors.len(),
+                         query_span_fraction,
++                        piece,
+                         features: features.unoriented,
+                         oriented_walk: features.oriented_walk,
+                         single_similarity: 0.0,
+@@ -783,7 +847,27 @@ fn collect_syng_candidates(
+         }
+     }
+ 
+-    retain_anchor_ratio(&mut candidates, min_anchor_ratio);
++    if mode == CandidateMode::Overlapping {
++        retain_anchor_ratio(&mut candidates, min_anchor_ratio);
++    } else {
++        // Per haplotype the copy with the most anchors is its allele, and a copy with less than half of them a paralog.
++        // A piece of an allele that a filter drops still counts as inside the region for the mask.
++        let ratio = chk_env("CHK_COPY", 0.5);
++        let mut best: FxHashMap<String, usize> = FxHashMap::default();
++        for c in &candidates {
++            let b = best.entry(haplotype_of(&c.path_name)).or_insert(0);
++            *b = c.anchors.max(*b);
++        }
++        let top = best.values().max().map_or(0.0, |&b| b as f64);
++        candidates.retain(|c| {
++            let own = best[&haplotype_of(&c.path_name)];
++            let keep = c.anchors as f64 >= min_anchor_ratio * top && (c.piece || c.anchors as f64 >= ratio * own as f64);
++            if !keep && c.piece {
++                cut.push((c.path_name.clone(), c.oriented_walk.clone()));
++            }
++            keep
++        });
++    }
+ 
+     candidates.sort_by(|a, b| {
+         a.path_name
+@@ -1416,6 +1500,17 @@ pub(crate) fn check_scoring_options(
+     Ok(())
+ }
+ 
++/// With --candidate-top-k 0, the most candidates whose combinations fit in --max-combinations (0 = all fit).
++fn fit_top_k(top_k: usize, candidates: usize, ploidy: usize, max_combinations: u64, region: &str) -> usize {
++    let fits = |k: usize| (1..=ploidy).fold(1.0, |c, i| c * (k + ploidy - i) as f64 / i as f64) <= max_combinations as f64;
++    if top_k > 0 || fits(candidates) {
++        return top_k;
++    }
++    let k = (1..candidates).rev().find(|&k| fits(k)).unwrap_or(1);
++    warn!("{region}: {candidates} candidates give more than --max-combinations ({max_combinations}) genotypes, only the {k} most similar candidates are combined");
++    k
++}
++
+ pub fn compute_syng_cosigt(
+     syng_index: &syng::SyngIndex,
+     coverage: &pack::Coverage,
+@@ -1435,6 +1530,7 @@ pub fn compute_syng_cosigt(
+     let region_start = range_start as u64;
+     let region_end = range_end as u64;
+ 
++    let mut cut = Vec::new();
+     let mut candidates = collect_syng_candidates(
+         syng_index,
+         &target_name,
+@@ -1447,6 +1543,7 @@ pub fn compute_syng_cosigt(
+         query.min_span_fraction,
+         query.min_anchor_ratio,
+         query.max_copy_gap,
++        &mut cut,
+     )?;
+     if candidates.is_empty() {
+         return Err(io::Error::new(
+@@ -1455,7 +1552,7 @@ pub fn compute_syng_cosigt(
+         ));
+     }
+     let shared = if !query.keep_shared_nodes {
+-        nodes_outside_candidates(&candidates, |node| {
++        nodes_outside_candidates(&candidates, &cut, |node| {
+             syng_index.syncmer_node_occurrence_count(node)
+         })?
+     } else {
+@@ -1473,6 +1570,11 @@ pub fn compute_syng_cosigt(
+         }
+     }
+ 
++    let query = &SyngCosigtQuery {
++        candidate_top_k: fit_top_k(query.candidate_top_k, candidates.len(), query.ploidy, query.max_combinations, &region_name),
++        ..*query
++    };
++
+     // Edge features: adjacent syncmer pairs of each candidate walk, sample side from the read walks
+     let mut local_counts: Option<FxHashMap<u32, u64>> = None;
+     let mut edges = Vec::new();
+@@ -1509,18 +1611,20 @@ pub fn compute_syng_cosigt(
+         edges.extend(ids.into_keys());
+     }
+     let sample_counts = local_counts.as_ref().unwrap_or(&coverage.counts);
+-    let (results, selected_features) = match query.node_weight {
++    let (mut results, selected_features) = match query.node_weight {
+         GraphNodeWeight::None => rank_cosigt(
+             &mut candidates,
+             sample_counts,
+             query.ploidy,
+-            query.top_n,
++            usize::MAX,
+             query.candidate_top_k,
+             query.max_combinations,
+             query.candidate_mode == CandidateMode::Spanning,
+         )?,
+         GraphNodeWeight::SqrtIdf => rank_syng_sqrt_idf(&mut candidates, sample_counts, query, &region_name)?,
+     };
++    let ties = results.iter().take_while(|r| (r.similarity - results[0].similarity).abs() < 1e-12).count();
++    results.truncate(if query.keep_ties { ties.max(query.top_n) } else { query.top_n });
+ 
+     Ok(SyngCosigtOutput {
+         region_name,
+@@ -1588,13 +1692,13 @@ fn rank_syng_sqrt_idf(
+         }
+     }
+     let h = candidates.len() as f64;
+-    let w: FxHashMap<u32, f64> = paths_with.iter().map(|(&n, &k)| (n, (h / k as f64).ln().sqrt())).collect();
++    let w: FxHashMap<u32, f64> = paths_with.iter().map(|(&n, &k)| (n, (chk_weight(h, k as f64)).sqrt())).collect();
+     let zero = w.values().filter(|&&x| x == 0.0).count();
+     info!("{region}: syncmer node weight sqrt-idf over {} candidates, {} nodes, {zero} on every candidate (weight 0)", candidates.len(), w.len());
+     let sample: FxHashMap<u32, f64> = sample_counts.iter().filter_map(|(n, &v)| w.get(n).map(|x| (*n, v as f64 * x))).collect();
+     if sample.values().all(|&v| v == 0.0) {
+         warn!("{region}: no sample coverage on syncmers with weight > 0, ranking with the unweighted cosine");
+-        return rank_cosigt(candidates, sample_counts, query.ploidy, query.top_n, query.candidate_top_k, query.max_combinations, query.candidate_mode == CandidateMode::Spanning);
++        return rank_cosigt(candidates, sample_counts, query.ploidy, usize::MAX, query.candidate_top_k, query.max_combinations, query.candidate_mode == CandidateMode::Spanning);
+     }
+     let mut wc: Vec<WeightedSyngCandidate> = candidates
+         .drain(..)
+@@ -1618,7 +1722,6 @@ fn rank_syng_sqrt_idf(
+     if query.candidate_mode == CandidateMode::Spanning {
+         results.retain(|result| !uses_two_copies_of_one_path(candidates, &result.combination));
+     }
+-    results.truncate(query.top_n);
+     Ok((results, selected))
+ }
+ 
+@@ -2023,6 +2126,11 @@ pub fn parse_normalized_gfa(
+ 
+     let mut paths = Vec::new();
+     let mut path_name_to_index = FxHashMap::default();
++    // Walks per contig: a contig with several walks names each one with its interval
++    let mut walks: FxHashMap<Vec<&str>, usize> = FxHashMap::default();
++    for line in gfa_text.lines().filter(|l| l.starts_with("W\t")) {
++        *walks.entry(line.split('\t').skip(1).take(3).collect()).or_insert(0) += 1;
++    }
+     for (line_idx, line) in gfa_text.lines().enumerate() {
+         let line_no = line_idx + 1;
+         let is_p = line == "P" || line.starts_with("P\t");
+@@ -2095,6 +2203,10 @@ pub fn parse_normalized_gfa(
+                 } else {
+                     format!("{sample}#{hap}#{seqid}")
+                 };
++                let name = match walks[&fields[1..4]] {
++                    1 => name,
++                    _ => format!("{name}:{}-{}", fields[4], fields[5]),
++                };
+                 let parsed_steps = parse_w_walk(fields[6], line_no)?;
+                 let mut path = build_graph_path(
+                     name,
+@@ -2304,7 +2416,8 @@ fn sample_weights_for_graph(
+     contribution_model: GraphContributionModel,
+ ) -> io::Result<FxHashMap<u32, f64>> {
+     let mut weights = FxHashMap::default();
+-    if coverage.weighted_bp.is_some() {
++    let bases = coverage.weighted_bp.as_ref().filter(|_| contribution_model == GraphContributionModel::LengthNormalized);
++    if bases.is_some() {
+         info!("Sample weights from the pack's weighted_bp column (impg project --weight-queries)");
+     }
+     for (&feature_id, &count) in &coverage.counts {
+@@ -2322,7 +2435,7 @@ fn sample_weights_for_graph(
+                 )
+             })?;
+         let segment_len = graph.segments[segment_idx].length.max(1) as f64;
+-        let value = match &coverage.weighted_bp {
++        let value = match bases {
+             Some(weighted) => *weighted.get(&feature_id).ok_or_else(|| {
+                 io::Error::new(
+                     io::ErrorKind::InvalidData,
+@@ -2632,7 +2745,7 @@ pub fn compute_graph_cosigt(config: &GraphCosigtConfig<'_>) -> io::Result<GraphC
+             by_name.get(name).map(|&f| f as i64).ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, format!("GAF segment '{name}' is not in the graph")))
+         };
+         // Records of one query share a count in the edges only if they do in the nodes
+-        let sample_edges = read_gaf_edges(gaf, &resolve, coverage.weighted_bp.is_some())?;
++        let sample_edges = read_gaf_edges(gaf, &resolve, pack_metadata_weight_queries(config.pack_path)?)?;
+         let cand_edges: Vec<_> = candidates
+             .iter()
+             .map(|c| {
+@@ -2731,7 +2844,7 @@ fn idf_weight_vectors(
+     let h = candidates.len() as f64;
+     let w: FxHashMap<u32, f64> = paths_with
+         .iter()
+-        .map(|(&node, &n)| (node, (h / n as f64).ln().sqrt()))
++        .map(|(&node, &n)| (node, (chk_weight(h, n as f64)).sqrt()))
+         .collect();
+     let zero = w.values().filter(|&&x| x == 0.0).count();
+     info!("{region}: node weight {mode:?} over {} candidate paths, {} nodes, {zero} on every path (weight 0)", candidates.len(), w.len());
+@@ -3313,6 +3426,11 @@ pub fn write_graph_cosigt_report<W: Write>(
+ mod tests {
+     use super::*;
+ 
++    fn test_runs(hits: &[(u64, u64, Vec<syng::Anchor>)], max_gap: u64) -> Vec<u64> {
++        let hit = |&(start, end, _): &(u64, u64, Vec<syng::Anchor>)| syng::HomologousIntervalWithAnchors { genome: "p".into(), start, end, strand: '+', anchors: Vec::new() };
++        hit_runs(&hits.iter().map(hit).collect::<Vec<_>>(), max_gap).into_values().next().unwrap()
++    }
++
+     #[test]
+     fn spanning_candidate_keeps_one_copy_per_path() {
+         let anchor = |q, t| syng::Anchor {
+@@ -3327,7 +3445,7 @@ mod tests {
+             (1_000, 6_000, vec![anchor(0, 1_000), anchor(4_000, 5_000)]),
+             (7_000, 11_000, vec![anchor(0, 7_000), anchor(4_000, 10_000)]),
+         ];
+-        let copies: Vec<_> = spanning_copies(hits, '+', 10_000, 63)
++        let copies: Vec<_> = spanning_copies(hits.clone(), '+', &test_runs(&hits, 10_000), 63)
+             .into_iter()
+             .map(|copy| (copy.start, copy.end, copy.anchors.len()))
+             .collect();
+@@ -3356,7 +3474,7 @@ mod tests {
+             ),
+             (2_700, 3_700, vec![anchor(0, 2_700), anchor(900, 3_600)]),
+         ];
+-        let copies: Vec<_> = spanning_copies(hits, '+', 2_000, 63)
++        let copies: Vec<_> = spanning_copies(hits.clone(), '+', &test_runs(&hits, 2_000), 63)
+             .into_iter()
+             .map(|copy| (copy.start, copy.end, copy.anchors.len()))
+             .collect();
+@@ -3391,7 +3509,7 @@ mod tests {
+                 vec![anchor(1_100, 1_400), anchor(1_900, 2_200)],
+             ),
+         ];
+-        let copies: Vec<_> = spanning_copies(hits, '+', 2_000, 63)
++        let copies: Vec<_> = spanning_copies(hits.clone(), '+', &test_runs(&hits, 2_000), 63)
+             .into_iter()
+             .map(|copy| (copy.start, copy.end, copy.anchors.len()))
+             .collect();
+@@ -3486,7 +3604,7 @@ mod tests {
+         // GBWT counts: node 1 is in hapA and hapB only (2 x 2), node 2 is a
+         // tandem pair in hapA only (2 x 2), node 3 has a third copy elsewhere
+         let gbwt = |node: u32| Ok([0, 4, 4, 6][node as usize]);
+-        let shared = nodes_outside_candidates(&[a, b], gbwt).unwrap();
++        let shared = nodes_outside_candidates(&[a, b], &[], gbwt).unwrap();
+         assert_eq!(shared.into_iter().collect::<Vec<_>>(), [3]);
+     }
+ 
+@@ -3546,6 +3664,7 @@ mod tests {
+             min_anchor_ratio: 0.0,
+             max_copy_gap: 0,
+             keep_shared_nodes: false,
++            keep_ties: false,
+             node_weight: GraphNodeWeight::SqrtIdf,
+             sample_edges: None,
+         };
+diff --git a/src/commands/infer.rs b/src/commands/infer.rs
+index caf7314..ec2896f 100644
+--- a/src/commands/infer.rs
++++ b/src/commands/infer.rs
+@@ -485,13 +485,10 @@ fn compute_local_call_sets(
+             min_span_fraction: config.min_span_fraction,
+             min_anchor_ratio: config.min_anchor_ratio,
+             keep_shared_nodes: config.keep_shared_nodes,
++            keep_ties: std::env::var("CHK_TIES").map_or(true, |v| v == "1"),
+             node_weight: config.node_weight,
+             sample_edges,
+-            // -d: the largest gap or SV absorbed inside one interval
+-            max_copy_gap: config
+-                .discovery
+-                .as_ref()
+-                .map_or(0, |d| d.merge_distance.max(0) as u64),
++            max_copy_gap: 0,
+         };
+         let result = genotype::compute_syng_cosigt(syng_index, coverage, &query);
+         if let Some(path) = config.emit_report {
+@@ -549,7 +546,7 @@ fn write_local_infer_output<W: Write>(
+         let t = &call_set.target;
+         let region = format!("{}\t{}\t{}\t{}", t.partition, t.chrom, t.start, t.end);
+         match &call_set.output {
+-            Some(r) => genotype::write_call_rows(out, &region, r.ploidy, &r.candidates, &r.results)?,
++            Some(r) => genotype::write_call_rows(out, &region, r.ploidy, &r.candidates, &r.results[..r.results.len().min(config.top_n)])?,
+             None => genotype::write_no_call_row(
+                 out,
+                 &region,
+@@ -569,13 +566,12 @@ fn unique_ordered_permutations(values: &[usize]) -> Vec<Vec<usize>> {
+         out: &mut Vec<Vec<usize>>,
+     ) {
+         if current.len() == values.len() {
+-            if !out.contains(current) {
+-                out.push(current.clone());
+-            }
++            out.push(current.clone());
+             return;
+         }
+         for idx in 0..values.len() {
+-            if used[idx] {
++            // `values` is sorted: at one depth only the first free copy of a value is tried
++            if used[idx] || (idx > 0 && values[idx] == values[idx - 1] && !used[idx - 1]) {
+                 continue;
+             }
+             used[idx] = true;
+@@ -589,7 +585,9 @@ fn unique_ordered_permutations(values: &[usize]) -> Vec<Vec<usize>> {
+     let mut out = Vec::new();
+     let mut used = vec![false; values.len()];
+     let mut current = Vec::with_capacity(values.len());
+-    visit(values, &mut used, &mut current, &mut out);
++    let mut values = values.to_vec();
++    values.sort_unstable();
++    visit(&values, &mut used, &mut current, &mut out);
+     out
+ }
+ 
+@@ -623,8 +621,7 @@ fn ordered_states(
+     for (result_idx, result) in output.results.iter().enumerate() {
+         for candidates in unique_ordered_permutations(&result.combination) {
+             let mut read_emissions = Vec::with_capacity(candidates.len());
+-            let mut read_emission_reward = 0.0;
+-            for (pos, &candidate_idx) in candidates.iter().enumerate() {
++            for &candidate_idx in &candidates {
+                 let emission = emission_cache
+                     .entry(candidate_idx)
+                     .or_insert_with(|| {
+@@ -638,15 +635,12 @@ fn ordered_states(
+                         )
+                     })
+                     .clone();
+-                if !candidates[..pos].contains(&candidate_idx) {
+-                    read_emission_reward += emission.reward;
+-                }
+                 read_emissions.push(emission);
+             }
+             states.push(OrderedState {
+                 result_idx,
+                 candidates,
+-                emission: result.qv + read_emission_reward,
++                emission: result.qv,
+                 read_emissions,
+             });
+         }
+@@ -1164,12 +1158,15 @@ fn phase_transition(
+     stitch_gap: u64,
+ ) -> (TransitionKind, f64) {
+     if prev.path_name == curr.path_name && prev.strand == curr.strand {
+-        let gap = if curr.start >= prev.end {
+-            curr.start - prev.end
++        // The strand gives the direction in which the haplotype goes on
++        let (gap, follows) = if curr.start >= prev.end {
++            (curr.start - prev.end, curr.strand != '-')
++        } else if prev.start >= curr.end {
++            (prev.start - curr.end, curr.strand == '-')
+         } else {
+-            prev.start.saturating_sub(curr.end)
++            (0, true)
+         };
+-        if gap <= stitch_gap {
++        if follows && gap <= stitch_gap {
+             return (TransitionKind::Continue, 0.0);
+         }
+         return (TransitionKind::Uncertain, switch_penalty * 0.5);
+@@ -1187,6 +1184,10 @@ fn transition_between(
+     config: &InferConfig<'_>,
+     read_evidence: Option<&ReadWalkEvidence>,
+ ) -> (Vec<PhaseTransitionScore>, f64, f64) {
++    if prev_call.target.chrom != curr_call.target.chrom {
++        // Another sequence: new records, no join
++        return (vec![start_transition(); curr_state.candidates.len()], 0.0, 0.0);
++    }
+     let Some(prev_output) = &prev_call.output else {
+         return (Vec::new(), 0.0, 0.0);
+     };
+@@ -1443,15 +1444,34 @@ fn write_mosaic_tsv(path: &str, mosaic: &MosaicPath, call_sets: &[LocalCallSet])
+     out.flush()
+ }
+ 
++/// Bases of a candidate that its phase does not hold yet: all of them, or at a `continue` join those from the last
++/// written base on, so an overlap is written once and a gap is filled. `done` is the interval written last.
++fn new_bases(kind: TransitionKind, done: &mut Option<(u64, u64)>, c: &genotype::HaplotypeCandidate) -> Option<(u64, u64)> {
++    let (start, end) = match (*done, kind, c.strand) {
++        (Some((from, _)), TransitionKind::Continue, '-') => (c.start, from),
++        (Some((_, to)), TransitionKind::Continue, _) => (to, c.end),
++        _ => (c.start, c.end),
++    };
++    (start < end).then(|| {
++        *done = Some((start, end));
++        (start, end)
++    })
++}
++
++/// Name of a stitched record: the phase, with the sequence when the mosaic holds more than one.
++fn record_name(phase: usize, chrom: &str, mosaic: &MosaicPath, call_sets: &[LocalCallSet]) -> String {
++    match mosaic.steps.iter().all(|s| call_sets[s.call_idx].target.chrom == chrom) {
++        true => format!("impg_phase_{phase}"),
++        false => format!("impg_phase_{phase}_{chrom}"),
++    }
++}
++
+ fn fetch_candidate_sequence(
+     sequence_index: &UnifiedSequenceIndex,
+     candidate: &genotype::HaplotypeCandidate,
++    (start, end): (u64, u64),
+ ) -> io::Result<Vec<u8>> {
+-    let mut seq = sequence_index.fetch_sequence(
+-        &candidate.path_name,
+-        candidate.start as i32,
+-        candidate.end as i32,
+-    )?;
++    let mut seq = sequence_index.fetch_sequence(&candidate.path_name, start as i32, end as i32)?;
+     if candidate.strand == '-' {
+         seq = reverse_complement(&seq);
+     }
+@@ -1494,25 +1514,30 @@ fn write_mosaic_fasta(
+         .first()
+         .map(|step| step.state.candidates.len())
+         .unwrap_or(0);
+-    let mut phase_sequences = vec![Vec::<u8>::new(); ploidy];
++    let mut phase_records = vec![Vec::<(String, Vec<u8>)>::new(); ploidy];
++    let mut done = vec![None; ploidy];
+     for step in &mosaic.steps {
+         let call_set = &call_sets[step.call_idx];
+         let output = call_set.output.as_ref().expect("mosaic step has output");
+         for (phase, &candidate_idx) in step.state.candidates.iter().enumerate() {
+             let kind = transition_for_phase(step, phase).kind;
+-            if matches!(kind, TransitionKind::Recombine | TransitionKind::Uncertain)
+-                && !phase_sequences[phase].is_empty()
+-            {
++            if kind == TransitionKind::Start {
++                phase_records[phase].push((record_name(phase, &call_set.target.chrom, mosaic, call_sets), Vec::new()));
++            }
++            let record = &mut phase_records[phase].last_mut().expect("a mosaic begins with `start`").1;
++            if matches!(kind, TransitionKind::Recombine | TransitionKind::Uncertain) {
+                 check_strict_join(strict, kind, true, &call_set.target.partition)?;
+-                phase_sequences[phase].extend_from_slice(b"NNNNNNNNNN");
++                record.extend_from_slice(b"NNNNNNNNNN");
++            }
++            let candidate = &output.candidates[candidate_idx];
++            if let Some(interval) = new_bases(kind, &mut done[phase], candidate) {
++                record.extend_from_slice(&fetch_candidate_sequence(sequence_index, candidate, interval)?);
+             }
+-            let seq = fetch_candidate_sequence(sequence_index, &output.candidates[candidate_idx])?;
+-            phase_sequences[phase].extend_from_slice(&seq);
+         }
+     }
+     let mut out = BufWriter::new(File::create(path)?);
+-    for (phase, seq) in phase_sequences.iter().enumerate() {
+-        write_wrapped_fasta(&mut out, &format!("impg_phase_{phase}"), seq)?;
++    for (name, seq) in phase_records.iter().flatten() {
++        write_wrapped_fasta(&mut out, name, seq)?;
+     }
+     out.flush()
+ }
+@@ -1531,23 +1556,26 @@ fn write_mosaic_gfa(
+         .unwrap_or(0);
+     let mut out = BufWriter::new(File::create(path)?);
+     writeln!(out, "H\tVN:Z:1.0")?;
+-    let mut phase_segments: Vec<Vec<String>> = vec![Vec::new(); ploidy];
++    let mut phase_segments: Vec<Vec<(String, Vec<String>)>> = vec![Vec::new(); ploidy];
++    let mut done = vec![None; ploidy];
+     for (step_idx, step) in mosaic.steps.iter().enumerate() {
+         let call_set = &call_sets[step.call_idx];
+         let output = call_set.output.as_ref().expect("mosaic step has output");
+         for (phase, &candidate_idx) in step.state.candidates.iter().enumerate() {
+             let kind = transition_for_phase(step, phase).kind;
+-            check_strict_join(
+-                strict,
+-                kind,
+-                !phase_segments[phase].is_empty(),
+-                &call_set.target.partition,
+-            )?;
++            if kind == TransitionKind::Start {
++                phase_segments[phase].push((record_name(phase, &call_set.target.chrom, mosaic, call_sets), Vec::new()));
++            }
++            check_strict_join(strict, kind, true, &call_set.target.partition)?;
+             let candidate = &output.candidates[candidate_idx];
++            let Some(interval) = new_bases(kind, &mut done[phase], candidate) else {
++                continue;
++            };
++            let segments = &mut phase_segments[phase].last_mut().expect("a mosaic begins with `start`").1;
+             let segment = format!("phase{phase}_{step_idx}");
+-            let seq = fetch_candidate_sequence(sequence_index, candidate)?;
++            let seq = fetch_candidate_sequence(sequence_index, candidate, interval)?;
+             writeln!(out, "S\t{}\t{}", segment, String::from_utf8_lossy(&seq))?;
+-            if let Some(prev) = phase_segments[phase].last() {
++            if let Some(prev) = segments.last() {
+                 writeln!(
+                     out,
+                     "L\t{}\t+\t{}\t+\t0M\tTK:Z:{}",
+@@ -1556,16 +1584,16 @@ fn write_mosaic_gfa(
+                     kind.as_str()
+                 )?;
+             }
+-            phase_segments[phase].push(segment);
++            segments.push(segment);
+         }
+     }
+-    for (phase, segments) in phase_segments.iter().enumerate() {
++    for (name, segments) in phase_segments.iter().flatten() {
+         let walk = segments
+             .iter()
+             .map(|seg| format!("{seg}+"))
+             .collect::<Vec<_>>()
+             .join(",");
+-        writeln!(out, "P\timpg_phase_{phase}\t{}\t*", walk)?;
++        writeln!(out, "P\t{name}\t{}\t*", walk)?;
+     }
+     out.flush()
+ }
+@@ -1577,7 +1605,15 @@ pub fn run_syng_pack_infer<W: Write>(out: &mut W, config: &InferConfig<'_>) -> i
+         config.min_span_fraction,
+         config.min_anchor_ratio,
+     )?;
+-    let targets = split_phase_blocks(resolve_targets(config)?, config.phase_block_size);
++    let wants_stitch = config.stitch == StitchMode::Beam
++        || config.emit_mosaic.is_some()
++        || config.emit_fasta.is_some()
++        || config.emit_gfa.is_some();
++    let mut targets = resolve_targets(config)?;
++    if wants_stitch {
++        targets.sort_by(|a, b| a.chrom.cmp(&b.chrom).then(a.start.cmp(&b.start)));
++    }
++    let targets = split_phase_blocks(targets, config.phase_block_size);
+     if config.emit_report.is_some() && targets.len() > 1 {
+         return Err(io::Error::new(
+             io::ErrorKind::InvalidInput,
+@@ -1622,10 +1658,6 @@ pub fn run_syng_pack_infer<W: Write>(out: &mut W, config: &InferConfig<'_>) -> i
+     let call_sets = compute_local_call_sets(&syng_index, &coverage, &targets, config, sample_edges.as_ref())?;
+     write_local_infer_output(out, &call_sets, config)?;
+ 
+-    let wants_stitch = config.stitch == StitchMode::Beam
+-        || config.emit_mosaic.is_some()
+-        || config.emit_fasta.is_some()
+-        || config.emit_gfa.is_some();
+     if wants_stitch {
+         let read_evidence = if let Some(gaf_path) = config.gaf_path {
+             let evidence = build_read_walk_evidence(
+diff --git a/src/commands/render.rs b/src/commands/render.rs
+index b33cc6e..32f9327 100644
+--- a/src/commands/render.rs
++++ b/src/commands/render.rs
+@@ -1,4 +1,4 @@
+-use crate::commands::{graph, partition, syng2gfa};
++use crate::commands::{genotype, graph, partition, syng2gfa};
+ use crate::graph::reverse_complement;
+ use crate::render_bundle::{
+     self, RenderBundlePaths, RenderManifest, RenderTranslationTables, RenderedPathRecord,
+@@ -371,20 +371,14 @@ fn collect_render_intervals(
+         padding,
+         extension,
+     )?;
+-    let mut seen = BTreeSet::new();
++    // One interval per copy of a haplotype, as the candidates of `impg genotype -a INDEX`
++    let syncmer_len = index.syncmer_length_bp() as u64;
++    let runs = genotype::hit_runs(&hits, ((end - start) as u64).max(syncmer_len));
+     let mut intervals = Vec::new();
+-    for hit in hits {
+-        if hit.end <= hit.start {
+-            continue;
+-        }
+-        let key = (hit.genome.clone(), hit.start, hit.end, hit.strand);
+-        if seen.insert(key.clone()) {
+-            intervals.push(RenderInterval {
+-                source_name: key.0,
+-                start: key.1,
+-                end: key.2,
+-                strand: key.3,
+-            });
++    for ((source_name, strand), path_hits) in genotype::unique_anchor_hits(&hits) {
++        let runs = &runs[&(source_name.clone(), strand)];
++        for copy in genotype::spanning_copies(path_hits, strand, runs, syncmer_len) {
++            intervals.push(RenderInterval { source_name: source_name.clone(), start: copy.start, end: copy.end, strand });
+         }
+     }
+     intervals.sort_by(|a, b| {
+diff --git a/src/fasta.rs b/src/fasta.rs
+index 0cbe8fb..ef30797 100644
+--- a/src/fasta.rs
++++ b/src/fasta.rs
+@@ -6,13 +6,12 @@ use std::path::Path;
+ 
+ fn open_niffler_reader(path: &Path) -> io::Result<Box<dyn Read + Send>> {
+     let file = File::open(path)?;
+-    let (reader, _format) = niffler::send::get_reader(Box::new(file)).map_err(|e| {
+-        io::Error::other(format!(
+-            "Failed to open reader for '{}': {e}",
+-            path.display()
+-        ))
+-    })?;
+-    Ok(reader)
++    match niffler::send::get_reader(Box::new(file)) {
++        Ok((reader, _format)) => Ok(reader),
++        // Too short for a compressed file
++        Err(niffler::Error::FileTooShort) => Ok(Box::new(File::open(path)?)),
++        Err(e) => Err(io::Error::other(format!("Failed to open reader for '{}': {e}", path.display()))),
++    }
+ }
+ 
+ /// Open a plain or compressed file for line reading.
+diff --git a/src/main.rs b/src/main.rs
+index ea06b8f..b43355c 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -1218,8 +1218,8 @@ fn build_syng_map_pack_chunk(
+             continue;
+         }
+ 
+-        for &node_id in &node_ids {
+-            *counts.entry(node_id).or_insert(0) += 1;
++        for syncmer in &syncmers {
++            *counts.entry(syncmer.node_id).or_insert(0) += 1;
+         }
+         anchors += syncmers.len();
+         records += 1;
+@@ -4888,8 +4888,8 @@ struct GenotypeGfaOpts {
+     graph_feature_id_mode: genotype::GraphFeatureIdMode,
+ 
+     /// Contribution model for graph-node evidence
+-    #[clap(long = "graph-contribution-model", value_enum, default_value_t = genotype::GraphContributionModel::Raw)]
+-    graph_contribution_model: genotype::GraphContributionModel,
++    #[clap(long = "graph-contribution-model", value_enum)]
++    graph_contribution_model: Option<genotype::GraphContributionModel>,
+ 
+     /// Graph nodes left out of the cosine (graph backend)
+     #[clap(long = "node-mask", value_enum, default_value_t = genotype::GraphNodeMask::Cosigt)]
+@@ -5668,7 +5668,7 @@ start and rank, and does not depend on the number of threads.")]
+         graph_feature_id_mode: genotype::GraphFeatureIdMode,
+ 
+         /// Contribution model declared for graph-node evidence
+-        #[clap(long = "graph-contribution-model", value_enum, default_value_t = genotype::GraphContributionModel::Raw)]
++        #[clap(long = "graph-contribution-model", value_enum, default_value_t = genotype::GraphContributionModel::LengthNormalized)]
+         graph_contribution_model: genotype::GraphContributionModel,
+ 
+         /// Also write each node's aligned bases with every GAF record divided by the number of records with its query
+@@ -8850,7 +8850,7 @@ fn run() -> io::Result<()> {
+                 None => (pack.expect("clap requires --pack or --proj"), gaf),
+                 Some(path) if syng_prefix.is_none() || build_gfa => {
+                     let projection = impg::projection::converter::load_gfa_projection_bundle(&path)?;
+-                    let model = gfa.graph_contribution_model.as_str();
++                    let model = gfa.graph_contribution_model.map_or(projection.contribution_model.clone(), |m| m.as_str().to_string());
+                     if projection.contribution_model != model {
+                         return Err(io::Error::new(
+                             io::ErrorKind::InvalidInput,
+@@ -8919,7 +8919,10 @@ fn run() -> io::Result<()> {
+                     pack_feature_space: gfa.pack_feature_space.as_deref(),
+                     pack_graph_id: gfa.pack_graph_id.as_deref(),
+                     feature_id_mode: gfa.graph_feature_id_mode,
+-                    contribution_model: gfa.graph_contribution_model,
++                    contribution_model: match gfa.graph_contribution_model {
++                        Some(model) => model,
++                        None => genotype::pack_contribution_model(&pack_path)?,
++                    },
+                     node_mask: gfa.node_mask,
+                     node_weight,
+                     edge_gaf: gaf.as_deref().filter(|_| !no_edge_features),
+diff --git a/src/pack.rs b/src/pack.rs
+index 4aa5e82..a645f12 100644
+--- a/src/pack.rs
++++ b/src/pack.rs
+@@ -247,7 +247,7 @@ fn read_tsv(path: &str) -> io::Result<Coverage> {
+                         format!("invalid pack TSV weighted_bp on line {}: {}", line_no + 1, e),
+                     )
+                 })?;
+-                weighted_bp.get_or_insert_with(FxHashMap::default).insert(node_id, value);
++                *weighted_bp.get_or_insert_with(FxHashMap::default).entry(node_id).or_insert(0.0) += value;
+             }
+             (None, _, None) => {}
+             _ => {
+@@ -261,7 +261,7 @@ fn read_tsv(path: &str) -> io::Result<Coverage> {
+             }
+         }
+         if count > 0 {
+-            counts.insert(node_id, count);
++            *counts.entry(node_id).or_insert(0) += count;
+         }
+     }
+     Ok(Coverage {
+diff --git a/src/projection/converter.rs b/src/projection/converter.rs
+index 34dc0b0..4e42b59 100644
+--- a/src/projection/converter.rs
++++ b/src/projection/converter.rs
+@@ -265,6 +265,7 @@ fn project_gaf_records(
+     })?;
+     let mut raw_line = String::new();
+     let mut line_no = 0usize;
++    let mut unmapped = 0u64;
+     let mut projection = ProjectionCounts {
+         weighted_bp: (weight_queries || bases).then(FxHashMap::default),
+         ..Default::default()
+@@ -303,6 +304,11 @@ fn project_gaf_records(
+             ));
+         }
+ 
++        if &line[field_bounds[5].0..field_bounds[5].1] == "*" {
++            unmapped += 1;
++            continue;
++        }
++
+         projection.total_records += 1;
+         let read_ordinal = projection.total_records;
+         let read_name = &line[field_bounds[0].0..field_bounds[0].1];
+@@ -411,6 +417,9 @@ fn project_gaf_records(
+             projection.retained_records += 1;
+         }
+     }
++    if unmapped > 0 {
++        log::info!("{unmapped} GAF records without an alignment (path '*') skipped");
++    }
+ 
+     Ok(projection)
+ }
+@@ -483,6 +492,7 @@ fn write_typed_pack_tsv(
+     path: &Path,
+     counts: &FxHashMap<u32, u64>,
+     weighted_bp: Option<&FxHashMap<u32, f64>>,
++    weight_queries: bool,
+     graph_id: &str,
+     feature_id_mode: &str,
+     contribution_model: GraphContributionModel,
+@@ -498,6 +508,7 @@ fn write_typed_pack_tsv(
+         contribution_model.as_str()
+     )?;
+     writeln!(out, "#projection_method\t{}", GFA_PROJECTION_METHOD)?;
++    writeln!(out, "#weight_queries\t{weight_queries}")?;
+     let sorted = sorted_counts(counts);
+     match weighted_bp {
+         None => {
+@@ -666,7 +677,7 @@ pub fn project_gaf_to_gfa(config: &GfaProjectionConfig<'_>) -> io::Result<GfaPro
+         &segment_by_name,
+         debug_out.as_mut().map(|out| out as &mut dyn Write),
+         config.weight_queries,
+-        gafpack,
++        true,
+     )?;
+     let debug_tmp = debug_out
+         .map(|out| out.into_inner().map_err(io::IntoInnerError::into_error))
+@@ -699,6 +710,7 @@ pub fn project_gaf_to_gfa(config: &GfaProjectionConfig<'_>) -> io::Result<GfaPro
+                 &pack_path,
+                 &projection.counts,
+                 projection.weighted_bp.as_ref(),
++                config.weight_queries,
+                 &graph.graph_id,
+                 &feature_id_mode,
+                 config.contribution_model,
+@@ -749,6 +761,7 @@ pub fn project_gaf_to_gfa(config: &GfaProjectionConfig<'_>) -> io::Result<GfaPro
+                 config.output_path,
+                 &projection.counts,
+                 projection.weighted_bp.as_ref(),
++                config.weight_queries,
+                 &graph.graph_id,
+                 &feature_id_mode,
+                 config.contribution_model,

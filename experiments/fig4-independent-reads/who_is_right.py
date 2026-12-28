@@ -4,7 +4,7 @@ Usage: who_is_right.py IMPG EVAL_DIR COSIGT_DIR TY_BED OUT.tsv   (called by cosi
 EVAL_DIR: truth of genotype_score.py. COSIGT_DIR: score-impg/ and score-cosigt/ (genotype_score.py on the same regions), mosaic/cosigt/ (COSIGT calls),
 pairs/ (impg genotype --top-n 1000000: SAMPLE = every pair that impg scored, even.STRAIN = the same for even reads without errors from the true
 haplotypes, candidates.STRAIN = every candidate alone, without the filters of impg). TY_BED: Ty elements and LTRs of S288C (column ty: their fraction of the region).
-A pair is right by the rule of genotype_score.py: each haplotype within 0.001 identity of the best panel haplotype, at a homologous position.
+A pair is right by the rule of genotype_score.py: each haplotype within 0.001 identity of the best panel haplotype, with at least one contig at a homologous position.
 cause, first that holds:
   no_call          impg wrote no call (detail: its reason)
   no_candidate     no pair that impg scored is right (detail: right haplotypes that are no candidate, with anchors and span without the filters)
@@ -51,7 +51,7 @@ def pairs(name):  # region -> [(rank, score, [haplotypes], anchors, spans)], reg
     if name in truth:
         for r in rows(f'{C}/mosaic/impg/{name}.mosaic.tsv'): P[f'{r[2]}:{r[3]}-{r[4]}'].sort(key=lambda p: (p[0] != int(r[9]), p[0]))
     return P, no
-at_home = lambda w, x: all(any(p == y[0] and min(e, y[2]) > max(s, y[1]) for p, s, e in homo[w]) for y in x)
+at_home = lambda w, x: any(p == y[0] and min(e, y[2]) > max(s, y[1]) for p, s, e in homo[w] for y in x)
 best = lambda w, t: {h for h, v in ident[w, t].items() if v >= max(ident[w, t].values()) - TOL}
 def right(w, pr, T): return any(hap(pr[0][0][0]) in best(w, a) and hap(pr[1][0][0]) in best(w, b) for a, b in (T, T[::-1])) and all(at_home(w, x) for x in pr)
 def gap(w, pr, T): return min(max(max(ident[w, t].values()) - ident[w, t][hap(x[0][0])] for x, t in zip(pr, o)) for o in (T, T[::-1]))

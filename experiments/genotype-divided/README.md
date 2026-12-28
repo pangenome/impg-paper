@@ -17,6 +17,7 @@ The pull request is https://github.com/pangenome/impg/pull/475 (its last commit 
 ## Yeast
 
 `data/yeast.tsv` holds the share of bases where both haplotypes are right, on the bases that the calls cover, for the 12 read sets of Fig. 4a,b.
+They are from the score before 2026-12-28 20:20 CET, where one contig without a homologous interval made the whole window wrong (`/home/guarracino/git/impg-paper/experiments/fig4-independent-reads/README.md` has the new score of `contigs`, and COSIGT on all 534 regions).
 The numbers below use `-d 25k`, the reads of BBF are simulated and BBF is not in the panel, the reads of AIS and CIH are public.
 
 | Version | BBF 2X | BBF 5X | BBF 10X | BBF 30X | AIS | CIH |

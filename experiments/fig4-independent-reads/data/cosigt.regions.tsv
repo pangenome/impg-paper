@@ -207,7 +207,7 @@ sim.2	S288C#0#chrVII:829162-900165	71003	0.009	both_correct	one_correct	only_imp
 sim.2	S288C#0#chrVII:857552-857856	304	0.000	both_correct	no_call	only_impg													242	0
 sim.2	S288C#0#chrVII:876523-876829	306	0.023	none_correct	no_call	none													0	0
 sim.2	S288C#0#chrVII:876829-879185	2356	0.000	both_correct	none_correct	only_impg													2234	0
-sim.2	S288C#0#chrVII:900165-1076761	176596	0.004	one_correct	one_correct	none													0	0
+sim.2	S288C#0#chrVII:900165-1076761	176596	0.004	both_correct	one_correct	only_impg													176505	0
 sim.2	S288C#0#chrVII:931318-931373	55	0.000	no_call	no_call	none													0	0
 sim.2	S288C#0#chrVII:931373-932008	635	0.694	no_call	no_call	none													0	0
 sim.2	S288C#0#chrVII:932008-932358	350	0.749	no_call	no_call	none													0	0
@@ -741,7 +741,7 @@ sim.5	S288C#0#chrVII:829162-900165	71003	0.009	one_correct	one_correct	none					
 sim.5	S288C#0#chrVII:857552-857856	304	0.000	both_correct	no_call	only_impg													242	0
 sim.5	S288C#0#chrVII:876523-876829	306	0.023	none_correct	no_call	none													0	0
 sim.5	S288C#0#chrVII:876829-879185	2356	0.000	both_correct	one_correct	only_impg													2234	0
-sim.5	S288C#0#chrVII:900165-1076761	176596	0.004	one_correct	one_correct	none													0	0
+sim.5	S288C#0#chrVII:900165-1076761	176596	0.004	both_correct	one_correct	only_impg													176505	0
 sim.5	S288C#0#chrVII:931318-931373	55	0.000	no_call	no_call	none													0	0
 sim.5	S288C#0#chrVII:931373-932008	635	0.694	no_call	no_call	none													0	0
 sim.5	S288C#0#chrVII:932008-932358	350	0.749	no_call	no_call	none													0	0
@@ -754,7 +754,7 @@ sim.5	S288C#0#chrVIII:147133-147183	50	0.920	no_call	no_call	none													0	
 sim.5	S288C#0#chrVIII:147183-147272	89	0.000	no_call	no_call	none													0	0
 sim.5	S288C#0#chrVIII:147272-147293	21	0.000	no_call	no_call	none													0	0
 sim.5	S288C#0#chrVIII:147293-200167	52874	0.005	one_correct	one_correct	none													0	0
-sim.5	S288C#0#chrVIII:200167-300169	100002	0.000	one_correct	both_correct	only_cosigt	other_copy	CIH#2#chrVIII_3:57500-95944;CIH#2#chrVIII_4:3168-10700;CIH#2#chrVIII_5:2840-39569	wrong	0.00276	0.998	CIH#2#chrVIII_3:57500-95944;CIH#2#chrVIII_4:3168-10700;CIH#2#chrVIII_5:2840-39569,ABA#0#chrVIII:189399-275197	0.453310534	ABA#0#chrVIII:189399-275197,ABA#0#chrVIII:189399-275197	0.357382342	7	28	ABA#0#chrVIII:189222-275151,AIS#2#chrVIII:189512-269598	0	100002
+sim.5	S288C#0#chrVIII:200167-300169	100002	0.000	one_correct	both_correct	only_cosigt	almost_same		wrong	0.00276	0.998	CIH#2#chrVIII_3:57500-95944;CIH#2#chrVIII_4:3168-10700;CIH#2#chrVIII_5:2840-39569,ABA#0#chrVIII:189399-275197	0.453310534	ABA#0#chrVIII:189399-275197,ABA#0#chrVIII:189399-275197	0.357382342	7	28	ABA#0#chrVIII:189222-275151,AIS#2#chrVIII:189512-269598	0	100002
 sim.5	S288C#0#chrVIII:248365-248695	330	0.000	both_correct	no_call	only_impg													308	0
 sim.5	S288C#0#chrVIII:256229-256554	325	0.000	both_correct	no_call	only_impg													183	0
 sim.5	S288C#0#chrVIII:300169-400167	99998	0.007	both_correct	both_correct	both													99960	99998
@@ -1054,7 +1054,7 @@ sim.5	S288C#0#chrXVI:731477-744706	13229	0.000	both_correct	both_correct	both			
 sim.5	S288C#0#chrXVI:7463-8572	1109	0.000	no_call	one_correct	none													0	0
 sim.5	S288C#0#chrXVI:769325-769553	228	0.000	no_call	no_call	none													0	0
 sim.5	S288C#0#chrXVI:769553-769856	303	0.983	no_call	no_call	none													0	0
-sim.5	S288C#0#chrXVI:769856-804766	34910	0.024	one_correct	both_correct	only_cosigt	other_copy	CIH#2#chrXVI_7:0-5259;CIH#2#chrXVI_9:4501-28287	right	0.00480	0.996	CIH#2#chrXVI_7:0-5259;CIH#2#chrXVI_9:4501-28287,ABA#0#chrXVI:763805-798671	0.569691812	CIH#1#chrXVI:749262-779774,ABA#0#chrXVI:763805-798671	0.557367837	2	28	ABA#0#chrXVI:763753-798663,CIH#1#chrXVI:749216-779848	0	34910
+sim.5	S288C#0#chrXVI:769856-804766	34910	0.024	one_correct	both_correct	only_cosigt	almost_same		right	0.00480	0.996	CIH#2#chrXVI_7:0-5259;CIH#2#chrXVI_9:4501-28287,ABA#0#chrXVI:763805-798671	0.569691812	CIH#1#chrXVI:749262-779774,ABA#0#chrXVI:763805-798671	0.557367837	2	28	ABA#0#chrXVI:763753-798663,CIH#1#chrXVI:749216-779848	0	34910
 sim.5	S288C#0#chrXVI:775890-776193	303	0.000	no_call	no_call	none													0	0
 sim.5	S288C#0#chrXVI:804766-810902	6136	0.983	no_call	none_correct	none													0	0
 sim.5	S288C#0#chrXVI:810902-844579	33677	0.000	both_correct	both_correct	both													33671	33677
@@ -1275,7 +1275,7 @@ sim.10	S288C#0#chrVII:829162-900165	71003	0.009	both_correct	one_correct	only_im
 sim.10	S288C#0#chrVII:857552-857856	304	0.000	both_correct	no_call	only_impg													242	0
 sim.10	S288C#0#chrVII:876523-876829	306	0.023	none_correct	no_call	none													0	0
 sim.10	S288C#0#chrVII:876829-879185	2356	0.000	one_correct	one_correct	none													0	0
-sim.10	S288C#0#chrVII:900165-1076761	176596	0.004	one_correct	one_correct	none													0	0
+sim.10	S288C#0#chrVII:900165-1076761	176596	0.004	both_correct	one_correct	only_impg													176505	0
 sim.10	S288C#0#chrVII:931318-931373	55	0.000	no_call	no_call	none													0	0
 sim.10	S288C#0#chrVII:931373-932008	635	0.694	no_call	no_call	none													0	0
 sim.10	S288C#0#chrVII:932008-932358	350	0.749	no_call	no_call	none													0	0
@@ -1288,7 +1288,7 @@ sim.10	S288C#0#chrVIII:147133-147183	50	0.920	no_call	no_call	none													0
 sim.10	S288C#0#chrVIII:147183-147272	89	0.000	no_call	no_call	none													0	0
 sim.10	S288C#0#chrVIII:147272-147293	21	0.000	no_call	no_call	none													0	0
 sim.10	S288C#0#chrVIII:147293-200167	52874	0.005	one_correct	one_correct	none													0	0
-sim.10	S288C#0#chrVIII:200167-300169	100002	0.000	one_correct	both_correct	only_cosigt	other_copy	CIH#2#chrVIII_3:57500-95944;CIH#2#chrVIII_4:3168-10700;CIH#2#chrVIII_5:2840-39569	wrong	0.00276	0.998	CIH#2#chrVIII_3:57500-95944;CIH#2#chrVIII_4:3168-10700;CIH#2#chrVIII_5:2840-39569,ABA#0#chrVIII:189399-275197	0.491685867	ABA#0#chrVIII:189399-275197,ABA#0#chrVIII:189399-275197	0.398397995	6	28	ABA#0#chrVIII:189222-275151,AIS#2#chrVIII:189512-269598	0	100002
+sim.10	S288C#0#chrVIII:200167-300169	100002	0.000	one_correct	both_correct	only_cosigt	almost_same		wrong	0.00276	0.998	CIH#2#chrVIII_3:57500-95944;CIH#2#chrVIII_4:3168-10700;CIH#2#chrVIII_5:2840-39569,ABA#0#chrVIII:189399-275197	0.491685867	ABA#0#chrVIII:189399-275197,ABA#0#chrVIII:189399-275197	0.398397995	6	28	ABA#0#chrVIII:189222-275151,AIS#2#chrVIII:189512-269598	0	100002
 sim.10	S288C#0#chrVIII:248365-248695	330	0.000	both_correct	no_call	only_impg													308	0
 sim.10	S288C#0#chrVIII:256229-256554	325	0.000	both_correct	no_call	only_impg													183	0
 sim.10	S288C#0#chrVIII:300169-400167	99998	0.007	both_correct	both_correct	both													99960	99998
@@ -1809,7 +1809,7 @@ sim.30	S288C#0#chrVII:829162-900165	71003	0.009	both_correct	one_correct	only_im
 sim.30	S288C#0#chrVII:857552-857856	304	0.000	one_correct	no_call	none													0	0
 sim.30	S288C#0#chrVII:876523-876829	306	0.023	none_correct	no_call	none													0	0
 sim.30	S288C#0#chrVII:876829-879185	2356	0.000	both_correct	one_correct	only_impg													2234	0
-sim.30	S288C#0#chrVII:900165-1076761	176596	0.004	one_correct	one_correct	none													0	0
+sim.30	S288C#0#chrVII:900165-1076761	176596	0.004	both_correct	one_correct	only_impg													176505	0
 sim.30	S288C#0#chrVII:931318-931373	55	0.000	no_call	no_call	none													0	0
 sim.30	S288C#0#chrVII:931373-932008	635	0.694	no_call	no_call	none													0	0
 sim.30	S288C#0#chrVII:932008-932358	350	0.749	no_call	no_call	none													0	0
@@ -1822,7 +1822,7 @@ sim.30	S288C#0#chrVIII:147133-147183	50	0.920	no_call	no_call	none													0
 sim.30	S288C#0#chrVIII:147183-147272	89	0.000	no_call	no_call	none													0	0
 sim.30	S288C#0#chrVIII:147272-147293	21	0.000	no_call	no_call	none													0	0
 sim.30	S288C#0#chrVIII:147293-200167	52874	0.005	one_correct	one_correct	none													0	0
-sim.30	S288C#0#chrVIII:200167-300169	100002	0.000	one_correct	both_correct	only_cosigt	other_copy	CIH#2#chrVIII_3:57500-95944;CIH#2#chrVIII_4:3168-10700;CIH#2#chrVIII_5:2840-39569	wrong	0.00276	0.998	ABA#0#chrVIII:189399-275197,CIH#2#chrVIII_3:57500-95944;CIH#2#chrVIII_4:3168-10700;CIH#2#chrVIII_5:2840-39569	0.481616398	ABA#0#chrVIII:189399-275197,ABA#0#chrVIII:189399-275197	0.407879733	3	28	ABA#0#chrVIII:189222-275151,AIS#2#chrVIII:189512-269598	0	100002
+sim.30	S288C#0#chrVIII:200167-300169	100002	0.000	one_correct	both_correct	only_cosigt	almost_same		wrong	0.00276	0.998	ABA#0#chrVIII:189399-275197,CIH#2#chrVIII_3:57500-95944;CIH#2#chrVIII_4:3168-10700;CIH#2#chrVIII_5:2840-39569	0.481616398	ABA#0#chrVIII:189399-275197,ABA#0#chrVIII:189399-275197	0.407879733	3	28	ABA#0#chrVIII:189222-275151,AIS#2#chrVIII:189512-269598	0	100002
 sim.30	S288C#0#chrVIII:248365-248695	330	0.000	both_correct	no_call	only_impg													308	0
 sim.30	S288C#0#chrVIII:256229-256554	325	0.000	both_correct	no_call	only_impg													183	0
 sim.30	S288C#0#chrVIII:300169-400167	99998	0.007	both_correct	both_correct	both													99960	99998
@@ -2347,7 +2347,7 @@ sra.AIS	S288C#0#chrVII:900165-1076761	176596	0.004	both_correct	one_correct	only
 sra.AIS	S288C#0#chrVII:931318-931373	55	0.000	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
 sra.AIS	S288C#0#chrVII:931373-932008	635	0.694	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
 sra.AIS	S288C#0#chrVII:932008-932358	350	0.749	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
-sra.AIS	S288C#0#chrVIII:0-12806	12806	0.018	one_correct	no_call	none													0	0
+sra.AIS	S288C#0#chrVIII:0-12806	12806	0.018	both_correct	no_call	only_impg													10623	0
 sra.AIS	S288C#0#chrVIII:12338-12641	303	0.000	no_call	no_call	none													0	0
 sra.AIS	S288C#0#chrVIII:12806-12833	27	0.000	no_call	no_call	none													0	0
 sra.AIS	S288C#0#chrVIII:12833-12888	55	0.000	no_call	no_call	none													0	0
@@ -2670,7 +2670,7 @@ sra.AIS	S288C#0#chrXVI:932767-943077	10310	0.032	true_haplotype_absent	true_hapl
 sra.AIS	S288C#0#chrXVI:943077-954457	11380	0.000	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
 sra.AIS	S288C#0#chrXVI:96904-98680	1776	0.000	both_correct	both_correct	both													1762	1776
 sra.CIH	S288C#0#chrI:0-100174	100174	0.003	both_correct	none_correct	only_impg													97707	0
-sra.CIH	S288C#0#chrI:100174-204079	103905	0.070	one_correct	none_correct	none													0	0
+sra.CIH	S288C#0#chrI:100174-204079	103905	0.070	both_correct	none_correct	only_impg													103651	0
 sra.CIH	S288C#0#chrI:204079-219929	15850	0.021	one_correct	none_correct	none													0	0
 sra.CIH	S288C#0#chrII:0-7908	7908	0.000	none_correct	no_call	none													0	0
 sra.CIH	S288C#0#chrII:100160-198154	97994	0.004	both_correct	both_correct	both													97905	97994
@@ -2877,7 +2877,7 @@ sra.CIH	S288C#0#chrVII:829162-900165	71003	0.009	both_correct	one_correct	only_i
 sra.CIH	S288C#0#chrVII:857552-857856	304	0.000	both_correct	no_call	only_impg													227	0
 sra.CIH	S288C#0#chrVII:876523-876829	306	0.023	one_correct	no_call	none													0	0
 sra.CIH	S288C#0#chrVII:876829-879185	2356	0.000	both_correct	both_correct	both													2234	2356
-sra.CIH	S288C#0#chrVII:900165-1076761	176596	0.004	one_correct	none_correct	none													0	0
+sra.CIH	S288C#0#chrVII:900165-1076761	176596	0.004	both_correct	none_correct	only_impg													176266	0
 sra.CIH	S288C#0#chrVII:931318-931373	55	0.000	no_call	no_call	none													0	0
 sra.CIH	S288C#0#chrVII:931373-932008	635	0.694	one_correct	no_call	none													0	0
 sra.CIH	S288C#0#chrVII:932008-932358	350	0.749	one_correct	no_call	none													0	0
@@ -2890,7 +2890,7 @@ sra.CIH	S288C#0#chrVIII:147133-147183	50	0.920	both_correct	no_call	only_impg			
 sra.CIH	S288C#0#chrVIII:147183-147272	89	0.000	one_correct	no_call	none													0	0
 sra.CIH	S288C#0#chrVIII:147272-147293	21	0.000	no_call	no_call	none													0	0
 sra.CIH	S288C#0#chrVIII:147293-200167	52874	0.005	both_correct	one_correct	only_impg													52819	0
-sra.CIH	S288C#0#chrVIII:200167-300169	100002	0.000	one_correct	none_correct	none													0	0
+sra.CIH	S288C#0#chrVIII:200167-300169	100002	0.000	both_correct	none_correct	only_impg													96972	0
 sra.CIH	S288C#0#chrVIII:248365-248695	330	0.000	both_correct	no_call	only_impg													251	0
 sra.CIH	S288C#0#chrVIII:256229-256554	325	0.000	both_correct	no_call	only_impg													183	0
 sra.CIH	S288C#0#chrVIII:300169-400167	99998	0.007	both_correct	both_correct	both													99960	99998
@@ -3088,7 +3088,7 @@ sra.CIH	S288C#0#chrXIV:436469-436772	303	0.000	both_correct	no_call	only_impg			
 sra.CIH	S288C#0#chrXIV:493324-493627	303	0.000	both_correct	no_call	only_impg													286	0
 sra.CIH	S288C#0#chrXIV:500141-512587	12446	0.000	both_correct	both_correct	both													12398	12446
 sra.CIH	S288C#0#chrXIV:512587-512606	19	0.000	no_call	no_call	none													0	0
-sra.CIH	S288C#0#chrXIV:512606-561598	48992	0.263	one_correct	none_correct	none													0	0
+sra.CIH	S288C#0#chrXIV:512606-561598	48992	0.263	both_correct	none_correct	only_impg													41168	0
 sra.CIH	S288C#0#chrXIV:561598-561617	19	0.000	no_call	no_call	none													0	0
 sra.CIH	S288C#0#chrXIV:561617-563583	1966	0.000	one_correct	none_correct	none													0	0
 sra.CIH	S288C#0#chrXIV:563583-569621	6038	0.000	both_correct	one_correct	only_impg													2409	0
@@ -3190,7 +3190,7 @@ sra.CIH	S288C#0#chrXVI:731477-744706	13229	0.000	one_correct	none_correct	none		
 sra.CIH	S288C#0#chrXVI:7463-8572	1109	0.000	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
 sra.CIH	S288C#0#chrXVI:769325-769553	228	0.000	no_call	no_call	none													0	0
 sra.CIH	S288C#0#chrXVI:769553-769856	303	0.983	both_correct	no_call	only_impg													183	0
-sra.CIH	S288C#0#chrXVI:769856-804766	34910	0.024	one_correct	one_correct	none													0	0
+sra.CIH	S288C#0#chrXVI:769856-804766	34910	0.024	both_correct	one_correct	only_impg													34046	0
 sra.CIH	S288C#0#chrXVI:775890-776193	303	0.000	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
 sra.CIH	S288C#0#chrXVI:804766-810902	6136	0.983	none_correct	one_correct	none													0	0
 sra.CIH	S288C#0#chrXVI:810902-844579	33677	0.000	both_correct	both_correct	both													33671	33677
@@ -3204,7 +3204,7 @@ sra.CIH	S288C#0#chrXVI:932767-943077	10310	0.032	both_correct	none_correct	only_
 sra.CIH	S288C#0#chrXVI:943077-954457	11380	0.000	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
 sra.CIH	S288C#0#chrXVI:96904-98680	1776	0.000	both_correct	both_correct	both													1762	1776
 sra.CIH.sub	S288C#0#chrI:0-100174	100174	0.003	both_correct	none_correct	only_impg													97707	0
-sra.CIH.sub	S288C#0#chrI:100174-204079	103905	0.070	one_correct	none_correct	none													0	0
+sra.CIH.sub	S288C#0#chrI:100174-204079	103905	0.070	both_correct	none_correct	only_impg													103651	0
 sra.CIH.sub	S288C#0#chrI:204079-219929	15850	0.021	one_correct	none_correct	none													0	0
 sra.CIH.sub	S288C#0#chrII:0-7908	7908	0.000	none_correct	no_call	none													0	0
 sra.CIH.sub	S288C#0#chrII:100160-198154	97994	0.004	both_correct	both_correct	both													97905	97994
@@ -3411,7 +3411,7 @@ sra.CIH.sub	S288C#0#chrVII:829162-900165	71003	0.009	both_correct	one_correct	on
 sra.CIH.sub	S288C#0#chrVII:857552-857856	304	0.000	both_correct	no_call	only_impg													227	0
 sra.CIH.sub	S288C#0#chrVII:876523-876829	306	0.023	one_correct	no_call	none													0	0
 sra.CIH.sub	S288C#0#chrVII:876829-879185	2356	0.000	both_correct	both_correct	both													2234	2356
-sra.CIH.sub	S288C#0#chrVII:900165-1076761	176596	0.004	one_correct	none_correct	none													0	0
+sra.CIH.sub	S288C#0#chrVII:900165-1076761	176596	0.004	both_correct	none_correct	only_impg													176266	0
 sra.CIH.sub	S288C#0#chrVII:931318-931373	55	0.000	no_call	no_call	none													0	0
 sra.CIH.sub	S288C#0#chrVII:931373-932008	635	0.694	one_correct	no_call	none													0	0
 sra.CIH.sub	S288C#0#chrVII:932008-932358	350	0.749	both_correct	no_call	only_impg													230	0
@@ -3424,7 +3424,7 @@ sra.CIH.sub	S288C#0#chrVIII:147133-147183	50	0.920	both_correct	no_call	only_imp
 sra.CIH.sub	S288C#0#chrVIII:147183-147272	89	0.000	one_correct	no_call	none													0	0
 sra.CIH.sub	S288C#0#chrVIII:147272-147293	21	0.000	no_call	no_call	none													0	0
 sra.CIH.sub	S288C#0#chrVIII:147293-200167	52874	0.005	both_correct	one_correct	only_impg													52819	0
-sra.CIH.sub	S288C#0#chrVIII:200167-300169	100002	0.000	one_correct	none_correct	none													0	0
+sra.CIH.sub	S288C#0#chrVIII:200167-300169	100002	0.000	both_correct	none_correct	only_impg													96972	0
 sra.CIH.sub	S288C#0#chrVIII:248365-248695	330	0.000	both_correct	no_call	only_impg													251	0
 sra.CIH.sub	S288C#0#chrVIII:256229-256554	325	0.000	both_correct	no_call	only_impg													183	0
 sra.CIH.sub	S288C#0#chrVIII:300169-400167	99998	0.007	both_correct	both_correct	both													99960	99998
@@ -3622,7 +3622,7 @@ sra.CIH.sub	S288C#0#chrXIV:436469-436772	303	0.000	both_correct	no_call	only_imp
 sra.CIH.sub	S288C#0#chrXIV:493324-493627	303	0.000	both_correct	no_call	only_impg													286	0
 sra.CIH.sub	S288C#0#chrXIV:500141-512587	12446	0.000	both_correct	both_correct	both													12398	12446
 sra.CIH.sub	S288C#0#chrXIV:512587-512606	19	0.000	no_call	no_call	none													0	0
-sra.CIH.sub	S288C#0#chrXIV:512606-561598	48992	0.263	one_correct	none_correct	none													0	0
+sra.CIH.sub	S288C#0#chrXIV:512606-561598	48992	0.263	both_correct	none_correct	only_impg													41168	0
 sra.CIH.sub	S288C#0#chrXIV:561598-561617	19	0.000	no_call	no_call	none													0	0
 sra.CIH.sub	S288C#0#chrXIV:561617-563583	1966	0.000	one_correct	none_correct	none													0	0
 sra.CIH.sub	S288C#0#chrXIV:563583-569621	6038	0.000	both_correct	one_correct	only_impg													2409	0
@@ -3724,7 +3724,7 @@ sra.CIH.sub	S288C#0#chrXVI:731477-744706	13229	0.000	none_correct	none_correct	n
 sra.CIH.sub	S288C#0#chrXVI:7463-8572	1109	0.000	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
 sra.CIH.sub	S288C#0#chrXVI:769325-769553	228	0.000	no_call	no_call	none													0	0
 sra.CIH.sub	S288C#0#chrXVI:769553-769856	303	0.983	no_call	no_call	none													0	0
-sra.CIH.sub	S288C#0#chrXVI:769856-804766	34910	0.024	one_correct	one_correct	none													0	0
+sra.CIH.sub	S288C#0#chrXVI:769856-804766	34910	0.024	both_correct	one_correct	only_impg													34046	0
 sra.CIH.sub	S288C#0#chrXVI:775890-776193	303	0.000	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
 sra.CIH.sub	S288C#0#chrXVI:804766-810902	6136	0.983	none_correct	one_correct	none													0	0
 sra.CIH.sub	S288C#0#chrXVI:810902-844579	33677	0.000	both_correct	both_correct	both													33671	33677
@@ -3738,7 +3738,7 @@ sra.CIH.sub	S288C#0#chrXVI:932767-943077	10310	0.032	both_correct	none_correct	o
 sra.CIH.sub	S288C#0#chrXVI:943077-954457	11380	0.000	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
 sra.CIH.sub	S288C#0#chrXVI:96904-98680	1776	0.000	both_correct	both_correct	both													1762	1776
 ctl.CIH-ScRAP	S288C#0#chrI:0-100174	100174	0.003	both_correct	none_correct	only_impg													97707	0
-ctl.CIH-ScRAP	S288C#0#chrI:100174-204079	103905	0.070	one_correct	none_correct	none													0	0
+ctl.CIH-ScRAP	S288C#0#chrI:100174-204079	103905	0.070	both_correct	none_correct	only_impg													103651	0
 ctl.CIH-ScRAP	S288C#0#chrI:204079-219929	15850	0.021	one_correct	none_correct	none													0	0
 ctl.CIH-ScRAP	S288C#0#chrII:0-7908	7908	0.000	none_correct	no_call	none													0	0
 ctl.CIH-ScRAP	S288C#0#chrII:100160-198154	97994	0.004	both_correct	both_correct	both													97905	97994
@@ -3945,7 +3945,7 @@ ctl.CIH-ScRAP	S288C#0#chrVII:829162-900165	71003	0.009	both_correct	one_correct	
 ctl.CIH-ScRAP	S288C#0#chrVII:857552-857856	304	0.000	both_correct	no_call	only_impg													227	0
 ctl.CIH-ScRAP	S288C#0#chrVII:876523-876829	306	0.023	one_correct	no_call	none													0	0
 ctl.CIH-ScRAP	S288C#0#chrVII:876829-879185	2356	0.000	both_correct	both_correct	both													2234	2356
-ctl.CIH-ScRAP	S288C#0#chrVII:900165-1076761	176596	0.004	one_correct	none_correct	none													0	0
+ctl.CIH-ScRAP	S288C#0#chrVII:900165-1076761	176596	0.004	both_correct	none_correct	only_impg													176266	0
 ctl.CIH-ScRAP	S288C#0#chrVII:931318-931373	55	0.000	no_call	no_call	none													0	0
 ctl.CIH-ScRAP	S288C#0#chrVII:931373-932008	635	0.694	one_correct	no_call	none													0	0
 ctl.CIH-ScRAP	S288C#0#chrVII:932008-932358	350	0.749	one_correct	no_call	none													0	0
@@ -3958,7 +3958,7 @@ ctl.CIH-ScRAP	S288C#0#chrVIII:147133-147183	50	0.920	both_correct	no_call	only_i
 ctl.CIH-ScRAP	S288C#0#chrVIII:147183-147272	89	0.000	one_correct	no_call	none													0	0
 ctl.CIH-ScRAP	S288C#0#chrVIII:147272-147293	21	0.000	no_call	no_call	none													0	0
 ctl.CIH-ScRAP	S288C#0#chrVIII:147293-200167	52874	0.005	both_correct	one_correct	only_impg													52819	0
-ctl.CIH-ScRAP	S288C#0#chrVIII:200167-300169	100002	0.000	one_correct	none_correct	none													0	0
+ctl.CIH-ScRAP	S288C#0#chrVIII:200167-300169	100002	0.000	both_correct	none_correct	only_impg													96972	0
 ctl.CIH-ScRAP	S288C#0#chrVIII:248365-248695	330	0.000	both_correct	no_call	only_impg													251	0
 ctl.CIH-ScRAP	S288C#0#chrVIII:256229-256554	325	0.000	both_correct	no_call	only_impg													183	0
 ctl.CIH-ScRAP	S288C#0#chrVIII:300169-400167	99998	0.007	both_correct	both_correct	both													99960	99998
@@ -4156,7 +4156,7 @@ ctl.CIH-ScRAP	S288C#0#chrXIV:436469-436772	303	0.000	both_correct	no_call	only_i
 ctl.CIH-ScRAP	S288C#0#chrXIV:493324-493627	303	0.000	both_correct	no_call	only_impg													286	0
 ctl.CIH-ScRAP	S288C#0#chrXIV:500141-512587	12446	0.000	both_correct	both_correct	both													12398	12446
 ctl.CIH-ScRAP	S288C#0#chrXIV:512587-512606	19	0.000	no_call	no_call	none													0	0
-ctl.CIH-ScRAP	S288C#0#chrXIV:512606-561598	48992	0.263	one_correct	none_correct	none													0	0
+ctl.CIH-ScRAP	S288C#0#chrXIV:512606-561598	48992	0.263	both_correct	none_correct	only_impg													41168	0
 ctl.CIH-ScRAP	S288C#0#chrXIV:561598-561617	19	0.000	no_call	no_call	none													0	0
 ctl.CIH-ScRAP	S288C#0#chrXIV:561617-563583	1966	0.000	one_correct	none_correct	none													0	0
 ctl.CIH-ScRAP	S288C#0#chrXIV:563583-569621	6038	0.000	both_correct	one_correct	only_impg													2409	0
@@ -4217,7 +4217,7 @@ ctl.CIH-ScRAP	S288C#0#chrXV:710155-710425	270	0.000	both_correct	no_call	only_im
 ctl.CIH-ScRAP	S288C#0#chrXV:710425-800141	89716	0.000	both_correct	both_correct	both													89711	89716
 ctl.CIH-ScRAP	S288C#0#chrXV:800141-900134	99993	0.003	both_correct	both_correct	both													99838	99993
 ctl.CIH-ScRAP	S288C#0#chrXV:854111-854715	604	0.566	both_correct	no_call	only_impg													587	0
-ctl.CIH-ScRAP	S288C#0#chrXV:900134-1070166	170032	0.040	one_correct	both_correct	only_cosigt	other_copy	CIH#2#chrXV_6:49787-79387;CIH#2#chrXV_7:151-29770;CIH#2#chrXV_8:139-31942;CIH#2#chrXV_9:50-3178;CIH#2#chrXV_10:65-62732	wrong	0.00000	1.000	CIH#1#chrXV:882617-1046271,CIH#2#chrXV_6:49787-79387;CIH#2#chrXV_7:151-29770;CIH#2#chrXV_8:139-31942;CIH#2#chrXV_9:50-3178;CIH#2#chrXV_10:65-62732	0.918394740	CIH#1#chrXV:882617-1046271,CIH#1#chrXV:882617-1046271	0.913743331	2	28	CIH#1#chrXV:882617-1046291,CIH#1#chrXV:882617-1046291	0	170032
+ctl.CIH-ScRAP	S288C#0#chrXV:900134-1070166	170032	0.040	both_correct	both_correct	both													169581	170032
 ctl.CIH-ScRAP	S288C#0#chrXV:91959-113714	21755	0.015	one_correct	both_correct	only_cosigt	almost_same		right	0.00515	0.994	S288C#0#chrXV:91993-113726,CIH#2#chrXV_2:4774-26586	0.808635014	CIH#2#chrXV_2:4774-26586,CIH#1#chrXV:79714-101781	0.790267624	3	28	CIH#1#chrXV:79680-101769,CIH#2#chrXV_2:4740-26692	0	21755
 ctl.CIH-ScRAP	S288C#0#chrXV:970224-970243	19	0.000	no_call	no_call	none													0	0
 ctl.CIH-ScRAP	S288C#0#chrXV:970243-980512	10269	0.601	both_correct	one_correct	only_impg													10221	0
@@ -4258,7 +4258,7 @@ ctl.CIH-ScRAP	S288C#0#chrXVI:731477-744706	13229	0.000	one_correct	none_correct	
 ctl.CIH-ScRAP	S288C#0#chrXVI:7463-8572	1109	0.000	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
 ctl.CIH-ScRAP	S288C#0#chrXVI:769325-769553	228	0.000	no_call	no_call	none													0	0
 ctl.CIH-ScRAP	S288C#0#chrXVI:769553-769856	303	0.983	both_correct	no_call	only_impg													183	0
-ctl.CIH-ScRAP	S288C#0#chrXVI:769856-804766	34910	0.024	one_correct	one_correct	none													0	0
+ctl.CIH-ScRAP	S288C#0#chrXVI:769856-804766	34910	0.024	both_correct	one_correct	only_impg													34046	0
 ctl.CIH-ScRAP	S288C#0#chrXVI:775890-776193	303	0.000	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
 ctl.CIH-ScRAP	S288C#0#chrXVI:804766-810902	6136	0.983	none_correct	one_correct	none													0	0
 ctl.CIH-ScRAP	S288C#0#chrXVI:810902-844579	33677	0.000	both_correct	both_correct	both													33671	33677
@@ -4483,7 +4483,7 @@ pos.AIS.10	S288C#0#chrVII:900165-1076761	176596	0.004	both_correct	one_correct	o
 pos.AIS.10	S288C#0#chrVII:931318-931373	55	0.000	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
 pos.AIS.10	S288C#0#chrVII:931373-932008	635	0.694	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
 pos.AIS.10	S288C#0#chrVII:932008-932358	350	0.749	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
-pos.AIS.10	S288C#0#chrVIII:0-12806	12806	0.018	one_correct	no_call	none													0	0
+pos.AIS.10	S288C#0#chrVIII:0-12806	12806	0.018	both_correct	no_call	only_impg													10623	0
 pos.AIS.10	S288C#0#chrVIII:12338-12641	303	0.000	no_call	no_call	none													0	0
 pos.AIS.10	S288C#0#chrVIII:12806-12833	27	0.000	no_call	no_call	none													0	0
 pos.AIS.10	S288C#0#chrVIII:12833-12888	55	0.000	no_call	no_call	none													0	0
@@ -5017,7 +5017,7 @@ pos.AIS.30	S288C#0#chrVII:900165-1076761	176596	0.004	both_correct	one_correct	o
 pos.AIS.30	S288C#0#chrVII:931318-931373	55	0.000	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
 pos.AIS.30	S288C#0#chrVII:931373-932008	635	0.694	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
 pos.AIS.30	S288C#0#chrVII:932008-932358	350	0.749	true_haplotype_absent	true_haplotype_absent	not_scored													0	0
-pos.AIS.30	S288C#0#chrVIII:0-12806	12806	0.018	one_correct	no_call	none													0	0
+pos.AIS.30	S288C#0#chrVIII:0-12806	12806	0.018	both_correct	no_call	only_impg													10623	0
 pos.AIS.30	S288C#0#chrVIII:12338-12641	303	0.000	no_call	no_call	none													0	0
 pos.AIS.30	S288C#0#chrVIII:12806-12833	27	0.000	no_call	no_call	none													0	0
 pos.AIS.30	S288C#0#chrVIII:12833-12888	55	0.000	no_call	no_call	none													0	0

@@ -9,8 +9,9 @@ mosaics (columns chrom, start, end; genotype-infer may split a partition into pa
      1 when h is t itself); best(t) = maximum over the panel.
 Queries pass --min-transitive-len 1, because mosaic windows can be shorter than the 101 bp default minimum.
 A mosaic row (phase, window, path, path interval) is correct for t when its haplotype h has identity(t, h) >=
-best(t) - 0.001 and its path interval overlaps an interval of W in h (homologous position). A window is correct when
-the rows of phase 0 are all correct for one true haplotype and the rows of phase 1 for the other. Windows where a true
+best(t) - 0.001 and its path interval overlaps an interval of W in h (homologous position). A phase is
+correct for t when all its rows pass the identity and at least one is correct: a contig without a homologous interval adds no bases.
+A window is correct when phase 0 is correct for one true haplotype and phase 1 for the other. Windows where a true
 haplotype has no interval are not scored. Windows that genotype-infer wrote as NO_CALL in SAMPLE.calls.tsv (next to
 MOSAIC.tsv) are scored as no_call, so the scored bp are all bp of all windows.
 bp: a called haplotype counts only on the bases of the window where the called sequence aligns, or where its haplotype has no alignment at all
@@ -109,23 +110,23 @@ with open(f'{out}/rows.tsv', 'w') as orow, open(f'{out}/windows.tsv', 'w') as ow
         n, bp = collections.Counter(), collections.Counter()
         for w, phases in rows.items():
             proj, ident, _ = res[w]; c, s, e = w; L = e - s; count = lambda m: m.to_bytes(L, 'big').count(1)
+            def near(row, t): return t in ident and hap(row[0]) in ident[t] and ident[t][hap(row[0])] >= max(ident[t].values()) - TOL
             def ok(row, t):
                 h = hap(row[0])
-                if t not in ident or h not in ident[t]: return False
-                near = ident[t][h] >= max(ident[t].values()) - TOL
                 homo = any(x[0] == row[0] and min(x[2], row[2]) > max(x[1], row[1]) for x in proj.get(h, []))
-                return near and homo
+                return near(row, t) and homo
             flags = {ph: [[ok(r, t) for t in T] for r in rs] for ph, rs in phases.items()}
             for ph, rs in phases.items():
                 for r, fl in zip(rs, flags[ph]):
                     orow.write(f'{sample}\t{part[w]}\t{ph}\t{c}:{s}-{e}\t{r[0]}\t{r[1]}\t{r[2]}\t{hap(r[0])}\t{fl[0]}\t{fl[1]}\t{runs(w, covered(w, [r]))}\n')
+            right = lambda ph, i: all(near(r, T[i]) for r in phases[ph]) and any(f[i] for f in flags[ph])
             both = one_bp = 0
             if any(t not in ident for t in T): status = 'true_haplotype_absent'
             elif sorted(phases) != ['0', '1']: status = 'not_two_phases'
             else:
-                a = all(f[0] for f in flags['0']) and all(f[1] for f in flags['1'])
-                b = all(f[1] for f in flags['0']) and all(f[0] for f in flags['1'])
-                one = [covered(w, phases[ph]) for ph in '01' if any(all(f[i] for f in flags[ph]) for i in (0, 1))]
+                a = right('0', 0) and right('1', 1)
+                b = right('0', 1) and right('1', 0)
+                one = [covered(w, phases[ph]) for ph in '01' if right(ph, 0) or right(ph, 1)]
                 status = 'both_correct' if a or b else 'one_correct' if one else 'none_correct'
                 if a or b: both, one_bp = count(one[0] & one[1]), count(one[0] ^ one[1])
                 elif one: one_bp = count(one[0] | one[-1])

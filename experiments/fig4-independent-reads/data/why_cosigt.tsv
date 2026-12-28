@@ -188,7 +188,7 @@ sim.2	S288C#0#chrVII:829162-900165	71003	both_correct	one_correct	lower_score		2
 sim.2	S288C#0#chrVII:857552-857856	304	both_correct	no_call	no_call			
 sim.2	S288C#0#chrVII:876523-876829	306	none_correct	no_call	no_call			
 sim.2	S288C#0#chrVII:876829-879185	2356	both_correct	none_correct	lower_score		16	21
-sim.2	S288C#0#chrVII:900165-1076761	176596	one_correct	one_correct	lower_score		2	10
+sim.2	S288C#0#chrVII:900165-1076761	176596	both_correct	one_correct	lower_score		2	10
 sim.2	S288C#0#chrVII:931318-931373	55	no_call	no_call	no_call			
 sim.2	S288C#0#chrVII:931373-932008	635	no_call	no_call	no_call			
 sim.2	S288C#0#chrVII:932008-932358	350	no_call	no_call	no_call			
@@ -665,7 +665,7 @@ sim.5	S288C#0#chrVII:829162-900165	71003	one_correct	one_correct	lower_score		2	
 sim.5	S288C#0#chrVII:857552-857856	304	both_correct	no_call	no_call			
 sim.5	S288C#0#chrVII:876523-876829	306	none_correct	no_call	no_call			
 sim.5	S288C#0#chrVII:876829-879185	2356	both_correct	one_correct	lower_score		7	21
-sim.5	S288C#0#chrVII:900165-1076761	176596	one_correct	one_correct	lower_score		3	10
+sim.5	S288C#0#chrVII:900165-1076761	176596	both_correct	one_correct	lower_score		3	10
 sim.5	S288C#0#chrVII:931318-931373	55	no_call	no_call	no_call			
 sim.5	S288C#0#chrVII:931373-932008	635	no_call	no_call	no_call			
 sim.5	S288C#0#chrVII:932008-932358	350	no_call	no_call	no_call			
@@ -1142,7 +1142,7 @@ sim.10	S288C#0#chrVII:829162-900165	71003	both_correct	one_correct	lower_score		
 sim.10	S288C#0#chrVII:857552-857856	304	both_correct	no_call	no_call			
 sim.10	S288C#0#chrVII:876523-876829	306	none_correct	no_call	no_call			
 sim.10	S288C#0#chrVII:876829-879185	2356	one_correct	one_correct	lower_score		9	21
-sim.10	S288C#0#chrVII:900165-1076761	176596	one_correct	one_correct	lower_score		2	10
+sim.10	S288C#0#chrVII:900165-1076761	176596	both_correct	one_correct	lower_score		2	10
 sim.10	S288C#0#chrVII:931318-931373	55	no_call	no_call	no_call			
 sim.10	S288C#0#chrVII:931373-932008	635	no_call	no_call	no_call			
 sim.10	S288C#0#chrVII:932008-932358	350	no_call	no_call	no_call			
@@ -1619,7 +1619,7 @@ sim.30	S288C#0#chrVII:829162-900165	71003	both_correct	one_correct	lower_score		
 sim.30	S288C#0#chrVII:857552-857856	304	one_correct	no_call	no_call			
 sim.30	S288C#0#chrVII:876523-876829	306	none_correct	no_call	no_call			
 sim.30	S288C#0#chrVII:876829-879185	2356	both_correct	one_correct	lower_score		9	21
-sim.30	S288C#0#chrVII:900165-1076761	176596	one_correct	one_correct	lower_score		2	10
+sim.30	S288C#0#chrVII:900165-1076761	176596	both_correct	one_correct	lower_score		2	10
 sim.30	S288C#0#chrVII:931318-931373	55	no_call	no_call	no_call			
 sim.30	S288C#0#chrVII:931373-932008	635	no_call	no_call	no_call			
 sim.30	S288C#0#chrVII:932008-932358	350	no_call	no_call	no_call			
@@ -2069,7 +2069,7 @@ sra.AIS	S288C#0#chrVII:857552-857856	304	one_correct	no_call	no_call
 sra.AIS	S288C#0#chrVII:876523-876829	306	one_correct	no_call	no_call			
 sra.AIS	S288C#0#chrVII:876829-879185	2356	one_correct	one_correct	no_candidate	short		21
 sra.AIS	S288C#0#chrVII:900165-1076761	176596	both_correct	one_correct	no_candidate	short		10
-sra.AIS	S288C#0#chrVIII:0-12806	12806	one_correct	no_call	no_call			
+sra.AIS	S288C#0#chrVIII:0-12806	12806	both_correct	no_call	no_call			
 sra.AIS	S288C#0#chrVIII:12338-12641	303	no_call	no_call	no_call			
 sra.AIS	S288C#0#chrVIII:12806-12833	27	no_call	no_call	no_call			
 sra.AIS	S288C#0#chrVIII:12833-12888	55	no_call	no_call	no_call			
@@ -2342,7 +2342,7 @@ sra.AIS	S288C#0#chrXVI:775890-776193	303	one_correct	no_call	no_call
 sra.AIS	S288C#0#chrXVI:8572-26400	17828	both_correct	one_correct	no_candidate	covers		6
 sra.AIS	S288C#0#chrXVI:96904-98680	1776	both_correct	both_correct				
 sra.CIH	S288C#0#chrI:0-100174	100174	both_correct	none_correct	no_candidate	covers		3
-sra.CIH	S288C#0#chrI:100174-204079	103905	one_correct	none_correct	no_candidate	split		15
+sra.CIH	S288C#0#chrI:100174-204079	103905	both_correct	none_correct	no_candidate	split		15
 sra.CIH	S288C#0#chrI:204079-219929	15850	one_correct	none_correct	no_candidate	split		6
 sra.CIH	S288C#0#chrII:0-7908	7908	none_correct	no_call	no_call			
 sra.CIH	S288C#0#chrII:100160-198154	97994	both_correct	both_correct				
@@ -2514,7 +2514,7 @@ sra.CIH	S288C#0#chrVII:829162-900165	71003	both_correct	one_correct	no_candidate
 sra.CIH	S288C#0#chrVII:857552-857856	304	both_correct	no_call	no_call			
 sra.CIH	S288C#0#chrVII:876523-876829	306	one_correct	no_call	no_call			
 sra.CIH	S288C#0#chrVII:876829-879185	2356	both_correct	both_correct				
-sra.CIH	S288C#0#chrVII:900165-1076761	176596	one_correct	none_correct	no_candidate	split		10
+sra.CIH	S288C#0#chrVII:900165-1076761	176596	both_correct	none_correct	no_candidate	split		10
 sra.CIH	S288C#0#chrVII:931318-931373	55	no_call	no_call	no_call			
 sra.CIH	S288C#0#chrVII:931373-932008	635	one_correct	no_call	no_call			
 sra.CIH	S288C#0#chrVII:932008-932358	350	one_correct	no_call	no_call			
@@ -2523,7 +2523,7 @@ sra.CIH	S288C#0#chrVIII:147133-147183	50	both_correct	no_call	no_call
 sra.CIH	S288C#0#chrVIII:147183-147272	89	one_correct	no_call	no_call			
 sra.CIH	S288C#0#chrVIII:147272-147293	21	no_call	no_call	no_call			
 sra.CIH	S288C#0#chrVIII:147293-200167	52874	both_correct	one_correct	no_candidate	short		21
-sra.CIH	S288C#0#chrVIII:200167-300169	100002	one_correct	none_correct	no_candidate	split		15
+sra.CIH	S288C#0#chrVIII:200167-300169	100002	both_correct	none_correct	no_candidate	split		15
 sra.CIH	S288C#0#chrVIII:248365-248695	330	both_correct	no_call	no_call			
 sra.CIH	S288C#0#chrVIII:256229-256554	325	both_correct	no_call	no_call			
 sra.CIH	S288C#0#chrVIII:300169-400167	99998	both_correct	both_correct				
@@ -2702,7 +2702,7 @@ sra.CIH	S288C#0#chrXIV:436469-436772	303	both_correct	no_call	no_call
 sra.CIH	S288C#0#chrXIV:493324-493627	303	both_correct	no_call	no_call			
 sra.CIH	S288C#0#chrXIV:500141-512587	12446	both_correct	both_correct				
 sra.CIH	S288C#0#chrXIV:512587-512606	19	no_call	no_call	no_call			
-sra.CIH	S288C#0#chrXIV:512606-561598	48992	one_correct	none_correct	no_candidate	split		15
+sra.CIH	S288C#0#chrXIV:512606-561598	48992	both_correct	none_correct	no_candidate	split		15
 sra.CIH	S288C#0#chrXIV:561598-561617	19	no_call	no_call	no_call			
 sra.CIH	S288C#0#chrXIV:561617-563583	1966	one_correct	none_correct	no_candidate	covers		21
 sra.CIH	S288C#0#chrXIV:563583-569621	6038	both_correct	one_correct	lower_score		3	15
@@ -2793,7 +2793,7 @@ sra.CIH	S288C#0#chrXVI:702295-769325	67030	both_correct	both_correct
 sra.CIH	S288C#0#chrXVI:731477-744706	13229	one_correct	none_correct	lower_score		15	28
 sra.CIH	S288C#0#chrXVI:769325-769553	228	no_call	no_call	no_call			
 sra.CIH	S288C#0#chrXVI:769553-769856	303	both_correct	no_call	no_call			
-sra.CIH	S288C#0#chrXVI:769856-804766	34910	one_correct	one_correct	no_candidate	split		15
+sra.CIH	S288C#0#chrXVI:769856-804766	34910	both_correct	one_correct	no_candidate	split		15
 sra.CIH	S288C#0#chrXVI:804766-810902	6136	none_correct	one_correct	lower_score		7	21
 sra.CIH	S288C#0#chrXVI:810902-844579	33677	both_correct	both_correct				
 sra.CIH	S288C#0#chrXVI:819650-819961	311	none_correct	no_call	no_call			
@@ -2805,7 +2805,7 @@ sra.CIH	S288C#0#chrXVI:880728-932767	52039	both_correct	both_correct
 sra.CIH	S288C#0#chrXVI:932767-943077	10310	both_correct	none_correct	no_candidate	short		10
 sra.CIH	S288C#0#chrXVI:96904-98680	1776	both_correct	both_correct				
 sra.CIH.sub	S288C#0#chrI:0-100174	100174	both_correct	none_correct	no_candidate	covers		3
-sra.CIH.sub	S288C#0#chrI:100174-204079	103905	one_correct	none_correct	no_candidate	split		15
+sra.CIH.sub	S288C#0#chrI:100174-204079	103905	both_correct	none_correct	no_candidate	split		15
 sra.CIH.sub	S288C#0#chrI:204079-219929	15850	one_correct	none_correct	no_candidate	split		6
 sra.CIH.sub	S288C#0#chrII:0-7908	7908	none_correct	no_call	no_call			
 sra.CIH.sub	S288C#0#chrII:100160-198154	97994	both_correct	both_correct				
@@ -2977,7 +2977,7 @@ sra.CIH.sub	S288C#0#chrVII:829162-900165	71003	both_correct	one_correct	no_candi
 sra.CIH.sub	S288C#0#chrVII:857552-857856	304	both_correct	no_call	no_call			
 sra.CIH.sub	S288C#0#chrVII:876523-876829	306	one_correct	no_call	no_call			
 sra.CIH.sub	S288C#0#chrVII:876829-879185	2356	both_correct	both_correct				
-sra.CIH.sub	S288C#0#chrVII:900165-1076761	176596	one_correct	none_correct	no_candidate	split		10
+sra.CIH.sub	S288C#0#chrVII:900165-1076761	176596	both_correct	none_correct	no_candidate	split		10
 sra.CIH.sub	S288C#0#chrVII:931318-931373	55	no_call	no_call	no_call			
 sra.CIH.sub	S288C#0#chrVII:931373-932008	635	one_correct	no_call	no_call			
 sra.CIH.sub	S288C#0#chrVII:932008-932358	350	both_correct	no_call	no_call			
@@ -2986,7 +2986,7 @@ sra.CIH.sub	S288C#0#chrVIII:147133-147183	50	both_correct	no_call	no_call
 sra.CIH.sub	S288C#0#chrVIII:147183-147272	89	one_correct	no_call	no_call			
 sra.CIH.sub	S288C#0#chrVIII:147272-147293	21	no_call	no_call	no_call			
 sra.CIH.sub	S288C#0#chrVIII:147293-200167	52874	both_correct	one_correct	no_candidate	short		21
-sra.CIH.sub	S288C#0#chrVIII:200167-300169	100002	one_correct	none_correct	no_candidate	split		15
+sra.CIH.sub	S288C#0#chrVIII:200167-300169	100002	both_correct	none_correct	no_candidate	split		15
 sra.CIH.sub	S288C#0#chrVIII:248365-248695	330	both_correct	no_call	no_call			
 sra.CIH.sub	S288C#0#chrVIII:256229-256554	325	both_correct	no_call	no_call			
 sra.CIH.sub	S288C#0#chrVIII:300169-400167	99998	both_correct	both_correct				
@@ -3165,7 +3165,7 @@ sra.CIH.sub	S288C#0#chrXIV:436469-436772	303	both_correct	no_call	no_call
 sra.CIH.sub	S288C#0#chrXIV:493324-493627	303	both_correct	no_call	no_call			
 sra.CIH.sub	S288C#0#chrXIV:500141-512587	12446	both_correct	both_correct				
 sra.CIH.sub	S288C#0#chrXIV:512587-512606	19	no_call	no_call	no_call			
-sra.CIH.sub	S288C#0#chrXIV:512606-561598	48992	one_correct	none_correct	no_candidate	split		15
+sra.CIH.sub	S288C#0#chrXIV:512606-561598	48992	both_correct	none_correct	no_candidate	split		15
 sra.CIH.sub	S288C#0#chrXIV:561598-561617	19	no_call	no_call	no_call			
 sra.CIH.sub	S288C#0#chrXIV:561617-563583	1966	one_correct	none_correct	no_candidate	covers		21
 sra.CIH.sub	S288C#0#chrXIV:563583-569621	6038	both_correct	one_correct	lower_score		3	15
@@ -3256,7 +3256,7 @@ sra.CIH.sub	S288C#0#chrXVI:702295-769325	67030	both_correct	both_correct
 sra.CIH.sub	S288C#0#chrXVI:731477-744706	13229	none_correct	none_correct	lower_score		15	28
 sra.CIH.sub	S288C#0#chrXVI:769325-769553	228	no_call	no_call	no_call			
 sra.CIH.sub	S288C#0#chrXVI:769553-769856	303	no_call	no_call	no_call			
-sra.CIH.sub	S288C#0#chrXVI:769856-804766	34910	one_correct	one_correct	no_candidate	split		15
+sra.CIH.sub	S288C#0#chrXVI:769856-804766	34910	both_correct	one_correct	no_candidate	split		15
 sra.CIH.sub	S288C#0#chrXVI:804766-810902	6136	none_correct	one_correct	lower_score		7	21
 sra.CIH.sub	S288C#0#chrXVI:810902-844579	33677	both_correct	both_correct				
 sra.CIH.sub	S288C#0#chrXVI:819650-819961	311	none_correct	no_call	no_call			
@@ -3268,7 +3268,7 @@ sra.CIH.sub	S288C#0#chrXVI:880728-932767	52039	both_correct	both_correct
 sra.CIH.sub	S288C#0#chrXVI:932767-943077	10310	both_correct	none_correct	no_candidate	short		10
 sra.CIH.sub	S288C#0#chrXVI:96904-98680	1776	both_correct	both_correct				
 ctl.CIH-ScRAP	S288C#0#chrI:0-100174	100174	both_correct	none_correct	no_candidate	covers		3
-ctl.CIH-ScRAP	S288C#0#chrI:100174-204079	103905	one_correct	none_correct	no_candidate	split		15
+ctl.CIH-ScRAP	S288C#0#chrI:100174-204079	103905	both_correct	none_correct	no_candidate	split		15
 ctl.CIH-ScRAP	S288C#0#chrI:204079-219929	15850	one_correct	none_correct	no_candidate	split		6
 ctl.CIH-ScRAP	S288C#0#chrII:0-7908	7908	none_correct	no_call	no_call			
 ctl.CIH-ScRAP	S288C#0#chrII:100160-198154	97994	both_correct	both_correct				
@@ -3440,7 +3440,7 @@ ctl.CIH-ScRAP	S288C#0#chrVII:829162-900165	71003	both_correct	one_correct	no_can
 ctl.CIH-ScRAP	S288C#0#chrVII:857552-857856	304	both_correct	no_call	no_call			
 ctl.CIH-ScRAP	S288C#0#chrVII:876523-876829	306	one_correct	no_call	no_call			
 ctl.CIH-ScRAP	S288C#0#chrVII:876829-879185	2356	both_correct	both_correct				
-ctl.CIH-ScRAP	S288C#0#chrVII:900165-1076761	176596	one_correct	none_correct	no_candidate	split		10
+ctl.CIH-ScRAP	S288C#0#chrVII:900165-1076761	176596	both_correct	none_correct	no_candidate	split		10
 ctl.CIH-ScRAP	S288C#0#chrVII:931318-931373	55	no_call	no_call	no_call			
 ctl.CIH-ScRAP	S288C#0#chrVII:931373-932008	635	one_correct	no_call	no_call			
 ctl.CIH-ScRAP	S288C#0#chrVII:932008-932358	350	one_correct	no_call	no_call			
@@ -3449,7 +3449,7 @@ ctl.CIH-ScRAP	S288C#0#chrVIII:147133-147183	50	both_correct	no_call	no_call
 ctl.CIH-ScRAP	S288C#0#chrVIII:147183-147272	89	one_correct	no_call	no_call			
 ctl.CIH-ScRAP	S288C#0#chrVIII:147272-147293	21	no_call	no_call	no_call			
 ctl.CIH-ScRAP	S288C#0#chrVIII:147293-200167	52874	both_correct	one_correct	no_candidate	short		21
-ctl.CIH-ScRAP	S288C#0#chrVIII:200167-300169	100002	one_correct	none_correct	no_candidate	split		15
+ctl.CIH-ScRAP	S288C#0#chrVIII:200167-300169	100002	both_correct	none_correct	no_candidate	split		15
 ctl.CIH-ScRAP	S288C#0#chrVIII:248365-248695	330	both_correct	no_call	no_call			
 ctl.CIH-ScRAP	S288C#0#chrVIII:256229-256554	325	both_correct	no_call	no_call			
 ctl.CIH-ScRAP	S288C#0#chrVIII:300169-400167	99998	both_correct	both_correct				
@@ -3628,7 +3628,7 @@ ctl.CIH-ScRAP	S288C#0#chrXIV:436469-436772	303	both_correct	no_call	no_call
 ctl.CIH-ScRAP	S288C#0#chrXIV:493324-493627	303	both_correct	no_call	no_call			
 ctl.CIH-ScRAP	S288C#0#chrXIV:500141-512587	12446	both_correct	both_correct				
 ctl.CIH-ScRAP	S288C#0#chrXIV:512587-512606	19	no_call	no_call	no_call			
-ctl.CIH-ScRAP	S288C#0#chrXIV:512606-561598	48992	one_correct	none_correct	no_candidate	split		15
+ctl.CIH-ScRAP	S288C#0#chrXIV:512606-561598	48992	both_correct	none_correct	no_candidate	split		15
 ctl.CIH-ScRAP	S288C#0#chrXIV:561598-561617	19	no_call	no_call	no_call			
 ctl.CIH-ScRAP	S288C#0#chrXIV:561617-563583	1966	one_correct	none_correct	no_candidate	covers		21
 ctl.CIH-ScRAP	S288C#0#chrXIV:563583-569621	6038	both_correct	one_correct	lower_score		3	15
@@ -3681,7 +3681,7 @@ ctl.CIH-ScRAP	S288C#0#chrXV:710155-710425	270	both_correct	no_call	no_call
 ctl.CIH-ScRAP	S288C#0#chrXV:710425-800141	89716	both_correct	both_correct				
 ctl.CIH-ScRAP	S288C#0#chrXV:800141-900134	99993	both_correct	both_correct				
 ctl.CIH-ScRAP	S288C#0#chrXV:854111-854715	604	both_correct	no_call	no_call			
-ctl.CIH-ScRAP	S288C#0#chrXV:900134-1070166	170032	one_correct	both_correct				
+ctl.CIH-ScRAP	S288C#0#chrXV:900134-1070166	170032	both_correct	both_correct				
 ctl.CIH-ScRAP	S288C#0#chrXV:91959-113714	21755	one_correct	both_correct				
 ctl.CIH-ScRAP	S288C#0#chrXV:970224-970243	19	no_call	no_call	no_call			
 ctl.CIH-ScRAP	S288C#0#chrXV:970243-980512	10269	both_correct	one_correct	lower_score		3	28
@@ -3719,7 +3719,7 @@ ctl.CIH-ScRAP	S288C#0#chrXVI:702295-769325	67030	both_correct	both_correct
 ctl.CIH-ScRAP	S288C#0#chrXVI:731477-744706	13229	one_correct	none_correct	lower_score		15	28
 ctl.CIH-ScRAP	S288C#0#chrXVI:769325-769553	228	no_call	no_call	no_call			
 ctl.CIH-ScRAP	S288C#0#chrXVI:769553-769856	303	both_correct	no_call	no_call			
-ctl.CIH-ScRAP	S288C#0#chrXVI:769856-804766	34910	one_correct	one_correct	no_candidate	split		15
+ctl.CIH-ScRAP	S288C#0#chrXVI:769856-804766	34910	both_correct	one_correct	no_candidate	split		15
 ctl.CIH-ScRAP	S288C#0#chrXVI:804766-810902	6136	none_correct	one_correct	lower_score		7	21
 ctl.CIH-ScRAP	S288C#0#chrXVI:810902-844579	33677	both_correct	both_correct				
 ctl.CIH-ScRAP	S288C#0#chrXVI:819650-819961	311	none_correct	no_call	no_call			
@@ -3892,7 +3892,7 @@ pos.AIS.10	S288C#0#chrVII:857552-857856	304	one_correct	no_call	no_call
 pos.AIS.10	S288C#0#chrVII:876523-876829	306	one_correct	no_call	no_call			
 pos.AIS.10	S288C#0#chrVII:876829-879185	2356	one_correct	one_correct	no_candidate	short		21
 pos.AIS.10	S288C#0#chrVII:900165-1076761	176596	both_correct	one_correct	no_candidate	short		10
-pos.AIS.10	S288C#0#chrVIII:0-12806	12806	one_correct	no_call	no_call			
+pos.AIS.10	S288C#0#chrVIII:0-12806	12806	both_correct	no_call	no_call			
 pos.AIS.10	S288C#0#chrVIII:12338-12641	303	no_call	no_call	no_call			
 pos.AIS.10	S288C#0#chrVIII:12806-12833	27	no_call	no_call	no_call			
 pos.AIS.10	S288C#0#chrVIII:12833-12888	55	no_call	no_call	no_call			
@@ -4326,7 +4326,7 @@ pos.AIS.30	S288C#0#chrVII:857552-857856	304	one_correct	no_call	no_call
 pos.AIS.30	S288C#0#chrVII:876523-876829	306	one_correct	no_call	no_call			
 pos.AIS.30	S288C#0#chrVII:876829-879185	2356	one_correct	one_correct	no_candidate	short		21
 pos.AIS.30	S288C#0#chrVII:900165-1076761	176596	both_correct	one_correct	no_candidate	short		10
-pos.AIS.30	S288C#0#chrVIII:0-12806	12806	one_correct	no_call	no_call			
+pos.AIS.30	S288C#0#chrVIII:0-12806	12806	both_correct	no_call	no_call			
 pos.AIS.30	S288C#0#chrVIII:12338-12641	303	no_call	no_call	no_call			
 pos.AIS.30	S288C#0#chrVIII:12806-12833	27	no_call	no_call	no_call			
 pos.AIS.30	S288C#0#chrVIII:12833-12888	55	no_call	no_call	no_call			

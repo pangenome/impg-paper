@@ -1,0 +1,17 @@
+regions	326
+same names d w	326
+graph cand	25369
+syng cand	25606
+qv seqs	25369
+graph names = qv names	326
+syng cand without graph cand	207
+graph cand with 1 syng	25315
+graph cand with >1 syng	42
+graph cand without syng	12
+graph cand without qv	0
+graph cand not 1:1 qv	0
+syng cand without qv	207
+qv seqs not a graph cand	0
+overlap under 0.9 of the longer	175
+syng without graph 37 [('chr1_1020120_1058573', 2, 78, 76), ('chr1_155184370_155194793', 2, 78, 76), ('chr1_161649046_161681047', 57, 135, 78), ('chr1_215005775_215237179', 1, 78, 77), ('chr10_101354033_101557321', 1, 78, 77), ('chr10_133402347_133439193', 14, 92, 78), ('chr10_133440691_133588901', 1, 79, 78), ('chr11_1074875_1110511', 1, 78, 77), ('chr12_121839527_121871860', 2, 78, 76), ('chr14_105140519_105169057', 1, 78, 77), ('chr16_76429_86429', 1, 77, 76), ('chr16_152245_166764', 1, 77, 76)]
+graph without syng 5 [('chr1_204188416_204198621', 1, 77, 78), ('chr22_42122284_42152960', 1, 77, 78), ('chr3_195714628_195747397', 2, 118, 92), ('chr6_32484347_32603538', 2, 76, 78), ('chr6_32652603_32669077', 6, 72, 60)]

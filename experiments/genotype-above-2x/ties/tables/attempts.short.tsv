@@ -1,0 +1,87 @@
+input	people	script	what_changed	tune_1X	tune_2X	tune_5X	tune_30X	tune_repaired/spoiled_1X	tune_repaired/spoiled_2X	tune_repaired/spoiled_5X	tune_repaired/spoiled_30X	hold_1X	hold_2X	hold_5X	hold_30X	hold_repaired/spoiled_1X	hold_repaired/spoiled_2X	hold_repaired/spoiled_5X	hold_repaired/spoiled_30X	tune_5X+30X_against_mate-pairs	decision
+COSIGT	in the panel	stored	stored calls	9839	10671	11232	11543	-	-	-	-	9766	10698	11294	11570	-	-	-	-	-	reference
+Locityper	in the panel	stored	stored calls	8679	10592	11716	12109	-	-	-	-	8475	10538	11698	12081	-	-	-	-	-	reference
+impg FastGA	in the panel	final	impg today	10282	10962	11391	11616	0/0	0/0	0/0	0/0	10234	10970	11398	11623	0/0	0/0	0/0	0/0	-1307	reference
+impg FastGA	in the panel	final	near ties (graphs: cosine within 0.1, SYNG: all pairs) by the likelihood of mate pairs, E 0.05, Q 0.5	11437	11871	12117	12197	1224/203	915/108	697/58	536/31	11322	11810	12067	12172	1275/277	923/165	692/100	541/67	+0	kept, fixed before the look at hold
+impg FastGA	in the panel	final	ties (1e-10) by the likelihood of mate pairs, E 0.05, Q 0.5	10399	11198	11749	12066	224/117	291/85	356/49	409/22	10371	11221	11806	12127	281/155	324/99	403/47	458/23	-499	kept, fixed before the look at hold
+impg FastGA	in the panel	final	counts only: hidden edges x complexity^8 in the cosine, near ties (0.003) by the cosine of the hidden edges	10639	11256	11693	11916	571/257	487/218	402/140	368/93	10466	11181	11615	11846	558/327	461/259	434/225	373/163	-705	kept, fixed before the look at hold
+impg FastGA	in the panel	final	best pair of the panel	12318	12318	12318	12318	-	-	-	-	12330	12330	12330	12330	-	-	-	-	+322	reference
+impg wfmash	in the panel	final	impg today	10357	11008	11420	11638	0/0	0/0	0/0	0/0	10265	10966	11401	11641	0/0	0/0	0/0	0/0	-1227	reference
+impg wfmash	in the panel	final	near ties (graphs: cosine within 0.1, SYNG: all pairs) by the likelihood of mate pairs, E 0.05, Q 0.5	11423	11852	12099	12186	1173/217	880/121	668/66	522/44	11325	11812	12067	12177	1243/284	925/171	694/103	531/67	+0	kept, fixed before the look at hold
+impg wfmash	in the panel	final	ties (1e-10) by the likelihood of mate pairs, E 0.05, Q 0.5	10476	11243	11778	12082	227/118	290/84	356/47	406/22	10404	11209	11800	12145	275/149	312/96	397/46	458/22	-425	kept, fixed before the look at hold
+impg wfmash	in the panel	final	counts only: hidden edges x complexity^8 in the cosine, near ties (0.003) by the cosine of the hidden edges	10671	11291	11697	11926	539/258	486/220	391/144	363/103	10533	11242	11669	11885	586/326	511/247	476/218	394/161	-662	kept, fixed before the look at hold
+impg wfmash	in the panel	final	best pair of the panel	12318	12318	12318	12318	-	-	-	-	12330	12330	12330	12330	-	-	-	-	+351	reference
+impg SYNG	in the panel	final	impg today	9852	10733	11351	11710	0/0	0/0	0/0	0/0	9725	10684	11402	11819	0/0	0/0	0/0	0/0	-967	reference
+impg SYNG	in the panel	final	near ties (graphs: cosine within 0.1, SYNG: all pairs) by the likelihood of mate pairs, E 0.05, Q 0.5	10838	11554	11924	12104	1287/367	990/218	659/134	442/91	10702	11451	11862	12028	1370/452	1020/301	642/214	374/191	+0	kept, fixed before the look at hold
+impg SYNG	in the panel	final	ties (1e-10) by the likelihood of mate pairs, E 0.05, Q 0.5	9855	10734	11352	11714	4/1	4/3	5/4	6/2	9727	10688	11406	11825	8/6	6/3	7/3	9/3	-962	dropped
+impg SYNG	in the panel	final	best pair of the panel	12309	12309	12309	12309	-	-	-	-	12329	12329	12329	12329	-	-	-	-	+590	reference
+impg FastGA	own sequences removed	final	impg today	6522	6901	7164	7315	0/0	0/0	0/0	0/0	6562	6970	7237	7403	0/0	0/0	0/0	0/0	-951	reference
+impg FastGA	own sequences removed	final	near ties (graphs: cosine within 0.1, SYNG: all pairs) by the likelihood of mate pairs, E 0.05, Q 0.5	7151	7462	7680	7750	891/327	760/256	647/184	560/163	7143	7541	7772	7862	938/395	788/276	681/209	559/160	+0	kept, fixed before the look at hold
+impg FastGA	own sequences removed	final	ties (1e-10) by the likelihood of mate pairs, E 0.05, Q 0.5	6566	7029	7399	7572	159/122	209/102	271/66	282/55	6631	7122	7523	7744	226/161	257/124	309/69	341/48	-459	kept, fixed before the look at hold
+impg FastGA	own sequences removed	final	counts only: hidden edges x complexity^8 in the cosine, near ties (0.003) by the cosine of the hidden edges	6785	7173	7424	7571	467/235	448/205	391/164	364/131	6779	7194	7453	7609	495/285	436/222	418/215	367/173	-435	kept, fixed before the look at hold
+impg FastGA	own sequences removed	final	best pair of the panel	8436	8436	8436	8436	-	-	-	-	8570	8570	8570	8570	-	-	-	-	+1442	reference
+impg wfmash	own sequences removed	final	impg today	6573	6946	7197	7339	0/0	0/0	0/0	0/0	6584	6991	7253	7421	0/0	0/0	0/0	0/0	-868	reference
+impg wfmash	own sequences removed	final	near ties (graphs: cosine within 0.1, SYNG: all pairs) by the likelihood of mate pairs, E 0.05, Q 0.5	7134	7445	7665	7739	851/346	721/269	616/190	535/167	7136	7545	7769	7864	909/398	779/287	669/217	551/168	+0	kept, fixed before the look at hold
+impg wfmash	own sequences removed	final	ties (1e-10) by the likelihood of mate pairs, E 0.05, Q 0.5	6621	7077	7432	7593	160/119	207/96	269/62	277/52	6659	7141	7526	7761	219/150	247/117	295/67	340/47	-379	kept, fixed before the look at hold
+impg wfmash	own sequences removed	final	counts only: hidden edges x complexity^8 in the cosine, near ties (0.003) by the cosine of the hidden edges	6790	7169	7430	7574	429/230	414/211	380/168	360/142	6835	7229	7516	7670	517/276	466/236	454/212	407/174	-400	kept, fixed before the look at hold
+impg wfmash	own sequences removed	final	best pair of the panel	8436	8436	8436	8436	-	-	-	-	8570	8570	8570	8570	-	-	-	-	+1468	reference
+impg SYNG	own sequences removed	final	impg today	6361	6885	7311	7565	0/0	0/0	0/0	0/0	6370	6953	7419	7686	0/0	0/0	0/0	0/0	-245	reference
+impg SYNG	own sequences removed	final	near ties (graphs: cosine within 0.1, SYNG: all pairs) by the likelihood of mate pairs, E 0.05, Q 0.5	6729	7174	7479	7642	828/477	658/380	460/297	345/272	6692	7261	7594	7742	883/564	716/427	481/316	346/300	+0	kept, fixed before the look at hold
+impg SYNG	own sequences removed	final	ties (1e-10) by the likelihood of mate pairs, E 0.05, Q 0.5	6364	6885	7312	7568	4/1	4/4	5/4	4/1	6372	6957	7421	7697	8/6	7/4	5/3	14/3	-241	dropped
+impg SYNG	own sequences removed	final	best pair of the panel	8430	8430	8430	8430	-	-	-	-	8570	8570	8570	8570	-	-	-	-	+1739	reference
+impg FastGA	in the panel	v1	ties: cosine all nodes and edges	10388	11091	11606	11884	203/110	222/106	263/75	307/69	-	-	-	-	-	-	-	-	-824	dropped
+impg FastGA	in the panel	v1	ties: cosine hidden edges	10393	11094	11619	11908	201/105	221/101	273/74	316/57	-	-	-	-	-	-	-	-	-787	dropped
+impg FastGA	in the panel	v1	ties: Poisson hidden nodes background 0.05	10272	10994	11494	11766	181/187	209/187	251/159	279/141	-	-	-	-	-	-	-	-	-1054	dropped
+impg FastGA	in the panel	v1	ties: total bases all nodes	10143	10834	11288	11504	118/237	122/240	150/238	150/247	-	-	-	-	-	-	-	-	-1522	dropped
+impg FastGA	in the panel	v1	soft mask 0.03	10449	11175	11627	11887	297/146	319/129	311/109	328/88	-	-	-	-	-	-	-	-	-800	dropped
+impg FastGA	in the panel	v1	soft mask 1	10169	10810	11301	11579	680/778	510/644	400/473	345/363	-	-	-	-	-	-	-	-	-1434	dropped
+impg FastGA	in the panel	v9	nodes and edges: low complexity 0, copies 1	10329	11007	11423	11624	49/12	41/5	32/5	12/5	-	-	-	-	-	-	-	-	-1267	dropped
+impg FastGA	in the panel	v9	nodes and edges: low complexity 0.03, copies 0	10432	11139	11609	11876	263/130	282/125	291/104	317/86	-	-	-	-	-	-	-	-	-829	dropped
+impg FastGA	in the panel	v9	nodes and edges: low complexity 1, copies 0	10251	10878	11384	11643	652/677	489/568	395/394	343/308	-	-	-	-	-	-	-	-	-1287	dropped
+impg FastGA	in the panel	v9	edges only: low complexity 0.03, copies 0.1	10470	11171	11643	11893	290/122	306/120	310/94	329/81	-	-	-	-	-	-	-	-	-778	dropped
+impg FastGA	in the panel	v9	hidden under complexity 0.95, copies used	10434	11096	11475	11664	264/133	188/64	120/44	69/22	-	-	-	-	-	-	-	-	-1175	dropped
+impg FastGA	in the panel	v9	edges only: weight complexity ^ 8, copies used	10591	11236	11653	11886	474/201	407/162	342/117	329/82	-	-	-	-	-	-	-	-	-775	alive, not taken to hold
+impg FastGA	in the panel	v6	within 0.1: reads, e 0.05, length x 0.5	11397	11843	12079	12163	1195/212	895/118	672/67	525/50	-	-	-	-	-	-	-	-	-72	dropped
+impg FastGA	in the panel	v6	within 0.1: pairs, e 0.05, length x 1	11422	11844	12089	12157	1211/201	897/114	675/56	512/39	-	-	-	-	-	-	-	-	-68	dropped
+impg wfmash	in the panel	v1	ties: cosine all nodes and edges	10444	11131	11626	11904	202/121	243/125	275/87	309/68	-	-	-	-	-	-	-	-	-755	dropped
+impg wfmash	in the panel	v1	ties: cosine hidden edges	10451	11160	11655	11935	209/123	257/114	289/78	328/62	-	-	-	-	-	-	-	-	-695	dropped
+impg wfmash	in the panel	v1	ties: Poisson hidden nodes background 0.05	10345	11065	11546	11807	173/182	222/175	261/151	281/136	-	-	-	-	-	-	-	-	-932	dropped
+impg wfmash	in the panel	v1	ties: total bases all nodes	10209	10885	11316	11533	115/243	124/235	143/235	147/240	-	-	-	-	-	-	-	-	-1436	dropped
+impg wfmash	in the panel	v1	soft mask 0.03	10452	11166	11602	11879	261/170	304/156	298/135	321/102	-	-	-	-	-	-	-	-	-804	dropped
+impg wfmash	in the panel	v1	soft mask 1	10048	10703	11190	11448	634/878	491/755	388/576	323/473	-	-	-	-	-	-	-	-	-1647	dropped
+impg wfmash	in the panel	v9	nodes and edges: low complexity 0, copies 1	10352	11011	11422	11636	4/8	9/7	4/2	1/3	-	-	-	-	-	-	-	-	-1227	dropped
+impg wfmash	in the panel	v9	nodes and edges: low complexity 0.03, copies 0	10463	11177	11626	11898	248/148	292/134	297/111	318/83	-	-	-	-	-	-	-	-	-761	dropped
+impg wfmash	in the panel	v9	nodes and edges: low complexity 1, copies 0	10192	10851	11323	11573	631/759	502/636	386/454	326/368	-	-	-	-	-	-	-	-	-1389	dropped
+impg wfmash	in the panel	v9	edges only: low complexity 0.03, copies 0.1	10464	11177	11631	11890	258/156	301/143	298/107	322/96	-	-	-	-	-	-	-	-	-764	dropped
+impg wfmash	in the panel	v9	hidden under complexity 0.95, copies used	10442	11089	11470	11674	208/132	152/75	89/42	57/21	-	-	-	-	-	-	-	-	-1141	dropped
+impg wfmash	in the panel	v9	edges only: weight complexity ^ 8, copies used	10613	11250	11662	11904	440/209	405/180	344/126	330/92	-	-	-	-	-	-	-	-	-719	alive, not taken to hold
+impg wfmash	in the panel	v6	within 0.1: reads, e 0.05, length x 0.5	11377	11802	12053	12148	1143/227	848/138	645/86	510/65	-	-	-	-	-	-	-	-	-84	dropped
+impg wfmash	in the panel	v6	within 0.1: pairs, e 0.05, length x 1	11413	11834	12085	12162	1164/215	867/121	648/54	498/40	-	-	-	-	-	-	-	-	-38	dropped
+impg SYNG	in the panel	v1	ties: cosine all nodes and edges	9856	10734	11352	11711	5/1	2/1	3/2	4/3	-	-	-	-	-	-	-	-	-965	dropped
+impg SYNG	in the panel	v1	ties: cosine hidden edges	9855	10735	11354	11712	4/1	3/1	6/3	5/3	-	-	-	-	-	-	-	-	-962	dropped
+impg SYNG	in the panel	v1	ties: Poisson hidden nodes background 0.05	9854	10732	11349	11708	3/1	1/2	1/3	1/3	-	-	-	-	-	-	-	-	-971	dropped
+impg SYNG	in the panel	v1	ties: total bases all nodes	9852	10730	11350	11706	3/3	3/6	3/4	1/5	-	-	-	-	-	-	-	-	-972	dropped
+impg SYNG	in the panel	v1	soft mask 0.03	9868	10738	11357	11712	30/15	16/11	18/12	10/8	-	-	-	-	-	-	-	-	-959	dropped
+impg SYNG	in the panel	v1	soft mask 1	9768	10631	11254	11583	173/254	130/226	86/178	47/169	-	-	-	-	-	-	-	-	-1191	dropped
+impg FastGA	in the panel	v12	sum: mask of impg, C 0.3, e 0.03, length x 0.5	11484	11862	12107	12191	1213/147	907/104	689/59	538/38	-	-	-	-	-	-	-	-	-16	alive, not taken to hold
+impg FastGA	own sequences removed	v12	sum: mask of impg, C 0.3, e 0.03, length x 0.5	7193	7444	7654	7707	868/267	722/231	622/182	521/161	-	-	-	-	-	-	-	-	-69	alive, not taken to hold
+impg FastGA	in the panel	v12	reads: mask of impg, within 2, e 0.05, length x 0.6	11423	11854	12093	12172	1230/221	914/121	695/76	535/51	-	-	-	-	-	-	-	-	-49	dropped
+impg FastGA	own sequences removed	v12	reads: mask of impg, within 2, e 0.05, length x 0.6	7136	7447	7662	7740	899/345	763/268	647/197	565/172	-	-	-	-	-	-	-	-	-28	dropped
+impg FastGA	in the panel	v12	counts: mask of impg, within 0.003 by hidden edges	10479	11140	11650	11925	372/192	337/173	352/122	362/83	-	-	-	-	-	-	-	-	-739	dropped
+impg FastGA	own sequences removed	v12	counts: mask of impg, within 0.003 by hidden edges	6657	7048	7386	7568	299/180	291/162	325/135	324/104	-	-	-	-	-	-	-	-	-476	dropped
+impg FastGA	in the panel	why	near ties: all parts	11437	11871	12117	12197	1224/203	915/108	697/58	536/31	-	-	-	-	-	-	-	-	+0	measurement
+impg FastGA	in the panel	why	near ties: only mate pairs and words without a hidden node	10321	11017	11319	11483	645/598	448/391	220/277	93/210	-	-	-	-	-	-	-	-	-1512	measurement
+impg FastGA	in the panel	why	near ties: only mate pairs and words with a hidden node	10686	11431	11926	12113	1049/718	822/434	671/211	530/106	-	-	-	-	-	-	-	-	-275	measurement
+impg FastGA	in the panel	why	near ties: only the mates that no candidate holds	11007	11486	11789	11933	1111/491	834/385	634/298	505/255	-	-	-	-	-	-	-	-	-592	measurement
+impg FastGA	in the panel	why	near ties: only copies and number of words	6687	7296	7884	8311	259/3698	202/3705	167/3523	139/3298	-	-	-	-	-	-	-	-	-8119	measurement
+impg FastGA	in the panel	why	near ties: without the number of words	11455	11824	12056	12145	1227/182	897/125	667/86	528/77	-	-	-	-	-	-	-	-	-113	measurement
+impg FastGA	in the panel	why	near ties: without the copies and the number of words of mate pairs with a hidden node	11337	11779	12029	12126	1181/230	871/135	649/81	513/72	-	-	-	-	-	-	-	-	-159	measurement
+impg FastGA	in the panel	why	near ties: single reads	11397	11843	12079	12163	1195/212	895/118	672/67	525/50	-	-	-	-	-	-	-	-	-72	measurement
+impg SYNG	in the panel	why	near ties: all parts	10838	11554	11924	12104	1287/367	990/218	659/134	442/91	-	-	-	-	-	-	-	-	+0	measurement
+impg SYNG	in the panel	why	near ties: only mate pairs and words without a hidden node	10574	11333	11792	12041	1200/500	912/329	619/203	431/132	-	-	-	-	-	-	-	-	-195	measurement
+impg SYNG	in the panel	why	near ties: only mate pairs and words with a hidden node	5570	6989	8463	9818	323/3537	298/3219	247/2680	200/1882	-	-	-	-	-	-	-	-	-5747	measurement
+impg SYNG	in the panel	why	near ties: only the mates that no candidate holds	10608	11141	11460	11602	1233/537	924/564	604/542	395/549	-	-	-	-	-	-	-	-	-966	measurement
+impg SYNG	in the panel	why	near ties: only copies and number of words	5913	6285	6498	6625	216/3779	142/4230	82/4628	53/4888	-	-	-	-	-	-	-	-	-10905	measurement
+impg SYNG	in the panel	why	near ties: without the number of words	10912	11507	11858	12004	1306/317	981/249	657/187	439/177	-	-	-	-	-	-	-	-	-166	measurement
+impg SYNG	in the panel	why	near ties: without the copies and the number of words of mate pairs with a hidden node	10808	11526	11911	12096	1286/395	990/246	664/151	443/102	-	-	-	-	-	-	-	-	-21	measurement
+impg SYNG	in the panel	why	near ties: single reads	10809	11473	11838	12012	1269/370	951/253	634/173	408/125	-	-	-	-	-	-	-	-	-178	measurement

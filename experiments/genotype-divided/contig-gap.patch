@@ -1,0 +1,39 @@
+diff --git a/src/commands/genotype.rs b/src/commands/genotype.rs
+index 967d608..d7d4e99 100644
+--- a/src/commands/genotype.rs
++++ b/src/commands/genotype.rs
+@@ -675,6 +675,18 @@ fn unique_anchor_extent(
+     }
+ }
+ 
++/// Largest stretch of the region that no contig of a divided haplotype covers between its first and its last contig.
++fn contig_gap(c: &HaplotypeCandidate) -> u64 {
++    let mut parts: Vec<(u64, u64)> = c.parts().filter_map(|p| p.piece).collect();
++    parts.sort_unstable();
++    let (mut end, mut gap) = (parts.first().map_or(0, |p| p.1), 0);
++    for (from, to) in parts {
++        gap = gap.max(from.saturating_sub(end));
++        end = end.max(to);
++    }
++    gap
++}
++
+ /// Keep the candidates with at least `min_ratio` times the anchors of the
+ /// best-anchored one, and with `paralogs` = false also at least half of the
+ /// anchors of the best copy of their haplotype: a copy that shares a small
+@@ -730,10 +742,13 @@ fn retain_anchor_ratio(
+         c.parts().map(|p| p.anchors).sum::<usize>() as f64 >= least
+             && c.parts().map(|p| p.query_span_fraction).sum::<f64>() >= min_span
+     }));
++    // Trial: a divided haplotype is a candidate only when its contigs miss at most this many bases of the region between them
++    let most: u64 = std::env::var("IMPG_CONTIG_GAP").map_or(u64::MAX, |v| v.parse().expect("IMPG_CONTIG_GAP is a number"));
+     for (i, c) in std::mem::take(candidates).into_iter().enumerate() {
+-        if keep[i] {
++        let apart = !c.rest.is_empty() && contig_gap(&c) > most;
++        if keep[i] && !apart {
+             candidates.push(c);
+-        } else if i >= own_best {
++        } else if if apart { std::env::var_os("IMPG_CONTIG_GAP_MASK").is_none() } else { i >= own_best } {
+             cut.push(c);
+         }
+     }

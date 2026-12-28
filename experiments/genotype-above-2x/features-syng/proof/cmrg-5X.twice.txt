@@ -1,0 +1,11 @@
+cmrg-5X: syncmers after the mask. Person-syncmer counts that a repeat in one read would raise 14111 of 26443733 above 0 (0.053%), 37573 copies not counted against 90226280 counted, on 1975 of 1241899 syncmers, in 3173 of 12388 person-regions, 148 of 326 regions. Syncmers with two copies or more on a candidate 53865, copies not counted on them 36946
+chr12_7188685_7218574	copies not counted 2109	counted 155324	syncmers 31 of 2467
+chr17_1003102_1229887	copies not counted 1793	counted 1279618	syncmers 95 of 17902
+chr6_168441151_168673445	copies not counted 1760	counted 1141074	syncmers 71 of 15660
+chr16_853634_982814	copies not counted 1710	counted 717369	syncmers 88 of 11969
+chr18_79679803_79754510	copies not counted 1564	counted 381506	syncmers 41 of 5001
+chr3_195739705_195812134	copies not counted 1292	counted 306061	syncmers 86 of 6583
+chr2_1374066_1544598	copies not counted 1284	counted 726075	syncmers 29 of 11697
+chr6_31384794_31514181	copies not counted 1273	counted 669396	syncmers 138 of 16014
+chr9_2716310_2730037	copies not counted 1165	counted 73889	syncmers 7 of 1021
+chr16_89266801_89491286	copies not counted 1163	counted 1268115	syncmers 55 of 14462

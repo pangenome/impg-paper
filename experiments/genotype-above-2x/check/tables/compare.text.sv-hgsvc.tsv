@@ -1,0 +1,6 @@
+mode	test	input	person_regions	same_pair	other_pair	right_theirs	right_mine	no_qv	counted_person_regions	other_pair_counted	without_read_pairs
+text	sv-hgsvc	impgd	16695	16308	387	30010	29998	0	15071	214	0
+text	sv-hgsvc	impgw	16695	16312	383	30009	30001	0	15071	205	0
+text	sv-hgsvc	syng	16695	16560	135	29883	29874	3	15071	112	0
+text	sv-hgsvc	impgd+syng	16695	16293	402	30017	30010	0	15071	213	0
+text	sv-hgsvc	impgw+syng	16695	16322	373	30017	30012	0	15071	204	0

@@ -1,0 +1,15 @@
+"""Which groups of read pairs decide the spoiled persons of why.tsv: why-groups.py TEST INPUT REGION [REGION...]   prints per region the read pairs, the groups, what the largest group gives and the cost C of the deciding read pairs"""
+import csv, os, sys, tempfile
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [f'{H}/final', H]; import numpy as np, rule as u, count as c
+test, inp, *regs = sys.argv[1:]; W = [x for x in csv.DictReader(open(f'{c.h.G}/rule/tables/why.tsv'), delimiter='\t') if x['test'] == test and x['input'] == inp and x['state'] == 'ok']; F = f'{c.F5}/{test}.syng.score.tsv'
+N = {(x['sample'], x['region']): (x['pred_1'], x['pred_2']) for x in csv.DictReader(open(F), delimiter='\t') if x['status'] == 'ok'} if inp == 'syng' and os.path.exists(F) else c.h.stored(test)['syng' if inp == 'syng' else 'fastga']; D = {(x['sample'], x['region']): (x['name_1'], x['name_2']) for x in csv.DictReader(open(f'{c.h.G}/rule/calls/all.{test}.rule.{inp}.tsv'), delimiter='\t')}
+for r in regs:
+    with tempfile.TemporaryDirectory(prefix='above2x.rule.why.', dir='/dev/shm') as tmp: s = u.Input(inp, test, r, tmp)
+    ix = {n: i for i, n in enumerate(s.names)}; m = c.h.mat(c.h.SET[test], r); by = {}; [by.setdefault(m.names[m.ix(n)], i) for i, n in enumerate(s.names) if m.ix(n) is not None]; out = []
+    for x in W:
+        if x['region'] != r: continue
+        p = x['sample']; i, j = (ix[n] for n in D[p, r]); k, l = (ix[n] if n in ix else by[n] for n in N[p, r][:2]); q = s.at[p]; idx, cnt = s.idx[s.ptr[q]:s.ptr[q + 1]], s.cnt[s.ptr[q]:s.ptr[q + 1]].astype(float); row = s.row[idx]; key, g = np.unique(s.hash(row), return_inverse=True); g = g.ravel(); n = np.bincount(g, cnt); f = 1 / (1 + u.PHI * n)[g]
+        V = u.VAL[row[:, :-1]]; b = u.ETA * np.exp(u.ALPHA * np.minimum(row[:, -1] // 10, 25)); d = cnt * f * (np.log(b + V[:, i] + V[:, j]) - np.log(b + V[:, k] + V[:, l])); G = np.bincount(g, d); big = np.argsort(-np.abs(G))[:1]; pro, con = d[d > 0].sum(), d[d < 0].sum(); o = np.argsort(-G)
+        half = np.searchsorted(np.cumsum(G[o]), pro / 2) + 1; dec = np.abs(d) > .5; share = len(set(s.names[i].split('#')[0] for i in (i, j)) & set(s.names[y].split('#')[0] for y in (k, l)))
+        out.append((n.sum(), len(G), pro, con, G[o[0]], n[o[0]], half, (cnt * dec)[d > 0].sum(), (cnt * dec)[d < 0].sum(), np.average(row[d > .5, -1] / 10, weights=cnt[d > .5]) if (d > .5).any() else 0, np.average(row[:, -1] / 10, weights=cnt), sum(y.split('#')[0] == p for y in (s.names[k], s.names[l])), sum(y.split('#')[0] == p for y in (s.names[i], s.names[j]))))
+    a = np.array(out, float).mean(0); print(test, inp, r, f'{len(out)} people. Means: {a[0]:.0f} read pairs in {a[1]:.0f} groups, for the called pair +{a[2]:.1f}, against {a[3]:.1f}, largest group +{a[4]:.1f} with {a[5]:.0f} read pairs, {a[6]:.1f} groups give half of the plus, read pairs that decide {a[7]:.0f} for and {a[8]:.0f} against, their cost C {a[9]:.1f} (all read pairs {a[10]:.1f}), own sequences in the pair of today {a[11]:.2f}, in the new pair {a[12]:.2f}', flush=True)

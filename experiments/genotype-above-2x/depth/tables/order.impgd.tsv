@@ -1,0 +1,5 @@
+part	input	test	haplotypes	right, order of depth.py	right, opposite order	calls with other names
+tune	impgd	cmrg-1X	12318	11645	11636	2029
+tune	impgd	cmrg-2X	12318	11937	11937	1849
+tune	impgd	cmrg-5X	12318	12127	12128	1758
+tune	impgd	cmrg-hprc	12318	12209	12209	1747

@@ -1,0 +1,9 @@
+test	sample-regions	number	same cosine for both pairs	pairs differ only in masked features	reads alone prefer the new pair	expected reads alone prefer it	only the reads	only the expected reads	median ln L of the reads	median ln L of the expected reads	median bases that differ, used nodes	median bases that differ, masked nodes
+1X	repaired	1326	111	111	1256	631	666	41	11.19	0.00	12.00	44.00
+1X	spoiled	125	30	30	82	66	46	30	0.95	0.00	4.00	36.00
+2X	repaired	946	178	177	913	445	492	24	14.56	-0.00	5.00	42.00
+2X	spoiled	85	35	35	55	43	30	18	1.36	0.01	2.00	38.00
+5X	repaired	692	284	284	673	324	368	19	24.28	-0.02	2.00	39.00
+5X	spoiled	45	21	21	34	22	22	10	2.27	0.00	1.00	70.00
+30X	repaired	539	388	388	529	243	295	9	110.61	-0.18	0.00	37.00
+30X	spoiled	24	17	17	22	8	16	2	22.88	-0.67	0.00	81.00

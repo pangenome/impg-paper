@@ -1,0 +1,12 @@
+input	test	calls	largest_difference_with_float32	largest_difference_with_float64
+impgd	cmrg-hprc	24	5.27e-09	4.92e-10
+impgd	cmrg-5X	24	1.05e-08	4.78e-10
+impgd	cmrg-2X	24	8.13e-09	4.89e-10
+impgd	cmrg-1X	24	6.89e-09	4.94e-10
+impgd	cmrg-hgsvc	24	7.54e-09	4.92e-10
+impgd	cmrg-new	24	7.37e-09	4.98e-10
+input	test	calls	largest_difference_with_float32	largest_difference_with_float64
+impgw	cmrg-hprc	24	5.59e-09	4.97e-10
+impgw	cmrg-5X	24	1.04e-08	4.78e-10
+impgw	cmrg-2X	24	1.05e-08	4.63e-10
+impgw	cmrg-1X	24	6.78e-09	4.91e-10

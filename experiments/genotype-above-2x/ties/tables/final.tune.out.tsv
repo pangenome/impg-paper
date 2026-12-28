@@ -1,0 +1,15 @@
+input	rule	1X	2X	5X	30X	rep/spo 1X	rep/spo 2X	rep/spo 5X	rep/spo 30X
+impgd	impg today	6522	6901	7164	7315	0/0	0/0	0/0	0/0
+impgd	mate-pairs	7151	7462	7680	7750	891/327	760/256	647/184	560/163
+impgd	mate-pairs-ties	6566	7029	7399	7572	159/122	209/102	271/66	282/55
+impgd	hidden-edges	6785	7173	7424	7571	467/235	448/205	391/164	364/131
+impgd	best pair of the panel	8436	8436	8436	8436	-	-	-	-
+impgw	impg today	6573	6946	7197	7339	0/0	0/0	0/0	0/0
+impgw	mate-pairs	7134	7445	7665	7739	851/346	721/269	616/190	535/167
+impgw	mate-pairs-ties	6621	7077	7432	7593	160/119	207/96	269/62	277/52
+impgw	hidden-edges	6790	7169	7430	7574	429/230	414/211	380/168	360/142
+impgw	best pair of the panel	8436	8436	8436	8436	-	-	-	-
+syng	impg today	6361	6885	7311	7565	0/0	0/0	0/0	0/0
+syng	mate-pairs	6729	7174	7479	7642	828/477	658/380	460/297	345/272
+syng	mate-pairs-ties	6364	6885	7312	7568	4/1	4/4	5/4	4/1
+syng	best pair of the panel	8430	8430	8430	8430	-	-	-	-

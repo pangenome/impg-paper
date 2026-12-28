@@ -1,44 +1,62 @@
-# A panel haplotype that several contigs divide: should `impg genotype` write all its contigs?
+# A panel haplotype that several contigs divide: `impg genotype` writes all its contigs
 
-We tested this on 2026-12-28 (user: "prova") on the branch `try/genotype-all-contigs` of impg (4eb5c07), without a pull request.
+The user decided on 2026-12-28 that impg must never score one thing and write another, so this is part of the pull request with the fixes of `impg genotype`.
 
 ## The problem
 
 An assembly can cross a region with two contigs, for example HG00735#2 in chr13:57039180-57417863, with 101,310 bases in one contig and 243,954 in the other.
-The branch of the pull request (`fix/genotype-older-bugs`, 89fd732, called base here) gives such a divided haplotype one score with all its contigs, and then writes only the largest contig.
-The trial (4eb5c07, called half here) writes all the contigs, and counts a contig as a piece of the haplotype only when the bases of the contig that the region holds without an alignment are at most as many as the aligned ones.
-Without this rule (called try here) 141 more contigs come out in the yeast calls, and 64 of them are wrong repeats near the end of a contig.
+impg main (323d957) makes each contig a candidate of its own.
+The first version of the branch (dbd0b24, called final here) gives such a divided haplotype one score with all its contigs, and then writes only the largest contig.
+The version of the pull request (326341c, called contigs here) writes all the contigs in every output, and counts a contig as a piece of the haplotype only when the bases of the contig that the region holds without an alignment are at most as many as the aligned ones.
+Without this last rule 141 more contigs came out in the yeast calls, and 64 of them were wrong repeats near the end of a contig.
+The rule also drops some true contigs, for example a short one that is mostly an inversion.
+In 2,400 random simulated panels (11,048 samples) main has 9,967 right genotypes, final 10,449 and contigs 10,440, with 13 lost and 4 won against final.
+In the same panels main writes 18,019 of 22,035 contigs at the right place, final 19,645 of 22,185 and contigs 21,244 of 23,815.
+The pull request is https://github.com/pangenome/impg/pull/475 (its last commit ea00596 has the same files as 326341c).
 
 ## Yeast
 
 `data/yeast.tsv` holds the share of bases where both haplotypes are right, on the bases that the calls cover, for the 12 read sets of Fig. 4a,b.
-With `-d 25k` writing all contigs raises strain CIH (public reads) from 0.7904 to 0.8305, and COSIGT has 0.4952 on its 406 regions, where half has 0.8467.
-The four simulated sets of strain BBF go from 0.5478, 0.5308, 0.5601 and 0.5793 to 0.5523, 0.5368, 0.5785 and 0.5858.
-Strain AIS goes from 0.8573 to 0.8569, and its two positive controls from 0.8726 to 0.8707 and from 0.8864 to 0.8845.
+The numbers below use `-d 25k`, the reads of BBF are simulated and BBF is not in the panel, the reads of AIS and CIH are public.
+
+| Version | BBF 2X | BBF 5X | BBF 10X | BBF 30X | AIS | CIH |
+|---|---|---|---|---|---|---|
+| main | 0.5532 | 0.5585 | 0.5843 | 0.5736 | 0.8535 | 0.7241 |
+| final | 0.5478 | 0.5308 | 0.5601 | 0.5793 | 0.8578 | 0.7904 |
+| contigs | 0.5523 | 0.5368 | 0.5785 | 0.5858 | 0.8569 | 0.8248 |
+| COSIGT, 406 regions | 0.4572 | 0.4976 | 0.4892 | 0.4930 | 0.7125 | 0.4952 |
+| main, 406 regions | 0.5654 | 0.5708 | 0.5972 | 0.5862 | 0.8687 | 0.7380 |
+| contigs, 406 regions | 0.5645 | 0.5487 | 0.5913 | 0.5987 | 0.8722 | 0.8408 |
+
+The pull request is below main on BBF at 2X, 5X and 10X, and above main at 30X.
+`windows.py` lists the windows that are right with only one of the two: 26 windows change, main alone is right in 46 pairs of window and read set, the pull request alone in 20.
+Eight of the windows that main alone gets right have 20 kb or more, and in seven of them the pull request calls a haplotype of CIH, whose assembly is divided (chrVII:900165, chrXII:100181, chrV:400153, chrIX:9787, chrI:100174, chrVII:739561 and chrXVI:769856).
+In chrVII:900165 both versions call the same two haplotypes, and only the pull request writes also the second contig of CIH#2 (7.9 kb), which is wrong for BBF and makes the whole window of 177 kb count as wrong.
+`divided-calls.py` counts the called divided haplotypes of BBF in windows of 10 kb or more: 33 right and 37 wrong, against 1,079 and 327 for the whole ones.
 
 ## Human
 
-We took the 40 pairs of region and panel, of the nine tests with a SYNG index, where a panel haplotype is divided or where the candidates of base and half differ.
-On them we ran every person of the tests, 2,655 calls or 5,310 haplotypes (`data/human/summary.tsv`).
+We compared the candidates of final and contigs in all 1,182 pairs of region and panel of the nine tests with a SYNG index (`regions.py`), and they differ in 45.
+On these we ran every person of the tests, 2,848 calls or 5,696 haplotypes (`data/human/summary.tsv`).
 A haplotype is right when its QV is above 33.
 
-| Program | Right haplotypes of 5,310 |
+| Program | Right haplotypes of 5,696 |
 |---|---|
-| impg, base | 4,500 |
-| impg, half | 4,500 |
-| COSIGT 4b345e6 | 4,092 |
-| Locityper 1.8.2 | 4,250 |
+| impg, final | 4,992 |
+| impg, contigs | 4,993 |
+| COSIGT 4b345e6 | 4,841 |
+| Locityper 1.8.2 | 4,739 |
 
-Half calls a divided haplotype in 24 of the 2,655 calls, 9 haplotypes in 7 regions (`data/human/divided.tsv`).
+The version with all contigs calls another pair in 30 of the 2,848 calls, wins 2 right haplotypes and loses 1, all three in chr17:43136966-43423832.
+In these regions impg has fewer right haplotypes than COSIGT in 20 of the 63 pairs of test and region (52 haplotypes) and more in 21 (204 haplotypes), and against Locityper fewer in 20 (46) and more in 27 (300).
+The largest losses are chr20:64102394-64242253 (88 right, COSIGT 98, Locityper 92, of 100), chr12:121429096-121581023 in the new people (45, 52, 53, of 68) and chr7:107923799-108003187 in the new people (30, 35, 33, of 68).
+In chr12 the cause is the divided haplotype NA19650#1, in the other two impg calls another whole haplotype and we did not measure the cause.
+
+Contigs calls a divided haplotype in 24 calls, 9 haplotypes in 7 regions (`data/human/divided.tsv`).
 Writing all the contigs raises the sum of the two QV in each of the 24 calls, but the divided haplotype stays wrong in all of them (at most 22.8).
-Of the 48 haplotypes of these calls the impg of the paper has 17 right, base 12, half 12, COSIGT 23 and Locityper 22.
-In the impg of the paper each contig is a candidate of its own.
+Of the 48 haplotypes of these calls main has 17 right, final 12, contigs 12, COSIGT 23 and Locityper 22.
 COSIGT keeps only the assemblies where one contig crosses the whole region, so by its rule a divided haplotype is never a candidate.
-
-Two haplotypes make 16 of the 24 calls.
-HG00735#2 is called in 9 people in chr13:57039180-57417863, and NA19650#1 in 7 people in chr12:121429096-121581023.
-The two contigs of NA19650#1 have 149,983 bases, and the other haplotype of the same calls has 153,689 to 153,744, so about 3.7 kb (2.4%) are missing between the contigs.
-This gives a QV of 16, which is what we measure (16.02 to 16.07).
+Two haplotypes make 16 of the 24 calls: HG00735#2 in 9 people in chr13:57039180-57417863, and NA19650#1 in 7 people in chr12:121429096-121581023.
 
 ## Why the score prefers a haplotype that lacks sequence
 
@@ -49,14 +67,18 @@ So a haplotype without this part fits the reads better than the right one.
 When we add the missing syncmers to the divided haplotype its score falls in 23 of the 24 calls.
 In the other 13 calls the panel haplotypes of one contig have a QV of at most 28.7, so no program can be right there with a sequence of one contig.
 
-## After the trial
+## A limit on the bases that miss between two contigs
 
-The user decided that impg must never score one thing and write another, so this goes into the pull request itself.
-Commit 305664c also gives one value per contig in the columns of the haplotype, anchors and span fraction and in the report, and uses all contigs when reads link two regions.
-On the 12 yeast read sets, with `-d 25k` and with `-d 0`, its calls equal those of 4eb5c07 in 24 of 24, and the right share differs by at most 0.0001.
+We tried to keep a divided haplotype only when at most N bases of the region miss between two of its contigs (`contig-gap.patch` on 326341c, `gaps.py` measures these bases in `data/gaps.tsv`).
+With N = 2,000 the human regions win 11 right haplotypes and lose none (5,004 against 4,993), 7 of them in chr12:121429096-121581023 in the new people.
+In yeast the same limit loses in five of the six read sets: BBF 0.5364, 0.5289, 0.5646 and 0.5779, AIS 0.8569 (equal), CIH 0.8021.
+With N = 0 the human regions stay at 5,004, and CIH falls to 0.6602.
+When we also mask the nodes of the dropped haplotypes (mask2000) BBF rises to 0.5952, 0.5877, 0.6155 and 0.6367, mostly in five windows of 89 to 177 kb where impg then no longer calls the other haplotype of CIH, but CIH falls to 0.7960 and the human regions to 4,966.
+No limit wins on both, so the pull request has none.
 
 ## Files
 
-- `build.sh`, `yeast.sh` (lambda01) and `human-regions.sh` (`divided.sh` on the server), `human-run.py`, `human-count.py`, `human-table.py`, `human-paper.py`, `why-divided.py` (Slurm, tux06) in the order of use. `human-count.py` needs samtools in the PATH.
-- `table.py` makes `data/yeast.tsv`, `lost.py` makes `data/bbf-lost.txt` (the windows that BBF loses), `divided-calls.py` counts how often a divided haplotype is right.
-- `data/human/changed.tsv` has every call that differs between base and half, with the QV of the four programs.
+- `build.sh`, `yeast.sh` (lambda01), `human-regions.sh` and `regions.py` (all candidates of two versions), `human-run.py`, `human-count.py`, `human-table.py`, `human-paper.py`, `why-divided.py` (Slurm) in the order of use. `human-count.py` needs samtools in the PATH.
+- `random-panels.py` counts the random simulated panels.
+- `table.py` makes `data/yeast.tsv`, `divided-calls.py` counts how often a divided haplotype is right, `windows.py` lists the windows that change between two versions.
+- `data/human/changed.tsv` has every call that differs between two versions of impg, with the QV of all programs.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""QV of the calls of human-run.py on the regions where the candidates differ or a haplotype is divided: the branch of the pull request (base) against the trial (half), next to COSIGT and Locityper 1.8.2 on the same people and regions.
+"""QV of the calls of human-run.py on the regions where the candidates differ or a haplotype is divided: every version of human-table.py next to COSIGT and Locityper 1.8.2 on the same people and regions.
 A divided call is the sequence of its contigs joined in the order of the region. Any other call is scored as in ../genotype-human/old-bugs-pr/count.py, whose functions this script uses. High is a QV above 33.
-Usage: human-count.py COUNT_PY_DIR OUT TEST...  (Slurm, python of genotype-above-2x/env). Out: OUT/TEST.tsv, one row per person, region and program"""
+Usage: human-count.py COUNT_PY_DIR OUT VARIANT,... TEST...  (Slurm, python of genotype-above-2x/env). Out: OUT/TEST.tsv, one row per person, region and program"""
 import sys, re, subprocess
 from collections import Counter
 sys.path.insert(0, sys.argv[1]); import count as c; h = c.h
@@ -14,11 +14,11 @@ def interval(t, r, n):   # sequence of one contig of the call on the strand of G
     return x.translate(c.RC)[::-1] if st == '-' else x
 def seq(t, r, n): return ''.join(interval(t, r, p) for p in n.split(';')) if ';' in n else c.own_seq(t, r, n)
 def main():
-    for t in sys.argv[3:]:
-        R = {l.strip() for l in open(f'{M}/divided/{SETS[t]}.changed.txt')}; T = {k: v for k, v in h.truth(t).items() if k[1] in R}; memo = {}
+    for t in sys.argv[4:]:
+        R = {l.strip() for l in open(f'{M}/scan/{SETS[t]}.changed.txt')}; T = {k: v for k, v in h.truth(t).items() if k[1] in R}; memo = {}
         with open(f'{sys.argv[2]}/{t}.tsv', 'w') as o:
             print('test', 'program', 'sample', 'region', 'QV_1', 'QV_2', 'contigs', 'call', sep='\t', file=o)
-            for v in ('base', 'half'):
+            for v in sys.argv[3].split(','):
                 C = c.calls(f'{M}/human/{t}/{v}/all/run/syng'); n = Counter()
                 for k in sorted(T, key=lambda k: k[1]):
                     if k not in C: raise SystemExit(f'{t} {v}: no row for {k}')

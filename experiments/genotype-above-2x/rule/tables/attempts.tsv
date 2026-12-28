@@ -1,0 +1,42 @@
+input	what	1X	2X	5X	30X	sum	out_1X	out_2X	out_5X	out_30X	out_sum	repaired	spoiled	decision	file
+impgd	present impg (cosine)	10282	10962	11391	11616	44251	6522	6901	7164	7315	27902	0/0/0/0	0/0/0/0	reference	sweep.p.rule.impgd.without.tsv
+impgd	best pair of the candidates	12318	12318	12318	12318	49272	8436	8436	8436	8436	33744	1701/1155/796/602	0/0/0/0	limit	sweep.p.rule.impgd.without.tsv
+impgd	one constant 4 for missing mate, gap and clip, phi 0.1	11684	11986	12170	12221	48061	7394	7587	7740	7745	30466	1347/966/718/549	111/60/35/26	kept	sweep.four.impgd.rule.tsv
+impgd	cheaper gaps and clips (2 + 0.4, 0 + 0.4), phi 0.1	11672	11978	12163	12228	48041	7383	7589	7731	7750	30453	1334/960/713/553	108/62/36/23	dropped	sweep.cheap.impgd.rule.tsv
+impgd	reads without a mate dropped, phi 0.1	11679	11985	12157	12222	48043	7385	7589	7731	7748	30453	1348/967/714/549	118/58/36/22	dropped	sweep.single0.impgd.rule.tsv
+impgd	no edits and no gaps, clips stay, phi 0.1	11667	11979	12156	12216	48018	7381	7582	7715	7750	30428	1340/966/712/546	124/66/42/27	alive	sweep.noedit.impgd.rule.tsv
+impgd	mates counted without strand and distance, phi 0.1	11644	11945	12150	12208	47947	7387	7599	7763	7784	30533	1319/944/703/539	120/71/38/27	dropped	sweep.near0.impgd.rule.tsv
+impgd	2 per mismatch and 0.4 per gap or clipped base, nothing for an opening	11681	11974	12161	12225	48041	7394	7599	7733	7762	30488	1336/957/710/548	104/61/35/22	dropped	sweep.mini.impgd.few2.tsv
+impgd	3 per mismatch and 0.5 per gap or clipped base, nothing for an opening	11677	11963	12158	12222	48020	7383	7597	7736	7757	30473	1330/952/708/547	99/63/32/23	dropped	sweep.mini3.impgd.few2.tsv
+impgd	THE RULE: kappa 0.5 phi 0.2	11700	11988	12169	12223	48080	7402	7603	7759	7769	30533	1347/966/716/549	99/55/33/23	FINAL	sweep.p.rule.impgd.without.tsv
+impgd	without the length term (kappa 0)	11634	11918	12067	12046	47665	7343	7511	7638	7552	30044	1331/949/691/516	141/103/98/147	piece	sweep.p.rule.impgd.without.tsv
+impgd	without the weight of groups (phi 0)	11695	11977	12145	12203	48020	7395	7571	7695	7716	30377	1346/971/710/543	102/67/46/35	piece	sweep.p.rule.impgd.without.tsv
+impgd	background that does not grow with the cost (alpha 0)	11621	11952	12141	12210	47924	7353	7570	7708	7753	30384	1321/953/708/548	142/78/48/34	piece	sweep.p.rule.impgd.without.tsv
+impgd	highest score, without the expected number	11530	11935	12157	12221	47843	7186	7512	7734	7767	30199	1284/956/717/549	185/93/44/24	piece	sweep.p.rule.impgd.without.tsv
+impgd	present impg, only its ties by the rule	10417	11210	11762	12081	45470	6569	7031	7401	7579	28580	230/299/368/420	111/79/48/20	piece	sweep.p.rule.impgd.without.tsv
+impgd	without strand and distance of the mates	11635	11947	12150	12207	47939	7398	7615	7771	7800	30584	1308/945/700/536	118/72/35/25	piece	sweep.p.near0.impgd.without.tsv
+impgd	without edits and gaps	11671	11987	12157	12219	48034	7385	7589	7733	7764	30471	1339/973/713/547	119/63/41/25	piece	sweep.p.noedit.impgd.without.tsv
+impgd	every mate alone, phi 0	11588	11895	12088	12142	47713	7350	7552	7691	7716	30309	1288/924/681/520	139/97/67/61	piece	sweep.p.alone.impgd.without.tsv
+syng	present impg (cosine)	9852	10733	11351	11710	43646	6361	6885	7311	7565	28122	0/0/0/0	0/0/0/0	reference	sweep.p.rule.syng.without.tsv
+syng	best pair of the candidates	12309	12309	12309	12309	49236	8430	8430	8430	8430	33720	2158/1393/856/527	0/0/0/0	limit	sweep.p.rule.syng.without.tsv
+syng	all syncmers, also those that impg leaves out	11129	11650	11942	12088	46809	7090	7376	7588	7667	29721	1427/1016/670/442	251/170/123/101	dropped	sweep.p.nomask.syng.without.tsv
+syng	3 per missing syncmer, 4 for a change of distance	11204	11719	11987	12118	47028	7127	7414	7586	7671	29798	1451/1038/678/439	196/127/83/70	dropped (same result, one constant more)	sweep.smask4.syng.pieces.tsv
+syng	the same, read pairs per base counted over the syncmers used by impg only	11157	11667	11944	12094	46862	7118	7412	7578	7675	29783	1426/1010/656/423	211/144/101/76	dropped	sweep.smask4.syng.few2.tsv
+syng	2 per missing syncmer	11109	11673	11952	12102	46836	7086	7385	7597	7663	29731	1400/1015/668/430	224/145/108/74	alive	sweep.smini.syng.few2.tsv
+syng	THE RULE: 3 per missing syncmer, kappa 0.5 phi 0.2	11205	11722	11991	12118	47036	7130	7417	7592	7671	29810	1450/1040/683/442	194/127/84/73	FINAL	sweep.p.rule.syng.without.tsv
+syng	without the length term (kappa 0)	11094	11613	11879	11961	46547	7051	7328	7463	7452	29294	1433/1035/666/429	275/218/183/210	piece	sweep.p.rule.syng.without.tsv
+syng	without the weight of groups (phi 0)	11202	11689	11967	12103	46961	7105	7369	7543	7643	29660	1448/1028/678/440	198/144/103/81	piece	sweep.p.rule.syng.without.tsv
+syng	background that does not grow with the cost (alpha 0)	11205	11722	11992	12118	47037	7130	7417	7592	7674	29813	1450/1040/683/442	194/127/83/73	piece	sweep.p.rule.syng.without.tsv
+syng	highest score, without the expected number	10958	11590	11949	12115	46612	6814	7251	7531	7666	29262	1336/996/665/435	304/197/105/70	piece	sweep.p.rule.syng.without.tsv
+syng	present impg, only its ties by the rule	9854	10732	11351	11715	43652	6362	6881	7309	7562	28114	4/3/3/5	2/4/3/0	piece	sweep.p.rule.syng.without.tsv
+syng	without strand and distance of the mates	11162	11677	11963	12105	46907	7124	7416	7614	7677	29831	1428/1018/666/429	210/141/96/71	piece	sweep.p.near0.syng.without.tsv
+syng	every mate alone, phi 0, all syncmers used by impg	11041	11551	11839	11966	46397	7054	7305	7503	7576	29438	1364/978/636/400	255/204/168/155	piece	sweep.p.alone.syng.without.tsv
+both	graph alone, phi 0.1	11683	11990	12173	12225	48071	7390	7589	7744	7748	30471			reference	combo2.both.tsv
+both	SYNG groups alone, on the candidates of the graph	11221	11717	11985	12127	47050	7134	7408	7574	7663	29779			reference	combo2.both.tsv
+both	graph + 0.1 SYNG groups	11695	11989	12174	12230	48088	7390	7594	7739	7745	30468			FINAL weight	combo2.both.tsv
+both	graph + 0.3 SYNG groups	11686	11982	12169	12225	48062	7383	7596	7727	7750	30456			dropped	combo2.both.tsv
+both	graph + 1 SYNG groups	11654	11949	12150	12219	47972	7364	7565	7704	7750	30383			dropped	combo2.both.tsv
+both	half and half	11662	11955	12153	12216	47986	7387	7575	7715	7750	30427			dropped	combo2.both.tsv
+both	graph + 0.05 likelihood of the SYNG counts	11700	12003	12167	12228	48098	7382	7582	7724	7766	30454			dropped	combo2.both.tsv
+both	graph + 0.3 likelihood of the SYNG counts	11558	11906	12145	12226	47835	7266	7483	7646	7785	30180			dropped	combo2.both.tsv
+syng	SYNG groups + 0.05 likelihood of the SYNG counts, on the candidates of the graph	11271	11749	12005	12150	47175	7164	7392	7568	7702	29826			dropped	combo2.both.tsv

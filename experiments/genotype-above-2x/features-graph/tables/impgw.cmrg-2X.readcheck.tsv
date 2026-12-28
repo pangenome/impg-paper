@@ -1,0 +1,2 @@
+input	test	regions	people	alignments_of_reads	edges_of_reads_on_no_candidate	features_with_reads_in_one_file_only	largest_relative_difference_of_X
+impgw	cmrg-2X	326	38	13470946	0	0	5.96e-08

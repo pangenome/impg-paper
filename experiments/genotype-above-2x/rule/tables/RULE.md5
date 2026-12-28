@@ -1,0 +1,11 @@
+Mon 28 Dec 02:14:11 UTC 2026
+604bbfe0003c1b883908891c4ed6766e  RULE.md
+66d2cd259b7947d51a12695ecec2f538  scripts/final/fit.cpp
+02ae50e67ba56e3dcf46cbef4ea79702  scripts/final/fit
+5dd66a0199d470fb28e1e7f025e86edf  scripts/final/rule.py
+Mon 28 Dec 03:58:00 UTC 2026
+fit.cpp made faster in regions with many repeats (places indexed by candidate), the rule and its output are the same: byte-identical OUT.bin in 12 comparisons, logs/fast3.log. Calls of the CMRG depths and of cmrg-new come from the first version, all others from this one. No holdout number was seen before this change.
+604bbfe0003c1b883908891c4ed6766e  RULE.md
+e76ec9f35db4f68f295bf720f7bc2ead  scripts/final/fit.cpp
+ad8a95841cf1a01fbd4c5aec6e2c7dd0  scripts/final/fit
+5dd66a0199d470fb28e1e7f025e86edf  scripts/final/rule.py

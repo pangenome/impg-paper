@@ -1,0 +1,49 @@
+part	test	present_calls	person_regions	haplotypes	right_fastga	right_syng	right_cosines	right_one.syng	right_two	right_locityper
+tune	cmrg-1X	FastGA more	1072	2144	2020	870	1773	1744	1943	1417
+tune	cmrg-1X	SYNG more	661	1322	423	1143	905	1125	1105	792
+tune	cmrg-1X	both the same count, 0 or 1	916	1832	819	819	941	1268	1362	988
+tune	cmrg-1X	both the same count, 2	3510	7020	7020	7020	7008	6950	6977	5482
+tune	cmrg-1X	all	6159	12318	10282	9852	10627	11087	11387	8679
+tune	cmrg-1X	best of the two present calls	6159	12318	11002	11002	10627	11087	11387	8679
+hold	cmrg-1X	FastGA more	1167	2334	2202	962	1910	1885	2111	1508
+hold	cmrg-1X	SYNG more	675	1350	471	1202	947	1166	1141	794
+hold	cmrg-1X	both the same count, 0 or 1	986	1972	887	887	1006	1381	1474	1044
+hold	cmrg-1X	both the same count, 2	3337	6674	6674	6674	6663	6598	6636	5129
+hold	cmrg-1X	all	6165	12330	10234	9725	10526	11030	11362	8475
+hold	cmrg-1X	best of the two present calls	6165	12330	10965	10965	10526	11030	11362	8475
+tune	cmrg-2X	FastGA more	799	1598	1528	674	1326	1357	1465	1257
+tune	cmrg-2X	SYNG more	564	1128	422	1046	881	1016	1009	869
+tune	cmrg-2X	both the same count, 0 or 1	521	1042	462	462	561	770	802	685
+tune	cmrg-2X	both the same count, 2	4275	8550	8550	8550	8536	8484	8514	7781
+tune	cmrg-2X	all	6159	12318	10962	10732	11304	11627	11790	10592
+tune	cmrg-2X	best of the two present calls	6159	12318	11586	11586	11304	11627	11790	10592
+hold	cmrg-2X	FastGA more	840	1680	1610	726	1399	1434	1552	1345
+hold	cmrg-2X	SYNG more	554	1108	422	1019	869	1008	980	797
+hold	cmrg-2X	both the same count, 0 or 1	560	1120	516	516	604	829	876	761
+hold	cmrg-2X	both the same count, 2	4211	8422	8422	8422	8412	8372	8393	7635
+hold	cmrg-2X	all	6165	12330	10970	10683	11284	11643	11801	10538
+hold	cmrg-2X	best of the two present calls	6165	12330	11567	11567	11284	11643	11801	10538
+tune	cmrg-5X	FastGA more	534	1068	1034	467	901	954	987	935
+tune	cmrg-5X	SYNG more	478	956	383	912	822	897	891	826
+tune	cmrg-5X	both the same count, 0 or 1	284	568	248	248	309	437	451	412
+tune	cmrg-5X	both the same count, 2	4863	9726	9726	9726	9720	9691	9701	9543
+tune	cmrg-5X	all	6159	12318	11391	11353	11752	11979	12030	11716
+tune	cmrg-5X	best of the two present calls	6159	12318	11920	11920	11752	11979	12030	11716
+hold	cmrg-5X	FastGA more	499	998	968	441	824	897	927	876
+hold	cmrg-5X	SYNG more	477	954	370	902	824	890	881	812
+hold	cmrg-5X	both the same count, 0 or 1	298	596	278	278	333	463	481	446
+hold	cmrg-5X	both the same count, 2	4891	9782	9782	9782	9775	9754	9751	9564
+hold	cmrg-5X	all	6165	12330	11398	11403	11756	12004	12040	11698
+hold	cmrg-5X	best of the two present calls	6165	12330	11930	11930	11756	12004	12040	11698
+tune	cmrg-hprc	FastGA more	350	700	673	301	577	643	649	658
+tune	cmrg-hprc	SYNG more	416	832	340	808	779	815	807	788
+tune	cmrg-hprc	both the same count, 0 or 1	159	318	135	135	166	264	258	258
+tune	cmrg-hprc	both the same count, 2	5234	10468	10468	10468	10466	10454	10452	10405
+tune	cmrg-hprc	all	6159	12318	11616	11712	11988	12176	12166	12109
+tune	cmrg-hprc	best of the two present calls	6159	12318	12084	12084	11988	12176	12166	12109
+hold	cmrg-hprc	FastGA more	274	548	531	244	432	500	508	510
+hold	cmrg-hprc	SYNG more	432	864	349	831	807	826	815	774
+hold	cmrg-hprc	both the same count, 0 or 1	156	312	137	137	173	260	263	247
+hold	cmrg-hprc	both the same count, 2	5303	10606	10606	10606	10604	10593	10591	10550
+hold	cmrg-hprc	all	6165	12330	11623	11818	12016	12179	12177	12081
+hold	cmrg-hprc	best of the two present calls	6165	12330	12105	12105	12016	12179	12177	12081

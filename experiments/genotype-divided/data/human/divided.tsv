@@ -1,4 +1,4 @@
-region	divided_haplotype	calls	haplotypes	paper	base	half	cosigt	locityper	calls_with_a_higher_QV_in_half
+region	divided_haplotype	calls	haplotypes	paper	final	contigs	cosigt	locityper	calls_with_a_higher_QV_in_contigs
 all	.	24	48	17	12	12	23	22	24
 chr10_101354033_101557321	HG03009#2	1	2	1	1	1	2	2	1
 chr12_121429096_121581023	NA19650#1	7	14	11	6	6	13	13	7

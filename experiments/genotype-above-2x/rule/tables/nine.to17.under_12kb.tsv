@@ -1,0 +1,7 @@
+test	haplotypes	cosigt	locityper	fastga_now	wfmash_now	syng_now	fastga_new	wfmash_new	syng_new	fastga_syng_new	wfmash_syng_new
+cmrg-1X	3106	99	105	84	79	89	33	33	42	31	33
+cmrg-2X	3106	70	54	54	54	68	20	18	31	16	17
+cmrg-5X	3106	39	29	32	31	57	6	6	23	7	7
+cmrg-hprc	3106	26	14	28	27	57	6	6	30	5	5
+cmrg-hgsvc	5078	102	60	107	113	141	41	42	121	42	44
+cmrg-new	2778	84	60	69	70	101	53	52	92	54	52

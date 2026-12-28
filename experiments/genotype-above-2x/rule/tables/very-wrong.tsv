@@ -1,0 +1,9 @@
+test	rule	group	person_regions	regions	more_haplotypes_to_17	median_bases_new_minus_true	median_bases_today_minus_true	new_over_1kb_longer_than_true	new_over_1kb_shorter_than_true	today_over_1kb_longer	today_over_1kb_shorter
+sv-new	rule.fastga	rule worse	454	111	462	14176	-4	302	126	63	66
+sv-new	rule.fastga	rule better	315	102	332	9	-6069	57	61	101	184
+sv-new	rule.wfmash	rule worse	463	111	475	13705	-5	303	129	65	71
+sv-new	rule.wfmash	rule better	306	101	321	5	-5929	52	59	104	171
+sv-new	rule.syng	rule worse	429	114	436	11260	-6	281	113	62	75
+sv-new	rule.syng	rule better	326	107	333	37	-5956	66	64	106	184
+cmrg-new	rule.fastga	rule worse	185	67	192	972	6	90	23	19	18
+cmrg-new	rule.fastga	rule better	283	77	308	1	581	24	31	125	87

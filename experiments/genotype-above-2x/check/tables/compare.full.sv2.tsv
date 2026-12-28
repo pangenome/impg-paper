@@ -1,0 +1,11 @@
+mode	test	input	person_regions	same_pair	other_pair	right_theirs	right_mine	no_qv	counted_person_regions	other_pair_counted	without_read_pairs
+full	sv-hprc	impgd	10070	10070	0	19907	19907	0	9982	0	0
+full	sv-hprc	impgw	10070	10070	0	19909	19909	0	9982	0	0
+full	sv-hprc	syng	10070	10070	0	19921	19921	0	9982	0	0
+full	sv-hprc	impgd+syng	10070	10070	0	19913	19913	0	9982	0	0
+full	sv-hprc	impgw+syng	10070	10070	0	19914	19914	0	9982	0	0
+full	sv-new	impgd	15105	15105	0	11467	11467	0	13633	0	0
+full	sv-new	impgw	15105	15105	0	11469	11469	0	13633	0	0
+full	sv-new	syng	15105	15105	0	11460	11460	0	13633	0	0
+full	sv-new	impgd+syng	15105	15105	0	11466	11466	0	13633	0	0
+full	sv-new	impgw+syng	15105	15105	0	11473	11473	0	13633	0	0

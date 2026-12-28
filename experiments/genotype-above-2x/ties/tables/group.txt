@@ -1,0 +1,124 @@
+start 2026-12-27 09:06:05 CST tux05 group.py 48 impgd impgw syng
+input	depth	delta	person-regions	right_today	group_median	group_mean	more_than_one	holds_better_than_call	oracle_right	chance_right
+impgd	1X	1e-10	6159	10282	1	11.2	2854	380	10715	
+impgd	1X	1e-06	6159	10282	1	11.2	2856	380	10715	
+impgd	1X	1e-05	6159	10282	1	11.2	2865	382	10717	
+impgd	1X	0.0001	6159	10282	1	11.3	2934	396	10732	
+impgd	1X	0.0003	6159	10282	1	11.5	3029	423	10761	
+impgd	1X	0.001	6159	10282	2	12.1	3269	489	10828	
+impgd	1X	0.003	6159	10282	2	13.8	3823	644	10994	
+impgd	1X	0.01	6159	10282	5	21.9	4777	970	11372	
+impgd	1X	0.03	6159	10282	16	54.8	5598	1400	11873	
+impgd	2X	1e-10	6159	10962	1	10.1	2908	405	11427	
+impgd	2X	1e-06	6159	10962	1	10.1	2908	405	11427	
+impgd	2X	1e-05	6159	10962	1	10.2	2918	406	11428	
+impgd	2X	0.0001	6159	10962	1	10.2	2979	412	11434	
+impgd	2X	0.0003	6159	10962	1	10.4	3058	426	11450	
+impgd	2X	0.001	6159	10962	2	10.9	3267	481	11505	
+impgd	2X	0.003	6159	10962	2	12.4	3711	578	11611	
+impgd	2X	0.01	6159	10962	4	19.6	4670	815	11880	
+impgd	2X	0.03	6159	10962	14	47.6	5494	1027	12131	
+impgd	5X	1e-10	6159	11391	1	10.2	2990	428	11894	
+impgd	5X	1e-06	6159	11391	1	10.2	2992	428	11894	
+impgd	5X	1e-05	6159	11391	1	10.2	3001	428	11894	
+impgd	5X	0.0001	6159	11391	1	10.3	3057	435	11902	
+impgd	5X	0.0003	6159	11391	2	10.4	3117	450	11917	
+impgd	5X	0.001	6159	11391	2	11.0	3286	479	11950	
+impgd	5X	0.003	6159	11391	2	12.7	3667	541	12020	
+impgd	5X	0.01	6159	11391	4	18.5	4484	650	12149	
+impgd	5X	0.03	6159	11391	11	43.4	5385	734	12251	
+impgd	30X	1e-10	6159	11616	1	9.8	3000	447	12144	
+impgd	30X	1e-06	6159	11616	1	9.8	3001	447	12144	
+impgd	30X	1e-05	6159	11616	1	9.8	3006	447	12144	
+impgd	30X	0.0001	6159	11616	1	9.9	3036	451	12149	
+impgd	30X	0.0003	6159	11616	2	10.0	3087	459	12159	
+impgd	30X	0.001	6159	11616	2	10.5	3193	480	12181	
+impgd	30X	0.003	6159	11616	2	12.0	3464	500	12205	
+impgd	30X	0.01	6159	11616	3	16.3	4258	542	12253	
+impgd	30X	0.03	6159	11616	9	37.7	5307	567	12280	
+impgw	1X	1e-10	6159	10357	1	11.2	2847	378	10785	
+impgw	1X	1e-06	6159	10357	1	11.2	2848	378	10785	
+impgw	1X	1e-05	6159	10357	1	11.2	2859	379	10786	
+impgw	1X	0.0001	6159	10357	1	11.3	2932	392	10800	
+impgw	1X	0.0003	6159	10357	1	11.5	3018	413	10822	
+impgw	1X	0.001	6159	10357	2	12.0	3258	461	10873	
+impgw	1X	0.003	6159	10357	2	13.6	3823	612	11035	
+impgw	1X	0.01	6159	10357	5	21.1	4784	937	11405	
+impgw	1X	0.03	6159	10357	16	51.7	5599	1357	11901	
+impgw	2X	1e-10	6159	11008	1	10.1	2908	402	11465	
+impgw	2X	1e-06	6159	11008	1	10.1	2909	402	11465	
+impgw	2X	1e-05	6159	11008	1	10.1	2918	404	11467	
+impgw	2X	0.0001	6159	11008	1	10.3	2981	413	11476	
+impgw	2X	0.0003	6159	11008	1	10.5	3060	431	11494	
+impgw	2X	0.001	6159	11008	2	10.9	3262	476	11541	
+impgw	2X	0.003	6159	11008	2	12.2	3708	578	11651	
+impgw	2X	0.01	6159	11008	4	18.3	4661	792	11892	
+impgw	2X	0.03	6159	11008	13	43.1	5492	994	12139	
+impgw	5X	1e-10	6159	11420	1	10.2	2975	428	11921	
+impgw	5X	1e-06	6159	11420	1	10.2	2977	428	11921	
+impgw	5X	1e-05	6159	11420	1	10.2	2985	428	11921	
+impgw	5X	0.0001	6159	11420	1	10.3	3030	431	11925	
+impgw	5X	0.0003	6159	11420	2	10.6	3091	445	11940	
+impgw	5X	0.001	6159	11420	2	11.0	3254	476	11974	
+impgw	5X	0.003	6159	11420	2	12.3	3638	523	12028	
+impgw	5X	0.01	6159	11420	4	17.1	4470	638	12160	
+impgw	5X	0.03	6159	11420	11	38.1	5383	719	12256	
+impgw	30X	1e-10	6159	11638	1	9.9	3002	445	12161	
+impgw	30X	1e-06	6159	11638	1	9.9	3003	445	12161	
+impgw	30X	1e-05	6159	11638	1	9.9	3005	445	12161	
+impgw	30X	0.0001	6159	11638	1	10.0	3032	448	12166	
+impgw	30X	0.0003	6159	11638	1	10.2	3075	452	12172	
+impgw	30X	0.001	6159	11638	2	10.4	3186	471	12193	
+impgw	30X	0.003	6159	11638	2	11.3	3462	488	12211	
+impgw	30X	0.01	6159	11638	3	14.9	4256	528	12257	
+impgw	30X	0.03	6159	11638	9	32.6	5310	551	12281	
+syng	1X	1e-10	6159	9852	1	4.0	1603	14	9867	
+syng	1X	1e-06	6159	9852	1	4.0	1604	14	9867	
+syng	1X	1e-05	6159	9852	1	4.0	1615	17	9870	
+syng	1X	0.0001	6159	9852	1	4.0	1729	29	9882	
+syng	1X	0.0003	6159	9852	1	4.2	1990	61	9914	
+syng	1X	0.001	6159	9852	1	4.8	2660	173	10027	
+syng	1X	0.003	6159	9852	2	6.3	3711	400	10256	
+syng	1X	0.01	6159	9852	5	14.5	4913	921	10808	
+syng	1X	0.03	6159	9852	19	50.9	5777	1616	11575	
+syng	2X	1e-10	6159	10733	1	3.4	1654	13	10747	
+syng	2X	1e-06	6159	10733	1	3.4	1656	13	10747	
+syng	2X	1e-05	6159	10733	1	3.4	1661	14	10748	
+syng	2X	0.0001	6159	10733	1	3.4	1733	20	10754	
+syng	2X	0.0003	6159	10733	1	3.6	1894	43	10777	
+syng	2X	0.001	6159	10733	1	4.0	2426	106	10840	
+syng	2X	0.003	6159	10733	2	5.2	3408	268	11005	
+syng	2X	0.01	6159	10733	4	11.4	4667	630	11389	
+syng	2X	0.03	6159	10733	14	37.1	5617	1061	11857	
+syng	5X	1e-10	6159	11351	1	3.2	1699	17	11368	
+syng	5X	1e-06	6159	11351	1	3.2	1701	17	11368	
+syng	5X	1e-05	6159	11351	1	3.2	1711	17	11368	
+syng	5X	0.0001	6159	11351	1	3.2	1787	25	11376	
+syng	5X	0.0003	6159	11351	1	3.4	1912	35	11386	
+syng	5X	0.001	6159	11351	1	3.7	2330	89	11440	
+syng	5X	0.003	6159	11351	2	4.8	3113	198	11550	
+syng	5X	0.01	6159	11351	3	9.4	4337	408	11769	
+syng	5X	0.03	6159	11351	10	28.6	5392	642	12021	
+syng	30X	1e-10	6159	11710	1	3.4	1738	11	11721	
+syng	30X	1e-06	6159	11710	1	3.4	1740	12	11722	
+syng	30X	1e-05	6159	11710	1	3.4	1742	12	11722	
+syng	30X	0.0001	6159	11710	1	3.4	1802	22	11732	
+syng	30X	0.0003	6159	11710	1	3.5	1887	26	11736	
+syng	30X	0.001	6159	11710	1	3.8	2164	53	11763	
+syng	30X	0.003	6159	11710	1	4.6	2757	116	11827	
+syng	30X	0.01	6159	11710	2	7.8	3940	221	11937	
+syng	30X	0.03	6159	11710	7	21.8	5228	349	12072	
+
+impgd	1X	wrong with a better pair in the panel	1701	better pair in the tie, hidden by:	{'-': 5779, 'low complexity': 209, 'low complexity+both': 134, 'both': 34, 'no hidden node differs': 3}	haplotypes to gain	433
+impgd	2X	wrong with a better pair in the panel	1155	better pair in the tie, hidden by:	{'-': 5754, 'low complexity': 218, 'low complexity+both': 148, 'both': 36, 'no hidden node differs': 3}	haplotypes to gain	465
+impgd	5X	wrong with a better pair in the panel	796	better pair in the tie, hidden by:	{'-': 5731, 'low complexity': 230, 'low complexity+both': 158, 'both': 38, 'low complexity+copies+both': 1, 'no hidden node differs': 1}	haplotypes to gain	503
+impgd	30X	wrong with a better pair in the panel	602	better pair in the tie, hidden by:	{'-': 5712, 'low complexity': 232, 'low complexity+both': 171, 'both': 42, 'low complexity+copies+both': 1, 'no hidden node differs': 1}	haplotypes to gain	528
+impgw	1X	wrong with a better pair in the panel	1654	better pair in the tie, hidden by:	{'-': 5781, 'low complexity': 245, 'low complexity+both': 117, 'both': 15, 'no hidden node differs': 1}	haplotypes to gain	428
+impgw	2X	wrong with a better pair in the panel	1130	better pair in the tie, hidden by:	{'-': 5757, 'low complexity': 253, 'low complexity+both': 127, 'both': 20, 'low complexity+copies': 1, 'no hidden node differs': 1}	haplotypes to gain	457
+impgw	5X	wrong with a better pair in the panel	777	better pair in the tie, hidden by:	{'-': 5731, 'low complexity': 265, 'low complexity+both': 137, 'both': 24, 'low complexity+copies': 2}	haplotypes to gain	501
+impgw	30X	wrong with a better pair in the panel	585	better pair in the tie, hidden by:	{'-': 5714, 'low complexity': 266, 'low complexity+both': 153, 'both': 25, 'low complexity+copies': 1}	haplotypes to gain	523
+syng	1X	wrong with a better pair in the panel	2158	better pair in the tie, hidden by:	{'-': 6145, 'syncmer elsewhere': 10, 'weight 0 or equal': 4}	haplotypes to gain	15
+syng	2X	wrong with a better pair in the panel	1393	better pair in the tie, hidden by:	{'-': 6146, 'syncmer elsewhere': 10, 'weight 0 or equal': 3}	haplotypes to gain	14
+syng	5X	wrong with a better pair in the panel	856	better pair in the tie, hidden by:	{'-': 6142, 'syncmer elsewhere': 12, 'weight 0 or equal': 5}	haplotypes to gain	17
+syng	30X	wrong with a better pair in the panel	527	better pair in the tie, hidden by:	{'-': 6148, 'syncmer elsewhere': 8, 'weight 0 or equal': 3}	haplotypes to gain	11
+end 2026-12-27 09:06:09 CST exit 0

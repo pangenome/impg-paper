@@ -1,0 +1,11 @@
+cmrg-hprc: syncmers after the mask. Person-syncmer counts that a repeat in one read would raise 28105 of 29162428 above 0 (0.096%), 224799 copies not counted against 541482250 counted, on 3217 of 1241899 syncmers, in 4105 of 12388 person-regions, 158 of 326 regions. Syncmers with two copies or more on a candidate 53865, copies not counted on them 221036
+chr12_7188685_7218574	copies not counted 12194	counted 930417	syncmers 35 of 2467
+chr6_168441151_168673445	copies not counted 10822	counted 6868214	syncmers 119 of 15660
+chr17_1003102_1229887	copies not counted 10640	counted 7677781	syncmers 142 of 17902
+chr18_79679803_79754510	copies not counted 10180	counted 2310881	syncmers 74 of 5001
+chr16_853634_982814	copies not counted 10050	counted 4296844	syncmers 150 of 11969
+chr3_195739705_195812134	copies not counted 7769	counted 1840643	syncmers 130 of 6583
+chr6_31384794_31514181	copies not counted 7517	counted 4011872	syncmers 212 of 16014
+chr2_1374066_1544598	copies not counted 7009	counted 4353649	syncmers 45 of 11697
+chr16_89266801_89491286	copies not counted 6936	counted 7574961	syncmers 83 of 14462
+chr9_2716310_2730037	copies not counted 6934	counted 447008	syncmers 7 of 1021

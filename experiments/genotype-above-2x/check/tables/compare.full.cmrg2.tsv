@@ -1,0 +1,11 @@
+mode	test	input	person_regions	same_pair	other_pair	right_theirs	right_mine	no_qv	counted_person_regions	other_pair_counted	without_read_pairs
+full	cmrg-hgsvc	impgd	20538	20538	0	38579	38579	0	19669	0	0
+full	cmrg-hgsvc	impgw	20538	20538	0	38596	38596	0	19669	0	0
+full	cmrg-hgsvc	syng	20538	20537	1	37886	37886	0	19669	1	2
+full	cmrg-hgsvc	impgd+syng	20538	20538	0	38594	38594	0	19669	0	0
+full	cmrg-hgsvc	impgw+syng	20538	20537	1	38612	38612	0	19669	1	0
+full	cmrg-new	impgd	11084	11084	0	14604	14604	0	11025	0	0
+full	cmrg-new	impgw	11084	11084	0	14606	14606	0	11025	0	0
+full	cmrg-new	syng	11084	11082	2	14157	14157	0	11025	2	1
+full	cmrg-new	impgd+syng	11084	11084	0	14606	14606	0	11025	0	0
+full	cmrg-new	impgw+syng	11084	11084	0	14617	14617	0	11025	0	0

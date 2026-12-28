@@ -1,0 +1,75 @@
+# Can `impg genotype` call more right haplotypes above 2X?
+
+## The problem
+
+Above 2X Locityper passes `impg genotype` in the medically relevant regions (CMRG), for example 24,190 against 23,239 right haplotypes of 24,648 at 30X with a FastGA graph.
+impg today compares two lists of counts, how many reads touch each node of the graph and how many copies of the node each pair of haplotypes has.
+A read that fits only one haplotype counts there as much as a read that fits all of them, and the two mates of a pair are not used together.
+
+## The new rule
+
+For every read pair we ask how well it fits each haplotype of the panel, with a cost for every mismatch and gap.
+Then we choose the pair of haplotypes that explains all read pairs, and that should have given as many read pairs as we see.
+`rule/RULE.md` holds the formula, which we fixed at 03:14 CET on 2026-12-28, before the count on the regions that we had set apart.
+Nothing of this is in impg: the rule is a Python and C++ prototype in `rule/final/`.
+
+## Result
+
+Right haplotypes (QV above 33):
+
+| Test | Haplotypes | COSIGT | Locityper | FastGA today | FastGA new | SYNG today | SYNG new |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| CMRG 1X | 24,648 | 19,605 | 17,154 | 20,516 | 23,372 | 19,577 | 22,364 |
+| CMRG 2X | 24,648 | 21,369 | 21,130 | 21,932 | 23,989 | 21,415 | 23,431 |
+| CMRG 5X | 24,648 | 22,526 | 23,414 | 22,789 | 24,330 | 22,756 | 23,991 |
+| CMRG 30X | 24,648 | 23,113 | 24,190 | 23,239 | 24,436 | 23,530 | 24,210 |
+| CMRG, 63 people | 39,338 | 35,778 | 37,952 | 36,512 | 38,579 | 36,865 | 37,886 |
+| CMRG, 34 new people | 22,050 | 13,435 | 14,447 | 13,629 | 14,604 | 14,016 | 14,157 |
+| SV, 38 people | 19,964 | 19,600 | 19,688 | 19,786 | 19,907 | 19,853 | 19,921 |
+| SV, 63 people | 30,142 | 29,213 | 29,644 | 29,887 | 30,010 | 29,948 | 29,889 |
+| SV, 57 new people | 27,266 | 11,342 | 11,384 | 11,429 | 11,467 | 11,523 | 11,460 |
+
+Very wrong haplotypes (QV of 17 or less, or no call):
+
+| Test | Haplotypes | COSIGT | Locityper | FastGA today | FastGA new | SYNG today | SYNG new |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| CMRG 1X | 24,648 | 734 | 2,642 | 503 | 169 | 830 | 274 |
+| CMRG 2X | 24,648 | 509 | 1,125 | 326 | 97 | 618 | 191 |
+| CMRG 5X | 24,648 | 356 | 202 | 209 | 48 | 501 | 147 |
+| CMRG 30X | 24,648 | 245 | 119 | 167 | 47 | 437 | 134 |
+| CMRG, 63 people | 39,338 | 675 | 285 | 397 | 152 | 900 | 380 |
+| CMRG, 34 new people | 22,050 | 1,092 | 816 | 941 | 824 | 1,137 | 948 |
+| SV, 38 people | 19,964 | 226 | 246 | 58 | 46 | 41 | 37 |
+| SV, 63 people | 30,142 | 558 | 313 | 147 | 94 | 54 | 133 |
+| SV, 57 new people | 27,266 | 1,809 | 1,791 | 2,017 | 2,145 | 2,055 | 2,157 |
+
+Two reviewers that did not write the rule counted everything again (`check/`, `losses/`).
+The first wrote the program again from the start, and 615,186 of 615,220 calls are the same.
+
+- In the CMRG regions the gain is real: at 30X it is +1,197 with FastGA (95% interval 977 to 1,423), 178 regions gain and 2 lose. When we compare each person with the assembly of another one, the gain at 30X is -10.
+- In the SV regions the gain is small and sits in few regions. Without the five best regions it is +3 for the 38 people, +11 for the 63 people and -37 for the 57 new people.
+- For the 57 new people in the SV regions there is no gain: +38 of 27,266 haplotypes with FastGA (95% interval -66 to 164), while the very wrong ones rise by 128.
+- SYNG with the new rule is still behind Locityper in two tests, and below SYNG today in two SV tests.
+- A second input adds nothing: FastGA with SYNG changes FastGA alone by -2 to +20 right haplotypes.
+
+## Where impg with the new rule still loses, and why
+
+`losses/tables/where.top.tsv` lists the regions, `losses/tables/cause.sum.tsv` the causes for all 356,028 pairs of person and region.
+
+- PDPK1 (chr16:2532529-2682668): 75 right of 108 in the 63 people, against 103 today. CYP2D6 (chr22:42122284-42152960): 112 of 124, against 121 today. GOLGA6L4 (chr15:84069272-84428216): 91 of 116, against 110 today. The called sequences are too long there: one more copy gains 0.69 per read pair and pays 0.5 per expected read pair.
+- C1QTNF3 (chr5:33974170-34186479): 63 of 76, against 71 today. The called sequences are too short, and more reads are missing than in the people with a right call (26% against 18%).
+- SYNG loses where its mask leaves less than 10% of the syncmers, for example 118 haplotypes in 17 regions in the 63 people. We do not know why the few syncmers that are left give a wrong call.
+
+## Limits
+
+- The regions that we set apart were not blind: the simpler idea in `idea-reads/` already had 12,207 right haplotypes at 30X on them, and the final rule has 12,215.
+- We tested only two haplotypes per person and reads of 150 bases.
+- The text of `RULE.md` alone does not give the same calls. The code also has these details: a mate without a place costs e^-4 on top of the broken pair, virtual pairs start 300 bases before the candidate, two places within 2 bases are one, only pairs with a probability above 1e-4 can be called, the closeness has 6 decimals, the depth uses only the nodes without a mask, S has steps of 5%, and two scores within 0.1 are equal.
+
+## Folders
+
+- `features-graph/`, `features-syng/`: the read and node tables behind every call, and the proof that they give the stored calls of impg today.
+- `ties/`, `depth/`, `idea-reads/`, `two-inputs/`: the four ideas, one at a time.
+- `rule/`: the final rule, its tables and its attempts. `check/` and `losses/`: the two reviews.
+- `harness.py`, `qv.sh`, `qvmatrix.py`: count the right haplotypes of a table of calls.
+- The large files are in `octopus01:/moosefs/guarracino/impg-paper/genotype-above-2x/`.

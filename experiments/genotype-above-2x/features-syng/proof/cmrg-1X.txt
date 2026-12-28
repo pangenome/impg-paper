@@ -1,0 +1,10 @@
+person-regions with files 12388, in the tables of the paper 12324, in both and with QVs 12324 (regions without the QVs of all sequences: 0), rebuilt call = call in the tables, as sequences of COSIGT: 12324
+result {'same': 12386, 'no call': 2}
+largest difference of the similarity of the stored pair 5.00e-10
+person-regions with more than one pair within 1e-10 of the first 3660
+haplotypes stored {'n': 24648, 'high': 19577, 'q23_33': 3287, 'q17_23': 954, 'to17': 828, 'none': 2}
+haplotypes rebuilt {'n': 24648, 'high': 19576, 'q17_23': 951, 'q23_33': 3288, 'to17': 831, 'none': 2}
+person-regions with other numbers of haplotypes over 33: 1, calls without a COSIGT sequence 49, of these not the stored pair 0
+full list of impg for one person per chromosome: 326 regions, 1021779 pairs of impg, 1021779 rebuilt, same pair at the same rank 1021779, largest difference of the similarity 5.00e-10
+reads files: 5769452 lines, 0 of 110524254 counts differ from X
+TABLE	cmrg-1X	12324	12324	19577	19576

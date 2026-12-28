@@ -1,0 +1,33 @@
+rule	test	reported	again	calls	same_pair_as_the_stored_call
+ties mate-pairs FastGA	cmrg-1X	11437	11437	6159	6159
+ties mate-pairs FastGA	cmrg-2X	11871	11871	6159	6157
+ties mate-pairs FastGA	cmrg-5X	12117	12117	6159	6159
+ties mate-pairs FastGA	cmrg-hprc	12197	12197	6159	6159
+ties mate-pairs SYNG	cmrg-1X	10808	10808	6159	6159
+ties mate-pairs SYNG	cmrg-2X	11527	11528	6159	6156
+ties mate-pairs SYNG	cmrg-5X	11900	11900	6159	6159
+ties mate-pairs SYNG	cmrg-hprc	12086	12086	6159	6159
+depth points FastGA	cmrg-1X	11645	11645	6159	6159
+depth points FastGA	cmrg-2X	11937	11937	6159	6159
+depth points FastGA	cmrg-5X	12127	12127	6159	6159
+depth points FastGA	cmrg-hprc	12209	12209	6159	6159
+depth points SYNG	cmrg-1X	11067	11075	6159	6159
+depth points SYNG	cmrg-2X	11582	11586	6159	6159
+depth points SYNG	cmrg-5X	11922	11926	6159	6159
+depth points SYNG	cmrg-hprc	12067	12069	6159	6159
+two-inputs two	cmrg-1X	11387	11387	6159	6159
+two-inputs two	cmrg-2X	11790	11790	6159	6159
+two-inputs two	cmrg-5X	12030	12030	6159	6159
+two-inputs two	cmrg-hprc	12166	12166	6159	6159
+two-inputs one.syng	cmrg-1X	11087	11087	6159	6159
+two-inputs one.syng	cmrg-2X	11627	11627	6159	6159
+two-inputs one.syng	cmrg-5X	11979	11979	6159	6159
+two-inputs one.syng	cmrg-hprc	12176	12176	6159	6159
+reads groups FastGA	cmrg-1X	11684	11684	6159	6159
+reads groups FastGA	cmrg-2X	11989	11989	6159	6159
+reads groups FastGA	cmrg-5X	12169	12169	6159	6159
+reads groups FastGA	cmrg-hprc	12225	12225	6159	6159
+reads groups SYNG	cmrg-1X	11129	11129	6159	6157
+reads groups SYNG	cmrg-2X	11633	11633	6159	6159
+reads groups SYNG	cmrg-5X	11930	11930	6159	6156
+reads groups SYNG	cmrg-hprc	12086	12086	6159	6159

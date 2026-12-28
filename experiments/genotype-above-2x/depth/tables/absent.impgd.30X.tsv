@@ -1,0 +1,72 @@
+bases of the stretch	reads seen	expected	share	share at 0+ bases from its end	share at 25+ bases from its end	share at 50+ bases from its end	share at 75+ bases from its end	share at 100+ bases from its end	share at 150+ bases from its end	share at 200+ bases from its end	share at 300+ bases from its end	share at 400+ bases from its end	share at 500+ bases from its end	share at 1000+ bases from its end
+1+	221461	257562	0.86	0.860 (257562)	-	-	-	-	-	-	-	-	-	-
+10+	72057	97724	0.737	0.737 (97724)	-	-	-	-	-	-	-	-	-	-
+50+	52424	70495	0.744	0.730 (48688)	0.775 (21808)	-	-	-	-	-	-	-	-	-
+100+	35226	56417	0.624	0.641 (19928)	0.640 (22342)	0.589 (11743)	0.515 (2405)	-	-	-	-	-	-	-
+200+	15990	36330	0.44	0.458 (7112)	0.436 (7717)	0.417 (7364)	0.460 (7781)	0.428 (6356)	-	-	-	-	-	-
+300+	22417	65154	0.344	0.364 (8437)	0.361 (8393)	0.359 (8502)	0.342 (8540)	0.334 (17596)	0.334 (10093)	0.304 (3592)	-	-	-	-
+500+	22025	91890	0.24	0.296 (6218)	0.300 (6112)	0.273 (6158)	0.251 (6151)	0.229 (12325)	0.228 (12314)	0.244 (23295)	0.205 (14662)	0.173 (4654)	-	-
+1000+	34133	119679	0.285	0.143 (4579)	0.202 (4548)	0.250 (4514)	0.301 (4500)	0.253 (8947)	0.294 (8894)	0.218 (16702)	0.251 (16828)	0.310 (16752)	0.363 (33413)	-
+2000+	82475	135232	0.61	0.516 (2445)	0.483 (2480)	0.435 (2482)	0.525 (2485)	0.512 (4962)	0.510 (4962)	0.503 (9959)	0.584 (9941)	0.570 (9929)	0.584 (49850)	0.755 (35737)
+5000+	42295	150037	0.282	0.167 (502)	0.269 (524)	0.435 (524)	0.475 (524)	0.362 (1114)	0.247 (1187)	0.299 (2360)	0.376 (2366)	0.550 (2372)	0.586 (11856)	0.245 (126710)
+stretches of 500 bases or more with over 5 expected reads 1442 regions 27 share, percentiles 5 25 50 75 95 [0.    0.033 0.223 0.611 0.954]
+chr11_47354860_47378547 614 bases, 38 haplotypes, median share 0.06
+chr11_47354860_47378547 1146 bases, 38 haplotypes, median share 0.00
+chr1_23870391_23916263 2149 bases, 33 haplotypes, median share 0.08
+chr6_32484347_32603538 697 bases, 28 haplotypes, median share 0.01
+chr6_32484347_32603538 692 bases, 28 haplotypes, median share 0.00
+chr6_32484347_32603538 818 bases, 28 haplotypes, median share 0.12
+chr2_26691623_26733420 2416 bases, 24 haplotypes, median share 0.98
+chr6_32484347_32603538 981 bases, 23 haplotypes, median share 0.16
+chr6_32484347_32603538 1418 bases, 23 haplotypes, median share 0.68
+chr19_54723153_54868521 513 bases, 21 haplotypes, median share 0.98
+chr3_128619528_128681102 1256 bases, 20 haplotypes, median share 0.21
+chr17_1003102_1229887 969 bases, 19 haplotypes, median share 0.24
+chr19_54723153_54868521 500 bases, 18 haplotypes, median share 0.96
+chr19_54723153_54868521 616 bases, 18 haplotypes, median share 0.49
+chr6_32484347_32603538 3257 bases, 17 haplotypes, median share 0.40
+chr6_32484347_32603538 666 bases, 17 haplotypes, median share 0.69
+chr6_32484347_32603538 778 bases, 17 haplotypes, median share 0.73
+chr6_32484347_32603538 1166 bases, 17 haplotypes, median share 0.00
+chr6_32484347_32603538 1948 bases, 17 haplotypes, median share 0.32
+chr6_32484347_32603538 2415 bases, 17 haplotypes, median share 0.72
+chr6_32484347_32603538 607 bases, 17 haplotypes, median share 0.75
+chr6_33061247_33105579 1677 bases, 17 haplotypes, median share 0.00
+chr6_32484347_32603538 1093 bases, 16 haplotypes, median share 0.83
+chr6_32484347_32603538 2064 bases, 16 haplotypes, median share 0.89
+chr6_32484347_32603538 529 bases, 16 haplotypes, median share 0.07
+chr6_32484347_32603538 1020 bases, 16 haplotypes, median share 0.50
+chr6_32484347_32603538 789 bases, 15 haplotypes, median share 0.56
+chr6_32484347_32603538 1179 bases, 15 haplotypes, median share 0.76
+chr2_26691623_26733420 2415 bases, 14 haplotypes, median share 1.02
+chr12_40393267_40570832 691 bases, 13 haplotypes, median share 0.71
+chr3_128619528_128681102 819 bases, 13 haplotypes, median share 0.00
+chr6_32484347_32603538 737 bases, 13 haplotypes, median share 0.33
+chr6_32484347_32603538 1126 bases, 13 haplotypes, median share 0.00
+chr12_40393267_40570832 4946 bases, 12 haplotypes, median share 0.83
+chr3_128619528_128681102 820 bases, 12 haplotypes, median share 0.00
+chr6_32484347_32603538 985 bases, 12 haplotypes, median share 0.00
+chr6_32484347_32603538 2121 bases, 12 haplotypes, median share 0.68
+chr6_32484347_32603538 953 bases, 12 haplotypes, median share 0.10
+chr12_40393267_40570832 4945 bases, 11 haplotypes, median share 0.85
+chr12_40393267_40570832 692 bases, 11 haplotypes, median share 0.71
+chr19_45178638_45217668 1035 bases, 10 haplotypes, median share 0.06
+chr3_128619528_128681102 818 bases, 10 haplotypes, median share 0.00
+chr6_32484347_32603538 3140 bases, 10 haplotypes, median share 0.16
+chr6_32484347_32603538 2903 bases, 10 haplotypes, median share 0.61
+chr6_32484347_32603538 677 bases, 10 haplotypes, median share 0.03
+chr6_32484347_32603538 562 bases, 10 haplotypes, median share 0.09
+chr6_33061247_33105579 1670 bases, 10 haplotypes, median share 0.00
+chr6_32484347_32603538 2232 bases, 9 haplotypes, median share 0.42
+chr6_32484347_32603538 11038 bases, 9 haplotypes, median share 0.36
+chr16_2088386_2143661 1485 bases, 8 haplotypes, median share 0.47
+chr17_1003102_1229887 970 bases, 8 haplotypes, median share 0.23
+chr6_32484347_32603538 2231 bases, 8 haplotypes, median share 0.47
+chr6_32484347_32603538 6137 bases, 8 haplotypes, median share 0.28
+chr12_40393267_40570832 693 bases, 7 haplotypes, median share 0.79
+chr17_1003102_1229887 968 bases, 7 haplotypes, median share 0.25
+chr20_63343223_63378401 796 bases, 7 haplotypes, median share 0.18
+chr6_32484347_32603538 1094 bases, 7 haplotypes, median share 0.87
+chr6_32484347_32603538 2069 bases, 7 haplotypes, median share 0.87
+chr6_32484347_32603538 535 bases, 7 haplotypes, median share 0.00
+chr6_32484347_32603538 1678 bases, 7 haplotypes, median share 0.00

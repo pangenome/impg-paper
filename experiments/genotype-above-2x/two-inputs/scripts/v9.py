@@ -1,0 +1,8 @@
+F = (.45, .65, .85, 1., 1.25)
+s = dict(eps=.001, r=5, w=.5, free=F, cap=8); g = dict(eps=.01, r=5, w=.5, cap=4)
+VS = {'s': {}, **{f's.r{r}': dict(r=r) for r in (0, 2, 3, 8, 12, 20)}, **{f's.eps{e}': dict(eps=e) for e in (.0003, .003, .01, .03)}, **{f's.w{w}': dict(w=w) for w in (0, .25, .75, 1)}, **{f's.cap{c}': dict(cap=c) for c in (5, 6, 7, 10, 12)}, 's.fixed': dict(free=(1.,)), 's.free3': dict(free=(.5, .75, 1.)), 's.free7': dict(free=(.3, .45, .6, .75, .9, 1.05, 1.3)), 's.all': dict(keep='all'), 's.all.cap4': dict(keep='all', cap=4)}
+VG = {'g': {}, **{f'g.r{r}': dict(r=r) for r in (0, 3, 10, 20, 50)}, **{f'g.eps{e}': dict(eps=e) for e in (.003, .03, .1)}, **{f'g.w{w}': dict(w=w) for w in (0, .25, .75, 1)}, **{f'g.cap{c}': dict(cap=c) for c in (2, 3, 5, 6)}, 'g.free': dict(free=F), 'g.len150': dict(len=150), 'g.len50': dict(len=50), 'g.all': dict(keep='all'), 'g.all.cap2': dict(keep='all', cap=2), 'g.all.cap1': dict(keep='all', cap=1)}
+J = [(n, 'syng', {**s, **o}) for n, o in VS.items()] + [(n, 'impgd', {**g, **o}) for n, o in VG.items()] + [(n.replace('g', 'w', 1), 'impgw', {**g, **o}) for n, o in VG.items() if n in ('g', 'g.cap3', 'g.cap5', 'g.r20')]
+J += [('mask1', 'impgd', dict(eps=.03, r=5, w=.5, cap=1, keep='masked')), ('mask2', 'impgd', dict(eps=.03, r=5, w=.5, cap=2, keep='masked')), ('mask4', 'impgd', dict(eps=.03, r=5, w=.5, cap=4, keep='masked'))]
+C = [[(1, n), (l, 'g')] for n in VS for l in (1, 1.5, 2, 3)] + [[(1, 's'), (l, n)] for n in VG if n != 'g' for l in (.5, 1, 2, 3)] + [[(1, 's'), (l, n)] for n in ('w', 'w.cap3', 'w.cap5', 'w.r20') for l in (1, 2, 3)] + [[(1, 's'), (l, 'g'), (l, 'w')] for l in (.5, 1, 1.5, 2)]
+C += [[(1, 's'), (2, 'g'), (l, m)] for m in ('mask1', 'mask2', 'mask4') for l in (.1, .3, .5, 1, 2)]

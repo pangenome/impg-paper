@@ -1,0 +1,4 @@
+input	test	regions	part	sample_regions	same_pair	names_in_the_same_order	stored_pair_first_or_tied	high_stored	high_rebuilt	haplotypes	largest_difference_of_the_cosine	of_the_sample_norm	of_the_pair_norm	nodes_equal_to_the_bit	gaf_records_equal	read_edges_equal	used_edges_equal	mask_equal
+impgd	cmrg-2X	326	all	12388	12388	12385	12388	21932	21932	24648/24648	8.13e-09	8.80e-07	5.00e-07	12388	12388	12388	12388	12388
+impgd	cmrg-2X	163	tune	6194	6194	6193	6194	10962	10962	12318/12318	4.86e-09	8.80e-07	5.00e-07	6194	6194	6194	6194	6194
+impgd	cmrg-2X	163	hold	6194	6194	6192	6194	10970	10970	12330/12330	8.13e-09	7.72e-07	5.00e-07	6194	6194	6194	6194	6194

@@ -1,0 +1,24 @@
+test	scope	class	claimed	found	equal
+cmrg-1X	all	over33	23384	23384	True
+cmrg-2X	all	over33	24008	24008	True
+cmrg-5X	all	over33	24329	24329	True
+cmrg-hprc	all	over33	24443	24443	True
+cmrg-hgsvc	all	over33	38612	38612	True
+cmrg-new	all	over33	14617	14617	True
+sv-hprc	all	over33	19914	19914	True
+sv-hgsvc	all	over33	30017	30017	True
+sv-new	all	over33	11473	11473	True
+cmrg-1X	hold	over33	11679	11679	True
+cmrg-2X	hold	over33	12014	12014	True
+cmrg-5X	hold	over33	12171	12171	True
+cmrg-hprc	hold	over33	12230	12230	True
+cmrg-1X	all	to17	172	172	True
+cmrg-2X	all	to17	91	91	True
+cmrg-5X	all	to17	51	51	True
+cmrg-hprc	all	to17	44	44	True
+cmrg-hgsvc	all	to17	138	138	True
+cmrg-new	all	to17	820	819	False
+sv-hprc	all	to17	41	41	True
+sv-hgsvc	all	to17	89	89	True
+sv-new	all	to17	2139	2137	False
+# 22 numbers 2 different

@@ -1,0 +1,52 @@
+input	variant	1X	2X	5X	30X	gain 1X	gain 2X	gain 5X	gain 30X	rep/spo 1X	rep/spo 2X	rep/spo 5X	rep/spo 30X
+impgd	impg today	10282	10962	11391	11616	+0	+0	+0	+0	0/0	0/0	0/0	0/0
+impgd	best pair of the panel	12318	12318	12318	12318	+2036	+1356	+927	+702	0/0	0/0	0/0	0/0
+impgd	near ties: all parts	11437	11871	12117	12197	+1155	+909	+726	+581	1224/203	915/108	697/58	536/31
+impgd	near ties: only mate pairs and words without a hidden node	10321	11017	11319	11483	+39	+55	-72	-133	645/598	448/391	220/277	93/210
+impgd	near ties: only mate pairs and words with a hidden node	10686	11431	11926	12113	+404	+469	+535	+497	1049/718	822/434	671/211	530/106
+impgd	near ties: only the mates that no candidate holds	11007	11486	11789	11933	+725	+524	+398	+317	1111/491	834/385	634/298	505/255
+impgd	near ties: only copies and number of words	6687	7296	7884	8311	-3595	-3666	-3507	-3305	259/3698	202/3705	167/3523	139/3298
+impgd	near ties: without the number of words	11455	11824	12056	12145	+1173	+862	+665	+529	1227/182	897/125	667/86	528/77
+impgd	near ties: without the copies and the number of words of mate pairs with a hidden node	11337	11779	12029	12126	+1055	+817	+638	+510	1181/230	871/135	649/81	513/72
+impgd	ties: all parts	10399	11198	11749	12066	+117	+236	+358	+450	224/117	291/85	356/49	409/22
+impgd	ties: only mate pairs and words without a hidden node	10282	10962	11391	11616	+0	+0	+0	+0	0/0	0/0	0/0	0/0
+impgd	ties: only mate pairs and words with a hidden node	10399	11198	11749	12066	+117	+236	+358	+450	224/117	291/85	356/49	409/22
+impgd	ties: only the mates that no candidate holds	10430	11182	11709	12016	+148	+220	+318	+400	168/26	242/37	323/41	383/38
+impgd	ties: only copies and number of words	10267	10992	11450	11689	-15	+30	+59	+73	162/179	180/164	193/148	201/148
+impgd	ties: without the number of words	10436	11201	11735	12054	+154	+239	+344	+438	192/49	263/50	342/47	404/29
+impgd	ties: without the copies and the number of words of mate pairs with a hidden node	10430	11182	11709	12016	+148	+220	+318	+400	168/26	242/37	323/41	383/38
+impgd	near ties: single reads	11397	11843	12079	12163	+1115	+881	+688	+547	1195/212	895/118	672/67	525/50
+impgw	impg today	10357	11008	11420	11638	+0	+0	+0	+0	0/0	0/0	0/0	0/0
+impgw	best pair of the panel	12318	12318	12318	12318	+1961	+1310	+898	+680	0/0	0/0	0/0	0/0
+impgw	near ties: all parts	11423	11852	12099	12186	+1066	+844	+679	+548	1173/217	880/121	668/66	522/44
+impgw	near ties: only mate pairs and words without a hidden node	10362	11049	11358	11520	+5	+41	-62	-118	624/604	434/387	213/264	94/200
+impgw	near ties: only mate pairs and words with a hidden node	10657	11402	11905	12098	+300	+394	+485	+460	996/743	782/447	638/220	514/124
+impgw	near ties: only the mates that no candidate holds	11005	11482	11787	11939	+648	+474	+367	+301	1064/502	807/393	610/297	492/254
+impgw	near ties: only copies and number of words	6668	7271	7883	8295	-3689	-3737	-3537	-3343	227/3740	180/3754	156/3538	127/3316
+impgw	near ties: without the number of words	11429	11798	12033	12129	+1072	+790	+613	+491	1168/198	854/135	638/96	514/90
+impgw	near ties: without the copies and the number of words of mate pairs with a hidden node	11313	11763	12009	12107	+956	+755	+589	+469	1126/250	836/150	615/88	491/85
+impgw	ties: all parts	10476	11243	11778	12082	+119	+235	+358	+444	227/118	290/84	356/47	406/22
+impgw	ties: only mate pairs and words without a hidden node	10353	11006	11418	11635	-4	-2	-2	-3	0/4	1/3	1/3	1/4
+impgw	ties: only mate pairs and words with a hidden node	10476	11243	11778	12082	+119	+235	+358	+444	227/118	290/84	356/47	406/22
+impgw	ties: only the mates that no candidate holds	10493	11220	11735	12031	+136	+212	+315	+393	159/29	236/38	320/40	379/38
+impgw	ties: only copies and number of words	10352	11056	11485	11717	-5	+48	+65	+79	161/168	189/153	196/145	205/147
+impgw	ties: without the number of words	10503	11241	11764	12070	+146	+233	+344	+432	189/52	260/51	342/45	401/29
+impgw	ties: without the copies and the number of words of mate pairs with a hidden node	10489	11219	11733	12030	+132	+211	+313	+392	159/33	237/40	320/42	379/39
+impgw	near ties: single reads	11377	11802	12053	12148	+1020	+794	+633	+510	1143/227	848/138	645/86	510/65
+syng	impg today	9852	10733	11351	11710	+0	+0	+0	+0	0/0	0/0	0/0	0/0
+syng	best pair of the panel	12309	12309	12309	12309	+2457	+1576	+958	+599	0/0	0/0	0/0	0/0
+syng	near ties: all parts	10838	11554	11924	12104	+986	+821	+573	+394	1287/367	990/218	659/134	442/91
+syng	near ties: only mate pairs and words without a hidden node	10574	11333	11792	12041	+722	+600	+441	+331	1200/500	912/329	619/203	431/132
+syng	near ties: only mate pairs and words with a hidden node	5570	6989	8463	9818	-4282	-3744	-2888	-1892	323/3537	298/3219	247/2680	200/1882
+syng	near ties: only the mates that no candidate holds	10608	11141	11460	11602	+756	+408	+109	-108	1233/537	924/564	604/542	395/549
+syng	near ties: only copies and number of words	5913	6285	6498	6625	-3939	-4448	-4853	-5085	216/3779	142/4230	82/4628	53/4888
+syng	near ties: without the number of words	10912	11507	11858	12004	+1060	+774	+507	+294	1306/317	981/249	657/187	439/177
+syng	near ties: without the copies and the number of words of mate pairs with a hidden node	10808	11526	11911	12096	+956	+793	+560	+386	1286/395	990/246	664/151	443/102
+syng	ties: all parts	9855	10734	11352	11714	+3	+1	+1	+4	4/1	4/3	5/4	6/2
+syng	ties: only mate pairs and words without a hidden node	9853	10734	11351	11711	+1	+1	+0	+1	1/0	2/1	2/2	2/1
+syng	ties: only mate pairs and words with a hidden node	9854	10733	11352	11713	+2	+0	+1	+3	3/1	2/2	3/2	4/1
+syng	ties: only the mates that no candidate holds	9851	10732	11353	11714	-1	-1	+2	+4	0/1	0/1	2/0	5/1
+syng	ties: only copies and number of words	9853	10732	11349	11711	+1	-1	-2	+1	4/3	4/5	4/6	3/2
+syng	ties: without the number of words	9852	10732	11352	11716	+0	-1	+1	+6	0/0	0/1	2/1	6/0
+syng	ties: without the copies and the number of words of mate pairs with a hidden node	9852	10733	11353	11714	+0	+0	+2	+4	1/1	2/2	4/2	6/2
+syng	near ties: single reads	10809	11473	11838	12012	+957	+740	+487	+302	1269/370	951/253	634/173	408/125

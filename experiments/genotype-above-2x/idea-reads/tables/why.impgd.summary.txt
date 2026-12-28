@@ -1,0 +1,18 @@
+2026-12-27 18:17:44 UTC
+octopus05
+python why.py impgd flat2 14 /moosefs/guarracino/impg-paper/genotype-above-2x/ideas/reads/tables/why.impgd.tsv
+test class sample_regions_where_impg_is_wrong repaired_all repaired_one_more same worse | median read pairs for and against the true pair, median nats | tie of the cosine (under 1e-10)
+cmrg-1X	left out	178	92	18	63	5	|	1.0	0.0	2.0	|	178
+cmrg-1X	used	1523	1121	116	278	8	|	3.0	0.0	10.4	|	0
+cmrg-1X	spoiled	111	reads prefer the called pair	68	score of the true pair is higher (the choice by expected value took another)	14	regions	62	[('chr1_155184370_155194793', 5), ('chr11_5243656_5256280', 5), ('chr3_49358696_49412998', 4), ('chr11_644233_706715', 3)]
+cmrg-2X	left out	255	167	19	66	3	|	2.0	0.0	5.3	|	255
+cmrg-2X	used	900	738	43	117	2	|	5.0	0.0	16.15	|	0
+cmrg-2X	spoiled	58	reads prefer the called pair	42	score of the true pair is higher (the choice by expected value took another)	6	regions	35	[('chr1_155184370_155194793', 6), ('chr11_5243656_5256280', 4), ('chr6_29711814_29738528', 4), ('chr11_26558688_26572263', 3)]
+cmrg-5X	left out	340	286	15	36	3	|	4.5	0.0	14.55	|	340
+cmrg-5X	used	456	404	13	39	0	|	11.0	0.0	36.9	|	0
+cmrg-5X	spoiled	36	reads prefer the called pair	28	score of the true pair is higher (the choice by expected value took another)	3	regions	21	[('chr1_155184370_155194793', 7), ('chr15_41380371_41402519', 3), ('chr9_2716310_2730037', 3), ('chr9_128702503_128720916', 3)]
+cmrg-hprc	left out	424	391	9	20	4	|	28.0	1.0	89.2	|	424
+cmrg-hprc	used	178	147	4	27	0	|	69.0	6.5	211.9	|	0
+cmrg-hprc	spoiled	24	reads prefer the called pair	20	score of the true pair is higher (the choice by expected value took another)	0	regions	15	[('chr1_155184370_155194793', 8), ('chr4_107931549_107953477', 2), ('chr9_128702503_128720916', 2), ('chr1_161506761_161677560', 1)]
+[2026-12-27 18:20:12 UTC] impgd flat2: 4458 sample-regions in /moosefs/guarracino/impg-paper/genotype-above-2x/ideas/reads/tables/why.impgd.tsv, 146 s
+2026-12-27 18:20:12 UTC

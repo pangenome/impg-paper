@@ -1,0 +1,42 @@
+start 2026-12-27 09:20:33 CST tux06 expect.py 48 impgd
+1X person-regions 6098 reads 3339542 aligned over 95% 3144468 of these with the copies of a pattern 3136948 | expected 3238882 observed on patterns of the true pair 3119498 observed on other patterns 17450
+   GC 15-20%: 0.810 (0.0%) 20-25%: 0.954 (0.3%) 25-30%: 0.991 (1.5%) 30-35%: 0.980 (5.7%) 35-40%: 0.976 (17.4%) 40-45%: 0.972 (22.1%) 45-50%: 0.956 (17.0%) 50-55%: 0.961 (16.1%) 55-60%: 0.951 (9.7%) 60-65%: 0.957 (6.0%) 65-70%: 0.933 (2.9%) 70-75%: 0.903 (0.9%) 75-80%: 0.852 (0.3%) 80-85%: 0.661 (0.1%) 85-90%: 0.766 (0.0%) 90-95%: 0.195 (0.0%)
+   hidden no: 0.992 (30.0%) part: 0.982 (60.1%) all: 0.764 (10.0%)
+   copies in the pair 1-1: 0.910 (18.6%) 2-2: 0.979 (79.8%) 3-3: 0.870 (0.7%) 4-4: 0.866 (0.6%) 5-8: 0.701 (0.2%) 9-16: 0.388 (0.0%) 17-32: 0.255 (0.0%) 33-999999: 0.199 (0.0%)
+   places in the panel 1-9: 0.821 (4.3%) 10-76: 0.955 (56.2%) 77-78: 0.997 (37.7%) 79-199: 0.894 (1.7%) 200-499: 0.354 (0.1%) 500-999: 0.322 (0.0%) 1000-9999999: 0.219 (0.0%)
+   expected 5 20 patterns 44054 mean ratio 0.956 variance/expected 1.41 extra variance phi 0.0469 median |ratio-1| 0.269
+   expected 20 50 patterns 5650 mean ratio 0.946 variance/expected 1.73 extra variance phi 0.0254 median |ratio-1| 0.107
+   expected 50 200 patterns 3674 mean ratio 0.98 variance/expected 1.26 extra variance phi 0.0033 median |ratio-1| 0.0
+   expected 200 1000 patterns 1280 mean ratio 0.997 variance/expected 0.96 extra variance phi -0.0006 median |ratio-1| 0.0
+   expected 1000 1000000000.0 patterns 76 mean ratio 1.0 variance/expected 0.0 extra variance phi -0.0006 median |ratio-1| 0.0
+2X person-regions 6098 reads 6693587 aligned over 95% 6300503 of these with the copies of a pattern 6285193 | expected 6488520 observed on patterns of the true pair 6250081 observed on other patterns 35112
+   GC 15-20%: 0.831 (0.0%) 20-25%: 0.965 (0.3%) 25-30%: 0.993 (1.5%) 30-35%: 0.982 (5.7%) 35-40%: 0.978 (17.3%) 40-45%: 0.972 (22.1%) 45-50%: 0.956 (17.0%) 50-55%: 0.959 (16.1%) 55-60%: 0.953 (9.7%) 60-65%: 0.956 (6.0%) 65-70%: 0.932 (2.9%) 70-75%: 0.902 (0.9%) 75-80%: 0.854 (0.3%) 80-85%: 0.662 (0.1%) 85-90%: 0.725 (0.0%) 90-95%: 0.283 (0.0%)
+   hidden no: 0.991 (30.0%) part: 0.982 (60.0%) all: 0.766 (10.0%)
+   copies in the pair 1-1: 0.911 (18.6%) 2-2: 0.979 (79.8%) 3-3: 0.861 (0.7%) 4-4: 0.875 (0.6%) 5-8: 0.697 (0.2%) 9-16: 0.399 (0.0%) 17-32: 0.256 (0.0%) 33-999999: 0.201 (0.0%)
+   places in the panel 1-9: 0.825 (4.3%) 10-76: 0.955 (56.2%) 77-78: 0.997 (37.6%) 79-199: 0.896 (1.7%) 200-499: 0.353 (0.1%) 500-999: 0.304 (0.0%) 1000-9999999: 0.227 (0.0%)
+   expected 5 20 patterns 110469 mean ratio 0.964 variance/expected 1.31 extra variance phi 0.0348 median |ratio-1| 0.259
+   expected 20 50 patterns 13542 mean ratio 0.954 variance/expected 1.9 extra variance phi 0.0302 median |ratio-1| 0.152
+   expected 50 200 patterns 5948 mean ratio 0.97 variance/expected 1.9 extra variance phi 0.012 median |ratio-1| 0.011
+   expected 200 1000 patterns 2573 mean ratio 0.996 variance/expected 0.75 extra variance phi 0.0001 median |ratio-1| 0.0
+   expected 1000 1000000000.0 patterns 263 mean ratio 0.996 variance/expected 5.0 extra variance phi 0.0031 median |ratio-1| 0.0
+5X person-regions 6098 reads 16743330 aligned over 95% 15762147 of these with the copies of a pattern 15723139 | expected 16212407 observed on patterns of the true pair 15635236 observed on other patterns 87903
+   GC 15-20%: 0.844 (0.0%) 20-25%: 0.973 (0.3%) 25-30%: 0.992 (1.5%) 30-35%: 0.981 (5.7%) 35-40%: 0.978 (17.4%) 40-45%: 0.972 (22.1%) 45-50%: 0.959 (17.0%) 50-55%: 0.960 (16.1%) 55-60%: 0.953 (9.7%) 60-65%: 0.957 (6.0%) 65-70%: 0.936 (2.9%) 70-75%: 0.907 (0.8%) 75-80%: 0.855 (0.3%) 80-85%: 0.662 (0.1%) 85-90%: 0.741 (0.0%) 90-95%: 0.322 (0.0%)
+   hidden no: 0.994 (30.0%) part: 0.983 (60.0%) all: 0.766 (10.0%)
+   copies in the pair 1-1: 0.913 (18.6%) 2-2: 0.980 (79.8%) 3-3: 0.860 (0.7%) 4-4: 0.871 (0.6%) 5-8: 0.696 (0.2%) 9-16: 0.395 (0.0%) 17-32: 0.257 (0.0%) 33-999999: 0.191 (0.0%)
+   places in the panel 1-9: 0.821 (4.3%) 10-76: 0.957 (56.2%) 77-78: 0.997 (37.7%) 79-199: 0.895 (1.7%) 200-499: 0.354 (0.1%) 500-999: 0.288 (0.0%) 1000-9999999: 0.225 (0.0%)
+   expected 5 20 patterns 454523 mean ratio 0.954 variance/expected 1.27 extra variance phi 0.0343 median |ratio-1| 0.271
+   expected 20 50 patterns 50873 mean ratio 0.967 variance/expected 1.8 extra variance phi 0.0262 median |ratio-1| 0.149
+   expected 50 200 patterns 16393 mean ratio 0.96 variance/expected 2.81 extra variance phi 0.0217 median |ratio-1| 0.091
+   expected 200 1000 patterns 4533 mean ratio 0.987 variance/expected 2.41 extra variance phi 0.0047 median |ratio-1| 0.0
+   expected 1000 1000000000.0 patterns 1357 mean ratio 0.999 variance/expected 2.26 extra variance phi 0.0001 median |ratio-1| 0.0
+30X person-regions 6098 reads 100503819 aligned over 95% 94629608 of these with the copies of a pattern 94395025 | expected 97388480 observed on patterns of the true pair 93869120 observed on other patterns 525904
+   GC 15-20%: 0.843 (0.0%) 20-25%: 0.970 (0.3%) 25-30%: 0.993 (1.5%) 30-35%: 0.982 (5.7%) 35-40%: 0.977 (17.4%) 40-45%: 0.972 (22.1%) 45-50%: 0.957 (17.0%) 50-55%: 0.960 (16.1%) 55-60%: 0.954 (9.7%) 60-65%: 0.957 (6.0%) 65-70%: 0.936 (2.9%) 70-75%: 0.904 (0.8%) 75-80%: 0.857 (0.3%) 80-85%: 0.660 (0.1%) 85-90%: 0.761 (0.0%) 90-95%: 0.300 (0.0%)
+   hidden no: 0.994 (30.0%) part: 0.982 (60.0%) all: 0.767 (10.0%)
+   copies in the pair 1-1: 0.912 (18.6%) 2-2: 0.979 (79.8%) 3-3: 0.857 (0.7%) 4-4: 0.875 (0.6%) 5-8: 0.691 (0.2%) 9-16: 0.382 (0.0%) 17-32: 0.267 (0.0%) 33-999999: 0.195 (0.0%)
+   places in the panel 1-9: 0.819 (4.3%) 10-76: 0.957 (56.2%) 77-78: 0.997 (37.6%) 79-199: 0.897 (1.7%) 200-499: 0.356 (0.1%) 500-999: 0.285 (0.0%) 1000-9999999: 0.230 (0.0%)
+   expected 5 20 patterns 1441273 mean ratio 0.922 variance/expected 2.08 extra variance phi 0.1069 median |ratio-1| 0.283
+   expected 20 50 patterns 652222 mean ratio 0.95 variance/expected 2.39 extra variance phi 0.0473 median |ratio-1| 0.168
+   expected 50 200 patterns 177805 mean ratio 0.967 variance/expected 3.24 extra variance phi 0.0263 median |ratio-1| 0.103
+   expected 200 1000 patterns 30762 mean ratio 0.963 variance/expected 8.76 extra variance phi 0.0238 median |ratio-1| 0.06
+   expected 1000 1000000000.0 patterns 6950 mean ratio 0.99 variance/expected 7.93 extra variance phi 0.0033 median |ratio-1| 0.0
+end 2026-12-27 09:20:51 CST exit 0

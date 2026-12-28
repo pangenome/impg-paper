@@ -1,0 +1,82 @@
+test	input	order	haplotypes	rule_right	impg_today_right	difference
+cmrg-hprc	impgd	own person	24648	24436	23239	1197
+cmrg-hprc	impgd	next person	24540	4375	4322	53
+cmrg-hprc	impgd	mean of 20 random orders, difference from -32 to 17	24537.8	3521.8	3531.3	-9.6
+cmrg-hprc	impgw	own person	24648	24439	23279	1160
+cmrg-hprc	impgw	next person	24540	4370	4325	45
+cmrg-hprc	impgw	mean of 20 random orders, difference from -44 to 8	24537.8	3517.9	3532.6	-14.7
+cmrg-hprc	syng	own person	24648	24210	23529	681
+cmrg-hprc	syng	next person	24540	4341	4366	-25
+cmrg-hprc	syng	mean of 20 random orders, difference from -34 to 4	24537.8	3493.5	3514.6	-21.1
+cmrg-1X	impgd	own person	24648	23372	20516	2856
+cmrg-1X	impgd	next person	24540	4501	4254	247
+cmrg-1X	impgd	mean of 20 random orders, difference from 179 to 262	24540.6	3764.6	3547.7	216.8
+cmrg-1X	impgw	own person	24648	23369	20622	2747
+cmrg-1X	impgw	next person	24540	4506	4284	222
+cmrg-1X	impgw	mean of 20 random orders, difference from 162 to 244	24540.6	3762.2	3556.2	206.1
+cmrg-1X	syng	own person	24648	22364	19576	2788
+cmrg-1X	syng	next person	24540	4654	4194	460
+cmrg-1X	syng	mean of 20 random orders, difference from 325 to 464	24540.6	3882.1	3498.1	384.0
+cmrg-2X	impgd	own person	24648	23989	21932	2057
+cmrg-2X	impgd	next person	24540	4435	4297	138
+cmrg-2X	impgd	mean of 20 random orders, difference from 41 to 146	24540.0	3618.6	3525.1	93.5
+cmrg-2X	impgw	own person	24648	23994	21974	2020
+cmrg-2X	impgw	next person	24540	4431	4308	123
+cmrg-2X	impgw	mean of 20 random orders, difference from 44 to 124	24540.0	3618.8	3529.0	89.8
+cmrg-2X	syng	own person	24648	23431	21415	2016
+cmrg-2X	syng	next person	24540	4513	4245	268
+cmrg-2X	syng	mean of 20 random orders, difference from 150 to 248	24540.0	3685.8	3498.8	187.0
+cmrg-5X	impgd	own person	24648	24330	22789	1541
+cmrg-5X	impgd	next person	24540	4389	4319	70
+cmrg-5X	impgd	mean of 20 random orders, difference from -40 to 42	24538.4	3624.6	3629.2	-4.7
+cmrg-5X	impgw	own person	24648	24325	22821	1504
+cmrg-5X	impgw	next person	24540	4391	4339	52
+cmrg-5X	impgw	mean of 20 random orders, difference from -39 to 30	24538.4	3622.8	3628.5	-5.8
+cmrg-5X	syng	own person	24648	23991	22756	1235
+cmrg-5X	syng	next person	24540	4401	4298	103
+cmrg-5X	syng	mean of 20 random orders, difference from 35 to 85	24538.4	3644.1	3583.4	60.6
+cmrg-hgsvc	impgd	own person	39338	38579	36512	2067
+cmrg-hgsvc	impgd	next person	37922	7514	7385	129
+cmrg-hgsvc	impgd	mean of 20 random orders, difference from -4 to 69	37908.3	5783.8	5750.8	33.0
+cmrg-hgsvc	impgw	own person	39338	38596	36496	2100
+cmrg-hgsvc	impgw	next person	37922	7528	7405	123
+cmrg-hgsvc	impgw	mean of 20 random orders, difference from 5 to 81	37908.3	5793.4	5755.2	38.2
+cmrg-hgsvc	syng	own person	39338	37881	36863	1018
+cmrg-hgsvc	syng	next person	37922	7335	7368	-33
+cmrg-hgsvc	syng	mean of 20 random orders, difference from -122 to -46	37908.3	5617.9	5700.7	-82.8
+cmrg-new	impgd	own person	22050	14604	13629	975
+cmrg-new	impgd	next person	21946	4232	4061	171
+cmrg-new	impgd	mean of 20 random orders, difference from 96 to 174	21949.5	3517.4	3380.7	136.8
+cmrg-new	impgw	own person	22050	14606	13632	974
+cmrg-new	impgw	next person	21946	4226	4044	182
+cmrg-new	impgw	mean of 20 random orders, difference from 90 to 191	21949.5	3518.4	3380.2	138.3
+cmrg-new	syng	own person	22050	14128	13993	135
+cmrg-new	syng	next person	21946	4077	4086	-9
+cmrg-new	syng	mean of 20 random orders, difference from -76 to -4	21949.5	3365.0	3408.4	-43.4
+sv-hprc	impgd	own person	19964	19907	19786	121
+sv-hprc	impgd	next person	19812	1758	1755	3
+sv-hprc	impgd	mean of 20 random orders, difference from -5 to 4	19814.4	1289.5	1289.0	0.6
+sv-hprc	impgw	own person	19964	19909	19861	48
+sv-hprc	impgw	next person	19812	1758	1756	2
+sv-hprc	impgw	mean of 20 random orders, difference from -7 to 4	19814.4	1289.7	1291.2	-1.6
+sv-hprc	syng	own person	19964	19921	19853	68
+sv-hprc	syng	next person	19812	1758	1758	0
+sv-hprc	syng	mean of 20 random orders, difference from -6 to 3	19814.4	1289.6	1291.2	-1.6
+sv-new	impgd	own person	27266	11467	11429	38
+sv-new	impgd	next person	24818	2632	2588	44
+sv-new	impgd	mean of 20 random orders, difference from -11 to 83	24818.3	2086.4	2058.4	28.0
+sv-new	impgw	own person	27266	11469	11477	-8
+sv-new	impgw	next person	24818	2633	2593	40
+sv-new	impgw	mean of 20 random orders, difference from -10 to 72	24818.3	2087.1	2058.9	28.1
+sv-new	syng	own person	27266	11455	11519	-64
+sv-new	syng	next person	24818	2616	2593	23
+sv-new	syng	mean of 20 random orders, difference from -25 to 60	24818.3	2068.3	2063.6	4.8
+sv-hgsvc	impgd	own person	30142	30010	29887	123
+sv-hgsvc	impgd	next person	27440	3005	3003	2
+sv-hgsvc	impgd	mean of 20 random orders, difference from -6 to 8	27447.5	1951.8	1951.2	0.7
+sv-hgsvc	impgw	own person	30142	30009	29842	167
+sv-hgsvc	impgw	next person	27440	3004	2995	9
+sv-hgsvc	impgw	mean of 20 random orders, difference from -3 to 11	27447.5	1951.8	1947.1	4.7
+sv-hgsvc	syng	own person	30142	29855	29919	-64
+sv-hgsvc	syng	next person	27440	2967	3004	-37
+sv-hgsvc	syng	mean of 20 random orders, difference from -46 to -14	27447.5	1919.0	1946.5	-27.5

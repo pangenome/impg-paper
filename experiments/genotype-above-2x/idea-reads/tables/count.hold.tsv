@@ -1,0 +1,12 @@
+rule	input	high_1X	high_2X	high_5X	high_30X	repaired_1X	repaired_2X	repaired_5X	repaired_30X	spoiled_1X	spoiled_2X	spoiled_5X	spoiled_30X	next_person_1X	next_person_2X	next_person_5X	next_person_30X	one_name_without_cosigt_sequence_1X	one_name_without_cosigt_sequence_2X	one_name_without_cosigt_sequence_5X	one_name_without_cosigt_sequence_30X	haplotypes
+cosigt	stored	9766	10698	11294	11570																	12330
+locityper	stored	8475	10538	11698	12081																	12330
+fastga	stored	10234	10970	11398	11623																	12330
+wfmash	stored	10265	10966	11401	11641																	12330
+syng	stored	9725	10683	11403	11818																	12330
+groups	impgd	11650	11973	12134	12207	1429	993	718	548	149	89	65	40	2340	2298	2274	2273	0	0	0	0	12330
+groups	impgw	11649	11975	12143	12224	1394	993	721	542	153	91	57	33	2342	2298	2279	2275	0	0	0	0	12330
+groups	syng	11081	11657	11967	12115	1523	1098	663	372	274	189	135	101	2390	2329	2286	2258	45	40	36	33	12330
+simple	impgd	11607	11915	12067	12131	1421	988	716	547	166	116	95	84	2314	2268	2253	2235	0	0	0	0	12330
+simple	impgw	11608	11915	12071	12136	1387	985	718	536	164	111	90	78	2315	2267	2253	2235	0	0	0	0	12330
+simple	syng	11014	11558	11819	11941	1516	1092	649	369	332	281	267	268	2372	2312	2267	2242	44	40	35	29	12330

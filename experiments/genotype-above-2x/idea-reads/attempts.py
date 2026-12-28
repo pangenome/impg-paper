@@ -1,0 +1,28 @@
+"""One table of all attempts of this idea, tables/attempts.tsv: right haplotypes (QV over 33) of 12,318 on the tune regions at 1X 2X 5X 30X, sample-regions repaired and spoiled against impg on the same input, right haplotypes without the sequences of the person in the panel, and the hold regions only for the fixed rules and the stored programs.
+Usage: attempts.py   reads tables/*.tsv, logs/sweep.fit2.log (the first grid on the fit flat2, whose table the next grid replaced) and tables/count.{tune,hold}.tsv of count.py"""
+import csv, glob, os, re
+D = '/moosefs/guarracino/impg-paper/genotype-above-2x/ideas/reads'; X = ('1X', '2X', '5X', '30X'); d = ('d1', 'd2', 'd5', 'd30')
+FIT = {'base': 'edit 4, distance of mates N(450, 110)', 'base2': 'as base', 'pair0': 'base, every mate alone', 'mm1': 'base, no cost for a mate that the candidate lacks beyond "miss"', 'sd0': 'base, any distance of mates from 100 to 1000 is as good', 'edit2': 'base, edit 2', 'edit6': 'base, edit 6, gap 6', 'miss2': 'base, miss 2', 'miss7': 'base, miss 7', 'mm1miss2': 'mm1, miss 2', 'mm1miss7': 'mm1, miss 7',
+       'flat2': 'edit 2, any distance from 100 to 1000', 'flat2c': 'flat2, cheaper gaps and clips', 'flat1': 'flat2, edit 1, gap 2, clip 2', 'flat2i': 'flat2, mates that do not face 4 instead of 6', 'flat2w': 'flat2, distance from 200 to 800',
+       'sbase': 'skip 3, distance of mates N(450, 110)', 'sflat': 'skip 3, any distance from 100 to 1000', 'sskip1': 'sflat, skip 1.5', 'sskip5': 'sflat, skip 5', 'smm': 'sflat, no cost for a mate that the candidate lacks beyond "miss"', 'spair0': 'sbase, every mate alone', 'alone': 'edit 2, every mate alone', 'noedit': 'any distance from 100 to 1000, only the clipped bases cost, no edits and gaps', 'fixed': {'impgd': 'edit 2, any distance from 100 to 1000 (as flat2)', 'impgw': 'edit 2, any distance from 100 to 1000 (as flat2)', 'syng': 'skip 3, any distance from 100 to 1000 (as sflat), bases per syncmer corrected'}, 'snone': 'sflat, 3 per syncmer of the read that no candidate holds, bases per syncmer corrected'}
+rows = []; IN = {'fastga': 'impgd', 'wfmash': 'impgw', 'syng': 'syng'}
+def add(inp, tag, grid, T):
+    for r in T:
+        if r['rule'] in ('impg', 'rule') or r['rule'].startswith('best pair'): continue
+        g = lambda *k: [next((r[x] for x in k_ if r.get(x)), '') for k_ in zip(*k)]; fit = FIT['sbase' if inp == 'syng' and tag == 'base' else tag]; rows.append([inp, tag, (fit[inp] if isinstance(fit, dict) else fit) + (', 63 bases per syncmer (kappa here = 0.4 x kappa of the fixed rule)' if inp == 'syng' and tag not in ('snone', 'fixed') else ''), grid, r['rule'] + (', kappa 0.75' if grid == 'final' and tag == 'flat2' else ''), *g(d), *g([f'rep_{x}' for x in d], [f'repaired_{x}' for x in d]), *g([f'spo_{x}' for x in d], [f'spoiled_{x}' for x in d]), *g([f'out_{x}' for x in d])])
+def table(f): return list(csv.DictReader(open(f), delimiter='\t'))
+L = open(f'{D}/logs/sweep.fit2.log').read().split('flat2c impgd on')[0].splitlines(); i = next(k for k, x in enumerate(L) if x.startswith('rule\t')); add('impgd', 'flat2', 'step2', [dict(zip(L[i].split('\t'), x.split('\t'))) for x in L[i + 1:] if x.count('\t') > 9])
+for f in sorted(glob.glob(f'{D}/tables/*.tsv'), key=os.path.getmtime):
+    n = os.path.basename(f)[:-4].split('.')
+    if n[0] in ('errors', 'attempts', 'count', 'why', 'beside', 'holdout'): continue   # holdout: the hold regions, joined below
+    grid, tag, inp = (n[0], 'base', n[1]) if n[0] == 'first' else n[-3:]; T = table(f); add(inp, tag, {'sweep': 'step2' if any('kappa 1 phi 0.1' in r['rule'] for r in T) else 'cosine' if any('cosines' in r['rule'] for r in T) else 'fixed' if len(T) == 4 else 'final' if T[1]['rule'] == 'groups' else 'step'}.get(grid, grid), T)
+hold = {(r['rule'], r['input']): r for r in table(f'{D}/tables/count.hold.tsv')} if os.path.exists(f'{D}/tables/count.hold.tsv') else {}; tune = {(r['rule'], r['input']): r for r in table(f'{D}/tables/count.tune.tsv')}
+out = {(r['rule'], i): r for i in ('impgd', 'impgw', 'syng') for r in table(f'{D}/tables/holdout.fixed.{i}.tsv')}; best = {r[0]: sum(map(int, r[5:9])) for r in rows if r[1] == 'fixed' and r[3] == 'fixed' and r[4] == 'groups'}
+with open(f'{D}/tables/attempts.tsv', 'w') as o:
+    print('input', 'fit', 'fit_parameters', 'grid', 'rule', *(f'tune_{x}' for x in X), *(f'repaired_{x}' for x in X), *(f'spoiled_{x}' for x in X), *(f'tune_without_own_{x}' for x in X), *(f'hold_{x}' for x in X), *(f'hold_without_own_{x}' for x in X), 'tune_sum_minus_groups', 'decision', sep='\t', file=o)
+    for (p, i), r in tune.items():
+        if i == 'stored': print(p, '', '', '', 'stored calls', *(r[f'high_{x}'] for x in X), *[''] * 8, *[next(r for r in table(f'{D}/tables/fixed.fixed.{IN[p]}.tsv') if r['rule'] == 'impg')[f'out_{x}'] if p in IN else '' for x in d], *(hold.get((p, i), {}).get(f'high_{x}', '') for x in X), *[out['impg', IN[p]][f'out_{x}'] if p in IN else '' for x in d], '', 'reference', sep='\t', file=o)
+    for r in rows:
+        s = sum(map(int, r[5:9])) - best[r[0]] if r[0] in best else ''; fixed = r[1] == r[3] == 'fixed'; h = hold.get((r[4], r[0]), {}) if fixed else {}
+        print(*r, *(h.get(f'high_{x}', '') for x in X), *(out[r[4], r[0]][f'out_{x}'] if fixed else '' for x in d), s, 'fixed rule' if fixed else '' if s == '' else 'dropped' if s < -20 else 'not better than the fixed rule by over 20, not needed' if s <= 20 else 'better on tune, not taken, one set of parameters for the three inputs', sep='\t', file=o)
+print(len(rows), 'attempts', {i: sum(r[0] == i for r in rows) for i in ('impgd', 'impgw', 'syng')}, 'sum of the rule groups on tune', best)

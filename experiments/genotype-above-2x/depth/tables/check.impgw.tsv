@@ -1,0 +1,13 @@
+input	test	part	haplotypes	high_stored	high_rebuilt	same_pair
+impgw	cmrg-1X	tune	12318	10357	10356	6159
+impgw	cmrg-1X	hold	12330	10265	10265	6165
+impgw	cmrg-1X	all	24648	20622	20621	12324
+impgw	cmrg-2X	tune	12318	11008	11008	6159
+impgw	cmrg-2X	hold	12330	10966	10965	6165
+impgw	cmrg-2X	all	24648	21974	21973	12324
+impgw	cmrg-5X	tune	12318	11420	11420	6159
+impgw	cmrg-5X	hold	12330	11401	11401	6165
+impgw	cmrg-5X	all	24648	22821	22821	12324
+impgw	cmrg-hprc	tune	12318	11638	11638	6159
+impgw	cmrg-hprc	hold	12330	11641	11641	6165
+impgw	cmrg-hprc	all	24648	23279	23279	12324

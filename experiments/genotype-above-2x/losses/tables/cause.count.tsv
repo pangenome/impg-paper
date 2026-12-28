@@ -1,0 +1,82 @@
+test	input	group	sample_regions	missing	missing_and_extra	extra	favour_the_true_pair	without_a_comparison
+cmrg-1X	impgd	wrong	1188	435	270	259	224	0
+cmrg-1X	impgd	wrong, one of the two right	313	124	51	89	49	0
+cmrg-1X	impgd	right	11136	2272	825	2650	5389	0
+cmrg-1X	impgw	wrong	1195	477	258	246	214	0
+cmrg-1X	impgw	wrong, one of the two right	319	132	59	84	44	0
+cmrg-1X	impgw	right	11129	2203	801	2591	5534	0
+cmrg-1X	syng	wrong	2046	285	50	3	1683	25
+cmrg-1X	syng	wrong, one of the two right	764	110	14	1	616	23
+cmrg-1X	syng	right	10278	1244	91	86	8854	3
+cmrg-2X	impgd	wrong	622	227	128	136	131	0
+cmrg-2X	impgd	wrong, one of the two right	213	76	32	61	44	0
+cmrg-2X	impgd	right	11702	2245	577	2222	6658	0
+cmrg-2X	impgw	wrong	616	239	122	131	124	0
+cmrg-2X	impgw	wrong, one of the two right	208	75	36	54	43	0
+cmrg-2X	impgw	right	11708	2207	557	2150	6794	0
+cmrg-2X	syng	wrong	1126	665	182	57	206	16
+cmrg-2X	syng	wrong, one of the two right	556	321	81	29	109	16
+cmrg-2X	syng	right	11198	3076	398	998	6725	1
+cmrg-5X	impgd	wrong	303	115	49	66	73	0
+cmrg-5X	impgd	wrong, one of the two right	132	50	20	36	26	0
+cmrg-5X	impgd	right	12021	1972	391	1692	7966	0
+cmrg-5X	impgw	wrong	308	124	57	55	72	0
+cmrg-5X	impgw	wrong, one of the two right	135	48	27	28	32	0
+cmrg-5X	impgw	right	12016	1897	373	1615	8131	0
+cmrg-5X	syng	wrong	608	385	40	32	142	9
+cmrg-5X	syng	wrong, one of the two right	373	208	20	26	110	9
+cmrg-5X	syng	right	11716	3419	155	278	7864	0
+cmrg-hprc	impgd	wrong	200	77	23	36	64	0
+cmrg-hprc	impgd	wrong, one of the two right	95	31	13	23	28	0
+cmrg-hprc	impgd	right	12124	1560	255	1436	8873	0
+cmrg-hprc	impgw	wrong	199	79	30	32	58	0
+cmrg-hprc	impgw	wrong, one of the two right	103	31	15	20	37	0
+cmrg-hprc	impgw	right	12125	1473	239	1390	9023	0
+cmrg-hprc	syng	wrong	404	213	20	7	155	9
+cmrg-hprc	syng	wrong, one of the two right	281	122	10	3	137	9
+cmrg-hprc	syng	right	11920	3121	30	25	8744	0
+cmrg-hgsvc	impgd	wrong	713	140	106	273	194	0
+cmrg-hgsvc	impgd	wrong, one of the two right	397	70	51	146	130	0
+cmrg-hgsvc	impgd	right	18956	1328	527	5672	11429	0
+cmrg-hgsvc	impgw	wrong	692	132	114	249	197	0
+cmrg-hgsvc	impgw	wrong, one of the two right	362	64	53	137	108	0
+cmrg-hgsvc	impgw	right	18977	1340	495	5404	11738	0
+cmrg-hgsvc	syng	wrong	1331	647	84	33	542	25
+cmrg-hgsvc	syng	wrong, one of the two right	979	399	55	26	477	22
+cmrg-hgsvc	syng	right	18338	5427	105	108	12698	0
+cmrg-new	impgd	wrong	1297	169	382	559	187	0
+cmrg-new	impgd	wrong, one of the two right	525	69	126	207	123	0
+cmrg-new	impgd	right	9728	564	418	2641	4404	1701
+cmrg-new	impgw	wrong	1292	168	390	536	198	0
+cmrg-new	impgw	wrong, one of the two right	516	76	123	201	116	0
+cmrg-new	impgw	right	9733	565	426	2506	4535	1701
+cmrg-new	syng	wrong	1683	861	452	47	303	20
+cmrg-new	syng	wrong, one of the two right	885	447	144	25	251	18
+cmrg-new	syng	right	9342	2732	423	131	4348	1708
+sv-hprc	impgd	wrong	56	20	16	7	13	0
+sv-hprc	impgd	wrong, one of the two right	38	15	8	4	11	0
+sv-hprc	impgd	right	9926	728	109	1073	8016	0
+sv-hprc	impgw	wrong	54	15	18	10	11	0
+sv-hprc	impgw	wrong, one of the two right	37	14	8	6	9	0
+sv-hprc	impgw	right	9928	602	106	1024	8196	0
+sv-hprc	syng	wrong	43	13	7	15	8	0
+sv-hprc	syng	wrong, one of the two right	35	10	5	12	8	0
+sv-hprc	syng	right	9939	589	13	27	9310	0
+sv-hgsvc	impgd	wrong	128	17	40	34	37	0
+sv-hgsvc	impgd	wrong, one of the two right	81	14	18	18	31	0
+sv-hgsvc	impgd	right	14943	580	180	4030	10153	0
+sv-hgsvc	impgw	wrong	129	12	38	42	37	0
+sv-hgsvc	impgw	wrong, one of the two right	81	10	16	23	32	0
+sv-hgsvc	impgw	right	14942	536	175	3740	10491	0
+sv-hgsvc	syng	wrong	249	58	28	16	140	7
+sv-hgsvc	syng	wrong, one of the two right	205	48	6	11	134	6
+sv-hgsvc	syng	right	14822	1414	13	38	13357	0
+sv-new	impgd	wrong	1302	145	479	468	210	0
+sv-new	impgd	wrong, one of the two right	475	49	76	192	158	0
+sv-new	impgd	right	12331	447	335	1920	4473	5156
+sv-new	impgw	wrong	1299	132	484	484	199	0
+sv-new	impgw	wrong, one of the two right	472	54	71	193	154	0
+sv-new	impgw	right	12334	382	335	1896	4565	5156
+sv-new	syng	wrong	1309	615	592	32	70	0
+sv-new	syng	wrong, one of the two right	469	292	104	15	58	0
+sv-new	syng	right	12324	2170	342	69	4587	5156

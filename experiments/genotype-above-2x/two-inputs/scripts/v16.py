@@ -1,0 +1,6 @@
+# The pair with most expected right haplotypes, and a depth of its own for the masked graph features in repeats
+F = (.45, .65, .85, 1., 1.25); LOW = (.1, .2, .3, .45, .65, .85, 1., 1.25); s = dict(eps=.001, r=15, w=.5, free=F, cap=8, loc=(300, 5)); g = dict(eps=.01, r=5, w=.5, cap=4); m = dict(eps=.03, r=5, w=.5, cap=4, keep='masked')
+J = [('s', 'syng', s), ('g', 'impgd', g), ('m', 'impgd', m), ('u', 'syng', dict(s, keep='uni')), ('r', 'syng', dict(s, keep='rep', free=LOW)), ('mu', 'impgd', dict(m, keep='muni')), ('mr', 'impgd', dict(m, keep='mrep')), ('mr.low', 'impgd', dict(m, keep='mrep', free=LOW)), ('mu.F', 'impgd', dict(m, keep='muni', free=F)), ('Lg', 'impgd', None), ('Ls', 'syng', None)]
+b = [(1, 'u'), (1, 'r'), (2, 'g')]
+C = [[(1, 's'), (2, 'g')], b, b + [(.5, 'm')], [(1, 'Lg'), (1, 'Ls')], b + [(.5, 'mu'), (.5, 'mr.low')], b + [(.5, 'mu')], b + [(.5, 'mu.F'), (.5, 'mr.low')], b + [(1, 'mu'), (.5, 'mr.low')], b + [(.5, 'mu'), (.25, 'mr.low')], b + [(.5, 'mu'), (1, 'mr.low')], [(1, 'u'), (1, 'r'), (1.5, 'g'), (.5, 'm')], [(1, 'u'), (1, 'r'), (3, 'g'), (.5, 'm')]]
+E = [(c, T, k) for c in (0, 2) for k in ('hard', 'soft', 'slow') for T in (1, 3, 6, 12)] + [(3, T, 'soft') for T in (.003, .01, .03)]

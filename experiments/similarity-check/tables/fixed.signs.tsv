@@ -1,0 +1,4 @@
+test	windows	n	result	meaning
+identical_runs	20	20	1	different outputs of n identical runs
+sign_rule_all	200	106	0	n axes with one haplotype that sets the sign, and how many change sign
+sign_rule_missing	200	100	0	n axes with one haplotype that sets the sign, and how many change sign

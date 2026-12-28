@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """make NAME WINDOWS MISSING: 8 random haplotypes that differ from a random reference at 2% of the bases, their alignments, and windows of 1 kb.
 With MISSING 1 haplotype h0 has no alignment in every second window. check PCA.tsv: the rule of impg by haplotype name. The haplotype with the
-largest coordinate of an axis in most of the 3 previous windows must keep its sign in the next window. Ties and coordinates of 0 are left out.
+largest coordinate of an axis in most of the 3 previous windows must keep its sign in the next window. Ties, also of two haplotypes with the same largest coordinate, and coordinates of 0 are left out.
 runs DIR NAME...: the outputs DIR/NAME.*.tsv of identical runs, the axes with another sign and those with another value."""
 import collections, glob, random, sys
 def make(name, windows, missing):
@@ -17,11 +17,12 @@ def check(path):
     with open(path) as f:
         next(f)
         for l in f: v = l.split("\t"); P[int(v[1])][int(v[4])][v[3]] = float(v[5])
-    W = sorted(P); top = lambda w, k: max(P[w][k], key=lambda h: abs(P[w][k][h]))
+    W = sorted(P); top = lambda w, k: max(P[w][k], key=lambda h: abs(P[w][k][h])); tie = lambda w, k: (lambda x: len(x) > 1 and x[0] - x[1] < 1e-6)(sorted(map(abs, P[w][k].values()), reverse=True))
     for i in range(1, len(W)):
         for k in P[W[i]]:
             prev = [(top(w, k), P[w][k][top(w, k)] > 0) for w in W[max(0, i - 3):i]]; c = collections.Counter(h for h, _ in prev).most_common()
             s = [x for h, x in prev if h == c[0][0]]
+            if any(tie(w, k) for w in W[max(0, i - 3):i]): continue
             if (len(c) > 1 and c[0][1] == c[1][1]) or 2 * sum(s) == len(s) or abs(P[W[i]][k].get(c[0][0], 0)) < 1e-6: continue
             n += 1; bad += (P[W[i]][k][c[0][0]] > 0) != (2 * sum(s) > len(s))
     print("sign_rule_" + path.split(".")[0], len(W), n, bad, "n axes with one haplotype that sets the sign, and how many change sign", sep="\t")

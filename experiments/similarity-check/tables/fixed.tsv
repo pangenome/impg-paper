@@ -1,0 +1,23 @@
+regions	count	n
+genes	axes	50
+genes	one homolog, identity lower than before	0
+genes	one homolog, pairs	5460
+genes	one homolog, same values as before	5460
+genes	regions	5
+genes	rows only in the first run	0
+genes	several homologs, equal to the count	274
+genes	several homologs, pairs	274
+genes	several homologs, shared bases changed by the fix	1
+genes	wrong axes	0
+windows	axes	12126
+windows	axes below 1e-6 of the largest	15
+windows	one homolog, identity lower than before	0
+windows	one homolog, pairs	1350129
+windows	one homolog, same values as before	1350129
+windows	regions	1225
+windows	rows only in the first run	0
+windows	several homologs, equal to the count	30691
+windows	several homologs, no row and no shared base	8
+windows	several homologs, pairs	30691
+windows	several homologs, shared bases changed by the fix	527
+windows	wrong axes	0

@@ -454,7 +454,7 @@ Fixed in impg 26e3327: impg no longer updates `prev_state` on a column where bot
 We ran the fixed impg on the 5 gene regions and the 1,225 windows, and its identity equals our count with every gap once in 1,363,767 of 1,363,767 pairs of sequences (32-gaps.py).
 Pairs of the windows more than 0.01 from ksw2 go from 261,747 to 139,037, and no identity is lower than before.
 For pairs of haplotypes on the 5 gene regions the identity equals our count in 5,499 of 5,500 pairs.
-In the other pair (CQS_1a#0 and CRL#0 in ASP3) both haplotypes have two homologs, and impg counts one match more than we do, the other error of the haplotypes with several homologs.
+In the other pair (CQS_1a#0 and CRL#0 in ASP3) both haplotypes have two homologs, and impg counts one match more than we do, because of the error of the haplotypes with several homologs below.
 
 ### SPOA returns alignments below its own best score (dependency, called in src/graph.rs:473-486 and :498)
 
@@ -477,7 +477,10 @@ When one haplotype has A and A in a column and the other has A and C, the first 
 In the known answers two haplotypes with two copies each, one of the four copies with 1,000 changes, have identity 1 instead of 0.95 and Jaccard 1 instead of 0.9047619.
 In yeast this hides mismatches in 528 of 30,973 pairs of haplotypes with several homologs, and it changes the shared bases, the four similarities and the components.
 Command: `$IMPG similarity -a $PAF -i $IDX --sequence-files $FA -d 25k --gfa-engine poa --delim '#' --delim-pos 2 -r 'S288C#0#chrI:10000-20000'` gives 4,156 shared bases for DBVPG6044#0 and HLJ1#0, and odgi gives 3,670 on the same alignment.
-Fix: count the sum over the bases of the smaller number of copies, as odgi does.
+Fixed in impg main 901a9cb (pull request 474, commit 4b0aafd): each base of a column pairs with at most one equal base of the other haplotype, as in odgi.
+We ran the fixed impg on the 5 gene regions and the 1,225 windows (31-fixed.sh, tables/fixed.tsv).
+The shared bases and the identity equal our count in 30,965 of 30,965 pairs of haplotypes with several homologs and at least one shared base, and 528 of them have another number of shared bases than before.
+The other 1,355,589 pairs keep their lengths, shared bases and similarities.
 
 ### An axis can hold the vector of a negative eigenvalue (src/commands/similarity.rs:1376, nalgebra 0.33.3)
 
@@ -488,7 +491,7 @@ nalgebra fixed it in commit 7464d4259 (pull request 1210 of dimforge/nalgebra), 
 Command: `$IMPG similarity -a $PAF -i $IDX --sequence-files $FA -d 25k --gfa-engine poa --delim '#' --delim-pos 2 -r 'S288C#0#chrV:100000-110000' --pca --pca-components 7`.
 Axis 7 has the length that belongs to the eigenvalue 0.017116, but it points along the vector of the eigenvalue -0.013666.
 Axes 1 and 2 are right in all 1,230 regions, so Fig. 2d is not affected.
-Fix: use nalgebra 0.34.2 or later.
+Fixed in the same pull request with nalgebra 0.34.2: 0 wrong axes of 12,176 on the same regions, 37 before.
 
 ### The signs of the axes change between identical runs (src/commands/similarity.rs:1157-1161, only with `-b` and several windows)
 
@@ -499,10 +502,11 @@ On yeast we ran the same command 6 times on 69 windows of S288C chrI, chrIII and
 108 of 138 axes have another sign in at least one run, and no axis has another value.
 The reviewer ran the same test, also got 6 different outputs, and counted 97 of 138 axes.
 All 3 runs with `--polarize-n-prev 0` gave 1 output.
-On 200 simulated windows the sign changed on 26 of 74 axes when one haplotype was missing in every second window, and on 0 of 101 when all were present.
+On 200 simulated windows the sign changed on 25 of 70 axes when one haplotype was missing in every second window, and on 0 of 98 when all were present.
 For the paper we use `-r` with one region, where this rule does nothing.
 Command: `bash /moosefs/guarracino/tmp/impg-paper/similarity-check/scripts/10-signs-yeast.sh 8`, or `10-signs.sh` in the same directory for the simulated windows.
-Fix: break ties by name and store the name.
+Fixed in the same pull request: impg stores the name, and with equal votes the haplotype of the nearest window decides.
+The 6 runs on yeast give 1 output and 0 of 138 axes with another sign, the 20 runs on simulated windows give 1 output, and with one haplotype missing in every second window 0 of 100 axes change sign (tables/fixed.signs.yeast.tsv, tables/fixed.signs.tsv).
 
 ### impg can take the strand with fewer bases for a homolog (src/main.rs:13677-13684, in 323d957 :13352-13359)
 

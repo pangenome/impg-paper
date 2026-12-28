@@ -2,11 +2,11 @@
 
 Problem (user, 2026-12-21): Fig. 4b genotyped the public Illumina reads of strain AIS (ENA ERR8603840), but ScRAP (O'Donnell 2023) phased the AIS haplotypes with variants called from these same reads and polished them with Hapo-G, so the test was circular.
 Task: switch to a strain whose public Illumina reads were not used to build, phase or polish its assembly, next to COSIGT on the same regions.
-Since 2026-12-27 we make Fig. 4a here too, on regions of `impg partition -d 25k`, the merge distance of every command of the paper (user, 20k before).
+Since 2026-12-27 we make Fig. 4a here too, on regions of `impg partition -d 25k`, the merge distance of every command of the paper (user, 20k before), and since 2026-12-28 with `impg genotype -d 25k` too (user, its default 0 before).
 
 Example: for strain CIH (PB12), ScRAP used its own run ERR8603902 (PRJEB50706).
 The 1,011 Genomes project (Peter 2018, PRJEB13017) sequenced the same strain years earlier as run ERR1309301 (2,772,934,953 bp, 2x101 bp), which no assembly step used.
-With the independent run, both called haplotypes are correct on 0.8269 of the window bp, with ScRAP's own run on 0.8669.
+With the independent run, both called haplotypes are correct on 0.8150 of the window bp, with ScRAP's own run on 0.8464.
 
 ## Which short reads built each assembly
 
@@ -35,97 +35,83 @@ Homozygous fallbacks (public assemblies, all polished with short reads): an inde
 Choice: CIH, because it is a heterozygous diploid already in the Fig. 4 panel (CIH#1, CIH#2), so only the reads change, not the panel and the truth.
 Caveat: the 1,011 Genomes culture and the ScRAP culture are separate isolates of PB12, years apart; ScRAP reports aneuploidy changes between the two surveys in other strains (Supplementary Note 3), and loss of heterozygosity cannot be excluded.
 
-## Run (`fetch.sh`, `run.sh`, `sub.sh`, 2026-12-27)
+## Run (`fetch.sh`, `run.sh`, `sub.sh`, 2026-12-28)
 
 We run on lambda01, cores 64-127 and 192-255, 32 threads, with impg 71b79f3 (binary md5 a0756619) on the SYNG panel of 7 haplotypes that `/home/guarracino/git/impg-paper/experiments/fig4-nodeweight/run.sh` made (`lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12/genotype-22ea631/syng/yeast12-cer.syng`).
 `fetch.sh` gets the reads from ENA (16 byte ranges in parallel, ENA md5 checked for all 4 files), and `sub.sh` takes the first pairs of sra.CIH.
-`run.sh` cuts the panel into regions with `impg partition -w 100000`, once with `-d 25k` (the figure) and once with `-d 20k` (the figure until 2026-12-27).
-It maps each read set once, genotypes it on both sets of regions with the defaults of `impg genotype`, and scores the calls with `genotype_score.py` (impg d98a430) on the Fig. 4 truth (`lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12nd/genotype/eval`).
-The tables that Fig. 4a and 4b read are in `/home/guarracino/git/impg-paper/experiments/figures/data/yeast12nd/genotype/`, all others in `data/` (`data/summary.20k.tsv` is the score with `-d 20k`).
+`run.sh` cuts the panel into regions with `impg partition -w 100000 -d 25k`.
+It maps each read set once, genotypes it with `impg genotype -d 25k` (the figure) and with its default `-d 0` (the figure until 2026-12-28), other options default, and scores the calls with `genotype_score.py` (impg d98a430) on the Fig. 4 truth (`lambda01:/mnt/nvme3n1/guarracino/impg-paper/yeast235/analysis/yeast12nd/genotype/eval`).
+The tables that Fig. 4a and 4b read are in `/home/guarracino/git/impg-paper/experiments/figures/data/yeast12nd/genotype/`, all others in `data/` (`data/summary.d0.tsv` is the score with `-d 0`).
 
-| read set | run | reads, bp | read length | used by the assembly | both correct | one correct | none correct | no call | both correct with `-d 20k` |
+| read set | run | reads, bp | read length | used by the assembly | both correct | one correct | none correct | no call | both correct with `impg genotype -d 0` |
 |---|---|---|---|---|---|---|---|---|---|
-| sim.2 (Fig. 4a) | simulated from BBF, not in the panel | 161,050, 24,157,500 | 150 | no | 0.5444 | 0.3943 | 0.0369 | 0.0244 | 0.5473 |
-| sim.5 (Fig. 4a) | same | 402,628, 60,394,200 | 150 | no | 0.5751 | 0.3611 | 0.0401 | 0.0236 | 0.5730 |
-| sim.10 (Fig. 4a) | same | 805,248, 120,787,200 | 150 | no | 0.5743 | 0.3750 | 0.0277 | 0.0230 | 0.5713 |
-| sim.30 (Fig. 4a) | same | 2,415,764, 362,364,600 | 150 | no | 0.5861 | 0.3610 | 0.0314 | 0.0215 | 0.5830 |
-| sra.CIH (Fig. 4a, 4b) | ERR1309301 | 27,903,202, 2,772,934,953 | 101 (87.5% of reads) | no | 0.8269 | 0.1382 | 0.0194 | 0.0155 | 0.8185 |
-| sra.CIH.sub (depth control) | first 6,462,037 pairs of ERR1309301 | 12,924,074, 1,286,119,945 | 101 | no | 0.8237 | 0.1398 | 0.0197 | 0.0169 | 0.8154 |
-| ctl.CIH-ScRAP (circular control) | ERR8603902 | 8,702,210, 1,305,331,500 | 150 | yes | 0.8669 | 0.0982 | 0.0307 | 0.0042 | 0.8630 |
-| sra.AIS (Fig. 4b until 2026-12-21, circular) | ERR8603840 | 8,594,580, 1,289,187,000 | 150 | yes | 0.8276 | 0.1574 | 0.0114 | 0.0036 | 0.8175 |
-| pos.AIS.10 (positive control) | simulated from AIS, in the panel | 782,194, 117,329,100 | 150 | no | 0.8623 | 0.1192 | 0.0028 | 0.0157 | 0.8553 |
-| pos.AIS.30 (positive control) | same | 2,346,590, 351,988,500 | 150 | no | 0.8815 | 0.1013 | 0.0021 | 0.0152 | 0.8741 |
-| pos.S288C.10 (positive control) | simulated from S288C, in the panel | 816,192, 122,428,800 | 150 | no | 0.9830 | 0.0004 | 0.0006 | 0.0160 | 0.9753 |
-| pos.S288C.30 (positive control) | same | 2,448,592, 367,288,800 | 150 | no | 0.9832 | 0.0002 | 0.0006 | 0.0160 | 0.9756 |
+| sim.2 (Fig. 4a) | simulated from BBF, not in the panel | 161,050, 24,157,500 | 150 | no | 0.5766 | 0.3633 | 0.0345 | 0.0257 | 0.5444 |
+| sim.5 (Fig. 4a) | same | 402,628, 60,394,200 | 150 | no | 0.5793 | 0.3637 | 0.0331 | 0.0238 | 0.5751 |
+| sim.10 (Fig. 4a) | same | 805,248, 120,787,200 | 150 | no | 0.6084 | 0.3341 | 0.0343 | 0.0232 | 0.5743 |
+| sim.30 (Fig. 4a) | same | 2,415,764, 362,364,600 | 150 | no | 0.5941 | 0.3487 | 0.0364 | 0.0207 | 0.5861 |
+| sra.CIH (Fig. 4a, 4b) | ERR1309301 | 27,903,202, 2,772,934,953 | 101 (87.5% of reads) | no | 0.8150 | 0.1463 | 0.0237 | 0.0150 | 0.8269 |
+| sra.CIH.sub (depth control) | first 6,462,037 pairs of ERR1309301 | 12,924,074, 1,286,119,945 | 101 | no | 0.8143 | 0.1454 | 0.0241 | 0.0162 | 0.8237 |
+| ctl.CIH-ScRAP (circular control) | ERR8603902 | 8,702,210, 1,305,331,500 | 150 | yes | 0.8464 | 0.1156 | 0.0340 | 0.0040 | 0.8669 |
+| sra.AIS (Fig. 4b until 2026-12-21, circular) | ERR8603840 | 8,594,580, 1,289,187,000 | 150 | yes | 0.8668 | 0.1201 | 0.0096 | 0.0035 | 0.8276 |
+| pos.AIS.10 (positive control) | simulated from AIS, in the panel | 782,194, 117,329,100 | 150 | no | 0.8848 | 0.0978 | 0.0020 | 0.0154 | 0.8623 |
+| pos.AIS.30 (positive control) | same | 2,346,590, 351,988,500 | 150 | no | 0.8989 | 0.0849 | 0.0012 | 0.0150 | 0.8815 |
+| pos.S288C.10 (positive control) | simulated from S288C, in the panel | 816,192, 122,428,800 | 150 | no | 0.9838 | 0.0004 | 0.0006 | 0.0152 | 0.9830 |
+| pos.S288C.30 (positive control) | same | 2,448,592, 367,288,800 | 150 | no | 0.9840 | 0.0002 | 0.0006 | 0.0152 | 0.9832 |
 
-Fractions are of the scored bp: BBF 11,985,722, CIH 12,037,209, AIS 11,745,022, S288C 12,323,441 (with `-d 20k` 12,081,325, 12,132,812, 11,817,197 and 12,419,044).
+Fractions are of the scored bp: BBF 12,613,869, CIH 12,603,178, AIS 12,415,334, S288C 12,863,104 (with `-d 0` 11,985,722, 12,037,209, 11,745,022 and 12,323,441).
 We do not score a window where a true haplotype has no interval.
-At the same bp (1.29 and 1.31 Gbp), independent reads give 0.8237 and the reads that ScRAP used for the assembly give 0.8669, a difference of 0.0432 (520,435 bp of 12.0 Mb).
+At the same bp (1.29 and 1.31 Gbp), independent reads give 0.8143 and the reads that ScRAP used for the assembly give 0.8464, a difference of 0.0321 (404,398 bp of 12.6 Mb).
 How much of it comes from the reuse of the reads is unknown, because the read length (101 and 150 bp) and the culture differ too.
-Read depth changes less: 1.29 Gbp of the independent run give 0.8237, all 2.77 Gbp give 0.8269.
+Read depth changes less: 1.29 Gbp of the independent run give 0.8143, all 2.77 Gbp give 0.8150.
 
 Check of the score: the evaluation alignment holds each pair of haplotypes in both directions.
 `impg query` keeps one of two equal records, and both when their ends differ by some bases, so `genotype_score.py` counts some stretches once and others twice.
 In chrX:549049-600159, for example, 11,442 bp with 9,329 equal bases count twice for BBF#1 and CIH#2, and their identity is 0.896 and not 0.913.
-We scored all windows again with our own code, which reads the alignment file without impg, in three ways: with both directions of every record, and with only one direction, once for each.
+We scored all windows of `-d 0` again with our own code, which reads the alignment file without impg, in three ways: with both directions of every record, and with only one direction, once for each.
 For the three CIH read sets both haplotypes are correct on the same bp in all three ways, and for sra.AIS on 0.8276, 0.8276 and 0.8287.
-For BBF the values are 0.5419 to 0.5462 (2X), 0.5726 to 0.5851 (5X), 0.5799 to 0.5888 (10X) and 0.5804 to 0.5928 (30X), against 0.5444, 0.5751, 0.5743 and 0.5861 in the table.
-On the 538 regions impg stays above COSIGT for BBF in all three ways, by 0.078 to 0.110.
+For BBF the values are 0.5419 to 0.5462 (2X), 0.5726 to 0.5851 (5X), 0.5799 to 0.5888 (10X) and 0.5804 to 0.5928 (30X), against 0.5444, 0.5751, 0.5743 and 0.5861 in the last column.
+On the 538 regions of that run impg stayed above COSIGT for BBF in all three ways, by 0.078 to 0.110. We did not repeat this check with `-d 25k`.
 
-### What the merge distance changes
+### What the merge distance of `impg genotype` changes
 
-The impg version changes nothing: with `-d 20k`, impg 71b79f3 gives the calls and the mosaics of impg 9d150ec (the figure until 2026-12-27) in all 761 windows of the 8 read sets that we had (sim, sra and ctl), and the same packs and GAFs after sorting.
-With `-d 25k` we get 121 partitions instead of 124, and `impg genotype` types 710 windows (12,446,529 bp) instead of 761 (12,544,289 bp).
-690 windows are the same in both, and each has the same status in all 12 read sets, so the whole change comes from the others.
-63 windows of S288C become 20 longer ones over the same 548,316 bp.
-8 windows of AIS#2 (97,760 bp) are gone, because their sequence is now in partitions that start with S288C.
-In these windows both haplotypes are correct on 439,597 of 548,316 bp for sra.CIH (416,573 of 643,919 bp with `-d 20k`) and on 292,781 of 526,272 bp for sim.30 (311,457 of 621,875 bp with `-d 20k`).
+`impg genotype -d` joins the pieces of a haplotype in a region that lie at most this far apart.
+With `-d 25k` we type 555 windows (12,986,657 bp), with `-d 0` 710 (12,446,529 bp), because the pieces that `-d 0` types apart become one window and the sequence between them is typed too.
+446 windows are the same in both, and each has the same status in sra.CIH and in sim.30, so the whole change comes from the others.
+There both haplotypes are correct on 7,096,579 of 8,442,497 scored bp for sra.CIH (6,779,196 of 7,876,528 with `-d 0`) and on 4,882,943 of 8,505,150 for sim.30 (4,413,524 of 7,877,003).
 
-## COSIGT on the same regions (`cosigt.sh`, `who_is_right.py`, 2026-12-27)
+## COSIGT on the same regions (`cosigt.sh`, `who_is_right.py`, `bylen.py`, 2026-12-28)
 
-We give the same 12 read sets to COSIGT 4b345e6, in one run on 538 regions (12,028,886 bp).
-These are the windows of S288C that impg typed for sim.30, without the mitochondrial chromosome (the rule of `/home/guarracino/git/impg-paper/experiments/genotype-cosigt/00-regions.sh`).
-Until 2026-12-27 we used 284 regions (10,702,937 bp), made with impg d98a430 and `-d 20k`.
-With impg 71b79f3 the rule gives 570 regions with `-d 20k` and 538 with `-d 25k`.
-It leaves out the 150 windows of S288C outside chrMT where impg gives no call for sim.30 (128,263 bp), and we did not run COSIGT there.
-If we add their 101,397 scored bp for sra.CIH, impg goes from 0.8433 to 0.8371, and COSIGT, from 0.6109 in the table below, to at most 0.6142.
-The reason is that since its commit 9d4551c impg types every row of the haplotype, and not only the rows on the contig of the first one: of the 570 regions, 281 are among the 284 and 289 lie on another contig.
+We give the same 12 read sets to COSIGT 4b345e6, in one run on 406 regions (12,572,437 bp).
+These are the windows of S288C that impg typed for sim.30, without the mitochondrial chromosome (the rule of `/home/guarracino/git/impg-paper/experiments/genotype-cosigt/00-regions.sh`), so we have no COSIGT call where impg gives none for sim.30.
 We score both programs with `genotype_score.py` and the same truth, and a region without a call counts as not correct.
 We do not compare times, because other programs ran on the same host.
 
-Fraction of the bp where both haplotypes are correct, on all scored regions and on the scored regions where COSIGT gives a call (`data/cosigt.cosigt.summary.tsv`, `data/cosigt.impg.summary.tsv`, `data/cosigt.regions.tsv`):
+Fraction of the bp where both haplotypes are correct, on all scored regions, on those of 10 kb or more (the shortest region of the COSIGT paper has 10,000 bp) and on those where COSIGT gives a call (`data/cosigt.cosigt.summary.tsv`, `data/cosigt.impg.summary.tsv`, `data/cosigt.regions.tsv`, `bylen.py`):
 
-| read set | scored regions, bp | COSIGT | impg | regions with a COSIGT call, bp | COSIGT | impg |
-|---|---|---|---|---|---|---|
-| sim.2 | 498, 11,716,639 | 0.4628 | 0.5569 | 347, 11,371,414 | 0.4769 | 0.5545 |
-| sim.5 | 498, 11,716,639 | 0.4775 | 0.5883 | 347, 11,371,414 | 0.4920 | 0.5942 |
-| sim.10 | 498, 11,716,639 | 0.4873 | 0.5875 | 347, 11,371,414 | 0.5021 | 0.5854 |
-| sim.30 | 498, 11,716,639 | 0.5142 | 0.5996 | 347, 11,371,414 | 0.5298 | 0.5979 |
-| sra.AIS | 460, 11,492,327 | 0.7317 | 0.8427 | 330, 11,153,606 | 0.7539 | 0.8494 |
-| sra.CIH | 491, 11,782,115 | 0.6109 | 0.8433 | 345, 11,448,964 | 0.6286 | 0.8466 |
-| sra.CIH.sub | 491, 11,782,115 | 0.6135 | 0.8405 | 345, 11,448,964 | 0.6313 | 0.8438 |
-| ctl.CIH-ScRAP | 491, 11,782,115 | 0.6193 | 0.8842 | 345, 11,448,964 | 0.6373 | 0.8887 |
-| pos.AIS.10 | 460, 11,492,327 | 0.7987 | 0.8806 | 330, 11,153,606 | 0.8230 | 0.8883 |
-| pos.AIS.30 | 460, 11,492,327 | 0.8014 | 0.8997 | 330, 11,153,606 | 0.8257 | 0.9079 |
-| pos.S288C.10 | 538, 12,028,886 | 0.9465 | 0.9987 | 359, 11,535,787 | 0.9870 | 0.9997 |
-| pos.S288C.30 | 538, 12,028,886 | 0.9472 | 0.9989 | 359, 11,535,787 | 0.9877 | 0.9997 |
+| read set | scored regions, bp | COSIGT | impg | of 10 kb or more, bp | COSIGT | impg | with a COSIGT call, bp | COSIGT | impg |
+|---|---|---|---|---|---|---|---|---|---|
+| sim.2 | 373, 12,340,828 | 0.4572 | 0.5893 | 178, 12,053,751 | 0.4593 | 0.5934 | 223, 11,600,025 | 0.4864 | 0.5948 |
+| sim.5 | 373, 12,340,828 | 0.4976 | 0.5921 | 178, 12,053,751 | 0.5002 | 0.5950 | 223, 11,600,025 | 0.5294 | 0.6050 |
+| sim.10 | 373, 12,340,828 | 0.4892 | 0.6219 | 178, 12,053,751 | 0.4920 | 0.6242 | 223, 11,600,025 | 0.5205 | 0.6289 |
+| sim.30 | 373, 12,340,828 | 0.4930 | 0.6073 | 178, 12,053,751 | 0.4955 | 0.6091 | 223, 11,600,025 | 0.5245 | 0.6133 |
+| sra.AIS | 339, 12,158,233 | 0.7126 | 0.8822 | 173, 11,924,537 | 0.7163 | 0.8883 | 211, 11,450,399 | 0.7566 | 0.8966 |
+| sra.CIH | 362, 12,343,097 | 0.4963 | 0.8307 | 179, 12,083,715 | 0.4996 | 0.8371 | 221, 11,646,324 | 0.5260 | 0.8349 |
+| sra.CIH.sub | 362, 12,343,097 | 0.4985 | 0.8305 | 179, 12,083,715 | 0.5019 | 0.8369 | 221, 11,646,324 | 0.5283 | 0.8348 |
+| ctl.CIH-ScRAP | 362, 12,343,097 | 0.4975 | 0.8628 | 179, 12,083,715 | 0.5007 | 0.8696 | 221, 11,646,324 | 0.5272 | 0.8689 |
+| pos.AIS.10 | 339, 12,158,233 | 0.7760 | 0.9029 | 173, 11,924,537 | 0.7807 | 0.9086 | 211, 11,450,399 | 0.8240 | 0.9185 |
+| pos.AIS.30 | 339, 12,158,233 | 0.7766 | 0.9168 | 173, 11,924,537 | 0.7807 | 0.9221 | 211, 11,450,399 | 0.8246 | 0.9332 |
+| pos.S288C.10 | 406, 12,572,437 | 0.9212 | 0.9988 | 186, 12,196,637 | 0.9325 | 1.0000 | 232, 11,712,843 | 0.9888 | 0.9998 |
+| pos.S288C.30 | 406, 12,572,437 | 0.9209 | 0.9990 | 186, 12,196,637 | 0.9315 | 1.0000 | 232, 11,712,843 | 0.9884 | 0.9998 |
 
-COSIGT gives no call on 179 of the 538 regions (493,099 bp), the same ones in every read set.
+COSIGT gives no call on 174 of the 406 regions (859,594 bp), the same ones in every read set.
 It keeps an assembly only when its alignments, joined within 200 kb, cover the first and the last 1,000 bp of the region.
-151 of these regions are shorter than 1,000 bp, so no assembly can pass.
-The other 28 (1,781 to 90,391 bp) lie at most 12,985 bp from a chromosome end.
+146 of these regions are shorter than 1,000 bp, so no assembly can pass.
+The other 28 (1,781 to 170,913 bp, 13 of them of 10 kb or more) lie at most 10,984 bp from a chromosome end.
 
-Before, on the 284 regions, both haplotypes of sra.CIH were correct on 0.6546 of the bp with COSIGT and on 0.8639 with impg.
-On the 257 regions that are in both sets nothing changes for sra.CIH (COSIGT 0.6566, impg 0.8680).
-The lower values of today come from the 281 other regions, where COSIGT is right on 0.2881 and impg on 0.6693 of 1,462,025 scored bp.
-The impg version that makes the regions causes most of this, and not the distance: impg is right on 0.8424 of the bp of the 570 regions of `-d 20k` and on 0.8433 of the 538 of `-d 25k`.
-We did not run COSIGT on the 570 regions.
-
-Control: 246 of the 257 regions have a COSIGT call in both runs.
-There 2,691 of the 2,706 calls (11 read sets) are the same as in our older COSIGT runs (2026-12-11 and 2026-12-21).
-The other 15 calls (8 regions) differ because PGGB does not give the same graph twice.
-From the same sequences and the same wfmash alignments it made another graph in 234 of the 246 regions against the run of 2026-12-11, and in 232 against the run of 2026-12-21.
-In the cases where the graph is the same, all 136 calls and their scores are the same.
+With `impg genotype -d 0` (2026-12-27) the rule gave 538 regions (12,028,886 bp), and both haplotypes of sra.CIH were correct on 0.6109 of the bp with COSIGT and on 0.8433 with impg.
+303 regions are in both runs, and there COSIGT gives the same call in 3,630 of 3,636 cases.
+So the longer regions lower COSIGT, and not the run: 39 of the 362 scored regions of sra.CIH are longer than 100 kb now (8 of 491 before), and COSIGT is right on 1,787,786 of their 4,592,468 bp.
+We did not measure why COSIGT is wrong there.
 
 ### Who is right
 
@@ -134,56 +120,53 @@ In brackets we count the regions where only impg is right and COSIGT gives no ca
 
 | read set | both | only impg | only COSIGT | none |
 |---|---|---|---|---|
-| sim.2 | 146 | 114 (76) | 33 | 205 |
-| sim.5 | 162 | 136 (98) | 24 | 176 |
-| sim.10 | 165 | 139 (98) | 24 | 170 |
-| sim.30 | 167 | 134 (98) | 27 | 170 |
-| sra.AIS | 222 | 114 (83) | 12 | 112 |
-| sra.CIH | 189 | 153 (82) | 6 | 143 |
-| sra.CIH.sub | 190 | 151 (81) | 6 | 144 |
-| ctl.CIH-ScRAP | 196 | 157 (81) | 5 | 133 |
-| pos.AIS.10 | 253 | 109 (87) | 13 | 85 |
-| pos.AIS.30 | 258 | 114 (90) | 9 | 79 |
-| pos.S288C.10 | 350 | 174 (166) | 1 | 13 |
-| pos.S288C.30 | 351 | 180 (173) | 1 | 6 |
+| sim.2 | 89 | 107 (74) | 23 | 154 |
+| sim.5 | 96 | 125 (94) | 20 | 132 |
+| sim.10 | 99 | 132 (95) | 16 | 126 |
+| sim.30 | 102 | 129 (95) | 17 | 125 |
+| sra.AIS | 138 | 110 (82) | 9 | 82 |
+| sra.CIH | 99 | 140 (82) | 4 | 119 |
+| sra.CIH.sub | 101 | 138 (81) | 3 | 120 |
+| ctl.CIH-ScRAP | 101 | 144 (82) | 4 | 113 |
+| pos.AIS.10 | 152 | 106 (86) | 10 | 71 |
+| pos.AIS.30 | 155 | 111 (89) | 8 | 65 |
+| pos.S288C.10 | 222 | 170 (161) | 1 | 13 |
+| pos.S288C.30 | 222 | 177 (168) | 1 | 6 |
 
 `data/cosigt.regions.tsv` has one row per read set and region, with the status of both programs, and with calls, scores and cause where only COSIGT is right.
 
 ### Where and why impg loses to COSIGT
 
 A case is one region of one read set.
-Only COSIGT is right in 161 of the 5,921 scored cases, in 73 different regions.
-Example: in chrVIII:200167-248365 of sra.CIH the right pair is CIH#1 and CIH#2, and impg calls CIH#1 and ABA#0.
-impg gives the called pair a score of 0.691 and the right pair 0.666, and ABA#0 is 0.0036 less identical to the true haplotype than CIH#2.
+Only COSIGT is right in 116 of the 4,407 scored cases, in 46 different regions (4,189,682 of 148,012,176 bp).
+Example: in chrXV:91959-113714 of sra.CIH the right pair is CIH#1 and CIH#2, and impg calls S288C#0 and CIH#2.
+impg gives the called pair a score of 0.708 and the right pair 0.665, and S288C#0 is 0.0051 less identical to the true haplotype than CIH#1.
 With error-free reads impg calls the right pair, so here the real reads cause the wrong call.
 
 impg scores candidates, the panel intervals that share syncmers with the region.
 We give each case the first cause of this table that holds, and no case is left without a cause.
 The last column counts the cases where impg fails also with error-free reads (150 bp every 10 bp of the true haplotypes).
 
-| cause | what we measure | cases | regions | also with error-free reads |
-|---|---|---|---|---|
-| no call | no read covers the syncmers that impg uses in the region | 12 | 6 | 11 |
-| no candidate | impg scores no right pair | 13 | 7 | 13 |
-| equal score | a right pair has the same score as the called pair | 3 | 1 | 3 |
-| other copy | impg calls a sequence from another place of the panel | 20 | 5 | 19 |
-| short candidate | the candidate of a right haplotype covers 0.24 to 0.88 of its homologous bases | 18 | 6 | 13 |
-| almost the same | a right pair has a lower score, and the called pair is 0.0010 to 0.0091 less identical (median 0.0022) | 95 | 56 | 52 |
+| cause | what we measure | cases | regions | bp | also with error-free reads |
+|---|---|---|---|---|---|
+| no call | no read covers the syncmers that impg uses in the region | 12 | 6 | 89,836 | 11 |
+| no candidate | impg scores no right pair | 10 | 6 | 56,465 | 10 |
+| equal score | a right pair has the same score as the called pair | 3 | 1 | 5,898 | 3 |
+| other copy | impg calls a sequence from another place of the panel | 13 | 4 | 61,115 | 12 |
+| short candidate | the candidate of a right haplotype covers 0.24 to 0.88 of its homologous bases | 15 | 4 | 162,656 | 11 |
+| almost the same | a right pair has a lower score, and the called pair is 0.0010 to 0.0091 less identical (median 0.0020) | 63 | 32 | 3,813,712 | 39 |
 
-- Read errors and uneven depth do not explain 111 of the 161 cases, because impg fails there with error-free reads too.
-- Almost the same: 76 of the 95 cases are reads of BBF, which is not in the panel, and 51 of them fail also with error-free reads. The other 19 are reads of AIS and CIH, which are in the panel, and only 1 of them fails with error-free reads.
-- No call: in 9 of the 12 cases a right haplotype is no candidate either, because the syncmers that impg can use span at most 0.044 of the region and impg asks for 0.3. With the 13 cases without a right pair among the candidates, these are 22 of the 161 cases.
-- Ty elements: 19 regions with a COSIGT call are Ty elements or LTRs over at least half of their bases (copies of the SGD repeats, `/home/guarracino/git/impg-paper/experiments/sub48/ty/01-run.sh`). There only COSIGT is right in 28 of 213 cases (0.13) and only impg in 38. In the other regions with a COSIGT call only COSIGT is right in 133 of 3,918 cases (0.03) and only impg in 424. Example: S288C has a Ty element in chrXII:587094-593230 and CIH has 214 bp there. impg asks that the shared syncmers span 0.3 of the region, they span 0.015, and impg calls a copy on chrVI.
-- Sequence of another species: AIS#2 carries *S. kudriavzevii* sequence in chrVII:100165-110673 and chrVII:385536-387233 (identity 0.990 to 1.000 to CR85#0 in windows of 1 kb, `/home/guarracino/git/impg-paper/experiments/figures/data/sub48/best.AIS-2.chrVII.tsv`). It shares no syncmer with S288C that impg can use, so it is no candidate. These are 6 of the 13 cases without a candidate, and the called pair is 0.14 to 0.16 less identical.
-- Truth: 7 of the 161 cases are right calls of impg. In chrXVI:769856-775890 of the four BBF and the three CIH read sets impg calls the contig CIH#2#chrXVI_7, alone or with CIH#1. minimap2 places this contig on CIH#1#chrXVI:750268-755563 (5,287 of 5,303 bases equal) and on both haplotypes of BBF (5,285 of 5,305), but the truth has no alignment for it. The truth misses 10 contigs of CIH (57,377 bp). When we add their minimap2 alignments (mapping quality 60) and score again, only this window becomes correct (6,034 bp), in these 7 read sets. The window chrXII:448879-500169 (51,290 bp) goes from none to one correct haplotype in the three CIH read sets, and no status of COSIGT changes.
+- Read errors and uneven depth do not explain 86 of the 116 cases, because impg fails there with error-free reads too.
+- Almost the same: 51 of the 63 cases are reads of BBF, which is not in the panel, and 38 of them fail also with error-free reads. The other 12 are reads of AIS and CIH, which are in the panel, and only 1 of them fails with error-free reads.
+- Ty elements: 21 regions with a COSIGT call are Ty elements or LTRs over at least half of their bases (copies of the SGD repeats, `/home/guarracino/git/impg-paper/experiments/sub48/ty/01-run.sh`). There only COSIGT is right in 25 of 237 cases (0.11) and only impg in 53. In the other regions with a COSIGT call only COSIGT is right in 91 of 2,415 cases (0.04) and only impg in 347. Example: S288C has a Ty element in chrXII:587094-593230 and CIH has 214 bp there. impg asks that the shared syncmers span 0.3 of the region, they span 0.015, and impg calls a copy on chrVI.
+- Truth: it misses 10 contigs of CIH (57,377 bp) that minimap2 places. We measured on the regions of `-d 0` that adding them turns one window of sra.CIH to correct (6,034 bp) and changes no status of COSIGT, and we did not repeat it with `-d 25k`.
 
-The 6 regions of sra.CIH (Fig. 4b) where only COSIGT is right, 97,530 of 11,782,115 bp:
+The 4 regions of sra.CIH (Fig. 4b) where only COSIGT is right, 43,298 of 12,343,097 bp:
 
 | region | bp | impg calls | right pair | cause |
 |---|---|---|---|---|
 | chrVII:823628-828859 | 5,231 | CIH#1, S288C#0 | CIH#1, CIH#2 | almost the same (0.0027) |
-| chrVIII:200167-248365 | 48,198 | CIH#1, ABA#0 | CIH#1, CIH#2 | almost the same (0.0036) |
 | chrX:489990-500166 | 10,176 | CIH#1, ABA#0 | CIH#1, CIH#1 | almost the same (0.0036) |
 | chrXII:587094-593230 | 6,136 | CIH#2 of chrVI, twice | CIH#2, CIH#2 | no candidate, Ty element |
 | chrXV:91959-113714 | 21,755 | CIH#2, S288C#0 | CIH#1, CIH#2 | almost the same (0.0051) |
-| chrXVI:769856-775890 | 6,034 | CIH#1, CIH#2#chrXVI_7 | CIH#1, CIH#1 | other copy, but impg is right (see Truth) |
+

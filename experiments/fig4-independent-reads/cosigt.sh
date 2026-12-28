@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# COSIGT 4b345e6 next to impg (run.sh, impg partition -d $MERGE_D) on the same regions, for the 12 samples of run.sh.
+# COSIGT 4b345e6 next to impg (run.sh, impg partition and impg genotype with -d $MERGE_D) on the same regions, for the 12 samples of run.sh.
 # Regions: the S288C#0 windows that impg typed for sim.30, chrMT left out (rule of ../genotype-cosigt/00-regions.sh).
 # 1. bwa-mem2 BAMs of the three CIH samples on the COSIGT reference, as ../genotype-cosigt/03-cosigt-inputs.sh, which made the other 9
 # 2. one COSIGT run for all samples with ../genotype-cosigt/04-cosigt-run.sh, in a clone of ours
@@ -9,7 +9,7 @@
 set -euxo pipefail
 S=$(cd "$(dirname "$0")" && pwd); source "$S/../yeast235/config.sh"
 CPUS=64-127,192-255; RUNCPU="taskset -c $CPUS nice -n 10"
-GC=$ROOT/ci-tmp/genotype-check; G=$ROOT/analysis/yeast12nd/genotype; O=$ROOT/analysis/yeast12/fig4-indep; W=$ROOT/ci-tmp/d25k/fig4; C=$W/cosigt; T=$C/steps.tsv
+GC=$ROOT/ci-tmp/genotype-check; G=$ROOT/analysis/yeast12nd/genotype; O=$ROOT/analysis/yeast12/fig4-indep; W=$ROOT/ci-tmp/fig4-d25k; C=$W/cosigt; T=$C/steps.tsv
 IMPG=$ROOT/ci-tmp/d25k/impg-71b79f3/target/release/impg; IMPG0=$ROOT/impg-d98a430/target/release/impg; PANEL=$ROOT/analysis/yeast12/genotype-22ea631/syng/yeast12-cer.syng
 BED=$C/regions.bed; K=$C/clone; REF=$GC/cosigt-inputs/ref.fa; TY=/moosefs/guarracino/tmp/impg-paper/ty48/out/repeats.bed   # copies of the SGD repeats, ../sub48/ty/01-run.sh
 export PATH=$TOOLS:$PATH
@@ -74,7 +74,7 @@ PY
   for o in pack gaf; do $RUNCPU "$IMPG" map -a "$PANEL" -q "$C/even/$1.fa" -o $o -O "$C/even/$1.$o" -t "$THREADS" > "$C/even/$1.$o.log" 2>&1; done; }
 pairs() { # NAME PACK_PREFIX options
   local n=$1 p=$2; shift 2
-  $RUNCPU "$IMPG" genotype -a "$PANEL" -p "$p.pack" --gaf "$p.gaf" --partitions "$W/$MERGE_D/partitions.ref-first.bed" --top-n 1000000 -t "$THREADS" -O "$C/pairs/$n.calls.tsv" "$@" > "$C/pairs/$n.log" 2>&1; }
+  $RUNCPU "$IMPG" genotype -a "$PANEL" -p "$p.pack" --gaf "$p.gaf" --partitions "$W/regions/partitions.ref-first.bed" -d $MERGE_D --top-n 1000000 -t "$THREADS" -O "$C/pairs/$n.calls.tsv" "$@" > "$C/pairs/$n.log" 2>&1; }
 for s in $SAMPLES; do pairs "$s" "$W/map/$s" --ploidy 2; done
 for k in $(tail -n +2 "$S1" | cut -f2 | cut -d"#" -f1 | sort -u); do   # strains of the true haplotypes
   even $k; pairs even.$k "$C/even/$k" --ploidy 2; pairs candidates.$k "$C/even/$k" --ploidy 1 --min-span-fraction 0 --min-anchors 1 --min-anchor-ratio 0

@@ -87,8 +87,8 @@ for s in "${samples[@]}"; do
   f=$GT/$s.fq; [ -s "$f" ] || f=$GT/$s.fq.gz
   timed "$T" "genotype.$s.map.pack" "$IMPG" map -a "$PANEL" -q "$f" -o pack -O "$GT/$s.pack" -t "$THREADS" > "$GT/$s.map.pack.log" 2>&1
   timed "$T" "genotype.$s.map.gaf" "$IMPG" map -a "$PANEL" -q "$f" -o gaf -O "$GT/$s.gaf" -t "$THREADS" > "$GT/$s.map.gaf.log" 2>&1
-  timed "$T" "genotype.$s.infer" "$IMPG" genotype-infer -a "$PANEL" -p "$GT/$s.pack" --gaf "$GT/$s.gaf" --partitions "$GT/partitions.ref-first.bed" --ploidy 2 --stitch beam --switch-penalty 20 \
-    --emit-mosaic "$GT/$s.mosaic.tsv" --sequence-files "$PFA" -t "$THREADS" -O "$GT/$s.calls.tsv" > "$GT/$s.infer.log" 2>&1
+  timed "$T" "genotype.$s.infer" "$IMPG" genotype -a "$PANEL" -p "$GT/$s.pack" --gaf "$GT/$s.gaf" --partitions "$GT/partitions.ref-first.bed" -d $MERGE_D --ploidy 2 --stitch beam --switch-penalty 20 \
+    --emit-mosaic "$GT/$s.mosaic.tsv" -t "$THREADS" -O "$GT/$s.calls.tsv" > "$GT/$s.infer.log" 2>&1
   log "$s: $(grep -vc '^#' "$GT/$s.calls.tsv") calls, $(grep -vc '^#' "$GT/$s.mosaic.tsv") mosaic rows"
 done
 

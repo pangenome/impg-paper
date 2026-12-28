@@ -1,0 +1,53 @@
+test	sample_regions	n	program	both_haplotypes_good	good_haplotypes	no_row
+cmrg-hprc	SYNG wrong, reads missing	880	Locityper	690	1548	0
+cmrg-hprc	SYNG wrong, reads missing	880	COSIGT	513	1307	0
+cmrg-hprc	SYNG wrong, reads missing	880	FastGA	521	1309	0
+cmrg-hprc	SYNG wrong, reads missing	880	wfmash	524	1316	0
+cmrg-hprc	SYNG wrong, reads missing	880	Locityper, alignments only	620	1467	0
+cmrg-hprc	SYNG wrong, reads missing	880	Locityper, read depth only	74	480	0
+cmrg-hprc	SYNG right, same regions	4698	Locityper	4538	9234	0
+cmrg-hprc	SYNG right, same regions	4698	COSIGT	4029	8650	0
+cmrg-hprc	SYNG right, same regions	4698	FastGA	4113	8732	0
+cmrg-hprc	SYNG right, same regions	4698	wfmash	4127	8755	0
+cmrg-hprc	SYNG right, same regions	4698	Locityper, alignments only	4230	8913	0
+cmrg-hprc	SYNG right, same regions	4698	Locityper, read depth only	914	4073	0
+cmrg-hgsvc	SYNG wrong, reads missing	1763	Locityper	1171	2877	0
+cmrg-hgsvc	SYNG wrong, reads missing	1763	COSIGT	922	2483	0
+cmrg-hgsvc	SYNG wrong, reads missing	1763	FastGA	974	2561	0
+cmrg-hgsvc	SYNG wrong, reads missing	1763	wfmash	977	2563	0
+cmrg-hgsvc	SYNG right, same regions	10735	Locityper	10194	20915	0
+cmrg-hgsvc	SYNG right, same regions	10735	COSIGT	8915	19386	0
+cmrg-hgsvc	SYNG right, same regions	10735	FastGA	9376	19904	0
+cmrg-hgsvc	SYNG right, same regions	10735	wfmash	9364	19900	0
+sv-hgsvc	SYNG wrong, reads missing	155	Locityper	88	236	0
+sv-hgsvc	SYNG wrong, reads missing	155	COSIGT	80	217	0
+sv-hgsvc	SYNG wrong, reads missing	155	FastGA	97	244	0
+sv-hgsvc	SYNG wrong, reads missing	155	wfmash	101	247	0
+sv-hgsvc	SYNG right, same regions	2476	Locityper	2305	4752	0
+sv-hgsvc	SYNG right, same regions	2476	COSIGT	2231	4669	0
+sv-hgsvc	SYNG right, same regions	2476	FastGA	2422	4894	0
+sv-hgsvc	SYNG right, same regions	2476	wfmash	2420	4893	0
+sv-hprc	SYNG wrong, reads missing	73	Locityper	46	118	0
+sv-hprc	SYNG wrong, reads missing	73	COSIGT	33	105	0
+sv-hprc	SYNG wrong, reads missing	73	FastGA	39	110	0
+sv-hprc	SYNG wrong, reads missing	73	wfmash	39	110	0
+sv-hprc	SYNG right, same regions	966	Locityper	898	1856	0
+sv-hprc	SYNG right, same regions	966	COSIGT	863	1814	0
+sv-hprc	SYNG right, same regions	966	FastGA	945	1911	0
+sv-hprc	SYNG right, same regions	966	wfmash	945	1911	0
+cmrg-new	SYNG wrong, reads missing	1498	Locityper	494	1590	0
+cmrg-new	SYNG wrong, reads missing	1498	COSIGT	364	1339	0
+cmrg-new	SYNG wrong, reads missing	1498	FastGA	356	1334	0
+cmrg-new	SYNG wrong, reads missing	1498	wfmash	361	1346	0
+cmrg-new	SYNG right, same regions	7169	Locityper	3598	9103	0
+cmrg-new	SYNG right, same regions	7169	COSIGT	3200	8491	0
+cmrg-new	SYNG right, same regions	7169	FastGA	3299	8659	0
+cmrg-new	SYNG right, same regions	7169	wfmash	3294	8643	0
+sv-new	SYNG wrong, reads missing	1126	Locityper	147	705	0
+sv-new	SYNG wrong, reads missing	1126	COSIGT	159	717	0
+sv-new	SYNG wrong, reads missing	1126	FastGA	133	682	0
+sv-new	SYNG wrong, reads missing	1126	wfmash	137	692	0
+sv-new	SYNG right, same regions	10195	Locityper	3180	9424	0
+sv-new	SYNG right, same regions	10195	COSIGT	3149	9371	0
+sv-new	SYNG right, same regions	10195	FastGA	3180	9516	0
+sv-new	SYNG right, same regions	10195	wfmash	3200	9556	0

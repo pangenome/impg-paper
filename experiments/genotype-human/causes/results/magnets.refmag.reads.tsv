@@ -1,0 +1,386 @@
+program	test	regions	pieces	true_pair_pieces	reads_over_expected	share_short_of_reads	reads_over_depth_on_pieces_that_the_true_pair_lacks
+SYNG	cmrg-hprc	GRCh38 is a magnet	in both	135728	1.024	0.092	0.011
+SYNG	cmrg-hprc	GRCh38 is a magnet	in none	75656	0.550	0.496	0.003
+SYNG	cmrg-hprc	GRCh38 is a magnet	only in CHM13	66946	0.613	0.453	0.005
+SYNG	cmrg-hprc	GRCh38 is a magnet	only in GRCh38	54180	1.124	0.115	0.008
+SYNG	cmrg-hgsvc	GRCh38 is a magnet	in both	259604	1.055	0.067	0.019
+SYNG	cmrg-hgsvc	GRCh38 is a magnet	in none	87763	0.646	0.478	0.002
+SYNG	cmrg-hgsvc	GRCh38 is a magnet	only in CHM13	71094	0.513	0.567	0.007
+SYNG	cmrg-hgsvc	GRCh38 is a magnet	only in GRCh38	47494	1.413	0.072	0.012
+SYNG	cmrg-new	GRCh38 is a magnet	in both	149191	1.044	0.087	0.155
+SYNG	cmrg-new	GRCh38 is a magnet	in none	39350	0.728	0.442	0.006
+SYNG	cmrg-new	GRCh38 is a magnet	only in CHM13	33165	0.495	0.582	0.061
+SYNG	cmrg-new	GRCh38 is a magnet	only in GRCh38	24868	1.543	0.121	0.118
+SYNG	sv-hgsvc	GRCh38 is a magnet	in both	913075	1.249	0.096	0.744
+SYNG	sv-hgsvc	GRCh38 is a magnet	in none	67813	0.534	0.570	0.038
+SYNG	sv-hgsvc	GRCh38 is a magnet	only in CHM13	71452	0.433	0.649	0.071
+SYNG	sv-hgsvc	GRCh38 is a magnet	only in GRCh38	43028	1.265	0.093	0.795
+SYNG	sv-hprc	GRCh38 is a magnet	in both	320078	1.260	0.090	0.506
+SYNG	sv-hprc	GRCh38 is a magnet	in none	48736	0.621	0.502	0.041
+SYNG	sv-hprc	GRCh38 is a magnet	only in CHM13	39677	0.487	0.614	0.048
+SYNG	sv-hprc	GRCh38 is a magnet	only in GRCh38	29249	1.252	0.088	0.761
+SYNG	sv-new	GRCh38 is a magnet	in both	354967	1.283	0.094	0.820
+SYNG	sv-new	GRCh38 is a magnet	in none	47923	0.438	0.657	0.055
+SYNG	sv-new	GRCh38 is a magnet	only in CHM13	43114	0.471	0.640	0.127
+SYNG	sv-new	GRCh38 is a magnet	only in GRCh38	31090	1.193	0.162	0.876
+SYNG	all	GRCh38 is a magnet	in both	2132643	1.196	0.090	0.331
+SYNG	all	GRCh38 is a magnet	in none	367241	0.581	0.521	0.020
+SYNG	all	GRCh38 is a magnet	only in CHM13	325448	0.509	0.578	0.039
+SYNG	all	GRCh38 is a magnet	only in GRCh38	229909	1.271	0.106	0.559
+SYNG	cmrg-hprc	another magnet	in both	585878	0.959	0.109	0.007
+SYNG	cmrg-hprc	another magnet	in none	185283	0.731	0.335	0.003
+SYNG	cmrg-hprc	another magnet	only in CHM13	131689	0.721	0.328	0.008
+SYNG	cmrg-hprc	another magnet	only in GRCh38	102433	0.930	0.173	0.007
+SYNG	cmrg-hgsvc	another magnet	in both	2249274	0.976	0.103	0.009
+SYNG	cmrg-hgsvc	another magnet	in none	650732	0.792	0.282	0.002
+SYNG	cmrg-hgsvc	another magnet	only in CHM13	459409	0.807	0.255	0.006
+SYNG	cmrg-hgsvc	another magnet	only in GRCh38	377367	0.920	0.170	0.030
+SYNG	cmrg-new	another magnet	in both	1495878	0.991	0.096	0.113
+SYNG	cmrg-new	another magnet	in none	278554	0.763	0.337	0.010
+SYNG	cmrg-new	another magnet	only in CHM13	227644	0.844	0.240	0.043
+SYNG	cmrg-new	another magnet	only in GRCh38	167232	0.898	0.190	0.062
+SYNG	sv-hgsvc	another magnet	in both	633389	1.003	0.060	0.005
+SYNG	sv-hgsvc	another magnet	in none	318842	0.922	0.153	0.001
+SYNG	sv-hgsvc	another magnet	only in CHM13	152115	0.982	0.091	0.003
+SYNG	sv-hgsvc	another magnet	only in GRCh38	203506	0.955	0.100	0.003
+SYNG	sv-new	another magnet	in both	7022904	0.996	0.077	0.207
+SYNG	sv-new	another magnet	in none	1303364	0.752	0.345	0.029
+SYNG	sv-new	another magnet	only in CHM13	878659	0.892	0.196	0.104
+SYNG	sv-new	another magnet	only in GRCh38	911349	0.944	0.149	0.092
+SYNG	all	another magnet	in both	11987323	0.991	0.085	0.122
+SYNG	all	another magnet	in none	2736775	0.783	0.306	0.014
+SYNG	all	another magnet	only in CHM13	1849516	0.860	0.217	0.054
+SYNG	all	another magnet	only in GRCh38	1761887	0.936	0.153	0.057
+FastGA	cmrg-hprc	GRCh38 is a magnet	in both	487763	1.070	0.080	0.197
+FastGA	cmrg-hprc	GRCh38 is a magnet	in none	63969	0.226	0.803	0.016
+FastGA	cmrg-hprc	GRCh38 is a magnet	only in CHM13	25939	0.435	0.615	0.009
+FastGA	cmrg-hprc	GRCh38 is a magnet	only in GRCh38	69241	2.053	0.020	0.062
+FastGA	cmrg-hgsvc	GRCh38 is a magnet	in both	880418	1.085	0.081	0.152
+FastGA	cmrg-hgsvc	GRCh38 is a magnet	in none	251498	0.164	0.887	0.018
+FastGA	cmrg-hgsvc	GRCh38 is a magnet	only in CHM13	56389	0.425	0.652	0.009
+FastGA	cmrg-hgsvc	GRCh38 is a magnet	only in GRCh38	137437	2.389	0.018	0.100
+FastGA	cmrg-new	GRCh38 is a magnet	in both	349997	1.065	0.066	0.268
+FastGA	cmrg-new	GRCh38 is a magnet	in none	113701	0.099	0.958	0.018
+FastGA	cmrg-new	GRCh38 is a magnet	only in CHM13	12729	0.458	0.500	0.035
+FastGA	cmrg-new	GRCh38 is a magnet	only in GRCh38	2963	1.139	0.051	0.287
+FastGA	sv-hgsvc	GRCh38 is a magnet	in both	7111268	1.292	0.078	0.387
+FastGA	sv-hgsvc	GRCh38 is a magnet	in none	40424	0.288	0.790	0.032
+FastGA	sv-hgsvc	GRCh38 is a magnet	only in CHM13	24899	0.370	0.719	0.061
+FastGA	sv-hgsvc	GRCh38 is a magnet	only in GRCh38	19318	1.103	0.159	1.129
+FastGA	sv-hprc	GRCh38 is a magnet	in both	5632899	1.262	0.073	0.332
+FastGA	sv-hprc	GRCh38 is a magnet	in none	35791	0.286	0.794	0.038
+FastGA	sv-hprc	GRCh38 is a magnet	only in CHM13	25381	0.314	0.757	0.059
+FastGA	sv-hprc	GRCh38 is a magnet	only in GRCh38	20530	1.034	0.093	1.124
+FastGA	sv-new	GRCh38 is a magnet	in both	6245870	1.285	0.079	0.471
+FastGA	sv-new	GRCh38 is a magnet	in none	23018	0.311	0.781	0.041
+FastGA	sv-new	GRCh38 is a magnet	only in CHM13	28093	0.299	0.770	0.133
+FastGA	sv-new	GRCh38 is a magnet	only in GRCh38	22353	1.024	0.148	1.165
+FastGA	all	GRCh38 is a magnet	in both	20708215	1.265	0.077	0.296
+FastGA	all	GRCh38 is a magnet	in none	528401	0.188	0.874	0.022
+FastGA	all	GRCh38 is a magnet	only in CHM13	173430	0.380	0.679	0.048
+FastGA	all	GRCh38 is a magnet	only in GRCh38	271842	1.801	0.045	0.906
+FastGA	cmrg-hprc	another magnet	in both	760169	0.992	0.013	0.022
+FastGA	cmrg-hprc	another magnet	in none	166546	0.755	0.147	0.006
+FastGA	cmrg-hprc	another magnet	only in CHM13	70964	0.663	0.327	0.027
+FastGA	cmrg-hprc	another magnet	only in GRCh38	106480	1.601	0.018	0.086
+FastGA	cmrg-hgsvc	another magnet	in both	8059961	0.999	0.005	0.027
+FastGA	cmrg-hgsvc	another magnet	in none	527518	0.753	0.102	0.003
+FastGA	cmrg-hgsvc	another magnet	only in CHM13	311474	0.536	0.457	0.020
+FastGA	cmrg-hgsvc	another magnet	only in GRCh38	192031	1.029	0.016	0.060
+FastGA	cmrg-new	another magnet	in both	8348118	1.005	0.006	0.069
+FastGA	cmrg-new	another magnet	in none	171300	0.650	0.408	0.006
+FastGA	cmrg-new	another magnet	only in CHM13	323347	0.818	0.210	0.048
+FastGA	cmrg-new	another magnet	only in GRCh38	161844	1.352	0.034	0.075
+FastGA	sv-hgsvc	another magnet	in both	5259430	0.988	0.059	0.238
+FastGA	sv-hgsvc	another magnet	in none	170828	0.669	0.456	0.042
+FastGA	sv-hgsvc	another magnet	only in CHM13	860534	0.069	0.957	0.006
+FastGA	sv-hgsvc	another magnet	only in GRCh38	47517	0.985	0.075	0.099
+FastGA	sv-hprc	another magnet	in both	598436	1.034	0.004	0.137
+FastGA	sv-hprc	another magnet	in none	30122	1.572	0.183	0.493
+FastGA	sv-hprc	another magnet	only in CHM13	381957	0.079	0.928	0.006
+FastGA	sv-hprc	another magnet	only in GRCh38	17019	1.031	0.008	0.066
+FastGA	sv-new	another magnet	in both	26891343	1.018	0.019	0.532
+FastGA	sv-new	another magnet	in none	550560	0.717	0.429	0.060
+FastGA	sv-new	another magnet	only in CHM13	652375	0.698	0.370	0.062
+FastGA	sv-new	another magnet	only in GRCh38	985557	0.994	0.031	0.086
+FastGA	all	another magnet	in both	49917457	1.008	0.019	0.455
+FastGA	all	another magnet	in none	1616874	0.731	0.290	0.013
+FastGA	all	another magnet	only in CHM13	2600651	0.414	0.636	0.029
+FastGA	all	another magnet	only in GRCh38	1510448	1.055	0.030	0.077
+wfmash	cmrg-hprc	GRCh38 is a magnet	in both	501400	1.075	0.079	0.189
+wfmash	cmrg-hprc	GRCh38 is a magnet	in none	51442	0.325	0.757	0.009
+wfmash	cmrg-hprc	GRCh38 is a magnet	only in CHM13	43217	0.253	0.757	0.009
+wfmash	cmrg-hprc	GRCh38 is a magnet	only in GRCh38	69280	2.052	0.020	0.060
+wfmash	cmrg-hgsvc	GRCh38 is a magnet	in both	897838	1.068	0.082	0.150
+wfmash	cmrg-hgsvc	GRCh38 is a magnet	in none	160534	0.215	0.844	0.004
+wfmash	cmrg-hgsvc	GRCh38 is a magnet	only in CHM13	59667	0.389	0.670	0.010
+wfmash	cmrg-hgsvc	GRCh38 is a magnet	only in GRCh38	135878	2.384	0.018	0.089
+wfmash	cmrg-new	GRCh38 is a magnet	in both	350574	1.050	0.068	0.267
+wfmash	cmrg-new	GRCh38 is a magnet	in none	88173	0.084	0.954	0.004
+wfmash	cmrg-new	GRCh38 is a magnet	only in CHM13	14495	0.402	0.571	0.038
+wfmash	cmrg-new	GRCh38 is a magnet	only in GRCh38	2973	1.132	0.051	0.307
+wfmash	sv-hgsvc	GRCh38 is a magnet	in both	7874813	1.296	0.076	0.421
+wfmash	sv-hgsvc	GRCh38 is a magnet	in none	42047	0.295	0.781	0.038
+wfmash	sv-hgsvc	GRCh38 is a magnet	only in CHM13	31508	0.447	0.620	0.059
+wfmash	sv-hgsvc	GRCh38 is a magnet	only in GRCh38	27372	1.018	0.114	0.856
+wfmash	sv-hprc	GRCh38 is a magnet	in both	5976332	1.265	0.071	0.556
+wfmash	sv-hprc	GRCh38 is a magnet	in none	20897	0.442	0.633	0.055
+wfmash	sv-hprc	GRCh38 is a magnet	only in CHM13	29338	0.387	0.673	0.063
+wfmash	sv-hprc	GRCh38 is a magnet	only in GRCh38	23342	0.956	0.194	1.037
+wfmash	sv-new	GRCh38 is a magnet	in both	6626585	1.289	0.077	0.490
+wfmash	sv-new	GRCh38 is a magnet	in none	19380	0.356	0.728	0.064
+wfmash	sv-new	GRCh38 is a magnet	only in CHM13	32333	0.372	0.686	0.138
+wfmash	sv-new	GRCh38 is a magnet	only in GRCh38	24792	0.952	0.236	1.066
+wfmash	all	GRCh38 is a magnet	in both	22227542	1.269	0.075	0.356
+wfmash	all	GRCh38 is a magnet	in none	382473	0.235	0.833	0.011
+wfmash	all	GRCh38 is a magnet	only in CHM13	210558	0.366	0.676	0.050
+wfmash	all	GRCh38 is a magnet	only in GRCh38	283637	1.716	0.062	0.785
+wfmash	cmrg-hprc	another magnet	in both	910457	0.995	0.015	0.024
+wfmash	cmrg-hprc	another magnet	in none	159777	0.749	0.148	0.005
+wfmash	cmrg-hprc	another magnet	only in CHM13	53793	0.846	0.217	0.011
+wfmash	cmrg-hprc	another magnet	only in GRCh38	95648	1.706	0.023	0.085
+wfmash	cmrg-hgsvc	another magnet	in both	6138414	1.033	0.011	0.115
+wfmash	cmrg-hgsvc	another magnet	in none	387865	0.688	0.214	0.008
+wfmash	cmrg-hgsvc	another magnet	only in CHM13	824977	0.769	0.198	0.643
+wfmash	cmrg-hgsvc	another magnet	only in GRCh38	337134	0.763	0.325	0.353
+wfmash	cmrg-new	another magnet	in both	4853354	1.014	0.009	0.059
+wfmash	cmrg-new	another magnet	in none	154745	0.733	0.316	0.009
+wfmash	cmrg-new	another magnet	only in CHM13	585726	0.835	0.142	0.410
+wfmash	cmrg-new	another magnet	only in GRCh38	230525	1.029	0.228	0.355
+wfmash	sv-hgsvc	another magnet	in both	4970977	0.985	0.059	0.149
+wfmash	sv-hgsvc	another magnet	in none	144397	0.867	0.356	0.106
+wfmash	sv-hgsvc	another magnet	only in CHM13	769544	0.052	0.965	0.003
+wfmash	sv-hgsvc	another magnet	only in GRCh38	52123	0.967	0.093	0.107
+wfmash	sv-hprc	another magnet	in both	132597	1.006	0.014	0.064
+wfmash	sv-hprc	another magnet	in none	14613	0.832	0.229	0.007
+wfmash	sv-hprc	another magnet	only in CHM13	318728	0.046	0.962	0.003
+wfmash	sv-hprc	another magnet	only in GRCh38	5635	1.093	0.005	0.059
+wfmash	sv-new	another magnet	in both	24523671	1.019	0.023	0.565
+wfmash	sv-new	another magnet	in none	788239	0.653	0.347	0.052
+wfmash	sv-new	another magnet	only in CHM13	598134	0.676	0.397	0.056
+wfmash	sv-new	another magnet	only in GRCh38	1025545	0.968	0.062	0.092
+wfmash	all	another magnet	in both	41529470	1.015	0.024	0.484
+wfmash	all	another magnet	in none	1649636	0.698	0.293	0.015
+wfmash	all	another magnet	only in CHM13	3150902	0.549	0.490	0.186
+wfmash	all	another magnet	only in GRCh38	1746610	0.959	0.134	0.275
+COSIGT	cmrg-hprc	GRCh38 is a magnet	in both	15843740	1.154	0.107	0.259
+COSIGT	cmrg-hprc	GRCh38 is a magnet	in none	21968	0.744	0.416	0.006
+COSIGT	cmrg-hprc	GRCh38 is a magnet	only in CHM13	128099	0.458	0.510	0.011
+COSIGT	cmrg-hprc	GRCh38 is a magnet	only in GRCh38	97216	2.324	0.016	0.047
+COSIGT	cmrg-hgsvc	GRCh38 is a magnet	in both	28375336	1.151	0.097	0.529
+COSIGT	cmrg-hgsvc	GRCh38 is a magnet	in none	205078	0.172	0.878	0.008
+COSIGT	cmrg-hgsvc	GRCh38 is a magnet	only in CHM13	225708	0.208	0.802	0.057
+COSIGT	cmrg-hgsvc	GRCh38 is a magnet	only in GRCh38	113175	2.234	0.019	0.121
+COSIGT	cmrg-new	GRCh38 is a magnet	in both	10504570	1.143	0.097	0.389
+COSIGT	cmrg-new	GRCh38 is a magnet	in none	97960	0.123	0.916	0.005
+COSIGT	cmrg-new	GRCh38 is a magnet	only in CHM13	128403	0.183	0.820	0.033
+COSIGT	cmrg-new	GRCh38 is a magnet	only in GRCh38	34655	2.067	0.031	0.101
+COSIGT	sv-hgsvc	GRCh38 is a magnet	in both	50627814	1.060	0.062	0.783
+COSIGT	sv-hgsvc	GRCh38 is a magnet	in none	157654	0.489	0.530	0.063
+COSIGT	sv-hgsvc	GRCh38 is a magnet	only in CHM13	238675	0.116	0.908	0.062
+COSIGT	sv-hgsvc	GRCh38 is a magnet	only in GRCh38	117470	1.002	0.028	0.314
+COSIGT	sv-hprc	GRCh38 is a magnet	in both	26954507	1.081	0.084	0.595
+COSIGT	sv-hprc	GRCh38 is a magnet	in none	63439	0.470	0.618	0.055
+COSIGT	sv-hprc	GRCh38 is a magnet	only in CHM13	67158	0.184	0.843	0.051
+COSIGT	sv-hprc	GRCh38 is a magnet	only in GRCh38	24156	1.023	0.101	0.434
+COSIGT	sv-new	GRCh38 is a magnet	in both	17973389	1.068	0.072	0.286
+COSIGT	sv-new	GRCh38 is a magnet	in none	31830	0.500	0.584	0.059
+COSIGT	sv-new	GRCh38 is a magnet	only in CHM13	73895	0.113	0.918	0.106
+COSIGT	sv-new	GRCh38 is a magnet	only in GRCh38	12046	1.031	0.150	0.274
+COSIGT	all	GRCh38 is a magnet	in both	150279356	1.087	0.081	0.587
+COSIGT	all	GRCh38 is a magnet	in none	577929	0.366	0.727	0.020
+COSIGT	all	GRCh38 is a magnet	only in CHM13	861938	0.208	0.804	0.051
+COSIGT	all	GRCh38 is a magnet	only in GRCh38	398718	1.554	0.031	0.297
+COSIGT	cmrg-hprc	another magnet	in both	4615500	1.001	0.017	0.260
+COSIGT	cmrg-hprc	another magnet	in none	75366	1.028	0.004	0.005
+COSIGT	cmrg-hprc	another magnet	only in CHM13	9271	0.819	0.180	0.189
+COSIGT	cmrg-hprc	another magnet	only in GRCh38	6349	0.987	0.037	0.109
+COSIGT	cmrg-hgsvc	another magnet	in both	23041344	1.008	0.013	1.233
+COSIGT	cmrg-hgsvc	another magnet	in none	172665	0.888	0.113	0.047
+COSIGT	cmrg-hgsvc	another magnet	only in CHM13	395391	0.892	0.073	0.976
+COSIGT	cmrg-hgsvc	another magnet	only in GRCh38	110648	0.817	0.190	0.254
+COSIGT	cmrg-new	another magnet	in both	16119012	1.010	0.009	0.370
+COSIGT	cmrg-new	another magnet	in none	59831	0.626	0.519	0.049
+COSIGT	cmrg-new	another magnet	only in CHM13	88421	0.843	0.120	0.530
+COSIGT	cmrg-new	another magnet	only in GRCh38	26022	1.000	0.037	0.159
+COSIGT	sv-hgsvc	another magnet	in both	49646856	1.045	0.012	0.644
+COSIGT	sv-hgsvc	another magnet	in none	258426	0.628	0.397	0.065
+COSIGT	sv-hgsvc	another magnet	only in CHM13	282181	0.278	0.758	0.081
+COSIGT	sv-hgsvc	another magnet	only in GRCh38	181167	0.783	0.139	0.064
+COSIGT	sv-hprc	another magnet	in both	31554687	1.029	0.021	1.116
+COSIGT	sv-hprc	another magnet	in none	73475	1.047	0.187	0.361
+COSIGT	sv-hprc	another magnet	only in CHM13	241127	0.096	0.915	0.004
+COSIGT	sv-hprc	another magnet	only in GRCh38	54378	0.985	0.038	0.120
+COSIGT	sv-new	another magnet	in both	78226863	1.011	0.009	0.869
+COSIGT	sv-new	another magnet	in none	207607	0.574	0.491	0.121
+COSIGT	sv-new	another magnet	only in CHM13	146580	0.428	0.592	0.049
+COSIGT	sv-new	another magnet	only in GRCh38	280719	0.970	0.051	0.038
+COSIGT	all	another magnet	in both	203204262	1.022	0.012	0.781
+COSIGT	all	another magnet	in none	847370	0.718	0.318	0.069
+COSIGT	all	another magnet	only in CHM13	1162971	0.565	0.484	0.266
+COSIGT	all	another magnet	only in GRCh38	659283	0.866	0.097	0.123
+SYNG	cmrg-hprc	GRCh38 is a magnet	regions 6: reads over expected, median only in GRCh38 0.949, only in CHM13 0.616, higher in 6, lower in 0 | true pair lacks the piece, regions 6: reads over depth 0.007 and 0.004, higher in 4, lower in 2
+SYNG	cmrg-hgsvc	GRCh38 is a magnet	regions 8: reads over expected, median only in GRCh38 1.009, only in CHM13 0.502, higher in 8, lower in 0 | true pair lacks the piece, regions 8: reads over depth 0.010 and 0.005, higher in 3, lower in 5
+SYNG	cmrg-new	GRCh38 is a magnet	regions 6: reads over expected, median only in GRCh38 0.977, only in CHM13 0.554, higher in 5, lower in 1 | true pair lacks the piece, regions 6: reads over depth 0.073 and 0.054, higher in 4, lower in 2
+SYNG	sv-hgsvc	GRCh38 is a magnet	regions 1: reads over expected, median only in GRCh38 1.265, only in CHM13 0.433, higher in 1, lower in 0 | true pair lacks the piece, regions 1: reads over depth 0.795 and 0.071, higher in 1, lower in 0
+SYNG	sv-hprc	GRCh38 is a magnet	regions 1: reads over expected, median only in GRCh38 1.252, only in CHM13 0.487, higher in 1, lower in 0 | true pair lacks the piece, regions 1: reads over depth 0.761 and 0.048, higher in 1, lower in 0
+SYNG	sv-new	GRCh38 is a magnet	regions 1: reads over expected, median only in GRCh38 1.193, only in CHM13 0.471, higher in 1, lower in 0 | true pair lacks the piece, regions 1: reads over depth 0.876 and 0.127, higher in 1, lower in 0
+SYNG	all	GRCh38 is a magnet	regions 23: reads over expected, median only in GRCh38 1.008, only in CHM13 0.517, higher in 22, lower in 1 | true pair lacks the piece, regions 23: reads over depth 0.016 and 0.015, higher in 14, lower in 9
+SYNG	cmrg-hprc	another magnet	regions 41: reads over expected, median only in GRCh38 0.921, only in CHM13 0.798, higher in 29, lower in 12 | true pair lacks the piece, regions 41: reads over depth 0.006 and 0.004, higher in 23, lower in 17
+SYNG	cmrg-hgsvc	another magnet	regions 70: reads over expected, median only in GRCh38 0.918, only in CHM13 0.805, higher in 43, lower in 27 | true pair lacks the piece, regions 70: reads over depth 0.005 and 0.004, higher in 33, lower in 34
+SYNG	cmrg-new	another magnet	regions 69: reads over expected, median only in GRCh38 0.911, only in CHM13 0.865, higher in 41, lower in 28 | true pair lacks the piece, regions 70: reads over depth 0.027 and 0.038, higher in 28, lower in 41
+SYNG	sv-hgsvc	another magnet	regions 2: reads over expected, median only in GRCh38 0.971, only in CHM13 0.937, higher in 2, lower in 0 | true pair lacks the piece, regions 2: reads over depth 0.005 and 0.004, higher in 1, lower in 1
+SYNG	sv-new	another magnet	regions 37: reads over expected, median only in GRCh38 0.940, only in CHM13 0.894, higher in 27, lower in 10 | true pair lacks the piece, regions 37: reads over depth 0.082 and 0.103, higher in 13, lower in 24
+SYNG	all	another magnet	regions 219: reads over expected, median only in GRCh38 0.921, only in CHM13 0.858, higher in 142, lower in 77 | true pair lacks the piece, regions 220: reads over depth 0.013 and 0.015, higher in 98, lower in 117
+FastGA	cmrg-hprc	GRCh38 is a magnet	regions 4: reads over expected, median only in GRCh38 1.631, only in CHM13 0.496, higher in 4, lower in 0 | true pair lacks the piece, regions 4: reads over depth 0.012 and 0.004, higher in 4, lower in 0
+FastGA	cmrg-hgsvc	GRCh38 is a magnet	regions 6: reads over expected, median only in GRCh38 1.663, only in CHM13 0.505, higher in 5, lower in 1 | true pair lacks the piece, regions 5: reads over depth 0.021 and 0.008, higher in 5, lower in 0
+FastGA	cmrg-new	GRCh38 is a magnet	regions 4: reads over expected, median only in GRCh38 1.028, only in CHM13 0.497, higher in 3, lower in 1 | true pair lacks the piece, regions 3: reads over depth 0.011 and 0.033, higher in 1, lower in 2
+FastGA	sv-hgsvc	GRCh38 is a magnet	regions 1: reads over expected, median only in GRCh38 1.103, only in CHM13 0.370, higher in 1, lower in 0 | true pair lacks the piece, regions 1: reads over depth 1.129 and 0.061, higher in 1, lower in 0
+FastGA	sv-hprc	GRCh38 is a magnet	regions 1: reads over expected, median only in GRCh38 1.034, only in CHM13 0.314, higher in 1, lower in 0 | true pair lacks the piece, regions 1: reads over depth 1.124 and 0.059, higher in 1, lower in 0
+FastGA	sv-new	GRCh38 is a magnet	regions 1: reads over expected, median only in GRCh38 1.024, only in CHM13 0.299, higher in 1, lower in 0 | true pair lacks the piece, regions 1: reads over depth 1.165 and 0.133, higher in 1, lower in 0
+FastGA	all	GRCh38 is a magnet	regions 17: reads over expected, median only in GRCh38 1.103, only in CHM13 0.428, higher in 15, lower in 2 | true pair lacks the piece, regions 15: reads over depth 0.021 and 0.016, higher in 13, lower in 2
+FastGA	cmrg-hprc	another magnet	regions 57: reads over expected, median only in GRCh38 0.993, only in CHM13 0.982, higher in 32, lower in 25 | true pair lacks the piece, regions 55: reads over depth 0.004 and 0.004, higher in 25, lower in 29
+FastGA	cmrg-hgsvc	another magnet	regions 91: reads over expected, median only in GRCh38 0.997, only in CHM13 0.996, higher in 44, lower in 47 | true pair lacks the piece, regions 85: reads over depth 0.007 and 0.006, higher in 37, lower in 48
+FastGA	cmrg-new	another magnet	regions 93: reads over expected, median only in GRCh38 0.999, only in CHM13 0.977, higher in 58, lower in 35 | true pair lacks the piece, regions 91: reads over depth 0.033 and 0.038, higher in 45, lower in 45
+FastGA	sv-hgsvc	another magnet	regions 6: reads over expected, median only in GRCh38 1.021, only in CHM13 0.840, higher in 4, lower in 2 | true pair lacks the piece, regions 6: reads over depth 0.015 and 0.007, higher in 5, lower in 1
+FastGA	sv-hprc	another magnet	regions 3: reads over expected, median only in GRCh38 1.009, only in CHM13 0.980, higher in 2, lower in 1 | true pair lacks the piece, regions 3: reads over depth 0.056 and 0.007, higher in 2, lower in 1
+FastGA	sv-new	another magnet	regions 38: reads over expected, median only in GRCh38 0.979, only in CHM13 0.951, higher in 25, lower in 13 | true pair lacks the piece, regions 38: reads over depth 0.092 and 0.082, higher in 21, lower in 17
+FastGA	all	another magnet	regions 288: reads over expected, median only in GRCh38 0.993, only in CHM13 0.982, higher in 165, lower in 123 | true pair lacks the piece, regions 278: reads over depth 0.017 and 0.018, higher in 135, lower in 141
+wfmash	cmrg-hprc	GRCh38 is a magnet	regions 5: reads over expected, median only in GRCh38 1.204, only in CHM13 0.426, higher in 5, lower in 0 | true pair lacks the piece, regions 5: reads over depth 0.008 and 0.004, higher in 5, lower in 0
+wfmash	cmrg-hgsvc	GRCh38 is a magnet	regions 6: reads over expected, median only in GRCh38 1.660, only in CHM13 0.471, higher in 5, lower in 1 | true pair lacks the piece, regions 5: reads over depth 0.021 and 0.008, higher in 5, lower in 0
+wfmash	cmrg-new	GRCh38 is a magnet	regions 4: reads over expected, median only in GRCh38 1.026, only in CHM13 0.468, higher in 3, lower in 1 | true pair lacks the piece, regions 3: reads over depth 0.011 and 0.038, higher in 1, lower in 2
+wfmash	sv-hgsvc	GRCh38 is a magnet	regions 1: reads over expected, median only in GRCh38 1.018, only in CHM13 0.447, higher in 1, lower in 0 | true pair lacks the piece, regions 1: reads over depth 0.856 and 0.059, higher in 1, lower in 0
+wfmash	sv-hprc	GRCh38 is a magnet	regions 1: reads over expected, median only in GRCh38 0.956, only in CHM13 0.387, higher in 1, lower in 0 | true pair lacks the piece, regions 1: reads over depth 1.037 and 0.063, higher in 1, lower in 0
+wfmash	sv-new	GRCh38 is a magnet	regions 1: reads over expected, median only in GRCh38 0.952, only in CHM13 0.372, higher in 1, lower in 0 | true pair lacks the piece, regions 1: reads over depth 1.066 and 0.138, higher in 1, lower in 0
+wfmash	all	GRCh38 is a magnet	regions 18: reads over expected, median only in GRCh38 1.026, only in CHM13 0.406, higher in 16, lower in 2 | true pair lacks the piece, regions 16: reads over depth 0.019 and 0.014, higher in 14, lower in 2
+wfmash	cmrg-hprc	another magnet	regions 52: reads over expected, median only in GRCh38 0.993, only in CHM13 0.985, higher in 25, lower in 27 | true pair lacks the piece, regions 50: reads over depth 0.004 and 0.004, higher in 26, lower in 23
+wfmash	cmrg-hgsvc	another magnet	regions 95: reads over expected, median only in GRCh38 0.997, only in CHM13 0.997, higher in 45, lower in 50 | true pair lacks the piece, regions 88: reads over depth 0.006 and 0.007, higher in 40, lower in 48
+wfmash	cmrg-new	another magnet	regions 93: reads over expected, median only in GRCh38 0.998, only in CHM13 0.978, higher in 55, lower in 38 | true pair lacks the piece, regions 91: reads over depth 0.033 and 0.038, higher in 46, lower in 44
+wfmash	sv-hgsvc	another magnet	regions 6: reads over expected, median only in GRCh38 1.020, only in CHM13 0.835, higher in 4, lower in 2 | true pair lacks the piece, regions 6: reads over depth 0.015 and 0.006, higher in 4, lower in 2
+wfmash	sv-hprc	another magnet	regions 1: reads over expected, median only in GRCh38 1.093, only in CHM13 0.046, higher in 1, lower in 0 | true pair lacks the piece, regions 1: reads over depth 0.059 and 0.003, higher in 1, lower in 0
+wfmash	sv-new	another magnet	regions 36: reads over expected, median only in GRCh38 0.978, only in CHM13 0.953, higher in 25, lower in 11 | true pair lacks the piece, regions 36: reads over depth 0.092 and 0.080, higher in 17, lower in 19
+wfmash	all	another magnet	regions 283: reads over expected, median only in GRCh38 0.994, only in CHM13 0.982, higher in 155, lower in 128 | true pair lacks the piece, regions 272: reads over depth 0.016 and 0.016, higher in 134, lower in 136
+COSIGT	cmrg-hprc	GRCh38 is a magnet	regions 11: reads over expected, median only in GRCh38 1.048, only in CHM13 0.320, higher in 11, lower in 0 | true pair lacks the piece, regions 11: reads over depth 0.007 and 0.005, higher in 8, lower in 3
+COSIGT	cmrg-hgsvc	GRCh38 is a magnet	regions 14: reads over expected, median only in GRCh38 1.101, only in CHM13 0.311, higher in 14, lower in 0 | true pair lacks the piece, regions 14: reads over depth 0.017 and 0.011, higher in 9, lower in 5
+COSIGT	cmrg-new	GRCh38 is a magnet	regions 11: reads over expected, median only in GRCh38 1.073, only in CHM13 0.263, higher in 11, lower in 0 | true pair lacks the piece, regions 11: reads over depth 0.080 and 0.036, higher in 8, lower in 3
+COSIGT	sv-hgsvc	GRCh38 is a magnet	regions 5: reads over expected, median only in GRCh38 1.018, only in CHM13 0.531, higher in 5, lower in 0 | true pair lacks the piece, regions 5: reads over depth 0.017 and 0.007, higher in 5, lower in 0
+COSIGT	sv-hprc	GRCh38 is a magnet	regions 3: reads over expected, median only in GRCh38 1.019, only in CHM13 0.386, higher in 3, lower in 0 | true pair lacks the piece, regions 3: reads over depth 0.025 and 0.007, higher in 3, lower in 0
+COSIGT	sv-new	GRCh38 is a magnet	regions 3: reads over expected, median only in GRCh38 1.029, only in CHM13 0.385, higher in 3, lower in 0 | true pair lacks the piece, regions 3: reads over depth 0.052 and 0.067, higher in 2, lower in 1
+COSIGT	all	GRCh38 is a magnet	regions 47: reads over expected, median only in GRCh38 1.048, only in CHM13 0.320, higher in 47, lower in 0 | true pair lacks the piece, regions 47: reads over depth 0.017 and 0.011, higher in 35, lower in 12
+COSIGT	cmrg-hprc	another magnet	regions 22: reads over expected, median only in GRCh38 1.006, only in CHM13 0.959, higher in 16, lower in 6 | true pair lacks the piece, regions 22: reads over depth 0.011 and 0.004, higher in 14, lower in 8
+COSIGT	cmrg-hgsvc	another magnet	regions 62: reads over expected, median only in GRCh38 0.999, only in CHM13 1.002, higher in 26, lower in 36 | true pair lacks the piece, regions 62: reads over depth 0.013 and 0.011, higher in 31, lower in 29
+COSIGT	cmrg-new	another magnet	regions 60: reads over expected, median only in GRCh38 0.993, only in CHM13 1.009, higher in 26, lower in 34 | true pair lacks the piece, regions 59: reads over depth 0.022 and 0.029, higher in 29, lower in 29
+COSIGT	sv-hgsvc	another magnet	regions 20: reads over expected, median only in GRCh38 1.005, only in CHM13 0.938, higher in 14, lower in 6 | true pair lacks the piece, regions 20: reads over depth 0.061 and 0.016, higher in 12, lower in 8
+COSIGT	sv-hprc	another magnet	regions 10: reads over expected, median only in GRCh38 1.009, only in CHM13 0.970, higher in 8, lower in 2 | true pair lacks the piece, regions 10: reads over depth 0.028 and 0.011, higher in 8, lower in 2
+COSIGT	sv-new	another magnet	regions 39: reads over expected, median only in GRCh38 0.962, only in CHM13 0.958, higher in 21, lower in 18 | true pair lacks the piece, regions 39: reads over depth 0.064 and 0.077, higher in 15, lower in 24
+COSIGT	all	another magnet	regions 213: reads over expected, median only in GRCh38 0.993, only in CHM13 0.982, higher in 111, lower in 102 | true pair lacks the piece, regions 212: reads over depth 0.022 and 0.019, higher in 109, lower in 100
+SYNG	cmrg-hprc	GRCh38 is a magnet	pieces that the called pair lacks, not short	5541	GRCh38 lacks 88.0%, CHM13 lacks 71.1%, only GRCh38 lacks 21.0%, only CHM13 lacks 4.1%
+SYNG	cmrg-hprc	GRCh38 is a magnet	pieces that the called pair lacks, short	19074	GRCh38 lacks 97.6%, CHM13 lacks 64.1%, only GRCh38 lacks 34.5%, only CHM13 lacks 0.9%
+SYNG	cmrg-hgsvc	GRCh38 is a magnet	pieces that the called pair lacks, not short	6869	GRCh38 lacks 98.4%, CHM13 lacks 77.9%, only GRCh38 lacks 20.9%, only CHM13 lacks 0.5%
+SYNG	cmrg-hgsvc	GRCh38 is a magnet	pieces that the called pair lacks, short	17303	GRCh38 lacks 99.6%, CHM13 lacks 46.8%, only GRCh38 lacks 52.9%, only CHM13 lacks 0.1%
+SYNG	cmrg-new	GRCh38 is a magnet	pieces that the called pair lacks, not short	620	GRCh38 lacks 94.5%, CHM13 lacks 54.4%, only GRCh38 lacks 41.0%, only CHM13 lacks 0.8%
+SYNG	cmrg-new	GRCh38 is a magnet	pieces that the called pair lacks, short	2928	GRCh38 lacks 98.7%, CHM13 lacks 38.8%, only GRCh38 lacks 60.3%, only CHM13 lacks 0.4%
+SYNG	sv-hgsvc	GRCh38 is a magnet	pieces that the called pair lacks, not short	32889	GRCh38 lacks 97.2%, CHM13 lacks 47.7%, only GRCh38 lacks 49.6%, only CHM13 lacks 0.1%
+SYNG	sv-hgsvc	GRCh38 is a magnet	pieces that the called pair lacks, short	57544	GRCh38 lacks 99.6%, CHM13 lacks 41.5%, only GRCh38 lacks 58.2%, only CHM13 lacks 0.0%
+SYNG	sv-hprc	GRCh38 is a magnet	pieces that the called pair lacks, not short	19898	GRCh38 lacks 99.3%, CHM13 lacks 50.6%, only GRCh38 lacks 48.8%, only CHM13 lacks 0.1%
+SYNG	sv-hprc	GRCh38 is a magnet	pieces that the called pair lacks, short	25033	GRCh38 lacks 100.0%, CHM13 lacks 34.1%, only GRCh38 lacks 65.9%, only CHM13 lacks 0.0%
+SYNG	sv-new	GRCh38 is a magnet	pieces that the called pair lacks, not short	10494	GRCh38 lacks 97.5%, CHM13 lacks 29.4%, only GRCh38 lacks 68.6%, only CHM13 lacks 0.5%
+SYNG	sv-new	GRCh38 is a magnet	pieces that the called pair lacks, short	18268	GRCh38 lacks 99.7%, CHM13 lacks 37.1%, only GRCh38 lacks 62.7%, only CHM13 lacks 0.1%
+SYNG	all	GRCh38 is a magnet	pieces that the called pair lacks, not short	76311	GRCh38 lacks 97.2%, CHM13 lacks 50.4%, only GRCh38 lacks 47.3%, only CHM13 lacks 0.5%
+SYNG	all	GRCh38 is a magnet	pieces that the called pair lacks, short	140150	GRCh38 lacks 99.4%, CHM13 lacks 43.3%, only GRCh38 lacks 56.3%, only CHM13 lacks 0.2%
+SYNG	cmrg-hprc	another magnet	pieces that the called pair lacks, not short	5690	GRCh38 lacks 61.5%, CHM13 lacks 56.8%, only GRCh38 lacks 12.8%, only CHM13 lacks 8.0%
+SYNG	cmrg-hprc	another magnet	pieces that the called pair lacks, short	18962	GRCh38 lacks 81.1%, CHM13 lacks 59.6%, only GRCh38 lacks 27.6%, only CHM13 lacks 6.1%
+SYNG	cmrg-hgsvc	another magnet	pieces that the called pair lacks, not short	15233	GRCh38 lacks 75.4%, CHM13 lacks 39.7%, only GRCh38 lacks 41.8%, only CHM13 lacks 6.0%
+SYNG	cmrg-hgsvc	another magnet	pieces that the called pair lacks, short	34517	GRCh38 lacks 80.0%, CHM13 lacks 70.2%, only GRCh38 lacks 16.2%, only CHM13 lacks 6.4%
+SYNG	cmrg-new	another magnet	pieces that the called pair lacks, not short	5194	GRCh38 lacks 68.2%, CHM13 lacks 24.3%, only GRCh38 lacks 49.4%, only CHM13 lacks 5.5%
+SYNG	cmrg-new	another magnet	pieces that the called pair lacks, short	8005	GRCh38 lacks 73.8%, CHM13 lacks 62.1%, only GRCh38 lacks 19.0%, only CHM13 lacks 7.3%
+SYNG	sv-hgsvc	another magnet	pieces that the called pair lacks, not short	339	GRCh38 lacks 72.9%, CHM13 lacks 81.7%, only GRCh38 lacks 4.7%, only CHM13 lacks 13.6%
+SYNG	sv-hgsvc	another magnet	pieces that the called pair lacks, short	1662	GRCh38 lacks 72.9%, CHM13 lacks 77.3%, only GRCh38 lacks 8.1%, only CHM13 lacks 12.5%
+SYNG	sv-new	another magnet	pieces that the called pair lacks, not short	15337	GRCh38 lacks 35.7%, CHM13 lacks 32.8%, only GRCh38 lacks 15.0%, only CHM13 lacks 12.1%
+SYNG	sv-new	another magnet	pieces that the called pair lacks, short	23129	GRCh38 lacks 76.7%, CHM13 lacks 75.0%, only GRCh38 lacks 12.1%, only CHM13 lacks 10.5%
+SYNG	all	another magnet	pieces that the called pair lacks, not short	41793	GRCh38 lacks 58.0%, CHM13 lacks 37.9%, only GRCh38 lacks 28.6%, only CHM13 lacks 8.5%
+SYNG	all	another magnet	pieces that the called pair lacks, short	86275	GRCh38 lacks 78.6%, CHM13 lacks 68.6%, only GRCh38 lacks 17.7%, only CHM13 lacks 7.6%
+FastGA	cmrg-hprc	GRCh38 is a magnet	pieces that the called pair lacks, not short	3271	GRCh38 lacks 89.7%, CHM13 lacks 25.3%, only GRCh38 lacks 66.5%, only CHM13 lacks 2.1%
+FastGA	cmrg-hprc	GRCh38 is a magnet	pieces that the called pair lacks, short	4800	GRCh38 lacks 98.9%, CHM13 lacks 20.1%, only GRCh38 lacks 78.9%, only CHM13 lacks 0.1%
+FastGA	cmrg-hgsvc	GRCh38 is a magnet	pieces that the called pair lacks, not short	51699	GRCh38 lacks 15.3%, CHM13 lacks 10.4%, only GRCh38 lacks 5.3%, only CHM13 lacks 0.4%
+FastGA	cmrg-hgsvc	GRCh38 is a magnet	pieces that the called pair lacks, short	226072	GRCh38 lacks 98.8%, CHM13 lacks 95.1%, only GRCh38 lacks 3.7%, only CHM13 lacks 0.0%
+FastGA	cmrg-new	GRCh38 is a magnet	pieces that the called pair lacks, not short	19627	GRCh38 lacks 14.8%, CHM13 lacks 6.8%, only GRCh38 lacks 8.3%, only CHM13 lacks 0.4%
+FastGA	cmrg-new	GRCh38 is a magnet	pieces that the called pair lacks, short	108343	GRCh38 lacks 100.0%, CHM13 lacks 99.3%, only GRCh38 lacks 0.7%, only CHM13 lacks 0.0%
+FastGA	sv-hgsvc	GRCh38 is a magnet	pieces that the called pair lacks, not short	12443	GRCh38 lacks 79.4%, CHM13 lacks 37.5%, only GRCh38 lacks 42.0%, only CHM13 lacks 0.1%
+FastGA	sv-hgsvc	GRCh38 is a magnet	pieces that the called pair lacks, short	34456	GRCh38 lacks 99.5%, CHM13 lacks 57.0%, only GRCh38 lacks 42.4%, only CHM13 lacks 0.0%
+FastGA	sv-hprc	GRCh38 is a magnet	pieces that the called pair lacks, not short	12161	GRCh38 lacks 77.0%, CHM13 lacks 37.6%, only GRCh38 lacks 40.1%, only CHM13 lacks 0.7%
+FastGA	sv-hprc	GRCh38 is a magnet	pieces that the called pair lacks, short	40434	GRCh38 lacks 98.7%, CHM13 lacks 58.3%, only GRCh38 lacks 40.4%, only CHM13 lacks 0.0%
+FastGA	sv-new	GRCh38 is a magnet	pieces that the called pair lacks, not short	7289	GRCh38 lacks 51.7%, CHM13 lacks 17.5%, only GRCh38 lacks 37.5%, only CHM13 lacks 3.4%
+FastGA	sv-new	GRCh38 is a magnet	pieces that the called pair lacks, short	12670	GRCh38 lacks 88.4%, CHM13 lacks 19.3%, only GRCh38 lacks 69.2%, only CHM13 lacks 0.0%
+FastGA	all	GRCh38 is a magnet	pieces that the called pair lacks, not short	106490	GRCh38 lacks 34.5%, CHM13 lacks 16.9%, only GRCh38 lacks 18.2%, only CHM13 lacks 0.6%
+FastGA	all	GRCh38 is a magnet	pieces that the called pair lacks, short	426775	GRCh38 lacks 98.9%, CHM13 lacks 86.5%, only GRCh38 lacks 12.3%, only CHM13 lacks 0.0%
+FastGA	cmrg-hprc	another magnet	pieces that the called pair lacks, not short	733	GRCh38 lacks 56.8%, CHM13 lacks 40.0%, only GRCh38 lacks 30.8%, only CHM13 lacks 14.1%
+FastGA	cmrg-hprc	another magnet	pieces that the called pair lacks, short	1724	GRCh38 lacks 96.7%, CHM13 lacks 20.8%, only GRCh38 lacks 76.2%, only CHM13 lacks 0.3%
+FastGA	cmrg-hgsvc	another magnet	pieces that the called pair lacks, not short	188883	GRCh38 lacks 50.8%, CHM13 lacks 50.5%, only GRCh38 lacks 0.7%, only CHM13 lacks 0.3%
+FastGA	cmrg-hgsvc	another magnet	pieces that the called pair lacks, short	8351	GRCh38 lacks 45.0%, CHM13 lacks 37.2%, only GRCh38 lacks 8.6%, only CHM13 lacks 0.8%
+FastGA	cmrg-new	another magnet	pieces that the called pair lacks, not short	158424	GRCh38 lacks 0.6%, CHM13 lacks 0.4%, only GRCh38 lacks 0.4%, only CHM13 lacks 0.2%
+FastGA	cmrg-new	another magnet	pieces that the called pair lacks, short	3466	GRCh38 lacks 59.3%, CHM13 lacks 41.1%, only GRCh38 lacks 22.2%, only CHM13 lacks 4.0%
+FastGA	sv-hgsvc	another magnet	pieces that the called pair lacks, not short	58081	GRCh38 lacks 11.9%, CHM13 lacks 9.5%, only GRCh38 lacks 3.7%, only CHM13 lacks 1.4%
+FastGA	sv-hgsvc	another magnet	pieces that the called pair lacks, short	278427	GRCh38 lacks 94.9%, CHM13 lacks 1.3%, only GRCh38 lacks 93.6%, only CHM13 lacks 0.0%
+FastGA	sv-hprc	another magnet	pieces that the called pair lacks, not short	19334	GRCh38 lacks 32.7%, CHM13 lacks 27.9%, only GRCh38 lacks 7.0%, only CHM13 lacks 2.2%
+FastGA	sv-hprc	another magnet	pieces that the called pair lacks, short	128528	GRCh38 lacks 99.5%, CHM13 lacks 0.6%, only GRCh38 lacks 98.8%, only CHM13 lacks 0.0%
+FastGA	sv-new	another magnet	pieces that the called pair lacks, not short	33274	GRCh38 lacks 16.9%, CHM13 lacks 23.0%, only GRCh38 lacks 3.1%, only CHM13 lacks 9.2%
+FastGA	sv-new	another magnet	pieces that the called pair lacks, short	8098	GRCh38 lacks 70.9%, CHM13 lacks 69.8%, only GRCh38 lacks 9.8%, only CHM13 lacks 8.7%
+FastGA	all	another magnet	pieces that the called pair lacks, not short	458729	GRCh38 lacks 25.3%, CHM13 lacks 25.0%, only GRCh38 lacks 1.4%, only CHM13 lacks 1.2%
+FastGA	all	another magnet	pieces that the called pair lacks, short	428594	GRCh38 lacks 94.6%, CHM13 lacks 3.5%, only GRCh38 lacks 91.3%, only CHM13 lacks 0.2%
+wfmash	cmrg-hprc	GRCh38 is a magnet	pieces that the called pair lacks, not short	22379	GRCh38 lacks 11.9%, CHM13 lacks 4.7%, only GRCh38 lacks 7.7%, only CHM13 lacks 0.4%
+wfmash	cmrg-hprc	GRCh38 is a magnet	pieces that the called pair lacks, short	41274	GRCh38 lacks 99.2%, CHM13 lacks 84.7%, only GRCh38 lacks 14.5%, only CHM13 lacks 0.0%
+wfmash	cmrg-hgsvc	GRCh38 is a magnet	pieces that the called pair lacks, not short	6057	GRCh38 lacks 65.3%, CHM13 lacks 25.3%, only GRCh38 lacks 43.7%, only CHM13 lacks 3.7%
+wfmash	cmrg-hgsvc	GRCh38 is a magnet	pieces that the called pair lacks, short	130360	GRCh38 lacks 99.8%, CHM13 lacks 93.1%, only GRCh38 lacks 6.8%, only CHM13 lacks 0.0%
+wfmash	cmrg-new	GRCh38 is a magnet	pieces that the called pair lacks, not short	1956	GRCh38 lacks 94.8%, CHM13 lacks 12.6%, only GRCh38 lacks 84.9%, only CHM13 lacks 2.7%
+wfmash	cmrg-new	GRCh38 is a magnet	pieces that the called pair lacks, short	81404	GRCh38 lacks 100.0%, CHM13 lacks 98.6%, only GRCh38 lacks 1.4%, only CHM13 lacks 0.0%
+wfmash	sv-hgsvc	GRCh38 is a magnet	pieces that the called pair lacks, not short	18509	GRCh38 lacks 79.3%, CHM13 lacks 26.7%, only GRCh38 lacks 52.6%, only CHM13 lacks 0.0%
+wfmash	sv-hgsvc	GRCh38 is a magnet	pieces that the called pair lacks, short	37098	GRCh38 lacks 98.1%, CHM13 lacks 55.0%, only GRCh38 lacks 43.1%, only CHM13 lacks 0.0%
+wfmash	sv-hprc	GRCh38 is a magnet	pieces that the called pair lacks, not short	13518	GRCh38 lacks 88.4%, CHM13 lacks 27.6%, only GRCh38 lacks 60.8%, only CHM13 lacks 0.0%
+wfmash	sv-hprc	GRCh38 is a magnet	pieces that the called pair lacks, short	22752	GRCh38 lacks 98.6%, CHM13 lacks 23.8%, only GRCh38 lacks 74.8%, only CHM13 lacks 0.0%
+wfmash	sv-new	GRCh38 is a magnet	pieces that the called pair lacks, not short	11855	GRCh38 lacks 50.6%, CHM13 lacks 8.7%, only GRCh38 lacks 42.0%, only CHM13 lacks 0.1%
+wfmash	sv-new	GRCh38 is a magnet	pieces that the called pair lacks, short	14838	GRCh38 lacks 85.2%, CHM13 lacks 18.3%, only GRCh38 lacks 67.0%, only CHM13 lacks 0.0%
+wfmash	all	GRCh38 is a magnet	pieces that the called pair lacks, not short	74274	GRCh38 lacks 55.3%, CHM13 lacks 16.9%, only GRCh38 lacks 39.0%, only CHM13 lacks 0.5%
+wfmash	all	GRCh38 is a magnet	pieces that the called pair lacks, short	327726	GRCh38 lacks 98.8%, CHM13 lacks 80.9%, only GRCh38 lacks 18.0%, only CHM13 lacks 0.0%
+wfmash	cmrg-hprc	another magnet	pieces that the called pair lacks, not short	745	GRCh38 lacks 58.1%, CHM13 lacks 36.0%, only GRCh38 lacks 36.1%, only CHM13 lacks 14.0%
+wfmash	cmrg-hprc	another magnet	pieces that the called pair lacks, short	1215	GRCh38 lacks 95.5%, CHM13 lacks 9.5%, only GRCh38 lacks 86.5%, only CHM13 lacks 0.5%
+wfmash	cmrg-hgsvc	another magnet	pieces that the called pair lacks, not short	67715	GRCh38 lacks 6.7%, CHM13 lacks 7.6%, only GRCh38 lacks 2.5%, only CHM13 lacks 3.3%
+wfmash	cmrg-hgsvc	another magnet	pieces that the called pair lacks, short	44754	GRCh38 lacks 48.0%, CHM13 lacks 98.3%, only GRCh38 lacks 0.7%, only CHM13 lacks 50.9%
+wfmash	cmrg-new	another magnet	pieces that the called pair lacks, not short	37439	GRCh38 lacks 2.2%, CHM13 lacks 3.5%, only GRCh38 lacks 1.5%, only CHM13 lacks 2.7%
+wfmash	cmrg-new	another magnet	pieces that the called pair lacks, short	13897	GRCh38 lacks 14.5%, CHM13 lacks 90.6%, only GRCh38 lacks 6.5%, only CHM13 lacks 82.7%
+wfmash	sv-hgsvc	another magnet	pieces that the called pair lacks, not short	69590	GRCh38 lacks 16.3%, CHM13 lacks 14.5%, only GRCh38 lacks 3.3%, only CHM13 lacks 1.5%
+wfmash	sv-hgsvc	another magnet	pieces that the called pair lacks, short	228303	GRCh38 lacks 93.9%, CHM13 lacks 1.6%, only GRCh38 lacks 92.2%, only CHM13 lacks 0.0%
+wfmash	sv-hprc	another magnet	pieces that the called pair lacks, not short	6873	GRCh38 lacks 20.8%, CHM13 lacks 9.2%, only GRCh38 lacks 16.8%, only CHM13 lacks 5.2%
+wfmash	sv-hprc	another magnet	pieces that the called pair lacks, short	109267	GRCh38 lacks 99.6%, CHM13 lacks 0.1%, only GRCh38 lacks 99.4%, only CHM13 lacks 0.0%
+wfmash	sv-new	another magnet	pieces that the called pair lacks, not short	32059	GRCh38 lacks 5.1%, CHM13 lacks 14.2%, only GRCh38 lacks 1.5%, only CHM13 lacks 10.5%
+wfmash	sv-new	another magnet	pieces that the called pair lacks, short	5421	GRCh38 lacks 67.3%, CHM13 lacks 71.5%, only GRCh38 lacks 7.4%, only CHM13 lacks 11.6%
+wfmash	all	another magnet	pieces that the called pair lacks, not short	214421	GRCh38 lacks 9.4%, CHM13 lacks 10.2%, only GRCh38 lacks 3.0%, only CHM13 lacks 3.8%
+wfmash	all	another magnet	pieces that the called pair lacks, short	402857	GRCh38 lacks 87.2%, CHM13 lacks 16.0%, only GRCh38 lacks 79.9%, only CHM13 lacks 8.7%
+COSIGT	cmrg-hprc	GRCh38 is a magnet	pieces that the called pair lacks, not short	47509	GRCh38 lacks 69.9%, CHM13 lacks 6.0%, only GRCh38 lacks 64.4%, only CHM13 lacks 0.5%
+COSIGT	cmrg-hprc	GRCh38 is a magnet	pieces that the called pair lacks, short	51408	GRCh38 lacks 86.4%, CHM13 lacks 8.8%, only GRCh38 lacks 77.9%, only CHM13 lacks 0.3%
+COSIGT	cmrg-hgsvc	GRCh38 is a magnet	pieces that the called pair lacks, not short	341318	GRCh38 lacks 10.8%, CHM13 lacks 2.5%, only GRCh38 lacks 8.6%, only CHM13 lacks 0.2%
+COSIGT	cmrg-hgsvc	GRCh38 is a magnet	pieces that the called pair lacks, short	332598	GRCh38 lacks 96.9%, CHM13 lacks 52.8%, only GRCh38 lacks 44.1%, only CHM13 lacks 0.0%
+COSIGT	cmrg-new	GRCh38 is a magnet	pieces that the called pair lacks, not short	66687	GRCh38 lacks 25.5%, CHM13 lacks 3.8%, only GRCh38 lacks 22.0%, only CHM13 lacks 0.3%
+COSIGT	cmrg-new	GRCh38 is a magnet	pieces that the called pair lacks, short	164942	GRCh38 lacks 98.3%, CHM13 lacks 52.9%, only GRCh38 lacks 45.5%, only CHM13 lacks 0.0%
+COSIGT	sv-hgsvc	GRCh38 is a magnet	pieces that the called pair lacks, not short	2564586	GRCh38 lacks 1.9%, CHM13 lacks 1.4%, only GRCh38 lacks 0.5%, only CHM13 lacks 0.0%
+COSIGT	sv-hgsvc	GRCh38 is a magnet	pieces that the called pair lacks, short	783905	GRCh38 lacks 30.2%, CHM13 lacks 7.9%, only GRCh38 lacks 22.3%, only CHM13 lacks 0.0%
+COSIGT	sv-hprc	GRCh38 is a magnet	pieces that the called pair lacks, not short	1175440	GRCh38 lacks 1.8%, CHM13 lacks 1.1%, only GRCh38 lacks 0.7%, only CHM13 lacks 0.0%
+COSIGT	sv-hprc	GRCh38 is a magnet	pieces that the called pair lacks, short	371122	GRCh38 lacks 18.9%, CHM13 lacks 7.6%, only GRCh38 lacks 11.3%, only CHM13 lacks 0.0%
+COSIGT	sv-new	GRCh38 is a magnet	pieces that the called pair lacks, not short	467579	GRCh38 lacks 1.9%, CHM13 lacks 1.1%, only GRCh38 lacks 0.9%, only CHM13 lacks 0.0%
+COSIGT	sv-new	GRCh38 is a magnet	pieces that the called pair lacks, short	187281	GRCh38 lacks 33.0%, CHM13 lacks 4.9%, only GRCh38 lacks 28.2%, only CHM13 lacks 0.0%
+COSIGT	all	GRCh38 is a magnet	pieces that the called pair lacks, not short	4663119	GRCh38 lacks 3.5%, CHM13 lacks 1.4%, only GRCh38 lacks 2.2%, only CHM13 lacks 0.1%
+COSIGT	all	GRCh38 is a magnet	pieces that the called pair lacks, short	1891256	GRCh38 lacks 47.5%, CHM13 lacks 19.4%, only GRCh38 lacks 28.1%, only CHM13 lacks 0.0%
+COSIGT	cmrg-hprc	another magnet	pieces that the called pair lacks, not short	91324	GRCh38 lacks 77.4%, CHM13 lacks 77.9%, only GRCh38 lacks 0.3%, only CHM13 lacks 0.8%
+COSIGT	cmrg-hprc	another magnet	pieces that the called pair lacks, short	40556	GRCh38 lacks 0.6%, CHM13 lacks 0.2%, only GRCh38 lacks 0.4%, only CHM13 lacks 0.0%
+COSIGT	cmrg-hgsvc	another magnet	pieces that the called pair lacks, not short	134275	GRCh38 lacks 18.4%, CHM13 lacks 18.2%, only GRCh38 lacks 3.2%, only CHM13 lacks 3.0%
+COSIGT	cmrg-hgsvc	another magnet	pieces that the called pair lacks, short	178708	GRCh38 lacks 8.7%, CHM13 lacks 13.9%, only GRCh38 lacks 4.7%, only CHM13 lacks 10.0%
+COSIGT	cmrg-new	another magnet	pieces that the called pair lacks, not short	113349	GRCh38 lacks 3.7%, CHM13 lacks 2.5%, only GRCh38 lacks 1.7%, only CHM13 lacks 0.6%
+COSIGT	cmrg-new	another magnet	pieces that the called pair lacks, short	78957	GRCh38 lacks 4.4%, CHM13 lacks 2.1%, only GRCh38 lacks 2.5%, only CHM13 lacks 0.2%
+COSIGT	sv-hgsvc	another magnet	pieces that the called pair lacks, not short	989015	GRCh38 lacks 2.5%, CHM13 lacks 6.8%, only GRCh38 lacks 0.4%, only CHM13 lacks 4.7%
+COSIGT	sv-hgsvc	another magnet	pieces that the called pair lacks, short	387943	GRCh38 lacks 32.5%, CHM13 lacks 19.4%, only GRCh38 lacks 17.5%, only CHM13 lacks 4.4%
+COSIGT	sv-hprc	another magnet	pieces that the called pair lacks, not short	549303	GRCh38 lacks 1.8%, CHM13 lacks 1.6%, only GRCh38 lacks 0.5%, only CHM13 lacks 0.3%
+COSIGT	sv-hprc	another magnet	pieces that the called pair lacks, short	259364	GRCh38 lacks 55.2%, CHM13 lacks 2.0%, only GRCh38 lacks 53.3%, only CHM13 lacks 0.1%
+COSIGT	sv-new	another magnet	pieces that the called pair lacks, not short	34016	GRCh38 lacks 17.3%, CHM13 lacks 28.4%, only GRCh38 lacks 4.0%, only CHM13 lacks 15.1%
+COSIGT	sv-new	another magnet	pieces that the called pair lacks, short	68822	GRCh38 lacks 58.2%, CHM13 lacks 30.9%, only GRCh38 lacks 28.3%, only CHM13 lacks 1.1%
+COSIGT	all	another magnet	pieces that the called pair lacks, not short	1911282	GRCh38 lacks 7.3%, CHM13 lacks 9.6%, only GRCh38 lacks 0.8%, only CHM13 lacks 3.0%
+COSIGT	all	another magnet	pieces that the called pair lacks, short	1014350	GRCh38 lacks 32.4%, CHM13 lacks 12.6%, only GRCh38 lacks 23.3%, only CHM13 lacks 3.6%

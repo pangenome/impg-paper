@@ -1,0 +1,50 @@
+gene	test	program	wrong_people	classes	decisive_features	seen_over_expected_wrong	seen_over_expected_right	wrong_right_if_expected	wrong_right_if_left_out	right_people	right_wrong_if_expected	right_wrong_if_left_out	control_wrong_right_if_expected	control_wrong_right_if_left_out	control_right_wrong_if_expected	control_right_wrong_if_left_out
+PKN3	cmrg-hprc	SYNG	14	reads missing 12; either 2	136	0.32	0.35	14	14	24	0	2	0	0	0	2
+PKN3	cmrg-hgsvc	SYNG	27	reads missing 27	194	0.30	0.38	27	24	36	0	6	1	0	0	0
+PKN3	cmrg-new	SYNG	23	reads missing 17; extra reads 4; both 1; either 1	326	0.63	0.65	23	10	11	0	4	0	1	1	1
+PKN3	cmrg-hprc	FastGA	5	tie 5	0	none	none	0	0	0	0	0	0	0	0	0
+PKN3	cmrg-hgsvc	FastGA	9	tie 9	0	none	none	0	0	0	0	0	0	0	0	0
+PKN3	cmrg-new	FastGA	15	extra reads 7; tie 6; both 1; either 1	15	0.93	1.02	7	5	19	0	1	0	0	0	0
+PKN3	cmrg-hprc	wfmash	5	tie 5	0	none	none	0	0	0	0	0	0	0	0	0
+PKN3	cmrg-hgsvc	wfmash	9	tie 9	0	none	none	0	0	0	0	0	0	0	0	0
+PKN3	cmrg-new	wfmash	15	extra reads 7; tie 6; both 1; either 1	15	0.94	1.03	7	5	19	0	1	0	0	0	3
+PKN3	cmrg-hprc	COSIGT	6	tie 5; reads missing 1	1	0.46	0.49	1	1	32	0	0	0	0	0	0
+PKN3	cmrg-hgsvc	COSIGT	12	tie 5; extra reads 3; reads missing 2; both 2	5	0.58	0.63	5	4	51	1	4	0	0	0	0
+PKN3	cmrg-new	COSIGT	17	extra reads 5; both 4; tie 4; reads missing 3; either 1	23	0.86	0.92	11	8	17	1	1	0	0	0	0
+PKN3	cmrg-hprc	Locityper	8	a right pair is in the last stage, within 1 sd of the call 8												
+PKN3	cmrg-hgsvc	Locityper	11	a right pair is in the last stage, within 1 sd of the call 10; no right pair in the last stage 1												
+PKN3	cmrg-new	Locityper	16	a right pair is in the last stage, within 1 sd of the call 10; no right pair in the last stage 6												
+DRD4	cmrg-hprc	SYNG	10	reads missing 10	382	0.30	0.31	9	9	28	1	0	0	0	0	3
+DRD4	cmrg-hgsvc	SYNG	20	reads missing 20	546	0.34	0.33	20	13	39	1	4	0	0	0	3
+DRD4	cmrg-new	SYNG	3	reads missing 2; either 1	362	0.44	0.64	3	3	31	0	1	0	0	0	0
+DRD4	cmrg-hprc	FastGA	5	tie 4; reads missing 1	1	0.14	none	1	1	33	0	0	0	0	0	0
+DRD4	cmrg-hgsvc	FastGA	11	reads missing 6; tie 3; extra reads on shared nodes too 1; extra reads 1	6	0.29	1.61	8	3	48	1	4	0	0	4	4
+DRD4	cmrg-new	FastGA	5	reads missing 2; both 1; extra reads 1; tie 1	38	1.03	1.06	4	4	29	1	1	0	0	1	1
+DRD4	cmrg-hprc	wfmash	5	tie 4; reads missing 1	2	0.52	0.98	1	1	33	0	0	0	0	0	0
+DRD4	cmrg-hgsvc	wfmash	13	reads missing 8; extra reads 3; tie 2	7	0.28	1.49	10	4	46	1	3	0	0	4	4
+DRD4	cmrg-new	wfmash	4	extra reads 2; reads missing 1; both 1	39	1.03	1.05	3	3	30	1	1	0	0	1	1
+DRD4	cmrg-hprc	COSIGT	4	tie 4	0	none	none	0	0	0	0	0	0	0	0	0
+DRD4	cmrg-hgsvc	COSIGT	25	extra reads 15; either 4; both 2; reads missing 2; tie 2	14	0.82	0.87	23	13	34	1	5	0	0	0	0
+DRD4	cmrg-new	COSIGT	5	extra reads 2; both 1; reads missing 1; tie 1	41	0.80	0.80	4	3	29	0	0	0	0	0	0
+DRD4	cmrg-hprc	Locityper	1	a right pair is in the last stage, within 1 sd of the call 1												
+DRD4	cmrg-hgsvc	Locityper	11	a right pair is in the last stage, within 1 sd of the call 5; no right pair in the last stage 4; a right pair is in the last stage, over 1 sd below the call 2												
+DRD4	cmrg-new	Locityper	3	a right pair is in the last stage, within 1 sd of the call 2; no right pair in the last stage 1												
+ORC6	cmrg-hprc	SYNG	2	reads missing 2	83	0.19	0.59	2	1	36	0	3	0	0	1	2
+ORC6	cmrg-hgsvc	SYNG	11	reads missing 9; either 1; no scored difference 1	256	0.31	0.49	11	9	48	2	3	3	1	2	2
+ORC6	cmrg-new	SYNG	14	reads missing 8; either 5; extra reads 1	405	0.47	0.56	13	3	20	2	12	1	0	0	1
+ORC6	cmrg-hprc	FastGA	31	tie 29; unknown 2	0	none	none	0	0	0	0	0	0	0	0	0
+ORC6	cmrg-hgsvc	FastGA	54	tie 50; reads missing 2; unknown 2	2	0.18	none	1	1	5	0	1	0	0	0	0
+ORC6	cmrg-new	FastGA	32	tie 30; extra reads 1; reads missing 1	4	0.95	1.02	0	0	2	1	1	0	0	0	1
+ORC6	cmrg-hprc	wfmash	31	tie 29; unknown 2	0	none	none	0	0	0	0	0	0	0	0	0
+ORC6	cmrg-hgsvc	wfmash	54	tie 50; reads missing 2; unknown 2	2	0.18	none	1	1	5	0	1	0	0	0	0
+ORC6	cmrg-new	wfmash	32	tie 30; extra reads 1; reads missing 1	4	0.95	1.02	0	0	2	1	1	0	0	0	1
+ORC6	cmrg-hprc	COSIGT	31	tie 30; unknown 1	0	none	none	0	0	0	0	0	0	0	0	0
+ORC6	cmrg-hgsvc	COSIGT	52	tie 34; unknown 11; extra reads on shared nodes too 4; reads missing 3	2	0.50	0.56	0	1	7	0	1	0	0	0	0
+ORC6	cmrg-new	COSIGT	32	tie 24; unknown 4; both 2; extra reads 1; reads missing 1	8	1.05	0.88	0	0	2	1	1	0	0	0	0
+ORC6	cmrg-hgsvc	Locityper	4	a right pair is in the last stage, within 1 sd of the call 2; no right pair in the last stage 2												
+ORC6	cmrg-new	Locityper	7	a right pair is in the last stage, within 1 sd of the call 4; no right pair in the last stage 3												
+GCSH	cmrg-hprc	SYNG	1	extra reads 1	7	1.79	1.06	1	1	37	0	0	0	0	0	0
+GCSH	cmrg-hgsvc	SYNG	60	pile-up on the magnet 60	292	0.87	0.89	60	60	3	1	1	0	0	1	1
+GCSH	cmrg-new	SYNG	27	pile-up on the magnet 27	220	0.89	0.99	25	25	7	0	0	0	0	0	0
+GCSH	cmrg-hprc	FastGA	1	extra reads 1	12	none	1.34	1	1	37	0	0	0	0	1	1
+GCSH	cmrg-new	FastGA	1	reads missing 1	2	1.20	1.69	1	1	33	1	1	0	0	1	1

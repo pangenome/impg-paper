@@ -1,0 +1,230 @@
+program	test	class	most_of_the_extra_reads	wrong_haplotypes
+COSIGT	all	extra reads, other	bases of another panel sequence	39
+COSIGT	all	extra reads, other	no extra node pushes the magnet	20
+COSIGT	all	extra reads, other	reads that differ from every panel sequence	251
+COSIGT	all	extra reads, other	the person's own bases	98
+COSIGT	all	extra reads, over 5 times the expected on one piece	reads that differ from every panel sequence	140
+COSIGT	all	extra reads, over 5 times the expected on one piece	the person's own bases	1
+COSIGT	all	missing and extra reads, both must be repaired	bases of another panel sequence	24
+COSIGT	all	missing and extra reads, both must be repaired	reads that differ from every panel sequence	10
+COSIGT	all	missing and extra reads, both must be repaired	the person's own bases	50
+COSIGT	all	missing or extra reads, repairing one of them is enough	bases of another panel sequence	63
+COSIGT	all	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	55
+COSIGT	all	missing or extra reads, repairing one of them is enough	the person's own bases	204
+COSIGT	all	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	42
+COSIGT	all	the magnet wins also with error-free reads, new person	reads that differ from every panel sequence	59
+COSIGT	all	the magnet wins also with error-free reads, new person	the person's own bases	266
+COSIGT	all	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	77
+COSIGT	all	the magnet wins also with error-free reads, person of the panel	reads that differ from every panel sequence	204
+COSIGT	all	the magnet wins also with error-free reads, person of the panel	the person's own bases	138
+COSIGT	cmrg-hgsvc	extra reads, other	bases of another panel sequence	15
+COSIGT	cmrg-hgsvc	extra reads, other	no extra node pushes the magnet	13
+COSIGT	cmrg-hgsvc	extra reads, other	reads that differ from every panel sequence	170
+COSIGT	cmrg-hgsvc	extra reads, other	the person's own bases	16
+COSIGT	cmrg-hgsvc	extra reads, over 5 times the expected on one piece	reads that differ from every panel sequence	2
+COSIGT	cmrg-hgsvc	missing and extra reads, both must be repaired	bases of another panel sequence	1
+COSIGT	cmrg-hgsvc	missing and extra reads, both must be repaired	reads that differ from every panel sequence	9
+COSIGT	cmrg-hgsvc	missing and extra reads, both must be repaired	the person's own bases	6
+COSIGT	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	28
+COSIGT	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	30
+COSIGT	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	the person's own bases	80
+COSIGT	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	34
+COSIGT	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	reads that differ from every panel sequence	197
+COSIGT	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	the person's own bases	96
+COSIGT	cmrg-hprc	extra reads, other	bases of another panel sequence	12
+COSIGT	cmrg-hprc	extra reads, other	no extra node pushes the magnet	3
+COSIGT	cmrg-hprc	extra reads, other	reads that differ from every panel sequence	21
+COSIGT	cmrg-hprc	extra reads, other	the person's own bases	11
+COSIGT	cmrg-hprc	missing and extra reads, both must be repaired	bases of another panel sequence	1
+COSIGT	cmrg-hprc	missing and extra reads, both must be repaired	the person's own bases	2
+COSIGT	cmrg-hprc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	10
+COSIGT	cmrg-hprc	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	2
+COSIGT	cmrg-hprc	missing or extra reads, repairing one of them is enough	the person's own bases	53
+COSIGT	cmrg-hprc	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	42
+COSIGT	cmrg-hprc	the magnet wins also with error-free reads, person of the panel	reads that differ from every panel sequence	2
+COSIGT	cmrg-new	extra reads, other	bases of another panel sequence	4
+COSIGT	cmrg-new	extra reads, other	no extra node pushes the magnet	1
+COSIGT	cmrg-new	extra reads, other	reads that differ from every panel sequence	50
+COSIGT	cmrg-new	extra reads, other	the person's own bases	6
+COSIGT	cmrg-new	missing and extra reads, both must be repaired	bases of another panel sequence	2
+COSIGT	cmrg-new	missing and extra reads, both must be repaired	the person's own bases	3
+COSIGT	cmrg-new	missing or extra reads, repairing one of them is enough	bases of another panel sequence	5
+COSIGT	cmrg-new	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	1
+COSIGT	cmrg-new	missing or extra reads, repairing one of them is enough	the person's own bases	26
+COSIGT	cmrg-new	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	42
+COSIGT	cmrg-new	the magnet wins also with error-free reads, new person	reads that differ from every panel sequence	58
+COSIGT	cmrg-new	the magnet wins also with error-free reads, new person	the person's own bases	130
+COSIGT	sv-hgsvc	extra reads, other	bases of another panel sequence	4
+COSIGT	sv-hgsvc	extra reads, other	no extra node pushes the magnet	3
+COSIGT	sv-hgsvc	extra reads, other	reads that differ from every panel sequence	3
+COSIGT	sv-hgsvc	extra reads, other	the person's own bases	28
+COSIGT	sv-hgsvc	extra reads, over 5 times the expected on one piece	reads that differ from every panel sequence	41
+COSIGT	sv-hgsvc	extra reads, over 5 times the expected on one piece	the person's own bases	1
+COSIGT	sv-hgsvc	missing and extra reads, both must be repaired	bases of another panel sequence	6
+COSIGT	sv-hgsvc	missing and extra reads, both must be repaired	reads that differ from every panel sequence	1
+COSIGT	sv-hgsvc	missing and extra reads, both must be repaired	the person's own bases	21
+COSIGT	sv-hgsvc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	11
+COSIGT	sv-hgsvc	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	14
+COSIGT	sv-hgsvc	missing or extra reads, repairing one of them is enough	the person's own bases	18
+COSIGT	sv-hgsvc	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	1
+COSIGT	sv-hgsvc	the magnet wins also with error-free reads, person of the panel	reads that differ from every panel sequence	5
+COSIGT	sv-hgsvc	the magnet wins also with error-free reads, person of the panel	the person's own bases	39
+COSIGT	sv-hprc	extra reads, other	bases of another panel sequence	3
+COSIGT	sv-hprc	extra reads, other	reads that differ from every panel sequence	7
+COSIGT	sv-hprc	extra reads, other	the person's own bases	20
+COSIGT	sv-hprc	extra reads, over 5 times the expected on one piece	reads that differ from every panel sequence	62
+COSIGT	sv-hprc	missing and extra reads, both must be repaired	bases of another panel sequence	7
+COSIGT	sv-hprc	missing and extra reads, both must be repaired	the person's own bases	11
+COSIGT	sv-hprc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	7
+COSIGT	sv-hprc	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	7
+COSIGT	sv-hprc	missing or extra reads, repairing one of them is enough	the person's own bases	15
+COSIGT	sv-hprc	the magnet wins also with error-free reads, person of the panel	the person's own bases	3
+COSIGT	sv-new	extra reads, other	bases of another panel sequence	1
+COSIGT	sv-new	extra reads, other	the person's own bases	17
+COSIGT	sv-new	extra reads, over 5 times the expected on one piece	reads that differ from every panel sequence	35
+COSIGT	sv-new	missing and extra reads, both must be repaired	bases of another panel sequence	7
+COSIGT	sv-new	missing and extra reads, both must be repaired	the person's own bases	7
+COSIGT	sv-new	missing or extra reads, repairing one of them is enough	bases of another panel sequence	2
+COSIGT	sv-new	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	1
+COSIGT	sv-new	missing or extra reads, repairing one of them is enough	the person's own bases	12
+COSIGT	sv-new	the magnet wins also with error-free reads, new person	reads that differ from every panel sequence	1
+COSIGT	sv-new	the magnet wins also with error-free reads, new person	the person's own bases	136
+FastGA	all	extra reads, other	bases of another panel sequence	164
+FastGA	all	extra reads, other	no extra node pushes the magnet	5
+FastGA	all	extra reads, other	reads that differ from every panel sequence	294
+FastGA	all	extra reads, other	the person's own bases	13
+FastGA	all	extra reads, over 5 times the expected on one piece	reads that differ from every panel sequence	132
+FastGA	all	extra reads, the magnet is over twice the median length	bases of another panel sequence	79
+FastGA	all	extra reads, the magnet is over twice the median length	reads that differ from every panel sequence	72
+FastGA	all	missing and extra reads, both must be repaired	bases of another panel sequence	1
+FastGA	all	missing and extra reads, both must be repaired	reads that differ from every panel sequence	2
+FastGA	all	missing and extra reads, both must be repaired	the person's own bases	1
+FastGA	all	missing or extra reads, repairing one of them is enough	bases of another panel sequence	68
+FastGA	all	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	34
+FastGA	all	missing or extra reads, repairing one of them is enough	the person's own bases	64
+FastGA	all	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	49
+FastGA	all	the magnet wins also with error-free reads, new person	reads that differ from every panel sequence	30
+FastGA	all	the magnet wins also with error-free reads, new person	the person's own bases	296
+FastGA	all	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	17
+FastGA	all	the magnet wins also with error-free reads, person of the panel	reads that differ from every panel sequence	2
+FastGA	cmrg-hgsvc	extra reads, other	bases of another panel sequence	47
+FastGA	cmrg-hgsvc	extra reads, other	no extra node pushes the magnet	2
+FastGA	cmrg-hgsvc	extra reads, other	reads that differ from every panel sequence	191
+FastGA	cmrg-hgsvc	extra reads, other	the person's own bases	4
+FastGA	cmrg-hgsvc	extra reads, the magnet is over twice the median length	bases of another panel sequence	57
+FastGA	cmrg-hgsvc	extra reads, the magnet is over twice the median length	reads that differ from every panel sequence	54
+FastGA	cmrg-hgsvc	missing and extra reads, both must be repaired	bases of another panel sequence	1
+FastGA	cmrg-hgsvc	missing and extra reads, both must be repaired	reads that differ from every panel sequence	2
+FastGA	cmrg-hgsvc	missing and extra reads, both must be repaired	the person's own bases	1
+FastGA	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	28
+FastGA	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	18
+FastGA	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	the person's own bases	31
+FastGA	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	11
+FastGA	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	reads that differ from every panel sequence	1
+FastGA	cmrg-hprc	extra reads, other	bases of another panel sequence	13
+FastGA	cmrg-hprc	extra reads, other	reads that differ from every panel sequence	20
+FastGA	cmrg-hprc	extra reads, other	the person's own bases	4
+FastGA	cmrg-hprc	extra reads, the magnet is over twice the median length	bases of another panel sequence	6
+FastGA	cmrg-hprc	extra reads, the magnet is over twice the median length	reads that differ from every panel sequence	9
+FastGA	cmrg-hprc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	13
+FastGA	cmrg-hprc	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	3
+FastGA	cmrg-hprc	missing or extra reads, repairing one of them is enough	the person's own bases	16
+FastGA	cmrg-hprc	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	6
+FastGA	cmrg-hprc	the magnet wins also with error-free reads, person of the panel	reads that differ from every panel sequence	1
+FastGA	cmrg-new	extra reads, other	bases of another panel sequence	14
+FastGA	cmrg-new	extra reads, other	reads that differ from every panel sequence	81
+FastGA	cmrg-new	extra reads, other	the person's own bases	3
+FastGA	cmrg-new	extra reads, the magnet is over twice the median length	bases of another panel sequence	16
+FastGA	cmrg-new	extra reads, the magnet is over twice the median length	reads that differ from every panel sequence	9
+FastGA	cmrg-new	missing or extra reads, repairing one of them is enough	bases of another panel sequence	6
+FastGA	cmrg-new	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	9
+FastGA	cmrg-new	missing or extra reads, repairing one of them is enough	the person's own bases	6
+FastGA	cmrg-new	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	49
+FastGA	cmrg-new	the magnet wins also with error-free reads, new person	reads that differ from every panel sequence	29
+FastGA	cmrg-new	the magnet wins also with error-free reads, new person	the person's own bases	129
+FastGA	sv-hgsvc	extra reads, other	bases of another panel sequence	37
+FastGA	sv-hgsvc	extra reads, other	no extra node pushes the magnet	1
+FastGA	sv-hgsvc	extra reads, other	reads that differ from every panel sequence	2
+FastGA	sv-hgsvc	extra reads, over 5 times the expected on one piece	reads that differ from every panel sequence	25
+FastGA	sv-hgsvc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	13
+FastGA	sv-hgsvc	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	1
+FastGA	sv-hprc	extra reads, other	bases of another panel sequence	34
+FastGA	sv-hprc	extra reads, other	no extra node pushes the magnet	2
+FastGA	sv-hprc	extra reads, over 5 times the expected on one piece	reads that differ from every panel sequence	62
+FastGA	sv-hprc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	6
+FastGA	sv-hprc	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	1
+FastGA	sv-new	extra reads, other	bases of another panel sequence	19
+FastGA	sv-new	extra reads, other	the person's own bases	2
+FastGA	sv-new	extra reads, over 5 times the expected on one piece	reads that differ from every panel sequence	45
+FastGA	sv-new	missing or extra reads, repairing one of them is enough	bases of another panel sequence	2
+FastGA	sv-new	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	2
+FastGA	sv-new	missing or extra reads, repairing one of them is enough	the person's own bases	11
+FastGA	sv-new	the magnet wins also with error-free reads, new person	reads that differ from every panel sequence	1
+FastGA	sv-new	the magnet wins also with error-free reads, new person	the person's own bases	167
+wfmash	all	extra reads, other	bases of another panel sequence	127
+wfmash	all	extra reads, other	no extra node pushes the magnet	1
+wfmash	all	extra reads, other	reads that differ from every panel sequence	316
+wfmash	all	extra reads, other	the person's own bases	16
+wfmash	all	extra reads, over 5 times the expected on one piece	reads that differ from every panel sequence	97
+wfmash	all	extra reads, the magnet is over twice the median length	bases of another panel sequence	105
+wfmash	all	extra reads, the magnet is over twice the median length	reads that differ from every panel sequence	111
+wfmash	all	missing and extra reads, both must be repaired	bases of another panel sequence	2
+wfmash	all	missing and extra reads, both must be repaired	reads that differ from every panel sequence	1
+wfmash	all	missing and extra reads, both must be repaired	the person's own bases	1
+wfmash	all	missing or extra reads, repairing one of them is enough	bases of another panel sequence	43
+wfmash	all	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	31
+wfmash	all	missing or extra reads, repairing one of them is enough	the person's own bases	61
+wfmash	all	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	47
+wfmash	all	the magnet wins also with error-free reads, new person	reads that differ from every panel sequence	34
+wfmash	all	the magnet wins also with error-free reads, new person	the person's own bases	283
+wfmash	all	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	14
+wfmash	all	the magnet wins also with error-free reads, person of the panel	reads that differ from every panel sequence	3
+wfmash	all	the magnet wins also with error-free reads, person of the panel	the person's own bases	9
+wfmash	cmrg-hgsvc	extra reads, other	bases of another panel sequence	20
+wfmash	cmrg-hgsvc	extra reads, other	reads that differ from every panel sequence	220
+wfmash	cmrg-hgsvc	extra reads, other	the person's own bases	5
+wfmash	cmrg-hgsvc	extra reads, the magnet is over twice the median length	bases of another panel sequence	80
+wfmash	cmrg-hgsvc	extra reads, the magnet is over twice the median length	reads that differ from every panel sequence	94
+wfmash	cmrg-hgsvc	missing and extra reads, both must be repaired	bases of another panel sequence	1
+wfmash	cmrg-hgsvc	missing and extra reads, both must be repaired	reads that differ from every panel sequence	1
+wfmash	cmrg-hgsvc	missing and extra reads, both must be repaired	the person's own bases	1
+wfmash	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	5
+wfmash	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	16
+wfmash	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	the person's own bases	26
+wfmash	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	14
+wfmash	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	reads that differ from every panel sequence	2
+wfmash	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	the person's own bases	9
+wfmash	cmrg-hprc	extra reads, other	bases of another panel sequence	12
+wfmash	cmrg-hprc	extra reads, other	reads that differ from every panel sequence	7
+wfmash	cmrg-hprc	extra reads, other	the person's own bases	4
+wfmash	cmrg-hprc	missing and extra reads, both must be repaired	bases of another panel sequence	1
+wfmash	cmrg-hprc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	14
+wfmash	cmrg-hprc	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	1
+wfmash	cmrg-hprc	missing or extra reads, repairing one of them is enough	the person's own bases	16
+wfmash	cmrg-hprc	the magnet wins also with error-free reads, person of the panel	reads that differ from every panel sequence	1
+wfmash	cmrg-new	extra reads, other	bases of another panel sequence	2
+wfmash	cmrg-new	extra reads, other	reads that differ from every panel sequence	87
+wfmash	cmrg-new	extra reads, other	the person's own bases	3
+wfmash	cmrg-new	extra reads, the magnet is over twice the median length	bases of another panel sequence	25
+wfmash	cmrg-new	extra reads, the magnet is over twice the median length	reads that differ from every panel sequence	17
+wfmash	cmrg-new	missing or extra reads, repairing one of them is enough	bases of another panel sequence	3
+wfmash	cmrg-new	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	8
+wfmash	cmrg-new	missing or extra reads, repairing one of them is enough	the person's own bases	8
+wfmash	cmrg-new	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	47
+wfmash	cmrg-new	the magnet wins also with error-free reads, new person	reads that differ from every panel sequence	33
+wfmash	cmrg-new	the magnet wins also with error-free reads, new person	the person's own bases	129
+wfmash	sv-hgsvc	extra reads, other	bases of another panel sequence	37
+wfmash	sv-hgsvc	extra reads, other	no extra node pushes the magnet	1
+wfmash	sv-hgsvc	extra reads, over 5 times the expected on one piece	reads that differ from every panel sequence	97
+wfmash	sv-hgsvc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	13
+wfmash	sv-hgsvc	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	3
+wfmash	sv-hprc	extra reads, other	bases of another panel sequence	37
+wfmash	sv-hprc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	6
+wfmash	sv-new	extra reads, other	bases of another panel sequence	19
+wfmash	sv-new	extra reads, other	reads that differ from every panel sequence	2
+wfmash	sv-new	extra reads, other	the person's own bases	4
+wfmash	sv-new	missing or extra reads, repairing one of them is enough	bases of another panel sequence	2
+wfmash	sv-new	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	3
+wfmash	sv-new	missing or extra reads, repairing one of them is enough	the person's own bases	11
+wfmash	sv-new	the magnet wins also with error-free reads, new person	reads that differ from every panel sequence	1
+wfmash	sv-new	the magnet wins also with error-free reads, new person	the person's own bases	154

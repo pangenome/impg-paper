@@ -1,0 +1,93 @@
+regions without a COSIGT graph on disk 0 sample-regions left out 0
+cmrg-hprc SYNG wrong, reads missing: 880 sample-regions, COSIGT in the benchmark has both haplotypes right in 513
+   exact: both haplotypes with QV over 33 488, same as COSIGT in the benchmark 837, true pair first 676
+      all: 872 | nodes of the true pair after the mask 476528, under half of the expected reads 4.9% | nodes that tell the true pair from the pair of SYNG 8274, under half 25.1%, reads over the expected 0.95, sample-regions under half 55, without such a node 296
+      COSIGT right: 506 | nodes of the true pair after the mask 314868, under half of the expected reads 3.6% | nodes that tell the true pair from the pair of SYNG 5309, under half 15.1%, reads over the expected 1.03, sample-regions under half 12, without such a node 118
+      COSIGT wrong: 366 | nodes of the true pair after the mask 161660, under half of the expected reads 7.5% | nodes that tell the true pair from the pair of SYNG 2965, under half 43.1%, reads over the expected 0.78, sample-regions under half 43, without such a node 178
+   best: both haplotypes with QV over 33 512, same as COSIGT in the benchmark 867, true pair first 738
+      all: 872 | nodes of the true pair after the mask 476528, under half of the expected reads 3.2% | nodes that tell the true pair from the pair of SYNG 8274, under half 22.3%, reads over the expected 1.01, sample-regions under half 35, without such a node 296
+      COSIGT right: 506 | nodes of the true pair after the mask 314868, under half of the expected reads 2.0% | nodes that tell the true pair from the pair of SYNG 5309, under half 12.2%, reads over the expected 1.08, sample-regions under half 5, without such a node 118
+      COSIGT wrong: 366 | nodes of the true pair after the mask 161660, under half of the expected reads 5.4% | nodes that tell the true pair from the pair of SYNG 2965, under half 40.3%, reads over the expected 0.83, sample-regions under half 30, without such a node 178
+   best and supplementary: both haplotypes with QV over 33 510, same as COSIGT in the benchmark 869, true pair first 736
+cmrg-hprc SYNG wrong, other cause: 87 sample-regions, COSIGT in the benchmark has both haplotypes right in 44
+   exact: both haplotypes with QV over 33 44, same as COSIGT in the benchmark 83, true pair first 62
+      all: 83 | nodes of the true pair after the mask 43052, under half of the expected reads 6.5% | nodes that tell the true pair from the pair of SYNG 5356, under half 11.2%, reads over the expected 1.07, sample-regions under half 1, without such a node 33
+      COSIGT right: 42 | nodes of the true pair after the mask 33406, under half of the expected reads 5.4% | nodes that tell the true pair from the pair of SYNG 5171, under half 11.3%, reads over the expected 1.07, sample-regions under half 1, without such a node 10
+      COSIGT wrong: 41 | nodes of the true pair after the mask 9646, under half of the expected reads 10.4% | nodes that tell the true pair from the pair of SYNG 185, under half 7.6%, reads over the expected 1.14, sample-regions under half 0, without such a node 23
+   best: both haplotypes with QV over 33 44, same as COSIGT in the benchmark 87, true pair first 70
+      all: 83 | nodes of the true pair after the mask 43052, under half of the expected reads 4.3% | nodes that tell the true pair from the pair of SYNG 5356, under half 10.0%, reads over the expected 1.06, sample-regions under half 0, without such a node 33
+      COSIGT right: 42 | nodes of the true pair after the mask 33406, under half of the expected reads 3.4% | nodes that tell the true pair from the pair of SYNG 5171, under half 10.2%, reads over the expected 1.05, sample-regions under half 0, without such a node 10
+      COSIGT wrong: 41 | nodes of the true pair after the mask 9646, under half of the expected reads 7.2% | nodes that tell the true pair from the pair of SYNG 185, under half 3.8%, reads over the expected 1.16, sample-regions under half 0, without such a node 23
+   best and supplementary: both haplotypes with QV over 33 44, same as COSIGT in the benchmark 87, true pair first 70
+cmrg-hprc SYNG right: 684 sample-regions, COSIGT in the benchmark has both haplotypes right in 562
+   exact: both haplotypes with QV over 33 537, same as COSIGT in the benchmark 651, true pair first 568
+      all: 684 | nodes of the true pair after the mask 438289, under half of the expected reads 5.1% | nodes that tell the true pair from the pair of SYNG 23, under half 52.2%, reads over the expected 0.58, sample-regions under half 9, without such a node 666
+      COSIGT right: 562 | nodes of the true pair after the mask 381181, under half of the expected reads 3.8% | nodes that tell the true pair from the pair of SYNG 15, under half 26.7%, reads over the expected 0.79, sample-regions under half 4, without such a node 549
+      COSIGT wrong: 122 | nodes of the true pair after the mask 57108, under half of the expected reads 13.7% | nodes that tell the true pair from the pair of SYNG 8, under half 100.0%, reads over the expected 0.10, sample-regions under half 5, without such a node 117
+   best: both haplotypes with QV over 33 560, same as COSIGT in the benchmark 678, true pair first 623
+      all: 684 | nodes of the true pair after the mask 438289, under half of the expected reads 3.2% | nodes that tell the true pair from the pair of SYNG 23, under half 43.5%, reads over the expected 0.64, sample-regions under half 6, without such a node 666
+      COSIGT right: 562 | nodes of the true pair after the mask 381181, under half of the expected reads 2.0% | nodes that tell the true pair from the pair of SYNG 15, under half 20.0%, reads over the expected 0.84, sample-regions under half 2, without such a node 549
+      COSIGT wrong: 122 | nodes of the true pair after the mask 57108, under half of the expected reads 11.1% | nodes that tell the true pair from the pair of SYNG 8, under half 87.5%, reads over the expected 0.19, sample-regions under half 4, without such a node 117
+   best and supplementary: both haplotypes with QV over 33 558, same as COSIGT in the benchmark 676, true pair first 622
+regions without a COSIGT graph on disk 0 sample-regions left out 0
+cmrg-hgsvc SYNG wrong, reads missing: 1763 sample-regions, COSIGT in the benchmark has both haplotypes right in 922
+   exact: both haplotypes with QV over 33 872, same as COSIGT in the benchmark 1601, true pair first 989
+      all: 1703 | nodes of the true pair after the mask 1032834, under half of the expected reads 6.5% | nodes that tell the true pair from the pair of SYNG 19326, under half 45.9%, reads over the expected 0.43, sample-regions under half 308, without such a node 488
+      COSIGT right: 879 | nodes of the true pair after the mask 564691, under half of the expected reads 4.5% | nodes that tell the true pair from the pair of SYNG 7945, under half 20.9%, reads over the expected 0.99, sample-regions under half 84, without such a node 200
+      COSIGT wrong: 824 | nodes of the true pair after the mask 468143, under half of the expected reads 8.9% | nodes that tell the true pair from the pair of SYNG 11381, under half 63.3%, reads over the expected 0.24, sample-regions under half 224, without such a node 288
+   best: both haplotypes with QV over 33 929, same as COSIGT in the benchmark 1684, true pair first 1093
+      all: 1703 | nodes of the true pair after the mask 1032834, under half of the expected reads 3.9% | nodes that tell the true pair from the pair of SYNG 19326, under half 34.8%, reads over the expected 0.64, sample-regions under half 198, without such a node 488
+      COSIGT right: 879 | nodes of the true pair after the mask 564691, under half of the expected reads 2.4% | nodes that tell the true pair from the pair of SYNG 7945, under half 16.8%, reads over the expected 1.06, sample-regions under half 45, without such a node 200
+      COSIGT wrong: 824 | nodes of the true pair after the mask 468143, under half of the expected reads 5.6% | nodes that tell the true pair from the pair of SYNG 11381, under half 47.4%, reads over the expected 0.51, sample-regions under half 153, without such a node 288
+   best and supplementary: both haplotypes with QV over 33 932, same as COSIGT in the benchmark 1681, true pair first 1094
+cmrg-hgsvc SYNG wrong, other cause: 309 sample-regions, COSIGT in the benchmark has both haplotypes right in 188
+   exact: both haplotypes with QV over 33 177, same as COSIGT in the benchmark 278, true pair first 169
+      all: 285 | nodes of the true pair after the mask 210473, under half of the expected reads 5.8% | nodes that tell the true pair from the pair of SYNG 9326, under half 17.1%, reads over the expected 0.87, sample-regions under half 24, without such a node 54
+      COSIGT right: 172 | nodes of the true pair after the mask 130416, under half of the expected reads 4.9% | nodes that tell the true pair from the pair of SYNG 7369, under half 13.4%, reads over the expected 0.96, sample-regions under half 9, without such a node 17
+      COSIGT wrong: 113 | nodes of the true pair after the mask 80057, under half of the expected reads 7.4% | nodes that tell the true pair from the pair of SYNG 1957, under half 31.0%, reads over the expected 0.63, sample-regions under half 15, without such a node 37
+   best: both haplotypes with QV over 33 187, same as COSIGT in the benchmark 294, true pair first 201
+      all: 285 | nodes of the true pair after the mask 210473, under half of the expected reads 3.0% | nodes that tell the true pair from the pair of SYNG 9326, under half 13.8%, reads over the expected 0.92, sample-regions under half 13, without such a node 54
+      COSIGT right: 172 | nodes of the true pair after the mask 130416, under half of the expected reads 2.5% | nodes that tell the true pair from the pair of SYNG 7369, under half 11.7%, reads over the expected 0.97, sample-regions under half 5, without such a node 17
+      COSIGT wrong: 113 | nodes of the true pair after the mask 80057, under half of the expected reads 3.8% | nodes that tell the true pair from the pair of SYNG 1957, under half 22.0%, reads over the expected 0.79, sample-regions under half 8, without such a node 37
+   best and supplementary: both haplotypes with QV over 33 186, same as COSIGT in the benchmark 295, true pair first 201
+cmrg-hgsvc SYNG right: 1421 sample-regions, COSIGT in the benchmark has both haplotypes right in 1045
+   exact: both haplotypes with QV over 33 999, same as COSIGT in the benchmark 1311, true pair first 902
+      all: 1421 | nodes of the true pair after the mask 948260, under half of the expected reads 5.7% | nodes that tell the true pair from the pair of SYNG 676, under half 63.2%, reads over the expected 0.30, sample-regions under half 99, without such a node 1229
+      COSIGT right: 1045 | nodes of the true pair after the mask 742627, under half of the expected reads 4.2% | nodes that tell the true pair from the pair of SYNG 367, under half 56.7%, reads over the expected 0.51, sample-regions under half 63, without such a node 913
+      COSIGT wrong: 376 | nodes of the true pair after the mask 205633, under half of the expected reads 11.1% | nodes that tell the true pair from the pair of SYNG 309, under half 70.9%, reads over the expected 0.16, sample-regions under half 36, without such a node 316
+   best: both haplotypes with QV over 33 1056, same as COSIGT in the benchmark 1376, true pair first 998
+      all: 1421 | nodes of the true pair after the mask 948260, under half of the expected reads 3.4% | nodes that tell the true pair from the pair of SYNG 676, under half 48.5%, reads over the expected 0.48, sample-regions under half 69, without such a node 1229
+      COSIGT right: 1045 | nodes of the true pair after the mask 742627, under half of the expected reads 2.0% | nodes that tell the true pair from the pair of SYNG 367, under half 46.0%, reads over the expected 0.57, sample-regions under half 44, without such a node 913
+      COSIGT wrong: 376 | nodes of the true pair after the mask 205633, under half of the expected reads 8.3% | nodes that tell the true pair from the pair of SYNG 309, under half 51.5%, reads over the expected 0.43, sample-regions under half 25, without such a node 316
+   best and supplementary: both haplotypes with QV over 33 1056, same as COSIGT in the benchmark 1374, true pair first 998
+regions without a COSIGT graph on disk 0 sample-regions left out 0
+sv-hprc SYNG wrong, reads missing: 73 sample-regions, COSIGT in the benchmark has both haplotypes right in 33
+   exact: both haplotypes with QV over 33 33, same as COSIGT in the benchmark 71, true pair first 32
+      all: 73 | nodes of the true pair after the mask 535209, under half of the expected reads 12.4% | nodes that tell the true pair from the pair of SYNG 25325, under half 50.1%, reads over the expected 0.78, sample-regions under half 31, without such a node 0
+      COSIGT right: 33 | nodes of the true pair after the mask 142690, under half of the expected reads 3.8% | nodes that tell the true pair from the pair of SYNG 2751, under half 20.5%, reads over the expected 0.91, sample-regions under half 1, without such a node 0
+      COSIGT wrong: 40 | nodes of the true pair after the mask 392519, under half of the expected reads 15.5% | nodes that tell the true pair from the pair of SYNG 22574, under half 53.8%, reads over the expected 0.77, sample-regions under half 30, without such a node 0
+   best: both haplotypes with QV over 33 32, same as COSIGT in the benchmark 72, true pair first 32
+      all: 73 | nodes of the true pair after the mask 535209, under half of the expected reads 11.1% | nodes that tell the true pair from the pair of SYNG 25325, under half 50.1%, reads over the expected 0.78, sample-regions under half 30, without such a node 0
+      COSIGT right: 33 | nodes of the true pair after the mask 142690, under half of the expected reads 2.7% | nodes that tell the true pair from the pair of SYNG 2751, under half 19.2%, reads over the expected 0.93, sample-regions under half 0, without such a node 0
+      COSIGT wrong: 40 | nodes of the true pair after the mask 392519, under half of the expected reads 14.1% | nodes that tell the true pair from the pair of SYNG 22574, under half 53.9%, reads over the expected 0.77, sample-regions under half 30, without such a node 0
+   best and supplementary: both haplotypes with QV over 33 33, same as COSIGT in the benchmark 73, true pair first 33
+sv-hprc SYNG wrong, other cause: 15 sample-regions, COSIGT in the benchmark has both haplotypes right in 5
+   exact: both haplotypes with QV over 33 5, same as COSIGT in the benchmark 15, true pair first 5
+      all: 14 | nodes of the true pair after the mask 84553, under half of the expected reads 11.0% | nodes that tell the true pair from the pair of SYNG 5848, under half 46.0%, reads over the expected 0.63, sample-regions under half 5, without such a node 0
+      COSIGT right: 5 | nodes of the true pair after the mask 22291, under half of the expected reads 4.6% | nodes that tell the true pair from the pair of SYNG 1094, under half 4.2%, reads over the expected 0.99, sample-regions under half 0, without such a node 0
+      COSIGT wrong: 9 | nodes of the true pair after the mask 62262, under half of the expected reads 13.2% | nodes that tell the true pair from the pair of SYNG 4754, under half 55.6%, reads over the expected 0.54, sample-regions under half 5, without such a node 0
+   best: both haplotypes with QV over 33 5, same as COSIGT in the benchmark 15, true pair first 5
+      all: 14 | nodes of the true pair after the mask 84553, under half of the expected reads 9.8% | nodes that tell the true pair from the pair of SYNG 5848, under half 46.4%, reads over the expected 0.64, sample-regions under half 5, without such a node 0
+      COSIGT right: 5 | nodes of the true pair after the mask 22291, under half of the expected reads 3.5% | nodes that tell the true pair from the pair of SYNG 1094, under half 3.0%, reads over the expected 0.99, sample-regions under half 0, without such a node 0
+      COSIGT wrong: 9 | nodes of the true pair after the mask 62262, under half of the expected reads 12.0% | nodes that tell the true pair from the pair of SYNG 4754, under half 56.4%, reads over the expected 0.55, sample-regions under half 5, without such a node 0
+   best and supplementary: both haplotypes with QV over 33 5, same as COSIGT in the benchmark 15, true pair first 5
+sv-hprc SYNG right: 50 sample-regions, COSIGT in the benchmark has both haplotypes right in 39
+   exact: both haplotypes with QV over 33 39, same as COSIGT in the benchmark 50, true pair first 38
+      all: 50 | nodes of the true pair after the mask 262458, under half of the expected reads 7.4% | nodes that tell the true pair from the pair of SYNG 2, under half 0.0%, reads over the expected 1.02, sample-regions under half 0, without such a node 49
+      COSIGT right: 39 | nodes of the true pair after the mask 185005, under half of the expected reads 3.3% | nodes that tell the true pair from the pair of SYNG 2, under half 0.0%, reads over the expected 1.02, sample-regions under half 0, without such a node 38
+      COSIGT wrong: 11 | nodes of the true pair after the mask 77453, under half of the expected reads 17.3% | nodes that tell the true pair from the pair of SYNG 0, under half 0.0%, reads over the expected 0.00, sample-regions under half 0, without such a node 11
+   best: both haplotypes with QV over 33 39, same as COSIGT in the benchmark 50, true pair first 38
+      all: 50 | nodes of the true pair after the mask 262458, under half of the expected reads 6.3% | nodes that tell the true pair from the pair of SYNG 2, under half 0.0%, reads over the expected 1.04, sample-regions under half 0, without such a node 49
+      COSIGT right: 39 | nodes of the true pair after the mask 185005, under half of the expected reads 2.3% | nodes that tell the true pair from the pair of SYNG 2, under half 0.0%, reads over the expected 1.04, sample-regions under half 0, without such a node 38
+      COSIGT wrong: 11 | nodes of the true pair after the mask 77453, under half of the expected reads 15.9% | nodes that tell the true pair from the pair of SYNG 0, under half 0.0%, reads over the expected 0.00, sample-regions under half 0, without such a node 11
+   best and supplementary: both haplotypes with QV over 33 39, same as COSIGT in the benchmark 50, true pair first 38

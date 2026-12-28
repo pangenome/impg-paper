@@ -1,0 +1,14 @@
+wrong haplotypes 785 people x regions 716 regions 121
+indexes 0 s
+50 of 411 parts 436 s
+100 of 411 parts 802 s
+150 of 411 parts 1080 s
+200 of 411 parts 1249 s
+250 of 411 parts 1505 s
+300 of 411 parts 2094 s
+350 of 411 parts 2270 s
+400 of 411 parts 2318 s
+COSIGT cmrg-new wrong haplotypes 525 | perfect reads: right call 201 true pair over the called pair 295 same wrong call 127 | people x regions 469 short nodes 11017 short with perfect reads too 1790 | extra nodes 5990 extra with perfect reads too 3358
+COSIGT sv-new wrong haplotypes 260 | perfect reads: right call 113 true pair over the called pair 123 same wrong call 111 | people x regions 247 short nodes 24897 short with perfect reads too 6949 | extra nodes 20075 extra with perfect reads too 5623
+COSIGT all wrong haplotypes 785 | perfect reads: right call 314 true pair over the called pair 418 same wrong call 238 | people x regions 716 short nodes 35914 short with perfect reads too 8739 | extra nodes 26065 extra with perfect reads too 8981
+done 2406 s

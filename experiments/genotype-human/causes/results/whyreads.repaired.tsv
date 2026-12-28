@@ -1,0 +1,41 @@
+test	by	group	sample_regions	as_SYNG_counts	with_the_reads_that_were_not_recruited	as_many_reads_as_are_missing_on_other_syncmers	filled_up	best_alignment_of_every_read
+cmrg-hprc	all	all	880	1	86	41	837	241
+cmrg-hprc	largest cause	DNA_fragment_ends_there	1	0	0	0	0	0
+cmrg-hprc	largest cause	a_fifth_of_the_reads_share_another_base	8	0	0	1	8	2
+cmrg-hprc	largest cause	half_of_the_reads_agree_on_another_base	14	1	2	1	13	3
+cmrg-hprc	largest cause	no low and deciding syncmer	5	0	0	1	0	2
+cmrg-hprc	largest cause	no_reads	486	0	29	16	479	97
+cmrg-hprc	largest cause	not_recruited	55	0	39	5	55	4
+cmrg-hprc	largest cause	scattered_errors	311	0	16	17	282	133
+cmrg-hprc	region	CBS	21	0	12	1	21	0
+cmrg-hprc	region	GALR1	28	0	1	0	28	9
+cmrg-hprc	region	other regions	831	1	73	40	788	232
+cmrg-hgsvc	all	all	1763	16	175	95	1657	449
+cmrg-hgsvc	largest cause	DNA_fragment_ends_there	2	0	0	0	2	0
+cmrg-hgsvc	largest cause	a_fifth_of_the_reads_share_another_base	30	2	4	4	28	9
+cmrg-hgsvc	largest cause	end_that_fits_nowhere	2	0	0	0	2	0
+cmrg-hgsvc	largest cause	half_of_the_reads_agree_on_another_base	73	4	5	10	66	13
+cmrg-hgsvc	largest cause	no low and deciding syncmer	17	1	1	2	1	6
+cmrg-hgsvc	largest cause	no_reads	889	6	41	38	852	162
+cmrg-hgsvc	largest cause	not_recruited	118	0	80	6	118	13
+cmrg-hgsvc	largest cause	other_number_of_repeat_copies	1	0	0	0	1	0
+cmrg-hgsvc	largest cause	scattered_errors	631	3	44	35	587	246
+cmrg-hgsvc	region	CBS	36	0	22	1	36	0
+cmrg-hgsvc	region	GALR1	44	0	1	0	44	15
+cmrg-hgsvc	region	other regions	1683	16	152	94	1577	434
+sv-hgsvc	all	all	155	0	23	8	120	29
+sv-hgsvc	largest cause	a_fifth_of_the_reads_share_another_base	2	0	0	0	2	0
+sv-hgsvc	largest cause	half_of_the_reads_agree_on_another_base	8	0	0	3	8	3
+sv-hgsvc	largest cause	no low and deciding syncmer	1	0	0	0	0	0
+sv-hgsvc	largest cause	no_reads	46	0	2	0	44	9
+sv-hgsvc	largest cause	not_recruited	56	0	16	3	26	1
+sv-hgsvc	largest cause	scattered_errors	42	0	5	2	40	16
+sv-hgsvc	region	POTEH	43	0	7	2	12	0
+sv-hgsvc	region	other regions	112	0	16	6	108	29
+sv-hprc	all	all	73	0	16	4	52	13
+sv-hprc	largest cause	half_of_the_reads_agree_on_another_base	3	0	0	0	3	0
+sv-hprc	largest cause	no_reads	24	0	5	1	23	6
+sv-hprc	largest cause	not_recruited	39	0	10	2	19	3
+sv-hprc	largest cause	scattered_errors	7	0	1	1	7	4
+sv-hprc	region	POTEH	28	0	3	2	8	0
+sv-hprc	region	other regions	45	0	13	2	44	13

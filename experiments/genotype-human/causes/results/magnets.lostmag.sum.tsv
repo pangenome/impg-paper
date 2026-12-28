@@ -1,0 +1,14 @@
+test	magnet_is	wrong_haplotypes	with_countable_syncmers	decisive_syncmers	countable	recruited_over_expected	whole_read_set_over_expected	of_these_aligned_elsewhere	haplotypes_where_half_of_the_missing_reads_are_aligned_elsewhere	haplotypes_where_the_whole_read_set_has_half_of_the_expected_reads
+cmrg-hprc	GRCh38	53	53	13830	13614	0.068	0.278	0.194	12	18
+cmrg-hprc	another sequence	485	463	28967	23605	0.124	0.141	0.016	6	6
+cmrg-hgsvc	GRCh38	70	70	16281	16128	0.074	0.603	0.470	37	38
+cmrg-hgsvc	another sequence	1016	993	43139	37951	0.127	0.135	0.009	8	8
+cmrg-new	GRCh38	11	10	2278	1748	0.031	0.384	0.354	4	4
+cmrg-new	another sequence	264	251	4970	3664	0.178	0.209	0.027	2	2
+sv-hgsvc	GRCh38	18	18	32449	12911	0.167	0.929	0.678	18	18
+sv-hgsvc	another sequence	8	8	1662	1294	0.171	0.189	0.018	0	0
+sv-hprc	GRCh38	6	6	3911	1806	0.173	1.050	0.777	6	6
+sv-new	GRCh38	3	3	3089	1363	0.196	1.065	0.771	3	3
+sv-new	another sequence	23	20	3318	725	0.232	0.323	0.095	1	1
+all	GRCh38	161	160	71838	47570	0.100	0.591	0.441	80	87
+all	another sequence	1796	1735	82056	67239	0.130	0.143	0.013	17	17

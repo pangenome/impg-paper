@@ -1,0 +1,180 @@
+cmrg-hprc wrong, reads missing: 880 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.14, aligned 0.32, aligned with up to 9 differences 0.16
+   exact: called pair first 880, true pair first 0, both haplotypes with QV over 33 1, no sequence 9
+   aligned: called pair first 500, true pair first 203, both haplotypes with QV over 33 241, no sequence 8
+   aligned 9: called pair first 676, true pair first 86, both haplotypes with QV over 33 102, no sequence 8
+   errors: called pair first 200, true pair first 568, both haplotypes with QV over 33 598, no sequence 4
+   absent: called pair first 168, true pair first 598, both haplotypes with QV over 33 633, no sequence 1
+   both: called pair first 17, true pair first 825, both haplotypes with QV over 33 837, no sequence 0
+   reads with differences over low and deciding syncmers 200631: score in the panel minus score in the true pair up to 0 77.7%, 1-9 19.8%, 10-19 2.3%, 20-39 0.2%, 40 or more 0.0%
+   reads with differences over low syncmers 530624: score in the panel minus score in the true pair up to 0 84.0%, 1-9 14.2%, 10-19 1.6%, 20-39 0.2%, 40 or more 0.0%
+   reads with differences over other syncmers 1478301: score in the panel minus score in the true pair up to 0 96.7%, 1-9 2.9%, 10-19 0.3%, 20-39 0.0%, 40 or more 0.0%
+cmrg-hprc wrong, other cause: 81 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.13, aligned 0.33, aligned with up to 9 differences 0.15
+   exact: called pair first 80, true pair first 20, both haplotypes with QV over 33 5, no sequence 5
+   aligned: called pair first 59, true pair first 31, both haplotypes with QV over 33 19, no sequence 2
+   aligned 9: called pair first 63, true pair first 27, both haplotypes with QV over 33 14, no sequence 3
+   errors: called pair first 42, true pair first 51, both haplotypes with QV over 33 36, no sequence 4
+   absent: called pair first 45, true pair first 52, both haplotypes with QV over 33 36, no sequence 3
+   both: called pair first 31, true pair first 67, both haplotypes with QV over 33 49, no sequence 3
+   reads with differences over low and deciding syncmers 10227: score in the panel minus score in the true pair up to 0 80.2%, 1-9 18.0%, 10-19 1.7%, 20-39 0.1%, 40 or more 0.0%
+   reads with differences over low syncmers 32245: score in the panel minus score in the true pair up to 0 85.3%, 1-9 12.5%, 10-19 2.0%, 20-39 0.1%, 40 or more 0.0%
+   reads with differences over other syncmers 87197: score in the panel minus score in the true pair up to 0 96.3%, 1-9 3.0%, 10-19 0.6%, 20-39 0.0%, 40 or more 0.0%
+cmrg-hprc right: 684 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.17, aligned 0.37, aligned with up to 9 differences 0.17
+   exact: called pair first 684, true pair first 607, both haplotypes with QV over 33 682, no sequence 1
+   aligned: called pair first 631, true pair first 605, both haplotypes with QV over 33 667, no sequence 1
+   aligned 9: called pair first 633, true pair first 595, both haplotypes with QV over 33 662, no sequence 1
+   errors: called pair first 635, true pair first 646, both haplotypes with QV over 33 679, no sequence 1
+   absent: called pair first 642, true pair first 641, both haplotypes with QV over 33 680, no sequence 1
+   both: called pair first 623, true pair first 658, both haplotypes with QV over 33 679, no sequence 1
+   reads with differences over low and deciding syncmers 1272: score in the panel minus score in the true pair up to 0 72.0%, 1-9 26.9%, 10-19 1.1%, 20-39 0.0%, 40 or more 0.0%
+   reads with differences over low syncmers 352258: score in the panel minus score in the true pair up to 0 86.3%, 1-9 12.2%, 10-19 1.3%, 20-39 0.2%, 40 or more 0.0%
+   reads with differences over other syncmers 1193442: score in the panel minus score in the true pair up to 0 96.8%, 1-9 2.9%, 10-19 0.3%, 20-39 0.1%, 40 or more 0.0%
+cmrg-hgsvc wrong, reads missing: 1763 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.15, aligned 0.34, aligned with up to 9 differences 0.17
+   exact: called pair first 1763, true pair first 0, both haplotypes with QV over 33 16, no sequence 53
+   aligned: called pair first 992, true pair first 322, both haplotypes with QV over 33 449, no sequence 42
+   aligned 9: called pair first 1288, true pair first 126, both haplotypes with QV over 33 215, no sequence 46
+   errors: called pair first 347, true pair first 1070, both haplotypes with QV over 33 1196, no sequence 21
+   absent: called pair first 362, true pair first 1005, both haplotypes with QV over 33 1144, no sequence 9
+   both: called pair first 38, true pair first 1614, both haplotypes with QV over 33 1657, no sequence 3
+   reads with differences over low and deciding syncmers 360754: score in the panel minus score in the true pair up to 0 73.9%, 1-9 23.4%, 10-19 2.5%, 20-39 0.2%, 40 or more 0.0%
+   reads with differences over low syncmers 968167: score in the panel minus score in the true pair up to 0 81.0%, 1-9 17.1%, 10-19 1.7%, 20-39 0.2%, 40 or more 0.0%
+   reads with differences over other syncmers 2682525: score in the panel minus score in the true pair up to 0 95.4%, 1-9 4.1%, 10-19 0.4%, 20-39 0.1%, 40 or more 0.0%
+cmrg-hgsvc wrong, other cause: 290 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.15, aligned 0.33, aligned with up to 9 differences 0.19
+   exact: called pair first 290, true pair first 38, both haplotypes with QV over 33 20, no sequence 16
+   aligned: called pair first 165, true pair first 99, both haplotypes with QV over 33 103, no sequence 10
+   aligned 9: called pair first 188, true pair first 70, both haplotypes with QV over 33 71, no sequence 11
+   errors: called pair first 135, true pair first 153, both haplotypes with QV over 33 149, no sequence 16
+   absent: called pair first 148, true pair first 148, both haplotypes with QV over 33 142, no sequence 17
+   both: called pair first 85, true pair first 210, both haplotypes with QV over 33 203, no sequence 16
+   reads with differences over low and deciding syncmers 18479: score in the panel minus score in the true pair up to 0 75.7%, 1-9 22.3%, 10-19 1.6%, 20-39 0.3%, 40 or more 0.1%
+   reads with differences over low syncmers 76301: score in the panel minus score in the true pair up to 0 82.0%, 1-9 16.1%, 10-19 1.6%, 20-39 0.2%, 40 or more 0.0%
+   reads with differences over other syncmers 257559: score in the panel minus score in the true pair up to 0 94.0%, 1-9 5.0%, 10-19 0.8%, 20-39 0.2%, 40 or more 0.1%
+cmrg-hgsvc right: 1418 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.16, aligned 0.30, aligned with up to 9 differences 0.17
+   exact: called pair first 1418, true pair first 1064, both haplotypes with QV over 33 1416, no sequence 1
+   aligned: called pair first 1226, true pair first 1048, both haplotypes with QV over 33 1369, no sequence 2
+   aligned 9: called pair first 1217, true pair first 1019, both haplotypes with QV over 33 1337, no sequence 2
+   errors: called pair first 1167, true pair first 1267, both haplotypes with QV over 33 1407, no sequence 1
+   absent: called pair first 1208, true pair first 1221, both haplotypes with QV over 33 1412, no sequence 1
+   both: called pair first 1093, true pair first 1348, both haplotypes with QV over 33 1405, no sequence 2
+   reads with differences over low and deciding syncmers 8581: score in the panel minus score in the true pair up to 0 48.5%, 1-9 49.5%, 10-19 1.6%, 20-39 0.1%, 40 or more 0.2%
+   reads with differences over low syncmers 686463: score in the panel minus score in the true pair up to 0 82.6%, 1-9 15.5%, 10-19 1.6%, 20-39 0.2%, 40 or more 0.1%
+   reads with differences over other syncmers 2292440: score in the panel minus score in the true pair up to 0 95.3%, 1-9 4.1%, 10-19 0.4%, 20-39 0.1%, 40 or more 0.0%
+sv-hprc wrong, reads missing: 73 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.14, aligned 0.23, aligned with up to 9 differences 0.18
+   exact: called pair first 73, true pair first 0, both haplotypes with QV over 33 0, no sequence 0
+   aligned: called pair first 56, true pair first 13, both haplotypes with QV over 33 13, no sequence 0
+   aligned 9: called pair first 63, true pair first 5, both haplotypes with QV over 33 5, no sequence 0
+   errors: called pair first 41, true pair first 28, both haplotypes with QV over 33 28, no sequence 0
+   absent: called pair first 26, true pair first 46, both haplotypes with QV over 33 46, no sequence 0
+   both: called pair first 20, true pair first 52, both haplotypes with QV over 33 52, no sequence 0
+   reads with differences over low and deciding syncmers 89271: score in the panel minus score in the true pair up to 0 23.5%, 1-9 43.5%, 10-19 24.5%, 20-39 7.9%, 40 or more 0.7%
+   reads with differences over low syncmers 202363: score in the panel minus score in the true pair up to 0 54.9%, 1-9 27.7%, 10-19 12.7%, 20-39 4.0%, 40 or more 0.7%
+   reads with differences over other syncmers 1142927: score in the panel minus score in the true pair up to 0 85.9%, 1-9 11.4%, 10-19 2.2%, 20-39 0.5%, 40 or more 0.1%
+sv-hprc wrong, other cause: 15 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.16, aligned 0.28, aligned with up to 9 differences 0.20
+   exact: called pair first 14, true pair first 0, both haplotypes with QV over 33 0, no sequence 1
+   aligned: called pair first 9, true pair first 5, both haplotypes with QV over 33 5, no sequence 1
+   aligned 9: called pair first 13, true pair first 1, both haplotypes with QV over 33 1, no sequence 1
+   errors: called pair first 6, true pair first 7, both haplotypes with QV over 33 7, no sequence 1
+   absent: called pair first 2, true pair first 8, both haplotypes with QV over 33 8, no sequence 1
+   both: called pair first 2, true pair first 8, both haplotypes with QV over 33 8, no sequence 1
+   reads with differences over low and deciding syncmers 22898: score in the panel minus score in the true pair up to 0 31.6%, 1-9 34.5%, 10-19 24.7%, 20-39 8.7%, 40 or more 0.5%
+   reads with differences over low syncmers 40560: score in the panel minus score in the true pair up to 0 56.5%, 1-9 23.9%, 10-19 14.3%, 20-39 5.0%, 40 or more 0.3%
+   reads with differences over other syncmers 200202: score in the panel minus score in the true pair up to 0 87.5%, 1-9 9.6%, 10-19 2.4%, 20-39 0.5%, 40 or more 0.0%
+sv-hprc right: 50 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.05, aligned 0.07, aligned with up to 9 differences 0.06
+   exact: called pair first 49, true pair first 47, both haplotypes with QV over 33 49, no sequence 1
+   aligned: called pair first 45, true pair first 43, both haplotypes with QV over 33 45, no sequence 1
+   aligned 9: called pair first 45, true pair first 43, both haplotypes with QV over 33 45, no sequence 1
+   errors: called pair first 48, true pair first 48, both haplotypes with QV over 33 49, no sequence 1
+   absent: called pair first 48, true pair first 48, both haplotypes with QV over 33 49, no sequence 1
+   both: called pair first 47, true pair first 49, both haplotypes with QV over 33 49, no sequence 1
+   reads with differences over low and deciding syncmers 47: score in the panel minus score in the true pair up to 0 29.8%, 1-9 59.6%, 10-19 0.0%, 20-39 10.6%, 40 or more 0.0%
+   reads with differences over low syncmers 83929: score in the panel minus score in the true pair up to 0 75.7%, 1-9 18.6%, 10-19 3.9%, 20-39 1.1%, 40 or more 0.8%
+   reads with differences over other syncmers 524104: score in the panel minus score in the true pair up to 0 92.1%, 1-9 6.8%, 10-19 0.9%, 20-39 0.2%, 40 or more 0.0%
+sv-hgsvc wrong, reads missing: 155 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.14, aligned 0.23, aligned with up to 9 differences 0.18
+   exact: called pair first 155, true pair first 0, both haplotypes with QV over 33 0, no sequence 22
+   aligned: called pair first 116, true pair first 27, both haplotypes with QV over 33 29, no sequence 17
+   aligned 9: called pair first 125, true pair first 14, both haplotypes with QV over 33 17, no sequence 17
+   errors: called pair first 50, true pair first 90, both haplotypes with QV over 33 92, no sequence 5
+   absent: called pair first 45, true pair first 89, both haplotypes with QV over 33 91, no sequence 9
+   both: called pair first 20, true pair first 119, both haplotypes with QV over 33 120, no sequence 1
+   reads with differences over low and deciding syncmers 235153: score in the panel minus score in the true pair up to 0 21.7%, 1-9 47.7%, 10-19 22.9%, 20-39 7.1%, 40 or more 0.6%
+   reads with differences over low syncmers 535008: score in the panel minus score in the true pair up to 0 54.3%, 1-9 30.1%, 10-19 11.9%, 20-39 3.5%, 40 or more 0.3%
+   reads with differences over other syncmers 2997000: score in the panel minus score in the true pair up to 0 84.2%, 1-9 12.8%, 10-19 2.5%, 20-39 0.5%, 40 or more 0.0%
+sv-hgsvc wrong, other cause: 14 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.22, aligned 0.41, aligned with up to 9 differences 0.26
+   exact: called pair first 12, true pair first 0, both haplotypes with QV over 33 0, no sequence 5
+   aligned: called pair first 5, true pair first 2, both haplotypes with QV over 33 2, no sequence 5
+   aligned 9: called pair first 7, true pair first 3, both haplotypes with QV over 33 3, no sequence 5
+   errors: called pair first 4, true pair first 5, both haplotypes with QV over 33 5, no sequence 3
+   absent: called pair first 4, true pair first 7, both haplotypes with QV over 33 7, no sequence 1
+   both: called pair first 2, true pair first 10, both haplotypes with QV over 33 10, no sequence 1
+   reads with differences over low and deciding syncmers 4853: score in the panel minus score in the true pair up to 0 76.7%, 1-9 22.4%, 10-19 0.6%, 20-39 0.2%, 40 or more 0.1%
+   reads with differences over low syncmers 14350: score in the panel minus score in the true pair up to 0 82.2%, 1-9 16.9%, 10-19 0.8%, 20-39 0.1%, 40 or more 0.0%
+   reads with differences over other syncmers 96252: score in the panel minus score in the true pair up to 0 95.9%, 1-9 3.8%, 10-19 0.2%, 20-39 0.0%, 40 or more 0.0%
+sv-hgsvc right: 115 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.08, aligned 0.18, aligned with up to 9 differences 0.09
+   exact: called pair first 113, true pair first 105, both haplotypes with QV over 33 112, no sequence 3
+   aligned: called pair first 110, true pair first 106, both haplotypes with QV over 33 113, no sequence 1
+   aligned 9: called pair first 107, true pair first 107, both haplotypes with QV over 33 113, no sequence 1
+   errors: called pair first 108, true pair first 110, both haplotypes with QV over 33 113, no sequence 2
+   absent: called pair first 109, true pair first 108, both haplotypes with QV over 33 112, no sequence 2
+   both: called pair first 108, true pair first 110, both haplotypes with QV over 33 114, no sequence 1
+   reads with differences over low and deciding syncmers 157: score in the panel minus score in the true pair up to 0 31.8%, 1-9 57.3%, 10-19 10.8%, 20-39 0.0%, 40 or more 0.0%
+   reads with differences over low syncmers 193454: score in the panel minus score in the true pair up to 0 80.5%, 1-9 16.7%, 10-19 2.3%, 20-39 0.4%, 40 or more 0.1%
+   reads with differences over other syncmers 1095230: score in the panel minus score in the true pair up to 0 95.1%, 1-9 4.3%, 10-19 0.5%, 20-39 0.1%, 40 or more 0.0%
+cmrg-new wrong, reads missing: 1498 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.15, aligned nan, aligned with up to 9 differences nan
+   exact: called pair first 1498, true pair first 0, both haplotypes with QV over 33 13, no sequence 95
+   aligned: called pair first 0, true pair first 0, both haplotypes with QV over 33 0, no sequence 1498
+   aligned 9: called pair first 0, true pair first 0, both haplotypes with QV over 33 0, no sequence 1498
+   errors: called pair first 456, true pair first 567, both haplotypes with QV over 33 507, no sequence 57
+   absent: called pair first 325, true pair first 766, both haplotypes with QV over 33 659, no sequence 32
+   both: called pair first 66, true pair first 1235, both haplotypes with QV over 33 916, no sequence 21
+   reads with differences over low and deciding syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+   reads with differences over low syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+   reads with differences over other syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+cmrg-new wrong, other cause: 227 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.19, aligned nan, aligned with up to 9 differences nan
+   exact: called pair first 226, true pair first 17, both haplotypes with QV over 33 5, no sequence 28
+   aligned: called pair first 0, true pair first 0, both haplotypes with QV over 33 0, no sequence 227
+   aligned 9: called pair first 0, true pair first 0, both haplotypes with QV over 33 0, no sequence 227
+   errors: called pair first 89, true pair first 99, both haplotypes with QV over 33 72, no sequence 17
+   absent: called pair first 98, true pair first 102, both haplotypes with QV over 33 68, no sequence 13
+   both: called pair first 54, true pair first 154, both haplotypes with QV over 33 103, no sequence 12
+   reads with differences over low and deciding syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+   reads with differences over low syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+   reads with differences over other syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+cmrg-new right: 1395 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.13, aligned nan, aligned with up to 9 differences nan
+   exact: called pair first 1394, true pair first 440, both haplotypes with QV over 33 677, no sequence 19
+   aligned: called pair first 0, true pair first 0, both haplotypes with QV over 33 0, no sequence 1395
+   aligned 9: called pair first 0, true pair first 0, both haplotypes with QV over 33 0, no sequence 1395
+   errors: called pair first 792, true pair first 798, both haplotypes with QV over 33 670, no sequence 16
+   absent: called pair first 677, true pair first 954, both haplotypes with QV over 33 674, no sequence 10
+   both: called pair first 506, true pair first 1219, both haplotypes with QV over 33 676, no sequence 10
+   reads with differences over low and deciding syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+   reads with differences over low syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+   reads with differences over other syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+sv-new wrong, reads missing: 1126 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.15, aligned nan, aligned with up to 9 differences nan
+   exact: called pair first 1118, true pair first 0, both haplotypes with QV over 33 0, no sequence 22
+   aligned: called pair first 0, true pair first 0, both haplotypes with QV over 33 0, no sequence 1126
+   aligned 9: called pair first 0, true pair first 0, both haplotypes with QV over 33 0, no sequence 1126
+   errors: called pair first 277, true pair first 627, both haplotypes with QV over 33 344, no sequence 12
+   absent: called pair first 132, true pair first 853, both haplotypes with QV over 33 404, no sequence 7
+   both: called pair first 21, true pair first 1070, both haplotypes with QV over 33 481, no sequence 3
+   reads with differences over low and deciding syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+   reads with differences over low syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+   reads with differences over other syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+sv-new wrong, other cause: 121 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.17, aligned nan, aligned with up to 9 differences nan
+   exact: called pair first 119, true pair first 0, both haplotypes with QV over 33 0, no sequence 3
+   aligned: called pair first 0, true pair first 0, both haplotypes with QV over 33 0, no sequence 121
+   aligned 9: called pair first 0, true pair first 0, both haplotypes with QV over 33 0, no sequence 121
+   errors: called pair first 16, true pair first 76, both haplotypes with QV over 33 41, no sequence 3
+   absent: called pair first 5, true pair first 102, both haplotypes with QV over 33 51, no sequence 3
+   both: called pair first 2, true pair first 117, both haplotypes with QV over 33 54, no sequence 1
+   reads with differences over low and deciding syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+   reads with differences over low syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+   reads with differences over other syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+sv-new right: 1125 sample-regions | reads over the deciding low syncmers, shares of the expected: exact 0.13, aligned nan, aligned with up to 9 differences nan
+   exact: called pair first 1118, true pair first 317, both haplotypes with QV over 33 338, no sequence 14
+   aligned: called pair first 0, true pair first 0, both haplotypes with QV over 33 0, no sequence 1125
+   aligned 9: called pair first 0, true pair first 0, both haplotypes with QV over 33 0, no sequence 1125
+   errors: called pair first 553, true pair first 702, both haplotypes with QV over 33 335, no sequence 11
+   absent: called pair first 431, true pair first 902, both haplotypes with QV over 33 338, no sequence 11
+   both: called pair first 334, true pair first 1069, both haplotypes with QV over 33 339, no sequence 2
+   reads with differences over low and deciding syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+   reads with differences over low syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%
+   reads with differences over other syncmers 0: score in the panel minus score in the true pair up to 0 0.0%, 1-9 0.0%, 10-19 0.0%, 20-39 0.0%, 40 or more 0.0%

@@ -1,0 +1,48 @@
+cmrg-hgsvc HG00096 {'not recruited': 89, 'outside of the stretches': 285, 'no reads': 91, 'subs': 73, 'indel': 76, 'agree': 133, 'one assembly': 74, 'syncmers': 8626, 'sample-regions': 10}
+stretch	low_syncmers	missing_reads	not recruited	on the other haplotype	no reads	agree	shared	indel	subs	clip_short	clip_copies	clip_bad	clip_good	clip_unknown	unclear
+not recruited	89	1073	0.885	-0.002	0.105	0.000	0.000	0.000	0.012	0.000	0.000	0.000	0.000	0.000	0.000
+no reads	91	1104	0.000	-0.001	0.989	0.000	0.000	0.000	0.013	0.000	0.000	0.000	0.000	0.000	0.000
+subs	73	909	0.000	0.000	0.098	0.000	0.017	0.000	0.885	0.000	0.000	0.000	0.000	0.000	0.000
+indel	76	838	0.000	0.000	0.187	0.000	0.029	0.733	0.047	0.004	0.000	0.000	0.000	0.000	0.000
+agree	133	1586	0.000	-0.001	0.138	0.861	0.000	0.000	0.002	0.000	0.000	0.000	0.000	0.000	0.000
+one assembly	74	507	0.000	0.797	0.201	0.000	0.000	0.000	0.002	0.000	0.000	0.000	0.000	0.000	0.000
+outside of the stretches	285	2034	0.118	-0.006	0.759	0.000	0.000	0.000	0.128	0.000	0.000	0.000	0.000	0.000	0.000
+cmrg-hprc HG01891 {'outside of the stretches': 600, 'not recruited': 127, 'no reads': 131, 'subs': 204, 'indel': 99, 'agree': 194, 'one assembly': 142, 'syncmers': 20176, 'sample-regions': 16}
+stretch	low_syncmers	missing_reads	not recruited	on the other haplotype	no reads	agree	shared	indel	subs	clip_short	clip_copies	clip_bad	clip_good	clip_unknown	unclear
+not recruited	127	1540	0.894	0.000	0.090	0.000	0.000	0.000	0.016	0.000	0.000	0.000	0.000	0.000	0.000
+no reads	131	1494	0.000	-0.003	0.990	0.000	0.000	0.000	0.014	0.000	0.000	0.000	0.000	0.000	0.000
+subs	204	2622	0.000	0.000	0.091	0.000	0.063	0.005	0.842	0.000	0.000	0.000	0.000	0.000	0.000
+indel	99	1068	0.000	0.000	0.131	0.000	0.020	0.780	0.068	0.001	0.000	0.000	0.001	0.000	0.000
+agree	194	2476	0.000	-0.001	0.055	0.946	0.000	0.000	0.001	0.000	0.000	0.000	0.000	0.000	0.000
+one assembly	142	980	0.000	0.824	0.166	0.008	0.000	0.000	0.003	0.000	0.000	0.000	0.000	0.000	0.000
+outside of the stretches	600	4250	0.102	-0.003	0.759	0.000	0.001	0.000	0.142	0.000	0.000	0.000	0.000	0.000	0.000
+sv-hprc HG00438 {'outside of the stretches': 2723, 'not recruited': 216, 'no reads': 198, 'subs': 139, 'indel': 133, 'agree': 120, 'one assembly': 137, 'syncmers': 137729, 'sample-regions': 16}
+stretch	low_syncmers	missing_reads	not recruited	on the other haplotype	no reads	agree	shared	indel	subs	clip_short	clip_copies	clip_bad	clip_good	clip_unknown	unclear
+not recruited	216	2404	0.898	-0.004	0.094	0.000	0.000	0.000	0.012	0.000	0.000	0.000	0.000	0.000	0.000
+no reads	198	2285	0.000	-0.006	0.980	0.000	0.000	0.000	0.026	0.000	0.000	0.000	0.000	0.000	0.000
+subs	139	1788	0.000	0.000	0.087	0.000	0.021	0.000	0.890	0.000	0.000	0.000	0.001	0.000	0.000
+indel	133	1447	0.000	-0.003	0.144	0.000	0.017	0.779	0.062	0.001	0.000	0.000	0.002	0.000	0.000
+agree	120	1666	0.000	0.000	0.088	0.912	0.000	0.000	0.000	0.000	0.000	0.000	0.000	0.000	0.000
+one assembly	137	959	0.000	0.586	0.405	0.000	0.000	0.000	0.009	0.000	0.000	0.000	0.000	0.000	0.000
+outside of the stretches	2723	17850	0.028	-0.009	0.806	0.000	0.000	0.000	0.174	0.000	0.000	0.000	0.000	0.000	0.000
+sv-hgsvc NA18939 {'outside of the stretches': 1941, 'not recruited': 123, 'no reads': 105, 'subs': 113, 'indel': 75, 'agree': 95, 'one assembly': 104, 'syncmers': 99748, 'sample-regions': 12}
+stretch	low_syncmers	missing_reads	not recruited	on the other haplotype	no reads	agree	shared	indel	subs	clip_short	clip_copies	clip_bad	clip_good	clip_unknown	unclear
+not recruited	123	1500	0.910	-0.002	0.086	0.000	0.000	0.000	0.006	0.000	0.000	0.000	0.000	0.000	0.000
+no reads	105	1290	0.000	-0.001	0.987	0.000	0.000	0.000	0.013	0.000	0.000	0.000	0.000	0.000	0.000
+subs	113	1351	0.000	0.000	0.101	0.000	0.019	0.001	0.879	0.000	0.000	0.000	0.000	0.000	0.000
+indel	75	861	0.000	0.000	0.148	0.000	0.035	0.769	0.046	0.001	0.000	0.000	0.000	0.000	0.000
+agree	95	1286	0.000	0.000	0.089	0.907	0.000	0.000	0.004	0.000	0.000	0.000	0.000	0.000	0.000
+one assembly	104	728	0.000	0.743	0.247	0.007	0.000	0.000	0.003	0.000	0.000	0.000	0.000	0.000	0.000
+outside of the stretches	1941	12485	0.022	-0.007	0.807	0.000	0.000	0.000	0.178	0.000	0.000	0.000	0.000	0.000	0.000
+
+test	person	origin	differences_between_the_two_places	reads	called_another_place	share	not_aligned	errors_per_read
+cmrg-hgsvc	HG00096	another place	1 to 2	10	9	0.900	0	4.30
+cmrg-hgsvc	HG00096	another place	6 to 15	2	1	0.500	0	3.50
+cmrg-hgsvc	HG00096	another place	over 15	224	222	0.991	0	3.95
+cmrg-hgsvc	HG00096	region	all	11242	75	0.007	19	4.15
+cmrg-hprc	HG00438	another place	1 to 2	1	0	0.000	0	9.00
+cmrg-hprc	HG00438	region	all	8211	41	0.005	18	4.12
+sv-hgsvc	HG02011	region	all	2426	14	0.006	4	4.15
+sv-hprc	HG00621	region	all	1620	9	0.006	2	4.08
+
+reads of one person against the whole assembly in chunks and in one run: HG00096 same sample-regions True reads 290695 same score difference 290331 same side of the rule (10 points) 290654

@@ -1,0 +1,172 @@
+test	sample_regions	n	program	reads_counted	true_pair_first	called_pair_first	right
+cmrg-hprc	wrong, reads missing	880	SYNG	reads with the exact 63 bases, as SYNG	0	880	1
+cmrg-hprc	wrong, reads missing	880	SYNG	best alignment of every read, any number of differences	203	500	241
+cmrg-hprc	wrong, reads missing	880	SYNG	best alignment of every read, up to 9 differences	86	676	102
+cmrg-hprc	wrong, reads missing	880	SYNG	exact bases plus the reads placed there with differences	568	200	598
+cmrg-hprc	wrong, reads missing	880	SYNG	exact bases plus the reads that are not placed there	598	168	633
+cmrg-hprc	wrong, reads missing	880	SYNG	exact bases filled up to the expected reads	825	17	837
+cmrg-hprc	wrong, other cause	81	SYNG	reads with the exact 63 bases, as SYNG	20	80	5
+cmrg-hprc	wrong, other cause	81	SYNG	best alignment of every read, any number of differences	31	59	19
+cmrg-hprc	wrong, other cause	81	SYNG	best alignment of every read, up to 9 differences	27	63	14
+cmrg-hprc	wrong, other cause	81	SYNG	exact bases plus the reads placed there with differences	51	42	36
+cmrg-hprc	wrong, other cause	81	SYNG	exact bases plus the reads that are not placed there	52	45	36
+cmrg-hprc	wrong, other cause	81	SYNG	exact bases filled up to the expected reads	67	31	49
+cmrg-hprc	right	684	SYNG	reads with the exact 63 bases, as SYNG	607	684	682
+cmrg-hprc	right	684	SYNG	best alignment of every read, any number of differences	605	631	667
+cmrg-hprc	right	684	SYNG	best alignment of every read, up to 9 differences	595	633	662
+cmrg-hprc	right	684	SYNG	exact bases plus the reads placed there with differences	646	635	679
+cmrg-hprc	right	684	SYNG	exact bases plus the reads that are not placed there	641	642	680
+cmrg-hprc	right	684	SYNG	exact bases filled up to the expected reads	658	623	679
+cmrg-hprc	wrong, reads missing	880	SYNG	control: as many reads as are missing, added to other syncmers of the true pair drawn at random	33	719	41
+cmrg-hprc	wrong, reads missing	880	SYNG	exact bases plus the reads that the recruitment did not take	77	766	86
+cmrg-hprc	wrong, other cause	81	SYNG	control: as many reads as are missing, added to other syncmers of the true pair drawn at random	24	59	11
+cmrg-hprc	wrong, other cause	81	SYNG	exact bases plus the reads that the recruitment did not take	26	74	11
+cmrg-hprc	right	684	SYNG	control: as many reads as are missing, added to other syncmers of the true pair drawn at random	571	626	644
+cmrg-hprc	right	684	SYNG	exact bases plus the reads that the recruitment did not take	611	679	682
+cmrg-hprc	wrong, reads missing	872	FastGA graph	only reads without a difference	715	271	501
+cmrg-hprc	wrong, reads missing	872	FastGA graph	best alignment of every read	742	280	510
+cmrg-hprc	wrong, reads missing	872	FastGA graph	best and supplementary alignments	741	280	509
+cmrg-hprc	wrong, reads missing	872	FastGA graph	hits as in the benchmark, counted here	744	278	509
+cmrg-hprc	wrong, reads missing	872	FastGA graph	counts stored by the benchmark	744	278	509
+cmrg-hprc	wrong, other cause	83	FastGA graph	only reads without a difference	63	28	41
+cmrg-hprc	wrong, other cause	83	FastGA graph	best alignment of every read	66	30	42
+cmrg-hprc	wrong, other cause	83	FastGA graph	best and supplementary alignments	66	30	42
+cmrg-hprc	wrong, other cause	83	FastGA graph	hits as in the benchmark, counted here	66	30	43
+cmrg-hprc	wrong, other cause	83	FastGA graph	counts stored by the benchmark	66	30	42
+cmrg-hprc	right	684	FastGA graph	only reads without a difference	598	595	561
+cmrg-hprc	right	684	FastGA graph	best alignment of every read	635	634	572
+cmrg-hprc	right	684	FastGA graph	best and supplementary alignments	634	633	572
+cmrg-hprc	right	684	FastGA graph	hits as in the benchmark, counted here	631	630	570
+cmrg-hprc	right	684	FastGA graph	counts stored by the benchmark	631	630	570
+cmrg-hgsvc	wrong, reads missing	1763	SYNG	reads with the exact 63 bases, as SYNG	0	1763	16
+cmrg-hgsvc	wrong, reads missing	1763	SYNG	best alignment of every read, any number of differences	322	992	449
+cmrg-hgsvc	wrong, reads missing	1763	SYNG	best alignment of every read, up to 9 differences	126	1288	215
+cmrg-hgsvc	wrong, reads missing	1763	SYNG	exact bases plus the reads placed there with differences	1070	347	1196
+cmrg-hgsvc	wrong, reads missing	1763	SYNG	exact bases plus the reads that are not placed there	1005	362	1144
+cmrg-hgsvc	wrong, reads missing	1763	SYNG	exact bases filled up to the expected reads	1614	38	1657
+cmrg-hgsvc	wrong, other cause	290	SYNG	reads with the exact 63 bases, as SYNG	38	290	20
+cmrg-hgsvc	wrong, other cause	290	SYNG	best alignment of every read, any number of differences	99	165	103
+cmrg-hgsvc	wrong, other cause	290	SYNG	best alignment of every read, up to 9 differences	70	188	71
+cmrg-hgsvc	wrong, other cause	290	SYNG	exact bases plus the reads placed there with differences	153	135	149
+cmrg-hgsvc	wrong, other cause	290	SYNG	exact bases plus the reads that are not placed there	148	148	142
+cmrg-hgsvc	wrong, other cause	290	SYNG	exact bases filled up to the expected reads	210	85	203
+cmrg-hgsvc	right	1418	SYNG	reads with the exact 63 bases, as SYNG	1064	1418	1416
+cmrg-hgsvc	right	1418	SYNG	best alignment of every read, any number of differences	1048	1226	1369
+cmrg-hgsvc	right	1418	SYNG	best alignment of every read, up to 9 differences	1019	1217	1337
+cmrg-hgsvc	right	1418	SYNG	exact bases plus the reads placed there with differences	1267	1167	1407
+cmrg-hgsvc	right	1418	SYNG	exact bases plus the reads that are not placed there	1221	1208	1412
+cmrg-hgsvc	right	1418	SYNG	exact bases filled up to the expected reads	1348	1093	1405
+cmrg-hgsvc	wrong, reads missing	1763	SYNG	control: as many reads as are missing, added to other syncmers of the true pair drawn at random	41	1407	95
+cmrg-hgsvc	wrong, reads missing	1763	SYNG	exact bases plus the reads that the recruitment did not take	119	1542	175
+cmrg-hgsvc	wrong, other cause	290	SYNG	control: as many reads as are missing, added to other syncmers of the true pair drawn at random	58	220	50
+cmrg-hgsvc	wrong, other cause	290	SYNG	exact bases plus the reads that the recruitment did not take	59	263	43
+cmrg-hgsvc	right	1418	SYNG	control: as many reads as are missing, added to other syncmers of the true pair drawn at random	1006	1256	1336
+cmrg-hgsvc	right	1418	SYNG	exact bases plus the reads that the recruitment did not take	1084	1384	1415
+cmrg-hgsvc	wrong, reads missing	1703	FastGA graph	only reads without a difference	1185	522	870
+cmrg-hgsvc	wrong, reads missing	1703	FastGA graph	best alignment of every read	1261	544	911
+cmrg-hgsvc	wrong, reads missing	1703	FastGA graph	best and supplementary alignments	1261	544	909
+cmrg-hgsvc	wrong, reads missing	1703	FastGA graph	counts stored by the benchmark	1216	526	888
+cmrg-hgsvc	wrong, other cause	285	FastGA graph	only reads without a difference	186	58	157
+cmrg-hgsvc	wrong, other cause	285	FastGA graph	best alignment of every read	207	58	168
+cmrg-hgsvc	wrong, other cause	285	FastGA graph	best and supplementary alignments	207	58	165
+cmrg-hgsvc	wrong, other cause	285	FastGA graph	counts stored by the benchmark	203	60	162
+cmrg-hgsvc	right	1421	FastGA graph	only reads without a difference	1119	1100	1072
+cmrg-hgsvc	right	1421	FastGA graph	best alignment of every read	1173	1143	1091
+cmrg-hgsvc	right	1421	FastGA graph	best and supplementary alignments	1172	1143	1091
+cmrg-hgsvc	right	1421	FastGA graph	counts stored by the benchmark	1160	1122	1085
+sv-hgsvc	wrong, reads missing	155	SYNG	reads with the exact 63 bases, as SYNG	0	155	0
+sv-hgsvc	wrong, reads missing	155	SYNG	best alignment of every read, any number of differences	27	116	29
+sv-hgsvc	wrong, reads missing	155	SYNG	best alignment of every read, up to 9 differences	14	125	17
+sv-hgsvc	wrong, reads missing	155	SYNG	exact bases plus the reads placed there with differences	90	50	92
+sv-hgsvc	wrong, reads missing	155	SYNG	exact bases plus the reads that are not placed there	89	45	91
+sv-hgsvc	wrong, reads missing	155	SYNG	exact bases filled up to the expected reads	119	20	120
+sv-hgsvc	wrong, other cause	14	SYNG	reads with the exact 63 bases, as SYNG	0	12	0
+sv-hgsvc	wrong, other cause	14	SYNG	best alignment of every read, any number of differences	2	5	2
+sv-hgsvc	wrong, other cause	14	SYNG	best alignment of every read, up to 9 differences	3	7	3
+sv-hgsvc	wrong, other cause	14	SYNG	exact bases plus the reads placed there with differences	5	4	5
+sv-hgsvc	wrong, other cause	14	SYNG	exact bases plus the reads that are not placed there	7	4	7
+sv-hgsvc	wrong, other cause	14	SYNG	exact bases filled up to the expected reads	10	2	10
+sv-hgsvc	right	115	SYNG	reads with the exact 63 bases, as SYNG	105	113	112
+sv-hgsvc	right	115	SYNG	best alignment of every read, any number of differences	106	110	113
+sv-hgsvc	right	115	SYNG	best alignment of every read, up to 9 differences	107	107	113
+sv-hgsvc	right	115	SYNG	exact bases plus the reads placed there with differences	110	108	113
+sv-hgsvc	right	115	SYNG	exact bases plus the reads that are not placed there	108	109	112
+sv-hgsvc	right	115	SYNG	exact bases filled up to the expected reads	110	108	114
+sv-hgsvc	wrong, reads missing	155	SYNG	control: as many reads as are missing, added to other syncmers of the true pair drawn at random	8	138	8
+sv-hgsvc	wrong, reads missing	155	SYNG	exact bases plus the reads that the recruitment did not take	22	114	23
+sv-hgsvc	wrong, other cause	14	SYNG	control: as many reads as are missing, added to other syncmers of the true pair drawn at random	0	10	0
+sv-hgsvc	wrong, other cause	14	SYNG	exact bases plus the reads that the recruitment did not take	3	9	3
+sv-hgsvc	right	115	SYNG	control: as many reads as are missing, added to other syncmers of the true pair drawn at random	104	112	112
+sv-hgsvc	right	115	SYNG	exact bases plus the reads that the recruitment did not take	105	113	112
+sv-hgsvc	wrong, reads missing	137	FastGA graph	only reads without a difference	78	42	79
+sv-hgsvc	wrong, reads missing	137	FastGA graph	best alignment of every read	77	41	78
+sv-hgsvc	wrong, reads missing	137	FastGA graph	best and supplementary alignments	77	41	78
+sv-hgsvc	wrong, reads missing	137	FastGA graph	counts stored by the benchmark	79	36	80
+sv-hgsvc	wrong, other cause	13	FastGA graph	only reads without a difference	10	2	10
+sv-hgsvc	wrong, other cause	13	FastGA graph	best alignment of every read	11	1	11
+sv-hgsvc	wrong, other cause	13	FastGA graph	best and supplementary alignments	11	1	11
+sv-hgsvc	wrong, other cause	13	FastGA graph	counts stored by the benchmark	11	1	12
+sv-hgsvc	right	114	FastGA graph	only reads without a difference	105	105	108
+sv-hgsvc	right	114	FastGA graph	best alignment of every read	103	103	107
+sv-hgsvc	right	114	FastGA graph	best and supplementary alignments	103	103	107
+sv-hgsvc	right	114	FastGA graph	counts stored by the benchmark	102	102	107
+sv-hprc	wrong, reads missing	73	SYNG	reads with the exact 63 bases, as SYNG	0	73	0
+sv-hprc	wrong, reads missing	73	SYNG	best alignment of every read, any number of differences	13	56	13
+sv-hprc	wrong, reads missing	73	SYNG	best alignment of every read, up to 9 differences	5	63	5
+sv-hprc	wrong, reads missing	73	SYNG	exact bases plus the reads placed there with differences	28	41	28
+sv-hprc	wrong, reads missing	73	SYNG	exact bases plus the reads that are not placed there	46	26	46
+sv-hprc	wrong, reads missing	73	SYNG	exact bases filled up to the expected reads	52	20	52
+sv-hprc	wrong, other cause	15	SYNG	reads with the exact 63 bases, as SYNG	0	14	0
+sv-hprc	wrong, other cause	15	SYNG	best alignment of every read, any number of differences	5	9	5
+sv-hprc	wrong, other cause	15	SYNG	best alignment of every read, up to 9 differences	1	13	1
+sv-hprc	wrong, other cause	15	SYNG	exact bases plus the reads placed there with differences	7	6	7
+sv-hprc	wrong, other cause	15	SYNG	exact bases plus the reads that are not placed there	8	2	8
+sv-hprc	wrong, other cause	15	SYNG	exact bases filled up to the expected reads	8	2	8
+sv-hprc	right	50	SYNG	reads with the exact 63 bases, as SYNG	47	49	49
+sv-hprc	right	50	SYNG	best alignment of every read, any number of differences	43	45	45
+sv-hprc	right	50	SYNG	best alignment of every read, up to 9 differences	43	45	45
+sv-hprc	right	50	SYNG	exact bases plus the reads placed there with differences	48	48	49
+sv-hprc	right	50	SYNG	exact bases plus the reads that are not placed there	48	48	49
+sv-hprc	right	50	SYNG	exact bases filled up to the expected reads	49	47	49
+sv-hprc	wrong, reads missing	73	SYNG	control: as many reads as are missing, added to other syncmers of the true pair drawn at random	4	66	4
+sv-hprc	wrong, reads missing	73	SYNG	exact bases plus the reads that the recruitment did not take	16	54	16
+sv-hprc	wrong, other cause	15	SYNG	control: as many reads as are missing, added to other syncmers of the true pair drawn at random	0	11	0
+sv-hprc	wrong, other cause	15	SYNG	exact bases plus the reads that the recruitment did not take	2	7	2
+sv-hprc	right	50	SYNG	control: as many reads as are missing, added to other syncmers of the true pair drawn at random	47	49	49
+sv-hprc	right	50	SYNG	exact bases plus the reads that the recruitment did not take	47	49	49
+sv-hprc	wrong, reads missing	73	FastGA graph	only reads without a difference	37	23	37
+sv-hprc	wrong, reads missing	73	FastGA graph	best alignment of every read	37	23	37
+sv-hprc	wrong, reads missing	73	FastGA graph	best and supplementary alignments	37	23	37
+sv-hprc	wrong, reads missing	73	FastGA graph	counts stored by the benchmark	38	22	38
+sv-hprc	wrong, other cause	14	FastGA graph	only reads without a difference	8	5	8
+sv-hprc	wrong, other cause	14	FastGA graph	best alignment of every read	8	5	8
+sv-hprc	wrong, other cause	14	FastGA graph	best and supplementary alignments	8	5	8
+sv-hprc	wrong, other cause	14	FastGA graph	counts stored by the benchmark	8	5	8
+sv-hprc	right	50	FastGA graph	only reads without a difference	47	46	47
+sv-hprc	right	50	FastGA graph	best alignment of every read	43	42	43
+sv-hprc	right	50	FastGA graph	best and supplementary alignments	43	42	43
+sv-hprc	right	50	FastGA graph	counts stored by the benchmark	43	42	43
+cmrg-new	wrong, reads missing	1498	SYNG	reads with the exact 63 bases, as SYNG	0	1498	14
+cmrg-new	wrong, reads missing	1498	SYNG	exact bases plus the reads placed there with differences	567	456	739
+cmrg-new	wrong, reads missing	1498	SYNG	exact bases plus the reads that are not placed there	766	325	924
+cmrg-new	wrong, reads missing	1498	SYNG	exact bases filled up to the expected reads	1235	66	1302
+cmrg-new	wrong, other cause	227	SYNG	reads with the exact 63 bases, as SYNG	17	226	7
+cmrg-new	wrong, other cause	227	SYNG	exact bases plus the reads placed there with differences	99	89	107
+cmrg-new	wrong, other cause	227	SYNG	exact bases plus the reads that are not placed there	102	98	107
+cmrg-new	wrong, other cause	227	SYNG	exact bases filled up to the expected reads	154	54	154
+cmrg-new	right	1395	SYNG	reads with the exact 63 bases, as SYNG	440	1394	1372
+cmrg-new	right	1395	SYNG	exact bases plus the reads placed there with differences	798	792	1363
+cmrg-new	right	1395	SYNG	exact bases plus the reads that are not placed there	954	677	1364
+cmrg-new	right	1395	SYNG	exact bases filled up to the expected reads	1219	506	1374
+sv-new	wrong, reads missing	1126	SYNG	reads with the exact 63 bases, as SYNG	0	1118	0
+sv-new	wrong, reads missing	1126	SYNG	exact bases plus the reads placed there with differences	627	277	746
+sv-new	wrong, reads missing	1126	SYNG	exact bases plus the reads that are not placed there	853	132	905
+sv-new	wrong, reads missing	1126	SYNG	exact bases filled up to the expected reads	1070	21	1081
+sv-new	wrong, other cause	121	SYNG	reads with the exact 63 bases, as SYNG	0	119	0
+sv-new	wrong, other cause	121	SYNG	exact bases plus the reads placed there with differences	76	16	86
+sv-new	wrong, other cause	121	SYNG	exact bases plus the reads that are not placed there	102	5	106
+sv-new	wrong, other cause	121	SYNG	exact bases filled up to the expected reads	117	2	117
+sv-new	right	1125	SYNG	reads with the exact 63 bases, as SYNG	317	1118	1111
+sv-new	right	1125	SYNG	exact bases plus the reads placed there with differences	702	553	1111
+sv-new	right	1125	SYNG	exact bases plus the reads that are not placed there	902	431	1111
+sv-new	right	1125	SYNG	exact bases filled up to the expected reads	1069	334	1120

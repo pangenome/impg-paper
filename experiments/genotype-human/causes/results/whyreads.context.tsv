@@ -1,0 +1,73 @@
+test	sample_regions	syncmers	weight	n_sample_regions	tandem_repeat	homopolymer_of_10_or_more	G-quadruplex_motif	GC_75%_or_more	GC_25%_or_less	none_of_these
+cmrg-hprc	wrong, reads missing	low and deciding	pooled	880	82.5	5.6	2.5	0.3	0.5	8.7
+cmrg-hprc	wrong, reads missing	low and deciding	pooled without chr21_43034066_43189189	859	82.3	5.7	2.7	0.3	0.5	8.5
+cmrg-hprc	wrong, reads missing	all low	pooled	880	62.4	19.1	4.8	0.3	0.7	12.8
+cmrg-hprc	wrong, reads missing	all low	pooled without chr21_43034066_43189189	859	61.9	19.4	4.9	0.3	0.7	12.8
+cmrg-hprc	wrong, other cause	low and deciding	pooled	81	87.3	4.1	2.4	0.0	0.1	6.0
+cmrg-hprc	wrong, other cause	low and deciding	pooled without chr21_43034066_43189189	79	88.4	3.7	2.5	0.0	0.1	5.3
+cmrg-hprc	wrong, other cause	all low	pooled	81	66.3	13.1	6.5	0.2	0.3	13.6
+cmrg-hprc	wrong, other cause	all low	pooled without chr21_43034066_43189189	79	65.9	13.2	6.7	0.2	0.3	13.7
+cmrg-hprc	right	low and deciding	pooled	4698	30.1	60.9	1.3	0.2	0.7	6.8
+cmrg-hprc	right	low and deciding	pooled without chr21_43034066_43189189	4685	30.1	60.9	1.3	0.2	0.7	6.8
+cmrg-hprc	right	all low	pooled	4698	37.7	37.8	4.6	0.2	1.0	18.7
+cmrg-hprc	right	all low	pooled without chr21_43034066_43189189	4685	37.6	37.9	4.6	0.2	1.0	18.7
+cmrg-hgsvc	wrong, reads missing	low and deciding	pooled	1763	80.5	8.1	2.6	0.9	0.2	7.7
+cmrg-hgsvc	wrong, reads missing	low and deciding	pooled without chr21_43034066_43189189	1727	80.1	8.3	2.8	1.0	0.2	7.6
+cmrg-hgsvc	wrong, reads missing	all low	pooled	1763	56.9	25.1	4.3	0.5	0.4	12.8
+cmrg-hgsvc	wrong, reads missing	all low	pooled without chr21_43034066_43189189	1727	56.3	25.6	4.4	0.5	0.4	12.8
+cmrg-hgsvc	wrong, other cause	low and deciding	pooled	290	76.3	11.4	2.5	0.2	0.2	9.4
+cmrg-hgsvc	wrong, other cause	low and deciding	pooled without chr21_43034066_43189189	285	76.2	11.7	2.8	0.2	0.2	8.9
+cmrg-hgsvc	wrong, other cause	all low	pooled	290	50.4	25.6	6.6	0.3	0.5	16.7
+cmrg-hgsvc	wrong, other cause	all low	pooled without chr21_43034066_43189189	285	49.2	26.3	6.9	0.3	0.5	16.8
+cmrg-hgsvc	right	low and deciding	pooled	10732	20.0	70.8	2.2	0.6	0.6	5.8
+cmrg-hgsvc	right	low and deciding	pooled without chr21_43034066_43189189	10717	20.0	70.8	2.2	0.6	0.6	5.8
+cmrg-hgsvc	right	all low	pooled	10732	29.4	48.9	3.6	0.2	0.7	17.3
+cmrg-hgsvc	right	all low	pooled without chr21_43034066_43189189	10717	29.3	48.9	3.6	0.2	0.7	17.3
+sv-hgsvc	wrong, reads missing	low and deciding	pooled	155	15.9	17.9	0.8	0.8	3.1	61.4
+sv-hgsvc	wrong, reads missing	low and deciding	pooled without chr22_15326560_15928214	112	53.0	21.9	1.7	2.2	0.8	20.4
+sv-hgsvc	wrong, reads missing	all low	pooled	155	16.5	29.9	1.7	0.4	3.1	48.4
+sv-hgsvc	wrong, reads missing	all low	pooled without chr22_15326560_15928214	112	27.9	48.4	3.0	0.6	0.9	19.1
+sv-hgsvc	wrong, other cause	low and deciding	pooled	14	43.9	40.0	0.1	2.6	4.5	8.8
+sv-hgsvc	wrong, other cause	low and deciding	pooled without chr22_15326560_15928214	14	43.9	40.0	0.1	2.6	4.5	8.8
+sv-hgsvc	wrong, other cause	all low	pooled	14	16.4	61.9	1.6	0.7	1.6	17.8
+sv-hgsvc	wrong, other cause	all low	pooled without chr22_15326560_15928214	14	16.4	61.9	1.6	0.7	1.6	17.8
+sv-hgsvc	right	low and deciding	pooled	2475	39.6	52.3	1.0	2.2	1.9	3.0
+sv-hgsvc	right	low and deciding	pooled without chr22_15326560_15928214	2472	39.6	52.3	1.0	2.2	1.9	3.0
+sv-hgsvc	right	all low	pooled	2475	16.7	60.8	2.6	0.2	1.5	18.2
+sv-hgsvc	right	all low	pooled without chr22_15326560_15928214	2472	16.8	61.0	2.6	0.2	1.4	17.9
+sv-hprc	wrong, reads missing	low and deciding	pooled	73	25.4	16.6	1.1	0.4	3.1	53.3
+sv-hprc	wrong, reads missing	low and deciding	pooled without chr22_15326560_15928214	45	59.3	15.9	1.9	0.4	2.3	20.1
+sv-hprc	wrong, reads missing	all low	pooled	73	21.1	26.9	1.9	0.3	3.2	46.6
+sv-hprc	wrong, reads missing	all low	pooled without chr22_15326560_15928214	45	34.9	38.1	3.1	0.3	1.8	21.8
+sv-hprc	wrong, other cause	low and deciding	pooled	15	39.2	14.9	2.1	0.3	2.4	41.1
+sv-hprc	wrong, other cause	low and deciding	pooled without chr22_15326560_15928214	11	74.9	12.5	3.6	0.2	0.2	8.7
+sv-hprc	wrong, other cause	all low	pooled	15	29.9	26.2	2.7	0.2	2.1	38.9
+sv-hprc	wrong, other cause	all low	pooled without chr22_15326560_15928214	11	43.5	31.4	3.6	0.1	0.6	20.8
+sv-hprc	right	low and deciding	pooled	966	51.7	39.3	0.5	0.0	5.0	3.5
+sv-hprc	right	low and deciding	pooled without chr22_15326560_15928214	961	51.7	39.3	0.5	0.0	5.0	3.5
+sv-hprc	right	all low	pooled	966	27.0	48.4	2.9	0.2	2.3	19.2
+sv-hprc	right	all low	pooled without chr22_15326560_15928214	961	27.2	48.8	2.9	0.2	2.3	18.5
+cmrg-new	wrong, reads missing	low and deciding	pooled	1498	37.1	26.8	3.7	0.4	1.6	30.4
+cmrg-new	wrong, reads missing	low and deciding	pooled without chr21_43034066_43189189	1493	36.1	27.3	3.7	0.4	1.6	30.8
+cmrg-new	wrong, reads missing	all low	pooled	1498	24.2	46.8	4.3	0.2	1.2	23.3
+cmrg-new	wrong, reads missing	all low	pooled without chr21_43034066_43189189	1493	24.0	47.0	4.3	0.2	1.2	23.3
+cmrg-new	wrong, other cause	low and deciding	pooled	227	30.0	31.8	2.8	0.3	1.4	33.8
+cmrg-new	wrong, other cause	low and deciding	pooled without chr21_43034066_43189189	227	30.0	31.8	2.8	0.3	1.4	33.8
+cmrg-new	wrong, other cause	all low	pooled	227	27.3	42.0	4.9	0.2	1.0	24.7
+cmrg-new	wrong, other cause	all low	pooled without chr21_43034066_43189189	227	27.3	42.0	4.9	0.2	1.0	24.7
+cmrg-new	right	low and deciding	pooled	7145	33.7	22.4	2.7	0.4	1.7	39.1
+cmrg-new	right	low and deciding	pooled without chr21_43034066_43189189	7120	33.3	22.5	2.8	0.4	1.7	39.4
+cmrg-new	right	all low	pooled	7145	23.8	43.7	3.5	0.2	1.3	27.5
+cmrg-new	right	all low	pooled without chr21_43034066_43189189	7120	23.6	43.8	3.5	0.2	1.3	27.5
+sv-new	wrong, reads missing	low and deciding	pooled	1126	11.3	31.1	1.1	0.1	4.0	52.3
+sv-new	wrong, reads missing	low and deciding	pooled without chr22_15326560_15928214	1105	11.5	32.3	1.1	0.1	4.0	51.0
+sv-new	wrong, reads missing	all low	pooled	1126	7.1	54.5	2.1	0.1	2.5	33.6
+sv-new	wrong, reads missing	all low	pooled without chr22_15326560_15928214	1105	6.9	56.4	2.2	0.1	2.4	32.0
+sv-new	wrong, other cause	low and deciding	pooled	121	6.8	29.8	1.9	0.1	4.8	56.6
+sv-new	wrong, other cause	low and deciding	pooled without chr22_15326560_15928214	121	6.8	29.8	1.9	0.1	4.8	56.6
+sv-new	wrong, other cause	all low	pooled	121	4.6	56.8	2.6	0.1	2.5	33.4
+sv-new	wrong, other cause	all low	pooled without chr22_15326560_15928214	121	4.6	56.8	2.6	0.1	2.5	33.4
+sv-new	right	low and deciding	pooled	1245	9.1	29.3	1.2	0.2	4.1	56.2
+sv-new	right	low and deciding	pooled without chr22_15326560_15928214	1225	9.1	30.3	1.2	0.1	4.1	55.1
+sv-new	right	all low	pooled	1245	6.5	52.0	2.0	0.1	2.7	36.7
+sv-new	right	all low	pooled without chr22_15326560_15928214	1225	6.3	53.3	2.1	0.1	2.6	35.6

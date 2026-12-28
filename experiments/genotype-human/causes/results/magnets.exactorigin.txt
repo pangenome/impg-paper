@@ -1,0 +1,89 @@
+people x regions 3768 regions 558
+50 of 558 regions 1292 s
+100 of 558 regions 1292 s
+150 of 558 regions 1340 s
+200 of 558 regions 1340 s
+250 of 558 regions 1340 s
+300 of 558 regions 1340 s
+350 of 558 regions 1340 s
+400 of 558 regions 1340 s
+450 of 558 regions 1340 s
+500 of 558 regions 1340 s
+550 of 558 regions 1340 s
+COSIGT	extra reads, other	bases of another panel sequence	39
+COSIGT	extra reads, other	no extra node pushes the magnet	20
+COSIGT	extra reads, other	reads that differ from every panel sequence	251
+COSIGT	extra reads, other	the person's own bases	98
+COSIGT	extra reads, over 5 times the expected on one piece	reads that differ from every panel sequence	140
+COSIGT	extra reads, over 5 times the expected on one piece	the person's own bases	1
+COSIGT	missing and extra reads, both must be repaired	bases of another panel sequence	24
+COSIGT	missing and extra reads, both must be repaired	reads that differ from every panel sequence	10
+COSIGT	missing and extra reads, both must be repaired	the person's own bases	50
+COSIGT	missing or extra reads, repairing one of them is enough	bases of another panel sequence	63
+COSIGT	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	55
+COSIGT	missing or extra reads, repairing one of them is enough	the person's own bases	204
+COSIGT	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	42
+COSIGT	the magnet wins also with error-free reads, new person	reads that differ from every panel sequence	59
+COSIGT	the magnet wins also with error-free reads, new person	the person's own bases	266
+COSIGT	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	77
+COSIGT	the magnet wins also with error-free reads, person of the panel	reads that differ from every panel sequence	204
+COSIGT	the magnet wins also with error-free reads, person of the panel	the person's own bases	138
+FastGA	extra reads, other	bases of another panel sequence	164
+FastGA	extra reads, other	no extra node pushes the magnet	5
+FastGA	extra reads, other	reads that differ from every panel sequence	294
+FastGA	extra reads, other	the person's own bases	13
+FastGA	extra reads, over 5 times the expected on one piece	reads that differ from every panel sequence	132
+FastGA	extra reads, the magnet is over twice the median length	bases of another panel sequence	79
+FastGA	extra reads, the magnet is over twice the median length	reads that differ from every panel sequence	72
+FastGA	missing and extra reads, both must be repaired	bases of another panel sequence	1
+FastGA	missing and extra reads, both must be repaired	reads that differ from every panel sequence	2
+FastGA	missing and extra reads, both must be repaired	the person's own bases	1
+FastGA	missing or extra reads, repairing one of them is enough	bases of another panel sequence	68
+FastGA	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	34
+FastGA	missing or extra reads, repairing one of them is enough	the person's own bases	64
+FastGA	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	49
+FastGA	the magnet wins also with error-free reads, new person	reads that differ from every panel sequence	30
+FastGA	the magnet wins also with error-free reads, new person	the person's own bases	296
+FastGA	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	17
+FastGA	the magnet wins also with error-free reads, person of the panel	reads that differ from every panel sequence	2
+wfmash	extra reads, other	bases of another panel sequence	127
+wfmash	extra reads, other	no extra node pushes the magnet	1
+wfmash	extra reads, other	reads that differ from every panel sequence	316
+wfmash	extra reads, other	the person's own bases	16
+wfmash	extra reads, over 5 times the expected on one piece	reads that differ from every panel sequence	97
+wfmash	extra reads, the magnet is over twice the median length	bases of another panel sequence	105
+wfmash	extra reads, the magnet is over twice the median length	reads that differ from every panel sequence	111
+wfmash	missing and extra reads, both must be repaired	bases of another panel sequence	2
+wfmash	missing and extra reads, both must be repaired	reads that differ from every panel sequence	1
+wfmash	missing and extra reads, both must be repaired	the person's own bases	1
+wfmash	missing or extra reads, repairing one of them is enough	bases of another panel sequence	43
+wfmash	missing or extra reads, repairing one of them is enough	reads that differ from every panel sequence	31
+wfmash	missing or extra reads, repairing one of them is enough	the person's own bases	61
+wfmash	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	47
+wfmash	the magnet wins also with error-free reads, new person	reads that differ from every panel sequence	34
+wfmash	the magnet wins also with error-free reads, new person	the person's own bases	283
+wfmash	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	14
+wfmash	the magnet wins also with error-free reads, person of the panel	reads that differ from every panel sequence	3
+wfmash	the magnet wins also with error-free reads, person of the panel	the person's own bases	9
+COSIGT all | people x regions with extra nodes 1394 | median share on the extra nodes and in all reads of the region: own bases 0.49 and 0.78, only another panel sequence 0.00 and 0.00, in no panel sequence 0.31 and 0.21
+COSIGT cmrg-hgsvc | people x regions with extra nodes 539 | median share on the extra nodes and in all reads of the region: own bases 0.16 and 0.76, only another panel sequence 0.00 and 0.00, in no panel sequence 0.70 and 0.23
+COSIGT cmrg-hprc | people x regions with extra nodes 107 | median share on the extra nodes and in all reads of the region: own bases 0.70 and 0.80, only another panel sequence 0.00 and 0.00, in no panel sequence 0.18 and 0.17
+COSIGT cmrg-new | people x regions with extra nodes 256 | median share on the extra nodes and in all reads of the region: own bases 0.62 and 0.78, only another panel sequence 0.00 and 0.00, in no panel sequence 0.31 and 0.22
+COSIGT sv-hgsvc | people x regions with extra nodes 171 | median share on the extra nodes and in all reads of the region: own bases 0.50 and 0.77, only another panel sequence 0.01 and 0.00, in no panel sequence 0.32 and 0.21
+COSIGT sv-hprc | people x regions with extra nodes 115 | median share on the extra nodes and in all reads of the region: own bases 0.23 and 0.74, only another panel sequence 0.03 and 0.01, in no panel sequence 0.35 and 0.23
+COSIGT sv-new | people x regions with extra nodes 206 | median share on the extra nodes and in all reads of the region: own bases 0.83 and 0.84, only another panel sequence 0.00 and 0.00, in no panel sequence 0.16 and 0.16
+FastGA all | people x regions with extra nodes 1120 | median share on the extra nodes and in all reads of the region: own bases 0.01 and 0.76, only another panel sequence 0.00 and 0.00, in no panel sequence 0.31 and 0.22
+FastGA cmrg-hgsvc | people x regions with extra nodes 397 | median share on the extra nodes and in all reads of the region: own bases 0.00 and 0.74, only another panel sequence 0.10 and 0.01, in no panel sequence 0.81 and 0.23
+FastGA cmrg-hprc | people x regions with extra nodes 80 | median share on the extra nodes and in all reads of the region: own bases 0.00 and 0.79, only another panel sequence 0.21 and 0.03, in no panel sequence 0.29 and 0.17
+FastGA cmrg-new | people x regions with extra nodes 272 | median share on the extra nodes and in all reads of the region: own bases 0.34 and 0.78, only another panel sequence 0.00 and 0.00, in no panel sequence 0.24 and 0.22
+FastGA sv-hgsvc | people x regions with extra nodes 71 | median share on the extra nodes and in all reads of the region: own bases 0.01 and 0.69, only another panel sequence 0.58 and 0.03, in no panel sequence 0.38 and 0.27
+FastGA sv-hprc | people x regions with extra nodes 71 | median share on the extra nodes and in all reads of the region: own bases 0.01 and 0.25, only another panel sequence 0.00 and 0.00, in no panel sequence 0.99 and 0.75
+FastGA sv-new | people x regions with extra nodes 229 | median share on the extra nodes and in all reads of the region: own bases 0.83 and 0.83, only another panel sequence 0.00 and 0.00, in no panel sequence 0.16 and 0.17
+wfmash all | people x regions with extra nodes 1105 | median share on the extra nodes and in all reads of the region: own bases 0.01 and 0.77, only another panel sequence 0.00 and 0.00, in no panel sequence 0.37 and 0.21
+wfmash cmrg-hgsvc | people x regions with extra nodes 433 | median share on the extra nodes and in all reads of the region: own bases 0.00 and 0.77, only another panel sequence 0.07 and 0.01, in no panel sequence 0.84 and 0.22
+wfmash cmrg-hprc | people x regions with extra nodes 55 | median share on the extra nodes and in all reads of the region: own bases 0.17 and 0.78, only another panel sequence 0.41 and 0.01, in no panel sequence 0.20 and 0.17
+wfmash cmrg-new | people x regions with extra nodes 285 | median share on the extra nodes and in all reads of the region: own bases 0.30 and 0.79, only another panel sequence 0.00 and 0.00, in no panel sequence 0.35 and 0.21
+wfmash sv-hgsvc | people x regions with extra nodes 104 | median share on the extra nodes and in all reads of the region: own bases 0.01 and 0.19, only another panel sequence 0.00 and 0.00, in no panel sequence 0.99 and 0.81
+wfmash sv-hprc | people x regions with extra nodes 37 | median share on the extra nodes and in all reads of the region: own bases 0.02 and 0.72, only another panel sequence 0.67 and 0.04, in no panel sequence 0.31 and 0.25
+wfmash sv-new | people x regions with extra nodes 191 | median share on the extra nodes and in all reads of the region: own bases 0.85 and 0.83, only another panel sequence 0.00 and 0.00, in no panel sequence 0.15 and 0.16
+done 1341 s

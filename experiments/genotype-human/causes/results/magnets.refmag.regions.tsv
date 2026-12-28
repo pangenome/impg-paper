@@ -1,0 +1,1189 @@
+program	test	region	magnet	reads_over_expected_only_in_GRCh38	reads_over_expected_only_in_CHM13	pieces_only_in_GRCh38	pieces_only_in_CHM13	reads_over_depth_where_the_true_pair_lacks_the_piece_only_in_GRCh38	only_in_CHM13
+COSIGT	cmrg-hgsvc	chr10_133402347_133439193	another magnet	0.900	0.191	2206	2255	0.040	0.005
+COSIGT	cmrg-hgsvc	chr10_133440691_133588901	another magnet	1.210	0.973	791	1506	0.165	0.035
+COSIGT	cmrg-hgsvc	chr11_1012823_1036718	another magnet	1.106	0.804	52	119647	0.000	1.527
+COSIGT	cmrg-hgsvc	chr11_1074875_1110511	another magnet	1.015		75	0	0.006	0.000
+COSIGT	cmrg-hgsvc	chr11_1944140_2045222	GRCh38 is a magnet	1.390	0.645	1063	1031	0.006	0.003
+COSIGT	cmrg-hgsvc	chr11_306851_330574	another magnet	0.337	0.862	24617	30766	0.468	1.604
+COSIGT	cmrg-hgsvc	chr11_47354860_47378547	GRCh38 is a magnet	1.011	0.075	824	46180	0.008	0.017
+COSIGT	cmrg-hgsvc	chr11_62613409_62626017	another magnet	0.995	1.004	8	56	0.019	
+COSIGT	cmrg-hgsvc	chr11_627187_643988	another magnet	1.113	1.043	900	581	0.099	0.004
+COSIGT	cmrg-hgsvc	chr11_64590641_64602353	another magnet	0.980	0.991	374	251	0.000	0.002
+COSIGT	cmrg-hgsvc	chr12_120978543_121002512	another magnet	1.014	1.103	189	195	0.013	0.001
+COSIGT	cmrg-hgsvc	chr12_132615085_132625582	another magnet	0.897		8	0		0.000
+COSIGT	cmrg-hgsvc	chr12_132768914_132829242	another magnet	1.002	1.056	319	472	0.004	0.011
+COSIGT	cmrg-hgsvc	chr12_50110926_50121939	another magnet	0.987	0.935	74	52	0.023	0.033
+COSIGT	cmrg-hgsvc	chr12_56711189_56732067	another magnet	0.942	0.922	43	50	0.002	0.033
+COSIGT	cmrg-hgsvc	chr12_7188685_7218574	another magnet	1.034	0.966	730	648	0.111	0.015
+COSIGT	cmrg-hgsvc	chr12_7685571_7705950	GRCh38 is a magnet	1.072	0.165	537	16817	0.068	0.012
+COSIGT	cmrg-hgsvc	chr13_113158637_113172386	another magnet	1.034	1.027	68	147	0.004	0.228
+COSIGT	cmrg-hgsvc	chr14_105140519_105169057	another magnet	1.026	1.016	141	193	0.002	0.002
+COSIGT	cmrg-hgsvc	chr16_152245_166764	another magnet	0.899	0.915	39	113	0.001	0.012
+COSIGT	cmrg-hgsvc	chr16_28846421_28874212	another magnet	0.940	0.976	384	298	0.051	0.041
+COSIGT	cmrg-hgsvc	chr16_30748293_30761591	GRCh38 is a magnet	0.961	0.077	210	27822	0.010	0.016
+COSIGT	cmrg-hgsvc	chr16_31088411_31106221	GRCh38 is a magnet	1.131	0.834	147	49	0.501	0.030
+COSIGT	cmrg-hgsvc	chr16_46689018_46699019	another magnet	1.182	1.060	98	415	0.022	0.013
+COSIGT	cmrg-hgsvc	chr16_67429102_67439103	another magnet			0	0		
+COSIGT	cmrg-hgsvc	chr16_76429_86429	another magnet	0.951	0.945	82	86	0.002	0.009
+COSIGT	cmrg-hgsvc	chr16_89171748_89195537	another magnet	0.979	0.979	381	172	0.010	0.012
+COSIGT	cmrg-hgsvc	chr17_1742836_1755268	another magnet	1.014	0.834	16869	260	0.393	0.002
+COSIGT	cmrg-hgsvc	chr17_41035995_41066432	another magnet	1.052	1.056	11	24	0.003	0.000
+COSIGT	cmrg-hgsvc	chr17_4917490_4938650	another magnet	1.005	1.074	58	78	0.010	0.006
+COSIGT	cmrg-hgsvc	chr17_78991716_79010392	another magnet	0.995	1.187	134	22	0.003	0.000
+COSIGT	cmrg-hgsvc	chr17_81527763_81537763	another magnet	0.982	0.411	91	1597	0.007	0.455
+COSIGT	cmrg-hgsvc	chr18_653707_673578	another magnet	1.021	0.622	726	1167	0.088	0.016
+COSIGT	cmrg-hgsvc	chr18_77249848_77278080	another magnet	1.127	1.004	9	11	0.028	0.000
+COSIGT	cmrg-hgsvc	chr18_79679803_79754510	another magnet	1.256	0.990	1659	1170	0.181	0.009
+COSIGT	cmrg-hgsvc	chr19_15640638_15665789	another magnet	0.822	1.045	12	20	0.000	0.000
+COSIGT	cmrg-hgsvc	chr19_1608834_1653131	GRCh38 is a magnet	0.926		19	0		0.000
+COSIGT	cmrg-hgsvc	chr19_2425625_2462270	another magnet	0.919	0.940	145	155	0.000	0.001
+COSIGT	cmrg-hgsvc	chr19_41193186_41207840	another magnet	1.016	1.037	119	75	0.011	0.052
+COSIGT	cmrg-hgsvc	chr19_4153391_4173216	another magnet	0.982	1.039	50	82	0.011	0.000
+COSIGT	cmrg-hgsvc	chr19_43504943_43527249	GRCh38 is a magnet	1.005	0.330	544	12374	0.017	0.006
+COSIGT	cmrg-hgsvc	chr19_45178638_45217668	GRCh38 is a magnet	1.033	0.265	1295	29744	0.008	0.006
+COSIGT	cmrg-hgsvc	chr19_49157741_49211836	another magnet	1.049	0.216	415	3926	0.021	0.001
+COSIGT	cmrg-hgsvc	chr19_53879190_53907652	another magnet		0.914	0	6	0.000	
+COSIGT	cmrg-hgsvc	chr19_54723153_54868521	another magnet	0.970	1.024	34663	7959	0.361	0.039
+COSIGT	cmrg-hgsvc	chr19_55536699_55550317	another magnet	1.066	1.074	42	74	0.005	0.000
+COSIGT	cmrg-hgsvc	chr19_912504_924160	another magnet	1.038	0.926	56	71	0.019	0.156
+COSIGT	cmrg-hgsvc	chr1_1020120_1058573	another magnet	0.968	1.003	188	743	0.021	0.035
+COSIGT	cmrg-hgsvc	chr1_11026523_11047239	another magnet	1.006	0.982	47	61	0.025	0.004
+COSIGT	cmrg-hgsvc	chr1_155184370_155194793	another magnet	0.957	1.009	1742	208	0.192	1.009
+COSIGT	cmrg-hgsvc	chr1_161649046_161681047	GRCh38 is a magnet	1.234	0.577	3164	2636	0.463	0.016
+COSIGT	cmrg-hgsvc	chr1_23801885_23842277	another magnet	0.988	1.014	168	276	0.013	0.015
+COSIGT	cmrg-hgsvc	chr20_45199479_45218502	another magnet	0.965	0.917	6	1	0.000	0.000
+COSIGT	cmrg-hgsvc	chr20_64080064_64100643	another magnet	0.935	1.013	102	125	0.007	0.001
+COSIGT	cmrg-hgsvc	chr21_34372623_34512210	GRCh38 is a magnet	1.476	0.827	2061	1253	0.004	0.007
+COSIGT	cmrg-hgsvc	chr21_36134856_36146562	another magnet	0.704	1.027	623	112	0.346	0.003
+COSIGT	cmrg-hgsvc	chr21_43034066_43189189	GRCh38 is a magnet	2.483	0.529	4108	3097	0.023	0.011
+COSIGT	cmrg-hgsvc	chr21_44012309_44254222	GRCh38 is a magnet	2.234	0.292	47908	11595	0.017	0.007
+COSIGT	cmrg-hgsvc	chr21_44094498_44262236	GRCh38 is a magnet	3.096	0.234	46161	10423	0.024	0.008
+COSIGT	cmrg-hgsvc	chr2_10042741_10054836	another magnet	1.038	1.126	37	165	0.004	0.029
+COSIGT	cmrg-hgsvc	chr2_106366832_106516607	another magnet	0.968	0.956	1111	1735	0.019	0.023
+COSIGT	cmrg-hgsvc	chr2_70083340_70094359	another magnet			0	0		
+COSIGT	cmrg-hgsvc	chr2_74457982_74472528	another magnet	0.945	0.998	72	117	0.002	0.037
+COSIGT	cmrg-hgsvc	chr3_128619528_128681102	GRCh38 is a magnet	0.999	0.264	3188	59033	0.016	0.027
+COSIGT	cmrg-hgsvc	chr3_195714628_195747397	GRCh38 is a magnet	0.992	0.992	1946	3654	0.335	0.473
+COSIGT	cmrg-hgsvc	chr3_195739705_195812134	another magnet	0.940	0.949	1682	2973	0.228	0.763
+COSIGT	cmrg-hgsvc	chr3_196317962_196338503	another magnet	0.976	1.002	253	130	0.003	0.005
+COSIGT	cmrg-hgsvc	chr3_49358696_49412998	another magnet	0.979	0.997	144	561	0.022	0.077
+COSIGT	cmrg-hgsvc	chr3_50299522_50314898	another magnet	1.348	1.897	330	88	0.012	0.143
+COSIGT	cmrg-hgsvc	chr4_3463306_3501473	another magnet	1.012	1.022	402	686	0.003	0.011
+COSIGT	cmrg-hgsvc	chr5_134601149_134649271	another magnet	0.986	1.048	24	67	0.019	0.124
+COSIGT	cmrg-hgsvc	chr5_69415065_69446808	another magnet	1.032	0.895	1815	969	0.079	0.014
+COSIGT	cmrg-hgsvc	chr6_149746804_149815050	another magnet	1.033	0.736	825	1324	0.034	0.012
+COSIGT	cmrg-hgsvc	chr6_29711814_29738528	another magnet	1.033	1.073	1449	1432	0.004	0.001
+COSIGT	cmrg-hgsvc	chr6_31384794_31514181	another magnet	1.101	1.067	8238	3986	0.012	0.002
+COSIGT	cmrg-hgsvc	chr6_32437462_32459814	another magnet	1.002	1.014	1585	2592	0.008	0.040
+COSIGT	cmrg-hgsvc	chr7_100946817_101058923	another magnet	0.946	0.953	84	200179	0.127	0.062
+COSIGT	cmrg-hgsvc	chr7_30424527_30478821	another magnet	0.994	0.926	2179	1076	0.327	0.005
+COSIGT	cmrg-hgsvc	chr7_980198_991411	another magnet	0.827		6	0		0.000
+COSIGT	cmrg-hgsvc	chr8_143204801_143220980	another magnet	1.103	0.976	42	20	0.003	0.004
+COSIGT	cmrg-hgsvc	chr9_128702503_128720916	another magnet	1.028	1.029	384	1029	0.024	0.015
+COSIGT	cmrg-hgsvc	chr9_136428432_136439870	another magnet	0.967	1.063	260	42	0.019	0.002
+COSIGT	cmrg-hgsvc	chr9_137138716_137168756	another magnet	1.125	1.127	212	76	0.013	0.008
+COSIGT	cmrg-hgsvc	chr9_34638133_34651035	another magnet		0.964	0	18	0.000	
+FastGA	cmrg-hgsvc	chr10_133402347_133439193	another magnet	1.054	0.535	8409	7583	0.168	0.010
+FastGA	cmrg-hgsvc	chr10_87659401_87747705	another magnet	0.987	0.997	4687	5869	0.007	0.016
+FastGA	cmrg-hgsvc	chr10_88761238_88778242	another magnet	0.991	0.983	448	534	0.004	0.000
+FastGA	cmrg-hgsvc	chr11_1074875_1110511	another magnet	0.997	1.012	1343	1602	0.005	0.004
+FastGA	cmrg-hgsvc	chr11_26558688_26572263	another magnet	0.977	0.987	624	1105	0.004	0.005
+FastGA	cmrg-hgsvc	chr11_306851_330574	another magnet	0.984	1.020	1457	2006	0.008	0.009
+FastGA	cmrg-hgsvc	chr11_46377296_46387297	another magnet	0.976	0.655	63	1		0.000
+FastGA	cmrg-hgsvc	chr11_62613409_62626017	another magnet	0.977	1.008	152	399	0.015	0.040
+FastGA	cmrg-hgsvc	chr11_64305326_64317990	another magnet	0.840	0.880	1411	2658	0.052	0.110
+FastGA	cmrg-hgsvc	chr11_64590641_64602353	another magnet	0.984	1.001	851	606	0.002	0.001
+FastGA	cmrg-hgsvc	chr11_65589416_65599628	another magnet	0.955	0.940	877	854	0.004	0.004
+FastGA	cmrg-hgsvc	chr11_69809692_69819692	another magnet	1.053	1.021	1000	1000	0.002	0.004
+FastGA	cmrg-hgsvc	chr12_120978543_121002512	another magnet	1.026	1.058	1519	1560	0.013	0.004
+FastGA	cmrg-hgsvc	chr12_132615085_132625582	another magnet	0.999	1.044	62	2		0.000
+FastGA	cmrg-hgsvc	chr12_132710539_132723521	another magnet	0.996	0.956	720	642	0.019	0.005
+FastGA	cmrg-hgsvc	chr12_132768914_132829242	another magnet	1.014	1.082	3304	5438	0.031	0.032
+FastGA	cmrg-hgsvc	chr12_50110926_50121939	another magnet	0.961	0.970	600	544	0.040	0.010
+FastGA	cmrg-hgsvc	chr12_56711189_56732067	another magnet	0.998	0.958	265	311	0.001	0.035
+FastGA	cmrg-hgsvc	chr12_7188685_7218574	another magnet	1.051	0.943	2403	2053	0.103	0.024
+FastGA	cmrg-hgsvc	chr12_7649329_7677578	another magnet	1.010	1.025	1032	1101	0.026	0.019
+FastGA	cmrg-hgsvc	chr13_113105788_113121779	another magnet	1.011	1.064	228	354	0.001	0.002
+FastGA	cmrg-hgsvc	chr13_113158637_113172386	another magnet	1.063	1.055	410	691	0.005	0.034
+FastGA	cmrg-hgsvc	chr14_105140519_105169057	another magnet	1.036	1.027	1045	1289	0.002	0.004
+FastGA	cmrg-hgsvc	chr16_152245_166764	another magnet	0.969	0.942	211	649	0.002	0.023
+FastGA	cmrg-hgsvc	chr16_28846421_28874212	another magnet	0.935	0.995	1771	742	0.015	0.033
+FastGA	cmrg-hgsvc	chr16_30748293_30761591	another magnet	0.961	0.142	210	19254	0.010	0.016
+FastGA	cmrg-hgsvc	chr16_31088411_31106221	another magnet	0.973	0.881	400	173	0.005	0.023
+FastGA	cmrg-hgsvc	chr16_46689018_46699019	another magnet	1.182	1.060	98	415	0.022	0.013
+FastGA	cmrg-hgsvc	chr16_67429102_67439103	another magnet			0	0		
+FastGA	cmrg-hgsvc	chr16_76429_86429	another magnet	1.043	1.002	480	492	0.002	0.003
+FastGA	cmrg-hgsvc	chr16_89911309_89921548	another magnet	1.136	0.903	121	59	0.003	0.000
+FastGA	cmrg-hgsvc	chr17_3672199_3696240	another magnet	0.968	0.995	1966	1670	0.004	0.018
+FastGA	cmrg-hgsvc	chr17_4917490_4938650	another magnet	1.001	1.084	604	751	0.006	0.006
+FastGA	cmrg-hgsvc	chr17_78991716_79010392	another magnet	0.993	1.191	442	67	0.001	0.000
+FastGA	cmrg-hgsvc	chr17_81527763_81537763	another magnet	0.991	0.886	88	302	0.003	0.000
+FastGA	cmrg-hgsvc	chr18_653707_673578	another magnet	1.052	0.567	3825	3663	0.099	0.006
+FastGA	cmrg-hgsvc	chr18_77249848_77278080	another magnet	1.037	0.991	1086	547	0.014	0.002
+FastGA	cmrg-hgsvc	chr19_13104441_13118330	another magnet	0.972	0.944	214	231	0.001	0.014
+FastGA	cmrg-hgsvc	chr19_15640638_15665789	another magnet	0.892	1.073	116	192	0.000	0.000
+FastGA	cmrg-hgsvc	chr19_1608834_1653131	another magnet	0.906		55	0		0.001
+FastGA	cmrg-hgsvc	chr19_16478831_16496167	another magnet	0.952	0.958	1185	2031	0.012	0.006
+FastGA	cmrg-hgsvc	chr19_18529793_18544259	another magnet	0.890	0.955	60	148	0.001	0.002
+FastGA	cmrg-hgsvc	chr19_2425625_2462270	another magnet	0.925	0.937	202	231	0.000	0.001
+FastGA	cmrg-hgsvc	chr19_38319845_38332129	another magnet	0.814	1.068	64	70	0.001	0.000
+FastGA	cmrg-hgsvc	chr19_41082264_41111700	another magnet	0.968	0.977	124	8		0.001
+FastGA	cmrg-hgsvc	chr19_41193186_41207840	another magnet	0.990	1.012	807	909	0.007	0.038
+FastGA	cmrg-hgsvc	chr19_4153391_4173216	another magnet	1.002	1.047	434	769	0.011	0.003
+FastGA	cmrg-hgsvc	chr19_43504943_43527249	GRCh38 is a magnet	1.003	0.448	810	19468	0.017	0.007
+FastGA	cmrg-hgsvc	chr19_45769699_45782552	another magnet	1.055	1.143	61	156	0.003	0.328
+FastGA	cmrg-hgsvc	chr19_48746700_48757222	another magnet	1.005	1.011	739	648	0.004	0.005
+FastGA	cmrg-hgsvc	chr19_49157741_49211836	another magnet	1.043	0.259	3481	28257	0.015	0.001
+FastGA	cmrg-hgsvc	chr19_50902396_50916581	another magnet	1.070	1.015	61003	1108	0.004	0.008
+FastGA	cmrg-hgsvc	chr19_53879190_53907652	another magnet		0.976	0	58	0.001	
+FastGA	cmrg-hgsvc	chr19_55004436_55038406	another magnet	1.003	0.926	3910	5181	0.020	0.011
+FastGA	cmrg-hgsvc	chr19_55132698_55149206	another magnet	0.965	0.910	335	275	0.004	0.017
+FastGA	cmrg-hgsvc	chr19_55149314_55160337	another magnet	0.852	1.402	24	62	0.057	
+FastGA	cmrg-hgsvc	chr19_55536699_55550317	another magnet	1.134	1.062	543	680	0.006	0.004
+FastGA	cmrg-hgsvc	chr19_7636881_7647873	another magnet	0.980	0.996	298	305	0.002	0.003
+FastGA	cmrg-hgsvc	chr19_912504_924160	another magnet	0.993	0.936	409	378	0.034	0.077
+FastGA	cmrg-hgsvc	chr1_11026523_11047239	another magnet	0.938	0.946	365	475	0.073	0.012
+FastGA	cmrg-hgsvc	chr1_152302165_152325248	another magnet		1.576	0	106	0.004	0.024
+FastGA	cmrg-hgsvc	chr1_154983224_154993225	another magnet			0	0		0.021
+FastGA	cmrg-hgsvc	chr1_155184370_155194793	another magnet	1.269	1.084	248	90	0.068	0.001
+FastGA	cmrg-hgsvc	chr1_161649046_161681047	GRCh38 is a magnet	1.229	0.562	3683	3170	0.397	0.016
+FastGA	cmrg-hgsvc	chr1_23801885_23842277	another magnet	0.982	1.001	920	1490	0.011	0.016
+FastGA	cmrg-hgsvc	chr1_23870391_23916263	another magnet	1.007	0.561	5594	52549	0.015	0.001
+FastGA	cmrg-hgsvc	chr20_45199479_45218502	another magnet	1.115	0.993	62	11	0.000	0.002
+FastGA	cmrg-hgsvc	chr20_63488014_63499185	another magnet	0.952	0.954	548	769	0.024	0.004
+FastGA	cmrg-hgsvc	chr20_64080064_64100643	another magnet	0.777	0.578	835	5876	0.005	0.001
+FastGA	cmrg-hgsvc	chr21_36134856_36146562	another magnet	0.702	1.074	4292	950	0.312	0.003
+FastGA	cmrg-hgsvc	chr21_43034066_43189189	GRCh38 is a magnet	2.661	0.636	12377	7393	0.021	0.008
+FastGA	cmrg-hgsvc	chr21_44012309_44254222	GRCh38 is a magnet	2.098	0.300	61159	13697	0.018	0.007
+FastGA	cmrg-hgsvc	chr21_44094498_44262236	GRCh38 is a magnet	3.008	0.249	59346	12657	0.087	0.008
+FastGA	cmrg-hgsvc	chr21_45981758_46005050	another magnet	1.021	1.009	199	280	0.008	0.003
+FastGA	cmrg-hgsvc	chr22_42082799_42122782	another magnet	1.004	0.981	3917	3180	0.020	0.006
+FastGA	cmrg-hgsvc	chr22_50217689_50245023	another magnet	0.972	1.028	851	982	0.007	0.009
+FastGA	cmrg-hgsvc	chr2_10042741_10054836	another magnet	1.047	1.045	151	1547	0.016	0.038
+FastGA	cmrg-hgsvc	chr2_237485123_237555782	another magnet	1.001	0.975	1698	899	0.003	0.004
+FastGA	cmrg-hgsvc	chr2_70083340_70094359	another magnet			0	0		
+FastGA	cmrg-hgsvc	chr2_74457982_74472528	another magnet		0.973	0	96		0.001
+FastGA	cmrg-hgsvc	chr3_128619528_128681102	another magnet	1.009	0.233	3681	88892	0.016	0.023
+FastGA	cmrg-hgsvc	chr3_195714628_195747397	another magnet	0.945	0.931	2970	5861	0.322	0.340
+FastGA	cmrg-hgsvc	chr3_195739705_195812134	another magnet	1.012	1.013	5081	6975	0.047	0.063
+FastGA	cmrg-hgsvc	chr3_196317962_196338503	another magnet	0.973	0.977	1388	894	0.004	0.005
+FastGA	cmrg-hgsvc	chr3_49358696_49412998	another magnet	1.002	0.996	1579	2868	0.020	0.026
+FastGA	cmrg-hgsvc	chr3_50299522_50314898	another magnet	1.021	0.858	178	30	0.022	0.005
+FastGA	cmrg-hgsvc	chr4_107931549_107953477	another magnet	0.982	0.984	910	1100	0.003	0.013
+FastGA	cmrg-hgsvc	chr4_87607701_87618237	another magnet	0.997	1.010	145	131	0.003	0.002
+FastGA	cmrg-hgsvc	chr5_1253147_1295068	another magnet	1.027	1.007	127	130	0.004	0.020
+FastGA	cmrg-hgsvc	chr5_134601149_134649271	another magnet	0.986	1.033	162	432	0.017	0.094
+FastGA	cmrg-hgsvc	chr5_69415065_69446808	another magnet	1.089	0.989	21609	2145	0.006	0.025
+FastGA	cmrg-hgsvc	chr6_29711814_29738528	another magnet	0.972	0.999	3031	4689	0.009	0.002
+FastGA	cmrg-hgsvc	chr6_30480903_30496852	another magnet	1.008	1.020	681	1438	0.005	0.001
+FastGA	cmrg-hgsvc	chr6_31377181_31387181	another magnet	0.992	0.994	3522	5729	0.001	0.003
+FastGA	cmrg-hgsvc	chr6_32437462_32459814	another magnet	1.014	0.977	4902	8390	0.016	0.095
+FastGA	cmrg-hgsvc	chr6_33061247_33105579	another magnet	1.123		61	0		0.004
+FastGA	cmrg-hgsvc	chr7_980198_991411	another magnet	0.861	0.491	63	1		0.000
+FastGA	cmrg-hgsvc	chr8_143204801_143220980	another magnet	1.000	1.019	577	679	0.004	0.005
+FastGA	cmrg-hgsvc	chr8_81656823_81686331	another magnet	1.190	1.132	63	1		0.002
+FastGA	cmrg-hgsvc	chr9_128702503_128720916	another magnet	1.025	1.027	384	1091	0.022	0.018
+FastGA	cmrg-hgsvc	chr9_136428432_136439870	another magnet	0.961	1.038	929	416	0.008	0.002
+FastGA	cmrg-hgsvc	chr9_137086941_137109198	another magnet	1.053	1.121	881	818	0.002	0.007
+FastGA	cmrg-hgsvc	chr9_137138716_137168756	another magnet	1.033	1.058	1137	592	0.031	0.008
+FastGA	cmrg-hgsvc	chr9_2716310_2730037	GRCh38 is a magnet	0.986	1.139	62	4		0.000
+FastGA	cmrg-hgsvc	chr9_34638133_34651035	another magnet	1.052	1.015	14	189	0.002	
+SYNG	cmrg-hgsvc	chr11_1074875_1110511	another magnet	0.584	0.607	5349	12057	0.002	0.015
+SYNG	cmrg-hgsvc	chr11_14877440_14892231	another magnet	1.043	0.821	374	464	0.000	0.026
+SYNG	cmrg-hgsvc	chr11_306851_330574	GRCh38 is a magnet	0.949	0.884	3953	4036	0.003	0.004
+SYNG	cmrg-hgsvc	chr11_5243656_5256280	another magnet	1.005	0.796	2338	2529	0.001	0.001
+SYNG	cmrg-hgsvc	chr11_62613409_62626017	another magnet	0.797	0.688	1511	4100	0.003	0.085
+SYNG	cmrg-hgsvc	chr11_627187_643988	GRCh38 is a magnet	0.841	0.495	3230	4114	0.014	0.015
+SYNG	cmrg-hgsvc	chr11_64305326_64317990	another magnet	1.283	0.684	761	2509	0.014	0.038
+SYNG	cmrg-hgsvc	chr11_64590641_64602353	another magnet	1.030	0.616	2393	2958	0.000	0.003
+SYNG	cmrg-hgsvc	chr12_132615085_132625582	another magnet	0.922	1.008	480	238	0.001	0.000
+SYNG	cmrg-hgsvc	chr12_132710539_132723521	another magnet	0.900	0.778	2803	2599	0.007	0.001
+SYNG	cmrg-hgsvc	chr12_132768914_132829242	another magnet	0.868	0.941	8566	11121	0.009	0.012
+SYNG	cmrg-hgsvc	chr13_113105788_113121779	another magnet	0.802	0.452	1662	3150	0.006	0.003
+SYNG	cmrg-hgsvc	chr13_113158637_113172386	another magnet	0.953	0.798	1092	2405	0.010	0.007
+SYNG	cmrg-hgsvc	chr14_105140519_105169057	another magnet	1.064	0.895	845	3141	0.000	0.000
+SYNG	cmrg-hgsvc	chr16_1074220_1085094	another magnet	0.887	0.672	886	1274	0.001	0.001
+SYNG	cmrg-hgsvc	chr16_152245_166764	another magnet	0.892	1.627	23	377	0.004	0.005
+SYNG	cmrg-hgsvc	chr16_2088386_2143661	GRCh38 is a magnet	0.573	0.344	881	3103	0.009	0.001
+SYNG	cmrg-hgsvc	chr16_28846421_28874212	another magnet	0.819	0.776	6953	3805	0.013	0.004
+SYNG	cmrg-hgsvc	chr16_30748293_30761591	another magnet	0.906	0.754	667	3437	0.001	0.017
+SYNG	cmrg-hgsvc	chr16_31088411_31106221	another magnet	0.920	0.612	2168	2720	0.020	0.044
+SYNG	cmrg-hgsvc	chr16_76429_86429	another magnet	1.063	0.946	87	2230	0.001	0.005
+SYNG	cmrg-hgsvc	chr16_81081641_81096825	another magnet	0.934	1.035	2491	6441	0.828	0.005
+SYNG	cmrg-hgsvc	chr16_853634_982814	another magnet	0.875	0.695	33014	44488	0.006	0.006
+SYNG	cmrg-hgsvc	chr16_89171748_89195537	another magnet	0.917	0.662	3908	3358	0.001	0.004
+SYNG	cmrg-hgsvc	chr17_3672199_3696240	another magnet	0.888	0.938	6034	5966	0.006	0.008
+SYNG	cmrg-hgsvc	chr17_44067728_44078540	another magnet	0.906	0.723	1370	1479	0.028	0.022
+SYNG	cmrg-hgsvc	chr17_48944926_48968865	another magnet	0.888	0.858	5207	7015	0.020	0.012
+SYNG	cmrg-hgsvc	chr17_4917490_4938650	another magnet	0.910	0.969	2646	2408	0.032	0.020
+SYNG	cmrg-hgsvc	chr17_78108079_78132407	another magnet	0.925	0.771	2468	2184	0.003	0.002
+SYNG	cmrg-hgsvc	chr17_78991716_79010392	another magnet	0.904	0.616	381	226	0.001	0.000
+SYNG	cmrg-hgsvc	chr17_80260866_80414560	another magnet	0.841	0.690	20442	22022	0.006	0.008
+SYNG	cmrg-hgsvc	chr18_77249848_77278080	another magnet	0.970	0.387	2846	5730	0.033	0.005
+SYNG	cmrg-hgsvc	chr19_1608834_1653131	another magnet	1.975	0.178	34	96	0.002	0.005
+SYNG	cmrg-hgsvc	chr19_18529793_18544259	another magnet	1.119	1.125	177	261	0.000	0.000
+SYNG	cmrg-hgsvc	chr19_38319845_38332129	another magnet	0.897	1.275	192	148	0.001	0.000
+SYNG	cmrg-hgsvc	chr19_41082264_41111700	GRCh38 is a magnet	1.033	0.843	516	46	0.005	0.005
+SYNG	cmrg-hgsvc	chr19_41193186_41207840	another magnet	0.905	0.899	3918	3477	0.003	0.007
+SYNG	cmrg-hgsvc	chr19_43504943_43527249	GRCh38 is a magnet	0.985	0.510	3665	7288	0.011	0.009
+SYNG	cmrg-hgsvc	chr19_55132698_55149206	another magnet	1.157		1100	0	0.003	
+SYNG	cmrg-hgsvc	chr19_55149314_55160337	another magnet	0.918	0.033	36	2	0.008	0.002
+SYNG	cmrg-hgsvc	chr19_571180_583493	another magnet			0	0		
+SYNG	cmrg-hgsvc	chr1_155184370_155194793	another magnet	1.229	1.155	266	270	0.000	0.000
+SYNG	cmrg-hgsvc	chr1_59893299_59926773	another magnet	0.920	1.039	261	201	0.000	0.000
+SYNG	cmrg-hgsvc	chr20_63488014_63499185	another magnet	0.974	0.577	1254	892	0.001	0.001
+SYNG	cmrg-hgsvc	chr20_64080064_64100643	another magnet	0.563	0.513	2166	5542	0.007	0.007
+SYNG	cmrg-hgsvc	chr21_34372623_34512210	GRCh38 is a magnet	1.267	0.458	3424	8733	0.000	0.001
+SYNG	cmrg-hgsvc	chr21_36134856_36146562	another magnet	0.965	0.977	4007	3912	0.015	0.016
+SYNG	cmrg-hgsvc	chr21_42879439_42913585	another magnet	0.907	0.938	14160	14159	0.010	0.008
+SYNG	cmrg-hgsvc	chr21_43034066_43189189	GRCh38 is a magnet	2.443	0.181	22134	17894	0.034	0.006
+SYNG	cmrg-hgsvc	chr21_44094498_44262236	another magnet	1.365	0.366	21272	8061	0.002	0.003
+SYNG	cmrg-hgsvc	chr21_45981758_46005050	another magnet	0.587	0.557	799	1021	0.002	0.002
+SYNG	cmrg-hgsvc	chr22_42617768_42649919	another magnet	1.090	1.156	383	592	0.000	0.000
+SYNG	cmrg-hgsvc	chr2_1374066_1544598	another magnet	0.757	0.747	30404	32556	0.002	0.003
+SYNG	cmrg-hgsvc	chr2_237485123_237555782	another magnet	0.976	0.759	3915	3458	0.001	0.006
+SYNG	cmrg-hgsvc	chr2_74457982_74472528	another magnet		1.181	0	1582		0.088
+SYNG	cmrg-hgsvc	chr3_128619528_128681102	GRCh38 is a magnet	1.042	0.590	9691	25880	0.016	0.019
+SYNG	cmrg-hgsvc	chr3_195739705_195812134	another magnet	0.916	0.749	15090	30225	0.032	0.007
+SYNG	cmrg-hgsvc	chr3_196317962_196338503	another magnet	0.862	0.931	5794	2844	0.019	0.004
+SYNG	cmrg-hgsvc	chr3_45823304_45916042	another magnet		0.456	0	391	0.000	0.000
+SYNG	cmrg-hgsvc	chr3_49358696_49412998	another magnet	0.779	0.812	8643	13548	0.019	0.020
+SYNG	cmrg-hgsvc	chr3_49887002_49903873	another magnet	0.871	0.968	2192	1060	0.049	0.008
+SYNG	cmrg-hgsvc	chr3_50299522_50314898	another magnet	0.785	0.269	1724	1405	0.012	0.010
+SYNG	cmrg-hgsvc	chr4_1347208_1396182	another magnet	0.429	1.146	1264	364	0.005	0.006
+SYNG	cmrg-hgsvc	chr4_3463306_3501473	another magnet	0.953	0.919	4911	6083	0.010	0.001
+SYNG	cmrg-hgsvc	chr5_1225381_1246546	another magnet	0.933	1.015	1403	1366	0.004	0.001
+SYNG	cmrg-hgsvc	chr5_1253147_1295068	another magnet	0.557	0.345	745	1280	0.009	0.047
+SYNG	cmrg-hgsvc	chr5_134601149_134649271	another magnet	0.799	0.859	1062	1789	0.054	0.055
+SYNG	cmrg-hgsvc	chr5_137867826_137887851	another magnet	1.419	1.835	20	163	0.019	0.163
+SYNG	cmrg-hgsvc	chr5_1391959_1445440	another magnet	0.957	0.386	2283	2906	0.001	0.008
+SYNG	cmrg-hgsvc	chr5_180601506_180649624	another magnet	0.844	0.673	10765	14206	0.015	0.002
+SYNG	cmrg-hgsvc	chr6_160121815_160158719	another magnet	0.942	0.942	5481	4248	0.003	0.002
+SYNG	cmrg-hgsvc	chr6_29711814_29738528	another magnet	0.948	1.032	6508	10181	0.003	0.004
+SYNG	cmrg-hgsvc	chr6_29863213_29974447	another magnet	1.028	1.014	51769	80486	0.000	0.002
+SYNG	cmrg-hgsvc	chr6_32437462_32459814	another magnet	1.084	0.989	12269	16203	0.004	0.008
+SYNG	cmrg-hgsvc	chr6_32652603_32669077	another magnet	1.021	1.030	14636	5363	0.001	0.000
+SYNG	cmrg-hgsvc	chr6_33111577_33129591	another magnet		0.634	0	9		0.233
+SYNG	cmrg-hgsvc	chr6_73593299_73654009	another magnet	0.979	0.930	17486	11606	0.010	0.003
+SYNG	cmrg-hgsvc	chr7_980198_991411	another magnet		0.500	0	2		0.000
+SYNG	cmrg-hgsvc	chr8_143204801_143220980	another magnet	1.011	0.637	2346	3562	0.010	0.003
+SYNG	cmrg-hgsvc	chr9_128702503_128720916	another magnet	0.967	0.794	1052	7545	0.011	0.021
+SYNG	cmrg-hgsvc	chr9_136428432_136439870	another magnet	0.807	0.962	3222	1424	0.002	0.002
+SYNG	cmrg-hgsvc	chr9_137138716_137168756	another magnet	0.545	1.229	993	711	0.010	0.001
+SYNG	cmrg-hgsvc	chr9_2716310_2730037	another magnet	1.066	1.163	186	16		0.000
+SYNG	cmrg-hgsvc	chr9_34638133_34651035	another magnet	0.563	0.772	1414	1762	0.014	0.003
+wfmash	cmrg-hgsvc	chr10_133402347_133439193	another magnet	1.000	0.614	5778	5474	0.153	0.016
+wfmash	cmrg-hgsvc	chr10_87659401_87747705	another magnet	0.986	0.997	4652	5869	0.004	0.016
+wfmash	cmrg-hgsvc	chr10_88761238_88778242	another magnet	0.991	0.983	448	534	0.004	0.000
+wfmash	cmrg-hgsvc	chr11_1012823_1036718	another magnet	1.102	0.849	126	161441	0.001	0.025
+wfmash	cmrg-hgsvc	chr11_1074875_1110511	another magnet	0.994	1.008	1343	1602	0.005	0.004
+wfmash	cmrg-hgsvc	chr11_26558688_26572263	another magnet	0.977	0.987	624	1105	0.004	0.005
+wfmash	cmrg-hgsvc	chr11_306851_330574	another magnet	0.400	0.931	141827	331818	0.475	1.546
+wfmash	cmrg-hgsvc	chr11_46377296_46387297	another magnet	0.979	0.655	63	1		0.000
+wfmash	cmrg-hgsvc	chr11_62613409_62626017	another magnet	0.978	1.008	152	399	0.016	0.040
+wfmash	cmrg-hgsvc	chr11_64305326_64317990	another magnet	0.998	0.977	263	321	0.001	0.001
+wfmash	cmrg-hgsvc	chr11_64590641_64602353	another magnet	0.986	1.000	851	606	0.002	0.001
+wfmash	cmrg-hgsvc	chr11_65589416_65599628	another magnet	0.955	0.940	877	854	0.004	0.004
+wfmash	cmrg-hgsvc	chr11_69809692_69819692	another magnet	1.055	1.022	1000	1000	0.002	0.004
+wfmash	cmrg-hgsvc	chr12_120978543_121002512	another magnet	1.026	1.058	1519	1560	0.013	0.004
+wfmash	cmrg-hgsvc	chr12_132615085_132625582	another magnet	0.996	1.044	62	2		0.000
+wfmash	cmrg-hgsvc	chr12_132710539_132723521	another magnet	0.999	0.959	720	642	0.019	0.005
+wfmash	cmrg-hgsvc	chr12_132768914_132829242	another magnet	1.003	1.065	2449	4677	0.005	0.009
+wfmash	cmrg-hgsvc	chr12_50110926_50121939	another magnet	0.961	0.970	600	544	0.040	0.010
+wfmash	cmrg-hgsvc	chr12_56711189_56732067	another magnet	0.997	0.957	265	311	0.001	0.035
+wfmash	cmrg-hgsvc	chr12_7188685_7218574	another magnet	1.031	0.930	2373	1997	0.007	0.007
+wfmash	cmrg-hgsvc	chr12_7649329_7677578	another magnet	1.007	1.021	1139	1157	0.026	0.019
+wfmash	cmrg-hgsvc	chr13_113105788_113121779	another magnet	1.014	1.068	228	354	0.001	0.002
+wfmash	cmrg-hgsvc	chr13_113158637_113172386	another magnet	1.063	1.055	410	691	0.005	0.034
+wfmash	cmrg-hgsvc	chr14_105140519_105169057	another magnet	1.036	1.027	1045	1289	0.002	0.004
+wfmash	cmrg-hgsvc	chr16_152245_166764	another magnet	0.948	0.937	205	698	0.030	0.205
+wfmash	cmrg-hgsvc	chr16_28846421_28874212	another magnet	0.936	0.986	1776	735	0.015	0.032
+wfmash	cmrg-hgsvc	chr16_30748293_30761591	another magnet	0.962	0.092	210	29082	0.010	0.016
+wfmash	cmrg-hgsvc	chr16_31088411_31106221	another magnet	0.973	0.881	400	173	0.005	0.023
+wfmash	cmrg-hgsvc	chr16_46689018_46699019	another magnet	1.182	1.060	98	415	0.022	0.013
+wfmash	cmrg-hgsvc	chr16_67429102_67439103	another magnet			0	0		
+wfmash	cmrg-hgsvc	chr16_76429_86429	another magnet	0.998	1.004	480	849	0.002	0.003
+wfmash	cmrg-hgsvc	chr16_89911309_89921548	another magnet	1.139	0.905	121	59	0.003	0.000
+wfmash	cmrg-hgsvc	chr17_3672199_3696240	another magnet	0.967	0.997	1966	1781	0.004	0.017
+wfmash	cmrg-hgsvc	chr17_41035995_41066432	another magnet	1.117	1.079	24	2976	0.003	0.722
+wfmash	cmrg-hgsvc	chr17_4917490_4938650	another magnet	1.002	1.084	604	751	0.006	0.006
+wfmash	cmrg-hgsvc	chr17_78991716_79010392	another magnet	0.993	1.191	442	67	0.001	0.000
+wfmash	cmrg-hgsvc	chr17_81527763_81537763	another magnet	0.987	0.888	88	302	0.003	0.000
+wfmash	cmrg-hgsvc	chr18_653707_673578	another magnet	1.053	0.578	3764	3439	0.098	0.006
+wfmash	cmrg-hgsvc	chr18_77249848_77278080	another magnet	1.038	0.977	1048	691	0.015	0.008
+wfmash	cmrg-hgsvc	chr19_13104441_13118330	another magnet	0.972	0.944	214	231	0.001	0.014
+wfmash	cmrg-hgsvc	chr19_15640638_15665789	another magnet	0.892	1.073	116	192	0.000	0.000
+wfmash	cmrg-hgsvc	chr19_1608834_1653131	another magnet	0.906		55	0		0.001
+wfmash	cmrg-hgsvc	chr19_16478831_16496167	another magnet	0.956	0.961	1271	2088	0.014	0.006
+wfmash	cmrg-hgsvc	chr19_18529793_18544259	another magnet	0.889	0.954	60	148	0.001	0.002
+wfmash	cmrg-hgsvc	chr19_38319845_38332129	another magnet	0.814	1.068	64	70	0.001	0.000
+wfmash	cmrg-hgsvc	chr19_41082264_41111700	another magnet	0.968	0.979	124	8		0.001
+wfmash	cmrg-hgsvc	chr19_41193186_41207840	another magnet	0.991	1.013	807	909	0.007	0.040
+wfmash	cmrg-hgsvc	chr19_4153391_4173216	another magnet	1.003	1.048	434	769	0.011	0.003
+wfmash	cmrg-hgsvc	chr19_43504943_43527249	GRCh38 is a magnet	1.000	0.386	810	22757	0.017	0.007
+wfmash	cmrg-hgsvc	chr19_45769699_45782552	another magnet	1.056	1.143	61	156	0.003	0.328
+wfmash	cmrg-hgsvc	chr19_48746700_48757222	another magnet	1.006	1.011	739	648	0.004	0.005
+wfmash	cmrg-hgsvc	chr19_49157741_49211836	another magnet	1.044	0.219	3481	33386	0.017	0.001
+wfmash	cmrg-hgsvc	chr19_50902396_50916581	another magnet	1.068	1.014	61003	1108	0.004	0.011
+wfmash	cmrg-hgsvc	chr19_53879190_53907652	another magnet		0.977	0	58	0.001	
+wfmash	cmrg-hgsvc	chr19_55004436_55038406	another magnet	1.003	0.936	3920	5496	0.023	0.013
+wfmash	cmrg-hgsvc	chr19_55132698_55149206	another magnet	0.966	0.949	335	312	0.004	0.023
+wfmash	cmrg-hgsvc	chr19_55149314_55160337	another magnet	0.864	1.401	24	62	0.062	
+wfmash	cmrg-hgsvc	chr19_55536699_55550317	another magnet	1.134	1.062	543	680	0.006	0.004
+wfmash	cmrg-hgsvc	chr19_7636881_7647873	another magnet	0.980	0.996	298	305	0.002	0.003
+wfmash	cmrg-hgsvc	chr19_912504_924160	another magnet	1.036	0.933	409	378	0.034	0.077
+wfmash	cmrg-hgsvc	chr1_11026523_11047239	another magnet	0.960	0.956	527	518	0.033	0.012
+wfmash	cmrg-hgsvc	chr1_154983224_154993225	another magnet			0	0		0.021
+wfmash	cmrg-hgsvc	chr1_155184370_155194793	another magnet	0.981	1.080	142	90	0.064	0.001
+wfmash	cmrg-hgsvc	chr1_161649046_161681047	GRCh38 is a magnet	1.213	0.557	3703	3125	0.429	0.019
+wfmash	cmrg-hgsvc	chr1_204188416_204198621	another magnet	1.007	1.048	43	48	0.004	0.000
+wfmash	cmrg-hgsvc	chr1_23801885_23842277	another magnet	0.982	1.001	920	1490	0.013	0.016
+wfmash	cmrg-hgsvc	chr1_23870391_23916263	another magnet	1.006	0.563	5462	52706	0.014	0.002
+wfmash	cmrg-hgsvc	chr20_45199479_45218502	another magnet	1.115	0.988	62	11	0.000	0.002
+wfmash	cmrg-hgsvc	chr20_63488014_63499185	another magnet	0.943	0.959	581	769	0.024	0.005
+wfmash	cmrg-hgsvc	chr20_64080064_64100643	another magnet	0.578	0.543	1357	4832	0.005	0.001
+wfmash	cmrg-hgsvc	chr21_36134856_36146562	another magnet	0.714	1.074	4292	950	0.307	0.003
+wfmash	cmrg-hgsvc	chr21_43034066_43189189	GRCh38 is a magnet	2.608	0.640	11367	7409	0.021	0.008
+wfmash	cmrg-hgsvc	chr21_44012309_44254222	GRCh38 is a magnet	2.107	0.308	60371	13543	0.018	0.007
+wfmash	cmrg-hgsvc	chr21_44094498_44262236	GRCh38 is a magnet	2.995	0.263	59565	12829	0.027	0.009
+wfmash	cmrg-hgsvc	chr21_45981758_46005050	another magnet	1.020	1.006	199	280	0.008	0.003
+wfmash	cmrg-hgsvc	chr22_42082799_42122782	another magnet	1.002	0.983	3969	3221	0.020	0.006
+wfmash	cmrg-hgsvc	chr22_42122284_42152960	another magnet	0.995	0.931	5537	6049	0.076	0.040
+wfmash	cmrg-hgsvc	chr22_50217689_50245023	another magnet	0.969	1.024	851	982	0.007	0.009
+wfmash	cmrg-hgsvc	chr2_10042741_10054836	another magnet	0.996	1.067	308	1502	0.007	0.048
+wfmash	cmrg-hgsvc	chr2_237485123_237555782	another magnet	1.001	0.975	1698	902	0.003	0.004
+wfmash	cmrg-hgsvc	chr2_70083340_70094359	another magnet			0	0		
+wfmash	cmrg-hgsvc	chr2_74457982_74472528	another magnet	0.939	0.978	215	554	0.003	0.044
+wfmash	cmrg-hgsvc	chr3_128619528_128681102	another magnet	1.022	0.281	6232	92830	0.179	0.097
+wfmash	cmrg-hgsvc	chr3_195714628_195747397	another magnet	1.008	0.932	2845	5533	0.358	0.338
+wfmash	cmrg-hgsvc	chr3_195739705_195812134	another magnet	1.015	1.014	4953	7024	0.045	0.067
+wfmash	cmrg-hgsvc	chr3_196317962_196338503	another magnet	0.973	0.976	1388	894	0.004	0.005
+wfmash	cmrg-hgsvc	chr3_49358696_49412998	another magnet	0.995	0.998	1579	2921	0.021	0.026
+wfmash	cmrg-hgsvc	chr3_50299522_50314898	another magnet	1.037	1.876	259	164	0.018	0.003
+wfmash	cmrg-hgsvc	chr4_107931549_107953477	another magnet	0.983	0.985	910	1100	0.003	0.013
+wfmash	cmrg-hgsvc	chr4_87607701_87618237	another magnet	0.996	1.011	145	131	0.003	0.002
+wfmash	cmrg-hgsvc	chr5_1253147_1295068	another magnet	1.060	1.005	188	130	0.004	0.020
+wfmash	cmrg-hgsvc	chr5_134601149_134649271	another magnet	0.986	1.033	162	432	0.017	0.094
+wfmash	cmrg-hgsvc	chr5_69415065_69446808	another magnet	1.088	0.990	21789	2145	0.006	0.025
+wfmash	cmrg-hgsvc	chr6_29711814_29738528	another magnet	0.973	0.998	3041	4750	0.009	0.002
+wfmash	cmrg-hgsvc	chr6_30480903_30496852	another magnet	1.007	1.019	681	1438	0.005	0.001
+wfmash	cmrg-hgsvc	chr6_31377181_31387181	another magnet	0.992	0.994	3522	5729	0.001	0.003
+wfmash	cmrg-hgsvc	chr6_32437462_32459814	another magnet	1.014	0.993	4858	7859	0.015	0.065
+wfmash	cmrg-hgsvc	chr6_33061247_33105579	another magnet	1.123		61	0		0.004
+wfmash	cmrg-hgsvc	chr7_980198_991411	another magnet	0.861	0.491	63	1		0.000
+wfmash	cmrg-hgsvc	chr8_143204801_143220980	another magnet	1.001	1.022	577	679	0.004	0.005
+wfmash	cmrg-hgsvc	chr8_81656823_81686331	another magnet	1.189	1.132	63	1		0.002
+wfmash	cmrg-hgsvc	chr9_128702503_128720916	another magnet	1.030	1.030	384	1031	0.023	0.014
+wfmash	cmrg-hgsvc	chr9_136428432_136439870	another magnet	0.957	1.032	929	416	0.008	0.002
+wfmash	cmrg-hgsvc	chr9_137086941_137109198	another magnet	1.053	1.123	881	814	0.002	0.007
+wfmash	cmrg-hgsvc	chr9_137138716_137168756	another magnet	1.053	1.057	1449	592	0.036	0.008
+wfmash	cmrg-hgsvc	chr9_2716310_2730037	GRCh38 is a magnet	0.986	1.138	62	4		0.000
+wfmash	cmrg-hgsvc	chr9_34638133_34651035	another magnet	1.058	1.016	14	189	0.002	
+COSIGT	cmrg-hprc	chr10_133402347_133439193	another magnet	1.104	0.638	539	846	0.176	0.010
+COSIGT	cmrg-hprc	chr11_1012823_1036718	GRCh38 is a magnet	1.048	0.765	20	43715	0.007	0.059
+COSIGT	cmrg-hprc	chr11_1944140_2045222	GRCh38 is a magnet	1.438	0.671	1253	1366	0.007	0.003
+COSIGT	cmrg-hprc	chr11_64590641_64602353	another magnet	1.011	0.967	140	107	0.002	0.000
+COSIGT	cmrg-hprc	chr12_132615085_132625582	another magnet	1.013		8	0		0.000
+COSIGT	cmrg-hprc	chr12_132710539_132723521	another magnet	0.973	0.934	72	83	0.042	0.001
+COSIGT	cmrg-hprc	chr12_7188685_7218574	another magnet	1.038	0.946	203	191	0.047	0.006
+COSIGT	cmrg-hprc	chr12_7685571_7705950	GRCh38 is a magnet	1.045	0.168	214	6766	0.076	0.003
+COSIGT	cmrg-hprc	chr16_1074220_1085094	another magnet	1.014	1.133	66	48	0.000	0.003
+COSIGT	cmrg-hprc	chr16_28846421_28874212	another magnet	0.896	0.959	186	124	0.012	0.034
+COSIGT	cmrg-hprc	chr16_30748293_30761591	GRCh38 is a magnet	1.003	0.088	179	13850	0.008	0.004
+COSIGT	cmrg-hprc	chr16_46689018_46699019	another magnet	1.232	0.966	82	273	0.018	0.004
+COSIGT	cmrg-hprc	chr16_89171748_89195537	another magnet	0.968	0.953	218	69	0.006	0.006
+COSIGT	cmrg-hprc	chr17_81527763_81537763	another magnet	0.901	0.881	24	93	0.017	0.019
+COSIGT	cmrg-hprc	chr18_79679803_79754510	another magnet	1.057	1.009	939	1018	0.009	0.003
+COSIGT	cmrg-hprc	chr19_10350529_10380572	another magnet	1.065	1.038	97	52	0.003	0.004
+COSIGT	cmrg-hprc	chr19_41082264_41111700	another magnet	0.901		18	0		0.000
+COSIGT	cmrg-hprc	chr19_43504943_43527249	GRCh38 is a magnet	1.002	0.336	397	9205	0.006	0.004
+COSIGT	cmrg-hprc	chr19_45178638_45217668	GRCh38 is a magnet	0.993	0.274	684	12696	0.001	0.005
+COSIGT	cmrg-hprc	chr19_571180_583493	another magnet			0	0		
+COSIGT	cmrg-hprc	chr19_912504_924160	another magnet	1.005	0.882	43	38	0.012	0.029
+COSIGT	cmrg-hprc	chr1_155184370_155194793	another magnet	1.081	1.163	33	45	0.041	0.000
+COSIGT	cmrg-hprc	chr1_161649046_161681047	GRCh38 is a magnet	1.217	0.567	1975	1659	0.421	0.027
+COSIGT	cmrg-hprc	chr20_64080064_64100643	another magnet	0.512	0.504	238	1730	0.010	0.001
+COSIGT	cmrg-hprc	chr21_43034066_43189189	GRCh38 is a magnet	2.599	0.614	3805	2313	0.012	0.005
+COSIGT	cmrg-hprc	chr21_44012309_44254222	GRCh38 is a magnet	2.153	0.320	47412	6855	0.005	0.004
+COSIGT	cmrg-hprc	chr21_44094498_44262236	GRCh38 is a magnet	3.019	0.265	39922	5707	0.006	0.005
+COSIGT	cmrg-hprc	chr2_70083340_70094359	another magnet			0	0		
+COSIGT	cmrg-hprc	chr3_128619528_128681102	GRCh38 is a magnet	0.989	0.286	1355	23967	0.009	0.010
+COSIGT	cmrg-hprc	chr3_195714628_195747397	another magnet	1.111	1.062	354	140	0.411	0.074
+COSIGT	cmrg-hprc	chr3_195739705_195812134	another magnet	0.957	0.908	1379	2069	0.192	0.421
+COSIGT	cmrg-hprc	chr3_50299522_50314898	another magnet	0.986	0.935	42	8	0.007	0.003
+COSIGT	cmrg-hprc	chr4_87607701_87618237	another magnet	0.955	0.969	6	16	0.000	0.007
+COSIGT	cmrg-hprc	chr6_32437462_32459814	another magnet	1.008	0.959	614	1249	0.006	0.057
+COSIGT	cmrg-hprc	chr7_30424527_30478821	another magnet	0.989	0.910	714	430	0.202	0.005
+COSIGT	cmrg-hprc	chr8_143204801_143220980	another magnet	1.024	1.623	93	14	0.010	0.000
+COSIGT	cmrg-hprc	chr9_128702503_128720916	another magnet	0.982	0.999	241	628	0.011	0.003
+FastGA	cmrg-hprc	chr10_133402347_133439193	another magnet	1.045	0.650	3625	3486	0.191	0.015
+FastGA	cmrg-hprc	chr11_26558688_26572263	another magnet	0.975	0.968	363	648	0.004	0.003
+FastGA	cmrg-hprc	chr11_5243656_5256280	another magnet	1.013	0.965	669	907	0.020	0.128
+FastGA	cmrg-hprc	chr11_64590641_64602353	another magnet	1.009	0.954	576	322	0.001	0.001
+FastGA	cmrg-hprc	chr11_69809692_69819692	another magnet	0.946	0.935	577	569	0.002	0.003
+FastGA	cmrg-hprc	chr12_120978543_121002512	another magnet	1.033	1.032	1055	910	0.011	0.002
+FastGA	cmrg-hprc	chr12_132615085_132625582	another magnet	1.044		38	0		0.001
+FastGA	cmrg-hprc	chr12_132710539_132723521	another magnet	0.993	0.982	576	461	0.059	0.003
+FastGA	cmrg-hprc	chr12_132768914_132829242	another magnet	1.032	0.987	2188	3605	0.017	0.083
+FastGA	cmrg-hprc	chr12_50110926_50121939	another magnet	0.948	0.957	369	326	0.016	0.004
+FastGA	cmrg-hprc	chr12_7188685_7218574	another magnet	1.031	0.944	1472	1093	0.005	0.008
+FastGA	cmrg-hprc	chr13_113105788_113121779	another magnet	1.001	1.069	124	221	0.001	0.000
+FastGA	cmrg-hprc	chr13_113158637_113172386	another magnet	0.985	0.995	255	416	0.002	0.009
+FastGA	cmrg-hprc	chr16_1074220_1085094	another magnet	1.059	1.076	255	291	0.002	0.002
+FastGA	cmrg-hprc	chr16_152245_166764	another magnet	0.928	0.909	121	422	0.001	0.012
+FastGA	cmrg-hprc	chr16_28846421_28874212	another magnet	0.880	0.983	1014	722	0.012	0.037
+FastGA	cmrg-hprc	chr16_30748293_30761591	another magnet	0.989	0.090	202	14429	0.010	0.004
+FastGA	cmrg-hprc	chr16_31088411_31106221	another magnet	0.941	0.867	271	97	0.004	0.015
+FastGA	cmrg-hprc	chr16_46689018_46699019	another magnet	1.232	0.965	78	273	0.015	0.004
+FastGA	cmrg-hprc	chr16_67429102_67439103	GRCh38 is a magnet			0	0		
+FastGA	cmrg-hprc	chr16_76429_86429	another magnet	0.942	1.005	301	490	0.002	0.004
+FastGA	cmrg-hprc	chr16_89911309_89921548	another magnet	1.165	0.863	76	37	0.000	0.000
+FastGA	cmrg-hprc	chr17_3672199_3696240	another magnet	0.955	0.976	1106	1186	0.003	0.004
+FastGA	cmrg-hprc	chr17_4917490_4938650	another magnet	0.982	0.985	337	491	0.003	0.046
+FastGA	cmrg-hprc	chr17_4947593_4959828	another magnet	0.994	0.944	183	117	0.000	0.001
+FastGA	cmrg-hprc	chr17_78991716_79010392	another magnet	0.990	1.114	260	43	0.000	0.000
+FastGA	cmrg-hprc	chr17_81527763_81537763	another magnet	0.942	0.879	47	172	0.002	0.009
+FastGA	cmrg-hprc	chr18_79679803_79754510	another magnet	1.067	0.996	9029	4994	0.132	0.004
+FastGA	cmrg-hprc	chr19_15640638_15665789	another magnet	0.960	1.053	73	110	0.000	0.000
+FastGA	cmrg-hprc	chr19_41082264_41111700	another magnet	0.955	1.000	75	7	0.000	0.000
+FastGA	cmrg-hprc	chr19_41193186_41207840	another magnet	0.995	0.976	486	558	0.005	0.027
+FastGA	cmrg-hprc	chr19_43504943_43527249	GRCh38 is a magnet	1.002	0.420	570	11539	0.007	0.003
+FastGA	cmrg-hprc	chr19_48746700_48757222	another magnet	0.999	1.009	457	404	0.002	0.003
+FastGA	cmrg-hprc	chr19_48944121_48963861	another magnet	0.973	1.001	505	700	0.003	0.009
+FastGA	cmrg-hprc	chr19_51345169_51366444	another magnet	1.013	1.002	1361	1479	0.003	0.003
+FastGA	cmrg-hprc	chr19_55149314_55160337	another magnet		1.016	0	24		0.052
+FastGA	cmrg-hprc	chr1_11026523_11047239	another magnet	0.926	0.938	294	426	0.022	0.011
+FastGA	cmrg-hprc	chr1_154983224_154993225	another magnet		1.010	0	14		0.092
+FastGA	cmrg-hprc	chr1_155184370_155194793	another magnet	1.049	1.158	54	53	0.021	0.000
+FastGA	cmrg-hprc	chr1_161649046_161681047	GRCh38 is a magnet	1.185	0.572	2208	1851	0.353	0.025
+FastGA	cmrg-hprc	chr20_45199479_45218502	another magnet	1.144	1.117	38	4		0.000
+FastGA	cmrg-hprc	chr20_63488014_63499185	another magnet	0.930	0.945	345	548	0.065	0.001
+FastGA	cmrg-hprc	chr20_64080064_64100643	another magnet	0.837	0.564	435	1632	0.007	0.001
+FastGA	cmrg-hprc	chr21_36134856_36146562	another magnet	0.640	0.992	3318	1077	0.369	0.076
+FastGA	cmrg-hprc	chr21_42879439_42913585	another magnet	1.024	1.031	1807	2090	0.007	0.007
+FastGA	cmrg-hprc	chr21_43034066_43189189	GRCh38 is a magnet	2.652	0.720	7337	4479	0.013	0.005
+FastGA	cmrg-hprc	chr21_44012309_44254222	GRCh38 is a magnet	2.078	0.325	59126	8070	0.010	0.003
+FastGA	cmrg-hprc	chr21_44094498_44262236	another magnet	2.940	0.274	58785	7532	0.015	0.005
+FastGA	cmrg-hprc	chr2_10042741_10054836	another magnet	0.999	1.135	166	928	0.003	0.032
+FastGA	cmrg-hprc	chr2_237485123_237555782	another magnet	1.011	0.995	1055	561	0.001	0.001
+FastGA	cmrg-hprc	chr2_70083340_70094359	another magnet			0	0		
+FastGA	cmrg-hprc	chr2_74457982_74472528	another magnet			0	0		
+FastGA	cmrg-hprc	chr3_195714628_195747397	another magnet	1.125	1.083	591	641	0.365	0.073
+FastGA	cmrg-hprc	chr3_195739705_195812134	another magnet	1.036	1.023	2978	3975	0.041	0.054
+FastGA	cmrg-hprc	chr3_196317962_196338503	another magnet	0.950	0.954	892	542	0.002	0.004
+FastGA	cmrg-hprc	chr3_50299522_50314898	another magnet	1.060	0.889	108	26	0.000	0.002
+FastGA	cmrg-hprc	chr4_625584_671025	another magnet	1.053	0.954	154	192	0.000	0.003
+FastGA	cmrg-hprc	chr4_87607701_87618237	another magnet	1.045	0.965	76	83	0.001	0.002
+FastGA	cmrg-hprc	chr5_134601149_134649271	another magnet	0.960	0.997	102	255	0.009	0.011
+FastGA	cmrg-hprc	chr6_29711814_29738528	another magnet	0.978	0.997	2209	2519	0.009	0.001
+FastGA	cmrg-hprc	chr6_32437462_32459814	another magnet	1.016	0.958	2424	5100	0.007	0.053
+FastGA	cmrg-hprc	chr6_33061247_33105579	another magnet	1.129		38	0		0.003
+FastGA	cmrg-hprc	chr8_143204801_143220980	another magnet	0.964	0.952	964	1380	0.064	0.104
+FastGA	cmrg-hprc	chr9_128702503_128720916	another magnet	0.982	0.999	241	628	0.011	0.003
+FastGA	cmrg-hprc	chr9_136428432_136439870	another magnet	0.951	1.000	538	249	0.004	0.002
+FastGA	cmrg-hprc	chr9_137138716_137168756	another magnet	0.987	0.959	695	386	0.019	0.003
+FastGA	cmrg-hprc	chr9_2716310_2730037	another magnet	0.981	1.046	38	1		0.000
+FastGA	cmrg-hprc	chr9_34638133_34651035	another magnet	1.064	0.977	11	112	0.000	0.021
+SYNG	cmrg-hprc	chr11_1074875_1110511	another magnet	0.669	0.609	3398	7006	0.003	0.014
+SYNG	cmrg-hprc	chr11_14877440_14892231	another magnet	1.138	0.824	212	309	0.001	0.012
+SYNG	cmrg-hprc	chr11_62613409_62626017	another magnet	0.763	0.675	1309	2485	0.006	0.123
+SYNG	cmrg-hprc	chr11_627187_643988	GRCh38 is a magnet	0.813	0.517	2035	3196	0.002	0.016
+SYNG	cmrg-hprc	chr11_64590641_64602353	another magnet	1.009	0.623	1675	1630	0.000	0.002
+SYNG	cmrg-hprc	chr12_132615085_132625582	another magnet	0.943	1.133	276	112	0.002	0.000
+SYNG	cmrg-hprc	chr13_113105788_113121779	another magnet	0.803	0.440	900	2057	0.006	0.004
+SYNG	cmrg-hprc	chr13_113158637_113172386	another magnet	0.949	0.802	688	1487	0.013	0.003
+SYNG	cmrg-hprc	chr16_28846421_28874212	another magnet	0.828	0.785	3727	3463	0.011	0.005
+SYNG	cmrg-hprc	chr16_30748293_30761591	another magnet	0.921	0.749	534	2087	0.002	0.001
+SYNG	cmrg-hprc	chr16_31088411_31106221	another magnet	0.921	0.606	1670	1651	0.060	0.053
+SYNG	cmrg-hprc	chr16_76429_86429	another magnet	0.886	0.816	656	1465	0.006	0.001
+SYNG	cmrg-hprc	chr16_853634_982814	GRCh38 is a magnet	0.890	0.699	23300	28249	0.006	0.005
+SYNG	cmrg-hprc	chr17_3672199_3696240	another magnet	0.889	0.934	3716	3512	0.006	0.008
+SYNG	cmrg-hprc	chr17_48944926_48968865	another magnet	0.910	0.888	3039	4245	0.016	0.013
+SYNG	cmrg-hprc	chr17_78108079_78132407	another magnet	0.932	0.833	1480	1148	0.003	0.002
+SYNG	cmrg-hprc	chr17_78991716_79010392	another magnet	0.926	0.666	225	127	0.001	0.001
+SYNG	cmrg-hprc	chr17_81527763_81537763	another magnet	0.582	0.690	701	1662	0.002	0.001
+SYNG	cmrg-hprc	chr18_77249848_77278080	another magnet	0.965	0.244	1983	6808	0.046	0.007
+SYNG	cmrg-hprc	chr19_1608834_1653131	another magnet	0.887	0.166	158	156	0.005	0.008
+SYNG	cmrg-hprc	chr19_41082264_41111700	another magnet	1.048	0.983	296	33	0.070	0.002
+SYNG	cmrg-hprc	chr19_43504943_43527249	another magnet	0.984	0.496	2582	4414	0.010	0.006
+SYNG	cmrg-hprc	chr19_55004436_55038406	another magnet	0.899	0.939	8150	8995	0.006	0.005
+SYNG	cmrg-hprc	chr1_152302165_152325248	another magnet	1.048	0.999	50	66	0.000	0.002
+SYNG	cmrg-hprc	chr1_155184370_155194793	another magnet	1.118	1.234	185	159	0.000	0.000
+SYNG	cmrg-hprc	chr1_155277463_155289848	another magnet	0.993	1.026	210	146	0.000	0.029
+SYNG	cmrg-hprc	chr1_215005775_215237179	another magnet	0.969	0.898	19586	27785	0.002	0.004
+SYNG	cmrg-hprc	chr20_63343223_63378401	GRCh38 is a magnet	0.872	0.629	4157	6605	0.002	0.002
+SYNG	cmrg-hprc	chr20_64080064_64100643	another magnet	0.515	0.380	1427	4438	0.004	0.005
+SYNG	cmrg-hprc	chr21_42879439_42913585	another magnet	0.918	0.934	7648	9536	0.006	0.004
+SYNG	cmrg-hprc	chr21_43034066_43189189	GRCh38 is a magnet	2.311	0.166	14482	10827	0.027	0.003
+SYNG	cmrg-hprc	chr21_44094498_44262236	another magnet	1.278	0.334	14529	5694	0.001	0.001
+SYNG	cmrg-hprc	chr2_237485123_237555782	another magnet	0.975	0.798	2404	2075	0.000	0.006
+SYNG	cmrg-hprc	chr3_128619528_128681102	GRCh38 is a magnet	1.008	0.604	8008	14861	0.011	0.009
+SYNG	cmrg-hprc	chr3_196317962_196338503	another magnet	1.065	1.074	1237	479	0.027	0.002
+SYNG	cmrg-hprc	chr3_45823304_45916042	another magnet		0.391	0	251	0.000	0.000
+SYNG	cmrg-hprc	chr3_49358696_49412998	another magnet	0.791	0.817	4727	8918	0.021	0.022
+SYNG	cmrg-hprc	chr3_50299522_50314898	another magnet	0.829	0.285	1056	859	0.008	0.003
+SYNG	cmrg-hprc	chr4_1347208_1396182	another magnet	0.447	1.170	765	215	0.007	0.001
+SYNG	cmrg-hprc	chr5_1253147_1295068	another magnet	0.599	0.378	428	749	0.007	0.051
+SYNG	cmrg-hprc	chr5_1391959_1445440	another magnet	0.981	0.432	1369	1826	0.001	0.007
+SYNG	cmrg-hprc	chr5_69415065_69446808	another magnet	0.977	0.853	4280	6269	0.005	0.007
+SYNG	cmrg-hprc	chr7_980198_991411	another magnet	0.600	0.533	100	4	0.195	0.000
+SYNG	cmrg-hprc	chr8_143204801_143220980	GRCh38 is a magnet	1.109	0.629	2198	3208	0.009	0.003
+SYNG	cmrg-hprc	chr9_128702503_128720916	another magnet	0.993	0.778	678	4632	0.010	0.022
+SYNG	cmrg-hprc	chr9_136428432_136439870	another magnet	0.814	0.940	1885	877	0.001	0.000
+SYNG	cmrg-hprc	chr9_137138716_137168756	another magnet	0.680	0.757	2380	1855	0.006	0.000
+SYNG	cmrg-hprc	chr9_2716310_2730037	another magnet	1.069	0.905	114	4		0.000
+wfmash	cmrg-hprc	chr10_133402347_133439193	another magnet	1.023	0.591	4285	3926	0.178	0.012
+wfmash	cmrg-hprc	chr11_26558688_26572263	another magnet	0.978	0.971	408	689	0.003	0.003
+wfmash	cmrg-hprc	chr11_64590641_64602353	another magnet	1.007	0.953	576	322	0.001	0.001
+wfmash	cmrg-hprc	chr11_69809692_69819692	another magnet	0.946	0.935	577	569	0.002	0.003
+wfmash	cmrg-hprc	chr12_120978543_121002512	another magnet	1.033	1.048	1055	740	0.011	0.002
+wfmash	cmrg-hprc	chr12_132615085_132625582	another magnet	1.046		38	0		0.001
+wfmash	cmrg-hprc	chr12_132710539_132723521	another magnet	1.000	0.993	543	429	0.061	0.003
+wfmash	cmrg-hprc	chr12_132768914_132829242	another magnet	0.993	1.008	1862	3013	0.003	0.004
+wfmash	cmrg-hprc	chr12_50110926_50121939	another magnet	0.948	0.957	369	326	0.016	0.004
+wfmash	cmrg-hprc	chr12_7188685_7218574	another magnet	1.030	0.944	1472	1093	0.004	0.008
+wfmash	cmrg-hprc	chr13_113105788_113121779	another magnet	1.003	1.071	124	221	0.001	0.000
+wfmash	cmrg-hprc	chr13_113158637_113172386	another magnet	0.986	0.995	255	416	0.002	0.011
+wfmash	cmrg-hprc	chr16_152245_166764	another magnet	0.929	0.909	121	422	0.001	0.012
+wfmash	cmrg-hprc	chr16_28846421_28874212	another magnet	0.885	0.987	986	701	0.012	0.031
+wfmash	cmrg-hprc	chr16_30748293_30761591	GRCh38 is a magnet	0.990	0.073	195	16747	0.008	0.004
+wfmash	cmrg-hprc	chr16_31088411_31106221	another magnet	0.941	0.867	271	97	0.004	0.015
+wfmash	cmrg-hprc	chr16_46689018_46699019	another magnet	1.232	0.965	82	273	0.018	0.004
+wfmash	cmrg-hprc	chr16_67429102_67439103	GRCh38 is a magnet			0	0		
+wfmash	cmrg-hprc	chr16_76429_86429	another magnet	0.945	1.003	277	490	0.001	0.004
+wfmash	cmrg-hprc	chr16_89911309_89921548	another magnet	1.162	0.861	76	37	0.000	0.000
+wfmash	cmrg-hprc	chr17_3672199_3696240	another magnet	0.949	0.971	1700	1890	0.002	0.003
+wfmash	cmrg-hprc	chr17_4947593_4959828	another magnet	0.994	0.944	183	117	0.000	0.001
+wfmash	cmrg-hprc	chr17_78991716_79010392	another magnet	0.994	1.119	260	43	0.000	0.000
+wfmash	cmrg-hprc	chr17_81527763_81537763	another magnet	0.879	0.851	56	206	0.014	0.013
+wfmash	cmrg-hprc	chr19_15640638_15665789	another magnet	0.959	1.053	73	110	0.000	0.000
+wfmash	cmrg-hprc	chr19_41082264_41111700	another magnet	0.956	1.002	75	7	0.000	0.000
+wfmash	cmrg-hprc	chr19_41193186_41207840	another magnet	0.995	0.976	486	558	0.005	0.027
+wfmash	cmrg-hprc	chr19_43504943_43527249	GRCh38 is a magnet	1.004	0.426	570	12189	0.007	0.003
+wfmash	cmrg-hprc	chr19_48746700_48757222	another magnet	1.003	1.019	457	404	0.002	0.003
+wfmash	cmrg-hprc	chr19_48944121_48963861	another magnet	0.974	0.989	505	736	0.003	0.009
+wfmash	cmrg-hprc	chr19_51345169_51366444	another magnet	1.020	1.016	1396	1584	0.003	0.003
+wfmash	cmrg-hprc	chr19_55149314_55160337	another magnet		1.047	0	2265		0.026
+wfmash	cmrg-hprc	chr1_11026523_11047239	another magnet	0.929	0.946	294	407	0.022	0.006
+wfmash	cmrg-hprc	chr1_154983224_154993225	another magnet		1.011	0	14		0.092
+wfmash	cmrg-hprc	chr1_155184370_155194793	another magnet	1.049	1.163	56	53	0.016	0.000
+wfmash	cmrg-hprc	chr1_161649046_161681047	GRCh38 is a magnet	1.204	0.571	2256	1866	0.401	0.024
+wfmash	cmrg-hprc	chr20_45199479_45218502	another magnet	1.144	1.117	38	4		0.000
+wfmash	cmrg-hprc	chr20_63488014_63499185	another magnet	0.923	0.946	329	520	0.006	0.002
+wfmash	cmrg-hprc	chr20_64080064_64100643	another magnet	0.516	0.513	890	5708	0.008	0.001
+wfmash	cmrg-hprc	chr21_36134856_36146562	another magnet	0.638	0.994	3138	670	0.358	0.013
+wfmash	cmrg-hprc	chr21_42879439_42913585	another magnet	1.025	1.031	1807	2090	0.007	0.007
+wfmash	cmrg-hprc	chr21_43034066_43189189	GRCh38 is a magnet	2.661	0.689	7313	4418	0.012	0.005
+wfmash	cmrg-hprc	chr21_44012309_44254222	GRCh38 is a magnet	2.083	0.338	58946	7997	0.005	0.004
+wfmash	cmrg-hprc	chr21_44094498_44262236	another magnet	2.937	0.286	59531	7901	0.007	0.005
+wfmash	cmrg-hprc	chr2_10042741_10054836	another magnet	0.998	1.133	166	928	0.003	0.032
+wfmash	cmrg-hprc	chr2_237485123_237555782	another magnet	1.011	0.995	1055	561	0.001	0.001
+wfmash	cmrg-hprc	chr2_70083340_70094359	another magnet			0	0		
+wfmash	cmrg-hprc	chr2_74457982_74472528	another magnet	0.981	0.982	110	406	0.003	0.061
+wfmash	cmrg-hprc	chr3_195714628_195747397	another magnet	1.165	1.101	661	838	0.374	0.088
+wfmash	cmrg-hprc	chr3_195739705_195812134	another magnet	1.040	1.021	3030	4096	0.041	0.049
+wfmash	cmrg-hprc	chr3_196317962_196338503	another magnet	0.947	0.952	929	546	0.002	0.005
+wfmash	cmrg-hprc	chr3_50299522_50314898	another magnet	1.024	0.884	117	27	0.006	0.002
+wfmash	cmrg-hprc	chr4_625584_671025	another magnet	1.052	0.953	154	192	0.000	0.003
+wfmash	cmrg-hprc	chr4_87607701_87618237	another magnet	1.060	0.973	76	83	0.001	0.002
+wfmash	cmrg-hprc	chr5_134601149_134649271	another magnet	0.961	0.998	102	255	0.009	0.011
+wfmash	cmrg-hprc	chr6_29711814_29738528	another magnet	0.978	0.997	2209	2519	0.009	0.001
+wfmash	cmrg-hprc	chr6_33061247_33105579	another magnet	1.130		38	0		0.003
+wfmash	cmrg-hprc	chr8_143204801_143220980	another magnet	1.007	0.716	590	2915	0.012	0.009
+wfmash	cmrg-hprc	chr9_128702503_128720916	another magnet	0.985	0.999	274	628	0.012	0.003
+wfmash	cmrg-hprc	chr9_136428432_136439870	another magnet	0.951	1.000	538	249	0.004	0.002
+wfmash	cmrg-hprc	chr9_137138716_137168756	another magnet	0.951	0.958	899	386	0.028	0.003
+wfmash	cmrg-hprc	chr9_2716310_2730037	another magnet	0.982	1.046	38	1		0.000
+wfmash	cmrg-hprc	chr9_34638133_34651035	another magnet	1.062	0.970	11	112	0.000	0.021
+COSIGT	cmrg-new	chr10_133362485_133373566	another magnet	1.071	1.016	36	132	0.031	0.000
+COSIGT	cmrg-new	chr10_133440691_133588901	another magnet	1.157	0.966	1113	1446	0.224	0.139
+COSIGT	cmrg-new	chr11_1012823_1036718	another magnet	1.130	0.790	25	54123	0.005	1.514
+COSIGT	cmrg-new	chr11_1157953_1201138	another magnet	1.014	1.001	176	275	0.002	0.046
+COSIGT	cmrg-new	chr11_1944140_2045222	GRCh38 is a magnet	1.400	0.639	1250	1144	0.113	0.091
+COSIGT	cmrg-new	chr11_26558688_26572263	another magnet	0.956	0.959	61	113	0.123	0.000
+COSIGT	cmrg-new	chr11_47354860_47378547	GRCh38 is a magnet	0.991	0.083	553	35536	0.010	0.013
+COSIGT	cmrg-new	chr11_62613409_62626017	another magnet	0.928	1.012	23	42	0.052	0.030
+COSIGT	cmrg-new	chr11_64590641_64602353	another magnet	0.977	0.982	214	119	0.000	0.001
+COSIGT	cmrg-new	chr12_132615085_132625582	another magnet	1.037		10	0		0.005
+COSIGT	cmrg-new	chr12_132710539_132723521	another magnet	0.978	0.909	119	63	0.200	0.091
+COSIGT	cmrg-new	chr12_50110926_50121939	another magnet	0.993	0.976	75	33	0.057	0.005
+COSIGT	cmrg-new	chr12_7188685_7218574	another magnet	1.072	0.984	302	133	0.002	0.033
+COSIGT	cmrg-new	chr12_7685571_7705950	GRCh38 is a magnet	1.073	0.162	484	14544	0.080	0.022
+COSIGT	cmrg-new	chr13_113105788_113121779	another magnet	0.952	1.064	25	46	0.030	0.000
+COSIGT	cmrg-new	chr13_113158637_113172386	another magnet	0.954	1.008	52	78	0.172	0.147
+COSIGT	cmrg-new	chr16_2088386_2143661	another magnet	0.951	2.557	227	1401	0.061	0.189
+COSIGT	cmrg-new	chr16_28846421_28874212	another magnet	0.972	1.052	208	189	0.026	0.041
+COSIGT	cmrg-new	chr16_30748293_30761591	GRCh38 is a magnet	0.970	0.078	170	14135	0.010	0.003
+COSIGT	cmrg-new	chr16_46689018_46699019	another magnet	1.233	1.041	70	245	0.016	0.118
+COSIGT	cmrg-new	chr16_67429102_67439103	another magnet			0	0		
+COSIGT	cmrg-new	chr16_88382959_88440797	another magnet	0.954	1.035	1471	3171	0.189	0.005
+COSIGT	cmrg-new	chr16_89171748_89195537	another magnet	0.966	0.987	210	125	0.056	0.008
+COSIGT	cmrg-new	chr16_89266801_89491286	another magnet	0.993	0.924	549	255	0.231	0.082
+COSIGT	cmrg-new	chr17_1742836_1755268	another magnet	0.987	0.972	9195	36	0.415	0.015
+COSIGT	cmrg-new	chr17_2303383_2325260	another magnet	1.089	1.132	45	62	0.026	0.000
+COSIGT	cmrg-new	chr17_28506243_28539033	another magnet	0.999	1.009	74	106	0.003	0.008
+COSIGT	cmrg-new	chr17_41035995_41066432	another magnet	0.612	1.100	4	12	0.135	
+COSIGT	cmrg-new	chr17_44067728_44078540	another magnet	1.124	1.078	42	23	0.007	0.003
+COSIGT	cmrg-new	chr17_78991716_79010392	another magnet	1.005	1.219	98	15	0.000	0.000
+COSIGT	cmrg-new	chr17_81527763_81537763	another magnet	0.127	0.534	68	531	0.008	0.173
+COSIGT	cmrg-new	chr19_18529793_18544259	another magnet	0.781	0.967	7	21	0.000	0.000
+COSIGT	cmrg-new	chr19_2425625_2462270	another magnet	0.884	0.900	82	96	0.000	0.020
+COSIGT	cmrg-new	chr19_41082264_41111700	another magnet	0.961	1.234	12	1		0.000
+COSIGT	cmrg-new	chr19_41114282_41147719	another magnet	0.997	1.053	96	215	0.041	0.010
+COSIGT	cmrg-new	chr19_43504943_43527249	GRCh38 is a magnet	1.016	0.327	422	9844	0.011	0.037
+COSIGT	cmrg-new	chr19_45178638_45217668	GRCh38 is a magnet	1.053	0.263	635	14906	0.118	0.023
+COSIGT	cmrg-new	chr19_45769699_45782552	another magnet	1.003	1.298	7	15	0.000	0.301
+COSIGT	cmrg-new	chr19_53787724_53824410	another magnet	0.935	0.891	696	542	0.070	0.036
+COSIGT	cmrg-new	chr19_53879190_53907652	another magnet		0.895	0	8	0.000	
+COSIGT	cmrg-new	chr19_55149314_55160337	another magnet	0.986	1.333	1	71	0.173	0.091
+COSIGT	cmrg-new	chr19_55536699_55550317	another magnet	1.166	1.047	113	74	0.008	0.034
+COSIGT	cmrg-new	chr1_11842027_11853319	another magnet	1.106	1.075	30	38	0.016	0.246
+COSIGT	cmrg-new	chr1_152302165_152325248	another magnet		1.635	0	12	0.000	0.000
+COSIGT	cmrg-new	chr1_155184370_155194793	another magnet	1.066	1.108	541	120	0.206	0.764
+COSIGT	cmrg-new	chr1_161649046_161681047	GRCh38 is a magnet	1.207	0.589	1325	1075	0.510	0.042
+COSIGT	cmrg-new	chr1_196855840_196962559	another magnet	0.989	0.981	523	1327	0.017	0.029
+COSIGT	cmrg-new	chr1_204188416_204198621	another magnet	1.189	0.840	8	7	0.026	0.011
+COSIGT	cmrg-new	chr1_23801885_23842277	another magnet	0.967	1.019	172	176	0.014	0.033
+COSIGT	cmrg-new	chr1_23870391_23916263	another magnet	1.013	0.558	1168	10592	0.023	0.004
+COSIGT	cmrg-new	chr20_45199479_45218502	another magnet	1.199		6	0		0.000
+COSIGT	cmrg-new	chr20_64080064_64100643	another magnet	0.957	0.998	63	79	0.038	0.002
+COSIGT	cmrg-new	chr21_34372623_34512210	GRCh38 is a magnet	1.494	0.754	1377	860	0.343	0.044
+COSIGT	cmrg-new	chr21_36134856_36146562	another magnet	0.734	1.092	430	136	0.280	0.000
+COSIGT	cmrg-new	chr21_44012309_44254222	GRCh38 is a magnet	2.173	0.282	13925	3458	0.073	0.036
+COSIGT	cmrg-new	chr21_44094498_44262236	GRCh38 is a magnet	3.072	0.248	12972	2478	0.100	0.044
+COSIGT	cmrg-new	chr22_50217689_50245023	another magnet	0.997	0.958	113	152	0.056	0.019
+COSIGT	cmrg-new	chr2_10042741_10054836	another magnet	1.028	1.083	13	219	0.008	0.010
+COSIGT	cmrg-new	chr2_237485123_237555782	another magnet	0.935	1.193	71	78	0.049	0.107
+COSIGT	cmrg-new	chr2_43831942_43882988	another magnet	0.800	0.931	17	45	0.001	0.004
+COSIGT	cmrg-new	chr2_70083340_70094359	another magnet			0	0		
+COSIGT	cmrg-new	chr2_74457982_74472528	another magnet	0.957	0.978	48	110	0.008	0.082
+COSIGT	cmrg-new	chr3_128619528_128681102	GRCh38 is a magnet	1.012	0.263	1542	30423	0.015	0.022
+COSIGT	cmrg-new	chr3_195714628_195747397	another magnet	0.988	1.013	650	1231	0.337	0.425
+COSIGT	cmrg-new	chr3_196317962_196338503	another magnet	0.984	0.923	325	220	0.026	0.058
+COSIGT	cmrg-new	chr3_49358696_49412998	another magnet	1.025	0.995	221	538	0.014	0.057
+COSIGT	cmrg-new	chr3_50299522_50314898	another magnet	1.414	1.822	151	50	0.010	0.152
+COSIGT	cmrg-new	chr4_1056228_1113598	another magnet	1.052	0.991	913	1915	0.010	0.012
+COSIGT	cmrg-new	chr6_149746804_149815050	another magnet	1.037	0.780	649	1884	0.043	0.012
+COSIGT	cmrg-new	chr6_29711814_29738528	another magnet	1.012	1.088	932	1446	0.006	0.000
+COSIGT	cmrg-new	chr6_30480903_30496852	another magnet	1.052	1.016	78	115	0.005	0.000
+COSIGT	cmrg-new	chr6_32437462_32459814	another magnet	0.938	0.990	1043	2536	0.005	0.042
+COSIGT	cmrg-new	chr7_100727171_100797797	another magnet	1.107	1.058	477	166	0.015	0.078
+COSIGT	cmrg-new	chr7_30424527_30478821	another magnet	1.004	0.922	1290	699	0.317	0.023
+COSIGT	cmrg-new	chr8_81656823_81686331	another magnet	0.947		6	0		0.000
+COSIGT	cmrg-new	chr9_128702503_128720916	another magnet	1.036	1.010	208	568	0.022	0.007
+COSIGT	cmrg-new	chr9_136428432_136439870	another magnet	0.949	1.039	90	57	0.002	0.040
+COSIGT	cmrg-new	chr9_137138716_137168756	another magnet	1.085	1.132	280	70	0.013	0.262
+COSIGT	cmrg-new	chr9_34638133_34651035	another magnet		0.962	0	18	0.134	
+FastGA	cmrg-new	chr10_101354033_101557321	another magnet	1.003	0.994	5407	2829	0.020	0.011
+FastGA	cmrg-new	chr10_133362485_133373566	another magnet	1.042	1.049	226	530	0.016	0.057
+FastGA	cmrg-new	chr10_133440691_133588901	another magnet	1.119	0.947	4813	5301	0.213	0.255
+FastGA	cmrg-new	chr10_88761238_88778242	another magnet	0.999	1.010	241	279	0.006	0.023
+FastGA	cmrg-new	chr10_95036744_95069563	another magnet	1.073	0.959	79	99	0.071	0.001
+FastGA	cmrg-new	chr11_1012823_1036718	another magnet	1.094	0.786	72	19501	0.016	0.041
+FastGA	cmrg-new	chr11_1944140_2045222	another magnet	1.442	0.661	3104	3265	0.149	0.095
+FastGA	cmrg-new	chr11_26558688_26572263	another magnet	0.949	0.964	320	573	0.030	0.113
+FastGA	cmrg-new	chr11_46377296_46387297	another magnet	0.928		34	0		0.000
+FastGA	cmrg-new	chr11_62613409_62626017	another magnet	0.916	1.009	108	218	0.041	0.031
+FastGA	cmrg-new	chr11_64305326_64317990	another magnet	0.846	0.849	771	1357	0.061	0.148
+FastGA	cmrg-new	chr11_64590641_64602353	another magnet	0.990	0.988	511	294	0.017	0.011
+FastGA	cmrg-new	chr11_65589416_65599628	another magnet	0.939	0.924	495	421	0.001	0.002
+FastGA	cmrg-new	chr11_69809692_69819692	another magnet	1.074	0.977	521	525	0.001	0.004
+FastGA	cmrg-new	chr12_132615085_132625582	another magnet	1.048		34	0		0.001
+FastGA	cmrg-new	chr12_132710539_132723521	another magnet	0.978	0.968	429	329	0.057	0.057
+FastGA	cmrg-new	chr12_40393267_40570832	another magnet	0.986	1.062	6217	120491	0.168	0.032
+FastGA	cmrg-new	chr12_50110926_50121939	another magnet	0.967	0.972	321	263	0.032	0.007
+FastGA	cmrg-new	chr12_7188685_7218574	another magnet	1.052	0.955	1368	983	0.095	0.027
+FastGA	cmrg-new	chr12_7649329_7677578	another magnet	1.007	0.975	720	523	0.106	0.022
+FastGA	cmrg-new	chr12_7685571_7705950	another magnet	1.057	0.054	806	19375	0.113	0.042
+FastGA	cmrg-new	chr13_113158637_113172386	another magnet	1.049	1.017	207	388	0.084	0.045
+FastGA	cmrg-new	chr14_105140519_105169057	another magnet	1.035	1.005	620	824	0.027	0.013
+FastGA	cmrg-new	chr16_152245_166764	another magnet	0.947	0.907	102	350	0.031	0.011
+FastGA	cmrg-new	chr16_28846421_28874212	another magnet	0.927	1.014	863	633	0.015	0.033
+FastGA	cmrg-new	chr16_30748293_30761591	another magnet	0.972	0.145	174	10396	0.010	0.003
+FastGA	cmrg-new	chr16_31088411_31106221	another magnet	0.947	0.855	241	88	0.006	0.012
+FastGA	cmrg-new	chr16_46689018_46699019	another magnet	1.233	1.041	70	245	0.016	0.118
+FastGA	cmrg-new	chr16_67429102_67439103	another magnet			0	0		
+FastGA	cmrg-new	chr16_76429_86429	another magnet	0.976	1.003	251	265	0.277	0.332
+FastGA	cmrg-new	chr16_88382959_88440797	another magnet	0.952	1.039	2242	6541	0.104	0.034
+FastGA	cmrg-new	chr16_89266801_89491286	another magnet	1.000	0.954	1785	1264	0.150	0.084
+FastGA	cmrg-new	chr16_89911309_89921548	another magnet	1.142	0.861	68	33	0.031	0.000
+FastGA	cmrg-new	chr17_2303383_2325260	another magnet	1.099	1.009	310	13630	0.023	0.028
+FastGA	cmrg-new	chr17_44067728_44078540	another magnet	1.091	0.984	195	113	0.014	0.011
+FastGA	cmrg-new	chr17_4917490_4938650	another magnet	0.984	1.050	331	420	0.006	0.036
+FastGA	cmrg-new	chr17_78991716_79010392	another magnet	1.003	1.186	232	38	0.000	0.000
+FastGA	cmrg-new	chr17_81527763_81537763	another magnet	1.010	0.885	41	152	0.033	0.190
+FastGA	cmrg-new	chr19_13104441_13118330	another magnet	0.933	0.894	117	106	0.078	0.075
+FastGA	cmrg-new	chr19_16478831_16496167	another magnet	0.964	0.984	688	1029	0.012	0.007
+FastGA	cmrg-new	chr19_17812734_17824853	another magnet	0.993	1.020	810	511	0.138	0.082
+FastGA	cmrg-new	chr19_18529793_18544259	another magnet	0.805	0.959	31	84	0.001	0.171
+FastGA	cmrg-new	chr19_2425625_2462270	another magnet	0.871	0.883	121	146	0.020	0.026
+FastGA	cmrg-new	chr19_38319845_38332129	another magnet	0.804	1.055	31	39	0.000	0.000
+FastGA	cmrg-new	chr19_41082264_41111700	another magnet	0.935	0.812	67	4	0.000	0.063
+FastGA	cmrg-new	chr19_41114282_41147719	another magnet	1.027	0.996	484	837	0.073	0.070
+FastGA	cmrg-new	chr19_41193186_41207840	another magnet	0.997	0.940	420	479	0.085	0.033
+FastGA	cmrg-new	chr19_43504943_43527249	GRCh38 is a magnet	1.024	0.428	528	10658	0.011	0.031
+FastGA	cmrg-new	chr19_44911033_44953999	another magnet	0.978	0.661	3172	5369	0.088	0.051
+FastGA	cmrg-new	chr19_45769699_45782552	another magnet	1.069	1.160	32	98	0.006	0.376
+FastGA	cmrg-new	chr19_48746700_48757222	another magnet	0.963	0.990	406	352	0.076	0.101
+FastGA	cmrg-new	chr19_55004436_55038406	another magnet	0.972	0.931	2299	3163	0.059	0.072
+FastGA	cmrg-new	chr19_55132698_55149206	another magnet	0.954	0.875	268	184	0.024	0.059
+FastGA	cmrg-new	chr19_55149314_55160337	another magnet	0.857	1.387	28	32	0.048	0.000
+FastGA	cmrg-new	chr19_55536699_55550317	another magnet	1.122	1.057	372	358	0.023	0.070
+FastGA	cmrg-new	chr19_571180_583493	another magnet			0	0		
+FastGA	cmrg-new	chr19_58479512_58512413	another magnet	0.980	1.013	743	875	0.053	0.110
+FastGA	cmrg-new	chr19_912504_924160	another magnet	0.976	0.927	251	201	0.040	0.104
+FastGA	cmrg-new	chr1_1020120_1058573	another magnet	0.986	0.992	1026	2641	0.042	0.199
+FastGA	cmrg-new	chr1_11026523_11047239	another magnet	0.909	0.932	179	302	0.120	0.063
+FastGA	cmrg-new	chr1_11842027_11853319	another magnet	1.159	1.177	171	160	0.031	0.159
+FastGA	cmrg-new	chr1_154983224_154993225	another magnet			0	0		0.026
+FastGA	cmrg-new	chr1_155184370_155194793	another magnet	1.057	1.174	94	45	0.081	0.035
+FastGA	cmrg-new	chr1_161649046_161681047	GRCh38 is a magnet	1.201	0.567	1987	1697	0.424	0.033
+FastGA	cmrg-new	chr1_196855840_196962559	another magnet	0.995	0.984	2896	3181	0.018	0.056
+FastGA	cmrg-new	chr1_204188416_204198621	another magnet	1.053	1.026	27	21	0.230	0.175
+FastGA	cmrg-new	chr1_23870391_23916263	another magnet	0.992	0.549	4169	31136	0.028	0.005
+FastGA	cmrg-new	chr20_45199479_45218502	another magnet	1.207	0.507	34	6		0.000
+FastGA	cmrg-new	chr20_63488014_63499185	another magnet	0.940	0.940	300	451	0.038	0.028
+FastGA	cmrg-new	chr20_64080064_64100643	another magnet	0.786	0.589	457	3446	0.022	0.024
+FastGA	cmrg-new	chr21_36134856_36146562	another magnet	0.696	1.071	2685	539	0.299	0.007
+FastGA	cmrg-new	chr21_42879439_42913585	another magnet	1.026	1.033	1518	1804	0.012	0.009
+FastGA	cmrg-new	chr21_44012309_44254222	another magnet	1.983	0.303	33948	7280	0.091	0.042
+FastGA	cmrg-new	chr21_44094498_44262236	another magnet	2.935	0.253	33379	6728	0.239	0.057
+FastGA	cmrg-new	chr22_50217689_50245023	another magnet	0.979	1.002	455	537	0.053	0.035
+FastGA	cmrg-new	chr2_10042741_10054836	another magnet	1.040	1.114	75	860	0.013	0.028
+FastGA	cmrg-new	chr2_241188509_241226226	another magnet	1.023	0.926	833	1338	0.125	0.027
+FastGA	cmrg-new	chr2_70083340_70094359	another magnet			0	0		
+FastGA	cmrg-new	chr2_74457982_74472528	another magnet		0.942	0	60		0.000
+FastGA	cmrg-new	chr3_133400056_133475222	another magnet	0.920	0.940	2375	2998	0.147	0.270
+FastGA	cmrg-new	chr3_195714628_195747397	another magnet	0.975	0.946	1444	2998	0.268	0.256
+FastGA	cmrg-new	chr3_196317962_196338503	another magnet	0.972	0.951	756	481	0.019	0.051
+FastGA	cmrg-new	chr3_45823304_45916042	another magnet		1.261	0	34	0.000	
+FastGA	cmrg-new	chr3_49358696_49412998	another magnet	1.012	1.004	712	1731	0.018	0.029
+FastGA	cmrg-new	chr3_50299522_50314898	another magnet	1.043	0.835	96	19	0.000	0.018
+FastGA	cmrg-new	chr4_1056228_1113598	another magnet	1.039	0.994	3642	5900	0.010	0.029
+FastGA	cmrg-new	chr4_107931549_107953477	another magnet	0.962	0.976	398	666	0.035	0.015
+FastGA	cmrg-new	chr4_3463306_3501473	another magnet	1.033	0.979	1394	1237	0.060	0.070
+FastGA	cmrg-new	chr4_73431138_73456174	another magnet	1.027	0.974	392	589	0.034	0.035
+FastGA	cmrg-new	chr4_87607701_87618237	another magnet	1.031	0.982	67	74	0.002	0.084
+FastGA	cmrg-new	chr4_8845418_8872268	GRCh38 is a magnet	1.016	1.076	414	371	0.008	0.048
+FastGA	cmrg-new	chr5_134601149_134649271	another magnet	0.966	1.000	82	260	0.033	0.047
+FastGA	cmrg-new	chr5_69415065_69446808	another magnet	1.062	0.969	13458	1176	0.003	0.023
+FastGA	cmrg-new	chr6_149746804_149815050	another magnet	1.023	0.786	2427	9590	0.048	0.024
+FastGA	cmrg-new	chr6_160121815_160158719	another magnet	0.974	0.958	1087	682	0.109	0.038
+FastGA	cmrg-new	chr6_169215764_169254044	another magnet	1.014	0.999	502	442	0.056	0.056
+FastGA	cmrg-new	chr6_30480903_30496852	another magnet	1.014	1.019	359	717	0.004	0.001
+FastGA	cmrg-new	chr6_32437462_32459814	another magnet	1.017	0.972	2209	4834	0.012	0.090
+FastGA	cmrg-new	chr6_33061247_33105579	another magnet	1.122		34	0		0.002
+FastGA	cmrg-new	chr7_100727171_100797797	another magnet	1.077	1.064	2128	783	0.021	0.061
+FastGA	cmrg-new	chr7_980198_991411	another magnet	0.866	0.390	34	2		0.000
+FastGA	cmrg-new	chr8_81656823_81686331	another magnet	1.085		34	0		0.002
+FastGA	cmrg-new	chr9_128702503_128720916	another magnet	1.031	1.011	208	601	0.020	0.007
+FastGA	cmrg-new	chr9_136428432_136439870	another magnet	0.937	1.005	466	220	0.029	0.043
+FastGA	cmrg-new	chr9_137138716_137168756	another magnet	1.024	1.065	620	275	0.033	0.113
+FastGA	cmrg-new	chr9_2716310_2730037	GRCh38 is a magnet	1.031	0.338	34	3		0.000
+FastGA	cmrg-new	chr9_34638133_34651035	another magnet	1.048	1.020	5	100	0.044	0.042
+SYNG	cmrg-new	chr11_14877440_14892231	another magnet	1.155	0.813	192	277	0.001	0.016
+SYNG	cmrg-new	chr11_26558688_26572263	another magnet	0.915	0.956	911	1518	0.034	0.058
+SYNG	cmrg-new	chr11_5243656_5256280	another magnet	1.014	0.798	1124	1421	0.018	0.086
+SYNG	cmrg-new	chr11_62613409_62626017	another magnet	0.744	0.669	1102	2215	0.014	0.119
+SYNG	cmrg-new	chr11_64305326_64317990	another magnet	1.300	0.665	460	1344	0.027	0.039
+SYNG	cmrg-new	chr12_132615085_132625582	another magnet	0.950	1.171	256	95	0.006	0.015
+SYNG	cmrg-new	chr12_132710539_132723521	another magnet	0.880	0.827	1686	1329	0.042	0.065
+SYNG	cmrg-new	chr12_7188685_7218574	another magnet	0.887	0.930	4826	3338	0.011	0.012
+SYNG	cmrg-new	chr12_7649329_7677578	another magnet	0.910	0.887	3023	2791	0.045	0.025
+SYNG	cmrg-new	chr13_113105788_113121779	another magnet	0.753	0.452	912	1840	0.011	0.012
+SYNG	cmrg-new	chr13_113158637_113172386	another magnet	0.991	0.773	557	1358	0.087	0.040
+SYNG	cmrg-new	chr14_105140519_105169057	another magnet	1.046	0.900	509	1988	0.019	0.008
+SYNG	cmrg-new	chr16_152245_166764	another magnet	0.938	1.414	2	238	0.004	0.052
+SYNG	cmrg-new	chr16_2088386_2143661	GRCh38 is a magnet	0.567	0.343	1014	3499	0.043	0.026
+SYNG	cmrg-new	chr16_28846421_28874212	another magnet	0.801	0.753	3487	3319	0.016	0.014
+SYNG	cmrg-new	chr16_30748293_30761591	another magnet	0.871	0.753	495	1876	0.012	0.044
+SYNG	cmrg-new	chr16_31088411_31106221	another magnet	0.934	0.603	1294	1401	0.027	0.048
+SYNG	cmrg-new	chr16_46689018_46699019	another magnet	0.977	0.680	290	1711	0.001	0.096
+SYNG	cmrg-new	chr16_81081641_81096825	another magnet	0.822	1.027	1268	3472	0.682	0.005
+SYNG	cmrg-new	chr16_88382959_88440797	another magnet	0.921	0.860	6037	10126	0.070	0.031
+SYNG	cmrg-new	chr16_89171748_89195537	another magnet	0.921	0.659	2274	1843	0.078	0.015
+SYNG	cmrg-new	chr16_89266801_89491286	another magnet	0.858	0.798	6270	4379	0.110	0.076
+SYNG	cmrg-new	chr17_2303383_2325260	another magnet	1.138	0.316	611	1437	0.041	0.038
+SYNG	cmrg-new	chr17_28506243_28539033	another magnet	0.887	1.016	1074	1522	0.011	0.018
+SYNG	cmrg-new	chr17_4917490_4938650	another magnet	0.927	0.940	1440	1368	0.053	0.072
+SYNG	cmrg-new	chr17_78991716_79010392	another magnet	0.902	0.622	204	122	0.006	0.001
+SYNG	cmrg-new	chr19_17812734_17824853	another magnet	0.896	0.898	2745	1477	0.100	0.020
+SYNG	cmrg-new	chr19_2425625_2462270	another magnet	0.905	0.967	277	319	0.049	0.098
+SYNG	cmrg-new	chr19_38319845_38332129	another magnet	0.871	1.310	93	83	0.000	0.000
+SYNG	cmrg-new	chr19_41082264_41111700	GRCh38 is a magnet	0.984	0.694	272	23	0.114	0.078
+SYNG	cmrg-new	chr19_41193186_41207840	another magnet	0.898	0.862	2078	1865	0.046	0.015
+SYNG	cmrg-new	chr19_43504943_43527249	another magnet	0.979	0.490	2404	3917	0.015	0.024
+SYNG	cmrg-new	chr19_45178638_45217668	GRCh38 is a magnet	0.970	0.523	4220	6073	0.102	0.076
+SYNG	cmrg-new	chr19_49157741_49211836	another magnet	0.836	0.675	10435	4155	0.210	0.019
+SYNG	cmrg-new	chr19_55132698_55149206	another magnet	1.119		931	0	0.012	
+SYNG	cmrg-new	chr19_55536699_55550317	another magnet	1.169		1152	0	0.051	
+SYNG	cmrg-new	chr19_5993164_6199572	another magnet	0.886	0.669	8793	12390	0.060	0.063
+SYNG	cmrg-new	chr19_912504_924160	another magnet	0.894	0.808	287	713	0.028	0.075
+SYNG	cmrg-new	chr1_152302165_152325248	another magnet	0.912	0.984	44	62	0.000	0.003
+SYNG	cmrg-new	chr1_155184370_155194793	another magnet	1.064	1.266	179	135	0.000	0.033
+SYNG	cmrg-new	chr1_161649046_161681047	another magnet	1.028	1.069	437	1531	0.050	0.039
+SYNG	cmrg-new	chr1_167430640_167518610	another magnet	0.836	0.904	4859	6653	0.111	0.151
+SYNG	cmrg-new	chr1_204188416_204198621	another magnet	1.027	0.514	102	1145	0.037	0.157
+SYNG	cmrg-new	chr1_215005775_215237179	another magnet	0.920	0.957	18277	18647	0.070	0.112
+SYNG	cmrg-new	chr1_225401502_225428925	another magnet	0.926	1.037	674	857	0.025	0.040
+SYNG	cmrg-new	chr1_23870391_23916263	another magnet	1.007	0.919	10414	25425	0.017	0.050
+SYNG	cmrg-new	chr1_6424776_6461652	another magnet		0.418	0	94	0.000	0.357
+SYNG	cmrg-new	chr20_63488014_63499185	another magnet	0.960	0.559	658	539	0.017	0.016
+SYNG	cmrg-new	chr20_64080064_64100643	another magnet	0.533	0.500	1047	3131	0.016	0.008
+SYNG	cmrg-new	chr21_34372623_34512210	another magnet	1.226	0.420	1872	4592	0.106	0.049
+SYNG	cmrg-new	chr21_36134856_36146562	another magnet	1.033	0.948	1935	2261	0.056	0.013
+SYNG	cmrg-new	chr21_42879439_42913585	another magnet	0.911	0.931	6662	8239	0.010	0.010
+SYNG	cmrg-new	chr21_43034066_43189189	GRCh38 is a magnet	2.843	0.169	13507	9606	0.701	0.165
+SYNG	cmrg-new	chr22_42617768_42649919	another magnet	1.111	1.094	178	329	0.131	0.067
+SYNG	cmrg-new	chr22_50059391_50085426	another magnet	0.820	0.767	1555	1509	0.023	0.011
+SYNG	cmrg-new	chr22_50217689_50245023	another magnet	0.869	0.799	2918	3335	0.048	0.047
+SYNG	cmrg-new	chr2_10042741_10054836	another magnet	0.937	1.011	877	2051	0.007	0.035
+SYNG	cmrg-new	chr2_74457982_74472528	another magnet		1.118	0	1002		0.123
+SYNG	cmrg-new	chr3_128619528_128681102	GRCh38 is a magnet	1.046	0.585	4955	13159	0.019	0.027
+SYNG	cmrg-new	chr3_196317962_196338503	another magnet	0.852	0.916	3183	1512	0.038	0.033
+SYNG	cmrg-new	chr3_45823304_45916042	another magnet		0.392	0	224	0.000	0.008
+SYNG	cmrg-new	chr3_49358696_49412998	another magnet	0.795	0.809	3896	8399	0.028	0.044
+SYNG	cmrg-new	chr3_50299522_50314898	another magnet	0.824	0.277	917	789	0.016	0.017
+SYNG	cmrg-new	chr4_1056228_1113598	another magnet	0.954	1.017	6170	13324	0.005	0.021
+SYNG	cmrg-new	chr4_107931549_107953477	another magnet	0.859	0.808	1682	2611	0.031	0.026
+SYNG	cmrg-new	chr4_1347208_1396182	another magnet	0.429	1.187	722	197	0.046	0.056
+SYNG	cmrg-new	chr4_336432_430334	another magnet	0.770	0.903	329	711	0.014	0.083
+SYNG	cmrg-new	chr4_73431138_73456174	another magnet	1.031	0.931	743	1487	0.017	0.067
+SYNG	cmrg-new	chr4_8845418_8872268	GRCh38 is a magnet	0.952	1.008	900	805	0.018	0.031
+SYNG	cmrg-new	chr5_134601149_134649271	another magnet	0.775	0.824	561	1163	0.085	0.054
+SYNG	cmrg-new	chr6_149746804_149815050	another magnet	0.886	0.929	8662	18247	0.013	0.025
+SYNG	cmrg-new	chr6_160121815_160158719	another magnet	0.934	0.888	3142	2097	0.122	0.051
+SYNG	cmrg-new	chr6_33111577_33129591	another magnet		0.703	0	6		0.253
+SYNG	cmrg-new	chr7_100727171_100797797	another magnet	0.934	0.865	3171	3177	0.028	0.037
+SYNG	cmrg-new	chr7_980198_991411	another magnet		0.522	0	4		0.000
+SYNG	cmrg-new	chr8_94127162_94217303	another magnet	0.903	0.876	8018	7998	0.052	0.048
+SYNG	cmrg-new	chr9_128702503_128720916	another magnet	1.017	0.772	578	4183	0.011	0.033
+SYNG	cmrg-new	chr9_136428432_136439870	another magnet	0.791	0.922	1636	772	0.044	0.055
+SYNG	cmrg-new	chr9_137086941_137109198	another magnet	1.187	0.947	267	790	0.010	0.006
+SYNG	cmrg-new	chr9_137138716_137168756	another magnet	0.681	1.121	509	246	0.028	0.160
+SYNG	cmrg-new	chr9_2716310_2730037	another magnet	1.125	0.306	102	12		0.000
+SYNG	cmrg-new	chr9_34638133_34651035	another magnet	0.615	0.757	757	911	0.075	0.002
+wfmash	cmrg-new	chr10_101354033_101557321	another magnet	0.998	0.994	5491	2829	0.017	0.011
+wfmash	cmrg-new	chr10_133362485_133373566	another magnet	1.043	1.051	226	530	0.016	0.058
+wfmash	cmrg-new	chr10_133402347_133439193	another magnet	1.066	0.593	3073	3143	0.235	0.019
+wfmash	cmrg-new	chr10_133440691_133588901	another magnet	1.119	0.947	4787	5277	0.212	0.255
+wfmash	cmrg-new	chr10_95036744_95069563	another magnet	1.073	0.959	79	99	0.071	0.001
+wfmash	cmrg-new	chr11_1012823_1036718	another magnet	1.120	0.795	72	90218	0.017	0.045
+wfmash	cmrg-new	chr11_1944140_2045222	another magnet	1.498	0.653	3194	3322	0.148	0.092
+wfmash	cmrg-new	chr11_26558688_26572263	another magnet	0.949	0.964	320	573	0.030	0.113
+wfmash	cmrg-new	chr11_306851_330574	another magnet	0.417	0.914	67961	184350	0.484	1.547
+wfmash	cmrg-new	chr11_46377296_46387297	another magnet	0.930		34	0		0.000
+wfmash	cmrg-new	chr11_62613409_62626017	another magnet	0.912	1.009	108	218	0.042	0.031
+wfmash	cmrg-new	chr11_64305326_64317990	another magnet	1.005	0.959	156	168	0.018	0.002
+wfmash	cmrg-new	chr11_64590641_64602353	another magnet	0.990	0.987	511	294	0.017	0.011
+wfmash	cmrg-new	chr11_65589416_65599628	another magnet	0.939	0.924	495	421	0.001	0.002
+wfmash	cmrg-new	chr11_69809692_69819692	another magnet	1.075	0.979	521	525	0.001	0.004
+wfmash	cmrg-new	chr12_132615085_132625582	another magnet	1.045		34	0		0.001
+wfmash	cmrg-new	chr12_132710539_132723521	another magnet	0.979	0.970	429	329	0.057	0.057
+wfmash	cmrg-new	chr12_40393267_40570832	another magnet	1.000	1.063	5029	130442	0.062	0.004
+wfmash	cmrg-new	chr12_50110926_50121939	another magnet	0.967	0.972	321	263	0.032	0.007
+wfmash	cmrg-new	chr12_7188685_7218574	another magnet	1.042	0.943	1352	957	0.004	0.015
+wfmash	cmrg-new	chr12_7649329_7677578	another magnet	0.999	0.970	786	550	0.111	0.023
+wfmash	cmrg-new	chr12_7685571_7705950	another magnet	1.059	0.092	773	22510	0.105	0.048
+wfmash	cmrg-new	chr13_113158637_113172386	another magnet	1.049	1.017	207	388	0.084	0.045
+wfmash	cmrg-new	chr14_105140519_105169057	another magnet	1.035	1.004	620	824	0.027	0.013
+wfmash	cmrg-new	chr16_152245_166764	another magnet	0.934	0.900	102	383	0.030	0.011
+wfmash	cmrg-new	chr16_28846421_28874212	another magnet	0.932	1.008	870	624	0.014	0.034
+wfmash	cmrg-new	chr16_30748293_30761591	another magnet	0.967	0.092	174	15700	0.009	0.003
+wfmash	cmrg-new	chr16_31088411_31106221	another magnet	0.948	0.856	241	88	0.006	0.013
+wfmash	cmrg-new	chr16_46689018_46699019	another magnet	1.233	1.041	70	245	0.016	0.118
+wfmash	cmrg-new	chr16_67429102_67439103	another magnet			0	0		
+wfmash	cmrg-new	chr16_76429_86429	another magnet	0.826	0.931	251	453	0.234	0.307
+wfmash	cmrg-new	chr16_88382959_88440797	another magnet	0.946	1.046	2311	7595	0.080	0.034
+wfmash	cmrg-new	chr16_89266801_89491286	another magnet	1.000	0.954	1785	1264	0.150	0.084
+wfmash	cmrg-new	chr16_89911309_89921548	another magnet	1.143	0.862	68	33	0.031	0.000
+wfmash	cmrg-new	chr17_2303383_2325260	another magnet	1.100	1.039	310	238	0.170	0.023
+wfmash	cmrg-new	chr17_41035995_41066432	another magnet	0.671	1.027	13	2008	0.093	0.724
+wfmash	cmrg-new	chr17_44067728_44078540	another magnet	1.091	0.984	195	113	0.014	0.011
+wfmash	cmrg-new	chr17_4917490_4938650	another magnet	0.986	1.051	331	420	0.006	0.036
+wfmash	cmrg-new	chr17_78991716_79010392	another magnet	1.002	1.185	232	38	0.000	0.000
+wfmash	cmrg-new	chr17_81527763_81537763	another magnet	1.006	0.889	41	152	0.033	0.191
+wfmash	cmrg-new	chr19_13104441_13118330	another magnet	0.933	0.894	117	106	0.078	0.075
+wfmash	cmrg-new	chr19_16478831_16496167	another magnet	0.965	0.987	740	1058	0.013	0.007
+wfmash	cmrg-new	chr19_17812734_17824853	another magnet	0.993	1.020	810	511	0.138	0.082
+wfmash	cmrg-new	chr19_18529793_18544259	another magnet	0.803	0.957	31	84	0.001	0.171
+wfmash	cmrg-new	chr19_38319845_38332129	another magnet	0.804	1.055	31	39	0.000	0.000
+wfmash	cmrg-new	chr19_41082264_41111700	another magnet	0.937	0.811	67	4	0.000	0.063
+wfmash	cmrg-new	chr19_41114282_41147719	another magnet	1.025	0.990	498	868	0.073	0.069
+wfmash	cmrg-new	chr19_41193186_41207840	another magnet	0.997	0.940	420	479	0.085	0.034
+wfmash	cmrg-new	chr19_43504943_43527249	GRCh38 is a magnet	1.020	0.369	528	12461	0.011	0.031
+wfmash	cmrg-new	chr19_44911033_44953999	another magnet	0.977	0.671	3172	5527	0.088	0.051
+wfmash	cmrg-new	chr19_45769699_45782552	another magnet	1.069	1.160	32	98	0.006	0.376
+wfmash	cmrg-new	chr19_48746700_48757222	another magnet	0.964	0.991	406	352	0.076	0.102
+wfmash	cmrg-new	chr19_55004436_55038406	another magnet	0.979	0.937	2312	3363	0.066	0.073
+wfmash	cmrg-new	chr19_55132698_55149206	another magnet	0.956	0.916	268	211	0.024	0.062
+wfmash	cmrg-new	chr19_55149314_55160337	another magnet	0.876	1.385	28	32	0.058	0.000
+wfmash	cmrg-new	chr19_55536699_55550317	another magnet	1.122	1.058	372	358	0.023	0.070
+wfmash	cmrg-new	chr19_571180_583493	another magnet			0	0		
+wfmash	cmrg-new	chr19_58479512_58512413	another magnet	0.980	1.013	743	875	0.053	0.110
+wfmash	cmrg-new	chr19_912504_924160	another magnet	1.020	0.927	251	201	0.040	0.104
+wfmash	cmrg-new	chr1_1020120_1058573	another magnet	0.979	0.992	1026	2642	0.042	0.189
+wfmash	cmrg-new	chr1_11026523_11047239	another magnet	0.922	0.930	227	338	0.049	0.043
+wfmash	cmrg-new	chr1_11842027_11853319	another magnet	1.153	1.177	171	160	0.031	0.159
+wfmash	cmrg-new	chr1_154983224_154993225	another magnet			0	0		0.025
+wfmash	cmrg-new	chr1_155184370_155194793	another magnet	0.930	1.171	63	45	0.062	0.035
+wfmash	cmrg-new	chr1_161649046_161681047	GRCh38 is a magnet	1.191	0.567	1997	1660	0.454	0.038
+wfmash	cmrg-new	chr1_196855840_196962559	another magnet	0.991	0.985	3296	3453	0.017	0.058
+wfmash	cmrg-new	chr1_23870391_23916263	another magnet	0.992	0.552	4102	31246	0.028	0.006
+wfmash	cmrg-new	chr20_45199479_45218502	another magnet	1.205	0.507	34	6		0.000
+wfmash	cmrg-new	chr20_63488014_63499185	another magnet	0.927	0.946	318	451	0.037	0.029
+wfmash	cmrg-new	chr20_64080064_64100643	another magnet	0.577	0.531	763	2834	0.022	0.024
+wfmash	cmrg-new	chr21_36134856_36146562	another magnet	0.710	1.070	2685	539	0.294	0.007
+wfmash	cmrg-new	chr21_42879439_42913585	another magnet	1.026	1.034	1518	1804	0.012	0.009
+wfmash	cmrg-new	chr21_44012309_44254222	another magnet	1.995	0.313	33512	7193	0.092	0.044
+wfmash	cmrg-new	chr21_44094498_44262236	another magnet	2.922	0.270	33504	6831	0.201	0.061
+wfmash	cmrg-new	chr22_50217689_50245023	another magnet	0.976	0.998	455	537	0.053	0.035
+wfmash	cmrg-new	chr2_10042741_10054836	another magnet	0.954	1.143	151	832	0.006	0.037
+wfmash	cmrg-new	chr2_241188509_241226226	another magnet	1.030	0.933	860	1440	0.125	0.027
+wfmash	cmrg-new	chr2_70083340_70094359	another magnet			0	0		
+wfmash	cmrg-new	chr2_74457982_74472528	another magnet	0.961	0.986	99	354	0.003	0.064
+wfmash	cmrg-new	chr3_133400056_133475222	another magnet	0.914	0.940	2103	2927	0.150	0.289
+wfmash	cmrg-new	chr3_196317962_196338503	another magnet	0.973	0.952	756	481	0.019	0.051
+wfmash	cmrg-new	chr3_45823304_45916042	another magnet		1.260	0	34	0.000	
+wfmash	cmrg-new	chr3_49358696_49412998	another magnet	1.004	1.006	712	1763	0.018	0.028
+wfmash	cmrg-new	chr3_50299522_50314898	another magnet	1.039	1.889	137	95	0.012	0.009
+wfmash	cmrg-new	chr4_1056228_1113598	another magnet	1.038	0.993	3668	5991	0.010	0.029
+wfmash	cmrg-new	chr4_107931549_107953477	another magnet	0.963	0.976	398	666	0.035	0.015
+wfmash	cmrg-new	chr4_3463306_3501473	another magnet	1.008	0.976	1797	1412	0.043	0.068
+wfmash	cmrg-new	chr4_73431138_73456174	another magnet	1.027	0.974	392	589	0.034	0.035
+wfmash	cmrg-new	chr4_87607701_87618237	another magnet	1.029	0.978	67	74	0.002	0.084
+wfmash	cmrg-new	chr4_8845418_8872268	GRCh38 is a magnet	1.016	1.076	414	371	0.008	0.048
+wfmash	cmrg-new	chr5_134601149_134649271	another magnet	0.966	1.000	82	260	0.033	0.047
+wfmash	cmrg-new	chr5_69415065_69446808	another magnet	1.060	0.969	13570	1176	0.003	0.023
+wfmash	cmrg-new	chr6_149746804_149815050	another magnet	1.021	0.786	2407	9590	0.047	0.022
+wfmash	cmrg-new	chr6_160121815_160158719	another magnet	0.975	0.959	1087	682	0.109	0.038
+wfmash	cmrg-new	chr6_169215764_169254044	another magnet	1.014	0.999	502	442	0.056	0.056
+wfmash	cmrg-new	chr6_30480903_30496852	another magnet	1.014	1.018	359	717	0.004	0.001
+wfmash	cmrg-new	chr6_32437462_32459814	another magnet	1.018	0.988	2190	4516	0.012	0.066
+wfmash	cmrg-new	chr6_33061247_33105579	another magnet	1.122		34	0		0.002
+wfmash	cmrg-new	chr7_100727171_100797797	another magnet	1.073	1.056	2056	691	0.022	0.064
+wfmash	cmrg-new	chr7_980198_991411	another magnet	0.865	0.390	34	2		0.000
+wfmash	cmrg-new	chr8_81656823_81686331	another magnet	1.085		34	0		0.002
+wfmash	cmrg-new	chr9_128702503_128720916	another magnet	1.038	1.014	208	568	0.020	0.006
+wfmash	cmrg-new	chr9_136428432_136439870	another magnet	0.936	1.004	466	220	0.029	0.043
+wfmash	cmrg-new	chr9_137138716_137168756	another magnet	1.047	1.065	806	275	0.047	0.113
+wfmash	cmrg-new	chr9_2716310_2730037	GRCh38 is a magnet	1.031	0.339	34	3		0.000
+wfmash	cmrg-new	chr9_34638133_34651035	another magnet	1.051	1.021	5	100	0.044	0.042
+COSIGT	sv-hgsvc	chr10_37070063_37281855	another magnet	1.006	0.992	984	1102	0.013	0.009
+COSIGT	sv-hgsvc	chr11_89797526_90189336	another magnet	1.021	0.962	753	601	0.020	0.018
+COSIGT	sv-hgsvc	chr15_34246679_34668563	another magnet	1.057	0.171	1202	54288	0.017	0.013
+COSIGT	sv-hgsvc	chr15_75174484_75399054	another magnet	1.116	0.972	930	1553	0.094	0.019
+COSIGT	sv-hgsvc	chr15_82245249_82528509	GRCh38 is a magnet	1.111	0.697	1806	1361	0.017	0.010
+COSIGT	sv-hgsvc	chr15_84069272_84428216	another magnet	1.046	0.475	3360	8877	0.409	0.183
+COSIGT	sv-hgsvc	chr16_74196911_74614948	another magnet	1.084	0.029	1235	122887	0.054	0.003
+COSIGT	sv-hgsvc	chr16_83532778_83743290	another magnet	1.008	0.651	2841	8165	0.033	0.011
+COSIGT	sv-hgsvc	chr17_43136966_43423832	another magnet	1.004	0.944	2191	7268	0.013	0.191
+COSIGT	sv-hgsvc	chr18_46862104_47119927	another magnet	1.002	1.000	708	1043	0.133	0.141
+COSIGT	sv-hgsvc	chr18_68526_280967	another magnet	0.947	1.070	906	9409	0.005	0.007
+COSIGT	sv-hgsvc	chr19_21966951_22271535	another magnet	0.994	1.013	2120	2836	0.007	0.010
+COSIGT	sv-hgsvc	chr19_36095680_36409928	another magnet	1.047	0.104	2160	19080	0.067	0.087
+COSIGT	sv-hgsvc	chr19_54647905_54967527	another magnet	0.984	1.022	20493	7676	0.085	0.007
+COSIGT	sv-hgsvc	chr22_15326560_15928214	GRCh38 is a magnet	1.046	0.531	28052	33604	1.023	0.103
+COSIGT	sv-hgsvc	chr2_86805224_87015295	another magnet	1.086	0.036	3641	19716	0.621	0.001
+COSIGT	sv-hgsvc	chr2_95666662_96152714	another magnet	0.828	0.751	387	735	0.373	2.353
+COSIGT	sv-hgsvc	chr3_158989335_159199784	another magnet	0.966	0.982	807	1014	0.019	0.004
+COSIGT	sv-hgsvc	chr4_90857526_91078580	GRCh38 is a magnet	0.985	0.041	84412	119752	0.008	0.007
+COSIGT	sv-hgsvc	chr5_17397369_17752055	another magnet	0.877	0.919	2538	3555	0.125	0.288
+COSIGT	sv-hgsvc	chr5_33974170_34186479	GRCh38 is a magnet	1.018	1.014	3150	2060	0.017	0.006
+COSIGT	sv-hgsvc	chr6_160509252_160734894	another magnet	0.992	0.595	1284	4728	0.016	0.286
+COSIGT	sv-hgsvc	chr7_102472732_102771833	another magnet	1.121	0.931	5732	4107	0.111	0.041
+COSIGT	sv-hgsvc	chr7_144086947_144453404	another magnet	0.740	0.980	126895	3541	0.212	0.008
+COSIGT	sv-hgsvc	chr7_34756140_34974163	GRCh38 is a magnet	0.798	0.046	50	81898	0.015	0.006
+FastGA	sv-hgsvc	chr11_89797526_90189336	another magnet	1.020	0.966	5404	2812	0.010	0.007
+FastGA	sv-hgsvc	chr15_82245249_82528509	another magnet	1.094	0.714	2023	1671	0.015	0.010
+FastGA	sv-hgsvc	chr16_74196911_74614948	another magnet	1.084	0.033	8037	738368	0.078	0.009
+FastGA	sv-hgsvc	chr18_68526_280967	another magnet	0.951	1.461	1194	12573	0.005	0.007
+FastGA	sv-hgsvc	chr22_15326560_15928214	GRCh38 is a magnet	1.103	0.370	19318	24899	1.129	0.061
+FastGA	sv-hgsvc	chr2_86805224_87015295	another magnet	0.927	0.037	26528	102247	0.357	0.002
+FastGA	sv-hgsvc	chr5_33974170_34186479	another magnet	1.022	1.023	4331	2863	0.015	0.005
+SYNG	sv-hgsvc	chr22_15326560_15928214	GRCh38 is a magnet	1.265	0.433	43028	71452	0.795	0.071
+SYNG	sv-hgsvc	chr5_587019_879082	another magnet	0.911	0.870	102267	21668	0.009	0.006
+SYNG	sv-hgsvc	chr6_29781450_30070091	another magnet	1.031	1.004	101239	130447	0.001	0.002
+wfmash	sv-hgsvc	chr11_89797526_90189336	another magnet	1.018	0.968	5433	2845	0.011	0.012
+wfmash	sv-hgsvc	chr15_82245249_82528509	another magnet	1.093	0.714	2023	1671	0.015	0.010
+wfmash	sv-hgsvc	chr16_74196911_74614948	another magnet	1.092	0.040	8361	649993	0.093	0.005
+wfmash	sv-hgsvc	chr18_68526_280967	another magnet	0.951	0.957	1194	1113	0.005	0.007
+wfmash	sv-hgsvc	chr22_15326560_15928214	GRCh38 is a magnet	1.018	0.447	27372	31508	0.856	0.059
+wfmash	sv-hgsvc	chr2_86805224_87015295	another magnet	0.899	0.037	30781	111059	0.342	0.002
+wfmash	sv-hgsvc	chr5_33974170_34186479	another magnet	1.022	1.023	4331	2863	0.015	0.005
+COSIGT	sv-hprc	chr10_133331967_133667386	another magnet	1.011	0.980	4076	3720	0.026	0.038
+COSIGT	sv-hprc	chr10_37070063_37281855	another magnet	0.987	1.006	735	822	0.010	0.013
+COSIGT	sv-hprc	chr11_36436922_36654191	another magnet	0.989	0.960	653	967	0.008	0.006
+COSIGT	sv-hprc	chr15_75174484_75399054	another magnet	1.081	0.982	937	1447	0.083	0.022
+COSIGT	sv-hprc	chr15_82245249_82528509	GRCh38 is a magnet	1.099	0.737	1107	909	0.018	0.007
+COSIGT	sv-hprc	chr15_84069272_84428216	another magnet	1.010	0.350	4645	5666	0.439	0.019
+COSIGT	sv-hprc	chr16_74196911_74614948	another magnet	1.076	0.034	1873	160728	0.039	0.003
+COSIGT	sv-hprc	chr18_68526_280967	another magnet	0.949	1.054	861	4491	0.018	0.009
+COSIGT	sv-hprc	chr22_15326560_15928214	GRCh38 is a magnet	1.019	0.386	23028	29168	1.028	0.057
+COSIGT	sv-hprc	chr2_86805224_87015295	another magnet	0.891	0.074	11996	14238	0.030	0.001
+COSIGT	sv-hprc	chr4_90857526_91078580	another magnet	1.009	0.047	26906	47986	0.058	0.003
+COSIGT	sv-hprc	chr5_33974170_34186479	another magnet	1.027	1.002	1696	1062	0.018	0.017
+COSIGT	sv-hprc	chr7_34756140_34974163	GRCh38 is a magnet	0.838	0.049	21	37081	0.025	0.005
+FastGA	sv-hprc	chr16_74196911_74614948	another magnet	1.087	0.035	5599	364453	0.056	0.006
+FastGA	sv-hprc	chr17_43136966_43423832	another magnet	1.009	0.980	10529	9426	0.067	0.008
+FastGA	sv-hprc	chr18_68526_280967	another magnet	0.954	1.021	891	8078	0.004	0.007
+FastGA	sv-hprc	chr22_15326560_15928214	GRCh38 is a magnet	1.034	0.314	20530	25381	1.124	0.059
+SYNG	sv-hprc	chr22_15326560_15928214	GRCh38 is a magnet	1.252	0.487	29249	39677	0.761	0.048
+wfmash	sv-hprc	chr16_74196911_74614948	another magnet	1.093	0.046	5635	318728	0.059	0.003
+wfmash	sv-hprc	chr22_15326560_15928214	GRCh38 is a magnet	0.956	0.387	23342	29338	1.037	0.063
+COSIGT	sv-new	chr10_37070063_37281855	another magnet	0.904	1.002	1037	1117	0.042	0.154
+COSIGT	sv-new	chr10_95547108_95779878	another magnet	0.971	1.036	1802	866	0.074	0.077
+COSIGT	sv-new	chr11_21684461_21922002	another magnet	0.935	0.989	944	1496	0.026	0.287
+COSIGT	sv-new	chr11_36436922_36654191	another magnet	0.983	0.956	428	1052	0.033	0.054
+COSIGT	sv-new	chr11_61122018_61340844	another magnet	0.929	0.983	309	1526	0.022	0.225
+COSIGT	sv-new	chr11_89797526_90189336	another magnet	0.938	0.877	687	525	0.171	0.371
+COSIGT	sv-new	chr12_11253470_11493554	another magnet	1.039	0.893	1908	3177	0.098	0.132
+COSIGT	sv-new	chr15_75174484_75399054	another magnet	1.098	0.947	672	1021	0.130	0.065
+COSIGT	sv-new	chr15_75804493_76154369	another magnet	0.980	0.573	704	2626	0.104	0.077
+COSIGT	sv-new	chr15_82245249_82528509	GRCh38 is a magnet	1.088	0.663	540	367	0.052	0.067
+COSIGT	sv-new	chr15_84069272_84428216	another magnet	1.066	0.345	4497	5698	0.498	0.024
+COSIGT	sv-new	chr18_14707030_14917882	another magnet	0.962	0.928	2694	3554	0.010	0.016
+COSIGT	sv-new	chr18_68526_280967	another magnet	0.936	1.070	719	3852	0.091	0.054
+COSIGT	sv-new	chr19_21966951_22271535	another magnet	0.922	0.974	1217	1339	0.206	0.158
+COSIGT	sv-new	chr19_38407847_38640207	another magnet	0.716	0.139	409	16389	0.173	0.386
+COSIGT	sv-new	chr1_109561616_109802331	another magnet	1.006	0.991	44557	1055	0.014	0.315
+COSIGT	sv-new	chr1_152449248_152898353	another magnet	0.879	0.743	1067	1273	0.144	0.280
+COSIGT	sv-new	chr1_155089880_155330966	another magnet	0.866	0.985	454	567	0.036	0.273
+COSIGT	sv-new	chr1_210328021_210540845	another magnet	0.944	0.958	1870	1934	0.135	0.083
+COSIGT	sv-new	chr1_227970507_228273527	another magnet	0.888	1.063	1173	1286	0.021	0.304
+COSIGT	sv-new	chr1_25167993_25462422	another magnet	1.031	0.940	9249	1017	0.049	0.042
+COSIGT	sv-new	chr22_15326560_15928214	GRCh38 is a magnet	1.029	0.385	11472	16803	1.091	0.113
+COSIGT	sv-new	chr2_202330702_202548192	another magnet	0.989	1.004	2009	539	0.025	0.022
+COSIGT	sv-new	chr2_73525804_73910030	another magnet	0.849	1.045	1176	2140	0.026	0.434
+COSIGT	sv-new	chr2_86805224_87015295	another magnet	0.835	0.045	9533	20735	0.202	0.003
+COSIGT	sv-new	chr3_114838111_115049760	another magnet	0.968	0.996	604	763	0.008	0.023
+COSIGT	sv-new	chr3_41636354_41847531	another magnet	0.961	1.018	215	193	0.017	0.073
+COSIGT	sv-new	chr3_56470691_56687556	another magnet	1.038	0.991	3277	2822	0.035	0.118
+COSIGT	sv-new	chr3_75934575_76146889	another magnet	0.951	0.988	1533	2884	0.088	0.230
+COSIGT	sv-new	chr4_141103083_141315150	another magnet	1.061	0.946	19171	1171	0.057	0.178
+COSIGT	sv-new	chr4_143685957_144248249	another magnet	0.953	0.979	2476	11845	0.100	0.070
+COSIGT	sv-new	chr4_81100537_81317080	another magnet	1.044	0.937	54	53	0.000	0.000
+COSIGT	sv-new	chr4_90857526_91078580	another magnet	0.962	0.047	26556	42900	0.064	0.069
+COSIGT	sv-new	chr5_116154396_116390768	another magnet	1.001	0.980	653	1297	0.013	0.005
+COSIGT	sv-new	chr5_155949530_156264403	another magnet	0.958	0.973	129181	1315	0.108	0.122
+COSIGT	sv-new	chr5_33974170_34186479	another magnet	1.037	0.756	730	397	0.358	0.134
+COSIGT	sv-new	chr6_108537458_108818541	another magnet	0.926	0.947	869	998	0.186	0.393
+COSIGT	sv-new	chr7_100629960_100843104	another magnet	0.997	0.950	837	404	0.099	0.039
+COSIGT	sv-new	chr7_128344973_128565433	another magnet	0.958	0.761	1235	1959	0.109	0.047
+COSIGT	sv-new	chr7_34756140_34974163	GRCh38 is a magnet	0.816	0.044	34	56725	0.025	0.009
+COSIGT	sv-new	chr8_32722491_32933747	another magnet	0.990	0.938	735	1119	0.002	0.041
+COSIGT	sv-new	chr9_19172914_19412371	another magnet	0.981	0.987	3478	1676	0.044	0.020
+FastGA	sv-new	chr10_37070063_37281855	another magnet	0.886	0.997	4094	3840	0.124	0.238
+FastGA	sv-new	chr10_95547108_95779878	another magnet	1.031	0.995	10125	7338	0.051	0.039
+FastGA	sv-new	chr11_36436922_36654191	another magnet	0.959	0.949	3623	6480	0.087	0.180
+FastGA	sv-new	chr11_61122018_61340844	another magnet	1.010	0.950	2199	9754	0.106	0.098
+FastGA	sv-new	chr11_89797526_90189336	another magnet	0.895	0.915	5314	2522	0.183	0.266
+FastGA	sv-new	chr15_75174484_75399054	another magnet	1.053	0.917	2695	4520	0.192	0.104
+FastGA	sv-new	chr15_82245249_82528509	another magnet	1.056	0.701	1862	1443	0.057	0.052
+FastGA	sv-new	chr15_84069272_84428216	another magnet	1.188	0.614	5356	9610	0.219	0.097
+FastGA	sv-new	chr16_69843593_70313482	another magnet	1.047	0.528	24262	61351	0.171	0.081
+FastGA	sv-new	chr18_14707030_14917882	another magnet	0.972	0.869	13772	21451	0.090	0.063
+FastGA	sv-new	chr18_68526_280967	another magnet	0.946	1.002	1198	11466	0.137	0.071
+FastGA	sv-new	chr19_23573830_23787764	another magnet	1.006	0.924	5635	45022	0.018	0.016
+FastGA	sv-new	chr19_38407847_38640207	another magnet	0.885	0.117	2324	68949	0.153	0.287
+FastGA	sv-new	chr1_155089880_155330966	another magnet	0.901	0.954	3094	3726	0.095	0.183
+FastGA	sv-new	chr1_227970507_228273527	another magnet	0.978	1.011	7657	8501	0.047	0.106
+FastGA	sv-new	chr1_248419265_248732257	another magnet	0.983	0.893	18297	151091	0.154	0.111
+FastGA	sv-new	chr1_9686596_9896637	another magnet	0.945	0.981	2713	2794	0.038	0.124
+FastGA	sv-new	chr20_31887494_32119129	another magnet	0.974	0.970	2209	1957	0.145	0.184
+FastGA	sv-new	chr22_15326560_15928214	GRCh38 is a magnet	1.024	0.299	22353	28093	1.165	0.133
+FastGA	sv-new	chr2_151490606_151701158	another magnet	0.969	0.839	6322	8778	0.075	0.021
+FastGA	sv-new	chr2_202330702_202548192	another magnet	0.991	1.010	8051	2386	0.034	0.028
+FastGA	sv-new	chr2_73525804_73910030	another magnet	0.937	0.962	10365	15481	0.193	0.284
+FastGA	sv-new	chr2_86805224_87015295	another magnet	0.800	0.036	24771	83917	0.377	0.004
+FastGA	sv-new	chr3_114838111_115049760	another magnet	0.978	0.998	4189	5879	0.012	0.047
+FastGA	sv-new	chr3_41636354_41847531	another magnet	0.982	0.987	989	1094	0.058	0.058
+FastGA	sv-new	chr3_46654531_46940288	another magnet	0.940	0.728	3834	9637	0.109	0.145
+FastGA	sv-new	chr3_52893138_53113681	another magnet	0.974	0.985	7021	7874	0.022	0.029
+FastGA	sv-new	chr3_56470691_56687556	another magnet	1.047	0.985	14032	11639	0.031	0.062
+FastGA	sv-new	chr3_75934575_76146889	another magnet	0.979	0.981	8905	13484	0.071	0.069
+FastGA	sv-new	chr4_141103083_141315150	another magnet	1.017	0.952	113320	8425	0.024	0.147
+FastGA	sv-new	chr4_81100537_81317080	another magnet	1.007	1.007	335	291	0.004	0.000
+FastGA	sv-new	chr5_116154396_116390768	another magnet	0.991	0.974	5262	7594	0.022	0.020
+FastGA	sv-new	chr5_155949530_156264403	another magnet	0.999	0.917	615864	6333	0.154	0.130
+FastGA	sv-new	chr6_108537458_108818541	another magnet	0.938	0.933	5728	6555	0.173	0.261
+FastGA	sv-new	chr7_100629960_100843104	another magnet	1.008	0.969	5200	2630	0.102	0.091
+FastGA	sv-new	chr7_128344973_128565433	another magnet	0.968	0.774	9413	14393	0.109	0.048
+FastGA	sv-new	chr7_73489417_73700700	another magnet	0.980	0.938	6624	2957	0.123	0.082
+FastGA	sv-new	chr8_74299200_74517848	another magnet	0.982	0.671	6697	15499	0.055	0.071
+FastGA	sv-new	chr9_19172914_19412371	another magnet	0.968	0.998	12206	5714	0.058	0.060
+SYNG	sv-new	chr10_37070063_37281855	another magnet	0.885	0.884	10978	12558	0.105	0.256
+SYNG	sv-new	chr10_45623535_45921485	another magnet	0.967	0.724	16204	11568	0.083	0.062
+SYNG	sv-new	chr10_95547108_95779878	another magnet	0.951	0.941	24798	23723	0.044	0.042
+SYNG	sv-new	chr11_36436922_36654191	another magnet	0.930	0.847	9556	16015	0.073	0.138
+SYNG	sv-new	chr11_61122018_61340844	another magnet	0.831	0.864	7277	27687	0.092	0.101
+SYNG	sv-new	chr11_89797526_90189336	another magnet	0.822	0.683	13070	7047	0.139	0.207
+SYNG	sv-new	chr13_63627376_63920982	another magnet	0.964	0.916	10457	10339	0.094	0.059
+SYNG	sv-new	chr15_75804493_76154369	another magnet	0.965	0.805	8578	15375	0.029	0.114
+SYNG	sv-new	chr16_69843593_70313482	another magnet	0.894	0.917	43449	44295	0.056	0.042
+SYNG	sv-new	chr18_14707030_14917882	another magnet	0.933	0.857	34196	44687	0.081	0.056
+SYNG	sv-new	chr19_11953911_12166782	another magnet	1.009	0.711	1510	4614	0.051	0.112
+SYNG	sv-new	chr1_155089880_155330966	another magnet	0.768	0.829	14065	14360	0.060	0.140
+SYNG	sv-new	chr1_223458930_223708935	another magnet	0.903	0.802	17445	37725	0.108	0.210
+SYNG	sv-new	chr1_248419265_248732257	another magnet	0.935	0.960	30910	58008	0.124	0.112
+SYNG	sv-new	chr21_35686513_35897784	another magnet	0.940	0.925	4574	8498	0.099	0.103
+SYNG	sv-new	chr22_15326560_15928214	GRCh38 is a magnet	1.193	0.471	31090	43114	0.876	0.127
+SYNG	sv-new	chr2_127246079_127456470	another magnet	0.881	0.877	18211	23032	0.055	0.067
+SYNG	sv-new	chr2_136499182_136889827	another magnet	0.942	0.906	23372	48419	0.123	0.178
+SYNG	sv-new	chr2_151490606_151701158	another magnet	0.832	0.964	20769	13078	0.070	0.066
+SYNG	sv-new	chr2_73525804_73910030	another magnet	0.880	0.894	28493	40639	0.176	0.204
+SYNG	sv-new	chr2_95666662_96152714	another magnet	0.875	0.899	2715	2001	0.064	0.143
+SYNG	sv-new	chr3_3974137_4220314	another magnet	0.970	0.950	21341	33462	0.115	0.127
+SYNG	sv-new	chr3_56470691_56687556	another magnet	0.946	0.918	21120	30600	0.060	0.066
+SYNG	sv-new	chr3_75934575_76146889	another magnet	0.949	0.915	21069	36999	0.058	0.073
+SYNG	sv-new	chr4_143685957_144248249	another magnet	0.950	0.972	38354	68477	0.048	0.063
+SYNG	sv-new	chr4_69150699_69503439	another magnet	1.010	0.964	232800	34416	0.078	0.026
+SYNG	sv-new	chr4_81100537_81317080	another magnet	0.987	0.861	955	1427	0.015	0.047
+SYNG	sv-new	chr4_90857526_91078580	another magnet	0.971	0.643	33511	27017	0.118	0.071
+SYNG	sv-new	chr5_155949530_156264403	another magnet	0.927	0.894	53059	17079	0.168	0.128
+SYNG	sv-new	chr5_33974170_34186479	another magnet	0.949	0.853	7653	4279	0.266	0.240
+SYNG	sv-new	chr6_108537458_108818541	another magnet	0.921	0.902	13645	16186	0.174	0.204
+SYNG	sv-new	chr6_160106740_160319091	another magnet	0.922	0.829	34319	28400	0.181	0.150
+SYNG	sv-new	chr6_31891045_32123783	another magnet	0.924	0.977	10132	13110	0.101	0.159
+SYNG	sv-new	chr7_144086947_144453404	another magnet	0.806	0.946	20013	33236	0.251	0.319
+SYNG	sv-new	chr8_43199245_43428244	another magnet	0.973	0.807	11799	25293	0.017	0.040
+SYNG	sv-new	chr8_74299200_74517848	another magnet	0.966	0.909	14877	20685	0.052	0.071
+SYNG	sv-new	chr9_19172914_19412371	another magnet	0.961	0.937	31810	20457	0.054	0.062
+SYNG	sv-new	chr9_96597957_97074314	another magnet	0.961	0.787	4265	3868	0.082	0.065
+wfmash	sv-new	chr10_37070063_37281855	another magnet	0.888	0.993	4158	4078	0.119	0.263
+wfmash	sv-new	chr10_95547108_95779878	another magnet	1.039	0.998	10548	7491	0.052	0.037
+wfmash	sv-new	chr11_36436922_36654191	another magnet	0.932	0.926	3736	6604	0.088	0.177
+wfmash	sv-new	chr11_61122018_61340844	another magnet	1.020	0.958	1993	10342	0.112	0.119
+wfmash	sv-new	chr11_89797526_90189336	another magnet	0.894	0.911	5343	2589	0.184	0.263
+wfmash	sv-new	chr15_75174484_75399054	another magnet	1.053	0.917	2695	4520	0.192	0.104
+wfmash	sv-new	chr15_82245249_82528509	another magnet	1.040	0.699	1902	1443	0.081	0.052
+wfmash	sv-new	chr15_84069272_84428216	another magnet	1.190	0.571	5352	8623	0.199	0.046
+wfmash	sv-new	chr16_69843593_70313482	another magnet	1.053	0.424	20193	60901	0.136	0.039
+wfmash	sv-new	chr18_14707030_14917882	another magnet	0.974	0.866	13890	21507	0.089	0.061
+wfmash	sv-new	chr18_68526_280967	another magnet	0.954	0.884	1302	1118	0.142	0.065
+wfmash	sv-new	chr19_38407847_38640207	another magnet	0.885	0.129	2324	72414	0.143	0.287
+wfmash	sv-new	chr1_155089880_155330966	another magnet	0.899	0.953	3096	3698	0.094	0.184
+wfmash	sv-new	chr1_227970507_228273527	another magnet	0.978	1.015	7657	8685	0.047	0.107
+wfmash	sv-new	chr1_248419265_248732257	another magnet	0.979	0.959	17672	141719	0.143	0.113
+wfmash	sv-new	chr1_9686596_9896637	another magnet	0.945	0.981	2728	2794	0.038	0.124
+wfmash	sv-new	chr20_31887494_32119129	another magnet	0.973	0.971	2209	1994	0.144	0.182
+wfmash	sv-new	chr22_15326560_15928214	GRCh38 is a magnet	0.952	0.372	24792	32333	1.066	0.138
+wfmash	sv-new	chr2_202330702_202548192	another magnet	0.989	1.015	8079	2339	0.030	0.028
+wfmash	sv-new	chr2_86805224_87015295	another magnet	0.792	0.037	26437	87505	0.379	0.004
+wfmash	sv-new	chr3_114838111_115049760	another magnet	0.978	0.998	4189	5879	0.012	0.047
+wfmash	sv-new	chr3_41636354_41847531	another magnet	0.982	0.987	989	1094	0.058	0.058
+wfmash	sv-new	chr3_46654531_46940288	another magnet	0.939	0.730	3828	9601	0.110	0.146
+wfmash	sv-new	chr3_52893138_53113681	another magnet	0.941	0.984	13388	7921	0.065	0.031
+wfmash	sv-new	chr3_56470691_56687556	another magnet	1.045	0.985	14184	11824	0.030	0.061
+wfmash	sv-new	chr3_75934575_76146889	another magnet	0.978	0.938	9141	18012	0.078	0.252
+wfmash	sv-new	chr4_141103083_141315150	another magnet	1.017	0.952	113543	8425	0.025	0.147
+wfmash	sv-new	chr4_143685957_144248249	another magnet	0.963	0.971	11924	23041	0.054	0.078
+wfmash	sv-new	chr4_81100537_81317080	another magnet	1.007	1.007	335	291	0.004	0.000
+wfmash	sv-new	chr5_116154396_116390768	another magnet	0.991	0.973	5217	7450	0.022	0.021
+wfmash	sv-new	chr5_155949530_156264403	another magnet	0.961	0.915	661978	6405	0.119	0.126
+wfmash	sv-new	chr6_108537458_108818541	another magnet	0.937	0.936	5739	6611	0.177	0.265
+wfmash	sv-new	chr7_100629960_100843104	another magnet	1.008	0.967	5199	2726	0.105	0.092
+wfmash	sv-new	chr7_128344973_128565433	another magnet	0.970	0.773	9108	14339	0.115	0.046
+wfmash	sv-new	chr7_73489417_73700700	another magnet	0.981	0.937	6668	2961	0.136	0.081
+wfmash	sv-new	chr8_74299200_74517848	another magnet	0.983	0.672	6700	15508	0.054	0.073
+wfmash	sv-new	chr9_19172914_19412371	another magnet	0.970	0.997	12101	5682	0.058	0.060

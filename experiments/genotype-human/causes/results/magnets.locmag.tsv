@@ -1,0 +1,8 @@
+test	wrong_haplotypes_on_magnets	people_x_regions	right_pair_in_the_last_stage	of_these_within_1_sd	median_log10_likelihood_lost	median_quality_wrong	right_people_x_regions_of_the_same_regions	right_with_a_wrong_pair_in_the_last_stage	median_log10_likelihood_won	median_quality_right
+cmrg-hprc	141	132	75	71	1.6	12.9	568	390	7.7	42.8
+cmrg-hgsvc	351	336	181	174	1.5	10.8	1900	1120	7.5	25.9
+cmrg-new	196	194	115	113	2.4	12.9	917	372	3.5	15.8
+sv-hgsvc	185	163	25	25	66.2	120.2	397	333	222.6	290.3
+sv-hprc	174	139	24	18	118.6	106.3	149	128	263.4	267.7
+sv-new	167	161	77	74	24.6	55.6	1166	290	58.0	78.5
+all	1214	1125	497	475	2.7	22.9	5097	2633	12.7	38.6

@@ -901,7 +901,104 @@ Haplotypes with QV > 33 when the cosine over all nodes orders the pairs of equal
 | SV, 63 people, 30X (30,142) | 29,811 | 29,811 | not run | not run | 29,644 | 29,213 |
 | SV, 57 new people, 30X (27,266) | 11,436 | 11,440 | not run | not run | 11,384 | 11,342 |
 
-Not measured: why the reads differ from the panel in these regions, why a few sequences attract many people in PKN3 and DRD4 with SYNG, and why 58 of the 60 people with a wrong SYNG call in chr16_81081641_81096825 (GCSH) have enough reads on what tells them apart from the nearest haplotype.
+**Why the reads miss (SYNG, `causes/whyreads-check/run.sh`, `causes/results/whyreads.check.txt`).**
+We asked why the reads of a person lack the exact 63 bases of syncmers (the pieces of 63 bases that SYNG takes from every sequence) that the person's own haplotypes have.
+We took the class "reads missing", which is 2,871 of the 3,461 wrong SYNG calls of the four tests with people in the panel (880 in cmrg-hprc, 1,763 in cmrg-hgsvc, 73 in sv-hprc, 155 in sv-hgsvc, HG00514 left out).
+One reader gave every missing read a cause from alignments (`causes/whyreads_run.sh`, `causes/results/whyreads.split.tsv`), and a second reader counted the numbers again with own scripts.
+The numbers below come from the second reader, except where we name the first.
+We expect for every syncmer the reads per copy of the sample-region times its copies in the true pair, and we call a syncmer low when SYNG has under half of its expected reads.
+The missing reads are the expected minus the counted reads, summed over the low syncmers that the true pair has more often than the called pair.
+A read that lies on several of these syncmers counts once for each, 2.4 to 4.4 times on average.
+Example: in the region of MUC2 (chr11_1074875_1110511) the true pair of HG00741 has 132 syncmers more often than the called pair, we expect 4,719 reads on them and SYNG has 887, and 94 of the 132 are low and miss 3,853 reads, 99.8% of these in tandem repeats.
+
+*Where the reads miss.*
+In cmrg-hprc and cmrg-hgsvc 87.7% and 85.8% of the missing reads lie in tandem repeats (at least half of the 12-mers of the 63 bases occur again within 150 bases), and 82.5% and 80.5% by the rule of the first reader.
+In sv-hprc and sv-hgsvc it is 23.9% and 15.8%, and without the region of POTEH (chr22_15326560_15928214), which holds 65.8% and 78.8% of the missing reads of these two tests, it is 64.0% and 64.3%.
+Over all syncmers in tandem repeats SYNG has 0.33 and 0.34 of the expected reads in the two CMRG tests, against 1.08 and 1.09 over syncmers without a special context.
+Other people with the same 63 bases miss 93.4% and 92.5% as many reads at these places, so the loss belongs to the place and not to the person.
+All people except NA24385 were sequenced by one centre, so this does not separate the place from the way of sequencing.
+The right calls of the same regions have about as many low syncmers in the CMRG tests (181.8 per sample-region against 198.8 in the class in cmrg-hprc, 188.9 against 173.8 in cmrg-hgsvc) and fewer in the SV tests (685.8 against 1,476.3 in sv-hprc, 671.3 against 1,578.7 in sv-hgsvc).
+
+*What the reads look like there.*
+Over the low syncmers of the two CMRG tests the reads that we recruited (took from the BAM for the region) have 19.66 and 20.09 substitutions per 1,000 bases, against 2.43 and 2.95 over the other syncmers of the same people.
+The rate is 30.20 and 30.90 in the second half of the read and 12.68 and 12.93 in the first half.
+It is higher over the low syncmers that tell the pairs apart than over the other syncmers in 38 of 38 and 63 of 63 people.
+The right calls of the same regions have the same rates (18.11 against 2.36 and 19.01 against 2.94).
+For 7.0% and 7.8% of the missing reads (9.9% and 11.3% by the first reader) the DNA fragment is shorter than the read, so the read ends in the adapter before the 63 bases are complete.
+
+*Where the missing reads are.*
+We divided them into three groups, reads that are nowhere in the whole read set of the person, reads that exist but that we did not recruit, and recruited reads with differences.
+The first reader used alignments, and the second counted k-mers of 21, 31 and 63 bases that the person's assembly has only in low syncmers of the region (`chk_strict.py`).
+
+| test | in no read, alignments | in no read, k-mers | not recruited, alignments | not recruited, k-mers | recruited with differences, alignments | recruited with differences, k-mers |
+|---|---|---|---|---|---|---|
+| CMRG, 38 people | 40.7% | 53.9% | 12.7% | 16.1% | 46.6% | 30.0% |
+| CMRG, 63 people | 35.5% | 50.2% | 11.5% | 15.5% | 53.0% | 34.3% |
+| SV, 38 people | 29.6% | 23.5% | 50.6% | 63.7% | 19.8% | 12.8% |
+| SV, 63 people | 30.8% | 11.0% | 53.1% | 75.8% | 16.2% | 13.2% |
+
+In the CMRG tests the reads that we did not recruit are the smallest group by both methods, and the order of the other two groups depends on the method, so we do not know it.
+In the SV tests they are the largest group by both methods, and POTEH alone has 89.6% and 95.2% of them (k-mers).
+Without POTEH they are 19.5% and 16.9% of the missing reads (k-mers).
+Of the 21-mers that we did not recruit 88.6 to 95.9% stand in reads that the aligner put at another place of GRCh38.
+
+*What repairs the calls.*
+A complete recruitment is not enough, because with the exact counts of the whole read set 307 of the 2,871 calls are right, and at POTEH 10 of 71.
+When we fill up the missing reads 2,667 of the 2,871 calls are right, against 146 when we put as many reads on other syncmers of the true pair.
+This is an upper limit, because after the same fill a random wrong pair of the panel is first in 48.8% of the sample-regions and the best scored other pair in 64.9%, against 91.0% for the true pair.
+At POTEH 20 of 71 calls are right after the fill.
+
+*The other programs on these calls.*
+FastGA has 1,631 of the 2,871 calls right, wfmash 1,641, COSIGT 1,548 and Locityper 1,995, but this set contains only wrong calls of SYNG.
+Over all sample-regions of the CMRG tests SYNG has more right calls than FastGA, wfmash and COSIGT (11,328 against 11,117, 11,143 and 10,989 of 12,324 in cmrg-hprc, 17,494 against 17,260, 17,245 and 16,623 of 19,667 in cmrg-hgsvc).
+The mask is one reason why these three have more of the 2,871 calls right.
+In the CMRG tests 93.3 to 95.3% of the low syncmers that tell the pairs apart lie on nodes that they mask, against 33.1 to 54.5% of the other syncmers that tell the pairs apart.
+With the FastGA mask SYNG has 1,506 of the 2,871 right, and with a random mask of the same size 335.
+When we score the graphs again without their mask, FastGA has 1,177 instead of 1,564 right of 2,785, and COSIGT 410 instead of 1,425 of 2,648.
+With the mask the reads with differences change little (FastGA 1,523 right with exact reads only and 1,566 with all reads, COSIGT 1,349 and 1,425), and without the mask they change more (FastGA 655 and 1,097, COSIGT 138 and 410).
+The mask is no gain for SYNG, because over every scored sample-region SYNG has 10,853 instead of 11,325 right of 12,324 in cmrg-hprc and 16,627 instead of 17,503 of 19,667 in cmrg-hgsvc, and with a random mask of the same size 10,963 and 16,975.
+We do not know why Locityper has more of these calls right.
+Whole reads favour the true pair in 2,287 of 2,785 sample-regions, but the exact reads of SYNG favour it too in 2,282 of 2,871 when a missing read does not count against a pair.
+With such a score SYNG has 1,795 of the 2,871 right, but over every scored sample-region 10,571 instead of 11,325 of 12,324 in cmrg-hprc and 16,337 instead of 17,503 of 19,667 in cmrg-hgsvc.
+In cmrg-hprc Locityper has 620 of the 880 right with read alignments only, 74 with read depth only and 690 with both.
+
+*New people.*
+For the 34 and 57 new people 52.3% and 76.4% of the missing reads lie on copies that the person's own two sequences do not have, because the true pair is there only the best pair of the panel.
+The right calls have more of them (69.9% and 84.5%), so this does not tell wrong from right calls.
+
+*Unknown.*
+We do not know why the sequencing fails in tandem repeats.
+We do not know how the missing reads of the CMRG tests divide between reads that do not exist and reads with many differences.
+We do not know whether the assemblies have too many copies there, and only for the two people with an assembly of the HPRC and one of the HGSVC (HG00733 and HG02818) we could compare them, with 246,786 and 246,507 copies in cmrg-hprc and 316,152 and 316,119 in cmrg-hgsvc.
+We do not know which part of Locityper makes the difference.
+We do not know why 204 of the 2,871 calls stay wrong after the fill, 51 of them at POTEH.
+
+**Magnets (2026-12-27).** We call a panel sequence a magnet when a program calls it wrongly in at least 3 people of a region, and we measured on the six 30X tests why it wins over the true sequences (`causes/magnets/go.sh`, second reading `causes/magnets-check.py`, tables `causes/results/magnets.*`).
+The true pair is the two sequences of the person, or for a new person the two panel sequences with the highest QV, and the expected reads are the copies in the true pair times the depth.
+Wrong haplotypes on a magnet are 2,529 of 7,161 with SYNG, 3,879 of 8,427 with FastGA, 3,827 of 8,320 with wfmash, 4,856 of 10,416 with COSIGT and 1,214 of 5,609 with Locityper, and 291, 405, 405, 518 and 134 when we place the wrong calls at random (1,000 permutations).
+The magnets attract other people too: the 63 people of cmrg-hgsvc and the 34 new people of cmrg-new have the same panel and no person in common, and 410 of 884 wrong SYNG haplotypes and 775 of 1,455 wrong FastGA haplotypes of the new people fall on a magnet of the 63 people (21 and 37 by chance).
+SYNG: in 1,830 of the 2,529 (72%) the true pair wins when we give the expected reads to the syncmers (the 63-mers that SYNG counts) that the true pair has more often than the called pair and that have under half of them.
+The right people of the same regions miss these reads too: these syncmers have 0.18 of the expected reads in the wrong people and 0.27 in the right people, and the other syncmers that the true pair has more often have 1.00 and 1.00 (medians of the magnets).
+With only the reads of the other people of the region we predict the same magnet for 1,549 of 2,525 wrong SYNG haplotypes (61%, 78 when we shuffle them), so for the other 39% we do not know if the error belongs to the region or to the person.
+PKN3 (SYNG, 63 people): most panel sequences have a run of one base (median 43 bases) that gets 0.35 of the expected reads in the 27 wrong people and 0.46 in the 36 right people, the two magnets have runs of 21 and 23 bases, and with the expected reads on this stretch 27 of 27 wrong calls become right and 2 of 36 right calls become wrong.
+A short run alone does not make a magnet: NA20847#2 has the same run of 21 bases as the magnet HG01457#2, and it gets 1 wrong haplotype and HG01457#2 gets 12.
+DRD4 (SYNG, 59 people): the two magnets have the lowest weight of all panel sequences on a GC-rich tandem repeat that gets 0.61 of the expected reads in the 20 wrong people and 0.63 in the 39 right people, and with the expected reads there 18 of 20 wrong calls become right and no right call becomes wrong.
+The length of the repeat does not explain the magnet: HG00864#2 has 2,516 bases and gets 13 wrong haplotypes, HG03065#1 has 2,232 bases and gets 1.
+GCSH (SYNG, 63 people): the magnet has one syncmer that is nearly only A, a median of 1,202 reads per person match it (10 expected per copy), their mates lie all over GRCh38, and without this syncmer 60 of 60 wrong calls become right and 1 of 3 right calls becomes wrong.
+FastGA and wfmash: in 2,233 of 3,879 (58%) and 2,252 of 3,827 (59%) a right pair has the same score as the called pair, because the mask hides the nodes that tell them apart, and impg takes the first name.
+Of the right FastGA calls only 5% (3,452 of 74,361) have a wrong pair at the same score.
+ORC6 (FastGA, wfmash, COSIGT, 59 people): the mask leaves 28 groups of equal score for 98 different sequences, and with the masked nodes at their expected reads 54 of 54 wrong FastGA calls become right and none of the 5 right calls becomes wrong.
+With a random name instead of the first, the wrong FastGA haplotypes on magnets of the CMRG tests fall from 3,375 to about 1,400, and all wrong FastGA haplotypes only from 6,594 to about 6,540.
+Extra reads decide in 759 (FastGA) and 773 haplotypes (wfmash), 530 and 576 of them in the CMRG tests.
+In 220 and 259 of these most of the extra reads cross an end of the region on GRCh38 or lie outside of it: the true sequences stop there and the magnet goes on, for example HG00512#2 with 151,547 bases in the 10 kb region of MPG.
+In 200 and 209 most of the extra reads are clipped, and the clipped parts are sequencing errors: 51% and 52% of their bases have a quality under 20 (13% and 14% in the aligned parts), and two or more other reads of the person have only 9% and 8% of their 21-mers (78% in the aligned parts).
+In USP14 (132 and 97 haplotypes) reads of a satellite repeat pile up on 7 kb of GRCh38 and fit no panel sequence.
+SYNG calls GRCh38 wrongly 334 times and CHM13 174 times (78 expected for each), and the difference comes from two regions, POTEH (101 and 0) and CBS (61 and 0).
+There the reads that the true sequences miss lie elsewhere on GRCh38 (0.70 and 0.50 of the expected reads, 0.01 for the other magnets), and we lose them because we recruit the reads by their place on GRCh38.
+We do not know why FastGA and wfmash call GRCh38 wrongly 330 and 313 times (CHM13 72 and 71).
+New people: in 325 (SYNG), 375 (FastGA) and 364 haplotypes (wfmash) the magnet beats the best panel sequences also with error-free reads of the person's own two sequences, so our score and the edit distance do not choose the same sequence.
+With these tests we find no cause for 5 (SYNG), 106 (FastGA), 69 (wfmash) and 126 haplotypes (COSIGT).
+
 The scripts read the calls and the reads on lambda01 (`/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/rescore/new`), the `go-*.sh` files hold the commands.
 
 ### How often known limits of the genotyping code cause a wrong call (2026-12-26, `causes/syngcls.py`)

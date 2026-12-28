@@ -1,0 +1,1 @@
+{'people x regions': 56, 'same winner between the true and the called pair': 56, 'same right or wrong call': 56, 'COSIGT': 24, 'FastGA': 29, 'wfmash': 3} | correlation of the reads per node: median 0.9949 lowest 0.9671 | nodes within 0.2 copies: median 0.9447 lowest 0.8512

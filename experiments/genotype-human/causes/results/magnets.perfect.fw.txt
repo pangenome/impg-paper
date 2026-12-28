@@ -1,0 +1,22 @@
+wrong haplotypes 1223 people x regions 1106 regions 227
+indexes 113 s
+50 of 670 parts 565 s
+100 of 670 parts 710 s
+150 of 670 parts 883 s
+200 of 670 parts 983 s
+250 of 670 parts 1131 s
+300 of 670 parts 1242 s
+350 of 670 parts 1417 s
+400 of 670 parts 1587 s
+450 of 670 parts 1863 s
+500 of 670 parts 2238 s
+550 of 670 parts 2472 s
+600 of 670 parts 2653 s
+650 of 670 parts 2882 s
+FastGA cmrg-new wrong haplotypes 383 | perfect reads: right call 75 true pair over the called pair 176 same wrong call 172 | people x regions 334 short nodes 4388 short with perfect reads too 882 | extra nodes 4774 extra with perfect reads too 586
+FastGA sv-new wrong haplotypes 253 | perfect reads: right call 64 true pair over the called pair 85 same wrong call 124 | people x regions 233 short nodes 16179 short with perfect reads too 6326 | extra nodes 18116 extra with perfect reads too 4520
+FastGA all wrong haplotypes 636 | perfect reads: right call 139 true pair over the called pair 261 same wrong call 296 | people x regions 567 short nodes 20567 short with perfect reads too 7208 | extra nodes 22890 extra with perfect reads too 5106
+wfmash cmrg-new wrong haplotypes 388 | perfect reads: right call 93 true pair over the called pair 179 same wrong call 169 | people x regions 345 short nodes 2980 short with perfect reads too 1155 | extra nodes 7909 extra with perfect reads too 951
+wfmash sv-new wrong haplotypes 199 | perfect reads: right call 39 true pair over the called pair 44 same wrong call 121 | people x regions 194 short nodes 15432 short with perfect reads too 4990 | extra nodes 14025 extra with perfect reads too 3508
+wfmash all wrong haplotypes 587 | perfect reads: right call 132 true pair over the called pair 223 same wrong call 290 | people x regions 539 short nodes 18412 short with perfect reads too 6145 | extra nodes 21934 extra with perfect reads too 4459
+done 2894 s

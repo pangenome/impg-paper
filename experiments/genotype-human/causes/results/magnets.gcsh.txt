@@ -1,0 +1,31 @@
+== cmrg-hprc people 38 candidates 78 | the syncmer with most of the signal: 5711823 carried by ['grch38#1'] of 1 weight 4.36
+   rebuilt calls equal to the calls of impg 21 | reads on it: median 19.0 range 9.0 29.0 | reads per copy of the region: median 10.0 | share of the signal: median 0.024 range 0.002 0.079 | true pairs that carry it 0 | called pairs that carry it 0
+   reads as they are | wrong people 1 of 38 | wrong before that become right 0 of 1 | right before that become wrong 0 of 37
+   the syncmer has its expected reads | wrong people 1 of 38 | wrong before that become right 0 of 1 | right before that become wrong 0 of 37
+   the syncmer is left out of the score | wrong people 1 of 38 | wrong before that become right 0 of 1 | right before that become wrong 0 of 37
+   control: the 2nd strongest syncmer left out | wrong people 1 of 38 | wrong before that become right 0 of 1 | right before that become wrong 0 of 37
+== cmrg-hgsvc people 63 candidates 132 | the syncmer with most of the signal: 6531399 carried by ['NA21487#2', 'grch38#1'] of 2 weight 4.19
+   rebuilt calls equal to the calls of impg 43 | reads on it: median 1202.0 range 80.0 2750.0 | reads per copy of the region: median 10.0 | share of the signal: median 0.989 range 0.033 0.997 | true pairs that carry it 0 | called pairs that carry it 61
+   reads as they are | wrong people 60 of 63 | wrong before that become right 0 of 60 | right before that become wrong 0 of 3
+   the syncmer has its expected reads | wrong people 1 of 63 | wrong before that become right 60 of 60 | right before that become wrong 1 of 3
+   the syncmer is left out of the score | wrong people 1 of 63 | wrong before that become right 60 of 60 | right before that become wrong 1 of 3
+   control: the 2nd strongest syncmer left out | wrong people 60 of 63 | wrong before that become right 0 of 60 | right before that become wrong 0 of 3
+== cmrg-new people 34 candidates 132 | the syncmer with most of the signal: 6531399 carried by ['NA21487#2', 'grch38#1'] of 2 weight 4.19
+   rebuilt calls equal to the calls of impg 19 | reads on it: median 1001.5 range 726.0 1452.0 | reads per copy of the region: median 10.25 | share of the signal: median 0.986 range 0.929 0.993 | true pairs that carry it 0 | called pairs that carry it 31
+   reads as they are | wrong people 27 of 34 | wrong before that become right 0 of 27 | right before that become wrong 0 of 7
+   the syncmer has its expected reads | wrong people 2 of 34 | wrong before that become right 25 of 27 | right before that become wrong 0 of 7
+   the syncmer is left out of the score | wrong people 2 of 34 | wrong before that become right 25 of 27 | right before that become wrong 0 of 7
+   control: the 2nd strongest syncmer left out | wrong people 27 of 34 | wrong before that become right 0 of 27 | right before that become wrong 0 of 7
+== cmrg-hprc candidates 78 syncmers of GRCh38 around the run of A 98 , those with a median of 100 reads or more:
+   syncmer 5645945 position 81086162 masked on 1 candidates | reads per person: median 1001.5 max 1452
+   syncmer 5645946 position 81086163 masked on 1 candidates | reads per person: median 1223.0 max 1791
+   syncmer 5648219 position 81086165 masked on 1 candidates | reads per person: median 100.5 max 139
+== cmrg-hgsvc candidates 132 syncmers of GRCh38 around the run of A 98 , those with a median of 100 reads or more:
+   syncmer 6531399 position 81086162 not masked on 2 candidates | reads per person: median 1202 max 2750
+   syncmer 5529518 position 81086163 masked on 2 candidates | reads per person: median 1463 max 3341
+   syncmer 5529517 position 81086164 masked on 2 candidates | reads per person: median 119 max 310
+   syncmer 5529516 position 81086165 masked on 2 candidates | reads per person: median 119 max 314
+== cmrg-new candidates 132 syncmers of GRCh38 around the run of A 98 , those with a median of 100 reads or more:
+   syncmer 6531399 position 81086162 not masked on 2 candidates | reads per person: median 1001.5 max 1452
+   syncmer 5529518 position 81086163 masked on 2 candidates | reads per person: median 1223.0 max 1791
+   syncmer 5529516 position 81086165 masked on 2 candidates | reads per person: median 100.5 max 139

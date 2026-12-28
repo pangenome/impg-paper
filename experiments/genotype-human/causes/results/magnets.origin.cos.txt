@@ -1,0 +1,41 @@
+people x regions 1008 regions 154
+indexes 0 s
+50 of 414 parts 351 s
+100 of 414 parts 387 s
+150 of 414 parts 713 s
+200 of 414 parts 1404 s
+250 of 414 parts 1613 s
+300 of 414 parts 1871 s
+350 of 414 parts 2032 s
+400 of 414 parts 2354 s
+COSIGT	extra reads, other	bases of another panel sequence	30
+COSIGT	extra reads, other	mixed	4
+COSIGT	extra reads, other	no extra node pushes the magnet	17
+COSIGT	extra reads, other	reads that fit more than one place of GRCh38	45
+COSIGT	extra reads, other	reads with errors from this place	195
+COSIGT	extra reads, other	the person's own bases, spelled by other nodes	31
+COSIGT	missing and extra reads, both must be repaired	bases of another panel sequence	4
+COSIGT	missing and extra reads, both must be repaired	mixed	1
+COSIGT	missing and extra reads, both must be repaired	reads with errors from this place	9
+COSIGT	missing and extra reads, both must be repaired	the person's own bases, spelled by other nodes	10
+COSIGT	missing or extra reads, repairing one of them is enough	bases of another panel sequence	32
+COSIGT	missing or extra reads, repairing one of them is enough	mixed	21
+COSIGT	missing or extra reads, repairing one of them is enough	reads that fit more than one place of GRCh38	2
+COSIGT	missing or extra reads, repairing one of them is enough	reads with errors from this place	31
+COSIGT	missing or extra reads, repairing one of them is enough	the person's own bases, spelled by other nodes	149
+COSIGT	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	42
+COSIGT	the magnet wins also with error-free reads, new person	reads that fit more than one place of GRCh38	33
+COSIGT	the magnet wins also with error-free reads, new person	reads with errors from this place	24
+COSIGT	the magnet wins also with error-free reads, new person	the person's own bases, spelled by other nodes	131
+COSIGT	the magnet wins also with error-free reads, person of the panel	mixed	1
+COSIGT	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	76
+COSIGT	the magnet wins also with error-free reads, person of the panel	reads that fit more than one place of GRCh38	96
+COSIGT	the magnet wins also with error-free reads, person of the panel	reads with errors from this place	102
+COSIGT	the magnet wins also with error-free reads, person of the panel	the person's own bases, spelled by other nodes	96
+COSIGT bases of another panel sequence | people x regions 63 median share on the extra nodes and in all reads of the region: mapping quality 0 0.01 and 0.01, mate elsewhere 0.01 and 0.01, 2 or more edits 0.07 and 0.07, clipped 0.02 and 0.02, in no panel sequence 0.19 and 0.17
+COSIGT mixed | people x regions 27 median share on the extra nodes and in all reads of the region: mapping quality 0 0.03 and 0.20, mate elsewhere 0.00 and 0.00, 2 or more edits 0.06 and 0.06, clipped 0.01 and 0.01, in no panel sequence 0.18 and 0.15
+COSIGT no extra node pushes the magnet | people x regions 107
+COSIGT reads that fit more than one place of GRCh38 | people x regions 108 median share on the extra nodes and in all reads of the region: mapping quality 0 0.55 and 0.18, mate elsewhere 0.03 and 0.02, 2 or more edits 0.60 and 0.17, clipped 0.88 and 0.27, in no panel sequence 0.99 and 0.41
+COSIGT reads with errors from this place | people x regions 303 median share on the extra nodes and in all reads of the region: mapping quality 0 0.02 and 0.01, mate elsewhere 0.01 and 0.01, 2 or more edits 0.56 and 0.14, clipped 0.66 and 0.09, in no panel sequence 0.93 and 0.28
+COSIGT the person's own bases, spelled by other nodes | people x regions 400 median share on the extra nodes and in all reads of the region: mapping quality 0 0.01 and 0.02, mate elsewhere 0.01 and 0.01, 2 or more edits 0.08 and 0.08, clipped 0.03 and 0.03, in no panel sequence 0.18 and 0.17
+without extra nodes 107 done 2354 s

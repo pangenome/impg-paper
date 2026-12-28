@@ -1,0 +1,25 @@
+test	program	magnets	haplotypes	lowest 10% by weight	seen/expected wrong on it	wrong elsewhere	right	wrong calls	right if expected	right if left out	right calls	wrong if expected	wrong if left out	control: right if expected	right if left out	wrong if expected	wrong if left out
+cmrg-hprc	SYNG	103	549	49 of 103	0.30	0.18	0.31	539	492	347	1821	49	145	9	3	10	31
+cmrg-hgsvc	SYNG	189	1198	76 of 189	0.38	0.19	0.32	1180	1086	750	5891	131	486	29	26	25	115
+cmrg-new	SYNG	116	519	43 of 116	0.44	0.52	0.58	514	469	328	2306	54	170	15	17	17	27
+sv-hgsvc	SYNG	3	54	0 of 3	1.36	0.21	0.72	51	51	51	111	0	1	0	0	0	1
+sv-hprc	SYNG	1	36	0 of 1	1.27	0.00	1.34	32	32	32	5	0	0	0	0	0	3
+sv-new	SYNG	43	173	13 of 43	0.77	0.82	0.85	172	172	160	1747	8	96	1	0	4	11
+sv-hgsvc	FastGA	17	126	9 of 17	1.55	0.10	0.45	119	98	93	500	83	119	0	0	108	151
+sv-hgsvc	wfmash	15	190	6 of 15	1.62	0.13	0.45	183	135	123	339	6	30	0	0	45	77
+sv-hprc	FastGA	6	119	3 of 6	1.65	0.06	0.05	113	113	111	64	1	1	2	2	3	7
+sv-hprc	wfmash	3	52	2 of 3	1.65	0.02	0.07	46	46	46	32	0	0	0	0	2	6
+sv-new	FastGA	52	253	13 of 52	1.78	1.64	1.59	252	251	223	2057	17	99	10	6	26	64
+sv-new	wfmash	47	199	12 of 47	1.48	1.66	1.51	197	196	178	1897	17	92	6	12	16	46
+cmrg-hprc	FastGA	117	757	40 of 117	1.23	1.57	1.49	139	111	103	736	21	31	6	4	29	57
+cmrg-hprc	wfmash	111	714	38 of 111	1.05	1.70	1.47	109	83	54	668	8	31	6	4	17	42
+cmrg-hgsvc	FastGA	235	1727	61 of 235	0.41	0.71	1.27	579	305	212	2937	149	272	17	11	183	263
+cmrg-hgsvc	wfmash	231	1757	64 of 231	0.92	1.05	1.02	611	341	268	2990	102	199	11	9	157	194
+cmrg-new	FastGA	159	897	52 of 159	0.18	1.10	1.11	362	221	122	1956	53	121	8	6	66	86
+cmrg-new	wfmash	160	915	59 of 160	0.75	1.07	0.92	375	239	144	2000	50	103	14	15	55	64
+sv-hgsvc	COSIGT	60	365	17 of 60	1.11	0.70	0.82	365	354	303	290	6	32	3	0	1	27
+sv-hprc	COSIGT	27	224	4 of 27	1.22	0.79	0.90	224	207	198	121	9	14	3	0	1	13
+sv-new	COSIGT	53	260	5 of 53	1.29	1.08	1.10	260	248	207	265	8	19	5	0	2	4
+cmrg-hprc	COSIGT	133	881	39 of 133	0.93	1.03	0.81	321	224	205	273	0	7	3	0	2	21
+cmrg-hgsvc	COSIGT	277	2147	75 of 277	0.55	0.56	0.68	1121	811	588	900	15	48	14	1	11	32
+cmrg-new	COSIGT	160	979	44 of 160	0.47	0.34	0.57	505	358	237	568	7	28	9	1	1	11

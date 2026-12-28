@@ -1,0 +1,74 @@
+program	test	class	origin_of_the_extra_reads	wrong_haplotypes
+COSIGT	all	extra reads, other	bases of another panel sequence	30
+COSIGT	all	extra reads, other	mixed	4
+COSIGT	all	extra reads, other	no extra node pushes the magnet	17
+COSIGT	all	extra reads, other	reads that fit more than one place of GRCh38	45
+COSIGT	all	extra reads, other	reads with errors from this place	195
+COSIGT	all	extra reads, other	the person's own bases, spelled by other nodes	31
+COSIGT	all	missing and extra reads, both must be repaired	bases of another panel sequence	4
+COSIGT	all	missing and extra reads, both must be repaired	mixed	1
+COSIGT	all	missing and extra reads, both must be repaired	reads with errors from this place	9
+COSIGT	all	missing and extra reads, both must be repaired	the person's own bases, spelled by other nodes	10
+COSIGT	all	missing or extra reads, repairing one of them is enough	bases of another panel sequence	32
+COSIGT	all	missing or extra reads, repairing one of them is enough	mixed	21
+COSIGT	all	missing or extra reads, repairing one of them is enough	reads that fit more than one place of GRCh38	2
+COSIGT	all	missing or extra reads, repairing one of them is enough	reads with errors from this place	31
+COSIGT	all	missing or extra reads, repairing one of them is enough	the person's own bases, spelled by other nodes	149
+COSIGT	all	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	42
+COSIGT	all	the magnet wins also with error-free reads, new person	reads that fit more than one place of GRCh38	33
+COSIGT	all	the magnet wins also with error-free reads, new person	reads with errors from this place	24
+COSIGT	all	the magnet wins also with error-free reads, new person	the person's own bases, spelled by other nodes	131
+COSIGT	all	the magnet wins also with error-free reads, person of the panel	mixed	1
+COSIGT	all	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	76
+COSIGT	all	the magnet wins also with error-free reads, person of the panel	reads that fit more than one place of GRCh38	96
+COSIGT	all	the magnet wins also with error-free reads, person of the panel	reads with errors from this place	102
+COSIGT	all	the magnet wins also with error-free reads, person of the panel	the person's own bases, spelled by other nodes	96
+COSIGT	cmrg-hgsvc	extra reads, other	bases of another panel sequence	15
+COSIGT	cmrg-hgsvc	extra reads, other	mixed	2
+COSIGT	cmrg-hgsvc	extra reads, other	no extra node pushes the magnet	13
+COSIGT	cmrg-hgsvc	extra reads, other	reads that fit more than one place of GRCh38	37
+COSIGT	cmrg-hgsvc	extra reads, other	reads with errors from this place	132
+COSIGT	cmrg-hgsvc	extra reads, other	the person's own bases, spelled by other nodes	15
+COSIGT	cmrg-hgsvc	missing and extra reads, both must be repaired	bases of another panel sequence	1
+COSIGT	cmrg-hgsvc	missing and extra reads, both must be repaired	mixed	1
+COSIGT	cmrg-hgsvc	missing and extra reads, both must be repaired	reads with errors from this place	9
+COSIGT	cmrg-hgsvc	missing and extra reads, both must be repaired	the person's own bases, spelled by other nodes	5
+COSIGT	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	22
+COSIGT	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	mixed	10
+COSIGT	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	reads that fit more than one place of GRCh38	2
+COSIGT	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	reads with errors from this place	28
+COSIGT	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	the person's own bases, spelled by other nodes	76
+COSIGT	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	mixed	1
+COSIGT	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	34
+COSIGT	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	reads that fit more than one place of GRCh38	96
+COSIGT	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	reads with errors from this place	100
+COSIGT	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	the person's own bases, spelled by other nodes	96
+COSIGT	cmrg-hprc	extra reads, other	bases of another panel sequence	12
+COSIGT	cmrg-hprc	extra reads, other	no extra node pushes the magnet	3
+COSIGT	cmrg-hprc	extra reads, other	reads that fit more than one place of GRCh38	2
+COSIGT	cmrg-hprc	extra reads, other	reads with errors from this place	19
+COSIGT	cmrg-hprc	extra reads, other	the person's own bases, spelled by other nodes	11
+COSIGT	cmrg-hprc	missing and extra reads, both must be repaired	bases of another panel sequence	1
+COSIGT	cmrg-hprc	missing and extra reads, both must be repaired	the person's own bases, spelled by other nodes	2
+COSIGT	cmrg-hprc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	6
+COSIGT	cmrg-hprc	missing or extra reads, repairing one of them is enough	mixed	9
+COSIGT	cmrg-hprc	missing or extra reads, repairing one of them is enough	reads with errors from this place	2
+COSIGT	cmrg-hprc	missing or extra reads, repairing one of them is enough	the person's own bases, spelled by other nodes	48
+COSIGT	cmrg-hprc	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	42
+COSIGT	cmrg-hprc	the magnet wins also with error-free reads, person of the panel	reads with errors from this place	2
+COSIGT	cmrg-new	extra reads, other	bases of another panel sequence	3
+COSIGT	cmrg-new	extra reads, other	mixed	2
+COSIGT	cmrg-new	extra reads, other	no extra node pushes the magnet	1
+COSIGT	cmrg-new	extra reads, other	reads that fit more than one place of GRCh38	6
+COSIGT	cmrg-new	extra reads, other	reads with errors from this place	44
+COSIGT	cmrg-new	extra reads, other	the person's own bases, spelled by other nodes	5
+COSIGT	cmrg-new	missing and extra reads, both must be repaired	bases of another panel sequence	2
+COSIGT	cmrg-new	missing and extra reads, both must be repaired	the person's own bases, spelled by other nodes	3
+COSIGT	cmrg-new	missing or extra reads, repairing one of them is enough	bases of another panel sequence	4
+COSIGT	cmrg-new	missing or extra reads, repairing one of them is enough	mixed	2
+COSIGT	cmrg-new	missing or extra reads, repairing one of them is enough	reads with errors from this place	1
+COSIGT	cmrg-new	missing or extra reads, repairing one of them is enough	the person's own bases, spelled by other nodes	25
+COSIGT	cmrg-new	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	42
+COSIGT	cmrg-new	the magnet wins also with error-free reads, new person	reads that fit more than one place of GRCh38	33
+COSIGT	cmrg-new	the magnet wins also with error-free reads, new person	reads with errors from this place	24
+COSIGT	cmrg-new	the magnet wins also with error-free reads, new person	the person's own bases, spelled by other nodes	131

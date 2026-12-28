@@ -1,0 +1,19 @@
+test	sample_regions	n_sample_regions	person_lacks_the_63_bases	no_reads	not_recruited	scattered_errors	half_of_the_reads_agree_on_another_base	a_fifth_of_the_reads_share_another_base	other_number_of_repeat_copies	DNA_fragment_ends_there	end_that_fits_nowhere	unclear	no_deciding_low_syncmer
+cmrg-hprc	wrong, reads missing	880	0	486	55	311	14	8	0	1	0	0	5
+cmrg-hprc	wrong, other cause	81	0	22	4	20	1	1	0	0	1	0	32
+cmrg-hprc	right	4698	0	222	24	172	29	36	1	0	0	0	4214
+cmrg-hgsvc	wrong, reads missing	1763	0	889	118	631	73	30	1	2	2	0	17
+cmrg-hgsvc	wrong, other cause	290	0	84	12	63	15	8	0	1	0	0	107
+cmrg-hgsvc	right	10732	0	929	56	681	362	167	1	0	1	0	8535
+sv-hgsvc	wrong, reads missing	155	0	46	56	42	8	2	0	0	0	0	1
+sv-hgsvc	wrong, other cause	14	0	6	1	5	0	0	0	0	0	0	2
+sv-hgsvc	right	2475	0	121	17	72	43	12	0	0	0	0	2210
+sv-hprc	wrong, reads missing	73	0	24	39	7	3	0	0	0	0	0	0
+sv-hprc	wrong, other cause	15	0	5	6	3	1	0	0	0	0	0	0
+sv-hprc	right	966	0	18	1	6	1	0	0	0	0	0	940
+cmrg-new	wrong, reads missing	1498	990	260	40	185	2	7	0	1	0	0	13
+cmrg-new	wrong, other cause	227	110	24	5	19	2	1	0	0	0	0	66
+cmrg-new	right	7145	3734	296	40	288	3	33	0	0	0	0	2751
+sv-new	wrong, reads missing	1126	1089	10	18	8	0	1	0	0	0	0	0
+sv-new	wrong, other cause	121	120	0	0	1	0	0	0	0	0	0	0
+sv-new	right	1245	871	22	0	2	0	0	0	0	0	0	350

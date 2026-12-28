@@ -1,0 +1,24 @@
+HG00096 | 31-mers 11163, reads that hold one, whole read set 5407134, places of GRCh38 2819721 (52.15%), 31-mers with under 90% of the reads 2.12%
+HG00096 | shared low and deciding syncmers 886, mean F (at most 1) with the places 0.876, with the whole read set 0.888
+HG00438 | 31-mers 5579, reads that hold one, whole read set 498502, places of GRCh38 476087 (95.50%), 31-mers with under 90% of the reads 2.22%
+HG00438 | shared low and deciding syncmers 298, mean F (at most 1) with the places 0.760, with the whole read set 0.778
+NA18939 | 31-mers 12117, reads that hold one, whole read set 996185, places of GRCh38 940450 (94.41%), 31-mers with under 90% of the reads 2.34%
+NA18939 | shared low and deciding syncmers 964, mean F (at most 1) with the places 0.812, with the whole read set 0.827
+cmrg-hprc | shared, low and deciding | syncmers 7367, cannot tell 5936 | mean F 0.450, mean R 0.321, median F and R without the limit of 1 0.411 0.198 | not recruited (mean of F - R) 0.238, in no read 0.550
+cmrg-hprc | (control) other syncmers, 31-mers also elsewhere | syncmers 884, cannot tell 357 | mean F 0.849, mean R 0.850, median F and R without the limit of 1 0.907 0.893 | not recruited (mean of F - R) 0.056, in no read 0.151
+cmrg-hprc | (control) other syncmers, 31-mers only in the region | syncmers 20980, cannot tell 0 | mean F 0.909, mean R 0.907, median F and R without the limit of 1 1.000 1.000 | not recruited (mean of F - R) 0.005, in no read 0.091
+cmrg-hgsvc | shared, low and deciding | syncmers 7098, cannot tell 4393 | mean F 0.554, mean R 0.289, median F and R without the limit of 1 0.459 0.194 | not recruited (mean of F - R) 0.334, in no read 0.446
+cmrg-hgsvc | (control) other syncmers, 31-mers also elsewhere | syncmers 1188, cannot tell 292 | mean F 0.814, mean R 0.867, median F and R without the limit of 1 0.881 0.948 | not recruited (mean of F - R) 0.048, in no read 0.186
+cmrg-hgsvc | (control) other syncmers, 31-mers only in the region | syncmers 20106, cannot tell 0 | mean F 0.915, mean R 0.912, median F and R without the limit of 1 1.000 1.000 | not recruited (mean of F - R) 0.006, in no read 0.085
+sv-hgsvc | shared, low and deciding | syncmers 24901, cannot tell 383 | mean F 0.890, mean R 0.281, median F and R without the limit of 1 0.933 0.154 | not recruited (mean of F - R) 0.624, in no read 0.110
+sv-hgsvc | (control) other syncmers, 31-mers also elsewhere | syncmers 63086, cannot tell 661 | mean F 0.922, mean R 0.854, median F and R without the limit of 1 0.958 0.967 | not recruited (mean of F - R) 0.104, in no read 0.078
+sv-hgsvc | (control) other syncmers, 31-mers only in the region | syncmers 11617, cannot tell 0 | mean F 0.913, mean R 0.852, median F and R without the limit of 1 0.963 0.923 | not recruited (mean of F - R) 0.072, in no read 0.087
+sv-hprc | shared, low and deciding | syncmers 9399, cannot tell 170 | mean F 0.864, mean R 0.286, median F and R without the limit of 1 0.898 0.154 | not recruited (mean of F - R) 0.596, in no read 0.136
+sv-hprc | (control) other syncmers, 31-mers also elsewhere | syncmers 22163, cannot tell 248 | mean F 0.904, mean R 0.797, median F and R without the limit of 1 0.933 0.833 | not recruited (mean of F - R) 0.138, in no read 0.096
+sv-hprc | (control) other syncmers, 31-mers only in the region | syncmers 6034, cannot tell 0 | mean F 0.894, mean R 0.817, median F and R without the limit of 1 0.933 0.857 | not recruited (mean of F - R) 0.090, in no read 0.106
+cmrg-new | shared, low and deciding | syncmers 8529, cannot tell 5489 | mean F 0.676, mean R 0.530, median F and R without the limit of 1 0.716 0.548 | not recruited (mean of F - R) 0.229, in no read 0.324
+cmrg-new | (control) other syncmers, 31-mers also elsewhere | syncmers 2516, cannot tell 300 | mean F 0.904, mean R 0.874, median F and R without the limit of 1 0.950 0.948 | not recruited (mean of F - R) 0.066, in no read 0.096
+cmrg-new | (control) other syncmers, 31-mers only in the region | syncmers 23071, cannot tell 0 | mean F 0.912, mean R 0.906, median F and R without the limit of 1 1.000 1.000 | not recruited (mean of F - R) 0.008, in no read 0.088
+sv-new | shared, low and deciding | syncmers 14195, cannot tell 2075 | mean F 0.872, mean R 0.485, median F and R without the limit of 1 0.926 0.429 | not recruited (mean of F - R) 0.413, in no read 0.128
+sv-new | (control) other syncmers, 31-mers also elsewhere | syncmers 24257, cannot tell 432 | mean F 0.920, mean R 0.816, median F and R without the limit of 1 0.960 0.863 | not recruited (mean of F - R) 0.131, in no read 0.080
+sv-new | (control) other syncmers, 31-mers only in the region | syncmers 18328, cannot tell 0 | mean F 0.916, mean R 0.895, median F and R without the limit of 1 0.986 0.966 | not recruited (mean of F - R) 0.028, in no read 0.084

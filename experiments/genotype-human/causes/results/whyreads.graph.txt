@@ -1,0 +1,65 @@
+cmrg-hprc SYNG wrong, reads missing: 872 sample-regions, FastGA in the benchmark has both haplotypes right in 514 | reads 8593531, clipped 572736, distinct starts and ends per read aligned end to end 1.01, per clipped read 1.57, bases by the rule over bases of the best alignment 1.01 and 1.49
+   exact: bases at the low and deciding syncmers over the expected 0.11 (129345 copies), true pair first 715, both haplotypes with QV over 33 501, same as FastGA in the benchmark 837
+   best: bases at the low and deciding syncmers over the expected 0.48 (129345 copies), true pair first 742, both haplotypes with QV over 33 510, same as FastGA in the benchmark 854
+   best and supplementary: bases at the low and deciding syncmers over the expected 0.48 (129345 copies), true pair first 741, both haplotypes with QV over 33 509, same as FastGA in the benchmark 855
+   rule: bases at the low and deciding syncmers over the expected 0.86 (129345 copies), true pair first 744, both haplotypes with QV over 33 509, same as FastGA in the benchmark 857
+   pack: bases at the low and deciding syncmers over the expected 0.86 (129345 copies), true pair first 744, both haplotypes with QV over 33 509, same as FastGA in the benchmark 857
+cmrg-hprc SYNG wrong, other cause: 83 sample-regions, FastGA in the benchmark has both haplotypes right in 42 | reads 635701, clipped 44961, distinct starts and ends per read aligned end to end 1.01, per clipped read 1.51, bases by the rule over bases of the best alignment 1.01 and 1.41
+   exact: bases at the low and deciding syncmers over the expected 0.11 (9123 copies), true pair first 63, both haplotypes with QV over 33 41, same as FastGA in the benchmark 80
+   best: bases at the low and deciding syncmers over the expected 0.39 (9123 copies), true pair first 66, both haplotypes with QV over 33 42, same as FastGA in the benchmark 83
+   best and supplementary: bases at the low and deciding syncmers over the expected 0.39 (9123 copies), true pair first 66, both haplotypes with QV over 33 42, same as FastGA in the benchmark 83
+   rule: bases at the low and deciding syncmers over the expected 0.65 (9123 copies), true pair first 66, both haplotypes with QV over 33 43, same as FastGA in the benchmark 82
+   pack: bases at the low and deciding syncmers over the expected 0.65 (9123 copies), true pair first 66, both haplotypes with QV over 33 42, same as FastGA in the benchmark 83
+cmrg-hprc SYNG right: 684 sample-regions, FastGA in the benchmark has both haplotypes right in 579 | reads 7365062, clipped 409707, distinct starts and ends per read aligned end to end 1.01, per clipped read 1.55, bases by the rule over bases of the best alignment 1.01 and 1.45
+   exact: bases at the low and deciding syncmers over the expected 0.28 (529 copies), true pair first 598, both haplotypes with QV over 33 561, same as FastGA in the benchmark 664
+   best: bases at the low and deciding syncmers over the expected 0.74 (529 copies), true pair first 635, both haplotypes with QV over 33 572, same as FastGA in the benchmark 677
+   best and supplementary: bases at the low and deciding syncmers over the expected 0.74 (529 copies), true pair first 634, both haplotypes with QV over 33 572, same as FastGA in the benchmark 677
+   rule: bases at the low and deciding syncmers over the expected 1.03 (529 copies), true pair first 631, both haplotypes with QV over 33 570, same as FastGA in the benchmark 675
+   pack: bases at the low and deciding syncmers over the expected 1.03 (529 copies), true pair first 631, both haplotypes with QV over 33 570, same as FastGA in the benchmark 673
+/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/rescore/new/why-reads/whyreads_graph.py:49: RuntimeWarning: invalid value encountered in divide
+  o['low']=(m,R/np.array(e))
+cmrg-hgsvc SYNG wrong, reads missing: 1703 sample-regions, FastGA in the benchmark has both haplotypes right in 925 | reads 16315018, clipped 1149097, distinct starts and ends per read aligned end to end 1.00, per clipped read 1.03, bases by the rule over bases of the best alignment 1.00 and 1.02
+   exact: bases at the low and deciding syncmers over the expected 0.15 (192744 copies), true pair first 1185, both haplotypes with QV over 33 870, same as FastGA in the benchmark 1540
+   best: bases at the low and deciding syncmers over the expected 0.54 (192744 copies), true pair first 1261, both haplotypes with QV over 33 911, same as FastGA in the benchmark 1619
+   best and supplementary: bases at the low and deciding syncmers over the expected 0.55 (192744 copies), true pair first 1261, both haplotypes with QV over 33 909, same as FastGA in the benchmark 1619
+   pack: bases at the low and deciding syncmers over the expected 1.36 (192744 copies), true pair first 1216, both haplotypes with QV over 33 888, same as FastGA in the benchmark 1634
+cmrg-hgsvc SYNG wrong, other cause: 285 sample-regions, FastGA in the benchmark has both haplotypes right in 161 | reads 2355970, clipped 151324, distinct starts and ends per read aligned end to end 1.00, per clipped read 1.04, bases by the rule over bases of the best alignment 1.00 and 1.02
+   exact: bases at the low and deciding syncmers over the expected 0.23 (12038 copies), true pair first 186, both haplotypes with QV over 33 157, same as FastGA in the benchmark 249
+   best: bases at the low and deciding syncmers over the expected 0.49 (12038 copies), true pair first 207, both haplotypes with QV over 33 168, same as FastGA in the benchmark 260
+   best and supplementary: bases at the low and deciding syncmers over the expected 0.50 (12038 copies), true pair first 207, both haplotypes with QV over 33 165, same as FastGA in the benchmark 263
+   pack: bases at the low and deciding syncmers over the expected 0.97 (12038 copies), true pair first 203, both haplotypes with QV over 33 162, same as FastGA in the benchmark 270
+cmrg-hgsvc SYNG right: 1421 sample-regions, FastGA in the benchmark has both haplotypes right in 1094 | reads 14411269, clipped 897130, distinct starts and ends per read aligned end to end 1.00, per clipped read 1.04, bases by the rule over bases of the best alignment 1.00 and 1.02
+   exact: bases at the low and deciding syncmers over the expected 0.39 (2501 copies), true pair first 1119, both haplotypes with QV over 33 1072, same as FastGA in the benchmark 1321
+   best: bases at the low and deciding syncmers over the expected 0.96 (2501 copies), true pair first 1173, both haplotypes with QV over 33 1091, same as FastGA in the benchmark 1374
+   best and supplementary: bases at the low and deciding syncmers over the expected 0.98 (2501 copies), true pair first 1172, both haplotypes with QV over 33 1091, same as FastGA in the benchmark 1374
+   pack: bases at the low and deciding syncmers over the expected 2.07 (2501 copies), true pair first 1160, both haplotypes with QV over 33 1085, same as FastGA in the benchmark 1392
+sv-hprc SYNG wrong, reads missing: 73 sample-regions, FastGA in the benchmark has both haplotypes right in 39 | reads 7381448, clipped 193548, distinct starts and ends per read aligned end to end 1.00, per clipped read 1.04, bases by the rule over bases of the best alignment 1.00 and 1.02
+   exact: bases at the low and deciding syncmers over the expected 0.54 (45768 copies), true pair first 37, both haplotypes with QV over 33 37, same as FastGA in the benchmark 71
+   best: bases at the low and deciding syncmers over the expected 0.71 (45768 copies), true pair first 37, both haplotypes with QV over 33 37, same as FastGA in the benchmark 71
+   best and supplementary: bases at the low and deciding syncmers over the expected 0.72 (45768 copies), true pair first 37, both haplotypes with QV over 33 37, same as FastGA in the benchmark 71
+   pack: bases at the low and deciding syncmers over the expected 0.84 (45768 copies), true pair first 38, both haplotypes with QV over 33 38, same as FastGA in the benchmark 70
+sv-hprc SYNG wrong, other cause: 14 sample-regions, FastGA in the benchmark has both haplotypes right in 8 | reads 1308830, clipped 35799, distinct starts and ends per read aligned end to end 1.00, per clipped read 1.03, bases by the rule over bases of the best alignment 1.00 and 1.02
+   exact: bases at the low and deciding syncmers over the expected 0.56 (11085 copies), true pair first 8, both haplotypes with QV over 33 8, same as FastGA in the benchmark 14
+   best: bases at the low and deciding syncmers over the expected 0.78 (11085 copies), true pair first 8, both haplotypes with QV over 33 8, same as FastGA in the benchmark 14
+   best and supplementary: bases at the low and deciding syncmers over the expected 0.78 (11085 copies), true pair first 8, both haplotypes with QV over 33 8, same as FastGA in the benchmark 14
+   pack: bases at the low and deciding syncmers over the expected 0.97 (11085 copies), true pair first 8, both haplotypes with QV over 33 8, same as FastGA in the benchmark 14
+sv-hprc SYNG right: 50 sample-regions, FastGA in the benchmark has both haplotypes right in 43 | reads 4005348, clipped 106241, distinct starts and ends per read aligned end to end 1.00, per clipped read 1.04, bases by the rule over bases of the best alignment 1.00 and 1.02
+   exact: bases at the low and deciding syncmers over the expected 0.27 (30 copies), true pair first 47, both haplotypes with QV over 33 47, same as FastGA in the benchmark 46
+   best: bases at the low and deciding syncmers over the expected 0.38 (30 copies), true pair first 43, both haplotypes with QV over 33 43, same as FastGA in the benchmark 50
+   best and supplementary: bases at the low and deciding syncmers over the expected 0.38 (30 copies), true pair first 43, both haplotypes with QV over 33 43, same as FastGA in the benchmark 50
+   pack: bases at the low and deciding syncmers over the expected 0.47 (30 copies), true pair first 43, both haplotypes with QV over 33 43, same as FastGA in the benchmark 50
+sv-hgsvc SYNG wrong, reads missing: 137 sample-regions, FastGA in the benchmark has both haplotypes right in 80 | reads 14261893, clipped 437564, distinct starts and ends per read aligned end to end 1.00, per clipped read 1.04, bases by the rule over bases of the best alignment 1.00 and 1.02
+   exact: bases at the low and deciding syncmers over the expected 0.60 (107701 copies), true pair first 78, both haplotypes with QV over 33 79, same as FastGA in the benchmark 132
+   best: bases at the low and deciding syncmers over the expected 0.77 (107701 copies), true pair first 77, both haplotypes with QV over 33 78, same as FastGA in the benchmark 133
+   best and supplementary: bases at the low and deciding syncmers over the expected 0.77 (107701 copies), true pair first 77, both haplotypes with QV over 33 78, same as FastGA in the benchmark 133
+   pack: bases at the low and deciding syncmers over the expected 0.97 (107701 copies), true pair first 79, both haplotypes with QV over 33 80, same as FastGA in the benchmark 135
+sv-hgsvc SYNG wrong, other cause: 13 sample-regions, FastGA in the benchmark has both haplotypes right in 12 | reads 1179763, clipped 30567, distinct starts and ends per read aligned end to end 1.00, per clipped read 1.05, bases by the rule over bases of the best alignment 1.00 and 1.02
+   exact: bases at the low and deciding syncmers over the expected 0.33 (1249 copies), true pair first 10, both haplotypes with QV over 33 10, same as FastGA in the benchmark 11
+   best: bases at the low and deciding syncmers over the expected 0.76 (1249 copies), true pair first 11, both haplotypes with QV over 33 11, same as FastGA in the benchmark 12
+   best and supplementary: bases at the low and deciding syncmers over the expected 0.76 (1249 copies), true pair first 11, both haplotypes with QV over 33 11, same as FastGA in the benchmark 12
+   pack: bases at the low and deciding syncmers over the expected 1.34 (1249 copies), true pair first 11, both haplotypes with QV over 33 12, same as FastGA in the benchmark 13
+sv-hgsvc SYNG right: 114 sample-regions, FastGA in the benchmark has both haplotypes right in 109 | reads 8493804, clipped 276179, distinct starts and ends per read aligned end to end 1.00, per clipped read 1.04, bases by the rule over bases of the best alignment 1.00 and 1.02
+   exact: bases at the low and deciding syncmers over the expected 0.57 (35 copies), true pair first 105, both haplotypes with QV over 33 108, same as FastGA in the benchmark 109
+   best: bases at the low and deciding syncmers over the expected 0.97 (35 copies), true pair first 103, both haplotypes with QV over 33 107, same as FastGA in the benchmark 110
+   best and supplementary: bases at the low and deciding syncmers over the expected 0.97 (35 copies), true pair first 103, both haplotypes with QV over 33 107, same as FastGA in the benchmark 110
+   pack: bases at the low and deciding syncmers over the expected 1.46 (35 copies), true pair first 102, both haplotypes with QV over 33 107, same as FastGA in the benchmark 110

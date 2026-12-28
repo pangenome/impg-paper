@@ -1,0 +1,210 @@
+region	test	magnet_is	wrong_haplotypes	expected_reads	recruited	aligned_in_the_region	aligned_elsewhere	reads_elsewhere	of_these_mapping_quality_0	first_places
+chr22_15326560_15928214	sv-hgsvc	GRCh38	18	129438	21598	32495	87735	43364	20852	chr14:19.0 Mb 6700; chr14:19.4 Mb 6403; chr14:19.7 Mb 3987
+chr21_43034066_43189189	cmrg-hgsvc	GRCh38	37	101224	2882	7755	53787	19180	8426	chr21:6.6 Mb 13048; chr21:6.5 Mb 3704; chr21:6.4 Mb 2275
+chr21_43034066_43189189	cmrg-hprc	GRCh38	21	65487	1876	4853	30604	10726	4793	chr21:6.6 Mb 7309; chr21:6.5 Mb 2072; chr21:6.4 Mb 1225
+chr22_15326560_15928214	sv-hprc	GRCh38	6	18382	3182	5015	14280	7793	3294	chr14:19.4 Mb 1191; chr14:19.5 Mb 1133; chr14:19.3 Mb 949
+chr21_34372623_34512210	cmrg-hgsvc	GRCh38	6	20747	4919	10254	12656	5609	5208	chr21:7.8 Mb 5307; chr21:7.9 Mb 214; chr21:7.7 Mb 65
+chr22_15326560_15928214	sv-new	GRCh38	3	15542	3047	4567	11983	6242	2845	chr14:19.4 Mb 1082; chr14:19.0 Mb 892; chr14:19.5 Mb 778
+chr21_43034066_43189189	cmrg-hprc	another sequence	3	7434	209	773	4531	1774	793	chr21:6.6 Mb 1440; chr21:6.5 Mb 254; chr21:6.4 Mb 63
+chr3_128619528_128681102	cmrg-hgsvc	GRCh38	3	8092	389	336	4341	981	598	chr17:59.0 Mb 85; chr9:4.5 Mb 57; chr9:129.1 Mb 44
+chr3_128619528_128681102	cmrg-hprc	GRCh38	3	7504	277	237	4214	856	526	chr17:59.0 Mb 56; chr9:129.1 Mb 49; chr7:24.3 Mb 40
+chr21_43034066_43189189	cmrg-new	GRCh38	3	9314	196	449	4046	1282	481	chr21:6.6 Mb 913; chr21:6.4 Mb 227; chr21:6.5 Mb 127
+chr21_43034066_43189189	cmrg-hgsvc	another sequence	3	5846	127	440	3760	1345	580	chr21:6.6 Mb 1162; chr21:6.5 Mb 102; chr21:6.4 Mb 67
+chr21_44094498_44262236	cmrg-hprc	another sequence	3	5401	1305	2488	3098	1439	1197	chr21:5.0 Mb 1236; chr21:5.1 Mb 154; chr21:5.2 Mb 48
+chr3_128619528_128681102	cmrg-new	GRCh38	2	4892	148	131	2739	551	348	chr9:129.1 Mb 37; chr7:24.3 Mb 29; chr17:59.0 Mb 27
+chr21_44094498_44262236	cmrg-hgsvc	another sequence	3	3801	755	1617	2735	1476	1005	chr21:5.0 Mb 979; chr21:5.1 Mb 455; chr21:5.2 Mb 41
+chr19_43504943_43527249	cmrg-hgsvc	GRCh38	3	2333	58	40	2587	648	381	chr8:116.8 Mb 44; chrUn_JTFH01001660v1_decoy:0.0 Mb 37; chr1:200.7 Mb 36
+chr21_34372623_34512210	cmrg-new	another sequence	2	2600	575	1364	1506	753	683	chr21:7.8 Mb 726; chr21:7.9 Mb 27
+chr16_2088386_2143661	cmrg-hgsvc	GRCh38	8	17666	776	244	1454	465	243	*:-0.0 Mb 99; chr16_KI270853v1_alt:2.0 Mb 50; chr16:15.1 Mb 47
+chr11_89797526_90189336	sv-new	another sequence	1	1901	442	442	1020	518	71	chr11:89.8 Mb 518
+chr18_77249848_77278080	cmrg-hprc	another sequence	21	48519	3496	2457	894	156	63	chr17:66.8 Mb 74; chr19:48.7 Mb 12; chr21:31.8 Mb 11
+chr5_1391959_1445440	cmrg-hgsvc	another sequence	27	57799	5170	4492	866	428	349	chr5_KI270791v1_alt:0.1 Mb 392; chr2:32.9 Mb 11; chr3:188.5 Mb 3
+chr6_29781450_30070091	sv-hgsvc	another sequence	3	3025	422	424	692	211	19	chr12:132.5 Mb 171; chr11:20.9 Mb 16; chr3:126.0 Mb 7
+chr19_45178638_45217668	cmrg-new	GRCh38	1	1116	79	39	586	169	73	chrUn_JTFH01000567v1_decoy:0.0 Mb 33; chr8:24.0 Mb 12; chr2:165.4 Mb 9
+chr18_77249848_77278080	cmrg-hgsvc	another sequence	37	48788	5257	4207	577	171	62	chr17:66.8 Mb 91; chr19:48.7 Mb 19; chr3:195.8 Mb 14
+chr16_2088386_2143661	cmrg-new	GRCh38	4	6905	261	53	501	171	98	*:-0.0 Mb 34; chr16_KI270853v1_alt:2.0 Mb 20; chr16:15.1 Mb 14
+chr21_42879439_42913585	cmrg-hprc	another sequence	13	4438	236	246	381	51	39	chr9:129.2 Mb 13; chrX:80.5 Mb 8; chr4:19.1 Mb 6
+chr16_2088386_2143661	cmrg-new	another sequence	3	2896	172	101	268	122	69	chr16_KI270853v1_alt:0.7 Mb 19; *:-0.0 Mb 13; chr14:77.2 Mb 11
+chr5_1391959_1445440	cmrg-hprc	another sequence	9	17544	1711	1459	259	146	121	chr5_KI270791v1_alt:0.1 Mb 130; *:-0.0 Mb 8; chr2:32.9 Mb 6
+chr6_32652603_32669077	cmrg-hgsvc	another sequence	3	530	1	1	206	30	11	chr12:53.4 Mb 17; chr2:222.9 Mb 7; chr2:234.6 Mb 2
+chr7_100727171_100797797	cmrg-new	another sequence	1	636	88	88	203	16	9	chr12:66.1 Mb 7; chr5:129.1 Mb 2; chr15:77.6 Mb 2
+chr5_134601149_134649271	cmrg-hgsvc	another sequence	10	4754	747	747	200	91	62	chr1:151.6 Mb 41; chr10:96.9 Mb 23; chr2:202.7 Mb 6
+chr11_627187_643988	cmrg-hgsvc	GRCh38	3	6665	1689	1519	176	69	45	chr11_KI270832v1_alt:0.2 Mb 53; chr10:133.5 Mb 5; chr2:32.9 Mb 2
+chr6_29863213_29974447	cmrg-hgsvc	another sequence	3	1973	250	251	165	11	11	chr16:58.8 Mb 4; chrX:151.7 Mb 1; chr13:91.1 Mb 1
+chr11_627187_643988	cmrg-hprc	GRCh38	3	6785	1685	1543	149	63	40	chr11_KI270832v1_alt:0.2 Mb 48; *:-0.0 Mb 14; chr11:61.4 Mb 1
+chr9_128702503_128720916	cmrg-hgsvc	another sequence	21	17902	4722	4721	129	12	11	chr20:58.2 Mb 4; chr17:42.1 Mb 2; chr20:37.2 Mb 1
+chr17_48944926_48968865	cmrg-hgsvc	another sequence	3	1263	204	192	119	7	6	chr11:109.2 Mb 2; chr1:87.6 Mb 1; chr7:115.8 Mb 1
+chr3_195739705_195812134	cmrg-hgsvc	another sequence	6	32363	8602	8514	111	29	19	chr3_KI270935v1_alt:0.1 Mb 19; chr3_KI270779v1_alt:0.1 Mb 9; chr3_KI270924v1_alt:0.0 Mb 1
+chr21_42879439_42913585	cmrg-hgsvc	another sequence	6	1762	67	67	91	17	9	chr9:129.2 Mb 4; chr4:19.1 Mb 3; chr15:92.6 Mb 2
+chr9_128702503_128720916	cmrg-new	another sequence	16	9834	2736	2739	88	6	6	chr20:58.2 Mb 5; chr17:42.1 Mb 1
+chr6_73593299_73654009	cmrg-hgsvc	another sequence	3	764	100	100	83	8	4	chr11:29.7 Mb 4; chr15:77.6 Mb 2; chr9:122.9 Mb 1
+chr5_134601149_134649271	cmrg-new	another sequence	3	638	111	112	81	34	21	chr1:151.6 Mb 16; chr10:96.9 Mb 8; chr12:8.6 Mb 4
+chr2_136499182_136889827	sv-new	another sequence	2	1615	489	489	79	10	8	chr6:117.1 Mb 3; chr12:41.8 Mb 2; chr2:68.6 Mb 1
+chr21_35686513_35897784	sv-new	another sequence	3	1669	453	456	75	18	18	chr5:90.4 Mb 6; chr4:88.1 Mb 3; chr8:111.2 Mb 2
+chr16_853634_982814	cmrg-hprc	GRCh38	3	26206	4726	4774	74	60	23	chr6:31.4 Mb 11; chrUn_JTFH01000572v1_decoy:0.0 Mb 9; chr19:40.9 Mb 6
+chr19_43504943_43527249	cmrg-hgsvc	another sequence	5	480	79	75	30	14	3	chr1:200.7 Mb 3; chr4:26.2 Mb 3; chr11:20.6 Mb 3
+chr5_155949530_156264403	sv-new	another sequence	1	1840	451	442	29	3	3	chr9:23.8 Mb 2; chr10:83.9 Mb 1
+chr16_853634_982814	cmrg-hgsvc	another sequence	4	38859	7167	7230	26	20	16	chrUn_JTFH01000572v1_decoy:0.0 Mb 10; chrUn_JTFH01001181v1_decoy:0.0 Mb 5; chr1:30.8 Mb 2
+chr16_28846421_28874212	cmrg-hprc	another sequence	8	1336	158	140	23	12	4	chr15:24.8 Mb 12
+chr11_627187_643988	cmrg-hgsvc	another sequence	13	19728	5444	5435	22	19	10	chr11_KI270832v1_alt:0.2 Mb 19
+chr3_3974137_4220314	sv-new	another sequence	2	601	56	57	20	4	3	chr15:56.7 Mb 3; chr5:17.0 Mb 1
+chr19_41082264_41111700	cmrg-hprc	another sequence	3	142	23	20	19	15	5	chr9:111.6 Mb 6; chr3:48.1 Mb 4; chr8:9.7 Mb 1
+chr9_128702503_128720916	cmrg-hprc	another sequence	13	7260	2024	2024	19	3	3	chr17:42.1 Mb 1; chr20:58.2 Mb 1; chr20:34.2 Mb 1
+chr2_1374066_1544598	cmrg-hgsvc	another sequence	3	20374	4037	4028	19	15	3	chrUn_JTFH01000909v1_decoy:0.0 Mb 10; chr2:32.9 Mb 2; *:-0.0 Mb 1
+chr20_63488014_63499185	cmrg-hgsvc	another sequence	9	982	145	147	17	9	7	chr14:104.9 Mb 2; chr11:61.1 Mb 2; chr1:245.4 Mb 1
+chr3_50299522_50314898	cmrg-new	another sequence	5	1326	321	316	14	1	1	chr7:40.2 Mb 1
+chr9_34638133_34651035	cmrg-hgsvc	another sequence	6	706	56	56	14	14	11	chr12:66.1 Mb 9; chr2:206.1 Mb 1; chr4:81.6 Mb 1
+chr20_64080064_64100643	cmrg-hprc	another sequence	14	18244	4138	4176	12	7	1	chr17:81.5 Mb 5; chr4:6.0 Mb 2
+chr12_132615085_132625582	cmrg-hgsvc	another sequence	3	180	9	9	12	4	4	chr13:25.5 Mb 3; chr1:11.4 Mb 1
+chr3_49358696_49412998	cmrg-hgsvc	another sequence	5	3682	808	487	11	5	1	chr3:49.2 Mb 2; chr12:125.1 Mb 2; chr6:31.0 Mb 1
+chr17_80260866_80414560	cmrg-hgsvc	another sequence	4	6176	1268	1269	10	2	2	chr17:66.8 Mb 1; chr2:128.3 Mb 1
+chr16_30748293_30761591	cmrg-hprc	another sequence	3	360	59	59	9	5	4	chr2:128.3 Mb 2; chr21:31.8 Mb 2; chr21:10.4 Mb 1
+chr19_55132698_55149206	cmrg-hgsvc	another sequence	8	594	80	80	9	6	3	chr22:25.9 Mb 2; chr19:54.5 Mb 2; chr5:173.3 Mb 1
+chr8_143204801_143220980	cmrg-hprc	another sequence	33	96796	4803	4814	8	7	3	chr2:32.9 Mb 3; chr10:10.1 Mb 2; chr11:109.8 Mb 1
+chr3_50299522_50314898	cmrg-hgsvc	another sequence	9	2661	306	301	8	6	3	chr16:31.8 Mb 1; chr3:133.8 Mb 1; chr7:152.6 Mb 1
+chr11_64590641_64602353	cmrg-hgsvc	another sequence	3	288	43	41	8	3	0	chr12:99.1 Mb 3
+chr1_155089880_155330966	sv-new	another sequence	1	500	69	70	8	1	1	chr9:111.5 Mb 1
+chr11_627187_643988	cmrg-hprc	another sequence	5	7630	2386	2385	6	4	2	chr11_KI270832v1_alt:0.2 Mb 4
+chr2_237485123_237555782	cmrg-hprc	another sequence	17	52396	4475	4482	6	6	1	chr2:32.9 Mb 3; chr13:40.9 Mb 2; chr3:151.9 Mb 1
+chr5_69415065_69446808	cmrg-hprc	another sequence	4	2754	899	900	6	1	1	chr4:68.9 Mb 1
+chr3_49358696_49412998	cmrg-hprc	another sequence	3	2308	505	270	6	6	4	chr17:30.2 Mb 3; chr17:11.1 Mb 2; chr3:49.2 Mb 1
+chr8_143204801_143220980	cmrg-hgsvc	another sequence	46	125097	6083	6091	5	4	1	chr2:32.9 Mb 1; chr11:109.8 Mb 1; chr12:43.3 Mb 1
+chr19_41082264_41111700	cmrg-hgsvc	GRCh38	6	230	75	74	5	5	0	chr19:36.3 Mb 5
+chr16_28846421_28874212	cmrg-hgsvc	another sequence	14	3320	487	481	4	2	0	chr15:24.8 Mb 2
+chr3_49358696_49412998	cmrg-new	another sequence	7	4242	1013	576	4	4	4	chr3:49.2 Mb 4
+chr11_1074875_1110511	cmrg-hgsvc	another sequence	40	146882	15252	15315	3	3	2	chr2:32.9 Mb 2; chr16:85.8 Mb 1
+chr3_50299522_50314898	cmrg-hprc	another sequence	13	2430	349	330	3	1	1	chr7:40.2 Mb 1
+chr1_215005775_215237179	cmrg-hprc	another sequence	4	4098	397	397	3	3	2	chr8:111.2 Mb 1; chr15:42.6 Mb 1; chrY:17.1 Mb 1
+chr19_55132698_55149206	cmrg-new	another sequence	3	190	32	32	3	2	2	chr6:161.2 Mb 1; chr19:54.5 Mb 1
+chr16_30748293_30761591	cmrg-new	another sequence	3	462	80	79	3	1	1	chr19:8.5 Mb 1
+chr2_237485123_237555782	cmrg-hgsvc	another sequence	28	95904	7333	7288	3	3	1	chr2:32.9 Mb 3
+chr10_45623535_45921485	sv-new	another sequence	2	840	294	294	3	3	3	chr10:50.0 Mb 1; chr10:50.1 Mb 1; chr10:46.1 Mb 1
+chr5_587019_879082	sv-hgsvc	another sequence	5	36474	6348	6349	3	3	0	chr11:125.9 Mb 2; chr11:47.1 Mb 1
+chr13_113158637_113172386	cmrg-hgsvc	another sequence	46	32182	6367	6435	2	2	0	chr12:128.8 Mb 2
+chr16_853634_982814	cmrg-hprc	another sequence	3	52848	10292	10328	2	2	2	chrUn_JTFH01001181v1_decoy:0.0 Mb 2
+chr16_152245_166764	cmrg-hgsvc	another sequence	22	1664	199	199	2	2	0	chr2:32.9 Mb 2
+chr1_223458930_223708935	sv-new	another sequence	1	1092	106	103	2	1	1	*:-0.0 Mb 1
+chr5_1253147_1295068	cmrg-hgsvc	another sequence	12	14644	2971	2978	1	1	0	chr9:108.6 Mb 1
+chr2_74457982_74472528	cmrg-new	another sequence	11	1191	300	300	1	1	1	chr12:66.1 Mb 1
+chr11_36436922_36654191	sv-new	another sequence	2	1569	311	311	1	1	1	chrX:41.5 Mb 1
+chr6_160106740_160319091	sv-new	another sequence	2	961	249	192	1	1	1	chr10:51.8 Mb 1
+chr1_152302165_152325248	cmrg-hprc	another sequence	1	10	3	3	0	0	0	
+chr11_64590641_64602353	cmrg-hprc	another sequence	3	280	32	32	0	0	0	
+chr13_113158637_113172386	cmrg-hprc	another sequence	25	10008	1737	1764	0	0	0	
+chr16_76429_86429	cmrg-hprc	another sequence	15	13079	3048	3049	0	0	0	
+chr17_3672199_3696240	cmrg-hprc	another sequence	27	38846	4833	4844	0	0	0	
+chr17_78991716_79010392	cmrg-hprc	another sequence	15	9482	681	681	0	0	0	
+chr19_1608834_1653131	cmrg-hprc	another sequence	22	51322	5555	5578	0	0	0	
+chr3_196317962_196338503	cmrg-hprc	another sequence	6	1114	119	119	0	0	0	
+chr4_1347208_1396182	cmrg-hprc	another sequence	3	2522	421	421	0	0	0	
+chr5_1253147_1295068	cmrg-hprc	another sequence	9	22828	5160	5185	0	0	0	
+chr9_136428432_136439870	cmrg-hprc	another sequence	38	15406	921	922	0	0	0	
+chr11_64305326_64317990	cmrg-hgsvc	another sequence	12	1974	578	561	0	0	0	
+chr13_113105788_113121779	cmrg-hgsvc	another sequence	13	5325	891	894	0	0	0	
+chr16_89171748_89195537	cmrg-hgsvc	another sequence	8	386	52	53	0	0	0	
+chr17_3672199_3696240	cmrg-hgsvc	another sequence	50	72421	9342	9349	0	0	0	
+chr17_78108079_78132407	cmrg-hgsvc	another sequence	15	24116	4490	4492	0	0	0	
+chr17_78991716_79010392	cmrg-hgsvc	another sequence	45	25894	1760	1766	0	0	0	
+chr19_1608834_1653131	cmrg-hgsvc	another sequence	26	11837	1293	1312	0	0	0	
+chr20_64080064_64100643	cmrg-hgsvc	another sequence	15	3294	200	201	0	0	0	
+chr3_196317962_196338503	cmrg-hgsvc	another sequence	40	12572	1338	1339	0	0	0	
+chr4_1347208_1396182	cmrg-hgsvc	another sequence	10	9150	1683	1684	0	0	0	
+chr5_1225381_1246546	cmrg-hgsvc	another sequence	4	2413	882	909	0	0	0	
+chr5_180601506_180649624	cmrg-hgsvc	another sequence	3	1683	223	224	0	0	0	
+chr9_136428432_136439870	cmrg-hgsvc	another sequence	65	30192	1518	1519	0	0	0	
+chr1_155184370_155194793	cmrg-hprc	another sequence	38	4824	939	1006	0	0	0	
+chr1_155277463_155289848	cmrg-hprc	another sequence	9	1974	663	663	0	0	0	
+chr11_1074875_1110511	cmrg-hprc	another sequence	29	73574	8774	8913	0	0	0	
+chr13_113105788_113121779	cmrg-hprc	another sequence	3	138	25	25	0	0	0	
+chr8_143204801_143220980	cmrg-hprc	GRCh38	14	51932	2279	2281	0	0	0	
+chr13_113105788_113121779	cmrg-new	another sequence	4	1932	290	292	0	0	0	
+chr17_78991716_79010392	cmrg-new	another sequence	19	10850	858	858	0	0	0	
+chr4_1347208_1396182	cmrg-new	another sequence	8	5282	1257	1257	0	0	0	
+chr9_136428432_136439870	cmrg-new	another sequence	40	13102	713	714	0	0	0	
+chr11_14877440_14892231	cmrg-hprc	another sequence	5	979	362	362	0	0	0	
+chr7_980198_991411	cmrg-hprc	another sequence	4	1396	353	353	0	0	0	
+chr11_14877440_14892231	cmrg-new	another sequence	3	530	221	221	0	0	0	
+chr12_7649329_7677578	cmrg-new	another sequence	1	314	116	116	0	0	0	
+chr12_132710539_132723521	cmrg-new	another sequence	9	1104	112	112	0	0	0	
+chr22_42617768_42649919	cmrg-new	another sequence	6	1951	452	448	0	0	0	
+chr1_215005775_215237179	cmrg-new	another sequence	1	42	0	0	0	0	0	
+chr19_43504943_43527249	cmrg-new	another sequence	4	100	1	1	0	0	0	
+chr6_33111577_33129591	cmrg-new	another sequence	3	389	130	128	0	0	0	
+chr6_149746804_149815050	cmrg-new	another sequence	1	80	21	19	0	0	0	
+chr1_152302165_152325248	cmrg-new	another sequence	2	34	14	14	0	0	0	
+chr11_64305326_64317990	cmrg-new	another sequence	9	1022	325	308	0	0	0	
+chr13_113158637_113172386	cmrg-new	another sequence	8	2952	553	569	0	0	0	
+chr14_105140519_105169057	cmrg-new	another sequence	10	3966	1268	1269	0	0	0	
+chr20_64080064_64100643	cmrg-new	another sequence	4	3056	489	489	0	0	0	
+chr20_63343223_63378401	cmrg-hprc	GRCh38	9	22917	1490	1501	0	0	0	
+chr9_137138716_137168756	cmrg-hprc	another sequence	7	2425	588	559	0	0	0	
+chr17_4917490_4938650	cmrg-new	another sequence	4	572	115	116	0	0	0	
+chr3_196317962_196338503	cmrg-new	another sequence	10	2058	228	228	0	0	0	
+chr7_980198_991411	cmrg-new	another sequence	2	89	24	24	0	0	0	
+chr20_63488014_63499185	cmrg-new	another sequence	4	241	34	34	0	0	0	
+chr12_132615085_132625582	cmrg-hprc	another sequence	1	75	0	0	0	0	0	
+chr1_155184370_155194793	cmrg-new	another sequence	6	680	173	184	0	0	0	
+chr17_48944926_48968865	cmrg-hprc	another sequence	8	353	88	56	0	0	0	
+chr1_204188416_204198621	cmrg-new	another sequence	4	216	47	47	0	0	0	
+chr19_55536699_55550317	cmrg-new	another sequence	2	46	9	9	0	0	0	
+chr3_45823304_45916042	cmrg-new	another sequence	7	1002	183	183	0	0	0	
+chr9_2716310_2730037	cmrg-hprc	another sequence	2	560	194	194	0	0	0	
+chr9_2716310_2730037	cmrg-new	another sequence	3	658	262	262	0	0	0	
+chr4_1056228_1113598	cmrg-new	another sequence	1	69	10	10	0	0	0	
+chr11_62613409_62626017	cmrg-hprc	another sequence	4	1032	287	287	0	0	0	
+chr19_43504943_43527249	cmrg-hprc	another sequence	3	80	1	1	0	0	0	
+chr9_137086941_137109198	cmrg-new	another sequence	2	18	5	5	0	0	0	
+chr11_62613409_62626017	cmrg-new	another sequence	4	1052	343	343	0	0	0	
+chr16_89171748_89195537	cmrg-new	another sequence	2	102	10	10	0	0	0	
+chr17_81527763_81537763	cmrg-hprc	another sequence	3	130	19	19	0	0	0	
+chr19_17812734_17824853	cmrg-new	another sequence	2	260	78	78	0	0	0	
+chr17_78108079_78132407	cmrg-hprc	another sequence	4	6114	1043	1043	0	0	0	
+chr19_912504_924160	cmrg-new	another sequence	2	95	33	33	0	0	0	
+chr19_55004436_55038406	cmrg-hprc	another sequence	3	251	24	24	0	0	0	
+chr1_161649046_161681047	cmrg-new	another sequence	1	342	133	126	0	0	0	
+chr16_152245_166764	cmrg-new	another sequence	1	60	12	12	0	0	0	
+chr3_45823304_45916042	cmrg-hprc	another sequence	3	977	171	171	0	0	0	
+chr11_5243656_5256280	cmrg-new	another sequence	1	63	16	16	0	0	0	
+chr16_31088411_31106221	cmrg-new	another sequence	2	41	0	0	0	0	0	
+chr21_36134856_36146562	cmrg-new	another sequence	2	340	78	56	0	0	0	
+chr2_10042741_10054836	cmrg-new	another sequence	1	46	11	11	0	0	0	
+chr1_155184370_155194793	cmrg-hgsvc	another sequence	76	34565	2009	2194	0	0	0	
+chr2_74457982_74472528	cmrg-hgsvc	another sequence	15	1312	239	239	0	0	0	
+chr16_31088411_31106221	cmrg-hprc	another sequence	1	57	20	17	0	0	0	
+chr16_28846421_28874212	cmrg-new	another sequence	1	375	43	43	0	0	0	
+chr22_50217689_50245023	cmrg-new	another sequence	1	152	16	16	0	0	0	
+chr12_132710539_132723521	cmrg-hgsvc	another sequence	8	2114	179	179	0	0	0	
+chr16_31088411_31106221	cmrg-hgsvc	another sequence	5	980	252	215	0	0	0	
+chr21_45981758_46005050	cmrg-hgsvc	another sequence	6	6092	685	686	0	0	0	
+chr11_306851_330574	cmrg-hgsvc	GRCh38	4	2542	1001	1001	0	0	0	
+chr11_5243656_5256280	cmrg-hgsvc	another sequence	2	110	23	23	0	0	0	
+chr16_76429_86429	cmrg-hgsvc	another sequence	24	6848	1490	1493	0	0	0	
+chr17_4917490_4938650	cmrg-hgsvc	another sequence	9	4556	1030	1029	0	0	0	
+chr19_18529793_18544259	cmrg-hgsvc	another sequence	3	173	14	14	0	0	0	
+chr7_980198_991411	cmrg-hgsvc	another sequence	11	722	189	185	0	0	0	
+chr9_137138716_137168756	cmrg-hgsvc	another sequence	13	1322	283	233	0	0	0	
+chr19_38319845_38332129	cmrg-hgsvc	another sequence	1	104	0	0	0	0	0	
+chr11_14877440_14892231	cmrg-hgsvc	another sequence	8	1654	588	588	0	0	0	
+chr12_132768914_132829242	cmrg-hgsvc	another sequence	3	4798	1095	1103	0	0	0	
+chr14_105140519_105169057	cmrg-hgsvc	another sequence	23	10944	3639	3489	0	0	0	
+chr16_1074220_1085094	cmrg-hgsvc	another sequence	6	1736	119	119	0	0	0	
+chr16_30748293_30761591	cmrg-hgsvc	another sequence	9	1736	436	437	0	0	0	
+chr3_49887002_49903873	cmrg-hgsvc	another sequence	4	2002	608	608	0	0	0	
+chr19_41193186_41207840	cmrg-hgsvc	another sequence	1	60	15	15	0	0	0	
+chr22_42617768_42649919	cmrg-hgsvc	another sequence	5	3560	812	771	0	0	0	
+chr6_32437462_32459814	cmrg-hgsvc	another sequence	5	828	226	210	0	0	0	
+chr11_306851_330574	cmrg-hgsvc	another sequence	3	1104	465	465	0	0	0	
+chr4_3463306_3501473	cmrg-hgsvc	another sequence	3	542	43	43	0	0	0	
+chr6_160121815_160158719	cmrg-hgsvc	another sequence	5	1822	599	600	0	0	0	
+chr19_55149314_55160337	cmrg-hgsvc	another sequence	3	108	13	13	0	0	0	
+chr6_29711814_29738528	cmrg-hgsvc	another sequence	2	357	0	0	0	0	0	
+chr9_2716310_2730037	cmrg-hgsvc	another sequence	4	720	326	326	0	0	0	
+chr11_62613409_62626017	cmrg-hgsvc	another sequence	4	1444	431	423	0	0	0	
+chr10_37070063_37281855	sv-new	another sequence	1	158	49	49	0	0	0	
+chr21_36134856_36146562	cmrg-hgsvc	another sequence	5	980	308	175	0	0	0	
+chr3_45823304_45916042	cmrg-hgsvc	another sequence	3	1257	211	208	0	0	0	
+chr17_44067728_44078540	cmrg-hgsvc	another sequence	7	983	307	291	0	0	0	
+chr6_33111577_33129591	cmrg-hgsvc	another sequence	2	321	102	103	0	0	0	
+chr19_571180_583493	cmrg-hgsvc	another sequence	4	1166	305	305	0	0	0	
+chr1_248419265_248732257	sv-new	another sequence	1	120	35	35	0	0	0	
+chr16_69843593_70313482	sv-new	another sequence	1	140	19	17	0	0	0	

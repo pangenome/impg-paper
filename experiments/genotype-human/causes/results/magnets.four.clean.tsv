@@ -1,0 +1,25 @@
+gene	program	test	wrong_people_not_ties	error_free_right_call	error_free_same_call	extra_nodes	extra_with_error_free_reads_too	ties	ties_error_free_right_call	right_people_tested	error_free_stay_right	people_with_extra_nodes	extra_bases_in_the_own_sequences	all_reads_bases_in_the_own_sequences	extra_only_in_other_panel_sequences	all_reads_only_in_other_panel_sequences	extra_in_none_of_them	all_reads_in_none_of_them	extra_mapping_quality_0	all_reads_mapping_quality_0	extra_mate_elsewhere	all_reads_mate_elsewhere	extra_two_or_more_edits	all_reads_two_or_more_edits	extra_clipped	all_reads_clipped
+PKN3	COSIGT	cmrg-hgsvc	7	2	3	10	10	5	0	51	51	6	0.49	0.80	0.00	0.00	0.51	0.20	0.00	0.00	0.01	0.01	0.29	0.10	0.25	0.04
+PKN3	COSIGT	cmrg-hprc	1	1	0	0	0	5	0	32	32	0														
+PKN3	COSIGT	cmrg-new	13	3	7	31	31	0	0	0	0	13	0.66	0.80	0.00	0.00	0.34	0.20	0.00	0.00	0.00	0.01	0.18	0.10	0.17	0.04
+PKN3	FastGA	cmrg-new	9	0	8	13	13	0	0	0	0	9	0.84	0.80	0.00	0.00	0.16	0.20	0.00	0.00	0.00	0.01	0.08	0.10	0.00	0.04
+PKN3	wfmash	cmrg-new	9	0	8	13	13	0	0	0	0	9	0.84	0.80	0.00	0.00	0.16	0.20	0.00	0.00	0.00	0.01	0.08	0.10	0.00	0.04
+DRD4	COSIGT	cmrg-hgsvc	23	9	6	45	29	2	0	34	32	21	0.35	0.69	0.00	0.00	0.65	0.30	0.00	0.01	0.00	0.01	0.42	0.14	0.40	0.12
+DRD4	COSIGT	cmrg-new	4	2	1	28	24	0	0	0	0	3	0.38	0.73	0.00	0.00	0.62	0.27	0.00	0.01	0.00	0.01	0.26	0.13	0.35	0.11
+DRD4	FastGA	cmrg-hgsvc	8	6	2	2	0	3	0	48	48	2	0.04	0.69	0.04	0.01	0.92	0.30	0.00	0.01	0.00	0.01	0.62	0.14	0.84	0.12
+DRD4	FastGA	cmrg-hprc	1	0	1	0	0	4	0	33	33	0														
+DRD4	FastGA	cmrg-new	4	2	2	26	23	0	0	0	0	3	0.34	0.73	0.00	0.00	0.66	0.27	0.00	0.01	0.00	0.01	0.30	0.13	0.40	0.11
+DRD4	wfmash	cmrg-hgsvc	11	7	4	4	2	2	0	46	46	4	0.25	0.72	0.00	0.00	0.75	0.28	0.00	0.01	0.00	0.01	0.50	0.14	0.46	0.10
+DRD4	wfmash	cmrg-hprc	1	0	1	1	0	4	0	33	33	1	0.71	0.71	0.01	0.00	0.28	0.29	0.01	0.01	0.01	0.01	0.06	0.14	0.12	0.12
+DRD4	wfmash	cmrg-new	4	2	2	27	24	0	0	0	0	4	0.40	0.72	0.00	0.00	0.60	0.28	0.00	0.01	0.00	0.01	0.31	0.13	0.34	0.11
+ORC6	COSIGT	cmrg-hgsvc	18	0	0	0	0	34	0	7	7	0														
+ORC6	COSIGT	cmrg-hprc	1	1	0	0	0	30	0	7	7	0														
+ORC6	COSIGT	cmrg-new	8	0	2	4	3	0	0	0	0	4	0.88	0.81	0.00	0.00	0.12	0.19	0.00	0.03	0.00	0.04	0.06	0.10	0.02	0.06
+ORC6	FastGA	cmrg-hgsvc	4	1	0	0	0	50	1	5	5	0														
+ORC6	FastGA	cmrg-hprc	2	2	0	0	0	29	0	7	6	0														
+ORC6	FastGA	cmrg-new	2	0	1	2	2	0	0	0	0	2	0.87	0.79	0.00	0.00	0.13	0.21	0.00	0.02	0.00	0.04	0.10	0.11	0.03	0.05
+ORC6	wfmash	cmrg-hgsvc	4	1	0	0	0	50	1	5	5	0														
+ORC6	wfmash	cmrg-hprc	2	2	0	0	0	29	0	7	6	0														
+ORC6	wfmash	cmrg-new	2	0	1	2	2	0	0	0	0	2	0.87	0.79	0.00	0.00	0.13	0.21	0.00	0.02	0.00	0.04	0.10	0.11	0.03	0.05
+GCSH	FastGA	cmrg-hprc	1	1	0	12	0	0	0	37	37	1	0.00	0.18	0.18	0.00	0.82	0.82	0.38	0.59	0.52	0.79	0.25	0.18	0.63	0.80
+GCSH	FastGA	cmrg-new	1	1	0	1	0	0	0	0	0	1	0.08	0.21	0.00	0.00	0.92	0.79	0.00	0.57	0.00	0.75	0.00	0.20	0.92	0.76

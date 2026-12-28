@@ -1,0 +1,828 @@
+## cmrg-hprc | wrong, reads missing | sample-regions 880
+low syncmers: bases 78669950, substitutions per 1000 bases 26.78 | read carries the G-rich strand, neutral, C-rich strand 27.4 19.5 31.7 | by tenth of the read 6.4 6.5 13.9 22.2 31.5 38.1 42.1 44.1 43.9 51.3 | first, second half of the read 15.0 43.8 | first, second mate 24.7 29.1 | by quality unknown, up to 12, 13 to 25, over 25 48.3 211.4 70.5 4.3, share of the bases 0.4% 9.5% 4.0% 86.1%, share of the substitutions 0.7% 74.8% 10.7% 13.8% | insertions 0.205, deletions 0.225 per 1000 bases
+other syncmers: bases 1126252313, substitutions per 1000 bases 3.23 | read carries the G-rich strand, neutral, C-rich strand 3.2 2.9 4.1 | by tenth of the read 1.3 1.3 1.8 2.1 2.8 3.2 4.0 5.0 4.9 6.0 | first, second half of the read 1.8 4.6 | first, second mate 2.5 4.0 | by quality unknown, up to 12, 13 to 25, over 25 5.1 147.7 22.3 0.3, share of the bases 0.0% 1.7% 1.4% 96.8%, share of the substitutions 0.0% 80.1% 9.9% 10.1% | insertions 0.006, deletions 0.008 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 38 of 38 people, median ratio 8.7, smallest 5.4
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 3.1 2.9 4.5 6.2 8.3 10.0 - - - -
+   substitutions per 1000 bases by tenth of the read, low bases: 7.9 7.7 15.7 23.4 31.3 38.0 45.0 52.4 58.4 76.2
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: 6.0 11.9 22.2 24.2 18.9 24.9 31.0 33.7 36.0 38.9
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 1.3 1.3 1.8 2.1 2.8 3.1 3.8 4.8 4.7 5.8
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 212285 (2% 36% 9% 52%), shift of 6 to 120 bases 698695 (5% 41% 10% 43%), bad bases 10394989 (0% 62% 12% 26%), other good bases 7271049 (0% 34% 11% 55%), quality unknown 135367 (100% 0% 0% 0%), same cut in half of the reads 122756 (2% 15% 5% 78%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 134470 (0% 39% 9% 53%), shift of 6 to 120 bases 225941 (0% 34% 8% 57%), bad bases 2969170 (0% 60% 10% 30%), other good bases 2631869 (0% 33% 10% 58%), quality unknown 5582 (100% 0% 0% 0%), same cut in half of the reads 45639 (0% 36% 9% 56%)
+   context, all | tandem repeat: syncmers 9.4%, low syncmers 51.6%, missing reads 62.4%, reads counted/expected 0.33, low in 71.9%, differences per placed read 8.06
+   context, all | homopolymer of 10 or more: syncmers 13.3%, low syncmers 25.9%, missing reads 19.1%, reads counted/expected 0.73, low in 25.7%, differences per placed read 2.85
+   context, all | G-quadruplex motif: syncmers 4.1%, low syncmers 5.3%, missing reads 4.8%, reads counted/expected 0.95, low in 17.1%, differences per placed read 1.59
+   context, all | GC 75% or more: syncmers 0.8%, low syncmers 0.2%, missing reads 0.3%, reads counted/expected 1.22, low in 4.0%, differences per placed read 0.60
+   context, all | GC 25% or less: syncmers 1.8%, low syncmers 1.1%, missing reads 0.7%, reads counted/expected 1.01, low in 8.1%, differences per placed read 0.27
+   context, all | none of these: syncmers 70.6%, low syncmers 15.9%, missing reads 12.8%, reads counted/expected 1.09, low in 3.0%, differences per placed read 0.37
+   tandem repeats, all | GC under 50%: syncmers 20142, low in 56.6%, reads counted/expected 0.48, differences per placed read 3.44, share of the missing reads 8.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.51 (3933) 0.32 (3212) 0.43 (7152) 0.60 (5845)
+   tandem repeats, all | GC 50 to 65%: syncmers 58694, low in 73.1%, reads counted/expected 0.34, differences per placed read 7.54, share of the missing reads 43.0% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.35 (2942) 0.29 (6147) 0.33 (25394) 0.36 (24211)
+   tandem repeats, all | GC 65 to 80%: syncmers 43513, low in 76.6%, reads counted/expected 0.30, differences per placed read 9.45, share of the missing reads 41.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.25 (384) 0.19 (5397) 0.33 (20053) 0.28 (17679)
+   tandem repeats, all | GC 80% or more: syncmers 3167, low in 82.4%, reads counted/expected 0.21, differences per placed read 12.57, share of the missing reads 6.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.32 (67) 0.18 (646) 0.22 (1797) 0.19 (657)
+   reads without a difference, all low: forward 0.279 reverse 0.276 | read carries the G-rich strand 0.276 the C-rich strand 0.222
+   reads without a difference, all other: forward 0.883 reverse 0.885 | read carries the G-rich strand 0.873 the C-rich strand 0.873
+   context, deciding | tandem repeat: syncmers 59.7%, low syncmers 75.1%, missing reads 82.5%, reads counted/expected 0.15, low in 94.8%, differences per placed read 11.58
+   context, deciding | homopolymer of 10 or more: syncmers 9.9%, low syncmers 9.7%, missing reads 5.6%, reads counted/expected 0.34, low in 73.4%, differences per placed read 8.72
+   context, deciding | G-quadruplex motif: syncmers 3.8%, low syncmers 3.4%, missing reads 2.5%, reads counted/expected 0.38, low in 67.0%, differences per placed read 7.65
+   context, deciding | GC 75% or more: syncmers 0.4%, low syncmers 0.2%, missing reads 0.3%, reads counted/expected 0.50, low in 44.1%, differences per placed read 8.25
+   context, deciding | GC 25% or less: syncmers 1.1%, low syncmers 1.1%, missing reads 0.5%, reads counted/expected 0.39, low in 70.6%, differences per placed read 1.69
+   context, deciding | none of these: syncmers 25.1%, low syncmers 10.6%, missing reads 8.7%, reads counted/expected 0.72, low in 31.8%, differences per placed read 3.47
+   tandem repeats, deciding | GC under 50%: syncmers 2783, low in 86.5%, reads counted/expected 0.21, differences per placed read 6.88, share of the missing reads 4.6% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.31 (1157) 0.16 (393) 0.17 (723) 0.22 (510)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 22197, low in 94.9%, reads counted/expected 0.16, differences per placed read 10.20, share of the missing reads 44.4% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.13 (1519) 0.13 (2988) 0.16 (10172) 0.16 (7518)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 14170, low in 96.0%, reads counted/expected 0.14, differences per placed read 13.26, share of the missing reads 42.6% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.07 (197) 0.11 (2375) 0.15 (5909) 0.15 (5689)
+   tandem repeats, deciding | GC 80% or more: syncmers 1181, low in 98.4%, reads counted/expected 0.16, differences per placed read 14.07, share of the missing reads 8.4% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.13 (22) 0.03 (195) 0.18 (693) 0.07 (271)
+   reads without a difference, deciding low: forward 0.175 reverse 0.175 | read carries the G-rich strand 0.201 the C-rich strand 0.128
+   reads without a difference, deciding other: forward 0.768 reverse 0.798 | read carries the G-rich strand 0.760 the C-rich strand 0.706
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (67699): mean 0.401, reads dealt out at random 0.163, difference of 0.5 or more 36.9% against 2.8%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (107263): mean 0.418, reads dealt out at random 0.169, difference of 0.5 or more 38.2% against 2.4%
+## cmrg-hprc | wrong, other cause | sample-regions 81
+low syncmers: bases 4548139, substitutions per 1000 bases 26.95 | read carries the G-rich strand, neutral, C-rich strand 27.0 18.2 33.3 | by tenth of the read 5.6 6.2 14.2 23.2 32.5 39.4 42.9 45.0 45.1 52.1 | first, second half of the read 15.1 44.7 | first, second mate 25.3 28.7 | by quality unknown, up to 12, 13 to 25, over 25 34.6 210.1 71.2 4.0, share of the bases 0.0% 9.8% 4.1% 86.0%, share of the substitutions 0.1% 76.3% 10.9% 12.7% | insertions 0.207, deletions 0.207 per 1000 bases
+other syncmers: bases 63959229, substitutions per 1000 bases 3.25 | read carries the G-rich strand, neutral, C-rich strand 3.1 3.0 4.0 | by tenth of the read 1.3 1.3 1.9 2.2 2.9 3.2 4.0 4.9 4.9 6.0 | first, second half of the read 1.9 4.6 | first, second mate 2.5 4.1 | by quality unknown, up to 12, 13 to 25, over 25 16.4 145.4 22.4 0.3, share of the bases 0.0% 1.8% 1.5% 96.7%, share of the substitutions 0.0% 79.4% 10.2% 10.4% | insertions 0.006, deletions 0.008 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 34 of 34 people, median ratio 7.2, smallest 3.6
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 3.3 2.8 4.7 6.8 8.4 9.6 - - - -
+   substitutions per 1000 bases by tenth of the read, low bases: 6.7 7.1 15.8 24.4 32.4 39.4 45.8 53.1 59.4 77.4
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: - - - - 18.1 24.5 28.9 32.8 34.9 41.5
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 1.4 1.4 2.0 2.4 3.1 3.5 4.2 5.1 5.0 6.1
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 11195 (0% 41% 10% 49%), shift of 6 to 120 bases 45994 (0% 44% 11% 44%), bad bases 656901 (0% 62% 11% 27%), other good bases 503872 (0% 34% 10% 56%), quality unknown 3382 (100% 0% 0% 0%), same cut in half of the reads 13951 (0% 40% 11% 49%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 7673 (0% 41% 10% 48%), shift of 6 to 120 bases 17963 (0% 37% 8% 55%), bad bases 193531 (0% 60% 10% 30%), other good bases 169020 (0% 32% 9% 59%), quality unknown 132 (100% 0% 0% 0%), same cut in half of the reads 14480 (0% 37% 11% 52%)
+   context, all | tandem repeat: syncmers 10.8%, low syncmers 56.0%, missing reads 66.3%, reads counted/expected 0.31, low in 73.1%, differences per placed read 9.04
+   context, all | homopolymer of 10 or more: syncmers 10.1%, low syncmers 18.2%, missing reads 13.1%, reads counted/expected 0.76, low in 25.5%, differences per placed read 5.41
+   context, all | G-quadruplex motif: syncmers 4.3%, low syncmers 7.6%, missing reads 6.5%, reads counted/expected 0.92, low in 24.9%, differences per placed read 2.33
+   context, all | GC 75% or more: syncmers 0.9%, low syncmers 0.3%, missing reads 0.2%, reads counted/expected 1.24, low in 3.9%, differences per placed read 0.65
+   context, all | GC 25% or less: syncmers 1.6%, low syncmers 0.5%, missing reads 0.3%, reads counted/expected 1.05, low in 4.5%, differences per placed read 0.20
+   context, all | none of these: syncmers 72.3%, low syncmers 17.5%, missing reads 13.6%, reads counted/expected 1.11, low in 3.4%, differences per placed read 0.36
+   tandem repeats, all | GC under 50%: syncmers 858, low in 39.6%, reads counted/expected 0.48, differences per placed read 3.48, share of the missing reads 7.3% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.58 (216) 0.29 (106) 0.44 (285) 0.62 (251)
+   tandem repeats, all | GC 50 to 65%: syncmers 3924, low in 73.9%, reads counted/expected 0.34, differences per placed read 7.55, share of the missing reads 38.7% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.42 (262) 0.22 (455) 0.32 (1777) 0.38 (1430)
+   tandem repeats, all | GC 65 to 80%: syncmers 3170, low in 80.3%, reads counted/expected 0.28, differences per placed read 10.38, share of the missing reads 34.1% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.48 (126) 0.18 (630) 0.31 (1412) 0.24 (1002)
+   tandem repeats, all | GC 80% or more: syncmers 483, low in 79.7%, reads counted/expected 0.23, differences per placed read 12.82, share of the missing reads 19.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.00 (20) 0.12 (72) 0.23 (343) 0.19 (48)
+   reads without a difference, all low: forward 0.253 reverse 0.244 | read carries the G-rich strand 0.281 the C-rich strand 0.164
+   reads without a difference, all other: forward 0.876 reverse 0.882 | read carries the G-rich strand 0.872 the C-rich strand 0.860
+   context, deciding | tandem repeat: syncmers 46.7%, low syncmers 77.0%, missing reads 87.3%, reads counted/expected 0.17, low in 87.5%, differences per placed read 11.86
+   context, deciding | homopolymer of 10 or more: syncmers 9.2%, low syncmers 7.4%, missing reads 4.1%, reads counted/expected 0.69, low in 42.7%, differences per placed read 2.44
+   context, deciding | G-quadruplex motif: syncmers 4.2%, low syncmers 5.0%, missing reads 2.4%, reads counted/expected 0.52, low in 64.3%, differences per placed read 6.99
+   context, deciding | GC 75% or more: syncmers 0.3%, low syncmers 0.0%, missing reads 0.0%, reads counted/expected 1.31, low in 4.5%, differences per placed read 0.38
+   context, deciding | GC 25% or less: syncmers 0.9%, low syncmers 0.2%, missing reads 0.1%, reads counted/expected 1.00, low in 12.3%, differences per placed read 0.17
+   context, deciding | none of these: syncmers 38.8%, low syncmers 10.3%, missing reads 6.0%, reads counted/expected 1.02, low in 14.1%, differences per placed read 0.89
+   tandem repeats, deciding | GC under 50%: syncmers 154, low in 57.8%, reads counted/expected 0.20, differences per placed read 3.01, share of the missing reads 7.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.68 (47) 0.09 (16) 0.10 (51) 0.60 (40)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 2128, low in 89.4%, reads counted/expected 0.16, differences per placed read 9.93, share of the missing reads 47.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.25 (153) 0.13 (272) 0.14 (948) 0.19 (755)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 1596, low in 87.9%, reads counted/expected 0.15, differences per placed read 14.94, share of the missing reads 25.3% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.14 (48) 0.12 (402) 0.18 (625) 0.14 (521)
+   tandem repeats, deciding | GC 80% or more: syncmers 122, low in 87.7%, reads counted/expected 0.20, differences per placed read 13.57, share of the missing reads 18.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.00 (19) 0.06 (16) 0.20 (70) 0.07 (17)
+   reads without a difference, deciding low: forward 0.186 reverse 0.155 | read carries the G-rich strand 0.189 the C-rich strand 0.096
+   reads without a difference, deciding other: forward 0.822 reverse 0.818 | read carries the G-rich strand 0.774 the C-rich strand 0.785
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (3442): mean 0.367, reads dealt out at random 0.163, difference of 0.5 or more 31.5% against 3.0%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (5648): mean 0.411, reads dealt out at random 0.172, difference of 0.5 or more 36.4% against 2.8%
+## cmrg-hprc | right | sample-regions 4698
+low syncmers: bases 361700365, substitutions per 1000 bases 22.85 | read carries the G-rich strand, neutral, C-rich strand 23.6 16.8 28.7 | by tenth of the read 5.1 5.4 12.2 19.7 27.8 33.2 35.3 35.8 34.7 38.8 | first, second half of the read 12.9 35.6 | first, second mate 20.4 25.5 | by quality unknown, up to 12, 13 to 25, over 25 39.4 212.4 67.3 3.5, share of the bases 0.3% 8.1% 3.5% 88.0%, share of the substitutions 0.6% 75.7% 10.3% 13.4% | insertions 0.174, deletions 0.197 per 1000 bases
+other syncmers: bases 7083925767, substitutions per 1000 bases 3.10 | read carries the G-rich strand, neutral, C-rich strand 3.1 2.8 3.8 | by tenth of the read 1.3 1.2 1.7 2.0 2.6 3.1 3.8 4.7 4.8 5.8 | first, second half of the read 1.8 4.4 | first, second mate 2.4 3.8 | by quality unknown, up to 12, 13 to 25, over 25 2.7 141.4 23.7 0.4, share of the bases 0.0% 1.7% 1.3% 97.0%, share of the substitutions 0.0% 78.1% 9.6% 12.3% | insertions 0.008, deletions 0.010 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 38 of 38 people, median ratio 7.9, smallest 4.5
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 2.9 2.7 4.2 5.8 7.5 9.2 42.1 43.1 43.9 124.4
+   substitutions per 1000 bases by tenth of the read, low bases: 7.4 7.2 15.1 21.6 27.6 33.1 39.1 46.0 51.5 66.6
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: 7.0 12.0 24.6 29.4 18.1 25.0 31.2 33.4 35.4 37.5
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 1.3 1.3 1.7 2.0 2.6 3.0 3.6 4.5 4.5 5.5
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 1017340 (2% 34% 8% 56%), shift of 6 to 120 bases 2571225 (5% 37% 9% 50%), bad bases 33823243 (0% 63% 11% 26%), other good bases 18938151 (0% 35% 11% 55%), quality unknown 387648 (100% 0% 0% 0%), same cut in half of the reads 951137 (0% 20% 5% 76%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 921705 (0% 36% 8% 56%), shift of 6 to 120 bases 1450983 (0% 30% 7% 63%), bad bases 17028313 (0% 60% 10% 30%), other good bases 15268362 (0% 31% 9% 60%), quality unknown 42933 (100% 0% 0% 0%), same cut in half of the reads 460332 (0% 31% 8% 61%)
+   context, all | tandem repeat: syncmers 5.4%, low syncmers 30.2%, missing reads 37.7%, reads counted/expected 0.49, low in 55.7%, differences per placed read 5.74
+   context, all | homopolymer of 10 or more: syncmers 16.4%, low syncmers 42.9%, missing reads 37.8%, reads counted/expected 0.73, low in 25.9%, differences per placed read 3.06
+   context, all | G-quadruplex motif: syncmers 2.8%, low syncmers 4.3%, missing reads 4.6%, reads counted/expected 0.96, low in 15.3%, differences per placed read 1.47
+   context, all | GC 75% or more: syncmers 0.6%, low syncmers 0.2%, missing reads 0.2%, reads counted/expected 1.24, low in 3.6%, differences per placed read 0.45
+   context, all | GC 25% or less: syncmers 2.6%, low syncmers 1.3%, missing reads 1.0%, reads counted/expected 1.03, low in 4.9%, differences per placed read 0.29
+   context, all | none of these: syncmers 72.3%, low syncmers 21.2%, missing reads 18.7%, reads counted/expected 1.08, low in 2.9%, differences per placed read 0.33
+   tandem repeats, all | GC under 50%: syncmers 127448, low in 45.4%, reads counted/expected 0.58, differences per placed read 3.30, share of the missing reads 17.5% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.60 (37505) 0.46 (15602) 0.53 (41123) 0.67 (33218)
+   tandem repeats, all | GC 50 to 65%: syncmers 203265, low in 56.2%, reads counted/expected 0.49, differences per placed read 6.07, share of the missing reads 46.4% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.50 (9676) 0.48 (19587) 0.48 (92296) 0.50 (81706)
+   tandem repeats, all | GC 65 to 80%: syncmers 124298, low in 64.6%, reads counted/expected 0.42, differences per placed read 6.94, share of the missing reads 34.1% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.34 (2089) 0.28 (14617) 0.44 (63145) 0.43 (44447)
+   tandem repeats, all | GC 80% or more: syncmers 7774, low in 67.4%, reads counted/expected 0.36, differences per placed read 7.03, share of the missing reads 2.0% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.35 (326) 0.23 (1773) 0.42 (3963) 0.35 (1712)
+   reads without a difference, all low: forward 0.336 reverse 0.354 | read carries the G-rich strand 0.326 the C-rich strand 0.316
+   reads without a difference, all other: forward 0.885 reverse 0.887 | read carries the G-rich strand 0.874 the C-rich strand 0.881
+   context, deciding | tandem repeat: syncmers 18.9%, low syncmers 22.1%, missing reads 30.1%, reads counted/expected 0.21, low in 91.3%, differences per placed read 7.16
+   context, deciding | homopolymer of 10 or more: syncmers 61.1%, low syncmers 66.3%, missing reads 60.9%, reads counted/expected 0.27, low in 84.5%, differences per placed read 12.26
+   context, deciding | G-quadruplex motif: syncmers 1.9%, low syncmers 1.5%, missing reads 1.3%, reads counted/expected 0.47, low in 63.1%, differences per placed read 4.79
+   context, deciding | GC 75% or more: syncmers 0.4%, low syncmers 0.2%, missing reads 0.2%, reads counted/expected 0.66, low in 40.0%, differences per placed read 2.28
+   context, deciding | GC 25% or less: syncmers 1.3%, low syncmers 0.8%, missing reads 0.7%, reads counted/expected 0.62, low in 46.7%, differences per placed read 0.94
+   context, deciding | none of these: syncmers 16.4%, low syncmers 9.0%, missing reads 6.8%, reads counted/expected 0.67, low in 42.9%, differences per placed read 1.04
+   tandem repeats, deciding | GC under 50%: syncmers 432, low in 91.4%, reads counted/expected 0.20, differences per placed read 3.90, share of the missing reads 61.3% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.18 (371) 0.11 (19) 0.35 (29) 0.18 (13)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 73, low in 89.0%, reads counted/expected 0.28, differences per placed read 6.23, share of the missing reads 8.0% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.36 (31) 0.27 (5) 0.20 (20) 0.19 (17)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 114, low in 92.1%, reads counted/expected 0.22, differences per placed read 8.72, share of the missing reads 16.1% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.18 (8) 0.19 (8) 0.25 (42) 0.20 (56)
+   tandem repeats, deciding | GC 80% or more: syncmers 34, low in 91.2%, reads counted/expected 0.18, differences per placed read 14.21, share of the missing reads 14.6% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.42 (10) 0.12 (11) 0.16 (9) 0.22 (4)
+   reads without a difference, deciding low: forward 0.203 reverse 0.148 | read carries the G-rich strand 0.106 the C-rich strand 0.237
+   reads without a difference, deciding other: forward 0.681 reverse 0.719 | read carries the G-rich strand 0.633 the C-rich strand 0.760
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (353126): mean 0.484, reads dealt out at random 0.176, difference of 0.5 or more 49.0% against 3.4%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (676108): mean 0.437, reads dealt out at random 0.172, difference of 0.5 or more 40.9% against 2.6%
+   wrong, reads missing, low syncmers with at least 6 placed reads (131472): share of the reads on the weaker strand 0.384, drawn at random 0.420, under a fifth on the weaker strand 10.0% against 3.3%
+   wrong, reads missing, other syncmers with at least 6 placed reads (1151391): share of the reads on the weaker strand 0.398, drawn at random 0.419, under a fifth on the weaker strand 2.4% against 0.9%
+   right, low syncmers with at least 6 placed reads (672818): share of the reads on the weaker strand 0.363, drawn at random 0.410, under a fifth on the weaker strand 9.8% against 3.7%
+   right, other syncmers with at least 6 placed reads (7759590): share of the reads on the weaker strand 0.397, drawn at random 0.417, under a fifth on the weaker strand 2.7% against 1.1%
+## reads counted/expected on the same syncmer in the other people that have it (at least 5), share of the syncmers | share of the missing reads: under 0.25, 0.25-0.5, 0.5-0.75, over 0.75, fewer than 5 other people
+   right, low: n 854106 | 22.7% 36.1% 20.2% 13.1% 7.9% | 28.8% 37.9% 18.0% 9.8% 5.4%
+   right, low, deciding: n 2694 | 20.4% 23.1% 10.0% 3.7% 42.8% | 28.0% 24.5% 9.8% 2.9% 34.8%
+   right, other: n 7784067 | 0.1% 1.6% 6.0% 90.3% 2.0% | -0.3% -8.6% -24.1% 132.3% 0.7%
+   right, other, deciding: n 766 | 0.1% 9.4% 15.3% 48.3% 26.9% | 0.2% 30.3% 39.9% -6.2% 35.7%
+   wrong, reads missing, low: n 174910 | 35.9% 28.6% 14.3% 8.4% 12.8% | 47.4% 28.0% 10.3% 5.1% 9.2%
+   wrong, reads missing, low, deciding: n 50928 | 55.4% 13.6% 2.9% 1.2% 27.0% | 67.5% 14.8% 1.7% 0.5% 15.5%
+   wrong, reads missing, other: n 1155923 | 0.1% 1.5% 5.8% 91.1% 1.5% | -0.3% -6.2% -17.7% 123.4% 0.8%
+   wrong, reads missing, other, deciding: n 16656 | 1.5% 6.2% 11.1% 62.3% 18.9% | -112.2% -767.4% -1103.0% 2044.0% 38.6%
+   wrong, other cause, low: n 11010 | 35.6% 22.3% 12.3% 8.9% 20.9% | 47.6% 23.1% 8.5% 5.2% 15.6%
+   wrong, other cause, low, deciding: n 4549 | 39.5% 11.3% 4.0% 2.7% 42.6% | 54.9% 11.5% 2.2% 1.2% 30.2%
+   wrong, other cause, other: n 66888 | 0.2% 1.5% 5.2% 90.7% 2.4% | -0.1% -1.8% -5.0% 106.4% 0.5%
+   wrong, other cause, other, deciding: n 4024 | 2.2% 3.5% 8.6% 69.0% 16.6% | -1.4% -10.4% -18.4% 124.2% 6.0%
+## the same place in the other people (at least 5 with the syncmer), in shares of the expected reads: read without a difference and placed, this person | the other people | split of the missing reads: no reads in the other people either, reads with differences in the other people too, only this person
+   right, low: n 786932 | 0.290 0.713 | 0.433 0.834 | 23.4% 56.4% 20.2%
+   right, low, deciding: n 1540 | 0.210 0.955 | 0.335 1.080 | -10.1% 94.3% 15.9%
+   right, other: n 7628590 | 1.067 1.049 | 1.053 1.036 | 53.4% 24.8% 21.8%
+   right, other, deciding: n 560 | 0.856 0.990 | 0.859 0.998 | 1.6% 96.2% 2.2%
+   wrong, reads missing, low: n 152567 | 0.231 0.688 | 0.327 0.779 | 28.8% 58.8% 12.5%
+   wrong, reads missing, low, deciding: n 37201 | 0.138 0.658 | 0.170 0.705 | 34.2% 62.1% 3.7%
+   wrong, reads missing, other: n 1139084 | 1.091 1.063 | 1.085 1.056 | 62.0% 32.1% 5.9%
+   wrong, reads missing, other, deciding: n 13501 | 1.003 1.073 | 0.995 1.075 | 2483.1% -2640.3% 257.2%
+   wrong, other cause, low: n 8713 | 0.218 0.710 | 0.312 0.849 | 19.3% 68.8% 11.9%
+   wrong, other cause, low, deciding: n 2613 | 0.134 0.590 | 0.179 0.693 | 35.4% 59.4% 5.2%
+   wrong, other cause, other: n 65280 | 1.218 1.114 | 1.094 1.068 | 31.3% 11.8% 56.9%
+   wrong, other cause, other, deciding: n 3356 | 1.137 1.147 | 1.010 1.028 | 20.1% -12.6% 92.4%
+## cmrg-hgsvc | wrong, reads missing | sample-regions 1763
+low syncmers: bases 142432072, substitutions per 1000 bases 27.02 | read carries the G-rich strand, neutral, C-rich strand 27.9 20.3 32.0 | by tenth of the read 6.1 6.3 13.9 22.7 32.1 39.1 42.8 44.0 44.4 51.7 | first, second half of the read 15.0 44.3 | first, second mate 25.2 29.1 | by quality unknown, up to 12, 13 to 25, over 25 54.0 209.7 70.8 4.2, share of the bases 0.2% 9.8% 3.8% 86.2%, share of the substitutions 0.4% 76.2% 9.9% 13.5% | insertions 0.182, deletions 0.273 per 1000 bases
+other syncmers: bases 1939326975, substitutions per 1000 bases 3.69 | read carries the G-rich strand, neutral, C-rich strand 3.7 3.3 4.6 | by tenth of the read 1.4 1.3 1.9 2.4 3.0 3.8 4.5 5.2 6.0 7.4 | first, second half of the read 2.0 5.4 | first, second mate 2.9 4.5 | by quality unknown, up to 12, 13 to 25, over 25 473.7 136.7 24.0 0.4, share of the bases 0.0% 2.2% 1.4% 96.5%, share of the substitutions 1.0% 79.9% 9.0% 10.1% | insertions 0.007, deletions 0.010 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 63 of 63 people, median ratio 7.8, smallest 3.8
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 3.3 3.0 5.2 7.4 9.6 11.5 - - - -
+   substitutions per 1000 bases by tenth of the read, low bases: 7.6 7.5 15.8 24.0 31.8 38.9 45.9 52.6 59.3 77.4
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: 6.8 10.1 23.2 28.9 21.9 28.8 34.7 37.4 40.3 43.7
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 1.4 1.4 2.0 2.6 3.2 3.8 4.5 5.2 5.9 7.4
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 418446 (1% 42% 9% 48%), shift of 6 to 120 bases 1261304 (3% 44% 10% 43%), bad bases 18612996 (0% 62% 11% 26%), other good bases 12642442 (0% 35% 10% 55%), quality unknown 365668 (100% 0% 0% 0%), same cut in half of the reads 93469 (1% 37% 9% 53%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 284837 (0% 41% 9% 50%), shift of 6 to 120 bases 485431 (0% 36% 9% 56%), bad bases 6266211 (0% 61% 10% 28%), other good bases 4932763 (0% 32% 9% 59%), quality unknown 102451 (100% 0% 0% 0%), same cut in half of the reads 71776 (0% 31% 8% 61%)
+   context, all | tandem repeat: syncmers 8.5%, low syncmers 44.7%, missing reads 56.9%, reads counted/expected 0.35, low in 70.3%, differences per placed read 8.14
+   context, all | homopolymer of 10 or more: syncmers 15.7%, low syncmers 33.0%, missing reads 25.1%, reads counted/expected 0.72, low in 28.0%, differences per placed read 3.18
+   context, all | G-quadruplex motif: syncmers 3.6%, low syncmers 4.7%, missing reads 4.3%, reads counted/expected 0.95, low in 17.4%, differences per placed read 1.68
+   context, all | GC 75% or more: syncmers 0.8%, low syncmers 0.3%, missing reads 0.5%, reads counted/expected 1.16, low in 6.1%, differences per placed read 1.03
+   context, all | GC 25% or less: syncmers 1.6%, low syncmers 0.7%, missing reads 0.4%, reads counted/expected 1.04, low in 5.5%, differences per placed read 0.30
+   context, all | none of these: syncmers 69.8%, low syncmers 16.6%, missing reads 12.8%, reads counted/expected 1.10, low in 3.2%, differences per placed read 0.42
+   tandem repeats, all | GC under 50%: syncmers 31404, low in 51.2%, reads counted/expected 0.53, differences per placed read 3.69, share of the missing reads 8.8% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.50 (9109) 0.40 (4189) 0.50 (10149) 0.65 (7957)
+   tandem repeats, all | GC 50 to 65%: syncmers 95057, low in 71.9%, reads counted/expected 0.36, differences per placed read 7.65, share of the missing reads 44.8% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.36 (5325) 0.30 (9128) 0.36 (40635) 0.36 (39969)
+   tandem repeats, all | GC 65 to 80%: syncmers 63168, low in 76.7%, reads counted/expected 0.30, differences per placed read 9.76, share of the missing reads 39.7% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.26 (803) 0.23 (7102) 0.31 (29205) 0.29 (26058)
+   tandem repeats, all | GC 80% or more: syncmers 5328, low in 79.1%, reads counted/expected 0.22, differences per placed read 12.86, share of the missing reads 6.8% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.69 (141) 0.30 (829) 0.22 (3279) 0.18 (1079)
+   reads without a difference, all low: forward 0.281 reverse 0.284 | read carries the G-rich strand 0.273 the C-rich strand 0.238
+   reads without a difference, all other: forward 0.875 reverse 0.878 | read carries the G-rich strand 0.864 the C-rich strand 0.866
+   context, deciding | tandem repeat: syncmers 54.5%, low syncmers 68.7%, missing reads 80.5%, reads counted/expected 0.17, low in 94.2%, differences per placed read 11.68
+   context, deciding | homopolymer of 10 or more: syncmers 15.2%, low syncmers 15.7%, missing reads 8.1%, reads counted/expected 0.32, low in 77.0%, differences per placed read 7.47
+   context, deciding | G-quadruplex motif: syncmers 3.7%, low syncmers 3.3%, missing reads 2.6%, reads counted/expected 0.38, low in 67.9%, differences per placed read 7.66
+   context, deciding | GC 75% or more: syncmers 0.7%, low syncmers 0.6%, missing reads 0.9%, reads counted/expected 0.25, low in 65.4%, differences per placed read 15.10
+   context, deciding | GC 25% or less: syncmers 0.7%, low syncmers 0.4%, missing reads 0.2%, reads counted/expected 0.59, low in 44.7%, differences per placed read 1.10
+   context, deciding | none of these: syncmers 25.2%, low syncmers 11.2%, missing reads 7.7%, reads counted/expected 0.73, low in 33.3%, differences per placed read 3.36
+   tandem repeats, deciding | GC under 50%: syncmers 4933, low in 83.8%, reads counted/expected 0.27, differences per placed read 6.38, share of the missing reads 5.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.25 (2700) 0.22 (523) 0.27 (1114) 0.34 (596)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 30152, low in 94.9%, reads counted/expected 0.17, differences per placed read 10.47, share of the missing reads 44.0% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.12 (2578) 0.15 (4004) 0.18 (12688) 0.17 (10882)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 18155, low in 95.6%, reads counted/expected 0.15, differences per placed read 13.57, share of the missing reads 39.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.08 (405) 0.14 (2549) 0.16 (7797) 0.14 (7404)
+   tandem repeats, deciding | GC 80% or more: syncmers 1758, low in 96.6%, reads counted/expected 0.16, differences per placed read 14.37, share of the missing reads 10.1% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.17 (34) 0.12 (140) 0.17 (1193) 0.08 (391)
+   reads without a difference, deciding low: forward 0.185 reverse 0.184 | read carries the G-rich strand 0.208 the C-rich strand 0.144
+   reads without a difference, deciding other: forward 0.777 reverse 0.778 | read carries the G-rich strand 0.732 the C-rich strand 0.730
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (125705): mean 0.354, reads dealt out at random 0.163, difference of 0.5 or more 30.0% against 2.8%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (198317): mean 0.368, reads dealt out at random 0.168, difference of 0.5 or more 31.0% against 2.5%
+## cmrg-hgsvc | wrong, other cause | sample-regions 290
+low syncmers: bases 11601759, substitutions per 1000 bases 25.59 | read carries the G-rich strand, neutral, C-rich strand 26.9 18.2 31.3 | by tenth of the read 5.6 5.7 13.9 22.6 31.9 38.3 40.6 40.5 39.9 45.8 | first, second half of the read 14.5 41.0 | first, second mate 24.2 27.1 | by quality unknown, up to 12, 13 to 25, over 25 41.7 207.2 67.5 3.8, share of the bases 0.1% 9.5% 3.8% 86.6%, share of the substitutions 0.1% 76.8% 10.1% 13.0% | insertions 0.207, deletions 0.283 per 1000 bases
+other syncmers: bases 185572735, substitutions per 1000 bases 3.52 | read carries the G-rich strand, neutral, C-rich strand 3.6 3.1 4.5 | by tenth of the read 1.3 1.2 1.9 2.4 3.0 3.6 4.3 5.0 5.6 6.8 | first, second half of the read 2.0 5.1 | first, second mate 2.9 4.2 | by quality unknown, up to 12, 13 to 25, over 25 437.9 138.8 24.0 0.4, share of the bases 0.0% 2.0% 1.4% 96.6%, share of the substitutions 0.5% 79.7% 9.2% 10.5% | insertions 0.009, deletions 0.012 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 61 of 62 people, median ratio 5.6, smallest 0.9
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 3.3 3.2 5.9 8.4 11.0 12.9 - - - -
+   substitutions per 1000 bases by tenth of the read, low bases: 7.0 7.1 16.3 24.3 31.8 38.2 44.6 50.5 57.0 74.8
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: - 12.9 25.3 31.4 27.2 31.1 35.4 37.9 39.9 44.3
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 1.5 1.4 2.3 2.9 3.7 4.4 5.1 5.9 6.6 7.9
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 33379 (0% 41% 10% 49%), shift of 6 to 120 bases 110902 (0% 45% 11% 44%), bad bases 1447511 (0% 62% 12% 26%), other good bases 959160 (0% 35% 11% 54%), quality unknown 23694 (100% 0% 0% 0%), same cut in half of the reads 25815 (0% 39% 12% 50%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 27120 (0% 40% 9% 51%), shift of 6 to 120 bases 52545 (0% 36% 9% 55%), bad bases 694488 (0% 61% 10% 28%), other good bases 541613 (0% 31% 9% 59%), quality unknown 5830 (100% 0% 0% 0%), same cut in half of the reads 21807 (0% 33% 14% 52%)
+   context, all | tandem repeat: syncmers 8.4%, low syncmers 41.2%, missing reads 50.4%, reads counted/expected 0.40, low in 64.7%, differences per placed read 7.86
+   context, all | homopolymer of 10 or more: syncmers 14.3%, low syncmers 29.1%, missing reads 25.6%, reads counted/expected 0.73, low in 26.8%, differences per placed read 4.17
+   context, all | G-quadruplex motif: syncmers 4.5%, low syncmers 7.0%, missing reads 6.6%, reads counted/expected 0.95, low in 20.5%, differences per placed read 1.92
+   context, all | GC 75% or more: syncmers 0.9%, low syncmers 0.3%, missing reads 0.3%, reads counted/expected 1.21, low in 5.1%, differences per placed read 0.60
+   context, all | GC 25% or less: syncmers 1.3%, low syncmers 0.6%, missing reads 0.5%, reads counted/expected 1.03, low in 5.8%, differences per placed read 0.28
+   context, all | none of these: syncmers 70.7%, low syncmers 21.8%, missing reads 16.7%, reads counted/expected 1.11, low in 4.0%, differences per placed read 0.38
+   tandem repeats, all | GC under 50%: syncmers 3094, low in 38.3%, reads counted/expected 0.56, differences per placed read 2.55, share of the missing reads 11.5% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.58 (1045) 0.58 (310) 0.43 (891) 0.74 (848)
+   tandem repeats, all | GC 50 to 65%: syncmers 7840, low in 69.4%, reads counted/expected 0.41, differences per placed read 7.17, share of the missing reads 36.0% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.47 (640) 0.43 (796) 0.36 (3162) 0.45 (3242)
+   tandem repeats, all | GC 65 to 80%: syncmers 7287, low in 70.0%, reads counted/expected 0.35, differences per placed read 9.67, share of the missing reads 41.6% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.78 (165) 0.22 (782) 0.37 (3514) 0.33 (2826)
+   tandem repeats, all | GC 80% or more: syncmers 772, low in 73.1%, reads counted/expected 0.24, differences per placed read 12.20, share of the missing reads 10.8% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.58 (7) 0.27 (235) 0.23 (412) 0.28 (118)
+   reads without a difference, all low: forward 0.283 reverse 0.277 | read carries the G-rich strand 0.268 the C-rich strand 0.220
+   reads without a difference, all other: forward 0.871 reverse 0.875 | read carries the G-rich strand 0.858 the C-rich strand 0.854
+   context, deciding | tandem repeat: syncmers 31.1%, low syncmers 55.8%, missing reads 76.3%, reads counted/expected 0.21, low in 80.0%, differences per placed read 11.29
+   context, deciding | homopolymer of 10 or more: syncmers 16.7%, low syncmers 19.2%, missing reads 11.4%, reads counted/expected 0.53, low in 51.4%, differences per placed read 10.55
+   context, deciding | G-quadruplex motif: syncmers 4.8%, low syncmers 4.3%, missing reads 2.5%, reads counted/expected 0.87, low in 39.9%, differences per placed read 4.37
+   context, deciding | GC 75% or more: syncmers 1.0%, low syncmers 0.4%, missing reads 0.2%, reads counted/expected 1.60, low in 16.8%, differences per placed read 0.98
+   context, deciding | GC 25% or less: syncmers 0.9%, low syncmers 0.4%, missing reads 0.2%, reads counted/expected 1.00, low in 20.7%, differences per placed read 0.58
+   context, deciding | none of these: syncmers 45.5%, low syncmers 19.9%, missing reads 9.4%, reads counted/expected 1.07, low in 19.5%, differences per placed read 0.91
+   tandem repeats, deciding | GC under 50%: syncmers 463, low in 61.3%, reads counted/expected 0.22, differences per placed read 2.28, share of the missing reads 17.6% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.60 (223) 0.14 (8) 0.11 (195) 0.52 (37)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 2137, low in 91.7%, reads counted/expected 0.17, differences per placed read 8.54, share of the missing reads 31.4% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.26 (288) 0.20 (280) 0.13 (880) 0.19 (689)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 1722, low in 69.9%, reads counted/expected 0.27, differences per placed read 12.81, share of the missing reads 27.8% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.45 (54) 0.23 (184) 0.33 (759) 0.23 (725)
+   tandem repeats, deciding | GC 80% or more: syncmers 268, low in 84.3%, reads counted/expected 0.18, differences per placed read 14.25, share of the missing reads 23.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.50 (2) 0.16 (112) 0.18 (99) 0.18 (55)
+   reads without a difference, deciding low: forward 0.185 reverse 0.202 | read carries the G-rich strand 0.200 the C-rich strand 0.137
+   reads without a difference, deciding other: forward 0.687 reverse 0.740 | read carries the G-rich strand 0.658 the C-rich strand 0.582
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (9377): mean 0.336, reads dealt out at random 0.160, difference of 0.5 or more 28.5% against 2.7%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (20721): mean 0.374, reads dealt out at random 0.169, difference of 0.5 or more 31.5% against 2.4%
+## cmrg-hgsvc | right | sample-regions 10732
+low syncmers: bases 846355271, substitutions per 1000 bases 22.25 | read carries the G-rich strand, neutral, C-rich strand 22.9 17.9 27.5 | by tenth of the read 4.7 5.0 12.0 19.7 27.6 33.0 34.1 34.0 33.1 37.4 | first, second half of the read 12.5 34.4 | first, second mate 20.1 24.5 | by quality unknown, up to 12, 13 to 25, over 25 34.3 207.3 62.7 3.2, share of the bases 0.2% 8.3% 3.3% 88.2%, share of the substitutions 0.3% 77.6% 9.3% 12.9% | insertions 0.158, deletions 0.255 per 1000 bases
+other syncmers: bases 17354535299, substitutions per 1000 bases 3.77 | read carries the G-rich strand, neutral, C-rich strand 3.7 3.5 4.5 | by tenth of the read 1.5 1.5 2.0 2.5 3.1 3.9 4.6 5.3 6.0 7.3 | first, second half of the read 2.1 5.4 | first, second mate 3.0 4.5 | by quality unknown, up to 12, 13 to 25, over 25 223.2 136.0 23.9 0.6, share of the bases 0.0% 2.1% 1.3% 96.6%, share of the substitutions 0.9% 76.1% 8.4% 14.7% | insertions 0.013, deletions 0.020 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 63 of 63 people, median ratio 6.3, smallest 3.4
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 3.2 2.8 4.5 6.3 8.1 9.9 35.1 37.5 42.5 109.0
+   substitutions per 1000 bases by tenth of the read, low bases: 6.8 6.8 15.2 21.8 27.4 32.9 38.3 44.5 50.0 65.0
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: 6.8 11.3 22.9 28.4 20.5 29.1 35.7 37.7 40.4 42.4
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 1.5 1.4 2.1 2.6 3.1 3.8 4.4 5.1 5.7 7.1
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 2622082 (0% 42% 9% 48%), shift of 6 to 120 bases 5149583 (1% 42% 9% 48%), bad bases 73814155 (0% 63% 11% 26%), other good bases 37937424 (0% 35% 10% 54%), quality unknown 1306126 (100% 0% 0% 0%), same cut in half of the reads 1293763 (2% 39% 8% 51%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 2649536 (0% 39% 8% 53%), shift of 6 to 120 bases 3794485 (0% 32% 7% 61%), bad bases 51745880 (0% 61% 10% 28%), other good bases 40290843 (0% 31% 9% 61%), quality unknown 1485409 (100% 0% 0% 0%), same cut in half of the reads 825579 (1% 30% 7% 62%)
+   context, all | tandem repeat: syncmers 4.4%, low syncmers 22.6%, missing reads 29.4%, reads counted/expected 0.52, low in 50.9%, differences per placed read 5.53
+   context, all | homopolymer of 10 or more: syncmers 18.7%, low syncmers 52.8%, missing reads 48.9%, reads counted/expected 0.72, low in 27.7%, differences per placed read 3.47
+   context, all | G-quadruplex motif: syncmers 2.6%, low syncmers 3.6%, missing reads 3.6%, reads counted/expected 0.98, low in 13.9%, differences per placed read 1.45
+   context, all | GC 75% or more: syncmers 0.5%, low syncmers 0.2%, missing reads 0.2%, reads counted/expected 1.21, low in 3.8%, differences per placed read 0.49
+   context, all | GC 25% or less: syncmers 2.2%, low syncmers 0.9%, missing reads 0.7%, reads counted/expected 1.04, low in 3.8%, differences per placed read 0.29
+   context, all | none of these: syncmers 71.7%, low syncmers 19.9%, missing reads 17.3%, reads counted/expected 1.09, low in 2.7%, differences per placed read 0.39
+   tandem repeats, all | GC under 50%: syncmers 265349, low in 40.7%, reads counted/expected 0.62, differences per placed read 3.63, share of the missing reads 18.3% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.59 (87295) 0.49 (26189) 0.61 (87346) 0.70 (64519)
+   tandem repeats, all | GC 50 to 65%: syncmers 407034, low in 51.8%, reads counted/expected 0.51, differences per placed read 5.86, share of the missing reads 49.0% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.55 (19337) 0.47 (32817) 0.51 (203360) 0.51 (151520)
+   tandem repeats, all | GC 65 to 80%: syncmers 214262, low in 60.8%, reads counted/expected 0.45, differences per placed read 6.80, share of the missing reads 30.7% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.36 (4176) 0.32 (20228) 0.46 (107304) 0.46 (82554)
+   tandem repeats, all | GC 80% or more: syncmers 14248, low in 64.3%, reads counted/expected 0.39, differences per placed read 6.75, share of the missing reads 1.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.47 (741) 0.39 (2033) 0.40 (8091) 0.34 (3383)
+   reads without a difference, all low: forward 0.334 reverse 0.343 | read carries the G-rich strand 0.307 the C-rich strand 0.336
+   reads without a difference, all other: forward 0.872 reverse 0.873 | read carries the G-rich strand 0.860 the C-rich strand 0.870
+   context, deciding | tandem repeat: syncmers 15.8%, low syncmers 18.0%, missing reads 20.0%, reads counted/expected 0.20, low in 91.0%, differences per placed read 9.59
+   context, deciding | homopolymer of 10 or more: syncmers 67.9%, low syncmers 72.5%, missing reads 70.8%, reads counted/expected 0.25, low in 85.2%, differences per placed read 9.91
+   context, deciding | G-quadruplex motif: syncmers 2.2%, low syncmers 2.2%, missing reads 2.2%, reads counted/expected 0.27, low in 79.0%, differences per placed read 7.28
+   context, deciding | GC 75% or more: syncmers 0.5%, low syncmers 0.5%, missing reads 0.6%, reads counted/expected 0.28, low in 82.8%, differences per placed read 5.93
+   context, deciding | GC 25% or less: syncmers 1.0%, low syncmers 0.7%, missing reads 0.6%, reads counted/expected 0.51, low in 52.6%, differences per placed read 1.17
+   context, deciding | none of these: syncmers 12.5%, low syncmers 6.1%, missing reads 5.8%, reads counted/expected 0.72, low in 38.8%, differences per placed read 1.33
+   tandem repeats, deciding | GC under 50%: syncmers 2214, low in 91.8%, reads counted/expected 0.18, differences per placed read 9.74, share of the missing reads 70.6% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.18 (2008) 0.20 (60) 0.19 (83) 0.19 (63)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 362, low in 84.0%, reads counted/expected 0.30, differences per placed read 6.85, share of the missing reads 12.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.31 (173) 0.21 (12) 0.31 (96) 0.23 (81)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 362, low in 92.8%, reads counted/expected 0.21, differences per placed read 9.83, share of the missing reads 14.4% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.14 (60) 0.11 (37) 0.24 (142) 0.23 (123)
+   tandem repeats, deciding | GC 80% or more: syncmers 102, low in 91.2%, reads counted/expected 0.10, differences per placed read 12.25, share of the missing reads 2.8% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.14 (9) 0.09 (24) 0.15 (45) 0.00 (24)
+   reads without a difference, deciding low: forward 0.117 reverse 0.108 | read carries the G-rich strand 0.092 the C-rich strand 0.113
+   reads without a difference, deciding other: forward 0.612 reverse 0.668 | read carries the G-rich strand 0.617 the C-rich strand 0.646
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (838773): mean 0.431, reads dealt out at random 0.177, difference of 0.5 or more 41.1% against 3.5%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (1600352): mean 0.384, reads dealt out at random 0.170, difference of 0.5 or more 33.5% against 2.6%
+   wrong, reads missing, low syncmers with at least 6 placed reads (235123): share of the reads on the weaker strand 0.387, drawn at random 0.421, under a fifth on the weaker strand 9.0% against 3.4%
+   wrong, reads missing, other syncmers with at least 6 placed reads (1976691): share of the reads on the weaker strand 0.404, drawn at random 0.420, under a fifth on the weaker strand 2.3% against 1.0%
+   right, low syncmers with at least 6 placed reads (1646428): share of the reads on the weaker strand 0.361, drawn at random 0.412, under a fifth on the weaker strand 9.1% against 3.6%
+   right, other syncmers with at least 6 placed reads (18559611): share of the reads on the weaker strand 0.403, drawn at random 0.419, under a fifth on the weaker strand 2.5% against 1.1%
+## reads counted/expected on the same syncmer in the other people that have it (at least 5), share of the syncmers | share of the missing reads: under 0.25, 0.25-0.5, 0.5-0.75, over 0.75, fewer than 5 other people
+   right, low: n 2027376 | 18.7% 38.6% 22.8% 14.5% 5.4% | 23.8% 40.5% 20.7% 11.2% 3.7%
+   right, low, deciding: n 15330 | 20.8% 23.9% 10.1% 3.4% 41.8% | 25.1% 26.5% 10.0% 3.0% 35.4%
+   right, other: n 18655019 | 0.1% 1.8% 6.6% 90.1% 1.5% | -0.2% -8.9% -25.2% 133.7% 0.7%
+   right, other, deciding: n 3864 | 1.0% 10.6% 20.5% 43.0% 25.0% | 2.3% 28.7% 50.1% -0.1% 19.1%
+   wrong, reads missing, low: n 306361 | 32.4% 32.6% 16.6% 9.3% 9.1% | 43.0% 32.2% 12.5% 5.9% 6.4%
+   wrong, reads missing, low, deciding: n 75379 | 52.8% 17.3% 3.9% 1.6% 24.4% | 65.1% 19.1% 2.4% 0.7% 12.7%
+   wrong, reads missing, other: n 1990162 | 0.1% 1.7% 6.5% 90.6% 1.1% | -0.2% -6.4% -17.8% 123.7% 0.7%
+   wrong, reads missing, other, deciding: n 25527 | 1.2% 8.2% 13.7% 59.8% 17.1% | -396.5% -3977.6% -5491.3% 9589.9% 375.6%
+   wrong, other cause, low: n 29803 | 32.2% 28.7% 15.8% 12.4% 10.9% | 40.3% 29.0% 13.4% 9.2% 8.1%
+   wrong, other cause, low, deciding: n 6582 | 41.7% 17.1% 7.2% 6.4% 27.6% | 56.4% 16.2% 4.9% 3.2% 19.3%
+   wrong, other cause, other: n 197140 | 0.1% 2.0% 6.6% 89.2% 2.0% | -0.2% -3.9% -10.9% 111.1% 3.9%
+   wrong, other cause, other, deciding: n 8169 | 1.1% 6.9% 9.8% 67.8% 14.3% | -1.2% -5.1% -4.9% 95.6% 15.5%
+## the same place in the other people (at least 5 with the syncmer), in shares of the expected reads: read without a difference and placed, this person | the other people | split of the missing reads: no reads in the other people either, reads with differences in the other people too, only this person
+   right, low: n 1916911 | 0.299 0.734 | 0.459 0.869 | 18.7% 58.4% 22.9%
+   right, low, deciding: n 8925 | 0.184 1.316 | 0.353 1.770 | -94.4% 173.6% 20.7%
+   right, other: n 18381580 | 1.070 1.056 | 1.054 1.042 | 60.0% 17.0% 22.9%
+   right, other, deciding: n 2899 | 0.846 1.091 | 0.827 1.176 | -114.4% 226.4% -12.1%
+   wrong, reads missing, low: n 278458 | 0.244 0.702 | 0.354 0.802 | 26.1% 59.3% 14.5%
+   wrong, reads missing, low, deciding: n 57008 | 0.152 0.674 | 0.192 0.723 | 32.7% 62.6% 4.7%
+   wrong, reads missing, other: n 1967441 | 1.099 1.068 | 1.084 1.056 | 57.1% 28.4% 14.4%
+   wrong, reads missing, other, deciding: n 21168 | 0.997 1.049 | 0.982 1.036 | -1191.2% 1771.8% -480.6%
+   wrong, other cause, low: n 26559 | 0.236 0.644 | 0.385 0.796 | 26.6% 53.8% 19.6%
+   wrong, other cause, low, deciding: n 4763 | 0.140 0.508 | 0.231 0.594 | 47.2% 42.3% 10.5%
+   wrong, other cause, other: n 193184 | 1.152 1.101 | 1.110 1.074 | 48.8% 23.9% 27.2%
+   wrong, other cause, other, deciding: n 6998 | 1.329 1.205 | 1.146 1.109 | 33.2% 11.1% 55.7%
+## sv-hprc | wrong, reads missing | sample-regions 73
+low syncmers: bases 45164116, substitutions per 1000 bases 14.31 | read carries the G-rich strand, neutral, C-rich strand 15.7 12.3 17.8 | by tenth of the read 7.4 6.7 10.2 13.6 17.4 18.9 19.0 18.7 17.0 19.2 | first, second half of the read 10.5 18.5 | first, second mate 12.8 15.9 | by quality unknown, up to 12, 13 to 25, over 25 19.6 188.9 54.1 6.2, share of the bases 0.1% 3.9% 2.1% 93.8%, share of the substitutions 0.2% 51.3% 8.0% 40.5% | insertions 0.380, deletions 0.449 per 1000 bases
+other syncmers: bases 682310311, substitutions per 1000 bases 3.85 | read carries the G-rich strand, neutral, C-rich strand 3.7 3.8 4.1 | by tenth of the read 2.1 2.0 2.4 2.8 3.4 3.8 4.6 5.5 5.4 6.5 | first, second half of the read 2.6 5.2 | first, second mate 3.1 4.7 | by quality unknown, up to 12, 13 to 25, over 25 8.5 141.5 24.2 1.1, share of the bases 0.0% 1.7% 1.3% 97.0%, share of the substitutions 0.0% 63.6% 8.2% 28.2% | insertions 0.035, deletions 0.044 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 33 of 33 people, median ratio 3.5, smallest 2.3
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 3.7 3.2 4.0 4.7 6.0 6.5 50.6 49.4 38.3 -
+   substitutions per 1000 bases by tenth of the read, low bases: 10.4 9.2 12.8 15.0 17.1 18.7 21.2 23.6 24.1 30.2
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: - 24.1 33.4 29.7 10.6 13.9 16.3 17.5 17.8 19.3
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 2.2 2.0 2.5 2.7 3.3 3.6 4.3 5.2 5.1 6.2
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 77705 (0% 32% 8% 59%), shift of 6 to 120 bases 181172 (1% 24% 7% 69%), bad bases 1331395 (0% 62% 11% 27%), other good bases 845008 (0% 33% 11% 56%), quality unknown 43547 (100% 0% 0% 0%), same cut in half of the reads 119224 (1% 20% 7% 72%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 127165 (0% 27% 7% 66%), shift of 6 to 120 bases 323120 (0% 14% 4% 81%), bad bases 1344809 (0% 60% 10% 30%), other good bases 1378953 (0% 29% 9% 62%), quality unknown 40173 (100% 0% 0% 0%), same cut in half of the reads 54147 (1% 30% 8% 61%)
+   context, all | tandem repeat: syncmers 9.3%, low syncmers 15.8%, missing reads 21.1%, reads counted/expected 0.83, low in 21.5%, differences per placed read 2.37
+   context, all | homopolymer of 10 or more: syncmers 12.3%, low syncmers 27.6%, missing reads 26.9%, reads counted/expected 0.79, low in 28.5%, differences per placed read 3.66
+   context, all | G-quadruplex motif: syncmers 1.3%, low syncmers 1.7%, missing reads 1.9%, reads counted/expected 0.98, low in 16.2%, differences per placed read 1.45
+   context, all | GC 75% or more: syncmers 0.3%, low syncmers 0.3%, missing reads 0.3%, reads counted/expected 1.26, low in 12.8%, differences per placed read 1.20
+   context, all | GC 25% or less: syncmers 4.4%, low syncmers 3.7%, missing reads 3.2%, reads counted/expected 1.10, low in 10.6%, differences per placed read 0.44
+   context, all | none of these: syncmers 72.4%, low syncmers 51.0%, missing reads 46.6%, reads counted/expected 1.12, low in 9.0%, differences per placed read 0.35
+   tandem repeats, all | GC under 50%: syncmers 64822, low in 17.2%, reads counted/expected 0.91, differences per placed read 1.41, share of the missing reads 50.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.63 (4056) 0.54 (1267) 0.91 (33140) 0.96 (26359)
+   tandem repeats, all | GC 50 to 65%: syncmers 10428, low in 33.3%, reads counted/expected 0.68, differences per placed read 4.05, share of the missing reads 26.0% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.31 (239) 0.43 (410) 0.69 (5938) 0.72 (3841)
+   tandem repeats, all | GC 65 to 80%: syncmers 3181, low in 62.3%, reads counted/expected 0.40, differences per placed read 8.61, share of the missing reads 19.1% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.15 (21) 0.31 (213) 0.31 (1690) 0.57 (1257)
+   tandem repeats, all | GC 80% or more: syncmers 568, low in 72.9%, reads counted/expected 0.38, differences per placed read 9.72, share of the missing reads 4.6% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.14 (52) 1.41 (146) 0.19 (266) 0.15 (104)
+   reads without a difference, all low: forward 0.370 reverse 0.365 | read carries the G-rich strand 0.315 the C-rich strand 0.345
+   reads without a difference, all other: forward 0.853 reverse 0.856 | read carries the G-rich strand 0.843 the C-rich strand 0.853
+   context, deciding | tandem repeat: syncmers 13.5%, low syncmers 15.9%, missing reads 25.4%, reads counted/expected 0.33, low in 64.8%, differences per placed read 8.78
+   context, deciding | homopolymer of 10 or more: syncmers 18.1%, low syncmers 18.3%, missing reads 16.6%, reads counted/expected 0.50, low in 55.6%, differences per placed read 6.77
+   context, deciding | G-quadruplex motif: syncmers 1.3%, low syncmers 1.0%, missing reads 1.1%, reads counted/expected 0.62, low in 44.0%, differences per placed read 3.18
+   context, deciding | GC 75% or more: syncmers 0.4%, low syncmers 0.5%, missing reads 0.4%, reads counted/expected 0.60, low in 57.7%, differences per placed read 5.19
+   context, deciding | GC 25% or less: syncmers 4.1%, low syncmers 3.9%, missing reads 3.1%, reads counted/expected 0.61, low in 52.7%, differences per placed read 1.69
+   context, deciding | none of these: syncmers 62.5%, low syncmers 60.3%, missing reads 53.3%, reads counted/expected 0.59, low in 53.1%, differences per placed read 1.15
+   tandem repeats, deciding | GC under 50%: syncmers 4225, low in 55.5%, reads counted/expected 0.46, differences per placed read 4.93, share of the missing reads 36.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.52 (1286) 0.40 (160) 0.42 (1754) 0.49 (1025)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 1247, low in 81.5%, reads counted/expected 0.23, differences per placed read 11.77, share of the missing reads 28.3% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.21 (68) 0.19 (63) 0.26 (792) 0.16 (324)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 789, low in 81.4%, reads counted/expected 0.20, differences per placed read 12.59, share of the missing reads 25.5% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.20 (7) 0.07 (21) 0.14 (450) 0.35 (311)
+   tandem repeats, deciding | GC 80% or more: syncmers 283, low in 84.8%, reads counted/expected 0.21, differences per placed read 11.22, share of the missing reads 9.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.12 (29) 0.63 (54) 0.17 (142) 0.12 (58)
+   reads without a difference, deciding low: forward 0.182 reverse 0.186 | read carries the G-rich strand 0.162 the C-rich strand 0.173
+   reads without a difference, deciding other: forward 0.687 reverse 0.701 | read carries the G-rich strand 0.649 the C-rich strand 0.685
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (15400): mean 0.435, reads dealt out at random 0.170, difference of 0.5 or more 42.2% against 3.7%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (20715): mean 0.375, reads dealt out at random 0.166, difference of 0.5 or more 32.1% against 2.5%
+## sv-hprc | wrong, other cause | sample-regions 15
+low syncmers: bases 8201974, substitutions per 1000 bases 16.07 | read carries the G-rich strand, neutral, C-rich strand 18.4 13.4 19.4 | by tenth of the read 7.2 6.6 10.8 15.0 19.7 22.1 21.9 21.5 20.1 22.8 | first, second half of the read 11.1 21.7 | first, second mate 14.6 17.6 | by quality unknown, up to 12, 13 to 25, over 25 14.7 194.6 64.9 5.9, share of the bases 0.4% 4.7% 2.2% 92.7%, share of the substitutions 0.4% 56.9% 8.9% 33.8% | insertions 0.364, deletions 0.419 per 1000 bases
+other syncmers: bases 131633437, substitutions per 1000 bases 3.42 | read carries the G-rich strand, neutral, C-rich strand 3.1 3.4 3.6 | by tenth of the read 1.7 1.6 2.1 2.3 3.0 3.4 4.0 5.0 4.9 6.1 | first, second half of the read 2.2 4.7 | first, second mate 2.7 4.1 | by quality unknown, up to 12, 13 to 25, over 25 2.8 139.1 26.0 0.8, share of the bases 0.0% 1.7% 1.1% 97.2%, share of the substitutions 0.0% 68.7% 8.4% 22.8% | insertions 0.025, deletions 0.033 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 14 of 14 people, median ratio 4.8, smallest 2.6
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 3.3 2.8 3.5 4.5 5.9 7.1 - - - -
+   substitutions per 1000 bases by tenth of the read, low bases: 9.6 8.5 13.2 16.4 19.3 21.7 24.1 26.9 28.8 36.5
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: - - - - 11.7 14.6 17.6 19.3 19.7 21.2
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 2.0 1.8 2.3 2.5 3.1 3.4 3.9 4.9 4.8 6.0
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 15598 (0% 43% 11% 46%), shift of 6 to 120 bases 36606 (1% 35% 9% 56%), bad bases 346959 (0% 63% 11% 26%), other good bases 196889 (0% 35% 11% 53%), quality unknown 11829 (100% 0% 0% 0%), same cut in half of the reads 11937 (1% 19% 9% 71%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 21133 (0% 33% 7% 60%), shift of 6 to 120 bases 42592 (0% 19% 5% 76%), bad bases 263858 (0% 60% 9% 31%), other good bases 259466 (0% 29% 8% 62%), quality unknown 322 (100% 0% 0% 0%), same cut in half of the reads 10520 (0% 16% 5% 79%)
+   context, all | tandem repeat: syncmers 8.7%, low syncmers 20.8%, missing reads 29.9%, reads counted/expected 0.73, low in 27.6%, differences per placed read 3.40
+   context, all | homopolymer of 10 or more: syncmers 13.5%, low syncmers 29.6%, missing reads 26.2%, reads counted/expected 0.79, low in 25.2%, differences per placed read 2.85
+   context, all | G-quadruplex motif: syncmers 1.9%, low syncmers 2.5%, missing reads 2.7%, reads counted/expected 1.01, low in 15.2%, differences per placed read 1.35
+   context, all | GC 75% or more: syncmers 0.3%, low syncmers 0.2%, missing reads 0.2%, reads counted/expected 1.34, low in 7.1%, differences per placed read 0.73
+   context, all | GC 25% or less: syncmers 3.6%, low syncmers 2.8%, missing reads 2.1%, reads counted/expected 1.11, low in 8.9%, differences per placed read 0.45
+   context, all | none of these: syncmers 72.0%, low syncmers 44.1%, missing reads 38.9%, reads counted/expected 1.13, low in 7.1%, differences per placed read 0.31
+   tandem repeats, all | GC under 50%: syncmers 9829, low in 16.9%, reads counted/expected 0.90, differences per placed read 1.16, share of the missing reads 27.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.56 (949) 0.79 (216) 0.91 (4765) 0.94 (3899)
+   tandem repeats, all | GC 50 to 65%: syncmers 2601, low in 48.1%, reads counted/expected 0.54, differences per placed read 5.93, share of the missing reads 37.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.21 (81) 0.44 (82) 0.51 (1522) 0.62 (916)
+   tandem repeats, all | GC 65 to 80%: syncmers 1017, low in 73.0%, reads counted/expected 0.29, differences per placed read 10.51, share of the missing reads 29.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.38 (4) 0.15 (38) 0.22 (627) 0.48 (348)
+   tandem repeats, all | GC 80% or more: syncmers 125, low in 76.8%, reads counted/expected 0.28, differences per placed read 8.33, share of the missing reads 5.0% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.09 (15) 3.03 (20) 0.11 (56) 0.06 (34)
+   reads without a difference, all low: forward 0.331 reverse 0.338 | read carries the G-rich strand 0.295 the C-rich strand 0.290
+   reads without a difference, all other: forward 0.866 reverse 0.872 | read carries the G-rich strand 0.859 the C-rich strand 0.868
+   context, deciding | tandem repeat: syncmers 14.6%, low syncmers 22.6%, missing reads 39.2%, reads counted/expected 0.29, low in 68.3%, differences per placed read 10.39
+   context, deciding | homopolymer of 10 or more: syncmers 18.0%, low syncmers 19.7%, missing reads 14.9%, reads counted/expected 0.57, low in 48.5%, differences per placed read 4.97
+   context, deciding | G-quadruplex motif: syncmers 2.0%, low syncmers 1.8%, missing reads 2.1%, reads counted/expected 0.70, low in 40.6%, differences per placed read 3.95
+   context, deciding | GC 75% or more: syncmers 0.4%, low syncmers 0.4%, missing reads 0.3%, reads counted/expected 0.86, low in 40.3%, differences per placed read 4.05
+   context, deciding | GC 25% or less: syncmers 3.4%, low syncmers 3.5%, missing reads 2.4%, reads counted/expected 0.71, low in 45.4%, differences per placed read 0.70
+   context, deciding | none of these: syncmers 61.7%, low syncmers 52.0%, missing reads 41.1%, reads counted/expected 0.77, low in 37.2%, differences per placed read 0.86
+   tandem repeats, deciding | GC under 50%: syncmers 1088, low in 51.7%, reads counted/expected 0.52, differences per placed read 3.58, share of the missing reads 16.8% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.54 (363) 0.33 (41) 0.51 (420) 0.54 (264)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 622, low in 81.2%, reads counted/expected 0.26, differences per placed read 11.77, share of the missing reads 32.7% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.28 (23) 0.52 (18) 0.25 (407) 0.25 (174)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 496, low in 85.3%, reads counted/expected 0.19, differences per placed read 13.09, share of the missing reads 41.8% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.35 (1) 0.15 (6) 0.14 (302) 0.32 (187)
+   tandem repeats, deciding | GC 80% or more: syncmers 68, low in 94.1%, reads counted/expected 0.07, differences per placed read 13.02, share of the missing reads 8.8% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.05 (6) 0.61 (4) 0.08 (34) 0.06 (24)
+   reads without a difference, deciding low: forward 0.172 reverse 0.189 | read carries the G-rich strand 0.184 the C-rich strand 0.131
+   reads without a difference, deciding other: forward 0.783 reverse 0.789 | read carries the G-rich strand 0.739 the C-rich strand 0.786
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (3227): mean 0.431, reads dealt out at random 0.167, difference of 0.5 or more 41.6% against 3.4%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (4200): mean 0.384, reads dealt out at random 0.170, difference of 0.5 or more 32.8% against 2.7%
+## sv-hprc | right | sample-regions 966
+low syncmers: bases 271712721, substitutions per 1000 bases 18.27 | read carries the G-rich strand, neutral, C-rich strand 19.1 15.6 21.8 | by tenth of the read 5.0 5.1 10.9 17.2 23.9 27.5 27.3 26.5 24.4 27.5 | first, second half of the read 11.3 26.6 | first, second mate 16.4 20.2 | by quality unknown, up to 12, 13 to 25, over 25 18.9 199.9 67.9 3.7, share of the bases 0.2% 6.4% 2.9% 90.5%, share of the substitutions 0.2% 70.5% 10.7% 18.6% | insertions 0.221, deletions 0.227 per 1000 bases
+other syncmers: bases 7655695472, substitutions per 1000 bases 2.76 | read carries the G-rich strand, neutral, C-rich strand 2.9 2.5 3.3 | by tenth of the read 1.3 1.3 1.7 1.9 2.4 2.7 3.3 4.1 4.1 5.0 | first, second half of the read 1.7 3.8 | first, second mate 2.1 3.4 | by quality unknown, up to 12, 13 to 25, over 25 21.1 131.2 23.2 0.5, share of the bases 0.0% 1.6% 1.1% 97.3%, share of the substitutions 0.0% 73.7% 9.3% 16.9% | insertions 0.011, deletions 0.015 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 38 of 38 people, median ratio 6.8, smallest 3.9
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 3.8 3.4 4.7 5.6 6.8 8.0 43.1 41.1 42.6 123.9
+   substitutions per 1000 bases by tenth of the read, low bases: 8.2 7.4 14.7 19.6 23.8 27.5 31.8 37.0 40.9 55.9
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: 16.6 14.4 23.2 27.0 17.9 24.1 29.8 31.5 32.4 33.7
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 1.3 1.3 1.7 1.9 2.4 2.7 3.2 4.0 3.9 4.9
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 781062 (1% 32% 8% 59%), shift of 6 to 120 bases 1690106 (1% 29% 7% 63%), bad bases 17505528 (0% 62% 11% 27%), other good bases 12174950 (0% 29% 9% 61%), quality unknown 521926 (100% 0% 0% 0%), same cut in half of the reads 2649043 (1% 13% 3% 82%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 1195172 (1% 25% 6% 68%), shift of 6 to 120 bases 1783585 (1% 17% 4% 79%), bad bases 12200214 (0% 60% 10% 30%), other good bases 12660820 (0% 28% 8% 64%), quality unknown 555151 (100% 0% 0% 0%), same cut in half of the reads 1389915 (1% 14% 4% 81%)
+   context, all | tandem repeat: syncmers 2.9%, low syncmers 20.1%, missing reads 27.0%, reads counted/expected 0.51, low in 50.6%, differences per placed read 6.24
+   context, all | homopolymer of 10 or more: syncmers 15.2%, low syncmers 51.7%, missing reads 48.4%, reads counted/expected 0.73, low in 25.3%, differences per placed read 3.29
+   context, all | G-quadruplex motif: syncmers 1.7%, low syncmers 2.7%, missing reads 2.9%, reads counted/expected 1.00, low in 11.9%, differences per placed read 1.33
+   context, all | GC 75% or more: syncmers 0.3%, low syncmers 0.2%, missing reads 0.2%, reads counted/expected 1.24, low in 5.7%, differences per placed read 0.87
+   context, all | GC 25% or less: syncmers 4.1%, low syncmers 2.6%, missing reads 2.3%, reads counted/expected 1.02, low in 4.7%, differences per placed read 0.60
+   context, all | none of these: syncmers 75.7%, low syncmers 22.6%, missing reads 19.2%, reads counted/expected 1.07, low in 2.2%, differences per placed read 0.24
+   tandem repeats, all | GC under 50%: syncmers 138914, low in 44.2%, reads counted/expected 0.58, differences per placed read 5.29, share of the missing reads 38.1% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.58 (41658) 0.45 (14955) 0.56 (55808) 0.68 (26493)
+   tandem repeats, all | GC 50 to 65%: syncmers 67880, low in 55.2%, reads counted/expected 0.49, differences per placed read 5.89, share of the missing reads 30.3% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.48 (3499) 0.51 (6908) 0.50 (30979) 0.48 (26494)
+   tandem repeats, all | GC 65 to 80%: syncmers 49524, low in 58.0%, reads counted/expected 0.46, differences per placed read 7.46, share of the missing reads 24.4% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.28 (673) 0.34 (4018) 0.45 (26199) 0.49 (18634)
+   tandem repeats, all | GC 80% or more: syncmers 6310, low in 83.2%, reads counted/expected 0.23, differences per placed read 12.37, share of the missing reads 7.3% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.13 (347) 0.36 (625) 0.23 (3955) 0.18 (1383)
+   reads without a difference, all low: forward 0.383 reverse 0.344 | read carries the G-rich strand 0.340 the C-rich strand 0.366
+   reads without a difference, all other: forward 0.899 reverse 0.898 | read carries the G-rich strand 0.889 the C-rich strand 0.896
+   context, deciding | tandem repeat: syncmers 37.2%, low syncmers 45.8%, missing reads 51.7%, reads counted/expected 0.24, low in 91.0%, differences per placed read 3.64
+   context, deciding | homopolymer of 10 or more: syncmers 33.3%, low syncmers 38.0%, missing reads 39.3%, reads counted/expected 0.28, low in 84.2%, differences per placed read 10.57
+   context, deciding | G-quadruplex motif: syncmers 1.6%, low syncmers 1.1%, missing reads 0.5%, reads counted/expected 0.69, low in 50.0%, differences per placed read 3.40
+   context, deciding | GC 75% or more: syncmers 0.0%, low syncmers 0.0%, missing reads 0.0%, reads counted/expected 0.00, low in 0.0%, differences per placed read 0.00
+   context, deciding | GC 25% or less: syncmers 8.1%, low syncmers 8.9%, missing reads 5.0%, reads counted/expected 0.20, low in 80.4%, differences per placed read 1.15
+   context, deciding | none of these: syncmers 19.8%, low syncmers 6.3%, missing reads 3.5%, reads counted/expected 0.78, low in 23.4%, differences per placed read 0.50
+   tandem repeats, deciding | GC under 50%: syncmers 207, low in 91.8%, reads counted/expected 0.24, differences per placed read 3.35, share of the missing reads 94.0% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.20 (102) 0.00 (18) 0.28 (62) 0.06 (25)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 15, low in 86.7%, reads counted/expected 0.15, differences per placed read 8.92, share of the missing reads 3.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.15 (13) - - 0.14 (2)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 7, low in 100.0%, reads counted/expected 0.00, differences per placed read 19.81, share of the missing reads 2.5% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.00 (7) - - -
+   tandem repeats, deciding | GC 80% or more: syncmers 4, low in 50.0%, reads counted/expected 0.65, differences per placed read 3.58, share of the missing reads 0.4% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected - - 0.65 (4) -
+   reads without a difference, deciding low: forward 0.242 reverse 0.253 | read carries the G-rich strand 0.136 the C-rich strand 0.277
+   reads without a difference, deciding other: forward 0.749 reverse 0.734 | read carries the G-rich strand 0.752 the C-rich strand 0.777
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (191584): mean 0.573, reads dealt out at random 0.183, difference of 0.5 or more 62.5% against 4.0%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (271351): mean 0.461, reads dealt out at random 0.173, difference of 0.5 or more 45.2% against 2.8%
+   wrong, reads missing, low syncmers with at least 6 placed reads (60237): share of the reads on the weaker strand 0.343, drawn at random 0.404, under a fifth on the weaker strand 15.4% against 6.1%
+   wrong, reads missing, other syncmers with at least 6 placed reads (732945): share of the reads on the weaker strand 0.389, drawn at random 0.416, under a fifth on the weaker strand 4.5% against 1.5%
+   right, low syncmers with at least 6 placed reads (513417): share of the reads on the weaker strand 0.338, drawn at random 0.411, under a fifth on the weaker strand 11.6% against 4.1%
+   right, other syncmers with at least 6 placed reads (8231422): share of the reads on the weaker strand 0.398, drawn at random 0.417, under a fifth on the weaker strand 2.7% against 1.2%
+## reads counted/expected on the same syncmer in the other people that have it (at least 5), share of the syncmers | share of the missing reads: under 0.25, 0.25-0.5, 0.5-0.75, over 0.75, fewer than 5 other people
+   right, low: n 662511 | 15.5% 34.0% 21.5% 19.2% 9.9% | 21.5% 36.7% 19.5% 15.0% 7.3%
+   right, low, deciding: n 463 | 11.4% 26.3% 6.9% 6.0% 49.2% | 22.9% 31.6% 5.4% 4.1% 35.9%
+   right, other: n 8253491 | 0.0% 1.2% 5.0% 91.7% 2.1% | -0.2% -8.0% -23.8% 131.2% 0.7%
+   right, other, deciding: n 164 | 0.6% 8.5% 8.5% 45.7% 36.6% | 0.6% 55.5% 13.1% 25.1% 5.7%
+   wrong, reads missing, low: n 107771 | 22.6% 24.1% 21.6% 15.9% 16.0% | 28.4% 25.3% 20.9% 13.6% 11.9%
+   wrong, reads missing, low, deciding: n 26617 | 51.4% 17.6% 6.7% 2.9% 21.4% | 61.0% 16.9% 5.1% 1.8% 15.2%
+   wrong, reads missing, other: n 740047 | 0.1% 1.7% 7.5% 88.5% 2.2% | -0.2% -3.1% -10.8% 113.3% 0.8%
+   wrong, reads missing, other, deciding: n 21777 | 1.3% 7.8% 14.3% 60.3% 16.2% | -10.2% -67.2% -79.0% 246.4% 9.9%
+   wrong, other cause, low: n 18042 | 28.8% 27.2% 21.2% 14.2% 8.7% | 36.7% 26.9% 18.5% 11.0% 6.9%
+   wrong, other cause, low, deciding: n 6879 | 47.5% 19.7% 9.7% 6.0% 17.1% | 59.6% 17.1% 6.2% 3.4% 13.7%
+   wrong, other cause, other: n 138506 | 0.1% 1.6% 7.5% 89.1% 1.7% | -0.1% -3.4% -11.3% 114.3% 0.6%
+   wrong, other cause, other, deciding: n 8703 | 1.0% 6.4% 13.6% 65.9% 13.1% | -7.9% -45.1% -82.4% 224.8% 10.7%
+## the same place in the other people (at least 5 with the syncmer), in shares of the expected reads: read without a difference and placed, this person | the other people | split of the missing reads: no reads in the other people either, reads with differences in the other people too, only this person
+   right, low: n 597229 | 0.307 0.735 | 0.493 0.900 | 14.4% 58.7% 26.8%
+   right, low, deciding: n 235 | 0.190 0.720 | 0.341 0.889 | 13.7% 67.7% 18.6%
+   right, other: n 8077225 | 1.052 1.043 | 1.040 1.031 | 59.6% 15.8% 24.6%
+   right, other, deciding: n 104 | 0.729 1.176 | 0.754 1.048 | -17.6% 108.6% 9.0%
+   wrong, reads missing, low: n 90579 | 0.267 0.588 | 0.472 0.763 | 32.3% 39.6% 28.1%
+   wrong, reads missing, low, deciding: n 20921 | 0.148 0.679 | 0.210 0.720 | 32.8% 59.9% 7.2%
+   wrong, reads missing, other: n 723880 | 1.165 1.149 | 1.145 1.131 | 79.6% 8.3% 12.1%
+   wrong, reads missing, other, deciding: n 18248 | 1.045 1.260 | 0.993 1.186 | 414.8% -429.6% 114.8%
+   wrong, other cause, low: n 16481 | 0.250 0.608 | 0.420 0.724 | 36.8% 40.6% 22.6%
+   wrong, other cause, low, deciding: n 5703 | 0.160 0.740 | 0.239 0.728 | 32.4% 58.2% 9.4%
+   wrong, other cause, other: n 136117 | 1.154 1.131 | 1.125 1.112 | 72.6% 8.5% 18.9%
+   wrong, other cause, other, deciding: n 7562 | 1.045 1.124 | 0.993 1.118 | 261.5% -276.1% 114.5%
+## sv-hgsvc | wrong, reads missing | sample-regions 155
+low syncmers: bases 118912324, substitutions per 1000 bases 14.13 | read carries the G-rich strand, neutral, C-rich strand 15.1 12.7 16.8 | by tenth of the read 6.3 5.9 9.4 13.1 16.9 19.0 18.9 18.4 17.9 20.4 | first, second half of the read 9.7 19.0 | first, second mate 12.8 15.5 | by quality unknown, up to 12, 13 to 25, over 25 141.0 181.4 48.4 5.3, share of the bases 0.1% 4.4% 2.1% 93.4%, share of the substitutions 0.6% 56.9% 7.2% 35.3% | insertions 0.265, deletions 0.435 per 1000 bases
+other syncmers: bases 1765379258, substitutions per 1000 bases 3.95 | read carries the G-rich strand, neutral, C-rich strand 3.7 4.0 4.1 | by tenth of the read 2.0 1.8 2.4 2.8 3.3 4.0 4.6 5.2 5.9 7.5 | first, second half of the read 2.5 5.4 | first, second mate 3.2 4.7 | by quality unknown, up to 12, 13 to 25, over 25 344.9 127.1 23.4 1.0, share of the bases 0.0% 2.1% 1.2% 96.7%, share of the substitutions 1.4% 66.4% 7.4% 24.8% | insertions 0.031, deletions 0.037 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 61 of 61 people, median ratio 3.5, smallest 2.4
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 3.2 2.7 3.7 4.7 5.7 6.6 - - 53.1 -
+   substitutions per 1000 bases by tenth of the read, low bases: 8.5 7.8 11.4 14.2 16.5 18.6 20.7 22.8 24.6 30.5
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: 9.8 11.7 25.2 25.9 11.0 14.6 17.1 17.8 19.0 21.1
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 2.1 1.9 2.4 2.8 3.3 4.0 4.5 5.2 5.9 7.6
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 214660 (0% 42% 10% 49%), shift of 6 to 120 bases 371384 (0% 32% 8% 59%), bad bases 3838720 (0% 63% 12% 25%), other good bases 1919309 (0% 35% 11% 54%), quality unknown 103730 (100% 0% 0% 0%), same cut in half of the reads 246917 (0% 29% 7% 63%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 312701 (0% 37% 8% 55%), shift of 6 to 120 bases 561614 (0% 22% 6% 72%), bad bases 4073911 (1% 62% 11% 27%), other good bases 3114482 (0% 30% 9% 61%), quality unknown 95647 (100% 0% 0% 0%), same cut in half of the reads 113193 (0% 31% 8% 61%)
+   context, all | tandem repeat: syncmers 6.4%, low syncmers 12.8%, missing reads 16.5%, reads counted/expected 0.76, low in 24.7%, differences per placed read 2.67
+   context, all | homopolymer of 10 or more: syncmers 12.7%, low syncmers 30.5%, missing reads 29.9%, reads counted/expected 0.78, low in 30.0%, differences per placed read 3.83
+   context, all | G-quadruplex motif: syncmers 1.3%, low syncmers 1.6%, missing reads 1.7%, reads counted/expected 1.00, low in 15.3%, differences per placed read 1.47
+   context, all | GC 75% or more: syncmers 0.3%, low syncmers 0.3%, missing reads 0.4%, reads counted/expected 1.16, low in 15.2%, differences per placed read 1.34
+   context, all | GC 25% or less: syncmers 4.1%, low syncmers 3.5%, missing reads 3.1%, reads counted/expected 1.18, low in 10.6%, differences per placed read 0.36
+   context, all | none of these: syncmers 75.2%, low syncmers 51.3%, missing reads 48.4%, reads counted/expected 1.16, low in 8.5%, differences per placed read 0.37
+   tandem repeats, all | GC under 50%: syncmers 98442, low in 19.2%, reads counted/expected 0.83, differences per placed read 1.35, share of the missing reads 46.6% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.66 (7703) 0.58 (1815) 0.83 (48896) 0.86 (40028)
+   tandem repeats, all | GC 50 to 65%: syncmers 19324, low in 36.9%, reads counted/expected 0.62, differences per placed read 4.76, share of the missing reads 28.6% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.51 (629) 0.47 (987) 0.63 (10128) 0.64 (7580)
+   tandem repeats, all | GC 65 to 80%: syncmers 7416, low in 58.9%, reads counted/expected 0.46, differences per placed read 7.12, share of the missing reads 18.3% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.27 (165) 0.28 (541) 0.44 (3556) 0.53 (3154)
+   tandem repeats, all | GC 80% or more: syncmers 1137, low in 70.9%, reads counted/expected 0.34, differences per placed read 11.05, share of the missing reads 6.5% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.18 (64) 1.16 (244) 0.25 (620) 0.18 (209)
+   reads without a difference, all low: forward 0.362 reverse 0.384 | read carries the G-rich strand 0.324 the C-rich strand 0.362
+   reads without a difference, all other: forward 0.857 reverse 0.859 | read carries the G-rich strand 0.852 the C-rich strand 0.860
+   context, deciding | tandem repeat: syncmers 10.5%, low syncmers 10.4%, missing reads 15.9%, reads counted/expected 0.36, low in 63.4%, differences per placed read 6.87
+   context, deciding | homopolymer of 10 or more: syncmers 18.5%, low syncmers 19.6%, missing reads 17.9%, reads counted/expected 0.39, low in 67.9%, differences per placed read 6.50
+   context, deciding | G-quadruplex motif: syncmers 1.0%, low syncmers 0.8%, missing reads 0.8%, reads counted/expected 0.55, low in 52.6%, differences per placed read 2.28
+   context, deciding | GC 75% or more: syncmers 0.5%, low syncmers 0.6%, missing reads 0.8%, reads counted/expected 0.29, low in 72.0%, differences per placed read 9.37
+   context, deciding | GC 25% or less: syncmers 3.9%, low syncmers 3.7%, missing reads 3.1%, reads counted/expected 0.50, low in 60.6%, differences per placed read 1.30
+   context, deciding | none of these: syncmers 65.7%, low syncmers 64.9%, missing reads 61.4%, reads counted/expected 0.47, low in 63.2%, differences per placed read 1.32
+   tandem repeats, deciding | GC under 50%: syncmers 7747, low in 56.1%, reads counted/expected 0.47, differences per placed read 3.52, share of the missing reads 41.7% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.49 (2457) 0.39 (381) 0.43 (3001) 0.52 (1908)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 1792, low in 82.5%, reads counted/expected 0.26, differences per placed read 10.46, share of the missing reads 32.4% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.33 (133) 0.22 (96) 0.26 (956) 0.26 (607)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 1116, low in 77.3%, reads counted/expected 0.24, differences per placed read 8.93, share of the missing reads 19.3% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.19 (39) 0.06 (138) 0.16 (401) 0.38 (538)
+   tandem repeats, deciding | GC 80% or more: syncmers 357, low in 83.5%, reads counted/expected 0.26, differences per placed read 11.19, share of the missing reads 6.7% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.18 (38) 0.61 (91) 0.20 (146) 0.07 (82)
+   reads without a difference, deciding low: forward 0.195 reverse 0.204 | read carries the G-rich strand 0.190 the C-rich strand 0.192
+   reads without a difference, deciding other: forward 0.665 reverse 0.666 | read carries the G-rich strand 0.631 the C-rich strand 0.634
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (36450): mean 0.391, reads dealt out at random 0.173, difference of 0.5 or more 35.4% against 3.7%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (42796): mean 0.350, reads dealt out at random 0.165, difference of 0.5 or more 28.9% against 2.4%
+## sv-hgsvc | wrong, other cause | sample-regions 14
+low syncmers: bases 3293223, substitutions per 1000 bases 14.61 | read carries the G-rich strand, neutral, C-rich strand 13.5 14.9 15.0 | by tenth of the read 2.3 3.0 9.0 14.5 20.3 23.0 21.4 21.2 19.4 22.3 | first, second half of the read 8.7 21.4 | first, second mate 13.0 16.2 | by quality unknown, up to 12, 13 to 25, over 25 6.3 187.8 49.4 1.5, share of the bases 0.1% 6.3% 2.6% 90.9%, share of the substitutions 0.0% 81.6% 9.0% 9.4% | insertions 0.112, deletions 0.231 per 1000 bases
+other syncmers: bases 86581140, substitutions per 1000 bases 2.94 | read carries the G-rich strand, neutral, C-rich strand 2.7 2.8 3.5 | by tenth of the read 1.1 1.1 1.5 1.9 2.3 2.9 3.5 4.2 4.9 6.1 | first, second half of the read 1.6 4.3 | first, second mate 2.6 3.3 | by quality unknown, up to 12, 13 to 25, over 25 0.8 123.6 21.1 0.3, share of the bases 0.0% 1.9% 1.2% 96.9%, share of the substitutions 0.0% 81.4% 8.5% 10.1% | insertions 0.005, deletions 0.008 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 11 of 11 people, median ratio 4.9, smallest 2.6
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 2.8 2.0 3.0 3.6 4.9 5.6 - - - -
+   substitutions per 1000 bases by tenth of the read, low bases: 3.7 4.6 12.9 16.9 20.0 22.9 25.5 30.1 32.9 46.5
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: - - - - 15.2 23.2 29.5 31.6 33.7 35.2
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 1.3 1.3 1.8 2.2 2.7 3.2 4.0 4.7 5.1 6.4
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 9998 (0% 51% 10% 39%), shift of 6 to 120 bases 7396 (0% 43% 7% 50%), bad bases 159134 (0% 62% 9% 28%), other good bases 80797 (0% 35% 10% 56%), quality unknown 158 (100% 0% 0% 0%), same cut in half of the reads 9128 (0% 34% 8% 59%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 10545 (0% 43% 8% 49%), shift of 6 to 120 bases 6146 (0% 35% 8% 56%), bad bases 164954 (0% 61% 9% 30%), other good bases 122924 (0% 31% 9% 60%), quality unknown 480 (100% 0% 0% 0%), same cut in half of the reads 3829 (0% 26% 6% 68%)
+   context, all | tandem repeat: syncmers 1.3%, low syncmers 8.8%, missing reads 16.4%, reads counted/expected 0.40, low in 59.1%, differences per placed read 6.69
+   context, all | homopolymer of 10 or more: syncmers 19.9%, low syncmers 66.4%, missing reads 61.9%, reads counted/expected 0.71, low in 28.8%, differences per placed read 3.38
+   context, all | G-quadruplex motif: syncmers 1.2%, low syncmers 1.6%, missing reads 1.6%, reads counted/expected 1.01, low in 11.2%, differences per placed read 1.31
+   context, all | GC 75% or more: syncmers 0.2%, low syncmers 0.2%, missing reads 0.7%, reads counted/expected 1.15, low in 9.0%, differences per placed read 2.43
+   context, all | GC 25% or less: syncmers 3.4%, low syncmers 1.7%, missing reads 1.6%, reads counted/expected 1.04, low in 4.2%, differences per placed read 0.24
+   context, all | none of these: syncmers 73.9%, low syncmers 21.3%, missing reads 17.8%, reads counted/expected 1.09, low in 2.5%, differences per placed read 0.26
+   tandem repeats, all | GC under 50%: syncmers 894, low in 51.3%, reads counted/expected 0.53, differences per placed read 5.07, share of the missing reads 32.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.50 (463) 0.88 (55) 0.38 (285) 1.05 (91)
+   tandem repeats, all | GC 50 to 65%: syncmers 276, low in 68.5%, reads counted/expected 0.38, differences per placed read 5.14, share of the missing reads 33.8% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.78 (60) 0.26 (63) 0.06 (86) 0.42 (67)
+   tandem repeats, all | GC 65 to 80%: syncmers 142, low in 81.7%, reads counted/expected 0.13, differences per placed read 11.39, share of the missing reads 19.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.15 (1) 0.06 (80) 0.36 (52) 0.41 (9)
+   tandem repeats, all | GC 80% or more: syncmers 46, low in 84.8%, reads counted/expected 0.23, differences per placed read 13.87, share of the missing reads 14.1% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 1.12 (1) - 0.25 (33) 0.19 (12)
+   reads without a difference, all low: forward 0.400 reverse 0.383 | read carries the G-rich strand 0.297 the C-rich strand 0.456
+   reads without a difference, all other: forward 0.894 reverse 0.892 | read carries the G-rich strand 0.887 the C-rich strand 0.896
+   context, deciding | tandem repeat: syncmers 5.9%, low syncmers 25.3%, missing reads 43.9%, reads counted/expected 0.29, low in 74.3%, differences per placed read 6.13
+   context, deciding | homopolymer of 10 or more: syncmers 28.9%, low syncmers 55.3%, missing reads 40.0%, reads counted/expected 0.63, low in 33.2%, differences per placed read 3.61
+   context, deciding | G-quadruplex motif: syncmers 1.1%, low syncmers 0.2%, missing reads 0.1%, reads counted/expected 1.06, low in 2.8%, differences per placed read 0.90
+   context, deciding | GC 75% or more: syncmers 0.2%, low syncmers 0.7%, missing reads 2.6%, reads counted/expected 0.14, low in 64.7%, differences per placed read 20.63
+   context, deciding | GC 25% or less: syncmers 3.3%, low syncmers 5.1%, missing reads 4.5%, reads counted/expected 0.76, low in 27.2%, differences per placed read 0.78
+   context, deciding | none of these: syncmers 60.6%, low syncmers 13.4%, missing reads 8.8%, reads counted/expected 1.08, low in 3.8%, differences per placed read 0.40
+   tandem repeats, deciding | GC under 50%: syncmers 311, low in 61.1%, reads counted/expected 0.37, differences per placed read 4.24, share of the missing reads 28.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.51 (144) 0.68 (12) 0.22 (125) 0.60 (30)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 171, low in 91.2%, reads counted/expected 0.30, differences per placed read 5.92, share of the missing reads 49.6% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.57 (10) 0.12 (43) 0.01 (70) 0.40 (48)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 74, low in 87.8%, reads counted/expected 0.08, differences per placed read 9.85, share of the missing reads 18.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected - 0.04 (44) 0.16 (22) 0.44 (8)
+   tandem repeats, deciding | GC 80% or more: syncmers 8, low in 100.0%, reads counted/expected 0.01, differences per placed read 23.62, share of the missing reads 4.0% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected - - 0.01 (3) 0.00 (5)
+   reads without a difference, deciding low: forward 0.327 reverse 0.369 | read carries the G-rich strand 0.227 the C-rich strand 0.363
+   reads without a difference, deciding other: forward 0.859 reverse 0.832 | read carries the G-rich strand 0.848 the C-rich strand 0.838
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (2554): mean 0.588, reads dealt out at random 0.181, difference of 0.5 or more 64.7% against 4.1%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (3371): mean 0.462, reads dealt out at random 0.171, difference of 0.5 or more 45.8% against 3.1%
+## sv-hgsvc | right | sample-regions 2475
+low syncmers: bases 622229888, substitutions per 1000 bases 17.92 | read carries the G-rich strand, neutral, C-rich strand 18.4 16.3 20.6 | by tenth of the read 4.2 4.5 10.8 17.5 24.3 27.9 26.7 25.4 23.9 26.7 | first, second half of the read 10.9 26.0 | first, second mate 16.2 19.7 | by quality unknown, up to 12, 13 to 25, over 25 40.5 199.1 58.9 3.1, share of the bases 0.2% 6.7% 2.8% 90.3%, share of the substitutions 0.4% 75.0% 9.2% 15.4% | insertions 0.156, deletions 0.262 per 1000 bases
+other syncmers: bases 18283173447, substitutions per 1000 bases 3.20 | read carries the G-rich strand, neutral, C-rich strand 3.2 3.0 3.7 | by tenth of the read 1.3 1.3 1.8 2.2 2.6 3.3 3.8 4.5 5.1 6.4 | first, second half of the read 1.8 4.6 | first, second mate 2.6 3.8 | by quality unknown, up to 12, 13 to 25, over 25 239.4 125.0 22.1 0.5, share of the bases 0.0% 2.0% 1.2% 96.8%, share of the substitutions 1.2% 76.9% 8.3% 13.6% | insertions 0.009, deletions 0.012 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 63 of 63 people, median ratio 6.1, smallest 3.2
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 3.3 2.9 4.3 5.4 6.6 7.9 39.6 34.4 34.5 113.7
+   substitutions per 1000 bases by tenth of the read, low bases: 7.2 7.1 15.3 20.4 24.2 28.0 31.5 36.2 40.3 54.0
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: 9.9 13.7 24.7 29.3 19.7 28.1 34.5 35.9 38.0 39.1
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 1.5 1.4 1.9 2.3 2.8 3.4 3.8 4.4 4.9 6.2
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 1936061 (0% 43% 9% 48%), shift of 6 to 120 bases 2726983 (1% 35% 8% 56%), bad bases 35777487 (0% 63% 11% 26%), other good bases 17936061 (0% 34% 10% 56%), quality unknown 647720 (100% 0% 0% 0%), same cut in half of the reads 3310654 (1% 31% 6% 62%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 2893794 (0% 32% 7% 61%), shift of 6 to 120 bases 3542331 (0% 20% 5% 75%), bad bases 36445333 (0% 62% 10% 28%), other good bases 28810758 (0% 29% 8% 63%), quality unknown 561185 (100% 0% 0% 0%), same cut in half of the reads 1332820 (0% 31% 9% 60%)
+   context, all | tandem repeat: syncmers 2.0%, low syncmers 12.7%, missing reads 16.7%, reads counted/expected 0.53, low in 49.6%, differences per placed read 5.63
+   context, all | homopolymer of 10 or more: syncmers 17.7%, low syncmers 61.9%, missing reads 60.8%, reads counted/expected 0.72, low in 27.1%, differences per placed read 3.61
+   context, all | G-quadruplex motif: syncmers 1.4%, low syncmers 2.4%, missing reads 2.6%, reads counted/expected 0.98, low in 13.4%, differences per placed read 1.41
+   context, all | GC 75% or more: syncmers 0.3%, low syncmers 0.2%, missing reads 0.2%, reads counted/expected 1.19, low in 6.5%, differences per placed read 0.96
+   context, all | GC 25% or less: syncmers 4.1%, low syncmers 1.8%, missing reads 1.5%, reads counted/expected 1.04, low in 3.3%, differences per placed read 0.31
+   context, all | none of these: syncmers 74.6%, low syncmers 21.0%, missing reads 18.2%, reads counted/expected 1.07, low in 2.2%, differences per placed read 0.28
+   tandem repeats, all | GC under 50%: syncmers 223734, low in 42.2%, reads counted/expected 0.61, differences per placed read 4.28, share of the missing reads 35.4% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.58 (96902) 0.54 (22971) 0.56 (62658) 0.77 (41203)
+   tandem repeats, all | GC 50 to 65%: syncmers 110807, low in 55.1%, reads counted/expected 0.48, differences per placed read 6.11, share of the missing reads 34.4% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.55 (11969) 0.43 (11785) 0.45 (46109) 0.51 (40944)
+   tandem repeats, all | GC 65 to 80%: syncmers 78281, low in 59.9%, reads counted/expected 0.45, differences per placed read 7.10, share of the missing reads 24.0% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.22 (2184) 0.34 (7151) 0.46 (39787) 0.47 (29159)
+   tandem repeats, all | GC 80% or more: syncmers 12506, low in 68.3%, reads counted/expected 0.31, differences per placed read 10.74, share of the missing reads 6.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.65 (1054) 0.40 (1373) 0.29 (7326) 0.30 (2753)
+   reads without a difference, all low: forward 0.359 reverse 0.356 | read carries the G-rich strand 0.294 the C-rich strand 0.410
+   reads without a difference, all other: forward 0.890 reverse 0.891 | read carries the G-rich strand 0.880 the C-rich strand 0.893
+   context, deciding | tandem repeat: syncmers 22.3%, low syncmers 27.6%, missing reads 39.6%, reads counted/expected 0.17, low in 85.9%, differences per placed read 7.47
+   context, deciding | homopolymer of 10 or more: syncmers 56.8%, low syncmers 64.4%, missing reads 52.3%, reads counted/expected 0.30, low in 78.8%, differences per placed read 7.37
+   context, deciding | G-quadruplex motif: syncmers 1.3%, low syncmers 1.2%, missing reads 1.0%, reads counted/expected 0.39, low in 65.0%, differences per placed read 8.62
+   context, deciding | GC 75% or more: syncmers 0.5%, low syncmers 0.6%, missing reads 2.2%, reads counted/expected 0.06, low in 85.4%, differences per placed read 21.91
+   context, deciding | GC 25% or less: syncmers 2.7%, low syncmers 2.2%, missing reads 1.9%, reads counted/expected 0.52, low in 55.6%, differences per placed read 1.49
+   context, deciding | none of these: syncmers 16.4%, low syncmers 4.0%, missing reads 3.0%, reads counted/expected 0.92, low in 16.7%, differences per placed read 0.63
+   tandem repeats, deciding | GC under 50%: syncmers 1539, low in 85.7%, reads counted/expected 0.20, differences per placed read 5.24, share of the missing reads 67.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.22 (1289) 0.18 (57) 0.18 (126) 0.10 (67)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 82, low in 76.8%, reads counted/expected 0.12, differences per placed read 7.65, share of the missing reads 9.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.22 (62) 0.07 (11) 0.38 (4) 0.71 (5)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 89, low in 92.1%, reads counted/expected 0.06, differences per placed read 15.03, share of the missing reads 18.7% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.07 (20) 0.05 (50) 0.00 (4) 0.15 (15)
+   tandem repeats, deciding | GC 80% or more: syncmers 61, low in 95.1%, reads counted/expected 0.05, differences per placed read 18.72, share of the missing reads 3.5% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.02 (20) - 0.10 (28) 0.00 (13)
+   reads without a difference, deciding low: forward 0.171 reverse 0.204 | read carries the G-rich strand 0.176 the C-rich strand 0.193
+   reads without a difference, deciding other: forward 0.739 reverse 0.713 | read carries the G-rich strand 0.668 the C-rich strand 0.739
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (505874): mean 0.506, reads dealt out at random 0.183, difference of 0.5 or more 52.2% against 4.0%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (663310): mean 0.415, reads dealt out at random 0.172, difference of 0.5 or more 38.4% against 2.7%
+   wrong, reads missing, low syncmers with at least 6 placed reads (155389): share of the reads on the weaker strand 0.358, drawn at random 0.409, under a fifth on the weaker strand 12.1% against 5.5%
+   wrong, reads missing, other syncmers with at least 6 placed reads (1709046): share of the reads on the weaker strand 0.399, drawn at random 0.423, under a fifth on the weaker strand 3.5% against 1.2%
+   right, low syncmers with at least 6 placed reads (1332725): share of the reads on the weaker strand 0.343, drawn at random 0.411, under a fifth on the weaker strand 10.2% against 3.8%
+   right, other syncmers with at least 6 placed reads (19737215): share of the reads on the weaker strand 0.402, drawn at random 0.417, under a fifth on the weaker strand 2.5% against 1.2%
+## reads counted/expected on the same syncmer in the other people that have it (at least 5), share of the syncmers | share of the missing reads: under 0.25, 0.25-0.5, 0.5-0.75, over 0.75, fewer than 5 other people
+   right, low: n 1661503 | 12.6% 38.8% 23.2% 18.6% 6.8% | 16.4% 41.7% 21.9% 14.9% 5.0%
+   right, low, deciding: n 5513 | 18.1% 24.5% 11.8% 3.9% 41.7% | 32.5% 22.9% 9.7% 3.0% 31.9%
+   right, other: n 19798065 | 0.0% 1.5% 5.4% 91.5% 1.7% | -0.2% -9.3% -25.7% 134.2% 0.9%
+   right, other, deciding: n 2430 | 1.3% 11.6% 17.2% 42.1% 27.8% | 2.7% 39.0% 45.7% -3.5% 16.0%
+   wrong, reads missing, low: n 244703 | 24.1% 28.1% 23.8% 16.0% 7.9% | 28.9% 29.3% 22.6% 13.6% 5.6%
+   wrong, reads missing, low, deciding: n 67269 | 56.3% 18.5% 6.2% 2.6% 16.4% | 65.0% 17.3% 4.7% 1.8% 11.2%
+   wrong, reads missing, other: n 1718956 | 0.1% 1.8% 8.3% 88.5% 1.3% | -0.1% -3.0% -10.3% 113.0% 0.3%
+   wrong, reads missing, other, deciding: n 37991 | 1.9% 10.1% 19.7% 52.9% 15.4% | -33.9% -186.6% -265.0% 579.3% 6.1%
+   wrong, other cause, low: n 9145 | 13.9% 32.2% 25.5% 20.5% 7.9% | 21.2% 31.8% 23.3% 15.7% 8.1%
+   wrong, other cause, low, deciding: n 1655 | 25.0% 28.6% 16.4% 9.6% 20.3% | 35.5% 24.6% 14.9% 5.6% 19.4%
+   wrong, other cause, other: n 96757 | 0.0% 1.4% 5.6% 91.6% 1.5% | -0.1% -6.4% -20.9% 125.6% 1.8%
+   wrong, other cause, other, deciding: n 7880 | 0.1% 2.7% 9.5% 82.8% 4.9% | -0.3% -29.0% -86.9% 219.4% -3.2%
+## the same place in the other people (at least 5 with the syncmer), in shares of the expected reads: read without a difference and placed, this person | the other people | split of the missing reads: no reads in the other people either, reads with differences in the other people too, only this person
+   right, low: n 1547998 | 0.316 0.757 | 0.507 0.925 | 11.0% 61.1% 27.9%
+   right, low, deciding: n 3212 | 0.167 0.758 | 0.313 0.834 | 19.9% 62.5% 17.5%
+   right, other: n 19469217 | 1.054 1.043 | 1.040 1.031 | 57.2% 16.7% 26.1%
+   right, other, deciding: n 1754 | 0.867 1.040 | 0.820 0.997 | 2.5% 132.6% -35.1%
+   wrong, reads missing, low: n 225491 | 0.270 0.597 | 0.470 0.762 | 32.6% 40.0% 27.4%
+   wrong, reads missing, low, deciding: n 56256 | 0.143 0.619 | 0.203 0.648 | 41.1% 51.9% 7.0%
+   wrong, reads missing, other: n 1697120 | 1.192 1.173 | 1.168 1.151 | 78.5% 8.8% 12.7%
+   wrong, reads missing, other, deciding: n 32136 | 1.020 1.271 | 0.960 1.184 | 924.1% -1124.1% 300.1%
+   wrong, other cause, low: n 8426 | 0.305 0.697 | 0.508 0.855 | 20.8% 49.9% 29.2%
+   wrong, other cause, low, deciding: n 1319 | 0.245 0.608 | 0.372 0.748 | 33.4% 49.7% 16.9%
+   wrong, other cause, other: n 95329 | 1.067 1.054 | 1.043 1.031 | 46.0% 18.9% 35.1%
+   wrong, other cause, other, deciding: n 7496 | 1.036 1.038 | 1.042 1.039 | 106.6% 8.6% -15.2%
+## cmrg-new | wrong, reads missing | sample-regions 1498
+low syncmers: bases 116801390, substitutions per 1000 bases 18.46 | read carries the G-rich strand, neutral, C-rich strand 19.4 14.7 23.1 | by tenth of the read 5.1 5.2 11.2 17.4 23.5 27.0 27.4 27.0 25.2 28.0 | first, second half of the read 11.4 26.9 | first, second mate 16.5 20.6 | by quality unknown, up to 12, 13 to 25, over 25 35.0 205.1 62.6 3.7, share of the bases 0.3% 6.4% 3.0% 90.3%, share of the substitutions 0.5% 71.1% 10.3% 18.1% | insertions 0.261, deletions 0.424 per 1000 bases
+other syncmers: bases 2365102399, substitutions per 1000 bases 3.12 | read carries the G-rich strand, neutral, C-rich strand 3.0 2.9 3.7 | by tenth of the read 1.3 1.3 1.8 2.0 2.7 3.1 3.8 4.9 4.7 5.8 | first, second half of the read 1.8 4.4 | first, second mate 2.4 3.9 | by quality unknown, up to 12, 13 to 25, over 25 3.3 142.8 23.0 0.4, share of the bases 0.0% 1.7% 1.3% 96.9%, share of the substitutions 0.0% 78.4% 9.7% 11.9% | insertions 0.012, deletions 0.012 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 34 of 34 people, median ratio 6.5, smallest 3.7
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 2.6 2.3 3.6 4.8 6.1 7.1 - - - -
+   substitutions per 1000 bases by tenth of the read, low bases: 7.4 7.3 14.6 19.4 23.3 26.9 31.1 36.2 40.1 52.6
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: 6.0 12.6 21.6 26.1 16.5 22.1 27.1 28.8 29.9 31.1
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 1.4 1.3 1.8 2.1 2.8 3.1 3.7 4.7 4.6 5.7
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 348425 (2% 43% 11% 45%), shift of 6 to 120 bases 537450 (6% 38% 9% 47%), bad bases 7363417 (0% 62% 11% 26%), other good bases 4274421 (0% 35% 11% 54%), quality unknown 110409 (100% 0% 0% 0%), same cut in half of the reads 160410 (1% 21% 7% 71%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 335846 (0% 42% 10% 49%), shift of 6 to 120 bases 362248 (0% 31% 8% 61%), bad bases 4995504 (0% 60% 10% 30%), other good bases 4467717 (0% 31% 9% 59%), quality unknown 31665 (100% 0% 0% 0%), same cut in half of the reads 64777 (0% 29% 7% 64%)
+   context, all | tandem repeat: syncmers 3.5%, low syncmers 18.6%, missing reads 24.2%, reads counted/expected 0.50, low in 53.2%, differences per placed read 5.50
+   context, all | homopolymer of 10 or more: syncmers 18.5%, low syncmers 49.4%, missing reads 46.8%, reads counted/expected 0.73, low in 26.9%, differences per placed read 2.87
+   context, all | G-quadruplex motif: syncmers 2.3%, low syncmers 4.0%, missing reads 4.3%, reads counted/expected 0.96, low in 17.2%, differences per placed read 1.58
+   context, all | GC 75% or more: syncmers 0.5%, low syncmers 0.2%, missing reads 0.2%, reads counted/expected 1.24, low in 4.5%, differences per placed read 0.55
+   context, all | GC 25% or less: syncmers 2.8%, low syncmers 1.5%, missing reads 1.2%, reads counted/expected 1.03, low in 5.3%, differences per placed read 0.24
+   context, all | none of these: syncmers 72.4%, low syncmers 26.3%, missing reads 23.3%, reads counted/expected 1.08, low in 3.7%, differences per placed read 0.30
+   tandem repeats, all | GC under 50%: syncmers 35198, low in 45.5%, reads counted/expected 0.60, differences per placed read 2.79, share of the missing reads 22.4% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.48 (13902) 0.54 (3644) 0.61 (9756) 0.74 (7896)
+   tandem repeats, all | GC 50 to 65%: syncmers 41116, low in 53.2%, reads counted/expected 0.50, differences per placed read 5.61, share of the missing reads 39.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.44 (3250) 0.46 (4081) 0.53 (19094) 0.50 (14691)
+   tandem repeats, all | GC 65 to 80%: syncmers 22842, low in 63.2%, reads counted/expected 0.42, differences per placed read 7.09, share of the missing reads 30.5% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.27 (621) 0.26 (2210) 0.43 (11635) 0.44 (8376)
+   tandem repeats, all | GC 80% or more: syncmers 2704, low in 68.8%, reads counted/expected 0.29, differences per placed read 11.47, share of the missing reads 7.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.51 (193) 0.32 (410) 0.27 (1692) 0.40 (409)
+   reads without a difference, all low: forward 0.336 reverse 0.343 | read carries the G-rich strand 0.300 the C-rich strand 0.333
+   reads without a difference, all other: forward 0.878 reverse 0.880 | read carries the G-rich strand 0.869 the C-rich strand 0.879
+   context, deciding | tandem repeat: syncmers 19.7%, low syncmers 25.7%, missing reads 37.1%, reads counted/expected 0.21, low in 88.7%, differences per placed read 9.42
+   context, deciding | homopolymer of 10 or more: syncmers 27.3%, low syncmers 31.7%, missing reads 26.8%, reads counted/expected 0.31, low in 78.5%, differences per placed read 5.87
+   context, deciding | G-quadruplex motif: syncmers 3.0%, low syncmers 3.2%, missing reads 3.7%, reads counted/expected 0.37, low in 71.2%, differences per placed read 5.53
+   context, deciding | GC 75% or more: syncmers 0.5%, low syncmers 0.4%, missing reads 0.4%, reads counted/expected 0.51, low in 56.2%, differences per placed read 5.23
+   context, deciding | GC 25% or less: syncmers 2.3%, low syncmers 2.0%, missing reads 1.6%, reads counted/expected 0.49, low in 58.6%, differences per placed read 1.24
+   context, deciding | none of these: syncmers 47.2%, low syncmers 37.1%, missing reads 30.4%, reads counted/expected 0.57, low in 53.3%, differences per placed read 1.01
+   tandem repeats, deciding | GC under 50%: syncmers 6298, low in 85.1%, reads counted/expected 0.24, differences per placed read 4.22, share of the missing reads 23.0% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.20 (4478) 0.30 (444) 0.27 (868) 0.32 (508)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 6753, low in 90.3%, reads counted/expected 0.21, differences per placed read 9.18, share of the missing reads 34.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.18 (946) 0.16 (690) 0.22 (2802) 0.20 (2315)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 3714, low in 91.8%, reads counted/expected 0.18, differences per placed read 11.39, share of the missing reads 28.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.12 (209) 0.12 (543) 0.19 (1697) 0.18 (1265)
+   tandem repeats, deciding | GC 80% or more: syncmers 631, low in 88.6%, reads counted/expected 0.21, differences per placed read 13.69, share of the missing reads 13.8% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.19 (61) 0.21 (125) 0.21 (375) 0.17 (70)
+   reads without a difference, deciding low: forward 0.208 reverse 0.215 | read carries the G-rich strand 0.206 the C-rich strand 0.185
+   reads without a difference, deciding other: forward 0.714 reverse 0.712 | read carries the G-rich strand 0.701 the C-rich strand 0.708
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (114237): mean 0.381, reads dealt out at random 0.180, difference of 0.5 or more 33.5% against 3.6%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (219986): mean 0.331, reads dealt out at random 0.170, difference of 0.5 or more 25.4% against 2.4%
+## cmrg-new | wrong, other cause | sample-regions 227
+low syncmers: bases 12113999, substitutions per 1000 bases 20.34 | read carries the G-rich strand, neutral, C-rich strand 22.1 15.0 25.6 | by tenth of the read 6.1 5.8 12.3 19.0 25.6 29.5 30.3 29.5 27.8 31.1 | first, second half of the read 12.7 29.7 | first, second mate 18.3 22.5 | by quality unknown, up to 12, 13 to 25, over 25 10.8 205.2 68.4 4.9, share of the bases 0.1% 6.8% 3.0% 90.1%, share of the substitutions 0.0% 68.2% 10.2% 21.6% | insertions 0.347, deletions 0.485 per 1000 bases
+other syncmers: bases 217862873, substitutions per 1000 bases 3.08 | read carries the G-rich strand, neutral, C-rich strand 3.0 2.8 3.8 | by tenth of the read 1.3 1.2 1.8 2.0 2.6 3.1 3.8 4.7 4.7 5.7 | first, second half of the read 1.8 4.4 | first, second mate 2.4 3.8 | by quality unknown, up to 12, 13 to 25, over 25 7.2 139.5 23.1 0.4, share of the bases 0.0% 1.7% 1.3% 97.0%, share of the substitutions 0.0% 77.5% 9.7% 12.8% | insertions 0.013, deletions 0.014 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 34 of 34 people, median ratio 6.1, smallest 4.3
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 2.8 2.4 3.9 5.1 6.5 7.0 - - - -
+   substitutions per 1000 bases by tenth of the read, low bases: 8.9 8.1 15.7 21.1 25.4 29.5 33.9 38.8 42.9 57.4
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: - 8.9 16.4 22.7 16.9 22.2 26.7 28.1 29.1 30.3
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 1.4 1.3 2.0 2.3 3.1 3.5 4.2 5.1 5.2 6.2
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 42936 (0% 37% 9% 55%), shift of 6 to 120 bases 74262 (0% 39% 9% 52%), bad bases 817620 (0% 62% 11% 27%), other good bases 569032 (0% 34% 10% 55%), quality unknown 2814 (100% 0% 0% 0%), same cut in half of the reads 121816 (0% 5% 2% 94%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 33822 (0% 40% 9% 51%), shift of 6 to 120 bases 43566 (0% 30% 8% 62%), bad bases 536193 (0% 61% 10% 29%), other good bases 474230 (0% 32% 9% 59%), quality unknown 810 (100% 0% 0% 0%), same cut in half of the reads 5480 (0% 42% 9% 49%)
+   context, all | tandem repeat: syncmers 4.4%, low syncmers 21.8%, missing reads 27.3%, reads counted/expected 0.49, low in 56.2%, differences per placed read 7.07
+   context, all | homopolymer of 10 or more: syncmers 17.6%, low syncmers 42.9%, missing reads 42.0%, reads counted/expected 0.72, low in 27.3%, differences per placed read 3.18
+   context, all | G-quadruplex motif: syncmers 2.9%, low syncmers 4.9%, missing reads 4.9%, reads counted/expected 0.98, low in 18.6%, differences per placed read 1.83
+   context, all | GC 75% or more: syncmers 0.6%, low syncmers 0.3%, missing reads 0.2%, reads counted/expected 1.29, low in 5.2%, differences per placed read 0.49
+   context, all | GC 25% or less: syncmers 2.3%, low syncmers 1.2%, missing reads 1.0%, reads counted/expected 1.03, low in 5.7%, differences per placed read 0.22
+   context, all | none of these: syncmers 72.3%, low syncmers 29.0%, missing reads 24.7%, reads counted/expected 1.09, low in 4.5%, differences per placed read 0.30
+   tandem repeats, all | GC under 50%: syncmers 3134, low in 38.1%, reads counted/expected 0.67, differences per placed read 5.42, share of the missing reads 14.5% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.61 (1166) 0.64 (323) 0.67 (778) 0.75 (867)
+   tandem repeats, all | GC 50 to 65%: syncmers 3548, low in 55.0%, reads counted/expected 0.48, differences per placed read 7.22, share of the missing reads 32.0% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.38 (235) 0.42 (556) 0.49 (1241) 0.50 (1516)
+   tandem repeats, all | GC 65 to 80%: syncmers 4460, low in 68.0%, reads counted/expected 0.40, differences per placed read 7.40, share of the missing reads 43.4% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.53 (107) 0.31 (666) 0.45 (2034) 0.36 (1653)
+   tandem repeats, all | GC 80% or more: syncmers 550, low in 71.3%, reads counted/expected 0.28, differences per placed read 11.48, share of the missing reads 10.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.54 (9) 0.24 (178) 0.27 (225) 0.35 (138)
+   reads without a difference, all low: forward 0.325 reverse 0.297 | read carries the G-rich strand 0.272 the C-rich strand 0.305
+   reads without a difference, all other: forward 0.878 reverse 0.879 | read carries the G-rich strand 0.862 the C-rich strand 0.873
+   context, deciding | tandem repeat: syncmers 9.8%, low syncmers 22.7%, missing reads 30.0%, reads counted/expected 0.32, low in 73.7%, differences per placed read 8.94
+   context, deciding | homopolymer of 10 or more: syncmers 24.8%, low syncmers 33.9%, missing reads 31.8%, reads counted/expected 0.60, low in 43.4%, differences per placed read 3.56
+   context, deciding | G-quadruplex motif: syncmers 3.0%, low syncmers 3.4%, missing reads 2.8%, reads counted/expected 0.81, low in 35.5%, differences per placed read 2.44
+   context, deciding | GC 75% or more: syncmers 0.7%, low syncmers 0.4%, missing reads 0.3%, reads counted/expected 1.18, low in 18.3%, differences per placed read 1.72
+   context, deciding | GC 25% or less: syncmers 1.4%, low syncmers 1.5%, missing reads 1.4%, reads counted/expected 0.77, low in 35.9%, differences per placed read 0.68
+   context, deciding | none of these: syncmers 60.3%, low syncmers 38.1%, missing reads 33.8%, reads counted/expected 0.98, low in 20.0%, differences per placed read 0.61
+   tandem repeats, deciding | GC under 50%: syncmers 441, low in 71.9%, reads counted/expected 0.35, differences per placed read 5.26, share of the missing reads 17.8% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.28 (277) 0.41 (43) 0.41 (62) 0.48 (59)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 377, low in 66.8%, reads counted/expected 0.41, differences per placed read 7.59, share of the missing reads 18.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.40 (49) 0.31 (71) 0.43 (132) 0.45 (125)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 907, low in 76.2%, reads counted/expected 0.32, differences per placed read 8.33, share of the missing reads 35.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.16 (14) 0.25 (205) 0.39 (290) 0.28 (398)
+   tandem repeats, deciding | GC 80% or more: syncmers 219, low in 78.5%, reads counted/expected 0.22, differences per placed read 13.29, share of the missing reads 28.8% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.38 (3) 0.14 (107) 0.23 (39) 0.22 (70)
+   reads without a difference, deciding low: forward 0.256 reverse 0.216 | read carries the G-rich strand 0.198 the C-rich strand 0.215
+   reads without a difference, deciding other: forward 0.770 reverse 0.781 | read carries the G-rich strand 0.748 the C-rich strand 0.769
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (10599): mean 0.367, reads dealt out at random 0.174, difference of 0.5 or more 31.1% against 3.4%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (21825): mean 0.334, reads dealt out at random 0.170, difference of 0.5 or more 25.9% against 2.5%
+## cmrg-new | right | sample-regions 7145
+low syncmers: bases 730870475, substitutions per 1000 bases 18.13 | read carries the G-rich strand, neutral, C-rich strand 19.3 14.4 22.5 | by tenth of the read 6.1 5.8 11.1 16.8 22.3 25.6 26.2 25.9 24.3 27.3 | first, second half of the read 11.5 25.9 | first, second mate 16.2 20.1 | by quality unknown, up to 12, 13 to 25, over 25 23.2 201.7 63.4 4.6, share of the bases 0.2% 6.0% 2.8% 91.0%, share of the substitutions 0.2% 66.8% 9.7% 23.2% | insertions 0.304, deletions 0.490 per 1000 bases
+other syncmers: bases 14054136414, substitutions per 1000 bases 3.14 | read carries the G-rich strand, neutral, C-rich strand 3.1 2.9 3.7 | by tenth of the read 1.4 1.4 1.9 2.1 2.7 3.1 3.8 4.7 4.7 5.7 | first, second half of the read 1.9 4.4 | first, second mate 2.5 3.8 | by quality unknown, up to 12, 13 to 25, over 25 3.7 137.7 23.7 0.6, share of the bases 0.0% 1.7% 1.2% 97.1%, share of the substitutions 0.0% 73.4% 9.2% 17.3% | insertions 0.017, deletions 0.021 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 34 of 34 people, median ratio 6.0, smallest 3.8
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 2.8 2.4 3.5 4.5 5.7 6.7 27.8 41.9 42.7 111.0
+   substitutions per 1000 bases by tenth of the read, low bases: 8.7 7.9 14.3 18.6 22.1 25.5 29.5 34.4 38.1 50.5
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: 6.5 12.6 23.6 27.4 14.7 19.5 23.9 25.2 26.2 27.3
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 1.5 1.4 1.9 2.1 2.7 3.1 3.6 4.5 4.5 5.5
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 2143151 (1% 41% 10% 48%), shift of 6 to 120 bases 3404693 (2% 38% 9% 51%), bad bases 41342487 (0% 63% 11% 26%), other good bases 23589921 (0% 35% 11% 54%), quality unknown 363919 (100% 0% 0% 0%), same cut in half of the reads 915683 (0% 25% 7% 68%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 2080041 (0% 39% 9% 53%), shift of 6 to 120 bases 2408295 (0% 28% 7% 65%), bad bases 27997959 (0% 60% 10% 30%), other good bases 26140911 (0% 30% 9% 61%), quality unknown 154254 (100% 0% 0% 0%), same cut in half of the reads 467142 (0% 30% 9% 61%)
+   context, all | tandem repeat: syncmers 3.5%, low syncmers 18.5%, missing reads 23.8%, reads counted/expected 0.50, low in 53.9%, differences per placed read 5.47
+   context, all | homopolymer of 10 or more: syncmers 17.2%, low syncmers 46.1%, missing reads 43.7%, reads counted/expected 0.73, low in 27.0%, differences per placed read 2.95
+   context, all | G-quadruplex motif: syncmers 2.2%, low syncmers 3.4%, missing reads 3.5%, reads counted/expected 0.98, low in 15.8%, differences per placed read 1.39
+   context, all | GC 75% or more: syncmers 0.4%, low syncmers 0.2%, missing reads 0.2%, reads counted/expected 1.24, low in 5.2%, differences per placed read 0.45
+   context, all | GC 25% or less: syncmers 3.1%, low syncmers 1.5%, missing reads 1.3%, reads counted/expected 1.03, low in 4.9%, differences per placed read 0.25
+   context, all | none of these: syncmers 73.6%, low syncmers 30.3%, missing reads 27.5%, reads counted/expected 1.08, low in 4.2%, differences per placed read 0.31
+   tandem repeats, all | GC under 50%: syncmers 188705, low in 44.9%, reads counted/expected 0.60, differences per placed read 2.89, share of the missing reads 20.7% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.51 (72636) 0.49 (17843) 0.61 (54037) 0.73 (44189)
+   tandem repeats, all | GC 50 to 65%: syncmers 256157, low in 55.5%, reads counted/expected 0.49, differences per placed read 5.87, share of the missing reads 46.7% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.41 (14461) 0.46 (22091) 0.50 (123480) 0.49 (96125)
+   tandem repeats, all | GC 65 to 80%: syncmers 131488, low in 63.1%, reads counted/expected 0.43, differences per placed read 7.14, share of the missing reads 30.0% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.30 (2789) 0.27 (12900) 0.45 (63978) 0.43 (51821)
+   tandem repeats, all | GC 80% or more: syncmers 10024, low in 65.3%, reads counted/expected 0.35, differences per placed read 8.03, share of the missing reads 2.6% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.34 (454) 0.34 (1656) 0.36 (5572) 0.32 (2342)
+   reads without a difference, all low: forward 0.322 reverse 0.333 | read carries the G-rich strand 0.288 the C-rich strand 0.328
+   reads without a difference, all other: forward 0.880 reverse 0.882 | read carries the G-rich strand 0.869 the C-rich strand 0.880
+   context, deciding | tandem repeat: syncmers 17.7%, low syncmers 24.1%, missing reads 33.7%, reads counted/expected 0.22, low in 87.3%, differences per placed read 9.10
+   context, deciding | homopolymer of 10 or more: syncmers 22.2%, low syncmers 25.9%, missing reads 22.4%, reads counted/expected 0.34, low in 74.6%, differences per placed read 5.52
+   context, deciding | G-quadruplex motif: syncmers 2.8%, low syncmers 2.9%, missing reads 2.7%, reads counted/expected 0.43, low in 66.3%, differences per placed read 3.86
+   context, deciding | GC 75% or more: syncmers 0.4%, low syncmers 0.4%, missing reads 0.4%, reads counted/expected 0.59, low in 54.4%, differences per placed read 2.25
+   context, deciding | GC 25% or less: syncmers 2.2%, low syncmers 2.0%, missing reads 1.7%, reads counted/expected 0.51, low in 57.7%, differences per placed read 1.24
+   context, deciding | none of these: syncmers 54.7%, low syncmers 44.8%, missing reads 39.1%, reads counted/expected 0.60, low in 52.4%, differences per placed read 1.08
+   tandem repeats, deciding | GC under 50%: syncmers 24975, low in 83.5%, reads counted/expected 0.24, differences per placed read 4.84, share of the missing reads 18.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.19 (14662) 0.20 (2082) 0.28 (5229) 0.36 (3002)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 42167, low in 87.7%, reads counted/expected 0.24, differences per placed read 8.87, share of the missing reads 45.3% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.17 (3757) 0.20 (4019) 0.25 (20044) 0.23 (14347)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 24113, low in 90.2%, reads counted/expected 0.19, differences per placed read 11.63, share of the missing reads 31.8% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.10 (601) 0.13 (3928) 0.21 (9876) 0.18 (9708)
+   tandem repeats, deciding | GC 80% or more: syncmers 1999, low in 93.2%, reads counted/expected 0.15, differences per placed read 12.47, share of the missing reads 4.1% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.13 (121) 0.13 (486) 0.16 (946) 0.09 (446)
+   reads without a difference, deciding low: forward 0.179 reverse 0.181 | read carries the G-rich strand 0.180 the C-rich strand 0.164
+   reads without a difference, deciding other: forward 0.723 reverse 0.727 | read carries the G-rich strand 0.714 the C-rich strand 0.723
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (614613): mean 0.360, reads dealt out at random 0.178, difference of 0.5 or more 30.1% against 3.5%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (1139854): mean 0.326, reads dealt out at random 0.170, difference of 0.5 or more 24.7% against 2.4%
+   wrong, reads missing, low syncmers with at least 6 placed reads (217798): share of the reads on the weaker strand 0.372, drawn at random 0.406, under a fifth on the weaker strand 8.4% against 3.4%
+   wrong, reads missing, other syncmers with at least 6 placed reads (2580269): share of the reads on the weaker strand 0.405, drawn at random 0.417, under a fifth on the weaker strand 2.1% against 1.0%
+   right, low syncmers with at least 6 placed reads (1253771): share of the reads on the weaker strand 0.373, drawn at random 0.407, under a fifth on the weaker strand 8.2% against 3.5%
+   right, other syncmers with at least 6 placed reads (15150684): share of the reads on the weaker strand 0.405, drawn at random 0.418, under a fifth on the weaker strand 2.1% against 1.0%
+## reads counted/expected on the same syncmer in the other people that have it (at least 5), share of the syncmers | share of the missing reads: under 0.25, 0.25-0.5, 0.5-0.75, over 0.75, fewer than 5 other people
+   right, low: n 1708681 | 14.7% 30.3% 20.9% 23.0% 11.1% | 19.1% 32.2% 19.6% 20.2% 8.9%
+   right, low, deciding: n 337421 | 17.4% 14.5% 12.0% 28.1% 28.0% | 25.3% 16.7% 11.1% 24.7% 22.2%
+   right, other: n 15207895 | 0.1% 1.6% 6.2% 90.7% 1.4% | -0.2% -6.6% -19.2% 125.2% 0.8%
+   right, other, deciding: n 189985 | 0.9% 5.1% 11.1% 77.5% 5.4% | 4.3% 34.8% 63.5% 2.5% -5.2%
+   wrong, reads missing, low: n 290781 | 16.7% 32.5% 21.3% 19.3% 10.2% | 21.7% 33.8% 19.9% 16.6% 8.1%
+   wrong, reads missing, low, deciding: n 59960 | 22.3% 16.9% 10.2% 19.5% 31.1% | 32.7% 18.0% 9.6% 16.4% 23.3%
+   wrong, reads missing, other: n 2591932 | 0.1% 1.8% 6.6% 90.5% 1.0% | -0.2% -7.7% -22.2% 129.5% 0.7%
+   wrong, reads missing, other, deciding: n 28444 | 1.0% 6.3% 13.2% 71.5% 8.1% | 2.0% 18.2% 34.2% 45.0% 0.6%
+   wrong, other cause, low: n 30095 | 18.7% 33.7% 19.2% 18.4% 9.9% | 23.5% 35.0% 17.7% 16.1% 7.7%
+   wrong, other cause, low, deciding: n 6302 | 17.6% 22.4% 12.8% 21.1% 26.1% | 23.5% 24.9% 12.0% 18.4% 21.3%
+   wrong, other cause, other: n 238449 | 0.2% 1.9% 6.9% 89.7% 1.3% | -0.3% -5.7% -16.0% 120.6% 1.4%
+   wrong, other cause, other, deciding: n 13541 | 0.4% 3.6% 9.0% 83.4% 3.5% | -0.9% -10.5% -18.2% 125.4% 4.2%
+## the same place in the other people (at least 5 with the syncmer), in shares of the expected reads: read without a difference and placed, this person | the other people | split of the missing reads: no reads in the other people either, reads with differences in the other people too, only this person
+   right, low: n 1519157 | 0.280 0.693 | 0.530 0.874 | 17.4% 47.8% 34.8%
+   right, low, deciding: n 242948 | 0.153 0.639 | 0.540 0.868 | 15.5% 38.7% 45.7%
+   right, other: n 14996548 | 1.075 1.056 | 1.051 1.039 | 51.9% 16.3% 31.7%
+   right, other, deciding: n 179780 | 0.955 1.084 | 1.011 1.048 | -107.8% 82.6% 125.2%
+   wrong, reads missing, low: n 261228 | 0.285 0.683 | 0.501 0.853 | 20.6% 49.3% 30.1%
+   wrong, reads missing, low, deciding: n 41313 | 0.173 0.635 | 0.440 0.797 | 24.6% 43.1% 32.3%
+   wrong, reads missing, other: n 2565467 | 1.071 1.052 | 1.055 1.038 | 54.0% 22.7% 23.2%
+   wrong, reads missing, other, deciding: n 26138 | 0.888 1.060 | 0.978 1.040 | -35.7% 55.3% 80.4%
+   wrong, other cause, low: n 27106 | 0.276 0.686 | 0.489 0.835 | 22.8% 47.8% 29.4%
+   wrong, other cause, low, deciding: n 4656 | 0.215 0.665 | 0.513 0.803 | 25.1% 37.0% 38.0%
+   wrong, other cause, other: n 235350 | 1.102 1.068 | 1.074 1.047 | 46.2% 26.5% 27.3%
+   wrong, other cause, other, deciding: n 13070 | 1.113 1.091 | 1.080 1.050 | 44.3% 26.2% 29.4%
+## sv-new | wrong, reads missing | sample-regions 1126
+low syncmers: bases 407951102, substitutions per 1000 bases 14.51 | read carries the G-rich strand, neutral, C-rich strand 13.5 15.0 14.6 | by tenth of the read 7.0 6.4 10.5 14.5 18.1 19.9 19.0 18.1 17.2 19.7 | first, second half of the read 10.6 18.7 | first, second mate 13.2 15.8 | by quality unknown, up to 12, 13 to 25, over 25 49.9 178.3 51.5 5.8, share of the bases 0.1% 4.5% 2.0% 93.4%, share of the substitutions 0.3% 55.5% 7.1% 37.1% | insertions 0.323, deletions 0.515 per 1000 bases
+other syncmers: bases 10180081840, substitutions per 1000 bases 4.07 | read carries the G-rich strand, neutral, C-rich strand 3.1 4.8 3.4 | by tenth of the read 2.5 2.4 2.8 3.1 3.5 4.0 4.5 5.2 5.8 7.0 | first, second half of the read 2.9 5.3 | first, second mate 3.5 4.6 | by quality unknown, up to 12, 13 to 25, over 25 221.1 119.9 23.2 1.6, share of the bases 0.0% 1.9% 1.1% 97.0%, share of the substitutions 1.0% 55.4% 6.4% 37.3% | insertions 0.019, deletions 0.034 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 57 of 57 people, median ratio 4.7, smallest 1.2
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 3.6 3.2 4.0 4.6 5.2 5.8 26.8 46.6 38.7 84.9
+   substitutions per 1000 bases by tenth of the read, low bases: 9.9 8.6 14.0 16.5 18.0 19.8 21.8 24.4 26.3 34.4
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: 10.6 16.1 26.1 29.7 13.1 18.2 21.7 22.5 23.7 24.6
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 2.5 2.3 2.8 3.0 3.4 3.8 4.3 4.9 5.5 6.9
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 1022554 (0% 44% 9% 47%), shift of 6 to 120 bases 1186304 (1% 28% 6% 66%), bad bases 10539055 (0% 64% 10% 25%), other good bases 4776393 (0% 34% 10% 56%), quality unknown 243896 (100% 0% 0% 0%), same cut in half of the reads 1347710 (0% 36% 7% 57%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 1850075 (0% 27% 6% 67%), shift of 6 to 120 bases 2864622 (0% 14% 4% 82%), bad bases 15453969 (0% 62% 10% 28%), other good bases 13903474 (0% 27% 8% 65%), quality unknown 382782 (100% 0% 0% 0%), same cut in half of the reads 1012791 (0% 21% 5% 74%)
+   context, all | tandem repeat: syncmers 1.4%, low syncmers 6.2%, missing reads 7.1%, reads counted/expected 0.70, low in 37.4%, differences per placed read 4.30
+   context, all | homopolymer of 10 or more: syncmers 15.5%, low syncmers 52.9%, missing reads 54.5%, reads counted/expected 0.72, low in 28.4%, differences per placed read 3.71
+   context, all | G-quadruplex motif: syncmers 1.0%, low syncmers 2.0%, missing reads 2.1%, reads counted/expected 0.95, low in 15.5%, differences per placed read 1.42
+   context, all | GC 75% or more: syncmers 0.2%, low syncmers 0.1%, missing reads 0.1%, reads counted/expected 1.21, low in 5.9%, differences per placed read 0.83
+   context, all | GC 25% or less: syncmers 4.9%, low syncmers 2.8%, missing reads 2.5%, reads counted/expected 1.04, low in 4.7%, differences per placed read 0.26
+   context, all | none of these: syncmers 76.9%, low syncmers 36.0%, missing reads 33.6%, reads counted/expected 1.06, low in 3.9%, differences per placed read 0.30
+   tandem repeats, all | GC under 50%: syncmers 125451, low in 34.5%, reads counted/expected 0.75, differences per placed read 3.98, share of the missing reads 65.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.46 (43677) 0.63 (6909) 0.80 (41974) 0.99 (32891)
+   tandem repeats, all | GC 50 to 65%: syncmers 20453, low in 40.4%, reads counted/expected 0.65, differences per placed read 4.56, share of the missing reads 15.3% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.49 (4776) 0.45 (1903) 0.75 (7142) 0.70 (6632)
+   tandem repeats, all | GC 65 to 80%: syncmers 9538, low in 60.7%, reads counted/expected 0.46, differences per placed read 6.30, share of the missing reads 12.0% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.22 (773) 0.30 (1696) 0.50 (4517) 0.54 (2552)
+   tandem repeats, all | GC 80% or more: syncmers 2376, low in 72.4%, reads counted/expected 0.28, differences per placed read 11.16, share of the missing reads 7.5% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.15 (252) 0.54 (229) 0.26 (1513) 0.34 (382)
+   reads without a difference, all low: forward 0.318 reverse 0.352 | read carries the G-rich strand 0.272 the C-rich strand 0.392
+   reads without a difference, all other: forward 0.878 reverse 0.880 | read carries the G-rich strand 0.881 the C-rich strand 0.895
+   context, deciding | tandem repeat: syncmers 7.1%, low syncmers 9.5%, missing reads 11.3%, reads counted/expected 0.28, low in 78.7%, differences per placed read 5.89
+   context, deciding | homopolymer of 10 or more: syncmers 24.7%, low syncmers 30.8%, missing reads 31.1%, reads counted/expected 0.36, low in 73.2%, differences per placed read 7.13
+   context, deciding | G-quadruplex motif: syncmers 1.0%, low syncmers 1.0%, missing reads 1.1%, reads counted/expected 0.51, low in 58.2%, differences per placed read 2.60
+   context, deciding | GC 75% or more: syncmers 0.2%, low syncmers 0.2%, missing reads 0.1%, reads counted/expected 0.73, low in 49.5%, differences per placed read 3.17
+   context, deciding | GC 25% or less: syncmers 4.6%, low syncmers 4.2%, missing reads 4.0%, reads counted/expected 0.56, low in 54.5%, differences per placed read 0.98
+   context, deciding | none of these: syncmers 62.4%, low syncmers 54.3%, missing reads 52.3%, reads counted/expected 0.60, low in 51.2%, differences per placed read 0.80
+   tandem repeats, deciding | GC under 50%: syncmers 23263, low in 78.9%, reads counted/expected 0.28, differences per placed read 4.97, share of the missing reads 74.4% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.22 (16241) 0.27 (1315) 0.36 (3910) 0.46 (1797)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 2621, low in 76.2%, reads counted/expected 0.33, differences per placed read 5.90, share of the missing reads 10.7% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.28 (1475) 0.17 (269) 0.44 (465) 0.40 (412)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 1223, low in 77.2%, reads counted/expected 0.33, differences per placed read 6.60, share of the missing reads 5.7% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.08 (198) 0.23 (188) 0.32 (461) 0.49 (376)
+   tandem repeats, deciding | GC 80% or more: syncmers 531, low in 85.3%, reads counted/expected 0.19, differences per placed read 12.68, share of the missing reads 9.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.15 (95) 0.27 (81) 0.19 (276) 0.14 (79)
+   reads without a difference, deciding low: forward 0.190 reverse 0.211 | read carries the G-rich strand 0.184 the C-rich strand 0.202
+   reads without a difference, deciding other: forward 0.713 reverse 0.733 | read carries the G-rich strand 0.720 the C-rich strand 0.732
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (269114): mean 0.534, reads dealt out at random 0.183, difference of 0.5 or more 56.1% against 3.9%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (331432): mean 0.429, reads dealt out at random 0.169, difference of 0.5 or more 40.5% against 2.4%
+## sv-new | wrong, other cause | sample-regions 121
+low syncmers: bases 39689363, substitutions per 1000 bases 12.92 | read carries the G-rich strand, neutral, C-rich strand 12.2 12.8 13.8 | by tenth of the read 5.1 4.6 9.0 13.1 16.8 18.4 17.5 16.5 15.7 17.8 | first, second half of the read 9.0 17.1 | first, second mate 11.6 14.2 | by quality unknown, up to 12, 13 to 25, over 25 44.7 181.3 49.8 3.9, share of the bases 0.1% 4.5% 2.0% 93.3%, share of the substitutions 0.3% 63.4% 7.9% 28.4% | insertions 0.291, deletions 0.440 per 1000 bases
+other syncmers: bases 1079522679, substitutions per 1000 bases 2.80 | read carries the G-rich strand, neutral, C-rich strand 2.7 2.7 3.1 | by tenth of the read 1.3 1.2 1.6 1.9 2.3 2.8 3.3 3.8 4.4 5.4 | first, second half of the read 1.7 4.0 | first, second mate 2.3 3.3 | by quality unknown, up to 12, 13 to 25, over 25 114.1 118.3 21.8 0.5, share of the bases 0.0% 1.8% 1.1% 97.1%, share of the substitutions 0.7% 74.9% 8.5% 15.9% | insertions 0.015, deletions 0.014 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 50 of 50 people, median ratio 4.9, smallest 2.0
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 2.1 1.8 2.7 3.3 3.9 4.9 - - - -
+   substitutions per 1000 bases by tenth of the read, low bases: 7.8 6.9 12.7 15.1 16.6 18.4 20.4 23.0 25.2 33.8
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: - - - - 12.4 17.7 21.5 21.9 23.2 23.6
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 1.4 1.3 1.7 2.0 2.4 2.9 3.3 3.8 4.4 5.6
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 90542 (0% 48% 10% 42%), shift of 6 to 120 bases 76175 (1% 34% 8% 57%), bad bases 970464 (0% 64% 10% 26%), other good bases 393161 (0% 34% 10% 55%), quality unknown 28124 (100% 0% 0% 0%), same cut in half of the reads 128129 (0% 35% 7% 57%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 133781 (0% 37% 8% 55%), shift of 6 to 120 bases 131722 (0% 20% 5% 74%), bad bases 1439145 (0% 62% 9% 29%), other good bases 1326623 (0% 27% 8% 64%), quality unknown 38557 (100% 0% 0% 0%), same cut in half of the reads 32657 (0% 30% 9% 60%)
+   context, all | tandem repeat: syncmers 0.8%, low syncmers 4.5%, missing reads 4.6%, reads counted/expected 0.60, low in 46.9%, differences per placed read 4.58
+   context, all | homopolymer of 10 or more: syncmers 15.1%, low syncmers 54.9%, missing reads 56.8%, reads counted/expected 0.71, low in 28.7%, differences per placed read 3.51
+   context, all | G-quadruplex motif: syncmers 1.3%, low syncmers 2.4%, missing reads 2.6%, reads counted/expected 0.96, low in 14.9%, differences per placed read 1.20
+   context, all | GC 75% or more: syncmers 0.1%, low syncmers 0.1%, missing reads 0.1%, reads counted/expected 1.18, low in 3.7%, differences per placed read 0.63
+   context, all | GC 25% or less: syncmers 4.7%, low syncmers 2.7%, missing reads 2.5%, reads counted/expected 1.03, low in 4.6%, differences per placed read 0.24
+   context, all | none of these: syncmers 78.0%, low syncmers 35.5%, missing reads 33.4%, reads counted/expected 1.05, low in 3.6%, differences per placed read 0.25
+   tandem repeats, all | GC under 50%: syncmers 6551, low in 44.5%, reads counted/expected 0.63, differences per placed read 4.38, share of the missing reads 65.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.48 (3683) 0.73 (475) 0.73 (1527) 0.88 (866)
+   tandem repeats, all | GC 50 to 65%: syncmers 1302, low in 49.7%, reads counted/expected 0.55, differences per placed read 4.58, share of the missing reads 17.7% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.44 (404) 0.44 (85) 0.68 (384) 0.53 (429)
+   tandem repeats, all | GC 65 to 80%: syncmers 960, low in 60.5%, reads counted/expected 0.51, differences per placed read 5.58, share of the missing reads 16.2% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.30 (85) 0.24 (169) 0.56 (463) 0.58 (243)
+   tandem repeats, all | GC 80% or more: syncmers 103, low in 37.9%, reads counted/expected 0.61, differences per placed read 7.25, share of the missing reads 0.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.33 (13) 0.22 (12) 0.67 (63) 0.80 (15)
+   reads without a difference, all low: forward 0.330 reverse 0.353 | read carries the G-rich strand 0.287 the C-rich strand 0.383
+   reads without a difference, all other: forward 0.899 reverse 0.901 | read carries the G-rich strand 0.893 the C-rich strand 0.902
+   context, deciding | tandem repeat: syncmers 2.8%, low syncmers 6.8%, missing reads 6.8%, reads counted/expected 0.32, low in 74.8%, differences per placed read 7.15
+   context, deciding | homopolymer of 10 or more: syncmers 16.5%, low syncmers 29.5%, missing reads 29.8%, reads counted/expected 0.55, low in 55.7%, differences per placed read 4.84
+   context, deciding | G-quadruplex motif: syncmers 1.9%, low syncmers 1.7%, missing reads 1.9%, reads counted/expected 0.95, low in 28.0%, differences per placed read 1.06
+   context, deciding | GC 75% or more: syncmers 0.1%, low syncmers 0.1%, missing reads 0.1%, reads counted/expected 1.07, low in 29.9%, differences per placed read 0.56
+   context, deciding | GC 25% or less: syncmers 4.7%, low syncmers 5.1%, missing reads 4.8%, reads counted/expected 0.85, low in 33.6%, differences per placed read 0.60
+   context, deciding | none of these: syncmers 74.0%, low syncmers 56.9%, missing reads 56.6%, reads counted/expected 0.94, low in 24.0%, differences per placed read 0.42
+   tandem repeats, deciding | GC under 50%: syncmers 1758, low in 74.3%, reads counted/expected 0.33, differences per placed read 6.98, share of the missing reads 82.3% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.27 (1353) 0.37 (99) 0.48 (240) 0.46 (66)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 190, low in 76.3%, reads counted/expected 0.31, differences per placed read 5.26, share of the missing reads 9.9% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.25 (126) 0.10 (10) 0.43 (23) 0.42 (31)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 110, low in 83.6%, reads counted/expected 0.29, differences per placed read 9.28, share of the missing reads 6.3% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.13 (35) 0.15 (19) 0.48 (38) 0.27 (18)
+   tandem repeats, deciding | GC 80% or more: syncmers 30, low in 63.3%, reads counted/expected 0.32, differences per placed read 14.97, share of the missing reads 1.4% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.30 (10) 0.23 (11) 0.41 (9) -
+   reads without a difference, deciding low: forward 0.227 reverse 0.237 | read carries the G-rich strand 0.205 the C-rich strand 0.233
+   reads without a difference, deciding other: forward 0.858 reverse 0.856 | read carries the G-rich strand 0.852 the C-rich strand 0.857
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (28743): mean 0.536, reads dealt out at random 0.183, difference of 0.5 or more 56.8% against 3.7%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (35388): mean 0.434, reads dealt out at random 0.169, difference of 0.5 or more 41.1% against 2.2%
+## sv-new | right | sample-regions 1245
+low syncmers: bases 498781854, substitutions per 1000 bases 15.47 | read carries the G-rich strand, neutral, C-rich strand 13.7 16.6 14.7 | by tenth of the read 8.1 7.5 11.6 15.6 19.1 20.7 19.7 18.9 18.0 20.3 | first, second half of the read 11.7 19.5 | first, second mate 14.2 16.7 | by quality unknown, up to 12, 13 to 25, over 25 60.8 177.2 49.9 7.2, share of the bases 0.1% 4.4% 2.0% 93.6%, share of the substitutions 0.3% 49.9% 6.4% 43.4% | insertions 0.355, deletions 0.560 per 1000 bases
+other syncmers: bases 11278709900, substitutions per 1000 bases 4.15 | read carries the G-rich strand, neutral, C-rich strand 3.2 4.9 3.4 | by tenth of the read 2.5 2.4 2.8 3.1 3.5 4.1 4.6 5.3 5.9 7.3 | first, second half of the read 2.9 5.4 | first, second mate 3.6 4.8 | by quality unknown, up to 12, 13 to 25, over 25 217.7 121.3 22.7 1.5, share of the bases 0.0% 1.9% 1.2% 96.9%, share of the substitutions 1.1% 56.6% 6.4% 36.0% | insertions 0.020, deletions 0.034 per 1000 bases
+   substitutions per base higher over the low syncmers than over the other ones in 57 of 57 people, median ratio 4.8, smallest 1.1
+   substitutions per 1000 bases by tenth of the read, bases read before the low ones: 4.4 4.0 4.8 5.4 6.2 7.2 44.9 42.7 45.1 90.3
+   substitutions per 1000 bases by tenth of the read, low bases: 11.7 10.3 15.3 17.5 18.9 20.6 22.4 24.9 26.8 34.3
+   substitutions per 1000 bases by tenth of the read, bases read after the low ones: 15.5 19.2 25.4 27.5 13.7 18.1 21.3 22.2 23.1 24.0
+   substitutions per 1000 bases by tenth of the read, reads that cover no low syncmer: 2.5 2.3 2.8 3.1 3.5 4.0 4.4 5.0 5.6 7.1
+   clipped bases, low (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 1250995 (0% 44% 10% 46%), shift of 6 to 120 bases 1451788 (1% 27% 6% 66%), bad bases 12053278 (0% 64% 10% 25%), other good bases 5340152 (0% 34% 10% 56%), quality unknown 276635 (100% 0% 0% 0%), same cut in half of the reads 1699002 (0% 29% 6% 64%)
+   clipped bases, other (share with quality unknown, up to 12, 13 to 25, over 25): shift of 1 to 5 bases 2088195 (0% 28% 6% 65%), shift of 6 to 120 bases 3000827 (0% 15% 4% 81%), bad bases 18100921 (1% 62% 10% 27%), other good bases 15398036 (0% 27% 8% 65%), quality unknown 489250 (100% 0% 0% 0%), same cut in half of the reads 1483926 (0% 14% 4% 82%)
+   context, all | tandem repeat: syncmers 1.3%, low syncmers 5.7%, missing reads 6.5%, reads counted/expected 0.68, low in 38.9%, differences per placed read 4.34
+   context, all | homopolymer of 10 or more: syncmers 15.5%, low syncmers 50.2%, missing reads 52.0%, reads counted/expected 0.71, low in 28.9%, differences per placed read 3.71
+   context, all | G-quadruplex motif: syncmers 1.1%, low syncmers 1.9%, missing reads 2.0%, reads counted/expected 0.95, low in 15.8%, differences per placed read 1.42
+   context, all | GC 75% or more: syncmers 0.2%, low syncmers 0.1%, missing reads 0.1%, reads counted/expected 1.20, low in 6.4%, differences per placed read 0.83
+   context, all | GC 25% or less: syncmers 4.9%, low syncmers 3.0%, missing reads 2.7%, reads counted/expected 1.04, low in 5.4%, differences per placed read 0.27
+   context, all | none of these: syncmers 77.0%, low syncmers 39.1%, missing reads 36.7%, reads counted/expected 1.06, low in 4.6%, differences per placed read 0.32
+   tandem repeats, all | GC under 50%: syncmers 131967, low in 35.9%, reads counted/expected 0.73, differences per placed read 3.95, share of the missing reads 65.3% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.46 (46687) 0.62 (7609) 0.78 (44029) 0.97 (33642)
+   tandem repeats, all | GC 50 to 65%: syncmers 21933, low in 42.7%, reads counted/expected 0.64, differences per placed read 4.74, share of the missing reads 15.6% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.47 (5273) 0.45 (1980) 0.73 (7638) 0.68 (7042)
+   tandem repeats, all | GC 65 to 80%: syncmers 10577, low in 60.5%, reads counted/expected 0.47, differences per placed read 6.29, share of the missing reads 11.6% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.22 (914) 0.32 (1852) 0.50 (5046) 0.56 (2765)
+   tandem repeats, all | GC 80% or more: syncmers 2446, low in 70.6%, reads counted/expected 0.29, differences per placed read 11.63, share of the missing reads 7.5% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.22 (232) 0.61 (280) 0.26 (1565) 0.41 (369)
+   reads without a difference, all low: forward 0.305 reverse 0.333 | read carries the G-rich strand 0.261 the C-rich strand 0.380
+   reads without a difference, all other: forward 0.874 reverse 0.876 | read carries the G-rich strand 0.878 the C-rich strand 0.891
+   context, deciding | tandem repeat: syncmers 5.2%, low syncmers 7.4%, missing reads 9.1%, reads counted/expected 0.27, low in 79.2%, differences per placed read 6.28
+   context, deciding | homopolymer of 10 or more: syncmers 22.5%, low syncmers 28.9%, missing reads 29.3%, reads counted/expected 0.37, low in 71.5%, differences per placed read 6.57
+   context, deciding | G-quadruplex motif: syncmers 1.1%, low syncmers 1.1%, missing reads 1.2%, reads counted/expected 0.55, low in 56.9%, differences per placed read 2.80
+   context, deciding | GC 75% or more: syncmers 0.2%, low syncmers 0.2%, missing reads 0.2%, reads counted/expected 0.69, low in 52.5%, differences per placed read 3.34
+   context, deciding | GC 25% or less: syncmers 4.6%, low syncmers 4.4%, missing reads 4.1%, reads counted/expected 0.61, low in 52.3%, differences per placed read 0.88
+   context, deciding | none of these: syncmers 66.4%, low syncmers 58.1%, missing reads 56.2%, reads counted/expected 0.65, low in 48.7%, differences per placed read 0.80
+   tandem repeats, deciding | GC under 50%: syncmers 20548, low in 79.0%, reads counted/expected 0.27, differences per placed read 4.93, share of the missing reads 73.3% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.21 (12398) 0.20 (1367) 0.31 (4555) 0.45 (2228)
+   tandem repeats, deciding | GC 50 to 65%: syncmers 2470, low in 77.4%, reads counted/expected 0.30, differences per placed read 6.74, share of the missing reads 9.8% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.22 (1255) 0.18 (192) 0.39 (550) 0.38 (473)
+   tandem repeats, deciding | GC 65 to 80%: syncmers 1306, low in 80.6%, reads counted/expected 0.30, differences per placed read 7.47, share of the missing reads 6.1% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.11 (218) 0.27 (227) 0.29 (514) 0.44 (347)
+   tandem repeats, deciding | GC 80% or more: syncmers 747, low in 89.8%, reads counted/expected 0.21, differences per placed read 12.83, share of the missing reads 10.8% | by period 2-9, 10-24, 25-60, 61-100: reads counted/expected 0.13 (82) 0.27 (106) 0.22 (469) 0.16 (90)
+   reads without a difference, deciding low: forward 0.168 reverse 0.185 | read carries the G-rich strand 0.163 the C-rich strand 0.187
+   reads without a difference, deciding other: forward 0.751 reverse 0.771 | read carries the G-rich strand 0.756 the C-rich strand 0.773
+   difference between the strands in the share of reads without a difference, low syncmers with errors in a fourth of the reads and 5 reads per strand (298902): mean 0.518, reads dealt out at random 0.182, difference of 0.5 or more 53.3% against 3.9%
+   difference between the strands in the share of reads without a difference, other syncmers with errors in a fourth of the reads and 5 reads per strand (366140): mean 0.422, reads dealt out at random 0.169, difference of 0.5 or more 39.2% against 2.4%
+   wrong, reads missing, low syncmers with at least 6 placed reads (695200): share of the reads on the weaker strand 0.335, drawn at random 0.411, under a fifth on the weaker strand 9.7% against 3.3%
+   wrong, reads missing, other syncmers with at least 6 placed reads (10423952): share of the reads on the weaker strand 0.398, drawn at random 0.420, under a fifth on the weaker strand 2.5% against 0.9%
+   right, low syncmers with at least 6 placed reads (795755): share of the reads on the weaker strand 0.339, drawn at random 0.412, under a fifth on the weaker strand 9.7% against 3.3%
+   right, other syncmers with at least 6 placed reads (11477131): share of the reads on the weaker strand 0.399, drawn at random 0.420, under a fifth on the weaker strand 2.4% against 0.9%
+## reads counted/expected on the same syncmer in the other people that have it (at least 5), share of the syncmers | share of the missing reads: under 0.25, 0.25-0.5, 0.5-0.75, over 0.75, fewer than 5 other people
+   right, low: n 1132896 | 5.8% 23.3% 17.9% 25.1% 27.8% | 7.0% 25.6% 18.2% 24.3% 24.8%
+   right, low, deciding: n 269290 | 7.0% 9.0% 9.7% 25.9% 48.5% | 8.9% 10.0% 10.3% 26.8% 44.0%
+   right, other: n 11507593 | 0.1% 1.2% 4.8% 83.5% 10.4% | -0.1% -5.8% -15.7% 112.2% 9.3%
+   right, other, deciding: n 214607 | 0.4% 2.7% 7.6% 65.7% 23.5% | 1.6% 19.7% 41.9% 22.2% 14.7%
+   wrong, other cause, low: n 93435 | 4.8% 26.7% 20.2% 25.9% 22.3% | 5.5% 29.7% 20.6% 25.2% 19.1%
+   wrong, other cause, low, deciding: n 22893 | 4.1% 9.7% 11.5% 33.7% 41.0% | 4.4% 11.1% 12.1% 34.9% 37.5%
+   wrong, other cause, other: n 1087316 | 0.0% 1.2% 4.9% 88.3% 5.5% | -0.1% -7.0% -20.1% 122.4% 4.8%
+   wrong, other cause, other, deciding: n 50486 | 0.1% 2.1% 6.3% 78.7% 12.9% | -0.3% -10.3% -23.8% 134.8% -0.5%
+   wrong, reads missing, low: n 948629 | 7.2% 26.1% 19.0% 22.5% 25.2% | 8.7% 28.5% 19.2% 21.3% 22.3%
+   wrong, reads missing, low, deciding: n 229727 | 10.5% 10.7% 9.5% 21.2% 48.1% | 13.2% 12.3% 10.0% 21.4% 43.2%
+   wrong, reads missing, other: n 10450418 | 0.1% 1.2% 4.9% 83.4% 10.4% | -0.2% -6.1% -17.4% 115.2% 8.5%
+   wrong, reads missing, other, deciding: n 161134 | 0.7% 4.1% 10.4% 61.1% 23.6% | 1.5% 11.8% 25.6% 41.2% 19.9%
+## the same place in the other people (at least 5 with the syncmer), in shares of the expected reads: read without a difference and placed, this person | the other people | split of the missing reads: no reads in the other people either, reads with differences in the other people too, only this person
+   right, low: n 817425 | 0.297 0.751 | 0.619 0.976 | 3.4% 50.8% 45.8%
+   right, low, deciding: n 138768 | 0.167 0.728 | 0.687 0.990 | 1.2% 36.4% 62.4%
+   right, other: n 10308868 | 1.063 1.070 | 1.040 1.053 | 84.6% -20.9% 36.3%
+   right, other, deciding: n 164136 | 0.966 1.096 | 1.005 1.062 | -181.3% 165.6% 115.8%
+   wrong, other cause, low: n 72595 | 0.316 0.763 | 0.620 1.002 | -0.3% 55.7% 44.5%
+   wrong, other cause, low, deciding: n 13501 | 0.214 0.699 | 0.768 1.020 | -2.6% 32.2% 70.4%
+   wrong, other cause, other: n 1027716 | 1.052 1.040 | 1.033 1.027 | 52.2% 12.1% 35.7%
+   wrong, other cause, other, deciding: n 43997 | 1.037 1.052 | 1.044 1.041 | 109.0% 9.2% -18.2%
+   wrong, reads missing, low: n 709820 | 0.308 0.750 | 0.590 0.966 | 5.0% 54.3% 40.8%
+   wrong, reads missing, low, deciding: n 119210 | 0.194 0.746 | 0.609 0.974 | 3.3% 45.3% 51.5%
+   wrong, reads missing, other: n 9362349 | 1.059 1.070 | 1.041 1.057 | 96.1% -27.6% 31.5%
+   wrong, reads missing, other, deciding: n 123058 | 0.914 1.111 | 0.971 1.082 | -95.6% 128.8% 66.8%

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Second reader of ../whyreads_run.sh: our own count of every number about the reads that lack the 63 bases of the SYNG syncmers. Every step in order, on lambda01. The table ../results/whyreads.check.txt comes from here.
+# From the first reader we use only why-reads/graph/TEST/best (best alignment of every read on the sequences of the panel, whyreads_graph.py), and we test his place() and shares() in chk_known_tr.py.
+set -euxo pipefail
+O=/mnt/nvme3n1/guarracino/impg-paper/yeast235/ci-tmp/rescore/new/why-reads-check; P=/mnt/nvme3n1/guarracino/impg-paper/yeast235/deps/prefix; J=${J:-36}; T="taskset -c 64-127,192-255 nice"; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+mkdir -p $O/{scan,logs,tmp,first}; cp "$(dirname "$0")"/chk_* $O/; cp "$(dirname "$0")"/../whyreads_{common,place}.py $O/first/; cd $O
+g++ -O3 -march=znver3 -std=c++17 -I$P/include chk_scan.cpp -o chk_scan3 -L$P/lib -lhts -lz -Wl,-rpath,$P/lib
+$T python3 chk_base.py "$J" > base.log; $T python3 chk_others.py > others.txt   # class of the wrong calls, low syncmers, calls of the other programs
+$T python3 chk_targets.py "$J" > targets.log; $T python3 chk_true.py "$J"; $T bash chk_scan_all.sh "$J" > scan.log 2>&1; $T bash chk_locbam.sh 19 > locbam.log 2>&1   # k-mers in the assemblies, the recruited reads, the whole read sets and the BAMs of Locityper
+$T python3 chk_context.py 24 > context.txt; $T python3 chk_same63.py 4 > same63.txt; $T python3 chk_vote.py 4 > vote.txt; $T python3 chk_orient.py 8 > orient.txt
+$T python3 chk_align.py 14 > align.log; $T python3 chk_align_sum.py > align.txt; $T python3 chk_agree.py > agree.txt
+$T python3 chk_kmers.py "$J" > kmers.log; $T python3 chk_kmers_sum.py > kmers.txt; $T python3 chk_kmers_reg.py > kmers_reg.txt; $T python3 chk_two.py > two.txt; $T python3 chk_locbam_sum.py > locbam.txt
+$T python3 chk_strict.py real "$J" > strict.txt; for x in "cmrg-hgsvc HG00096" "cmrg-hprc HG01891" "sv-hprc HG00438" "sv-hgsvc NA18939"; do $T python3 chk_strict.py known $x 16; done > strictknown.txt; for x in "cmrg-hgsvc HG00096 14" "cmrg-hprc HG01891 14" "sv-hprc HG00438 14" "sv-hgsvc NA18939 14"; do $T python3 chk_known_tr.py $x; done > known.txt
+$T python3 chk_example.py cmrg-hprc chr11_1074875_1110511 HG00741 > example.txt
+P4="cmrg-hprc cmrg-hgsvc sv-hprc sv-hgsvc"; $T python3 chk_score.py 12 > score.log; $T python3 chk_recruit.py 20 > recruit.log; $T python3 chk_graph.py 31 > graph.log; NOMASK=1 $T python3 chk_graph.py 31 > nomask.log; $T python3 chk_cosigt.py 19 > cosigt.log; NOMASK=1 $T python3 chk_cosigt.py 19 > cosigt-nomask.log; $T python3 chk_mask_all.py "$J" cmrg-hprc,cmrg-hgsvc > every.log   # calls on changed counts, masks and scores
+$T python3 chk_qv.py "$J" "$(for t in $P4; do for x in '' .graph .nomask .readset .cosigt .cosigt-nomask .every; do [ -e "score/$t$x.pkl" ] && printf '%s,' "$t$x"; done; done | sed 's/,$//')" > qv.log
+for x in score graph nomask readset cosigt cosigt-nomask every; do $T python3 chk_score_sum.py $x > $x.txt; done; $T python3 chk_ties_sum.py > ties.txt; $T python3 chk_recruit_reg.py > recruit_reg.txt; $T python3 chk_whole.py 12 > whole.txt; $T python3 chk_loc.py > loc.txt
+grep ' | low and deciding: ' kmers.txt | sed 's/: syncmers.*| own 21-mers/: own 21-mers/; s/ | copies of own.*//' > where.txt; grep -E '^(cmrg|sv)-new' kmers_reg.txt > new_people.txt   # kmers.txt and the rest of kmers_reg.txt come from an earlier rule that failed the planted absence in long regions, the split of the missing reads is strict.txt
+for x in base.log:chk_base others.txt:chk_others context.txt:chk_context same63.txt:chk_same63 align.txt:chk_align agree.txt:chk_agree vote.txt:chk_vote orient.txt:chk_orient strict.txt:chk_strict strictknown.txt:chk_strict known.txt:chk_known_tr where.txt:chk_kmers_sum new_people.txt:chk_kmers_reg two.txt:chk_two example.txt:chk_example locbam.txt:chk_locbam_sum loc.txt:chk_loc whole.txt:chk_whole score.txt:chk_score ties.txt:chk_ties_sum graph.txt:chk_graph nomask.txt:chk_graph cosigt.txt:chk_cosigt cosigt-nomask.txt:chk_cosigt readset.txt:chk_recruit recruit.log:chk_recruit recruit_reg.txt:chk_recruit_reg every.txt:chk_mask_all; do
+    echo "##### ${x%:*} | $(grep -m1 '^#' "${x#*:}.py")"; sed 's/^\[20[0-9: -]* UTC\] //' "${x%:*}" | grep -v -E '^(HG|NA)[0-9]+ [0-9]+$'
+done > whyreads.check.txt

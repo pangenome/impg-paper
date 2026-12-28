@@ -1,0 +1,31 @@
+test	syncmers	number	run of one base of 10 or more	tandem repeat (90% equal at a distance of 2 to 32 bases)	GC 65% or more	GC 30% or less	none of these
+cmrg-hprc	decisive and short of reads	13031	1070 (8.2%)	3608 (27.7%)	4609 (35.4%)	287 (2.2%)	3457 (26.5%)
+cmrg-hprc	other	44556	6736 (15.1%)	1258 (2.8%)	8219 (18.4%)	2630 (5.9%)	25713 (57.7%)
+cmrg-hgsvc	decisive and short of reads	16496	2736 (16.6%)	3841 (23.3%)	4690 (28.4%)	287 (1.7%)	4942 (30.0%)
+cmrg-hgsvc	other	88373	11876 (13.4%)	1839 (2.1%)	14894 (16.9%)	3758 (4.3%)	56006 (63.4%)
+cmrg-new	decisive and short of reads	5767	2020 (35.0%)	508 (8.8%)	762 (13.2%)	318 (5.5%)	2159 (37.4%)
+cmrg-new	other	78727	15831 (20.1%)	920 (1.2%)	8667 (11.0%)	5569 (7.1%)	47740 (60.6%)
+sv-hgsvc	decisive and short of reads	9780	1683 (17.2%)	179 (1.8%)	356 (3.6%)	1191 (12.2%)	6371 (65.1%)
+sv-hgsvc	other	57917	4560 (7.9%)	269 (0.5%)	3504 (6.1%)	5892 (10.2%)	43692 (75.4%)
+sv-hprc	decisive and short of reads	4021	724 (18.0%)	66 (1.6%)	120 (3.0%)	460 (11.4%)	2651 (65.9%)
+sv-hprc	other	21899	2276 (10.4%)	106 (0.5%)	583 (2.7%)	2503 (11.4%)	16431 (75.0%)
+sv-new	decisive and short of reads	20736	5562 (26.8%)	519 (2.5%)	613 (3.0%)	2364 (11.4%)	11678 (56.3%)
+sv-new	other	220809	31778 (14.4%)	746 (0.3%)	4562 (2.1%)	31469 (14.3%)	152254 (69.0%)
+all	decisive and short of reads	69831	13795 (19.8%)	8721 (12.5%)	11150 (16.0%)	4907 (7.0%)	31258 (44.8%)
+all	other	512281	73057 (14.3%)	5138 (1.0%)	40429 (7.9%)	51821 (10.1%)	341836 (66.7%)
+place not found {'cmrg-hprc': 118, 'cmrg-hgsvc': 251, 'cmrg-new': 176, 'sv-hgsvc': 15, 'sv-hprc': 2, 'sv-new': 87}
+cmrg-hprc control, wrong sequences that 1 or 2 people get 190 | median rank 0.328 lowest 10% 38 lowest 25% 79 upper half 59
+cmrg-hprc magnets 103 | rank by weight on short syncmers: median 0.072 in the lowest 10% 61 lowest 25% 80 upper half 14 | weighted by haplotypes: lowest 10% 366 lowest 25% 444 of 549 | magnet has less weight on them than the true sequences it replaces 99 of 103
+cmrg-hgsvc control, wrong sequences that 1 or 2 people get 550 | median rank 0.331 lowest 10% 111 lowest 25% 220 upper half 183
+cmrg-hgsvc magnets 189 | rank by weight on short syncmers: median 0.168 in the lowest 10% 75 lowest 25% 115 upper half 30 | weighted by haplotypes: lowest 10% 561 lowest 25% 771 of 1198 | magnet has less weight on them than the true sequences it replaces 173 of 189
+cmrg-new control, wrong sequences that 1 or 2 people get 473 | median rank 0.439 lowest 10% 64 lowest 25% 141 upper half 213
+cmrg-new magnets 116 | rank by weight on short syncmers: median 0.236 in the lowest 10% 39 lowest 25% 63 upper half 29 | weighted by haplotypes: lowest 10% 200 lowest 25% 304 of 519 | magnet has less weight on them than the true sequences it replaces 104 of 116
+sv-hgsvc control, wrong sequences that 1 or 2 people get 4 | median rank 0.128 lowest 10% 1 lowest 25% 4 upper half 0
+sv-hgsvc magnets 3 | rank by weight on short syncmers: median 0.023 in the lowest 10% 3 lowest 25% 3 upper half 0 | weighted by haplotypes: lowest 10% 54 lowest 25% 54 of 54 | magnet has less weight on them than the true sequences it replaces 3 of 3
+sv-hprc control, wrong sequences that 1 or 2 people get 0 | median rank none lowest 10% 0 lowest 25% 0 upper half 0
+sv-hprc magnets 1 | rank by weight on short syncmers: median 0.0 in the lowest 10% 1 lowest 25% 1 upper half 0 | weighted by haplotypes: lowest 10% 36 lowest 25% 36 of 36 | magnet has less weight on them than the true sequences it replaces 1 of 1
+sv-new control, wrong sequences that 1 or 2 people get 211 | median rank 0.377 lowest 10% 31 lowest 25% 74 upper half 75
+sv-new magnets 43 | rank by weight on short syncmers: median 0.26 in the lowest 10% 7 lowest 25% 21 upper half 4 | weighted by haplotypes: lowest 10% 40 lowest 25% 98 of 173 | magnet has less weight on them than the true sequences it replaces 40 of 43
+all control, wrong sequences that 1 or 2 people get 1428 | median rank 0.365 lowest 10% 245 lowest 25% 518 upper half 530
+all magnets 455 | rank by weight on short syncmers: median 0.156 in the lowest 10% 186 lowest 25% 283 upper half 77 | weighted by haplotypes: lowest 10% 1257 lowest 25% 1707 of 2529 | magnet has less weight on them than the true sequences it replaces 420 of 455
+done 117 s

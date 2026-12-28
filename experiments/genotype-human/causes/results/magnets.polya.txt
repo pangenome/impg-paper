@@ -1,0 +1,2 @@
+cmrg-hgsvc people 63 reads with the syncmer: median 1202 range 80 2750 {'this region, mapped': 79071, 'aligned here': 79071, 'MAPQ over 0': 31128, 'MAPQ 0': 47944, 'mate elsewhere': 78828, 'mate not aligned': 234, 'other region': 1, 'aligned elsewhere': 1, 'mate within 2 kb': 10} median number of 100 kb windows with the mates 1153
+cmrg-new people 34 reads with the syncmer: median 1001.5 range 726 1452 {'this region, mapped': 34531} median number of 100 kb windows with the mates 0.0

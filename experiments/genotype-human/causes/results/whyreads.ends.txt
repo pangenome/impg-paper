@@ -1,0 +1,169 @@
+test	sample_regions	syncmers	end_of_the_read	reads	at_the_start	at_the_end	at_both	no_clip_by_minimap2	ends_of_15_bases_or_more	mean_length	adapter_exact	adapter	decoy	80%_A	80%_C	80%_G	80%_T	ends_without_adapter:_12mers_of_the_region	the_same_backwards
+cmrg-hprc	right	all low	bad bases	323400	0.4	98.3	1.3	0.0	315878	75	5.3	12.6	0.3	0.0	0.4	2.1	0.0	6.1	5.4
+cmrg-hprc	right	all low	good bases	194956	0.8	97.1	1.9	0.2	187689	72	47.6	56.4	0.7	0.1	1.1	4.7	0.0	10.6	8.0
+cmrg-hprc	right	all low	substitutions only (control)	505083	0.0	100.0	0.0	0.0	500194	73	0.1	0.2	0.6	0.1	0.0	0.0	0.1	64.6	6.5
+cmrg-hprc	right	low and deciding	bad bases	2584	4.6	79.7	15.6	0.0	2044	76	1.6	3.0	0.3	0.0	0.0	2.0	0.0	5.3	4.8
+cmrg-hprc	right	low and deciding	good bases	762	6.8	80.1	12.7	0.4	601	76	28.0	33.3	0.7	0.0	1.2	6.2	0.0	11.3	9.5
+cmrg-hprc	right	low and deciding	substitutions only (control)	1295	0.0	100.0	0.0	0.0	1272	72	0.0	0.0	0.4	0.4	0.0	0.0	0.8	57.1	11.0
+cmrg-hprc	wrong, other cause	all low	bad bases	5984	0.6	98.4	1.0	0.0	5862	77	8.3	18.9	0.1	0.0	0.8	0.8	0.0	4.1	3.7
+cmrg-hprc	wrong, other cause	all low	good bases	5389	0.4	98.6	1.0	0.1	5279	76	60.9	71.6	0.4	0.0	1.3	1.9	0.0	6.2	4.1
+cmrg-hprc	wrong, other cause	all low	substitutions only (control)	6129	0.0	100.0	0.0	0.0	6072	74	0.0	0.1	0.5	0.0	0.0	0.0	0.0	63.7	5.6
+cmrg-hprc	wrong, other cause	low and deciding	bad bases	2233	0.0	99.8	0.2	0.0	2221	77	9.7	22.0	0.0	0.0	0.4	0.6	0.0	5.1	5.0
+cmrg-hprc	wrong, other cause	low and deciding	good bases	2245	0.3	99.2	0.4	0.0	2223	79	67.0	78.5	0.4	0.0	0.5	1.5	0.0	6.6	5.4
+cmrg-hprc	wrong, other cause	low and deciding	substitutions only (control)	1350	0.0	100.0	0.0	0.0	1342	75	0.0	0.0	0.5	0.0	0.0	0.1	0.0	61.9	7.0
+cmrg-hprc	wrong, reads missing	all low	bad bases	95867	0.1	99.3	0.5	0.0	94835	77	7.5	17.3	0.2	0.0	0.4	2.3	0.0	5.2	4.6
+cmrg-hprc	wrong, reads missing	all low	good bases	76972	0.4	98.5	1.0	0.1	75350	74	56.8	66.7	0.6	0.0	0.7	4.6	0.0	8.5	6.4
+cmrg-hprc	wrong, reads missing	all low	substitutions only (control)	109769	0.0	100.0	0.0	0.0	108973	74	0.0	0.1	0.4	0.0	0.0	0.0	0.0	64.2	6.3
+cmrg-hprc	wrong, reads missing	low and deciding	bad bases	45980	0.0	99.5	0.4	0.0	45650	78	8.3	18.9	0.2	0.0	0.2	2.6	0.0	5.4	4.9
+cmrg-hprc	wrong, reads missing	low and deciding	good bases	38959	0.2	99.0	0.7	0.1	38406	77	61.2	71.7	0.6	0.0	0.2	5.1	0.0	7.4	6.0
+cmrg-hprc	wrong, reads missing	low and deciding	substitutions only (control)	26870	0.0	100.0	0.0	0.0	26721	75	0.0	0.1	0.3	0.0	0.0	0.1	0.0	61.7	6.1
+cmrg-hgsvc	right	all low	bad bases	730286	1.2	96.1	2.7	0.0	697279	75	5.3	12.1	0.3	0.0	0.6	1.8	0.0	6.6	5.9
+cmrg-hgsvc	right	all low	good bases	398063	1.0	96.4	2.4	0.2	379999	72	46.6	55.2	0.6	0.1	1.5	4.6	0.0	12.3	9.7
+cmrg-hgsvc	right	all low	substitutions only (control)	1181046	0.0	100.0	0.0	0.0	1168215	73	0.1	0.2	0.6	0.1	0.0	0.0	0.1	64.1	6.7
+cmrg-hgsvc	right	low and deciding	bad bases	15043	8.2	72.6	19.2	0.0	10811	75	1.0	2.2	0.3	0.1	0.2	1.3	0.0	5.0	4.5
+cmrg-hgsvc	right	low and deciding	good bases	3134	4.3	75.7	19.9	0.2	2343	74	17.2	20.9	0.6	1.8	1.3	7.7	0.1	16.1	14.1
+cmrg-hgsvc	right	low and deciding	substitutions only (control)	6701	0.0	100.0	0.0	0.0	6600	72	0.0	0.2	0.7	0.5	0.0	0.0	0.6	57.8	10.7
+cmrg-hgsvc	wrong, other cause	all low	bad bases	13804	0.4	98.0	1.6	0.0	13465	77	7.3	16.0	0.2	0.0	0.4	1.7	0.0	5.5	4.9
+cmrg-hgsvc	wrong, other cause	all low	good bases	10073	0.7	97.4	1.8	0.1	9767	75	55.0	64.3	0.3	0.1	1.1	3.3	0.0	9.7	7.5
+cmrg-hgsvc	wrong, other cause	all low	substitutions only (control)	14793	0.0	100.0	0.0	0.0	14681	73	0.0	0.1	0.5	0.1	0.0	0.1	0.1	62.9	5.6
+cmrg-hgsvc	wrong, other cause	low and deciding	bad bases	4127	0.5	96.7	2.8	0.0	3975	79	8.7	18.7	0.3	0.0	0.1	1.4	0.0	6.5	6.1
+cmrg-hgsvc	wrong, other cause	low and deciding	good bases	3388	0.5	97.6	1.9	0.0	3298	78	63.4	72.8	0.3	0.1	0.2	2.9	0.0	10.4	9.0
+cmrg-hgsvc	wrong, other cause	low and deciding	substitutions only (control)	2271	0.0	100.0	0.0	0.0	2247	76	0.0	0.1	0.3	0.0	0.0	0.1	0.0	60.4	5.9
+cmrg-hgsvc	wrong, reads missing	all low	bad bases	173396	0.3	98.9	0.8	0.0	170751	77	7.9	17.7	0.3	0.0	0.6	1.8	0.0	4.9	4.3
+cmrg-hgsvc	wrong, reads missing	all low	good bases	133606	0.4	98.4	1.0	0.2	130583	75	57.2	67.3	0.5	0.0	0.9	4.1	0.0	7.8	5.8
+cmrg-hgsvc	wrong, reads missing	all low	substitutions only (control)	195864	0.0	100.0	0.0	0.0	194425	74	0.1	0.1	0.5	0.0	0.0	0.0	0.1	63.3	6.2
+cmrg-hgsvc	wrong, reads missing	low and deciding	bad bases	79543	0.3	98.7	0.9	0.0	78254	78	9.2	20.1	0.2	0.0	0.3	2.0	0.0	4.6	4.2
+cmrg-hgsvc	wrong, reads missing	low and deciding	good bases	67342	0.2	99.0	0.7	0.2	66338	77	61.7	72.7	0.5	0.0	0.3	4.5	0.0	6.5	5.2
+cmrg-hgsvc	wrong, reads missing	low and deciding	substitutions only (control)	47545	0.0	100.0	0.0	0.0	47233	74	0.0	0.1	0.4	0.0	0.0	0.0	0.1	60.8	6.2
+sv-hprc	right	all low	bad bases	175048	0.9	95.8	3.3	0.0	166403	74	4.9	11.3	0.3	0.0	0.2	1.8	0.0	12.5	11.7
+sv-hprc	right	all low	good bases	105121	1.3	95.0	3.6	0.1	98811	73	45.8	53.7	0.6	0.2	0.8	5.3	0.0	19.8	17.4
+sv-hprc	right	all low	substitutions only (control)	337787	0.0	100.0	0.0	0.0	333271	72	0.1	0.2	0.5	0.1	0.0	0.0	0.1	68.2	11.3
+sv-hprc	right	low and deciding	bad bases	133	0.0	95.5	4.5	0.0	126	69	0.8	0.8	0.0	0.0	0.0	3.2	0.0	15.2	13.5
+sv-hprc	right	low and deciding	good bases	31	9.7	87.1	3.2	0.0	27	62	7.4	7.4	0.0	7.4	0.0	25.9	0.0	47.9	48.5
+sv-hprc	right	low and deciding	substitutions only (control)	112	0.0	100.0	0.0	0.0	108	70	0.9	0.9	0.0	1.9	0.0	0.0	0.0	70.6	29.2
+sv-hprc	wrong, other cause	all low	bad bases	3179	0.3	97.6	2.0	0.1	3082	75	5.0	12.3	0.4	0.0	0.1	2.4	0.0	13.2	12.7
+sv-hprc	wrong, other cause	all low	good bases	2007	1.0	96.6	2.2	0.1	1921	72	46.0	54.7	0.6	0.1	0.1	8.4	0.0	25.3	22.6
+sv-hprc	wrong, other cause	all low	substitutions only (control)	6932	0.0	100.0	0.0	0.0	6884	71	0.0	0.2	0.4	0.0	0.0	0.0	0.1	70.8	11.6
+sv-hprc	wrong, other cause	low and deciding	bad bases	1542	0.4	97.7	1.9	0.0	1502	78	5.9	14.4	0.4	0.0	0.2	2.2	0.0	13.5	13.5
+sv-hprc	wrong, other cause	low and deciding	good bases	1103	0.7	97.2	2.0	0.1	1063	76	51.8	62.3	0.5	0.1	0.0	8.2	0.0	26.9	24.9
+sv-hprc	wrong, other cause	low and deciding	substitutions only (control)	1710	0.0	100.0	0.0	0.0	1698	72	0.0	0.2	0.2	0.0	0.0	0.1	0.0	68.8	14.7
+sv-hprc	wrong, reads missing	all low	bad bases	12642	0.9	95.4	3.7	0.0	11972	75	5.7	12.7	0.2	0.0	0.1	1.9	0.0	13.6	12.6
+sv-hprc	wrong, reads missing	all low	good bases	7793	1.4	94.7	3.8	0.1	7316	73	45.4	53.4	0.4	0.1	0.4	5.1	0.0	23.7	20.6
+sv-hprc	wrong, reads missing	all low	substitutions only (control)	35788	0.0	100.0	0.0	0.0	35306	72	0.0	0.1	0.4	0.1	0.0	0.0	0.1	73.8	11.3
+sv-hprc	wrong, reads missing	low and deciding	bad bases	4033	0.8	94.8	4.3	0.0	3804	79	8.1	17.4	0.3	0.0	0.0	1.3	0.0	14.6	14.1
+sv-hprc	wrong, reads missing	low and deciding	good bases	2843	1.2	95.2	3.6	0.1	2691	78	56.1	65.1	0.2	0.1	0.1	5.1	0.0	26.0	23.7
+sv-hprc	wrong, reads missing	low and deciding	substitutions only (control)	5290	0.0	100.0	0.0	0.0	5218	73	0.0	0.1	0.4	0.1	0.0	0.0	0.2	71.9	14.2
+sv-hgsvc	right	all low	bad bases	377438	1.0	95.4	3.6	0.0	356989	75	3.8	8.6	0.3	0.0	0.3	1.6	0.0	11.5	10.6
+sv-hgsvc	right	all low	good bases	181041	1.6	94.9	3.3	0.1	169724	71	39.7	47.1	0.6	0.2	1.2	6.9	0.0	19.7	17.0
+sv-hgsvc	right	all low	substitutions only (control)	788522	0.0	100.0	0.0	0.0	778028	72	0.1	0.2	0.6	0.1	0.0	0.0	0.1	67.1	11.2
+sv-hgsvc	right	low and deciding	bad bases	4205	2.0	86.8	11.2	0.0	3609	75	1.3	2.5	0.4	0.1	0.2	1.0	0.0	11.9	11.1
+sv-hgsvc	right	low and deciding	good bases	1094	1.7	84.2	14.1	0.0	910	77	21.2	26.4	0.8	1.8	0.0	8.4	0.0	27.0	24.9
+sv-hgsvc	right	low and deciding	substitutions only (control)	2378	0.0	100.0	0.0	0.0	2347	72	0.1	0.1	0.5	0.5	0.0	0.0	0.4	63.4	18.4
+sv-hgsvc	wrong, other cause	all low	bad bases	1853	0.9	95.1	4.0	0.0	1734	75	5.9	12.6	0.5	0.1	0.2	1.7	0.0	9.6	9.1
+sv-hgsvc	wrong, other cause	all low	good bases	925	2.1	95.5	2.5	0.0	868	70	46.3	53.5	0.6	0.2	1.4	6.2	0.0	17.9	14.7
+sv-hgsvc	wrong, other cause	all low	substitutions only (control)	4074	0.0	100.0	0.0	0.0	3998	71	0.1	0.3	0.6	0.2	0.0	0.0	0.2	67.7	11.1
+sv-hgsvc	wrong, other cause	low and deciding	bad bases	933	1.7	92.3	6.0	0.0	847	75	8.7	18.9	0.5	0.0	0.0	0.2	0.0	8.2	7.5
+sv-hgsvc	wrong, other cause	low and deciding	good bases	431	0.7	96.5	2.8	0.0	409	70	55.3	63.8	0.2	0.2	0.0	1.2	0.0	15.3	12.8
+sv-hgsvc	wrong, other cause	low and deciding	substitutions only (control)	958	0.0	100.0	0.0	0.0	946	70	0.0	0.0	0.6	0.3	0.0	0.0	0.1	61.7	12.8
+sv-hgsvc	wrong, reads missing	all low	bad bases	38113	0.7	95.9	3.3	0.0	36274	75	5.7	12.5	0.4	0.0	0.3	1.2	0.0	12.4	11.4
+sv-hgsvc	wrong, reads missing	all low	good bases	19433	1.6	95.1	3.1	0.2	18279	73	46.4	54.6	0.5	0.2	1.0	3.8	0.0	20.6	17.1
+sv-hgsvc	wrong, reads missing	all low	substitutions only (control)	88979	0.0	100.0	0.0	0.0	87772	72	0.0	0.1	0.5	0.1	0.0	0.0	0.1	72.2	10.6
+sv-hgsvc	wrong, reads missing	low and deciding	bad bases	9959	0.7	94.7	4.6	0.0	9370	76	6.2	13.4	0.4	0.0	0.2	0.9	0.0	12.6	11.6
+sv-hgsvc	wrong, reads missing	low and deciding	good bases	4712	1.8	94.6	3.4	0.2	4406	76	55.2	63.9	0.3	0.2	0.2	2.7	0.0	20.7	17.5
+sv-hgsvc	wrong, reads missing	low and deciding	substitutions only (control)	13126	0.0	100.0	0.0	0.0	12941	72	0.0	0.1	0.5	0.1	0.0	0.0	0.1	71.4	12.9
+cmrg-new	right	all low	bad bases	412944	0.4	97.7	1.8	0.0	400701	75	4.8	11.3	0.4	0.0	0.4	2.3	0.0	6.9	6.2
+cmrg-new	right	all low	good bases	246087	1.1	96.0	2.4	0.4	233915	72	44.1	52.3	0.7	0.1	1.3	5.6	0.0	12.7	10.2
+cmrg-new	right	all low	substitutions only (control)	777758	0.0	100.0	0.0	0.0	768293	72	0.1	0.2	0.7	0.1	0.0	0.0	0.1	66.8	7.3
+cmrg-new	right	low and deciding	bad bases	101685	0.4	97.3	2.2	0.1	98464	76	6.2	14.3	0.3	0.0	0.2	2.3	0.0	7.2	6.7
+cmrg-new	right	low and deciding	good bases	67499	0.7	96.4	2.0	0.8	64668	76	52.6	62.4	0.6	0.1	0.5	4.7	0.0	12.0	10.2
+cmrg-new	right	low and deciding	substitutions only (control)	100889	0.0	100.0	0.0	0.0	99772	73	0.2	0.3	0.6	0.1	0.0	0.0	0.1	67.7	8.1
+cmrg-new	wrong, other cause	all low	bad bases	8197	0.6	96.9	2.5	0.0	7893	75	5.2	11.9	0.5	0.0	0.4	1.6	0.0	4.6	3.8
+cmrg-new	wrong, other cause	all low	good bases	5722	1.2	96.4	2.1	0.2	5466	74	50.1	58.0	0.8	0.1	1.8	3.9	0.0	7.5	5.3
+cmrg-new	wrong, other cause	all low	substitutions only (control)	13671	0.0	100.0	0.0	0.0	13501	73	0.1	0.1	0.9	0.1	0.0	0.0	0.1	65.1	6.0
+cmrg-new	wrong, other cause	low and deciding	bad bases	1986	0.4	95.9	3.7	0.1	1896	76	6.5	14.4	0.4	0.0	0.1	1.5	0.0	4.2	3.5
+cmrg-new	wrong, other cause	low and deciding	good bases	1523	1.2	97.2	1.5	0.1	1475	77	58.1	66.6	0.5	0.2	0.2	2.7	0.0	6.3	4.2
+cmrg-new	wrong, other cause	low and deciding	substitutions only (control)	2311	0.0	100.0	0.0	0.0	2288	74	0.1	0.2	0.8	0.0	0.0	0.0	0.1	65.1	6.1
+cmrg-new	wrong, reads missing	all low	bad bases	73213	0.3	98.2	1.5	0.0	71409	75	4.8	10.9	0.4	0.0	0.4	2.1	0.0	5.3	4.7
+cmrg-new	wrong, reads missing	all low	good bases	45117	1.1	96.4	2.3	0.2	43086	73	45.5	53.6	0.7	0.1	1.2	5.5	0.0	10.2	7.8
+cmrg-new	wrong, reads missing	all low	substitutions only (control)	135008	0.0	100.0	0.0	0.0	133472	73	0.1	0.2	0.7	0.1	0.0	0.0	0.1	66.1	7.0
+cmrg-new	wrong, reads missing	low and deciding	bad bases	20925	0.2	98.2	1.6	0.0	20443	77	6.8	14.7	0.3	0.0	0.3	2.0	0.0	4.8	4.3
+cmrg-new	wrong, reads missing	low and deciding	good bases	15220	0.6	97.5	1.6	0.3	14734	77	56.7	65.9	0.6	0.1	0.3	4.1	0.0	9.1	7.2
+cmrg-new	wrong, reads missing	low and deciding	substitutions only (control)	19418	0.0	100.0	0.0	0.0	19228	73	0.1	0.1	0.5	0.2	0.0	0.0	0.3	65.3	7.8
+sv-new	right	all low	bad bases	137229	1.7	91.2	7.1	0.1	123752	74	1.8	3.7	0.3	0.1	0.4	2.2	0.0	11.9	11.0
+sv-new	right	all low	good bases	53173	3.6	87.0	8.4	1.0	45399	68	21.1	25.0	0.5	0.4	1.7	13.8	0.0	21.2	18.6
+sv-new	right	all low	substitutions only (control)	380781	0.0	100.0	0.0	0.0	374170	71	0.1	0.2	0.6	0.1	0.0	0.0	0.2	70.1	11.2
+sv-new	right	low and deciding	bad bases	26235	2.2	86.3	11.3	0.1	22404	75	2.4	5.0	0.2	0.1	0.2	1.4	0.0	13.2	12.3
+sv-new	right	low and deciding	good bases	11103	3.6	84.4	9.3	2.6	9258	73	33.3	38.9	0.6	0.5	0.6	6.5	0.0	22.6	20.0
+sv-new	right	low and deciding	substitutions only (control)	46886	0.0	100.0	0.0	0.0	46062	71	0.1	0.2	0.5	0.2	0.0	0.0	0.3	73.0	13.3
+sv-new	wrong, other cause	all low	bad bases	11626	1.3	92.4	6.2	0.0	10619	74	0.9	2.3	0.3	0.0	0.5	2.0	0.0	11.6	10.6
+sv-new	wrong, other cause	all low	good bases	4276	3.5	88.5	7.0	1.0	3699	66	12.1	15.2	0.2	0.5	2.2	15.0	0.0	20.9	18.2
+sv-new	wrong, other cause	all low	substitutions only (control)	34535	0.0	100.0	0.0	0.0	33922	71	0.1	0.2	0.7	0.1	0.0	0.0	0.1	69.3	10.7
+sv-new	wrong, other cause	low and deciding	bad bases	2851	3.4	82.1	14.4	0.1	2318	75	0.5	0.9	0.3	0.1	0.1	1.0	0.0	12.9	11.9
+sv-new	wrong, other cause	low and deciding	good bases	867	4.8	76.9	16.7	1.5	650	69	6.9	8.5	0.2	0.9	1.2	11.5	0.0	25.5	23.3
+sv-new	wrong, other cause	low and deciding	substitutions only (control)	5289	0.0	100.0	0.0	0.0	5210	71	0.1	0.1	0.5	0.1	0.0	0.0	0.1	71.3	12.0
+sv-new	wrong, reads missing	all low	bad bases	122245	2.1	90.2	7.6	0.1	108965	74	1.6	3.6	0.3	0.1	0.3	2.3	0.0	11.9	11.0
+sv-new	wrong, reads missing	all low	good bases	48092	3.6	87.8	8.0	0.6	41402	68	20.8	24.8	0.3	0.5	1.6	13.9	0.0	21.2	18.7
+sv-new	wrong, reads missing	all low	substitutions only (control)	335601	0.0	100.0	0.0	0.0	329499	71	0.1	0.2	0.6	0.2	0.0	0.0	0.2	69.8	11.3
+sv-new	wrong, reads missing	low and deciding	bad bases	30473	2.7	83.5	13.7	0.1	25140	75	2.0	4.4	0.2	0.1	0.1	1.4	0.0	13.2	12.2
+sv-new	wrong, reads missing	low and deciding	good bases	11652	4.0	83.2	11.5	1.3	9566	73	29.7	35.1	0.3	0.7	0.3	5.1	0.0	23.4	21.2
+sv-new	wrong, reads missing	low and deciding	substitutions only (control)	47327	0.0	100.0	0.0	0.0	46441	71	0.1	0.2	0.5	0.2	0.0	0.0	0.2	72.1	13.7
+cmrg-hprc | right | reads with 12 bases of the adapter: 137466 of 1706489 reads with differences over a low syncmer (8.06%), 254 of 9054 over a low and deciding one (2.81%), 140328 of 52394070 other recruited reads (0.27%) | decoy 0.208% and 0.666% | of 132539 such reads over a low syncmer with their mate among the recruited reads, 97388 (73.5%) have a mate with the adapter
+cmrg-hprc | wrong, other cause | reads with 12 bases of the adapter: 4450 of 28580 reads with differences over a low syncmer (15.57%), 1966 of 9189 over a low and deciding one (21.40%), 2240 of 612833 other recruited reads (0.37%) | decoy 0.112% and 0.521% | of 4159 such reads over a low syncmer with their mate among the recruited reads, 3044 (73.2%) have a mate with the adapter
+cmrg-hprc | wrong, reads missing | reads with 12 bases of the adapter: 61825 of 464360 reads with differences over a low syncmer (13.31%), 32508 of 176333 over a low and deciding one (18.44%), 28494 of 8441906 other recruited reads (0.34%) | decoy 0.154% and 0.491% | of 58155 such reads over a low syncmer with their mate among the recruited reads, 42560 (73.2%) have a mate with the adapter
+cmrg-hprc | median length of the DNA fragments of a person: median of the 38 people 453 bases, smallest 437, largest 462
+cmrg-hprc | right | low syncmers | reads with the first 12 bases of an adapter 90078: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 45 62 82 105 130 | aligned to the region up to its end (5 bases or fewer left out) 88.5%
+cmrg-hprc | right | low and deciding syncmers | reads with the first 12 bases of an adapter 160: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 58 76 100 126 | aligned to the region up to its end (5 bases or fewer left out) 90.0%
+cmrg-hprc | wrong, other cause | low syncmers | reads with the first 12 bases of an adapter 3004: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 59 75 97 126 | aligned to the region up to its end (5 bases or fewer left out) 93.1%
+cmrg-hprc | wrong, other cause | low and deciding syncmers | reads with the first 12 bases of an adapter 1331: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 43 57 72 93 123 | aligned to the region up to its end (5 bases or fewer left out) 95.7%
+cmrg-hprc | wrong, reads missing | low syncmers | reads with the first 12 bases of an adapter 41114: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 60 78 101 128 | aligned to the region up to its end (5 bases or fewer left out) 92.4%
+cmrg-hprc | wrong, reads missing | low and deciding syncmers | reads with the first 12 bases of an adapter 21460: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 58 75 96 125 | aligned to the region up to its end (5 bases or fewer left out) 94.4%
+cmrg-hgsvc | right | reads with 12 bases of the adapter: 275919 of 3921706 reads with differences over a low syncmer (7.04%), 698 of 61142 over a low and deciding one (1.14%), 437840 of 139294534 other recruited reads (0.31%) | decoy 0.234% and 0.700% | of 266492 such reads over a low syncmer with their mate among the recruited reads, 191168 (71.7%) have a mate with the adapter
+cmrg-hgsvc | wrong, other cause | reads with 12 bases of the adapter: 7839 of 65936 reads with differences over a low syncmer (11.89%), 2850 of 16281 over a low and deciding one (17.51%), 9665 of 2378868 other recruited reads (0.41%) | decoy 0.138% and 0.412% | of 7497 such reads over a low syncmer with their mate among the recruited reads, 5403 (72.1%) have a mate with the adapter
+cmrg-hgsvc | wrong, reads missing | reads with 12 bases of the adapter: 109257 of 847663 reads with differences over a low syncmer (12.89%), 56952 of 317537 over a low and deciding one (17.94%), 65406 of 16390299 other recruited reads (0.40%) | decoy 0.175% and 0.570% | of 102959 such reads over a low syncmer with their mate among the recruited reads, 73642 (71.5%) have a mate with the adapter
+cmrg-hgsvc | median length of the DNA fragments of a person: median of the 63 people 444 bases, smallest 417, largest 486
+cmrg-hgsvc | right | low syncmers | reads with the first 12 bases of an adapter 179083: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 45 63 82 105 130 | aligned to the region up to its end (5 bases or fewer left out) 89.1%
+cmrg-hgsvc | right | low and deciding syncmers | reads with the first 12 bases of an adapter 416: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 62 79 107 131 | aligned to the region up to its end (5 bases or fewer left out) 84.1%
+cmrg-hgsvc | wrong, other cause | low syncmers | reads with the first 12 bases of an adapter 5134: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 59 77 99 128 | aligned to the region up to its end (5 bases or fewer left out) 91.3%
+cmrg-hgsvc | wrong, other cause | low and deciding syncmers | reads with the first 12 bases of an adapter 1901: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 58 72 94 125 | aligned to the region up to its end (5 bases or fewer left out) 94.8%
+cmrg-hgsvc | wrong, reads missing | low syncmers | reads with the first 12 bases of an adapter 72399: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 60 78 101 128 | aligned to the region up to its end (5 bases or fewer left out) 93.0%
+cmrg-hgsvc | wrong, reads missing | low and deciding syncmers | reads with the first 12 bases of an adapter 37840: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 57 74 96 126 | aligned to the region up to its end (5 bases or fewer left out) 95.3%
+sv-hprc | right | reads with 12 bases of the adapter: 66604 of 1005497 reads with differences over a low syncmer (6.62%), 5 of 796 over a low and deciding one (0.63%), 121384 of 69267435 other recruited reads (0.18%) | decoy 0.223% and 0.523% | of 63778 such reads over a low syncmer with their mate among the recruited reads, 46527 (73.0%) have a mate with the adapter
+sv-hprc | wrong, other cause | reads with 12 bases of the adapter: 1314 of 19847 reads with differences over a low syncmer (6.62%), 801 of 7527 over a low and deciding one (10.64%), 2467 of 1336553 other recruited reads (0.18%) | decoy 0.262% and 0.347% | of 1210 such reads over a low syncmer with their mate among the recruited reads, 832 (68.8%) have a mate with the adapter
+sv-hprc | wrong, reads missing | reads with 12 bases of the adapter: 4985 of 87462 reads with differences over a low syncmer (5.70%), 2197 of 20983 over a low and deciding one (10.47%), 13174 of 7221853 other recruited reads (0.18%) | decoy 0.168% and 0.377% | of 4730 such reads over a low syncmer with their mate among the recruited reads, 3352 (70.9%) have a mate with the adapter
+sv-hprc | median length of the DNA fragments of a person: median of the 38 people 442 bases, smallest 425, largest 450
+sv-hprc | right | low syncmers | reads with the first 12 bases of an adapter 43896: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 60 79 102 129 | aligned to the region up to its end (5 bases or fewer left out) 91.8%
+sv-hprc | right | low and deciding syncmers | reads with the first 12 bases of an adapter 1: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 49 49 49 49 49 | aligned to the region up to its end (5 bases or fewer left out) 100.0%
+sv-hprc | wrong, other cause | low syncmers | reads with the first 12 bases of an adapter 860: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 45 62 79 103 129 | aligned to the region up to its end (5 bases or fewer left out) 91.0%
+sv-hprc | wrong, other cause | low and deciding syncmers | reads with the first 12 bases of an adapter 515: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 60 76 98 128 | aligned to the region up to its end (5 bases or fewer left out) 93.0%
+sv-hprc | wrong, reads missing | low syncmers | reads with the first 12 bases of an adapter 3238: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 60 78 102 128 | aligned to the region up to its end (5 bases or fewer left out) 90.0%
+sv-hprc | wrong, reads missing | low and deciding syncmers | reads with the first 12 bases of an adapter 1404: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 43 56 72 94 124 | aligned to the region up to its end (5 bases or fewer left out) 92.7%
+sv-hgsvc | right | reads with 12 bases of the adapter: 101954 of 2269225 reads with differences over a low syncmer (4.49%), 297 of 20862 over a low and deciding one (1.42%), 319859 of 174668201 other recruited reads (0.18%) | decoy 0.266% and 0.500% | of 97446 such reads over a low syncmer with their mate among the recruited reads, 69690 (71.5%) have a mate with the adapter
+sv-hgsvc | wrong, other cause | reads with 12 bases of the adapter: 574 of 11011 reads with differences over a low syncmer (5.21%), 334 of 3842 over a low and deciding one (8.69%), 1706 of 1104459 other recruited reads (0.15%) | decoy 0.354% and 0.464% | of 554 such reads over a low syncmer with their mate among the recruited reads, 386 (69.7%) have a mate with the adapter
+sv-hgsvc | wrong, reads missing | reads with 12 bases of the adapter: 13319 of 236812 reads with differences over a low syncmer (5.62%), 3652 of 50213 over a low and deciding one (7.27%), 29768 of 15245829 other recruited reads (0.20%) | decoy 0.282% and 0.385% | of 12798 such reads over a low syncmer with their mate among the recruited reads, 9056 (70.8%) have a mate with the adapter
+sv-hgsvc | median length of the DNA fragments of a person: median of the 63 people 439 bases, smallest 412, largest 481
+sv-hgsvc | right | low syncmers | reads with the first 12 bases of an adapter 66278: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 45 61 80 103 129 | aligned to the region up to its end (5 bases or fewer left out) 90.7%
+sv-hgsvc | right | low and deciding syncmers | reads with the first 12 bases of an adapter 174: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 42 55 70 92 123 | aligned to the region up to its end (5 bases or fewer left out) 89.7%
+sv-hgsvc | wrong, other cause | low syncmers | reads with the first 12 bases of an adapter 378: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 43 58 73 98 124 | aligned to the region up to its end (5 bases or fewer left out) 95.8%
+sv-hgsvc | wrong, other cause | low and deciding syncmers | reads with the first 12 bases of an adapter 205: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 46 65 76 101 126 | aligned to the region up to its end (5 bases or fewer left out) 96.6%
+sv-hgsvc | wrong, reads missing | low syncmers | reads with the first 12 bases of an adapter 8451: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 61 81 103 130 | aligned to the region up to its end (5 bases or fewer left out) 90.2%
+sv-hgsvc | wrong, reads missing | low and deciding syncmers | reads with the first 12 bases of an adapter 2371: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 59 78 99 127 | aligned to the region up to its end (5 bases or fewer left out) 91.5%
+cmrg-new | right | reads with 12 bases of the adapter: 162722 of 3438113 reads with differences over a low syncmer (4.73%), 52192 of 1001336 over a low and deciding one (5.21%), 273056 of 108701867 other recruited reads (0.25%) | decoy 0.382% and 0.675% | of 156072 such reads over a low syncmer with their mate among the recruited reads, 112524 (72.1%) have a mate with the adapter
+cmrg-new | wrong, other cause | reads with 12 bases of the adapter: 4009 of 57023 reads with differences over a low syncmer (7.03%), 1192 of 16326 over a low and deciding one (7.30%), 6384 of 2089965 other recruited reads (0.31%) | decoy 0.512% and 0.684% | of 3756 such reads over a low syncmer with their mate among the recruited reads, 2792 (74.3%) have a mate with the adapter
+cmrg-new | wrong, reads missing | reads with 12 bases of the adapter: 29596 of 538709 reads with differences over a low syncmer (5.49%), 11782 of 163659 over a low and deciding one (7.20%), 52254 of 18875261 other recruited reads (0.28%) | decoy 0.370% and 0.682% | of 28259 such reads over a low syncmer with their mate among the recruited reads, 20296 (71.8%) have a mate with the adapter
+cmrg-new | median length of the DNA fragments of a person: median of the 34 people 453 bases, smallest 437, largest 462
+cmrg-new | right | low syncmers | reads with the first 12 bases of an adapter 105088: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 45 63 82 105 130 | aligned to the region up to its end (5 bases or fewer left out) 89.1%
+cmrg-new | right | low and deciding syncmers | reads with the first 12 bases of an adapter 33594: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 60 77 100 128 | aligned to the region up to its end (5 bases or fewer left out) 92.6%
+cmrg-new | wrong, other cause | low syncmers | reads with the first 12 bases of an adapter 2643: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 45 60 78 102 129 | aligned to the region up to its end (5 bases or fewer left out) 89.4%
+cmrg-new | wrong, other cause | low and deciding syncmers | reads with the first 12 bases of an adapter 783: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 43 57 71 92 125 | aligned to the region up to its end (5 bases or fewer left out) 94.1%
+cmrg-new | wrong, reads missing | low syncmers | reads with the first 12 bases of an adapter 19167: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 45 60 79 102 129 | aligned to the region up to its end (5 bases or fewer left out) 89.4%
+cmrg-new | wrong, reads missing | low and deciding syncmers | reads with the first 12 bases of an adapter 7713: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 57 72 95 124 | aligned to the region up to its end (5 bases or fewer left out) 94.5%
+sv-new | right | reads with 12 bases of the adapter: 16860 of 1998948 reads with differences over a low syncmer (0.84%), 5208 of 672237 over a low and deciding one (0.77%), 131609 of 87420578 other recruited reads (0.15%) | decoy 0.371% and 0.505% | of 16124 such reads over a low syncmer with their mate among the recruited reads, 10164 (63.0%) have a mate with the adapter
+sv-new | wrong, other cause | reads with 12 bases of the adapter: 878 of 157737 reads with differences over a low syncmer (0.56%), 111 of 60290 over a low and deciding one (0.18%), 11014 of 8044495 other recruited reads (0.14%) | decoy 0.399% and 0.527% | of 844 such reads over a low syncmer with their mate among the recruited reads, 563 (66.7%) have a mate with the adapter
+sv-new | wrong, reads missing | reads with 12 bases of the adapter: 14424 of 1527202 reads with differences over a low syncmer (0.94%), 4561 of 574414 over a low and deciding one (0.79%), 118332 of 79457519 other recruited reads (0.15%) | decoy 0.361% and 0.491% | of 13815 such reads over a low syncmer with their mate among the recruited reads, 8909 (64.5%) have a mate with the adapter
+sv-new | median length of the DNA fragments of a person: median of the 57 people 438 bases, smallest 411, largest 481
+sv-new | right | low syncmers | reads with the first 12 bases of an adapter 9844: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 45 63 83 109 132 | aligned to the region up to its end (5 bases or fewer left out) 87.4%
+sv-new | right | low and deciding syncmers | reads with the first 12 bases of an adapter 3050: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 43 58 77 102 130 | aligned to the region up to its end (5 bases or fewer left out) 92.3%
+sv-new | wrong, other cause | low syncmers | reads with the first 12 bases of an adapter 517: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 51 73 96 116 134 | aligned to the region up to its end (5 bases or fewer left out) 78.9%
+sv-new | wrong, other cause | low and deciding syncmers | reads with the first 12 bases of an adapter 56: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 55 77 103 116 129 | aligned to the region up to its end (5 bases or fewer left out) 73.2%
+sv-new | wrong, reads missing | low syncmers | reads with the first 12 bases of an adapter 8788: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 45 62 82 107 132 | aligned to the region up to its end (5 bases or fewer left out) 86.7%
+sv-new | wrong, reads missing | low and deciding syncmers | reads with the first 12 bases of an adapter 2750: length of the DNA fragment, 5, 25, 50, 75, 95% of the reads 44 59 75 99 130 | aligned to the region up to its end (5 bases or fewer left out) 92.5%

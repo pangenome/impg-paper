@@ -1,0 +1,6 @@
+check on panel sequences: features 4361358 with the same copies 4099888
+cmrg-new 519 {'reads missing': 246, 'the score prefers the magnet with perfect reads': 194, 'extra reads': 28, 'small deviations of the depth': 23, 'either': 12, 'no scored difference': 10, 'both': 5, 'no true pair among the candidates': 1}
+   people x regions 481 | short syncmers of the best panel pair 10933 that the person does not have 3521 | extra syncmers of the magnet 2341 that the person has 2052
+sv-new 173 {'the score prefers the magnet with perfect reads': 131, 'reads missing': 17, 'extra reads': 16, 'either': 5, 'small deviations of the depth': 4}
+   people x regions 171 | short syncmers of the best panel pair 41397 that the person does not have 19561 | extra syncmers of the magnet 21361 that the person has 15050
+done 101 s

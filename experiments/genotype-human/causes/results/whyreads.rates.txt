@@ -1,0 +1,44 @@
+cmrg-hprc | wrong, reads missing | reads of the place | low syncmers: aligned bases 74906619, substitutions, insertions, deletions per 1,000 bases 19.55 0.12 0.14 | first half of the read 12.38 0.12 0.14 | second half 30.33 0.13 0.14
+cmrg-hprc | wrong, reads missing | reads of the place | other syncmers: aligned bases 1124238399, substitutions, insertions, deletions per 1,000 bases 2.76 0.01 0.01 | first half of the read 1.70 0.01 0.01 | second half 3.82 0.01 0.01
+cmrg-hprc | wrong, reads missing | reads of another place | low syncmers: aligned bases 1958950, substitutions, insertions, deletions per 1,000 bases 57.47 3.59 3.59 | first half of the read 52.23 3.28 3.34 | second half 66.47 4.13 4.03
+cmrg-hprc | wrong, reads missing | reads of another place | other syncmers: aligned bases 165637, substitutions, insertions, deletions per 1,000 bases 62.44 0.82 1.01 | first half of the read 35.62 0.93 1.26 | second half 89.78 0.70 0.77
+cmrg-hprc | wrong, reads missing | reads of the place: more substitutions per base over the low syncmers in 38 of 38 people, median ratio 7.7, smallest 4.4
+cmrg-hprc | right | reads of the place | low syncmers: aligned bases 54913827, substitutions, insertions, deletions per 1,000 bases 17.99 0.11 0.12 | first half of the read 11.36 0.11 0.12 | second half 27.31 0.11 0.12
+cmrg-hprc | right | reads of the place | other syncmers: aligned bases 951086108, substitutions, insertions, deletions per 1,000 bases 2.62 0.01 0.01 | first half of the read 1.61 0.01 0.01 | second half 3.64 0.01 0.01
+cmrg-hprc | right | reads of another place | low syncmers: aligned bases 1296114, substitutions, insertions, deletions per 1,000 bases 55.24 4.49 4.50 | first half of the read 50.99 3.89 4.28 | second half 62.14 5.47 4.86
+cmrg-hprc | right | reads of another place | other syncmers: aligned bases 169362, substitutions, insertions, deletions per 1,000 bases 60.83 1.52 1.67 | first half of the read 36.18 1.75 1.81 | second half 85.37 1.30 1.52
+cmrg-hprc | right | reads of the place: more substitutions per base over the low syncmers in 38 of 38 people, median ratio 7.3, smallest 4.1
+cmrg-hprc | reads with differences over a low syncmer 837995, of another place 41885 | sample-regions left out 6
+cmrg-hgsvc | wrong, reads missing | reads of the place | low syncmers: aligned bases 135968037, substitutions, insertions, deletions per 1,000 bases 19.79 0.12 0.21 | first half of the read 12.44 0.11 0.21 | second half 30.82 0.13 0.23
+cmrg-hgsvc | wrong, reads missing | reads of the place | other syncmers: aligned bases 1935004699, substitutions, insertions, deletions per 1,000 bases 3.10 0.01 0.01 | first half of the read 1.85 0.01 0.01 | second half 4.36 0.01 0.01
+cmrg-hgsvc | wrong, reads missing | reads of another place | low syncmers: aligned bases 3118868, substitutions, insertions, deletions per 1,000 bases 56.06 3.21 3.12 | first half of the read 51.60 2.81 2.92 | second half 64.27 3.94 3.48
+cmrg-hgsvc | wrong, reads missing | reads of another place | other syncmers: aligned bases 379723, substitutions, insertions, deletions per 1,000 bases 60.87 0.80 1.34 | first half of the read 35.71 0.96 1.74 | second half 85.93 0.65 0.95
+cmrg-hgsvc | wrong, reads missing | reads of the place: more substitutions per base over the low syncmers in 63 of 63 people, median ratio 6.8, smallest 3.2
+cmrg-hgsvc | right | reads of the place | low syncmers: aligned bases 102859533, substitutions, insertions, deletions per 1,000 bases 19.00 0.11 0.18 | first half of the read 11.87 0.11 0.18 | second half 29.04 0.12 0.19
+cmrg-hgsvc | right | reads of the place | other syncmers: aligned bases 1654940996, substitutions, insertions, deletions per 1,000 bases 3.13 0.01 0.01 | first half of the read 1.90 0.01 0.01 | second half 4.38 0.01 0.01
+cmrg-hgsvc | right | reads of another place | low syncmers: aligned bases 2165209, substitutions, insertions, deletions per 1,000 bases 53.16 3.16 3.72 | first half of the read 50.18 2.80 3.44 | second half 58.36 3.79 4.21
+cmrg-hgsvc | right | reads of another place | other syncmers: aligned bases 367630, substitutions, insertions, deletions per 1,000 bases 63.78 1.37 1.89 | first half of the read 39.32 1.51 2.34 | second half 88.60 1.22 1.44
+cmrg-hgsvc | right | reads of the place: more substitutions per base over the low syncmers in 63 of 63 people, median ratio 6.3, smallest 3.0
+cmrg-hgsvc | reads with differences over a low syncmer 1580201, of another place 77480 | sample-regions left out 22
+sv-hprc | wrong, reads missing | reads of the place | low syncmers: aligned bases 36101599, substitutions, insertions, deletions per 1,000 bases 9.26 0.14 0.15 | first half of the read 6.42 0.14 0.16 | second half 12.44 0.14 0.14
+sv-hprc | wrong, reads missing | reads of the place | other syncmers: aligned bases 678199668, substitutions, insertions, deletions per 1,000 bases 3.37 0.03 0.04 | first half of the read 2.34 0.04 0.05 | second half 4.40 0.03 0.04
+sv-hprc | wrong, reads missing | reads of another place | low syncmers: aligned bases 8695420, substitutions, insertions, deletions per 1,000 bases 22.64 1.39 1.70 | first half of the read 21.92 1.49 1.77 | second half 23.38 1.29 1.63
+sv-hprc | wrong, reads missing | reads of another place | other syncmers: aligned bases 3048651, substitutions, insertions, deletions per 1,000 bases 9.57 0.20 0.35 | first half of the read 7.04 0.19 0.37 | second half 12.08 0.21 0.34
+sv-hprc | wrong, reads missing | reads of the place: more substitutions per base over the low syncmers in 33 of 33 people, median ratio 2.3, smallest 1.6
+sv-hprc | right | reads of the place | low syncmers: aligned bases 16372706, substitutions, insertions, deletions per 1,000 bases 11.31 0.10 0.12 | first half of the read 7.43 0.10 0.12 | second half 15.85 0.10 0.11
+sv-hprc | right | reads of the place | other syncmers: aligned bases 413575257, substitutions, insertions, deletions per 1,000 bases 2.65 0.02 0.02 | first half of the read 1.78 0.02 0.02 | second half 3.53 0.02 0.02
+sv-hprc | right | reads of another place | low syncmers: aligned bases 1609149, substitutions, insertions, deletions per 1,000 bases 35.59 2.17 2.30 | first half of the read 35.56 2.31 2.29 | second half 35.62 2.02 2.32
+sv-hprc | right | reads of another place | other syncmers: aligned bases 616735, substitutions, insertions, deletions per 1,000 bases 30.46 0.60 0.94 | first half of the read 26.84 0.61 0.98 | second half 34.02 0.59 0.90
+sv-hprc | right | reads of the place: more substitutions per base over the low syncmers in 31 of 31 people, median ratio 4.2, smallest 1.6
+sv-hprc | reads with differences over a low syncmer 296125, of another place 134267 | sample-regions left out 0
+sv-hgsvc | wrong, reads missing | reads of the place | low syncmers: aligned bases 94896058, substitutions, insertions, deletions per 1,000 bases 9.57 0.11 0.17 | first half of the read 6.40 0.11 0.18 | second half 13.16 0.11 0.15
+sv-hgsvc | wrong, reads missing | reads of the place | other syncmers: aligned bases 1750574928, substitutions, insertions, deletions per 1,000 bases 3.44 0.03 0.04 | first half of the read 2.28 0.03 0.04 | second half 4.60 0.03 0.03
+sv-hgsvc | wrong, reads missing | reads of another place | low syncmers: aligned bases 23022527, substitutions, insertions, deletions per 1,000 bases 20.22 0.92 1.55 | first half of the read 19.11 0.98 1.62 | second half 21.36 0.87 1.48
+sv-hgsvc | wrong, reads missing | reads of another place | other syncmers: aligned bases 11823004, substitutions, insertions, deletions per 1,000 bases 7.25 0.11 0.15 | first half of the read 4.23 0.12 0.16 | second half 10.28 0.10 0.14
+sv-hgsvc | wrong, reads missing | reads of the place: more substitutions per base over the low syncmers in 61 of 61 people, median ratio 2.6, smallest 1.6
+sv-hgsvc | right | reads of the place | low syncmers: aligned bases 36072906, substitutions, insertions, deletions per 1,000 bases 13.70 0.10 0.18 | first half of the read 8.80 0.10 0.19 | second half 19.76 0.10 0.17
+sv-hgsvc | right | reads of the place | other syncmers: aligned bases 890355178, substitutions, insertions, deletions per 1,000 bases 2.79 0.01 0.01 | first half of the read 1.71 0.01 0.01 | second half 3.88 0.01 0.01
+sv-hgsvc | right | reads of another place | low syncmers: aligned bases 1465673, substitutions, insertions, deletions per 1,000 bases 33.38 1.57 2.65 | first half of the read 33.26 1.53 2.59 | second half 33.53 1.64 2.73
+sv-hgsvc | right | reads of another place | other syncmers: aligned bases 519060, substitutions, insertions, deletions per 1,000 bases 25.71 0.45 0.38 | first half of the read 16.45 0.52 0.48 | second half 34.28 0.39 0.29
+sv-hgsvc | right | reads of the place: more substitutions per base over the low syncmers in 50 of 50 people, median ratio 4.7, smallest 1.9
+sv-hgsvc | reads with differences over a low syncmer 663440, of another place 265218 | sample-regions left out 3

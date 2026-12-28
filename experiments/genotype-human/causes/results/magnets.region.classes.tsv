@@ -1,0 +1,844 @@
+gene	region	test	program	class	wrong_haplotypes_on_magnets
+MUC1	chr1_155184370_155194793	cmrg-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	112
+USP14	chr18_68526_280967	sv-hgsvc	wfmash	extra reads, over 5 times the expected on one piece	97
+PHKG2	chr16_30748293_30761591	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	88
+MUC1	chr1_155184370_155194793	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	82
+ORC6	chr16_46689018_46699019	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	79
+ORC6	chr16_46689018_46699019	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	79
+INPP5E	chr9_136428432_136439870	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	65
+USP14	chr18_68526_280967	sv-hprc	FastGA	extra reads, over 5 times the expected on one piece	62
+MPG	chr16_76429_86429	cmrg-hgsvc	wfmash	extra reads, the magnet is over twice the median length	60
+GCSH	chr16_81081641_81096825	cmrg-hgsvc	SYNG	extra reads, over 5 times the expected on one piece	59
+USP14	chr18_68526_280967	sv-hprc	COSIGT	extra reads, over 5 times the expected on one piece	59
+FCGR2B	chr1_161649046_161681047	cmrg-hgsvc	wfmash	extra reads, the magnet is over twice the median length	57
+HBM	chr16_152245_166764	cmrg-hgsvc	wfmash	extra reads, the magnet is over twice the median length	57
+MPG	chr16_76429_86429	cmrg-hgsvc	FastGA	extra reads, the magnet is over twice the median length	57
+ORC6	chr16_46689018_46699019	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	55
+HBM	chr16_152245_166764	cmrg-hgsvc	FastGA	extra reads, the magnet is over twice the median length	54
+MUC1	chr1_155184370_155194793	cmrg-hgsvc	wfmash	extra reads, other	53
+HYAL1	chr3_50299522_50314898	cmrg-hgsvc	COSIGT	extra reads, other	51
+P2RX5	chr17_3672199_3696240	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	50
+C1QTNF3	chr5_33974170_34186479	sv-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	47
+GPIHBP1	chr8_143204801_143220980	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	47
+GPIHBP1	chr8_143204801_143220980	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	46
+ORC6	chr16_46689018_46699019	cmrg-new	FastGA	same score as a right pair, the first name wins	46
+ORC6	chr16_46689018_46699019	cmrg-new	wfmash	same score as a right pair, the first name wins	46
+CANT1	chr17_78991716_79010392	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	45
+MUC1	chr1_155184370_155194793	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	45
+PHKG2	chr16_30748293_30761591	cmrg-new	COSIGT	reads missing on pieces that the magnet lacks	45
+PROZ	chr13_113158637_113172386	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	45
+USP14	chr18_68526_280967	sv-new	FastGA	extra reads, over 5 times the expected on one piece	45
+PHKG2	chr16_30748293_30761591	cmrg-hgsvc	wfmash	extra reads, other	44
+PHKG2	chr16_30748293_30761591	cmrg-hgsvc	FastGA	extra reads, other	43
+USP14	chr18_68526_280967	sv-hgsvc	COSIGT	extra reads, over 5 times the expected on one piece	41
+INPP5E	chr9_136428432_136439870	cmrg-new	SYNG	reads missing on pieces that the magnet lacks	40
+MUC2	chr11_1074875_1110511	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	40
+TM4SF19	chr3_196317962_196338503	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	40
+MUC1	chr1_155184370_155194793	cmrg-hgsvc	FastGA	extra reads, other	39
+ORC6	chr16_46689018_46699019	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	39
+HYAL1	chr3_50299522_50314898	cmrg-hgsvc	FastGA	extra reads, other	38
+INPP5E	chr9_136428432_136439870	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	38
+ORC6	chr16_46689018_46699019	cmrg-hprc	FastGA	same score as a right pair, the first name wins	38
+ORC6	chr16_46689018_46699019	cmrg-hprc	wfmash	same score as a right pair, the first name wins	38
+POTEH	chr22_15326560_15928214	sv-hgsvc	FastGA	extra reads, other	38
+GALR1	chr18_77249848_77278080	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	37
+POTEH	chr22_15326560_15928214	sv-hgsvc	wfmash	extra reads, other	37
+POTEH	chr22_15326560_15928214	sv-hprc	wfmash	extra reads, other	37
+RPN1	chr3_128619528_128681102	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	37
+CYP2W1	chr7_980198_991411	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	36
+DSPP	chr4_87607701_87618237	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	36
+MPG	chr16_76429_86429	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	36
+NOD1	chr7_30424527_30478821	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	36
+ORC6	chr16_46689018_46699019	cmrg-new	COSIGT	same score as a right pair, the first name wins	36
+CYP2W1	chr7_980198_991411	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	35
+CYP2W1	chr7_980198_991411	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	35
+CYP4F3	chr19_15640638_15665789	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	35
+CYP4F3	chr19_15640638_15665789	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	35
+FSCN2	chr17_81527763_81537763	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	35
+FSCN2	chr17_81527763_81537763	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	35
+USP14	chr18_68526_280967	sv-new	COSIGT	extra reads, over 5 times the expected on one piece	35
+DSPP	chr4_87607701_87618237	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	34
+POTEH	chr22_15326560_15928214	sv-hprc	FastGA	extra reads, other	34
+MUC1	chr1_155184370_155194793	cmrg-new	COSIGT	the magnet wins also with error-free reads, new person	33
+TNNI3	chr19_55149314_55160337	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	33
+CYP4F3	chr19_15640638_15665789	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	32
+FCGR2B	chr1_161649046_161681047	cmrg-hgsvc	COSIGT	missing or extra reads, repairing one of them is enough	32
+GOLGA6L10	chr15_82245249_82528509	sv-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	32
+HYAL1	chr3_50299522_50314898	cmrg-hgsvc	wfmash	extra reads, other	32
+MUC1	chr1_155184370_155194793	cmrg-hprc	FastGA	same score as a right pair, the first name wins	32
+MUC1	chr1_155184370_155194793	cmrg-hprc	wfmash	same score as a right pair, the first name wins	32
+LMNB2	chr19_2425625_2462270	cmrg-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	31
+NPSR1	chr7_34756140_34974163	sv-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	31
+DSPP	chr4_87607701_87618237	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	30
+FCGR2B	chr1_161649046_161681047	cmrg-hgsvc	FastGA	missing or extra reads, repairing one of them is enough	30
+FLAD1	chr1_154983224_154993225	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	30
+FLAD1	chr1_154983224_154993225	cmrg-hprc	FastGA	same score as a right pair, the first name wins	30
+FLAD1	chr1_154983224_154993225	cmrg-hprc	wfmash	same score as a right pair, the first name wins	30
+PHKG2	chr16_30748293_30761591	cmrg-hprc	COSIGT	reads missing on pieces that the magnet lacks	30
+PHKG2	chr16_30748293_30761591	cmrg-new	FastGA	extra reads, other	30
+PHKG2	chr16_30748293_30761591	cmrg-new	wfmash	extra reads, other	30
+POTEH	chr22_15326560_15928214	sv-hprc	SYNG	extra reads, other	30
+DSPP	chr4_87607701_87618237	cmrg-hprc	FastGA	same score as a right pair, the first name wins	29
+DSPP	chr4_87607701_87618237	cmrg-hprc	wfmash	same score as a right pair, the first name wins	29
+FLAD1	chr1_154983224_154993225	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	29
+FLAD1	chr1_154983224_154993225	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	29
+MUC2	chr11_1074875_1110511	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	29
+PEX5	chr12_7188685_7218574	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	29
+PEX5	chr12_7188685_7218574	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	29
+SH2B1	chr16_28846421_28874212	cmrg-hprc	FastGA	same score as a right pair, the first name wins	29
+SH2B1	chr16_28846421_28874212	cmrg-hprc	wfmash	same score as a right pair, the first name wins	29
+DSPP	chr4_87607701_87618237	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	28
+FLAD1	chr1_154983224_154993225	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	28
+MLPH	chr2_237485123_237555782	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	28
+P2RX2	chr12_132615085_132625582	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	28
+POTEH	chr22_15326560_15928214	sv-hgsvc	SYNG	extra reads, other	28
+SLC22A12	chr11_64590641_64602353	cmrg-hgsvc	COSIGT	extra reads, other	28
+TNNI3	chr19_55149314_55160337	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	28
+BLOC1S3	chr19_45178638_45217668	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	27
+CBS	chr21_43034066_43189189	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	27
+COX14	chr12_50110926_50121939	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	27
+COX14	chr12_50110926_50121939	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	27
+COX14	chr12_50110926_50121939	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	27
+GCSH	chr16_81081641_81096825	cmrg-new	SYNG	extra reads, over 5 times the expected on one piece	27
+INPP5E	chr9_136428432_136439870	cmrg-hprc	FastGA	same score as a right pair, the first name wins	27
+INPP5E	chr9_136428432_136439870	cmrg-hprc	wfmash	same score as a right pair, the first name wins	27
+P2RX2	chr12_132615085_132625582	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	27
+P2RX2	chr12_132615085_132625582	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	27
+P2RX5	chr17_3672199_3696240	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	27
+SLC6A3	chr5_1391959_1445440	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	27
+TNNI3	chr19_55149314_55160337	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	27
+HBM	chr16_152245_166764	cmrg-hgsvc	FastGA	extra reads, other	26
+INPP5E	chr9_136428432_136439870	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	26
+PROZ	chr13_113158637_113172386	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	26
+PROZ	chr13_113158637_113172386	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	26
+SBK3	chr19_55536699_55550317	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	26
+HSD11B2	chr16_67429102_67439103	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	25
+HYAL1	chr3_50299522_50314898	cmrg-new	COSIGT	extra reads, other	25
+MPG	chr16_76429_86429	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	25
+POTEH	chr22_15326560_15928214	sv-hgsvc	COSIGT	missing or extra reads, repairing one of them is enough	25
+PROZ	chr13_113158637_113172386	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	25
+USP14	chr18_68526_280967	sv-hgsvc	FastGA	extra reads, over 5 times the expected on one piece	25
+ESRRA	chr11_64305326_64317990	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	24
+ESRRA	chr11_64305326_64317990	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	24
+ETHE1	chr19_43504943_43527249	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	24
+GPIHBP1	chr8_143204801_143220980	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	24
+INPP5E	chr9_136428432_136439870	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	24
+INPP5E	chr9_136428432_136439870	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	24
+SH2B1	chr16_28846421_28874212	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	24
+CYP2W1	chr7_980198_991411	cmrg-new	FastGA	same score as a right pair, the first name wins	23
+CYP2W1	chr7_980198_991411	cmrg-new	wfmash	same score as a right pair, the first name wins	23
+ESRRA	chr11_64305326_64317990	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	23
+JAG2	chr14_105140519_105169057	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	23
+MASP2	chr1_11026523_11047239	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	23
+MASP2	chr1_11026523_11047239	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	23
+OPRL1	chr20_64080064_64100643	cmrg-hprc	FastGA	same score as a right pair, the first name wins	23
+SBK3	chr19_55536699_55550317	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	23
+TM4SF19	chr3_196317962_196338503	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	23
+TM4SF19	chr3_196317962_196338503	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	23
+TRAPPC10	chr21_44012309_44254222	cmrg-hgsvc	COSIGT	missing or extra reads, repairing one of them is enough	23
+CYP2W1	chr7_980198_991411	cmrg-new	COSIGT	same score as a right pair, the first name wins	22
+DNMT3L	chr21_44094498_44262236	cmrg-hgsvc	COSIGT	missing or extra reads, repairing one of them is enough	22
+OPRL1	chr20_64080064_64100643	cmrg-hprc	wfmash	same score as a right pair, the first name wins	22
+PKN3	chr9_128702503_128720916	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	22
+SEMG1	chr20_45199479_45218502	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	22
+SPI1	chr11_47354860_47378547	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	22
+TCF3	chr19_1608834_1653131	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	22
+CBR3	chr21_36134856_36146562	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	21
+CBR3	chr21_36134856_36146562	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	21
+FSCN2	chr17_81527763_81537763	cmrg-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	21
+GALR1	chr18_77249848_77278080	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	21
+P2RX2	chr12_132615085_132625582	cmrg-new	wfmash	same score as a right pair, the first name wins	21
+P2RX5	chr17_3672199_3696240	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	21
+P2RX5	chr17_3672199_3696240	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	21
+P2RX5	chr17_3672199_3696240	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	21
+SEMG1	chr20_45199479_45218502	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	21
+SLC22A12	chr11_64590641_64602353	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	21
+CANT1	chr17_78991716_79010392	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	20
+CANT1	chr17_78991716_79010392	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	20
+FCGR2B	chr1_161649046_161681047	cmrg-hprc	COSIGT	missing or extra reads, repairing one of them is enough	20
+GOLGA6L10	chr15_82245249_82528509	sv-hgsvc	COSIGT	missing and extra reads, both must be repaired	20
+MUC1	chr1_155184370_155194793	cmrg-hprc	COSIGT	the magnet wins also with error-free reads, person of the panel	20
+NOD1	chr7_30424527_30478821	cmrg-new	COSIGT	reads missing on pieces that the magnet lacks	20
+P2RX2	chr12_132615085_132625582	cmrg-new	FastGA	same score as a right pair, the first name wins	20
+PROZ	chr13_113158637_113172386	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	20
+CANT1	chr17_78991716_79010392	cmrg-new	SYNG	reads missing on pieces that the magnet lacks	19
+COX14	chr12_50110926_50121939	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	19
+COX14	chr12_50110926_50121939	cmrg-hprc	FastGA	same score as a right pair, the first name wins	19
+COX14	chr12_50110926_50121939	cmrg-hprc	wfmash	same score as a right pair, the first name wins	19
+COX14	chr12_50110926_50121939	cmrg-new	FastGA	same score as a right pair, the first name wins	19
+COX14	chr12_50110926_50121939	cmrg-new	wfmash	same score as a right pair, the first name wins	19
+FSCN2	chr17_81527763_81537763	cmrg-hprc	COSIGT	the magnet wins also with error-free reads, person of the panel	19
+FSCN2	chr17_81527763_81537763	cmrg-hprc	FastGA	same score as a right pair, the first name wins	19
+GPIHBP1	chr8_143204801_143220980	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	19
+HBM	chr16_152245_166764	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	19
+HLA-F	chr6_29711814_29738528	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	19
+HLA-F	chr6_29711814_29738528	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	19
+HLA-F	chr6_29711814_29738528	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	19
+KCNV2	chr9_2716310_2730037	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	19
+MASP2	chr1_11026523_11047239	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	19
+MUC6	chr11_1012823_1036718	cmrg-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	19
+P2RX2	chr12_132615085_132625582	cmrg-new	COSIGT	same score as a right pair, the first name wins	19
+PROZ	chr13_113158637_113172386	cmrg-hprc	FastGA	same score as a right pair, the first name wins	19
+PROZ	chr13_113158637_113172386	cmrg-hprc	wfmash	same score as a right pair, the first name wins	19
+SEMG1	chr20_45199479_45218502	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	19
+SLC22A12	chr11_64590641_64602353	cmrg-hgsvc	wfmash	extra reads, other	19
+SLC22A12	chr11_64590641_64602353	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	19
+TRAPPC10	chr21_44012309_44254222	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	19
+CBR3	chr21_36134856_36146562	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	18
+COX14	chr12_50110926_50121939	cmrg-new	COSIGT	same score as a right pair, the first name wins	18
+CYP4F3	chr19_15640638_15665789	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	18
+CYP4F3	chr19_15640638_15665789	cmrg-hprc	FastGA	same score as a right pair, the first name wins	18
+CYP4F3	chr19_15640638_15665789	cmrg-hprc	wfmash	same score as a right pair, the first name wins	18
+DSPP	chr4_87607701_87618237	cmrg-new	COSIGT	same score as a right pair, the first name wins	18
+DSPP	chr4_87607701_87618237	cmrg-new	wfmash	same score as a right pair, the first name wins	18
+FCGR2B	chr1_161649046_161681047	cmrg-new	wfmash	extra reads, the magnet is over twice the median length	18
+FSCN2	chr17_81527763_81537763	cmrg-hprc	wfmash	same score as a right pair, the first name wins	18
+GPIHBP1	chr8_143204801_143220980	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	18
+KCNV2	chr9_2716310_2730037	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	18
+KCNV2	chr9_2716310_2730037	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	18
+KLF11	chr2_10042741_10054836	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	18
+MPG	chr16_76429_86429	cmrg-hprc	FastGA	same score as a right pair, the first name wins	18
+MPG	chr16_76429_86429	cmrg-hprc	wfmash	same score as a right pair, the first name wins	18
+MUC1	chr1_155184370_155194793	cmrg-new	SYNG	the magnet wins also with error-free reads, new person	18
+MUC20	chr3_195714628_195747397	cmrg-hgsvc	FastGA	extra reads, other	18
+NPSR1	chr7_34756140_34974163	sv-new	COSIGT	reads missing on pieces that the magnet lacks	18
+OPRL1	chr20_64080064_64100643	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	18
+ORC6	chr16_46689018_46699019	cmrg-hgsvc	COSIGT	unknown	18
+P2RX2	chr12_132615085_132625582	cmrg-hprc	FastGA	same score as a right pair, the first name wins	18
+P2RX2	chr12_132615085_132625582	cmrg-hprc	wfmash	same score as a right pair, the first name wins	18
+POTEH	chr22_15326560_15928214	sv-hgsvc	SYNG	missing or extra reads, repairing one of them is enough	18
+POTEH	chr22_15326560_15928214	sv-new	wfmash	extra reads, other	18
+PROZ	chr13_113158637_113172386	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	18
+SBK3	chr19_55536699_55550317	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	18
+SLC22A12	chr11_64590641_64602353	cmrg-hgsvc	FastGA	extra reads, other	18
+SLC22A12	chr11_64590641_64602353	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	18
+VKORC1	chr16_31088411_31106221	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	18
+C1QTNF3	chr5_33974170_34186479	sv-hgsvc	FastGA	reads missing on pieces that the magnet lacks	17
+C1QTNF3	chr5_33974170_34186479	sv-hprc	COSIGT	reads missing on pieces that the magnet lacks	17
+CBS	chr21_43034066_43189189	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	17
+CCSER1	chr4_90857526_91078580	sv-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	17
+CLEC18B	chr16_74196911_74614948	sv-hgsvc	FastGA	reads missing on pieces that the magnet lacks	17
+DNMT3L	chr21_44094498_44262236	cmrg-hgsvc	FastGA	missing or extra reads, repairing one of them is enough	17
+DNMT3L	chr21_44094498_44262236	cmrg-hgsvc	wfmash	missing or extra reads, repairing one of them is enough	17
+ETHE1	chr19_43504943_43527249	cmrg-new	COSIGT	reads missing on pieces that the magnet lacks	17
+FCGR2B	chr1_161649046_161681047	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	17
+FUT1	chr19_48746700_48757222	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	17
+FUT1	chr19_48746700_48757222	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	17
+FUT1	chr19_48746700_48757222	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	17
+GDF3	chr12_7685571_7705950	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	17
+GOLGA6L10	chr15_82245249_82528509	sv-hprc	COSIGT	reads missing on pieces that the magnet lacks	17
+GPIHBP1	chr8_143204801_143220980	cmrg-hprc	wfmash	same score as a right pair, the first name wins	17
+GRIN1	chr9_137138716_137168756	cmrg-new	FastGA	same score as a right pair, the first name wins	17
+GRIN1	chr9_137138716_137168756	cmrg-new	wfmash	same score as a right pair, the first name wins	17
+HYAL1	chr3_50299522_50314898	cmrg-new	FastGA	extra reads, other	17
+KLF11	chr2_10042741_10054836	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	17
+MASP2	chr1_11026523_11047239	cmrg-new	COSIGT	same score as a right pair, the first name wins	17
+MASP2	chr1_11026523_11047239	cmrg-new	wfmash	same score as a right pair, the first name wins	17
+MLPH	chr2_237485123_237555782	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	17
+MUC15	chr11_26558688_26572263	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	17
+P2RX2	chr12_132615085_132625582	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	17
+POTEH	chr22_15326560_15928214	sv-new	FastGA	extra reads, other	17
+RPN1	chr3_128619528_128681102	cmrg-new	COSIGT	reads missing on pieces that the magnet lacks	17
+CLEC18B	chr16_74196911_74614948	sv-hgsvc	wfmash	reads missing on pieces that the magnet lacks	16
+DRD4	chr11_627187_643988	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	16
+EEF1A2	chr20_63488014_63499185	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	16
+EEF1A2	chr20_63488014_63499185	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	16
+EEF1A2	chr20_63488014_63499185	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	16
+GALT	chr9_34638133_34651035	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	16
+HBM	chr16_152245_166764	cmrg-new	FastGA	extra reads, the magnet is over twice the median length	16
+KRTAP1-1	chr17_41035995_41066432	cmrg-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	16
+MPG	chr16_76429_86429	cmrg-hgsvc	wfmash	extra reads, other	16
+MUC15	chr11_26558688_26572263	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	16
+MUC15	chr11_26558688_26572263	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	16
+OPRL1	chr20_64080064_64100643	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	16
+P2RX5	chr17_3672199_3696240	cmrg-hprc	FastGA	same score as a right pair, the first name wins	16
+P2RX5	chr17_3672199_3696240	cmrg-hprc	wfmash	same score as a right pair, the first name wins	16
+POTEH	chr22_15326560_15928214	sv-new	SYNG	extra reads, other	16
+TCF3	chr19_1608834_1653131	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	16
+TM4SF19	chr3_196317962_196338503	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	16
+CANT1	chr17_78991716_79010392	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	15
+CYP2A13	chr19_41082264_41111700	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	15
+CYP2A13	chr19_41082264_41111700	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	15
+CYP2A13	chr19_41082264_41111700	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	15
+ETHE1	chr19_43504943_43527249	cmrg-hprc	COSIGT	reads missing on pieces that the magnet lacks	15
+FCGR2B	chr1_161649046_161681047	cmrg-hprc	FastGA	extra reads, the magnet is over twice the median length	15
+FCGR2B	chr1_161649046_161681047	cmrg-hprc	FastGA	missing or extra reads, repairing one of them is enough	15
+GALT	chr9_34638133_34651035	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	15
+GALT	chr9_34638133_34651035	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	15
+GDF3	chr12_7685571_7705950	cmrg-new	COSIGT	reads missing on pieces that the magnet lacks	15
+HBM	chr16_152245_166764	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	15
+HBM	chr16_152245_166764	cmrg-new	wfmash	extra reads, the magnet is over twice the median length	15
+HSD11B2	chr16_67429102_67439103	cmrg-hgsvc	COSIGT	extra reads, other	15
+HSD11B2	chr16_67429102_67439103	cmrg-new	FastGA	same score as a right pair, the first name wins	15
+HSD11B2	chr16_67429102_67439103	cmrg-new	wfmash	same score as a right pair, the first name wins	15
+INPP5E	chr9_136428432_136439870	cmrg-new	FastGA	same score as a right pair, the first name wins	15
+INPP5E	chr9_136428432_136439870	cmrg-new	wfmash	same score as a right pair, the first name wins	15
+MPG	chr16_76429_86429	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	15
+MPG	chr16_76429_86429	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	15
+MUC1	chr1_155184370_155194793	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	15
+MUC1	chr1_155184370_155194793	cmrg-new	wfmash	extra reads, other	15
+P2RX5	chr17_3672199_3696240	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	15
+SPI1	chr11_47354860_47378547	cmrg-new	COSIGT	reads missing on pieces that the magnet lacks	15
+TMC6	chr17_78108079_78132407	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	15
+C1QTNF3	chr5_33974170_34186479	sv-hgsvc	wfmash	reads missing on pieces that the magnet lacks	14
+CANT1	chr17_78991716_79010392	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	14
+DNMT3L	chr21_44094498_44262236	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	14
+F7	chr13_113105788_113121779	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	14
+FCGR2B	chr1_161649046_161681047	cmrg-hprc	wfmash	missing or extra reads, repairing one of them is enough	14
+GPIHBP1	chr8_143204801_143220980	cmrg-hprc	FastGA	same score as a right pair, the first name wins	14
+GRIN1	chr9_137138716_137168756	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	14
+HBM	chr16_152245_166764	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	14
+HBM	chr16_152245_166764	cmrg-hprc	FastGA	same score as a right pair, the first name wins	14
+HBM	chr16_152245_166764	cmrg-hprc	wfmash	same score as a right pair, the first name wins	14
+HSD11B2	chr16_67429102_67439103	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	14
+HSD11B2	chr16_67429102_67439103	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	14
+HSD11B2	chr16_67429102_67439103	cmrg-new	COSIGT	same score as a right pair, the first name wins	14
+INPP5E	chr9_136428432_136439870	cmrg-new	COSIGT	same score as a right pair, the first name wins	14
+MUC1	chr1_155184370_155194793	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	14
+OPRL1	chr20_64080064_64100643	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	14
+PCBP1	chr2_70083340_70094359	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	14
+PCBP1	chr2_70083340_70094359	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	14
+PKN3	chr9_128702503_128720916	cmrg-new	SYNG	reads missing on pieces that the magnet lacks	14
+POTEH	chr22_15326560_15928214	sv-hgsvc	wfmash	missing or extra reads, repairing one of them is enough	14
+RPN1	chr3_128619528_128681102	cmrg-hprc	COSIGT	reads missing on pieces that the magnet lacks	14
+TCF3	chr19_1608834_1653131	cmrg-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	14
+TRAPPC10	chr21_44012309_44254222	cmrg-hprc	COSIGT	missing or extra reads, repairing one of them is enough	14
+VKORC1	chr16_31088411_31106221	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	14
+VKORC1	chr16_31088411_31106221	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	14
+BMPR2	chr2_202330702_202548192	sv-new	FastGA	the magnet wins also with error-free reads, new person	13
+BMPR2	chr2_202330702_202548192	sv-new	wfmash	the magnet wins also with error-free reads, new person	13
+CANT1	chr17_78991716_79010392	cmrg-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	13
+CANT1	chr17_78991716_79010392	cmrg-hprc	FastGA	same score as a right pair, the first name wins	13
+CANT1	chr17_78991716_79010392	cmrg-hprc	wfmash	same score as a right pair, the first name wins	13
+CANT1	chr17_78991716_79010392	cmrg-new	FastGA	same score as a right pair, the first name wins	13
+CANT1	chr17_78991716_79010392	cmrg-new	wfmash	same score as a right pair, the first name wins	13
+CBS	chr21_43034066_43189189	cmrg-hgsvc	SYNG	missing or extra reads, repairing one of them is enough	13
+CNR2	chr1_23870391_23916263	cmrg-new	wfmash	the magnet wins also with error-free reads, new person	13
+CYP2A13	chr19_41082264_41111700	cmrg-hprc	FastGA	same score as a right pair, the first name wins	13
+DNMT3L	chr21_44094498_44262236	cmrg-hprc	COSIGT	missing or extra reads, repairing one of them is enough	13
+DSPP	chr4_87607701_87618237	cmrg-new	FastGA	same score as a right pair, the first name wins	13
+ETHE1	chr19_43504943_43527249	cmrg-hgsvc	FastGA	reads missing on pieces that the magnet lacks	13
+F7	chr13_113105788_113121779	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	13
+F7	chr13_113105788_113121779	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	13
+FLAD1	chr1_154983224_154993225	cmrg-new	COSIGT	same score as a right pair, the first name wins	13
+FSCN2	chr17_81527763_81537763	cmrg-new	wfmash	same score as a right pair, the first name wins	13
+GALR1	chr18_77249848_77278080	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	13
+GPIHBP1	chr8_143204801_143220980	cmrg-hgsvc	COSIGT	extra reads, other	13
+GPIHBP1	chr8_143204801_143220980	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	13
+GRIN1	chr9_137138716_137168756	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	13
+HYAL1	chr3_50299522_50314898	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	13
+MUC20	chr3_195714628_195747397	cmrg-hgsvc	COSIGT	extra reads, other	13
+MUC4	chr3_195739705_195812134	cmrg-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	13
+NDUFV3	chr21_42879439_42913585	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	13
+POTEH	chr22_15326560_15928214	sv-hgsvc	FastGA	missing or extra reads, repairing one of them is enough	13
+POTEH	chr22_15326560_15928214	sv-hprc	COSIGT	missing or extra reads, repairing one of them is enough	13
+SH2B1	chr16_28846421_28874212	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	13
+VKORC1	chr16_31088411_31106221	cmrg-new	COSIGT	same score as a right pair, the first name wins	13
+B3GAT3	chr11_62613409_62626017	cmrg-new	FastGA	same score as a right pair, the first name wins	12
+BLOC1S3	chr19_45178638_45217668	cmrg-hprc	COSIGT	reads missing on pieces that the magnet lacks	12
+CBR3	chr21_36134856_36146562	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	12
+CBR3	chr21_36134856_36146562	cmrg-hprc	FastGA	same score as a right pair, the first name wins	12
+CBR3	chr21_36134856_36146562	cmrg-hprc	wfmash	same score as a right pair, the first name wins	12
+CYP2R1	chr11_14877440_14892231	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	12
+CYP2U1	chr4_107931549_107953477	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	12
+CYP2U1	chr4_107931549_107953477	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	12
+CYP2U1	chr4_107931549_107953477	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	12
+ETHE1	chr19_43504943_43527249	cmrg-hgsvc	wfmash	reads missing on pieces that the magnet lacks	12
+F7	chr13_113105788_113121779	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	12
+FLAD1	chr1_154983224_154993225	cmrg-new	FastGA	same score as a right pair, the first name wins	12
+FLAD1	chr1_154983224_154993225	cmrg-new	wfmash	same score as a right pair, the first name wins	12
+FSCN2	chr17_81527763_81537763	cmrg-new	FastGA	same score as a right pair, the first name wins	12
+GOLGA6D	chr15_75174484_75399054	sv-hgsvc	COSIGT	extra reads, other	12
+GRIN1	chr9_137138716_137168756	cmrg-new	COSIGT	same score as a right pair, the first name wins	12
+HBM	chr16_152245_166764	cmrg-new	FastGA	extra reads, other	12
+KLK4	chr19_50902396_50916581	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	12
+LMNB2	chr19_2425625_2462270	cmrg-hgsvc	COSIGT	extra reads, other	12
+NPSR1	chr7_34756140_34974163	sv-hprc	COSIGT	reads missing on pieces that the magnet lacks	12
+PCBP1	chr2_70083340_70094359	cmrg-new	COSIGT	same score as a right pair, the first name wins	12
+PEX5	chr12_7188685_7218574	cmrg-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	12
+PHKG2	chr16_30748293_30761591	cmrg-hprc	wfmash	same score as a right pair, the first name wins	12
+PKN3	chr9_128702503_128720916	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	12
+POLR2J2	chr7_102472732_102771833	sv-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	12
+POTEH	chr22_15326560_15928214	sv-hprc	COSIGT	reads missing on pieces that the magnet lacks	12
+SEMG1	chr20_45199479_45218502	cmrg-new	COSIGT	same score as a right pair, the first name wins	12
+SEMG1	chr20_45199479_45218502	cmrg-new	FastGA	same score as a right pair, the first name wins	12
+SEMG1	chr20_45199479_45218502	cmrg-new	wfmash	same score as a right pair, the first name wins	12
+TERT	chr5_1253147_1295068	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	12
+TM4SF19	chr3_196317962_196338503	cmrg-new	COSIGT	same score as a right pair, the first name wins	12
+TRAPPC10	chr21_44012309_44254222	cmrg-hprc	COSIGT	reads missing on pieces that the magnet lacks	12
+VKORC1	chr16_31088411_31106221	cmrg-hgsvc	COSIGT	extra reads, other	12
+VKORC1	chr16_31088411_31106221	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	12
+VKORC1	chr16_31088411_31106221	cmrg-hprc	FastGA	same score as a right pair, the first name wins	12
+VKORC1	chr16_31088411_31106221	cmrg-hprc	wfmash	same score as a right pair, the first name wins	12
+ANKRD30A	chr10_37070063_37281855	sv-new	COSIGT	the magnet wins also with error-free reads, new person	11
+B3GAT3	chr11_62613409_62626017	cmrg-new	wfmash	same score as a right pair, the first name wins	11
+CYP2W1	chr7_980198_991411	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	11
+ESRRA	chr11_64305326_64317990	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	11
+GALR1	chr18_77249848_77278080	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	11
+GALR1	chr18_77249848_77278080	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	11
+GOLGA6D	chr15_75174484_75399054	sv-hprc	COSIGT	extra reads, other	11
+HNF1A	chr12_120978543_121002512	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	11
+HNF1A	chr12_120978543_121002512	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	11
+HNF1A	chr12_120978543_121002512	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	11
+INPP5E	chr9_136428432_136439870	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	11
+JAG2	chr14_105140519_105169057	cmrg-new	SYNG	reads missing on pieces that the magnet lacks	11
+KLK4	chr19_50902396_50916581	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	11
+KLK4	chr19_50902396_50916581	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	11
+LPA	chr6_160509252_160734894	sv-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	11
+MARVELD2	chr5_69415065_69446808	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	11
+MARVELD2	chr5_69415065_69446808	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	11
+MUC20	chr3_195714628_195747397	cmrg-hgsvc	wfmash	extra reads, other	11
+MUC20	chr3_195714628_195747397	cmrg-hprc	COSIGT	extra reads, other	11
+PHKG2	chr16_30748293_30761591	cmrg-hprc	FastGA	same score as a right pair, the first name wins	11
+POTEA	chr8_43199245_43428244	sv-new	SYNG	the magnet wins also with error-free reads, new person	11
+POTEH	chr22_15326560_15928214	sv-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	11
+RNF212	chr4_1056228_1113598	cmrg-new	FastGA	the magnet wins also with error-free reads, new person	11
+RNF212	chr4_1056228_1113598	cmrg-new	wfmash	the magnet wins also with error-free reads, new person	11
+TM4SF19	chr3_196317962_196338503	cmrg-new	COSIGT	the magnet wins also with error-free reads, new person	11
+TM4SF19	chr3_196317962_196338503	cmrg-new	FastGA	same score as a right pair, the first name wins	11
+TM4SF19	chr3_196317962_196338503	cmrg-new	wfmash	same score as a right pair, the first name wins	11
+TNNI3	chr19_55149314_55160337	cmrg-new	COSIGT	same score as a right pair, the first name wins	11
+TNNI3	chr19_55149314_55160337	cmrg-new	wfmash	same score as a right pair, the first name wins	11
+TRMT1	chr19_13104441_13118330	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	11
+TRMT1	chr19_13104441_13118330	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	11
+VKORC1	chr16_31088411_31106221	cmrg-new	FastGA	same score as a right pair, the first name wins	11
+VKORC1	chr16_31088411_31106221	cmrg-new	wfmash	same score as a right pair, the first name wins	11
+ANKRD30A	chr10_37070063_37281855	sv-new	FastGA	the magnet wins also with error-free reads, new person	10
+B3GAT3	chr11_62613409_62626017	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	10
+BLOC1S3	chr19_45178638_45217668	cmrg-new	COSIGT	reads missing on pieces that the magnet lacks	10
+CYP2A13	chr19_41082264_41111700	cmrg-hprc	wfmash	same score as a right pair, the first name wins	10
+CYP2R1	chr11_14877440_14892231	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	10
+CYP2U1	chr4_107931549_107953477	cmrg-new	COSIGT	same score as a right pair, the first name wins	10
+CYP2U1	chr4_107931549_107953477	cmrg-new	FastGA	same score as a right pair, the first name wins	10
+CYP2U1	chr4_107931549_107953477	cmrg-new	wfmash	same score as a right pair, the first name wins	10
+DENND4C	chr9_19172914_19412371	sv-new	COSIGT	the magnet wins also with error-free reads, new person	10
+DENND4C	chr9_19172914_19412371	sv-new	FastGA	the magnet wins also with error-free reads, new person	10
+DENND4C	chr9_19172914_19412371	sv-new	wfmash	the magnet wins also with error-free reads, new person	10
+EEF1A2	chr20_63488014_63499185	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	10
+ETHE1	chr19_43504943_43527249	cmrg-hprc	FastGA	reads missing on pieces that the magnet lacks	10
+FCGR2B	chr1_161649046_161681047	cmrg-hgsvc	wfmash	extra reads, other	10
+FCGR2B	chr1_161649046_161681047	cmrg-new	COSIGT	missing or extra reads, repairing one of them is enough	10
+GPIHBP1	chr8_143204801_143220980	cmrg-hprc	COSIGT	extra reads, other	10
+GRIN1	chr9_137138716_137168756	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	10
+GRIN1	chr9_137138716_137168756	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	10
+LIPN	chr10_88761238_88778242	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	10
+LMNB2	chr19_2425625_2462270	cmrg-new	COSIGT	the magnet wins also with error-free reads, new person	10
+MPG	chr16_76429_86429	cmrg-hgsvc	FastGA	extra reads, other	10
+MTX1	chr1_155089880_155330966	sv-new	FastGA	the magnet wins also with error-free reads, new person	10
+MUC1	chr1_155184370_155194793	cmrg-new	FastGA	extra reads, other	10
+NOD1	chr7_30424527_30478821	cmrg-hprc	COSIGT	reads missing on pieces that the magnet lacks	10
+PCBP1	chr2_70083340_70094359	cmrg-new	FastGA	same score as a right pair, the first name wins	10
+PCBP1	chr2_70083340_70094359	cmrg-new	wfmash	same score as a right pair, the first name wins	10
+SAR1B	chr5_134601149_134649271	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	10
+SH2B1	chr16_28846421_28874212	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	10
+TCF3	chr19_1608834_1653131	cmrg-hgsvc	SYNG	missing or extra reads, repairing one of them is enough	10
+TM4SF19	chr3_196317962_196338503	cmrg-new	SYNG	reads missing on pieces that the magnet lacks	10
+TNNI3	chr19_55149314_55160337	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	10
+TNNI3	chr19_55149314_55160337	cmrg-hprc	FastGA	same score as a right pair, the first name wins	10
+TNNI3	chr19_55149314_55160337	cmrg-hprc	wfmash	same score as a right pair, the first name wins	10
+TRMT1	chr19_13104441_13118330	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	10
+UVSSA	chr4_1347208_1396182	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	10
+ANKRD30A	chr10_37070063_37281855	sv-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	9
+ANKRD30A	chr10_37070063_37281855	sv-new	wfmash	the magnet wins also with error-free reads, new person	9
+ANKRD36C	chr2_95666662_96152714	sv-new	SYNG	the magnet wins also with error-free reads, new person	9
+B3GAT3	chr11_62613409_62626017	cmrg-new	COSIGT	same score as a right pair, the first name wins	9
+CANT1	chr17_78991716_79010392	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	9
+CANT1	chr17_78991716_79010392	cmrg-new	COSIGT	the magnet wins also with error-free reads, new person	9
+CHRNA4	chr20_63343223_63378401	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	9
+CLEC18B	chr16_74196911_74614948	sv-hprc	FastGA	reads missing on pieces that the magnet lacks	9
+CLEC18B	chr16_74196911_74614948	sv-hprc	wfmash	reads missing on pieces that the magnet lacks	9
+CNR2	chr1_23870391_23916263	cmrg-new	FastGA	the magnet wins also with error-free reads, new person	9
+CYP2A13	chr19_41082264_41111700	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	9
+CYP2A13	chr19_41082264_41111700	cmrg-new	COSIGT	same score as a right pair, the first name wins	9
+CYP2A13	chr19_41082264_41111700	cmrg-new	FastGA	same score as a right pair, the first name wins	9
+CYP2A13	chr19_41082264_41111700	cmrg-new	wfmash	same score as a right pair, the first name wins	9
+ESRRA	chr11_64305326_64317990	cmrg-new	SYNG	reads missing on pieces that the magnet lacks	9
+FCGR2B	chr1_161649046_161681047	cmrg-hgsvc	FastGA	reads missing on pieces that the magnet lacks	9
+FGF3	chr11_69809692_69819692	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	9
+FGF3	chr11_69809692_69819692	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	9
+FGF3	chr11_69809692_69819692	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	9
+FGF3	chr11_69809692_69819692	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	9
+FGF3	chr11_69809692_69819692	cmrg-hprc	FastGA	same score as a right pair, the first name wins	9
+FGF3	chr11_69809692_69819692	cmrg-hprc	wfmash	same score as a right pair, the first name wins	9
+FKBP8	chr19_18529793_18544259	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	9
+FUT1	chr19_48746700_48757222	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	9
+FUT1	chr19_48746700_48757222	cmrg-hprc	FastGA	same score as a right pair, the first name wins	9
+FUT1	chr19_48746700_48757222	cmrg-hprc	wfmash	same score as a right pair, the first name wins	9
+GP1BA	chr17_4917490_4938650	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	9
+GP1BA	chr17_4917490_4938650	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	9
+GP1BA	chr17_4917490_4938650	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	9
+GP1BA	chr17_4917490_4938650	cmrg-new	FastGA	same score as a right pair, the first name wins	9
+GP1BA	chr17_4917490_4938650	cmrg-new	wfmash	same score as a right pair, the first name wins	9
+GPIHBP1	chr8_143204801_143220980	cmrg-hprc	FastGA	extra reads, other	9
+H19	chr11_1944140_2045222	cmrg-hprc	COSIGT	missing or extra reads, repairing one of them is enough	9
+HCN3	chr1_155277463_155289848	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	9
+HYAL1	chr3_50299522_50314898	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	9
+HYAL1	chr3_50299522_50314898	cmrg-new	wfmash	extra reads, other	9
+KLF11	chr2_10042741_10054836	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	9
+MASP2	chr1_11026523_11047239	cmrg-new	FastGA	same score as a right pair, the first name wins	9
+MOGS	chr2_74457982_74472528	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	9
+MPG	chr16_76429_86429	cmrg-new	FastGA	extra reads, the magnet is over twice the median length	9
+MPG	chr16_76429_86429	cmrg-new	wfmash	extra reads, the magnet is over twice the median length	9
+MUC20	chr3_195714628_195747397	cmrg-hprc	FastGA	extra reads, other	9
+MUC20	chr3_195714628_195747397	cmrg-hprc	wfmash	extra reads, other	9
+OPRL1	chr20_64080064_64100643	cmrg-hgsvc	wfmash	extra reads, other	9
+ORC6	chr16_46689018_46699019	cmrg-new	COSIGT	the magnet wins also with error-free reads, new person	9
+PCBP1	chr2_70083340_70094359	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	9
+PDE6B	chr4_625584_671025	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	9
+PDE6B	chr4_625584_671025	cmrg-hprc	FastGA	same score as a right pair, the first name wins	9
+PDE6B	chr4_625584_671025	cmrg-hprc	wfmash	same score as a right pair, the first name wins	9
+PGAM5	chr12_132710539_132723521	cmrg-new	SYNG	reads missing on pieces that the magnet lacks	9
+PHKG2	chr16_30748293_30761591	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	9
+PHKG2	chr16_30748293_30761591	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	9
+PHKG2	chr16_30748293_30761591	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	9
+PKN3	chr9_128702503_128720916	cmrg-new	COSIGT	the magnet wins also with error-free reads, new person	9
+RGPD1	chr2_86805224_87015295	sv-hprc	COSIGT	reads missing on pieces that the magnet lacks	9
+RNF212	chr4_1056228_1113598	cmrg-new	SYNG	the magnet wins also with error-free reads, new person	9
+SH2B1	chr16_28846421_28874212	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	9
+SH2B1	chr16_28846421_28874212	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	9
+SLC6A3	chr5_1391959_1445440	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	9
+TERT	chr5_1253147_1295068	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	9
+TM4SF19	chr3_196317962_196338503	cmrg-new	FastGA	the magnet wins also with error-free reads, new person	9
+TM4SF19	chr3_196317962_196338503	cmrg-new	wfmash	the magnet wins also with error-free reads, new person	9
+TNNT1	chr19_55132698_55149206	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	9
+TUBGCP6	chr22_50217689_50245023	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	9
+TUBGCP6	chr22_50217689_50245023	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	9
+TUBGCP6	chr22_50217689_50245023	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	9
+TYMS	chr18_653707_673578	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	9
+ANKRD30B	chr18_14707030_14917882	sv-new	wfmash	the magnet wins also with error-free reads, new person	8
+APOBEC1	chr12_7649329_7677578	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	8
+APOBEC1	chr12_7649329_7677578	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	8
+APOBEC1	chr12_7649329_7677578	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	8
+BMPR2	chr2_202330702_202548192	sv-new	COSIGT	the magnet wins also with error-free reads, new person	8
+C2orf78	chr2_73525804_73910030	sv-new	FastGA	the magnet wins also with error-free reads, new person	8
+CBS	chr21_43034066_43189189	cmrg-hgsvc	COSIGT	missing or extra reads, repairing one of them is enough	8
+CBS	chr21_43034066_43189189	cmrg-hprc	wfmash	missing or extra reads, repairing one of them is enough	8
+CDH15	chr16_89171748_89195537	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	8
+CREB3L3	chr19_4153391_4173216	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	8
+CREB3L3	chr19_4153391_4173216	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	8
+CREB3L3	chr19_4153391_4173216	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	8
+DRD4	chr11_627187_643988	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	8
+ETHE1	chr19_43504943_43527249	cmrg-new	FastGA	reads missing on pieces that the magnet lacks	8
+ETHE1	chr19_43504943_43527249	cmrg-new	wfmash	reads missing on pieces that the magnet lacks	8
+FCGR2B	chr1_161649046_161681047	cmrg-hprc	COSIGT	reads missing on pieces that the magnet lacks	8
+FKBP8	chr19_18529793_18544259	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	8
+FSCN2	chr17_81527763_81537763	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	8
+GIP	chr17_48944926_48968865	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	8
+GOLGA6L10	chr15_82245249_82528509	sv-hprc	COSIGT	missing or extra reads, repairing one of them is enough	8
+GOLGA6L4	chr15_84069272_84428216	sv-hgsvc	COSIGT	extra reads, other	8
+GOLGA6L4	chr15_84069272_84428216	sv-hprc	COSIGT	extra reads, other	8
+GOLGA6L4	chr15_84069272_84428216	sv-new	COSIGT	extra reads, other	8
+HLA-DRA	chr6_32437462_32459814	cmrg-hgsvc	wfmash	the magnet wins also with error-free reads, person of the panel	8
+HNF1A	chr12_120978543_121002512	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	8
+HNF1A	chr12_120978543_121002512	cmrg-hprc	FastGA	same score as a right pair, the first name wins	8
+HNF1A	chr12_120978543_121002512	cmrg-hprc	wfmash	same score as a right pair, the first name wins	8
+IMPA1	chr8_81656823_81686331	cmrg-new	COSIGT	same score as a right pair, the first name wins	8
+IMPA1	chr8_81656823_81686331	cmrg-new	FastGA	same score as a right pair, the first name wins	8
+IMPA1	chr8_81656823_81686331	cmrg-new	wfmash	same score as a right pair, the first name wins	8
+INPP5E	chr9_136428432_136439870	cmrg-hgsvc	COSIGT	unknown	8
+KLF11	chr2_10042741_10054836	cmrg-hprc	wfmash	same score as a right pair, the first name wins	8
+MARVELD2	chr5_69415065_69446808	cmrg-new	FastGA	same score as a right pair, the first name wins	8
+MARVELD2	chr5_69415065_69446808	cmrg-new	wfmash	same score as a right pair, the first name wins	8
+MUC1	chr1_155184370_155194793	cmrg-hgsvc	COSIGT	extra reads, other	8
+MUC1	chr1_155184370_155194793	cmrg-hgsvc	FastGA	reads missing on pieces that the magnet lacks	8
+MUC20	chr3_195714628_195747397	cmrg-hgsvc	COSIGT	missing or extra reads, repairing one of them is enough	8
+OPRL1	chr20_64080064_64100643	cmrg-hgsvc	FastGA	extra reads, other	8
+ORC6	chr16_46689018_46699019	cmrg-hgsvc	COSIGT	extra reads, other	8
+PCBP1	chr2_70083340_70094359	cmrg-hprc	FastGA	same score as a right pair, the first name wins	8
+PCBP1	chr2_70083340_70094359	cmrg-hprc	wfmash	same score as a right pair, the first name wins	8
+PGAM5	chr12_132710539_132723521	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	8
+PKD1	chr16_2088386_2143661	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	8
+PROZ	chr13_113158637_113172386	cmrg-new	SYNG	reads missing on pieces that the magnet lacks	8
+RGPD3	chr2_106366832_106516607	cmrg-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	8
+SGCD	chr5_155949530_156264403	sv-new	COSIGT	the magnet wins also with error-free reads, new person	8
+SH2B1	chr16_28846421_28874212	cmrg-hgsvc	FastGA	reads missing on pieces that the magnet lacks	8
+TM4SF19	chr3_196317962_196338503	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	8
+TM4SF19	chr3_196317962_196338503	cmrg-hprc	FastGA	same score as a right pair, the first name wins	8
+TM4SF19	chr3_196317962_196338503	cmrg-hprc	wfmash	same score as a right pair, the first name wins	8
+TM4SF19	chr3_196317962_196338503	cmrg-new	SYNG	the magnet wins also with error-free reads, new person	8
+TNNI3	chr19_55149314_55160337	cmrg-new	FastGA	same score as a right pair, the first name wins	8
+TYMS	chr18_653707_673578	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	8
+TYMS	chr18_653707_673578	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	8
+ULK4	chr3_41636354_41847531	sv-new	FastGA	the magnet wins also with error-free reads, new person	8
+UVSSA	chr4_1347208_1396182	cmrg-new	SYNG	reads missing on pieces that the magnet lacks	8
+ANKRD30B	chr18_14707030_14917882	sv-new	FastGA	the magnet wins also with error-free reads, new person	7
+ANKRD30B	chr18_14707030_14917882	sv-new	SYNG	the magnet wins also with error-free reads, new person	7
+BSG	chr19_571180_583493	cmrg-hprc	COSIGT	reads missing on pieces that the magnet lacks	7
+CBR3	chr21_36134856_36146562	cmrg-new	FastGA	same score as a right pair, the first name wins	7
+CBR3	chr21_36134856_36146562	cmrg-new	wfmash	same score as a right pair, the first name wins	7
+CBS	chr21_43034066_43189189	cmrg-hprc	COSIGT	extra reads, other	7
+CBS	chr21_43034066_43189189	cmrg-hprc	FastGA	missing or extra reads, repairing one of them is enough	7
+CBS	chr21_43034066_43189189	cmrg-hprc	SYNG	missing or extra reads, repairing one of them is enough	7
+CDH15	chr16_89171748_89195537	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	7
+CLEC18B	chr16_74196911_74614948	sv-hprc	COSIGT	reads missing on pieces that the magnet lacks	7
+CNR2	chr1_23870391_23916263	cmrg-new	FastGA	missing or extra reads, repairing one of them is enough	7
+DMPK	chr19_45769699_45782552	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	7
+DMPK	chr19_45769699_45782552	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	7
+DNMT3L	chr21_44094498_44262236	cmrg-hprc	COSIGT	reads missing on pieces that the magnet lacks	7
+EEF1A2	chr20_63488014_63499185	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	7
+EEF1A2	chr20_63488014_63499185	cmrg-hprc	FastGA	same score as a right pair, the first name wins	7
+ESRRA	chr11_64305326_64317990	cmrg-new	COSIGT	same score as a right pair, the first name wins	7
+ETHE1	chr19_43504943_43527249	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	7
+ETHE1	chr19_43504943_43527249	cmrg-hprc	wfmash	reads missing on pieces that the magnet lacks	7
+FKBP8	chr19_18529793_18544259	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	7
+FUT1	chr19_48746700_48757222	cmrg-new	COSIGT	same score as a right pair, the first name wins	7
+FUT1	chr19_48746700_48757222	cmrg-new	FastGA	same score as a right pair, the first name wins	7
+FUT1	chr19_48746700_48757222	cmrg-new	wfmash	same score as a right pair, the first name wins	7
+G6PC3	chr17_44067728_44078540	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	7
+GALT	chr9_34638133_34651035	cmrg-new	COSIGT	same score as a right pair, the first name wins	7
+GALT	chr9_34638133_34651035	cmrg-new	FastGA	same score as a right pair, the first name wins	7
+GALT	chr9_34638133_34651035	cmrg-new	wfmash	same score as a right pair, the first name wins	7
+GOLGA6L10	chr15_82245249_82528509	sv-hprc	COSIGT	missing and extra reads, both must be repaired	7
+GOLGA6L4	chr15_84069272_84428216	sv-new	FastGA	missing or extra reads, repairing one of them is enough	7
+GOLGA6L4	chr15_84069272_84428216	sv-new	wfmash	missing or extra reads, repairing one of them is enough	7
+GP1BA	chr17_4917490_4938650	cmrg-new	COSIGT	same score as a right pair, the first name wins	7
+GRIN1	chr9_137138716_137168756	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	7
+HLA-DRA	chr6_32437462_32459814	cmrg-hgsvc	FastGA	the magnet wins also with error-free reads, person of the panel	7
+HSD11B2	chr16_67429102_67439103	cmrg-hgsvc	COSIGT	missing or extra reads, repairing one of them is enough	7
+IFITM3	chr11_306851_330574	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	7
+IMPA1	chr8_81656823_81686331	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	7
+IMPA1	chr8_81656823_81686331	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	7
+JAG2	chr14_105140519_105169057	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	7
+JAG2	chr14_105140519_105169057	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	7
+JAG2	chr14_105140519_105169057	cmrg-new	FastGA	same score as a right pair, the first name wins	7
+JAG2	chr14_105140519_105169057	cmrg-new	wfmash	same score as a right pair, the first name wins	7
+KCNK6	chr19_38319845_38332129	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	7
+KCNK6	chr19_38319845_38332129	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	7
+KCNK6	chr19_38319845_38332129	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	7
+KCNK7	chr11_65589416_65599628	cmrg-hgsvc	FastGA	extra reads, other	7
+KCNK7	chr11_65589416_65599628	cmrg-hgsvc	wfmash	extra reads, other	7
+KIR3DL2	chr19_54723153_54868521	cmrg-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	7
+KLF11	chr2_10042741_10054836	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	7
+KLF11	chr2_10042741_10054836	cmrg-hprc	FastGA	same score as a right pair, the first name wins	7
+LMNB2	chr19_2425625_2462270	cmrg-new	COSIGT	extra reads, other	7
+LZTFL1	chr3_45823304_45916042	cmrg-new	SYNG	reads missing on pieces that the magnet lacks	7
+MARVELD2	chr5_69415065_69446808	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	7
+MARVELD2	chr5_69415065_69446808	cmrg-new	COSIGT	same score as a right pair, the first name wins	7
+MC1R	chr16_89911309_89921548	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	7
+MC1R	chr16_89911309_89921548	cmrg-hprc	FastGA	same score as a right pair, the first name wins	7
+MC1R	chr16_89911309_89921548	cmrg-hprc	wfmash	same score as a right pair, the first name wins	7
+MOGS	chr2_74457982_74472528	cmrg-hprc	FastGA	unknown	7
+MUC1	chr1_155184370_155194793	cmrg-new	SYNG	reads missing on pieces that the magnet lacks	7
+MYL3	chr3_46654531_46940288	sv-new	FastGA	the magnet wins also with error-free reads, new person	7
+MYL3	chr3_46654531_46940288	sv-new	wfmash	the magnet wins also with error-free reads, new person	7
+PEX5	chr12_7188685_7218574	cmrg-new	SYNG	the magnet wins also with error-free reads, new person	7
+PGAM5	chr12_132710539_132723521	cmrg-new	COSIGT	same score as a right pair, the first name wins	7
+PGAM5	chr12_132710539_132723521	cmrg-new	FastGA	same score as a right pair, the first name wins	7
+PGAM5	chr12_132710539_132723521	cmrg-new	wfmash	same score as a right pair, the first name wins	7
+PHKG2	chr16_30748293_30761591	cmrg-hgsvc	FastGA	missing or extra reads, repairing one of them is enough	7
+PKD1	chr16_2088386_2143661	cmrg-new	SYNG	reads missing on pieces that the magnet lacks	7
+POTEH	chr22_15326560_15928214	sv-hgsvc	COSIGT	extra reads, other	7
+POTEH	chr22_15326560_15928214	sv-hprc	COSIGT	missing and extra reads, both must be repaired	7
+POTEH	chr22_15326560_15928214	sv-hprc	FastGA	missing or extra reads, repairing one of them is enough	7
+POTEH	chr22_15326560_15928214	sv-new	COSIGT	missing and extra reads, both must be repaired	7
+PROZ	chr13_113158637_113172386	cmrg-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	7
+PROZ	chr13_113158637_113172386	cmrg-new	wfmash	same score as a right pair, the first name wins	7
+RHCE	chr1_25167993_25462422	sv-new	COSIGT	the magnet wins also with error-free reads, new person	7
+RYR1	chr19_38407847_38640207	sv-new	COSIGT	the magnet wins also with error-free reads, new person	7
+RYR1	chr19_38407847_38640207	sv-new	FastGA	the magnet wins also with error-free reads, new person	7
+RYR1	chr19_38407847_38640207	sv-new	wfmash	the magnet wins also with error-free reads, new person	7
+SERPINF2	chr17_1742836_1755268	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	7
+SGCD	chr5_155949530_156264403	sv-new	FastGA	the magnet wins also with error-free reads, new person	7
+SGCD	chr5_155949530_156264403	sv-new	wfmash	the magnet wins also with error-free reads, new person	7
+SH2B1	chr16_28846421_28874212	cmrg-hgsvc	wfmash	reads missing on pieces that the magnet lacks	7
+TRAPPC10	chr21_44012309_44254222	cmrg-new	COSIGT	reads missing on pieces that the magnet lacks	7
+TYMS	chr18_653707_673578	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	7
+ULK4	chr3_41636354_41847531	sv-new	wfmash	the magnet wins also with error-free reads, new person	7
+ZAN	chr7_100727171_100797797	cmrg-new	wfmash	the magnet wins also with error-free reads, new person	7
+ARHGEF35	chr7_144086947_144453404	sv-new	SYNG	the magnet wins also with error-free reads, new person	6
+C2orf78	chr2_73525804_73910030	sv-new	SYNG	the magnet wins also with error-free reads, new person	6
+CBR3	chr21_36134856_36146562	cmrg-new	COSIGT	same score as a right pair, the first name wins	6
+CBS	chr21_43034066_43189189	cmrg-hgsvc	FastGA	reads missing on pieces that the magnet lacks	6
+CBS	chr21_43034066_43189189	cmrg-hgsvc	wfmash	reads missing on pieces that the magnet lacks	6
+CBS	chr21_43034066_43189189	cmrg-hprc	COSIGT	missing or extra reads, repairing one of them is enough	6
+CCDC66	chr3_56470691_56687556	sv-new	COSIGT	the magnet wins also with error-free reads, new person	6
+CDH13	chr16_83532778_83743290	sv-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	6
+CFHR4	chr1_196855840_196962559	cmrg-new	COSIGT	the magnet wins also with error-free reads, new person	6
+CFHR4	chr1_196855840_196962559	cmrg-new	FastGA	the magnet wins also with error-free reads, new person	6
+CNR2	chr1_23870391_23916263	cmrg-new	COSIGT	the magnet wins also with error-free reads, new person	6
+COL6A1	chr21_45981758_46005050	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	6
+CYB5R3	chr22_42617768_42649919	cmrg-new	SYNG	reads missing on pieces that the magnet lacks	6
+CYP2A13	chr19_41082264_41111700	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	6
+CYP2A13	chr19_41082264_41111700	cmrg-new	SYNG	the magnet wins also with error-free reads, new person	6
+CYP2S1	chr19_41193186_41207840	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	6
+CYP2S1	chr19_41193186_41207840	cmrg-hprc	FastGA	same score as a right pair, the first name wins	6
+CYP2S1	chr19_41193186_41207840	cmrg-hprc	wfmash	same score as a right pair, the first name wins	6
+DENND4C	chr9_19172914_19412371	sv-new	SYNG	the magnet wins also with error-free reads, new person	6
+EEF1A2	chr20_63488014_63499185	cmrg-hprc	wfmash	same score as a right pair, the first name wins	6
+EEF1A2	chr20_63488014_63499185	cmrg-new	COSIGT	same score as a right pair, the first name wins	6
+EEF1A2	chr20_63488014_63499185	cmrg-new	FastGA	same score as a right pair, the first name wins	6
+EEF1A2	chr20_63488014_63499185	cmrg-new	wfmash	same score as a right pair, the first name wins	6
+ESRRA	chr11_64305326_64317990	cmrg-new	FastGA	same score as a right pair, the first name wins	6
+ESRRA	chr11_64305326_64317990	cmrg-new	wfmash	same score as a right pair, the first name wins	6
+ETHE1	chr19_43504943_43527249	cmrg-new	SYNG	reads missing on pieces that the magnet lacks	6
+FCGR2B	chr1_161649046_161681047	cmrg-hprc	FastGA	extra reads, other	6
+FCGR2B	chr1_161649046_161681047	cmrg-new	FastGA	missing or extra reads, repairing one of them is enough	6
+FGF3	chr11_69809692_69819692	cmrg-new	COSIGT	same score as a right pair, the first name wins	6
+FGF3	chr11_69809692_69819692	cmrg-new	FastGA	same score as a right pair, the first name wins	6
+FGF3	chr11_69809692_69819692	cmrg-new	wfmash	same score as a right pair, the first name wins	6
+FKBP8	chr19_18529793_18544259	cmrg-new	FastGA	unknown	6
+GALT	chr9_34638133_34651035	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	6
+GOLGA6D	chr15_75174484_75399054	sv-new	COSIGT	extra reads, other	6
+GOLGA6L10	chr15_82245249_82528509	sv-new	COSIGT	reads missing on pieces that the magnet lacks	6
+GRIN1	chr9_137138716_137168756	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	6
+GRIN1	chr9_137138716_137168756	cmrg-hprc	FastGA	same score as a right pair, the first name wins	6
+GRIN1	chr9_137138716_137168756	cmrg-hprc	wfmash	same score as a right pair, the first name wins	6
+GRIN1	chr9_137138716_137168756	cmrg-new	COSIGT	the magnet wins also with error-free reads, new person	6
+H19	chr11_1944140_2045222	cmrg-new	COSIGT	missing or extra reads, repairing one of them is enough	6
+HBG1	chr11_5243656_5256280	cmrg-hgsvc	SYNG	same score as a right pair, the first name wins	6
+HLA-DRA	chr6_32437462_32459814	cmrg-hprc	FastGA	the magnet wins also with error-free reads, person of the panel	6
+HLA-S	chr6_31377181_31387181	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	6
+HLA-S	chr6_31377181_31387181	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	6
+HLA-S	chr6_31377181_31387181	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	6
+HMGCL	chr1_23801885_23842277	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	6
+HMGCL	chr1_23801885_23842277	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	6
+HYAL1	chr3_50299522_50314898	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	6
+HYAL1	chr3_50299522_50314898	cmrg-hprc	FastGA	same score as a right pair, the first name wins	6
+HYAL1	chr3_50299522_50314898	cmrg-hprc	FastGA	unknown	6
+IMPA1	chr8_81656823_81686331	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	6
+INPP5E	chr9_136428432_136439870	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	6
+KCNE1	chr21_34372623_34512210	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	6
+KCNE1	chr21_34372623_34512210	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	6
+KCNK7	chr11_65589416_65599628	cmrg-new	FastGA	extra reads, other	6
+KCNK7	chr11_65589416_65599628	cmrg-new	wfmash	extra reads, other	6
+KLF11	chr2_10042741_10054836	cmrg-new	COSIGT	same score as a right pair, the first name wins	6
+KLF11	chr2_10042741_10054836	cmrg-new	wfmash	same score as a right pair, the first name wins	6
+LIPN	chr10_88761238_88778242	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	6
+MASP2	chr1_11026523_11047239	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	6
+MASP2	chr1_11026523_11047239	cmrg-hprc	FastGA	same score as a right pair, the first name wins	6
+MASP2	chr1_11026523_11047239	cmrg-hprc	wfmash	same score as a right pair, the first name wins	6
+MDK	chr11_46377296_46387297	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	6
+MDK	chr11_46377296_46387297	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	6
+MDK	chr11_46377296_46387297	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	6
+MTX1	chr1_155089880_155330966	sv-new	wfmash	the magnet wins also with error-free reads, new person	6
+MUC1	chr1_155184370_155194793	cmrg-hgsvc	FastGA	missing or extra reads, repairing one of them is enough	6
+MUC1	chr1_155184370_155194793	cmrg-hgsvc	wfmash	missing or extra reads, repairing one of them is enough	6
+MUC1	chr1_155184370_155194793	cmrg-new	FastGA	same score as a right pair, the first name wins	6
+NDUFV3	chr21_42879439_42913585	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	6
+OPRL1	chr20_64080064_64100643	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	6
+ORC6	chr16_46689018_46699019	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	6
+P2RX2	chr12_132615085_132625582	cmrg-new	wfmash	the magnet wins also with error-free reads, new person	6
+PCBP1	chr2_70083340_70094359	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	6
+PEX5	chr12_7188685_7218574	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	6
+PEX5	chr12_7188685_7218574	cmrg-hprc	FastGA	same score as a right pair, the first name wins	6
+PEX5	chr12_7188685_7218574	cmrg-hprc	wfmash	same score as a right pair, the first name wins	6
+PEX5	chr12_7188685_7218574	cmrg-new	FastGA	same score as a right pair, the first name wins	6
+PEX5	chr12_7188685_7218574	cmrg-new	wfmash	same score as a right pair, the first name wins	6
+PGAM5	chr12_132710539_132723521	cmrg-new	COSIGT	the magnet wins also with error-free reads, new person	6
+PGAM5	chr12_132710539_132723521	cmrg-new	FastGA	the magnet wins also with error-free reads, new person	6
+PGAM5	chr12_132710539_132723521	cmrg-new	wfmash	the magnet wins also with error-free reads, new person	6
+PHKG2	chr16_30748293_30761591	cmrg-hgsvc	wfmash	missing or extra reads, repairing one of them is enough	6
+POTEH	chr22_15326560_15928214	sv-hgsvc	COSIGT	missing and extra reads, both must be repaired	6
+POTEH	chr22_15326560_15928214	sv-hprc	SYNG	missing or extra reads, repairing one of them is enough	6
+POTEH	chr22_15326560_15928214	sv-hprc	wfmash	missing or extra reads, repairing one of them is enough	6
+PROZ	chr13_113158637_113172386	cmrg-new	FastGA	same score as a right pair, the first name wins	6
+RHOA	chr3_49358696_49412998	cmrg-new	COSIGT	the magnet wins also with error-free reads, new person	6
+RHOA	chr3_49358696_49412998	cmrg-new	SYNG	reads missing on pieces that the magnet lacks	6
+SEMG1	chr20_45199479_45218502	cmrg-hprc	FastGA	same score as a right pair, the first name wins	6
+SEMG1	chr20_45199479_45218502	cmrg-hprc	wfmash	same score as a right pair, the first name wins	6
+SH2B1	chr16_28846421_28874212	cmrg-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	6
+SLC22A1	chr6_160121815_160158719	cmrg-new	SYNG	the magnet wins also with error-free reads, new person	6
+SLC22A12	chr11_64590641_64602353	cmrg-new	wfmash	extra reads, other	6
+SSTR5	chr16_1074220_1085094	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	6
+TM4SF19	chr3_196317962_196338503	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	6
+ULK4	chr3_41636354_41847531	sv-new	COSIGT	the magnet wins also with error-free reads, new person	6
+ZAN	chr7_100727171_100797797	cmrg-new	FastGA	the magnet wins also with error-free reads, new person	6
+ZNF257	chr19_21966951_22271535	sv-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	6
+ANO7	chr2_241188509_241226226	cmrg-new	FastGA	the magnet wins also with error-free reads, new person	5
+ANO7	chr2_241188509_241226226	cmrg-new	wfmash	the magnet wins also with error-free reads, new person	5
+ARHGEF35	chr7_144086947_144453404	sv-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	5
+CBR3	chr21_36134856_36146562	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	5
+CBS	chr21_43034066_43189189	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	5
+CBS	chr21_43034066_43189189	cmrg-hprc	wfmash	reads missing on pieces that the magnet lacks	5
+CFHR4	chr1_196855840_196962559	cmrg-new	wfmash	the magnet wins also with error-free reads, new person	5
+CLEC18A	chr16_69843593_70313482	sv-new	SYNG	the magnet wins also with error-free reads, new person	5
+CNR2	chr1_23870391_23916263	cmrg-hgsvc	FastGA	unknown	5
+CNR2	chr1_23870391_23916263	cmrg-new	wfmash	missing or extra reads, repairing one of them is enough	5
+CYB5R3	chr22_42617768_42649919	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	5
+CYP2D6	chr22_42122284_42152960	cmrg-hgsvc	wfmash	the magnet wins also with error-free reads, person of the panel	5
+CYP2E1	chr10_133331967_133667386	sv-hprc	COSIGT	extra reads, other	5
+DNMT3L	chr21_44094498_44262236	cmrg-new	COSIGT	reads missing on pieces that the magnet lacks	5
+FCGR2B	chr1_161649046_161681047	cmrg-hgsvc	wfmash	reads missing on pieces that the magnet lacks	5
+FCGR2B	chr1_161649046_161681047	cmrg-new	COSIGT	reads missing on pieces that the magnet lacks	5
+FKBP8	chr19_18529793_18544259	cmrg-new	COSIGT	same score as a right pair, the first name wins	5
+FKBP8	chr19_18529793_18544259	cmrg-new	wfmash	same score as a right pair, the first name wins	5
+GOLGA6D	chr15_75174484_75399054	sv-new	FastGA	missing or extra reads, repairing one of them is enough	5
+GOLGA6D	chr15_75174484_75399054	sv-new	wfmash	extra reads, other	5
+GOLGA6D	chr15_75174484_75399054	sv-new	wfmash	missing or extra reads, repairing one of them is enough	5
+GOLGA6L10	chr15_82245249_82528509	sv-hgsvc	COSIGT	missing or extra reads, repairing one of them is enough	5
+GP1BA	chr17_4917490_4938650	cmrg-hprc	FastGA	extra reads, other	5
+GPIHBP1	chr8_143204801_143220980	cmrg-hgsvc	FastGA	extra reads, other	5
+GPIHBP1	chr8_143204801_143220980	cmrg-hgsvc	FastGA	unknown	5
+GPIHBP1	chr8_143204801_143220980	cmrg-hgsvc	wfmash	extra reads, other	5
+GPIHBP1	chr8_143204801_143220980	cmrg-hgsvc	wfmash	reads missing on pieces that the magnet lacks	5
+GPIHBP1	chr8_143204801_143220980	cmrg-hprc	wfmash	reads missing on pieces that the magnet lacks	5
+GRIN1	chr9_137138716_137168756	cmrg-new	FastGA	the magnet wins also with error-free reads, new person	5
+GRIN1	chr9_137138716_137168756	cmrg-new	wfmash	the magnet wins also with error-free reads, new person	5
+HILPDA	chr7_128344973_128565433	sv-new	FastGA	the magnet wins also with error-free reads, new person	5
+HILPDA	chr7_128344973_128565433	sv-new	wfmash	the magnet wins also with error-free reads, new person	5
+HLA-DPA1	chr6_33061247_33105579	cmrg-new	FastGA	same score as a right pair, the first name wins	5
+HLA-DRA	chr6_32437462_32459814	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	5
+HLA-DRA	chr6_32437462_32459814	cmrg-hgsvc	COSIGT	the magnet wins also with error-free reads, person of the panel	5
+HLA-DRA	chr6_32437462_32459814	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	5
+HLA-DRA	chr6_32437462_32459814	cmrg-new	COSIGT	the magnet wins also with error-free reads, new person	5
+HYAL1	chr3_50299522_50314898	cmrg-hgsvc	COSIGT	unknown	5
+HYAL1	chr3_50299522_50314898	cmrg-hprc	wfmash	unknown	5
+HYAL1	chr3_50299522_50314898	cmrg-new	SYNG	the magnet wins also with error-free reads, new person	5
+KCNE1	chr21_34372623_34512210	cmrg-hgsvc	COSIGT	missing or extra reads, repairing one of them is enough	5
+KCNV2	chr9_2716310_2730037	cmrg-new	COSIGT	same score as a right pair, the first name wins	5
+KISS1	chr1_204188416_204198621	cmrg-new	FastGA	the magnet wins also with error-free reads, new person	5
+KISS1R	chr19_912504_924160	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	5
+KLF11	chr2_10042741_10054836	cmrg-hgsvc	FastGA	unknown	5
+LMF1	chr16_853634_982814	cmrg-hprc	SYNG	reads missing on pieces that the magnet lacks	5
+MOGS	chr2_74457982_74472528	cmrg-hgsvc	COSIGT	unknown	5
+MOGS	chr2_74457982_74472528	cmrg-hprc	wfmash	same score as a right pair, the first name wins	5
+MOGS	chr2_74457982_74472528	cmrg-new	SYNG	missing and extra reads, both must be repaired	5
+MOGS	chr2_74457982_74472528	cmrg-new	SYNG	reads missing on pieces that the magnet lacks	5
+MPG	chr16_76429_86429	cmrg-new	COSIGT	same score as a right pair, the first name wins	5
+MTX1	chr1_155089880_155330966	sv-new	SYNG	the magnet wins also with error-free reads, new person	5
+MUC1	chr1_155184370_155194793	cmrg-hgsvc	wfmash	reads missing on pieces that the magnet lacks	5
+MUC1	chr1_155184370_155194793	cmrg-hgsvc	wfmash	unknown	5
+MUC1	chr1_155184370_155194793	cmrg-new	wfmash	the magnet wins also with error-free reads, new person	5
+MUC15	chr11_26558688_26572263	cmrg-new	SYNG	the magnet wins also with error-free reads, new person	5
+MUC4	chr3_195739705_195812134	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	5
+MUC4	chr3_195739705_195812134	cmrg-hprc	COSIGT	extra reads, other	5
+OPRL1	chr20_64080064_64100643	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	5
+ORC6	chr16_46689018_46699019	cmrg-new	COSIGT	unknown	5
+PCMT1	chr6_149746804_149815050	cmrg-new	FastGA	the magnet wins also with error-free reads, new person	5
+PCMT1	chr6_149746804_149815050	cmrg-new	wfmash	the magnet wins also with error-free reads, new person	5
+PEX5	chr12_7188685_7218574	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	5
+PGAM5	chr12_132710539_132723521	cmrg-hgsvc	COSIGT	same score as a right pair, the first name wins	5
+PGAM5	chr12_132710539_132723521	cmrg-hgsvc	FastGA	same score as a right pair, the first name wins	5
+PGAM5	chr12_132710539_132723521	cmrg-hgsvc	wfmash	same score as a right pair, the first name wins	5
+PKN3	chr9_128702503_128720916	cmrg-new	FastGA	the magnet wins also with error-free reads, new person	5
+PKN3	chr9_128702503_128720916	cmrg-new	SYNG	the magnet wins also with error-free reads, new person	5
+PKN3	chr9_128702503_128720916	cmrg-new	wfmash	the magnet wins also with error-free reads, new person	5
+POTEH	chr22_15326560_15928214	sv-hprc	COSIGT	extra reads, other	5
+POTEH	chr22_15326560_15928214	sv-new	COSIGT	reads missing on pieces that the magnet lacks	5
+RGPD1	chr2_86805224_87015295	sv-hgsvc	FastGA	reads missing on pieces that the magnet lacks	5
+RGPD3	chr2_106366832_106516607	cmrg-hgsvc	COSIGT	extra reads, other	5
+RHOA	chr3_49358696_49412998	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	5
+RHOA	chr3_49358696_49412998	cmrg-new	wfmash	the magnet wins also with error-free reads, new person	5
+RNF212	chr4_1056228_1113598	cmrg-new	COSIGT	the magnet wins also with error-free reads, new person	5
+SBK3	chr19_55536699_55550317	cmrg-new	FastGA	same score as a right pair, the first name wins	5
+SBK3	chr19_55536699_55550317	cmrg-new	wfmash	same score as a right pair, the first name wins	5
+SEMG1	chr20_45199479_45218502	cmrg-hprc	COSIGT	same score as a right pair, the first name wins	5
+SERPINF2	chr17_1742836_1755268	cmrg-new	COSIGT	reads missing on pieces that the magnet lacks	5
+SH2B1	chr16_28846421_28874212	cmrg-hgsvc	COSIGT	reads missing on pieces that the magnet lacks	5
+SLC22A1	chr6_160121815_160158719	cmrg-hgsvc	SYNG	reads missing on pieces that the magnet lacks	5
+SLC22A12	chr11_64590641_64602353	cmrg-hprc	FastGA	same score as a right pair, the first name wins	5
+SLC22A12	chr11_64590641_64602353	cmrg-hprc	wfmash	same score as a right pair, the first name wins	5
+SLC22A12	chr11_64590641_64602353	cmrg-new	COSIGT	extra reads, other	5
+THBS2	chr6_169215764_169254044	cmrg-new	COSIGT	same score as a right pair, the first name wins	5
+THBS2	chr6_169215764_169254044	cmrg-new	FastGA	same score as a right pair, the first name wins	5
+THBS2	chr6_169215764_169254044	cmrg-new	wfmash	same score as a right pair, the first name wins	5
+TPPP	chr5_587019_879082	sv-hgsvc	SYNG	reads missing on pieces that the magnet lacks	5
+TRAPPC10	chr21_44012309_44254222	cmrg-hprc	FastGA	missing or extra reads, repairing one of them is enough	5
+TRAPPC10	chr21_44012309_44254222	cmrg-hprc	wfmash	missing or extra reads, repairing one of them is enough	5
+TRMT1	chr19_13104441_13118330	cmrg-new	FastGA	same score as a right pair, the first name wins	5
+TRMT1	chr19_13104441_13118330	cmrg-new	wfmash	same score as a right pair, the first name wins	5
+TUBGCP6	chr22_50217689_50245023	cmrg-new	FastGA	same score as a right pair, the first name wins	5
+TYMS	chr18_653707_673578	cmrg-hgsvc	FastGA	reads missing on pieces that the magnet lacks	5
+TYMS	chr18_653707_673578	cmrg-hgsvc	wfmash	reads missing on pieces that the magnet lacks	5
+USP14	chr18_68526_280967	sv-hgsvc	COSIGT	extra reads, other	5
+ZAN	chr7_100727171_100797797	cmrg-new	COSIGT	the magnet wins also with error-free reads, new person	5

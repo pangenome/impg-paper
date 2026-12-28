@@ -1,0 +1,38 @@
+cmrg-hprc | the reads favour the true pair in 758 of 872 (86.9%) | only the reads without a difference 696 of 872 (79.8%), only the reads with 1 to 4 differences 712 of 872 (81.7%), 5 to 9 603 of 872 (69.2%), 10 or more 640 of 872 (73.4%), all with a difference 728 of 872 (83.5%), up to 9 754 of 872 (86.5%)
+cmrg-hprc | Locityper | right in 683: the reads favour the true pair in 626 of 683 (91.7%), median sum 323 | wrong in 189: 132 of 189 (69.8%), median sum 51 | no row 0
+cmrg-hprc | Locityper, alignments only | right in 614: the reads favour the true pair in 588 of 614 (95.8%), median sum 394 | wrong in 258: 170 of 258 (65.9%), median sum 44 | no row 0
+cmrg-hprc | Locityper, read depth only | right in 71: the reads favour the true pair in 64 of 71 (90.1%), median sum 162 | wrong in 801: 694 of 801 (86.6%), median sum 275 | no row 0
+cmrg-hprc | COSIGT | right in 506: the reads favour the true pair in 445 of 506 (87.9%), median sum 322 | wrong in 366: 313 of 366 (85.5%), median sum 180 | no row 0
+cmrg-hprc | FastGA | right in 514: the reads favour the true pair in 453 of 514 (88.1%), median sum 321 | wrong in 358: 305 of 358 (85.2%), median sum 172 | no row 0
+cmrg-hprc | wfmash | right in 517: the reads favour the true pair in 453 of 517 (87.6%), median sum 319 | wrong in 355: 305 of 355 (85.9%), median sum 182 | no row 0
+cmrg-hprc | only chr21_43034066_43189189 | sample-regions 21 | the reads favour the true pair in 21 of 21 (100.0%), only the reads without a difference 21 of 21 (100.0%) | both haplotypes good: Locityper 21, COSIGT 10, FastGA 10, wfmash 10, none of the four 0
+cmrg-hprc | without chr21_43034066_43189189 | sample-regions 859 | the reads favour the true pair in 737 of 851 (86.6%), only the reads without a difference 675 of 851 (79.3%) | both haplotypes good: Locityper 669, COSIGT 503, FastGA 511, wfmash 514, none of the four 135
+cmrg-hgsvc | the reads favour the true pair in 1400 of 1703 (82.2%) | only the reads without a difference 1337 of 1703 (78.5%), only the reads with 1 to 4 differences 1294 of 1703 (76.0%), 5 to 9 1146 of 1703 (67.3%), 10 or more 1271 of 1703 (74.6%), all with a difference 1339 of 1703 (78.6%), up to 9 1387 of 1703 (81.4%)
+cmrg-hgsvc | Locityper | right in 1124: the reads favour the true pair in 992 of 1124 (88.3%), median sum 314 | wrong in 579: 408 of 579 (70.5%), median sum 115 | no row 0
+cmrg-hgsvc | Locityper, alignments only | not run in this test
+cmrg-hgsvc | Locityper, read depth only | not run in this test
+cmrg-hgsvc | COSIGT | right in 879: the reads favour the true pair in 729 of 879 (82.9%), median sum 314 | wrong in 824: 671 of 824 (81.4%), median sum 198 | no row 0
+cmrg-hgsvc | FastGA | right in 925: the reads favour the true pair in 769 of 925 (83.1%), median sum 306 | wrong in 778: 631 of 778 (81.1%), median sum 195 | no row 0
+cmrg-hgsvc | wfmash | right in 926: the reads favour the true pair in 771 of 926 (83.3%), median sum 304 | wrong in 777: 629 of 777 (81.0%), median sum 195 | no row 0
+cmrg-hgsvc | only chr21_43034066_43189189 | sample-regions 36 | the reads favour the true pair in 36 of 36 (100.0%), only the reads without a difference 36 of 36 (100.0%) | both haplotypes good: Locityper 33, COSIGT 15, FastGA 18, wfmash 18, none of the four 1
+cmrg-hgsvc | without chr21_43034066_43189189 | sample-regions 1727 | the reads favour the true pair in 1364 of 1667 (81.8%), only the reads without a difference 1301 of 1667 (78.0%) | both haplotypes good: Locityper 1138, COSIGT 907, FastGA 956, wfmash 959, none of the four 341
+sv-hprc | the reads favour the true pair in 39 of 73 (53.4%) | only the reads without a difference 41 of 73 (56.2%), only the reads with 1 to 4 differences 40 of 73 (54.8%), 5 to 9 39 of 73 (53.4%), 10 or more 39 of 73 (53.4%), all with a difference 36 of 73 (49.3%), up to 9 41 of 73 (56.2%)
+sv-hprc | reads that score better with the true pair, with the called pair, sum of the score difference: no difference 78555 99366 -323208, 1 to 4 20303 49538 -271307, 5 to 9 4061 7537 -38960, 10 or more 11083 11852 21325 | the sum over all sample-regions favours the called pair
+sv-hprc | Locityper | right in 46: the reads favour the true pair in 35 of 46 (76.1%), median sum 794 | wrong in 27: 4 of 27 (14.8%), median sum -24085 | no row 0
+sv-hprc | Locityper, alignments only | not run in this test
+sv-hprc | Locityper, read depth only | not run in this test
+sv-hprc | COSIGT | right in 33: the reads favour the true pair in 30 of 33 (90.9%), median sum 1061 | wrong in 40: 9 of 40 (22.5%), median sum -16984 | no row 0
+sv-hprc | FastGA | right in 39: the reads favour the true pair in 35 of 39 (89.7%), median sum 997 | wrong in 34: 4 of 34 (11.8%), median sum -20721 | no row 0
+sv-hprc | wfmash | right in 39: the reads favour the true pair in 34 of 39 (87.2%), median sum 997 | wrong in 34: 5 of 34 (14.7%), median sum -20721 | no row 0
+sv-hprc | only chr22_15326560_15928214 | sample-regions 28 | the reads favour the true pair in 0 of 28 (0.0%), only the reads without a difference 0 of 28 (0.0%) | both haplotypes good: Locityper 7, COSIGT 0, FastGA 0, wfmash 0, none of the four 21
+sv-hprc | without chr22_15326560_15928214 | sample-regions 45 | the reads favour the true pair in 39 of 45 (86.7%), only the reads without a difference 41 of 45 (91.1%) | both haplotypes good: Locityper 39, COSIGT 33, FastGA 39, wfmash 39, none of the four 2
+sv-hgsvc | the reads favour the true pair in 80 of 137 (58.4%) | only the reads without a difference 89 of 137 (65.0%), only the reads with 1 to 4 differences 73 of 137 (53.3%), 5 to 9 65 of 137 (47.4%), 10 or more 66 of 137 (48.2%), all with a difference 71 of 137 (51.8%), up to 9 81 of 137 (59.1%)
+sv-hgsvc | reads that score better with the true pair, with the called pair, sum of the score difference: no difference 163957 184814 -437116, 1 to 4 46070 91475 -407687, 5 to 9 9193 15073 -61319, 10 or more 19995 24518 271 | the sum over all sample-regions favours the called pair
+sv-hgsvc | Locityper | right in 72: the reads favour the true pair in 58 of 72 (80.6%), median sum 1024 | wrong in 65: 22 of 65 (33.8%), median sum -2622 | no row 0
+sv-hgsvc | Locityper, alignments only | not run in this test
+sv-hgsvc | Locityper, read depth only | not run in this test
+sv-hgsvc | COSIGT | right in 63: the reads favour the true pair in 53 of 63 (84.1%), median sum 936 | wrong in 74: 27 of 74 (36.5%), median sum -4002 | no row 0
+sv-hgsvc | FastGA | right in 80: the reads favour the true pair in 68 of 80 (85.0%), median sum 1024 | wrong in 57: 12 of 57 (21.1%), median sum -16960 | no row 0
+sv-hgsvc | wfmash | right in 83: the reads favour the true pair in 69 of 83 (83.1%), median sum 974 | wrong in 54: 11 of 54 (20.4%), median sum -18034 | no row 0
+sv-hgsvc | only chr22_15326560_15928214 | sample-regions 43 | the reads favour the true pair in 6 of 43 (14.0%), only the reads without a difference 9 of 43 (20.9%) | both haplotypes good: Locityper 7, COSIGT 0, FastGA 0, wfmash 0, none of the four 36
+sv-hgsvc | without chr22_15326560_15928214 | sample-regions 112 | the reads favour the true pair in 74 of 94 (78.7%), only the reads without a difference 80 of 94 (85.1%) | both haplotypes good: Locityper 81, COSIGT 80, FastGA 97, wfmash 101, none of the four 3

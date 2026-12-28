@@ -1,0 +1,71 @@
+people x regions 1556 regions 252
+indexes 0 s
+50 of 542 parts 215 s
+100 of 542 parts 272 s
+150 of 542 parts 557 s
+200 of 542 parts 645 s
+250 of 542 parts 905 s
+300 of 542 parts 1000 s
+350 of 542 parts 1103 s
+400 of 542 parts 1247 s
+450 of 542 parts 1368 s
+500 of 542 parts 1575 s
+FastGA	extra reads, other	bases of another panel sequence	74
+FastGA	extra reads, other	mixed	2
+FastGA	extra reads, other	no extra node pushes the magnet	2
+FastGA	extra reads, other	reads that fit more than one place of GRCh38	61
+FastGA	extra reads, other	reads with errors from this place	230
+FastGA	extra reads, other	the person's own bases, spelled by other nodes	10
+FastGA	extra reads, the magnet is over twice the median length	bases of another panel sequence	79
+FastGA	extra reads, the magnet is over twice the median length	reads with errors from this place	72
+FastGA	missing and extra reads, both must be repaired	bases of another panel sequence	1
+FastGA	missing and extra reads, both must be repaired	reads that fit more than one place of GRCh38	1
+FastGA	missing and extra reads, both must be repaired	reads with errors from this place	1
+FastGA	missing and extra reads, both must be repaired	the person's own bases, spelled by other nodes	1
+FastGA	missing or extra reads, repairing one of them is enough	bases of another panel sequence	41
+FastGA	missing or extra reads, repairing one of them is enough	mixed	8
+FastGA	missing or extra reads, repairing one of them is enough	reads that fit more than one place of GRCh38	6
+FastGA	missing or extra reads, repairing one of them is enough	reads with errors from this place	24
+FastGA	missing or extra reads, repairing one of them is enough	the person's own bases, spelled by other nodes	51
+FastGA	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	49
+FastGA	the magnet wins also with error-free reads, new person	reads that fit more than one place of GRCh38	4
+FastGA	the magnet wins also with error-free reads, new person	reads with errors from this place	23
+FastGA	the magnet wins also with error-free reads, new person	the person's own bases, spelled by other nodes	131
+FastGA	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	17
+FastGA	the magnet wins also with error-free reads, person of the panel	reads with errors from this place	2
+wfmash	extra reads, other	bases of another panel sequence	34
+wfmash	extra reads, other	mixed	2
+wfmash	extra reads, other	reads that fit more than one place of GRCh38	87
+wfmash	extra reads, other	reads with errors from this place	226
+wfmash	extra reads, other	the person's own bases, spelled by other nodes	11
+wfmash	extra reads, the magnet is over twice the median length	bases of another panel sequence	100
+wfmash	extra reads, the magnet is over twice the median length	mixed	6
+wfmash	extra reads, the magnet is over twice the median length	reads with errors from this place	110
+wfmash	missing and extra reads, both must be repaired	bases of another panel sequence	2
+wfmash	missing and extra reads, both must be repaired	reads with errors from this place	1
+wfmash	missing and extra reads, both must be repaired	the person's own bases, spelled by other nodes	1
+wfmash	missing or extra reads, repairing one of them is enough	bases of another panel sequence	21
+wfmash	missing or extra reads, repairing one of them is enough	mixed	2
+wfmash	missing or extra reads, repairing one of them is enough	reads that fit more than one place of GRCh38	6
+wfmash	missing or extra reads, repairing one of them is enough	reads with errors from this place	18
+wfmash	missing or extra reads, repairing one of them is enough	the person's own bases, spelled by other nodes	50
+wfmash	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	47
+wfmash	the magnet wins also with error-free reads, new person	reads that fit more than one place of GRCh38	6
+wfmash	the magnet wins also with error-free reads, new person	reads with errors from this place	26
+wfmash	the magnet wins also with error-free reads, new person	the person's own bases, spelled by other nodes	130
+wfmash	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	14
+wfmash	the magnet wins also with error-free reads, person of the panel	reads with errors from this place	3
+wfmash	the magnet wins also with error-free reads, person of the panel	the person's own bases, spelled by other nodes	9
+FastGA bases of another panel sequence | people x regions 193 median share on the extra nodes and in all reads of the region: mapping quality 0 0.00 and 0.10, mate elsewhere 0.00 and 0.02, 2 or more edits 0.06 and 0.13, clipped 0.00 and 0.10, in no panel sequence 0.16 and 0.25
+FastGA mixed | people x regions 10 median share on the extra nodes and in all reads of the region: mapping quality 0 0.02 and 0.21, mate elsewhere 0.01 and 0.00, 2 or more edits 0.06 and 0.05, clipped 0.01 and 0.01, in no panel sequence 0.17 and 0.14
+FastGA no extra node pushes the magnet | people x regions 60
+FastGA reads that fit more than one place of GRCh38 | people x regions 58 median share on the extra nodes and in all reads of the region: mapping quality 0 0.60 and 0.18, mate elsewhere 0.02 and 0.02, 2 or more edits 0.48 and 0.17, clipped 0.94 and 0.28, in no panel sequence 1.00 and 0.42
+FastGA reads with errors from this place | people x regions 306 median share on the extra nodes and in all reads of the region: mapping quality 0 0.00 and 0.01, mate elsewhere 0.00 and 0.01, 2 or more edits 0.48 and 0.09, clipped 0.85 and 0.04, in no panel sequence 0.98 and 0.20
+FastGA the person's own bases, spelled by other nodes | people x regions 182 median share on the extra nodes and in all reads of the region: mapping quality 0 0.00 and 0.01, mate elsewhere 0.00 and 0.01, 2 or more edits 0.06 and 0.08, clipped 0.00 and 0.04, in no panel sequence 0.15 and 0.17
+wfmash bases of another panel sequence | people x regions 154 median share on the extra nodes and in all reads of the region: mapping quality 0 0.00 and 0.10, mate elsewhere 0.00 and 0.02, 2 or more edits 0.06 and 0.12, clipped 0.00 and 0.08, in no panel sequence 0.17 and 0.24
+wfmash mixed | people x regions 10 median share on the extra nodes and in all reads of the region: mapping quality 0 0.00 and 0.20, mate elsewhere 0.00 and 0.00, 2 or more edits 0.04 and 0.05, clipped 0.00 and 0.01, in no panel sequence 0.45 and 0.14
+wfmash no extra node pushes the magnet | people x regions 55
+wfmash reads that fit more than one place of GRCh38 | people x regions 75 median share on the extra nodes and in all reads of the region: mapping quality 0 0.66 and 0.18, mate elsewhere 0.02 and 0.01, 2 or more edits 0.60 and 0.17, clipped 0.95 and 0.27, in no panel sequence 1.00 and 0.41
+wfmash reads with errors from this place | people x regions 343 median share on the extra nodes and in all reads of the region: mapping quality 0 0.00 and 0.01, mate elsewhere 0.00 and 0.01, 2 or more edits 0.43 and 0.09, clipped 0.72 and 0.04, in no panel sequence 0.94 and 0.19
+wfmash the person's own bases, spelled by other nodes | people x regions 191 median share on the extra nodes and in all reads of the region: mapping quality 0 0.00 and 0.01, mate elsewhere 0.00 and 0.01, 2 or more edits 0.07 and 0.08, clipped 0.00 and 0.04, in no panel sequence 0.15 and 0.17
+without extra nodes 115 done 1693 s

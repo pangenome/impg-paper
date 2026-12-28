@@ -1,0 +1,360 @@
+== PKN3 cmrg-hprc FastGA {'paths': 78, 'distinct_seq': 66, 'nodes': 291, 'variable': 199, 'variable_kept': 150, 'variable_bp': 243, 'variable_kept_bp': 156, 'groups': 42, 'tied_sequence_pairs_median': 4.0}
+   people 38 with reads 38 wrong 5 right 33
+      called pair rebuilt | wrong 5 right 33
+      called pair among the tied best | wrong 5 right 33
+      a right pair is tied with the call | wrong 5 right 33
+      a wrong pair is tied with the call | wrong 5 right 11
+      called haplotypes that are the first name of their group | wrong 10 right 66
+      counterfactual: no mask | wrong that become right 4 of 5 | right that become wrong 2 of 33
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 5 of 5 | right that become wrong 0 of 33
+      counterfactual: masked, all nodes with expected reads | wrong that become right 0 of 5 | right that become wrong 0 of 33
+== PKN3 cmrg-hprc wfmash {'paths': 78, 'distinct_seq': 66, 'nodes': 289, 'variable': 197, 'variable_kept': 149, 'variable_bp': 248, 'variable_kept_bp': 158, 'groups': 42, 'tied_sequence_pairs_median': 4.0}
+   people 38 with reads 38 wrong 5 right 33
+      called pair rebuilt | wrong 5 right 33
+      called pair among the tied best | wrong 5 right 33
+      a right pair is tied with the call | wrong 5 right 33
+      a wrong pair is tied with the call | wrong 5 right 11
+      called haplotypes that are the first name of their group | wrong 10 right 66
+      counterfactual: no mask | wrong that become right 4 of 5 | right that become wrong 3 of 33
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 5 of 5 | right that become wrong 0 of 33
+      counterfactual: masked, all nodes with expected reads | wrong that become right 0 of 5 | right that become wrong 0 of 33
+== PKN3 cmrg-hprc COSIGT {'paths': 78, 'distinct_seq': 66, 'nodes': 291, 'variable': 197, 'variable_kept': 149, 'variable_bp': 243, 'variable_kept_bp': 155, 'groups': 42, 'tied_sequence_pairs_median': 4.0}
+   people 38 with reads 38 wrong 6 right 32
+      called pair rebuilt | wrong 6 right 32
+      called pair among the tied best | wrong 6 right 32
+      a right pair is tied with the call | wrong 5 right 32
+      a wrong pair is tied with the call | wrong 6 right 10
+      called haplotypes that are the first name of their group | wrong 12 right 64
+      counterfactual: no mask | wrong that become right 3 of 6 | right that become wrong 5 of 32
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 6 of 6 | right that become wrong 0 of 32
+      counterfactual: masked, all nodes with expected reads | wrong that become right 1 of 6 | right that become wrong 0 of 32
+== PKN3 cmrg-hgsvc FastGA {'paths': 132, 'distinct_seq': 115, 'nodes': 480, 'variable': 325, 'variable_kept': 218, 'variable_bp': 409, 'variable_kept_bp': 229, 'groups': 65, 'tied_sequence_pairs_median': 6}
+   people 63 with reads 63 wrong 9 right 54
+      called pair rebuilt | wrong 9 right 51
+      called pair among the tied best | wrong 9 right 51
+      a right pair is tied with the call | wrong 9 right 53
+      a wrong pair is tied with the call | wrong 9 right 25
+      called haplotypes that are the first name of their group | wrong 18 right 108
+      counterfactual: no mask | wrong that become right 3 of 9 | right that become wrong 25 of 54
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 9 of 9 | right that become wrong 0 of 54
+      counterfactual: masked, all nodes with expected reads | wrong that become right 1 of 9 | right that become wrong 0 of 54
+== PKN3 cmrg-hgsvc wfmash {'paths': 132, 'distinct_seq': 115, 'nodes': 436, 'variable': 298, 'variable_kept': 219, 'variable_bp': 408, 'variable_kept_bp': 229, 'groups': 66, 'tied_sequence_pairs_median': 6}
+   people 63 with reads 63 wrong 9 right 54
+      called pair rebuilt | wrong 9 right 51
+      called pair among the tied best | wrong 9 right 51
+      a right pair is tied with the call | wrong 9 right 53
+      a wrong pair is tied with the call | wrong 9 right 25
+      called haplotypes that are the first name of their group | wrong 18 right 108
+      counterfactual: no mask | wrong that become right 4 of 9 | right that become wrong 26 of 54
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 9 of 9 | right that become wrong 0 of 54
+      counterfactual: masked, all nodes with expected reads | wrong that become right 1 of 9 | right that become wrong 0 of 54
+== PKN3 cmrg-hgsvc COSIGT {'paths': 132, 'distinct_seq': 115, 'nodes': 442, 'variable': 302, 'variable_kept': 221, 'variable_bp': 413, 'variable_kept_bp': 232, 'groups': 83, 'tied_sequence_pairs_median': 3}
+   people 63 with reads 63 wrong 12 right 51
+      called pair rebuilt | wrong 12 right 51
+      called pair among the tied best | wrong 12 right 51
+      a right pair is tied with the call | wrong 5 right 51
+      a wrong pair is tied with the call | wrong 12 right 18
+      called haplotypes that are the first name of their group | wrong 24 right 102
+      counterfactual: no mask | wrong that become right 4 of 12 | right that become wrong 21 of 51
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 12 of 12 | right that become wrong 0 of 51
+      counterfactual: masked, all nodes with expected reads | wrong that become right 8 of 12 | right that become wrong 1 of 51
+== PKN3 cmrg-new FastGA {'paths': 132, 'distinct_seq': 115, 'nodes': 480, 'variable': 325, 'variable_kept': 218, 'variable_bp': 409, 'variable_kept_bp': 229, 'groups': 65, 'tied_sequence_pairs_median': 8.0}
+   people 34 with reads 34 wrong 15 right 19
+      called pair rebuilt | wrong 12 right 17
+      called pair among the tied best | wrong 12 right 17
+      a right pair is tied with the call | wrong 6 right 19
+      a wrong pair is tied with the call | wrong 15 right 7
+      called haplotypes that are the first name of their group | wrong 30 right 38
+      counterfactual: no mask | wrong that become right 5 of 15 | right that become wrong 11 of 19
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 10 of 15 | right that become wrong 0 of 19
+      counterfactual: masked, all nodes with expected reads | wrong that become right 12 of 15 | right that become wrong 0 of 19
+== PKN3 cmrg-new wfmash {'paths': 132, 'distinct_seq': 115, 'nodes': 436, 'variable': 298, 'variable_kept': 219, 'variable_bp': 408, 'variable_kept_bp': 229, 'groups': 66, 'tied_sequence_pairs_median': 8.0}
+   people 34 with reads 34 wrong 15 right 19
+      called pair rebuilt | wrong 12 right 17
+      called pair among the tied best | wrong 12 right 17
+      a right pair is tied with the call | wrong 6 right 19
+      a wrong pair is tied with the call | wrong 15 right 7
+      called haplotypes that are the first name of their group | wrong 30 right 38
+      counterfactual: no mask | wrong that become right 6 of 15 | right that become wrong 11 of 19
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 10 of 15 | right that become wrong 0 of 19
+      counterfactual: masked, all nodes with expected reads | wrong that become right 12 of 15 | right that become wrong 0 of 19
+== PKN3 cmrg-new COSIGT {'paths': 132, 'distinct_seq': 115, 'nodes': 442, 'variable': 302, 'variable_kept': 221, 'variable_bp': 413, 'variable_kept_bp': 232, 'groups': 83, 'tied_sequence_pairs_median': 3.5}
+   people 34 with reads 34 wrong 17 right 17
+      called pair rebuilt | wrong 17 right 17
+      called pair among the tied best | wrong 17 right 17
+      a right pair is tied with the call | wrong 4 right 17
+      a wrong pair is tied with the call | wrong 17 right 6
+      called haplotypes that are the first name of their group | wrong 34 right 34
+      counterfactual: no mask | wrong that become right 9 of 17 | right that become wrong 8 of 17
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 17 of 17 | right that become wrong 0 of 17
+      counterfactual: masked, all nodes with expected reads | wrong that become right 14 of 17 | right that become wrong 0 of 17
+== DRD4 cmrg-hprc FastGA {'paths': 78, 'distinct_seq': 76, 'nodes': 722, 'variable': 528, 'variable_kept': 297, 'variable_bp': 2181, 'variable_kept_bp': 1302, 'groups': 71, 'tied_sequence_pairs_median': 1.0}
+   people 38 with reads 38 wrong 5 right 33
+      called pair rebuilt | wrong 5 right 33
+      called pair among the tied best | wrong 5 right 33
+      a right pair is tied with the call | wrong 4 right 33
+      a wrong pair is tied with the call | wrong 5 right 3
+      called haplotypes that are the first name of their group | wrong 10 right 66
+      counterfactual: no mask | wrong that become right 4 of 5 | right that become wrong 5 of 33
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 5 of 5 | right that become wrong 0 of 33
+      counterfactual: masked, all nodes with expected reads | wrong that become right 1 of 5 | right that become wrong 0 of 33
+== DRD4 cmrg-hprc wfmash {'paths': 78, 'distinct_seq': 76, 'nodes': 731, 'variable': 533, 'variable_kept': 295, 'variable_bp': 2267, 'variable_kept_bp': 1234, 'groups': 71, 'tied_sequence_pairs_median': 1.0}
+   people 38 with reads 38 wrong 5 right 33
+      called pair rebuilt | wrong 5 right 33
+      called pair among the tied best | wrong 5 right 33
+      a right pair is tied with the call | wrong 4 right 33
+      a wrong pair is tied with the call | wrong 5 right 3
+      called haplotypes that are the first name of their group | wrong 10 right 66
+      counterfactual: no mask | wrong that become right 2 of 5 | right that become wrong 4 of 33
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 4 of 5 | right that become wrong 0 of 33
+      counterfactual: masked, all nodes with expected reads | wrong that become right 1 of 5 | right that become wrong 0 of 33
+== DRD4 cmrg-hprc COSIGT {'paths': 78, 'distinct_seq': 76, 'nodes': 2282, 'variable': 2073, 'variable_kept': 289, 'variable_bp': 7923, 'variable_kept_bp': 1192, 'groups': 71, 'tied_sequence_pairs_median': 1.0}
+   people 38 with reads 38 wrong 4 right 34
+      called pair rebuilt | wrong 4 right 34
+      called pair among the tied best | wrong 4 right 34
+      a right pair is tied with the call | wrong 4 right 34
+      a wrong pair is tied with the call | wrong 4 right 3
+      called haplotypes that are the first name of their group | wrong 8 right 68
+      counterfactual: no mask | wrong that become right 0 of 4 | right that become wrong 29 of 34
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 4 of 4 | right that become wrong 0 of 34
+      counterfactual: masked, all nodes with expected reads | wrong that become right 0 of 4 | right that become wrong 0 of 34
+== DRD4 cmrg-hgsvc FastGA {'paths': 128, 'distinct_seq': 121, 'nodes': 1589, 'variable': 1051, 'variable_kept': 666, 'variable_bp': 3079, 'variable_kept_bp': 1848, 'groups': 115, 'tied_sequence_pairs_median': 1}
+   people 59 with reads 59 wrong 11 right 48
+      called pair rebuilt | wrong 9 right 44
+      called pair among the tied best | wrong 9 right 44
+      a right pair is tied with the call | wrong 3 right 44
+      a wrong pair is tied with the call | wrong 11 right 8
+      called haplotypes that are the first name of their group | wrong 22 right 96
+      counterfactual: no mask | wrong that become right 2 of 11 | right that become wrong 17 of 48
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 10 of 11 | right that become wrong 1 of 48
+      counterfactual: masked, all nodes with expected reads | wrong that become right 8 of 11 | right that become wrong 0 of 48
+== DRD4 cmrg-hgsvc wfmash {'paths': 128, 'distinct_seq': 121, 'nodes': 1520, 'variable': 1051, 'variable_kept': 671, 'variable_bp': 2994, 'variable_kept_bp': 1711, 'groups': 115, 'tied_sequence_pairs_median': 1}
+   people 59 with reads 59 wrong 13 right 46
+      called pair rebuilt | wrong 11 right 42
+      called pair among the tied best | wrong 11 right 42
+      a right pair is tied with the call | wrong 2 right 42
+      a wrong pair is tied with the call | wrong 13 right 7
+      called haplotypes that are the first name of their group | wrong 26 right 92
+      counterfactual: no mask | wrong that become right 3 of 13 | right that become wrong 15 of 46
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 11 of 13 | right that become wrong 1 of 46
+      counterfactual: masked, all nodes with expected reads | wrong that become right 10 of 13 | right that become wrong 0 of 46
+== DRD4 cmrg-hgsvc COSIGT {'paths': 128, 'distinct_seq': 121, 'nodes': 5866, 'variable': 5470, 'variable_kept': 603, 'variable_bp': 16592, 'variable_kept_bp': 3320, 'groups': 121, 'tied_sequence_pairs_median': 1}
+   people 59 with reads 59 wrong 25 right 34
+      called pair rebuilt | wrong 25 right 34
+      called pair among the tied best | wrong 25 right 34
+      a right pair is tied with the call | wrong 2 right 34
+      a wrong pair is tied with the call | wrong 25 right 2
+      called haplotypes that are the first name of their group | wrong 50 right 68
+      counterfactual: no mask | wrong that become right 0 of 25 | right that become wrong 33 of 34
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 25 of 25 | right that become wrong 0 of 34
+      counterfactual: masked, all nodes with expected reads | wrong that become right 23 of 25 | right that become wrong 1 of 34
+== DRD4 cmrg-new FastGA {'paths': 128, 'distinct_seq': 121, 'nodes': 1589, 'variable': 1051, 'variable_kept': 666, 'variable_bp': 3079, 'variable_kept_bp': 1848, 'groups': 115, 'tied_sequence_pairs_median': 1.0}
+   people 34 with reads 34 wrong 5 right 29
+      called pair rebuilt | wrong 4 right 17
+      called pair among the tied best | wrong 4 right 17
+      a right pair is tied with the call | wrong 1 right 28
+      a wrong pair is tied with the call | wrong 5 right 1
+      called haplotypes that are the first name of their group | wrong 10 right 58
+      counterfactual: no mask | wrong that become right 1 of 5 | right that become wrong 2 of 29
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 4 of 5 | right that become wrong 1 of 29
+      counterfactual: masked, all nodes with expected reads | wrong that become right 4 of 5 | right that become wrong 1 of 29
+== DRD4 cmrg-new wfmash {'paths': 128, 'distinct_seq': 121, 'nodes': 1520, 'variable': 1051, 'variable_kept': 671, 'variable_bp': 2994, 'variable_kept_bp': 1711, 'groups': 115, 'tied_sequence_pairs_median': 1.0}
+   people 34 with reads 34 wrong 4 right 30
+      called pair rebuilt | wrong 3 right 18
+      called pair among the tied best | wrong 3 right 18
+      a right pair is tied with the call | wrong 0 right 29
+      a wrong pair is tied with the call | wrong 4 right 1
+      called haplotypes that are the first name of their group | wrong 8 right 60
+      counterfactual: no mask | wrong that become right 1 of 4 | right that become wrong 3 of 30
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 3 of 4 | right that become wrong 1 of 30
+      counterfactual: masked, all nodes with expected reads | wrong that become right 3 of 4 | right that become wrong 1 of 30
+== DRD4 cmrg-new COSIGT {'paths': 128, 'distinct_seq': 121, 'nodes': 5866, 'variable': 5470, 'variable_kept': 603, 'variable_bp': 16592, 'variable_kept_bp': 3320, 'groups': 121, 'tied_sequence_pairs_median': 1.0}
+   people 34 with reads 34 wrong 5 right 29
+      called pair rebuilt | wrong 5 right 29
+      called pair among the tied best | wrong 5 right 29
+      a right pair is tied with the call | wrong 1 right 29
+      a wrong pair is tied with the call | wrong 5 right 0
+      called haplotypes that are the first name of their group | wrong 10 right 58
+      counterfactual: no mask | wrong that become right 3 of 5 | right that become wrong 4 of 29
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 5 of 5 | right that become wrong 0 of 29
+      counterfactual: masked, all nodes with expected reads | wrong that become right 4 of 5 | right that become wrong 1 of 29
+== ORC6 cmrg-hprc FastGA {'paths': 78, 'distinct_seq': 62, 'nodes': 158, 'variable': 115, 'variable_kept': 47, 'variable_bp': 169, 'variable_kept_bp': 51, 'groups': 20, 'tied_sequence_pairs_median': 26.0}
+   people 38 with reads 38 wrong 31 right 7
+      called pair rebuilt | wrong 31 right 6
+      called pair among the tied best | wrong 31 right 6
+      a right pair is tied with the call | wrong 29 right 7
+      a wrong pair is tied with the call | wrong 31 right 5
+      called haplotypes that are the first name of their group | wrong 62 right 14
+      counterfactual: no mask | wrong that become right 18 of 31 | right that become wrong 5 of 7
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 31 of 31 | right that become wrong 0 of 7
+      counterfactual: masked, all nodes with expected reads | wrong that become right 2 of 31 | right that become wrong 1 of 7
+== ORC6 cmrg-hprc wfmash {'paths': 78, 'distinct_seq': 62, 'nodes': 156, 'variable': 111, 'variable_kept': 48, 'variable_bp': 162, 'variable_kept_bp': 52, 'groups': 20, 'tied_sequence_pairs_median': 26.0}
+   people 38 with reads 38 wrong 31 right 7
+      called pair rebuilt | wrong 31 right 6
+      called pair among the tied best | wrong 31 right 6
+      a right pair is tied with the call | wrong 29 right 7
+      a wrong pair is tied with the call | wrong 31 right 5
+      called haplotypes that are the first name of their group | wrong 62 right 14
+      counterfactual: no mask | wrong that become right 0 of 31 | right that become wrong 7 of 7
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 31 of 31 | right that become wrong 0 of 7
+      counterfactual: masked, all nodes with expected reads | wrong that become right 2 of 31 | right that become wrong 1 of 7
+== ORC6 cmrg-hprc COSIGT {'paths': 78, 'distinct_seq': 62, 'nodes': 165, 'variable': 119, 'variable_kept': 48, 'variable_bp': 165, 'variable_kept_bp': 52, 'groups': 20, 'tied_sequence_pairs_median': 26.0}
+   people 38 with reads 38 wrong 31 right 7
+      called pair rebuilt | wrong 31 right 7
+      called pair among the tied best | wrong 31 right 7
+      a right pair is tied with the call | wrong 30 right 7
+      a wrong pair is tied with the call | wrong 31 right 6
+      called haplotypes that are the first name of their group | wrong 62 right 14
+      counterfactual: no mask | wrong that become right 10 of 31 | right that become wrong 7 of 7
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 31 of 31 | right that become wrong 0 of 7
+      counterfactual: masked, all nodes with expected reads | wrong that become right 1 of 31 | right that become wrong 0 of 7
+== ORC6 cmrg-hgsvc FastGA {'paths': 128, 'distinct_seq': 98, 'nodes': 229, 'variable': 166, 'variable_kept': 70, 'variable_bp': 243, 'variable_kept_bp': 95, 'groups': 28, 'tied_sequence_pairs_median': 47}
+   people 59 with reads 59 wrong 54 right 5
+      called pair rebuilt | wrong 33 right 5
+      called pair among the tied best | wrong 33 right 5
+      a right pair is tied with the call | wrong 35 right 5
+      a wrong pair is tied with the call | wrong 52 right 1
+      called haplotypes that are the first name of their group | wrong 108 right 10
+      counterfactual: no mask | wrong that become right 0 of 54 | right that become wrong 5 of 5
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 54 of 54 | right that become wrong 0 of 5
+      counterfactual: masked, all nodes with expected reads | wrong that become right 2 of 54 | right that become wrong 0 of 5
+== ORC6 cmrg-hgsvc wfmash {'paths': 128, 'distinct_seq': 98, 'nodes': 234, 'variable': 171, 'variable_kept': 70, 'variable_bp': 241, 'variable_kept_bp': 95, 'groups': 28, 'tied_sequence_pairs_median': 47}
+   people 59 with reads 59 wrong 54 right 5
+      called pair rebuilt | wrong 33 right 5
+      called pair among the tied best | wrong 33 right 5
+      a right pair is tied with the call | wrong 35 right 5
+      a wrong pair is tied with the call | wrong 52 right 1
+      called haplotypes that are the first name of their group | wrong 108 right 10
+      counterfactual: no mask | wrong that become right 0 of 54 | right that become wrong 5 of 5
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 54 of 54 | right that become wrong 0 of 5
+      counterfactual: masked, all nodes with expected reads | wrong that become right 2 of 54 | right that become wrong 0 of 5
+== ORC6 cmrg-hgsvc COSIGT {'paths': 128, 'distinct_seq': 98, 'nodes': 228, 'variable': 165, 'variable_kept': 70, 'variable_bp': 232, 'variable_kept_bp': 95, 'groups': 28, 'tied_sequence_pairs_median': 47}
+   people 59 with reads 59 wrong 52 right 7
+      called pair rebuilt | wrong 52 right 7
+      called pair among the tied best | wrong 52 right 7
+      a right pair is tied with the call | wrong 34 right 7
+      a wrong pair is tied with the call | wrong 52 right 2
+      called haplotypes that are the first name of their group | wrong 104 right 14
+      counterfactual: no mask | wrong that become right 3 of 52 | right that become wrong 5 of 7
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 52 of 52 | right that become wrong 0 of 7
+      counterfactual: masked, all nodes with expected reads | wrong that become right 0 of 52 | right that become wrong 0 of 7
+== ORC6 cmrg-new FastGA {'paths': 128, 'distinct_seq': 98, 'nodes': 229, 'variable': 166, 'variable_kept': 70, 'variable_bp': 243, 'variable_kept_bp': 95, 'groups': 28, 'tied_sequence_pairs_median': 46.0}
+   people 34 with reads 34 wrong 32 right 2
+      called pair rebuilt | wrong 18 right 2
+      called pair among the tied best | wrong 18 right 2
+      a right pair is tied with the call | wrong 18 right 2
+      a wrong pair is tied with the call | wrong 32 right 2
+      called haplotypes that are the first name of their group | wrong 64 right 4
+      counterfactual: no mask | wrong that become right 5 of 32 | right that become wrong 2 of 2
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 30 of 32 | right that become wrong 0 of 2
+      counterfactual: masked, all nodes with expected reads | wrong that become right 1 of 32 | right that become wrong 1 of 2
+== ORC6 cmrg-new wfmash {'paths': 128, 'distinct_seq': 98, 'nodes': 234, 'variable': 171, 'variable_kept': 70, 'variable_bp': 241, 'variable_kept_bp': 95, 'groups': 28, 'tied_sequence_pairs_median': 46.0}
+   people 34 with reads 34 wrong 32 right 2
+      called pair rebuilt | wrong 18 right 2
+      called pair among the tied best | wrong 18 right 2
+      a right pair is tied with the call | wrong 18 right 2
+      a wrong pair is tied with the call | wrong 32 right 2
+      called haplotypes that are the first name of their group | wrong 64 right 4
+      counterfactual: no mask | wrong that become right 5 of 32 | right that become wrong 2 of 2
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 30 of 32 | right that become wrong 0 of 2
+      counterfactual: masked, all nodes with expected reads | wrong that become right 1 of 32 | right that become wrong 1 of 2
+== ORC6 cmrg-new COSIGT {'paths': 128, 'distinct_seq': 98, 'nodes': 228, 'variable': 165, 'variable_kept': 70, 'variable_bp': 232, 'variable_kept_bp': 95, 'groups': 28, 'tied_sequence_pairs_median': 47.0}
+   people 34 with reads 34 wrong 32 right 2
+      called pair rebuilt | wrong 32 right 2
+      called pair among the tied best | wrong 32 right 2
+      a right pair is tied with the call | wrong 24 right 2
+      a wrong pair is tied with the call | wrong 32 right 2
+      called haplotypes that are the first name of their group | wrong 64 right 4
+      counterfactual: no mask | wrong that become right 10 of 32 | right that become wrong 2 of 2
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 30 of 32 | right that become wrong 0 of 2
+      counterfactual: masked, all nodes with expected reads | wrong that become right 1 of 32 | right that become wrong 1 of 2
+== GCSH cmrg-hprc FastGA {'paths': 78, 'distinct_seq': 44, 'nodes': 939, 'variable': 593, 'variable_kept': 502, 'variable_bp': 1016, 'variable_kept_bp': 717, 'groups': 40, 'tied_sequence_pairs_median': 2.0}
+   people 38 with reads 38 wrong 1 right 37
+      called pair rebuilt | wrong 1 right 36
+      called pair among the tied best | wrong 1 right 36
+      a right pair is tied with the call | wrong 0 right 36
+      a wrong pair is tied with the call | wrong 1 right 1
+      called haplotypes that are the first name of their group | wrong 2 right 74
+      counterfactual: no mask | wrong that become right 0 of 1 | right that become wrong 37 of 37
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 0 of 1 | right that become wrong 0 of 37
+      counterfactual: masked, all nodes with expected reads | wrong that become right 1 of 1 | right that become wrong 0 of 37
+== GCSH cmrg-hprc wfmash {'paths': 78, 'distinct_seq': 44, 'nodes': 808, 'variable': 540, 'variable_kept': 475, 'variable_bp': 1098, 'variable_kept_bp': 635, 'groups': 40, 'tied_sequence_pairs_median': 2.0}
+   people 38 with reads 38 wrong 0 right 38
+      called pair rebuilt | wrong 0 right 38
+      called pair among the tied best | wrong 0 right 38
+      a right pair is tied with the call | wrong 0 right 38
+      a wrong pair is tied with the call | wrong 0 right 0
+      called haplotypes that are the first name of their group | wrong 0 right 76
+      counterfactual: no mask | wrong that become right 0 of 0 | right that become wrong 38 of 38
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 0 of 0 | right that become wrong 0 of 38
+      counterfactual: masked, all nodes with expected reads | wrong that become right 0 of 0 | right that become wrong 0 of 38
+== GCSH cmrg-hprc COSIGT {'paths': 78, 'distinct_seq': 44, 'nodes': 806, 'variable': 539, 'variable_kept': 473, 'variable_bp': 1213, 'variable_kept_bp': 699, 'groups': 40, 'tied_sequence_pairs_median': 2.0}
+   people 38 with reads 38 wrong 0 right 38
+      called pair rebuilt | wrong 0 right 38
+      called pair among the tied best | wrong 0 right 38
+      a right pair is tied with the call | wrong 0 right 38
+      a wrong pair is tied with the call | wrong 0 right 0
+      called haplotypes that are the first name of their group | wrong 0 right 76
+      counterfactual: no mask | wrong that become right 0 of 0 | right that become wrong 38 of 38
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 0 of 0 | right that become wrong 0 of 38
+      counterfactual: masked, all nodes with expected reads | wrong that become right 0 of 0 | right that become wrong 0 of 38
+== GCSH cmrg-hgsvc FastGA {'paths': 132, 'distinct_seq': 69, 'nodes': 950, 'variable': 620, 'variable_kept': 521, 'variable_bp': 1214, 'variable_kept_bp': 919, 'groups': 59, 'tied_sequence_pairs_median': 5}
+   people 63 with reads 63 wrong 0 right 63
+      called pair rebuilt | wrong 0 right 60
+      called pair among the tied best | wrong 0 right 60
+      a right pair is tied with the call | wrong 0 right 62
+      a wrong pair is tied with the call | wrong 0 right 1
+      called haplotypes that are the first name of their group | wrong 0 right 126
+      counterfactual: no mask | wrong that become right 0 of 0 | right that become wrong 63 of 63
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 0 of 0 | right that become wrong 0 of 63
+      counterfactual: masked, all nodes with expected reads | wrong that become right 0 of 0 | right that become wrong 0 of 63
+== GCSH cmrg-hgsvc wfmash {'paths': 132, 'distinct_seq': 69, 'nodes': 844, 'variable': 562, 'variable_kept': 499, 'variable_bp': 1060, 'variable_kept_bp': 631, 'groups': 59, 'tied_sequence_pairs_median': 5}
+   people 63 with reads 63 wrong 0 right 63
+      called pair rebuilt | wrong 0 right 61
+      called pair among the tied best | wrong 0 right 61
+      a right pair is tied with the call | wrong 0 right 63
+      a wrong pair is tied with the call | wrong 0 right 0
+      called haplotypes that are the first name of their group | wrong 0 right 126
+      counterfactual: no mask | wrong that become right 0 of 0 | right that become wrong 63 of 63
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 0 of 0 | right that become wrong 0 of 63
+      counterfactual: masked, all nodes with expected reads | wrong that become right 0 of 0 | right that become wrong 0 of 63
+== GCSH cmrg-hgsvc COSIGT {'paths': 132, 'distinct_seq': 69, 'nodes': 847, 'variable': 565, 'variable_kept': 500, 'variable_bp': 1076, 'variable_kept_bp': 632, 'groups': 59, 'tied_sequence_pairs_median': 5}
+   people 63 with reads 63 wrong 0 right 63
+      called pair rebuilt | wrong 0 right 63
+      called pair among the tied best | wrong 0 right 63
+      a right pair is tied with the call | wrong 0 right 63
+      a wrong pair is tied with the call | wrong 0 right 0
+      called haplotypes that are the first name of their group | wrong 0 right 126
+      counterfactual: no mask | wrong that become right 0 of 0 | right that become wrong 63 of 63
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 0 of 0 | right that become wrong 0 of 63
+      counterfactual: masked, all nodes with expected reads | wrong that become right 0 of 0 | right that become wrong 0 of 63
+== GCSH cmrg-new FastGA {'paths': 132, 'distinct_seq': 69, 'nodes': 950, 'variable': 620, 'variable_kept': 521, 'variable_bp': 1214, 'variable_kept_bp': 919, 'groups': 59, 'tied_sequence_pairs_median': 5.0}
+   people 34 with reads 34 wrong 1 right 33
+      called pair rebuilt | wrong 1 right 32
+      called pair among the tied best | wrong 1 right 32
+      a right pair is tied with the call | wrong 0 right 32
+      a wrong pair is tied with the call | wrong 1 right 1
+      called haplotypes that are the first name of their group | wrong 2 right 66
+      counterfactual: no mask | wrong that become right 0 of 1 | right that become wrong 33 of 33
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 1 of 1 | right that become wrong 0 of 33
+      counterfactual: masked, all nodes with expected reads | wrong that become right 1 of 1 | right that become wrong 0 of 33
+== GCSH cmrg-new wfmash {'paths': 132, 'distinct_seq': 69, 'nodes': 844, 'variable': 562, 'variable_kept': 499, 'variable_bp': 1060, 'variable_kept_bp': 631, 'groups': 59, 'tied_sequence_pairs_median': 5.0}
+   people 34 with reads 34 wrong 0 right 34
+      called pair rebuilt | wrong 0 right 34
+      called pair among the tied best | wrong 0 right 34
+      a right pair is tied with the call | wrong 0 right 34
+      a wrong pair is tied with the call | wrong 0 right 0
+      called haplotypes that are the first name of their group | wrong 0 right 68
+      counterfactual: no mask | wrong that become right 0 of 0 | right that become wrong 34 of 34
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 0 of 0 | right that become wrong 0 of 34
+      counterfactual: masked, all nodes with expected reads | wrong that become right 0 of 0 | right that become wrong 0 of 34
+== GCSH cmrg-new COSIGT {'paths': 132, 'distinct_seq': 69, 'nodes': 847, 'variable': 565, 'variable_kept': 500, 'variable_bp': 1076, 'variable_kept_bp': 632, 'groups': 59, 'tied_sequence_pairs_median': 5.0}
+   people 34 with reads 34 wrong 0 right 34
+      called pair rebuilt | wrong 0 right 34
+      called pair among the tied best | wrong 0 right 34
+      a right pair is tied with the call | wrong 0 right 34
+      a wrong pair is tied with the call | wrong 0 right 0
+      called haplotypes that are the first name of their group | wrong 0 right 68
+      counterfactual: no mask | wrong that become right 0 of 0 | right that become wrong 34 of 34
+      counterfactual: no mask, masked nodes with expected reads | wrong that become right 0 of 0 | right that become wrong 0 of 34
+      counterfactual: masked, all nodes with expected reads | wrong that become right 0 of 0 | right that become wrong 0 of 34

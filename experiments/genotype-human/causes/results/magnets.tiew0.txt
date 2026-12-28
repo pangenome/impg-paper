@@ -1,0 +1,6 @@
+cmrg-new FastGA {'people': 46, 'right with equal weights': 40, 'same nodes, other pairing of the two sequences': 2, 'differ only in nodes that every path has': 44, 'other': 0}
+cmrg-new wfmash {'people': 29, 'right with equal weights': 29, 'same nodes, other pairing of the two sequences': 0, 'differ only in nodes that every path has': 29, 'other': 0}
+cmrg-hprc FastGA {'people': 101, 'right with equal weights': 93, 'same nodes, other pairing of the two sequences': 0, 'differ only in nodes that every path has': 101, 'other': 0}
+cmrg-hprc wfmash {'people': 62, 'right with equal weights': 57, 'same nodes, other pairing of the two sequences': 0, 'differ only in nodes that every path has': 62, 'other': 0}
+cmrg-hgsvc FastGA {'people': 127, 'right with equal weights': 105, 'same nodes, other pairing of the two sequences': 11, 'differ only in nodes that every path has': 116, 'other': 0}
+cmrg-hgsvc wfmash {'people': 74, 'right with equal weights': 70, 'same nodes, other pairing of the two sequences': 2, 'differ only in nodes that every path has': 72, 'other': 0}

@@ -1,0 +1,136 @@
+program	test	class	origin_of_the_extra_reads	wrong_haplotypes
+FastGA	all	extra reads, other	bases of another panel sequence	74
+FastGA	all	extra reads, other	mixed	2
+FastGA	all	extra reads, other	no extra node pushes the magnet	2
+FastGA	all	extra reads, other	reads that fit more than one place of GRCh38	61
+FastGA	all	extra reads, other	reads with errors from this place	230
+FastGA	all	extra reads, other	the person's own bases, spelled by other nodes	10
+FastGA	all	extra reads, the magnet is over twice the median length	bases of another panel sequence	79
+FastGA	all	extra reads, the magnet is over twice the median length	reads with errors from this place	72
+FastGA	all	missing and extra reads, both must be repaired	bases of another panel sequence	1
+FastGA	all	missing and extra reads, both must be repaired	reads that fit more than one place of GRCh38	1
+FastGA	all	missing and extra reads, both must be repaired	reads with errors from this place	1
+FastGA	all	missing and extra reads, both must be repaired	the person's own bases, spelled by other nodes	1
+FastGA	all	missing or extra reads, repairing one of them is enough	bases of another panel sequence	41
+FastGA	all	missing or extra reads, repairing one of them is enough	mixed	8
+FastGA	all	missing or extra reads, repairing one of them is enough	reads that fit more than one place of GRCh38	6
+FastGA	all	missing or extra reads, repairing one of them is enough	reads with errors from this place	24
+FastGA	all	missing or extra reads, repairing one of them is enough	the person's own bases, spelled by other nodes	51
+FastGA	all	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	49
+FastGA	all	the magnet wins also with error-free reads, new person	reads that fit more than one place of GRCh38	4
+FastGA	all	the magnet wins also with error-free reads, new person	reads with errors from this place	23
+FastGA	all	the magnet wins also with error-free reads, new person	the person's own bases, spelled by other nodes	131
+FastGA	all	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	17
+FastGA	all	the magnet wins also with error-free reads, person of the panel	reads with errors from this place	2
+FastGA	cmrg-hgsvc	extra reads, other	bases of another panel sequence	47
+FastGA	cmrg-hgsvc	extra reads, other	mixed	1
+FastGA	cmrg-hgsvc	extra reads, other	no extra node pushes the magnet	2
+FastGA	cmrg-hgsvc	extra reads, other	reads that fit more than one place of GRCh38	47
+FastGA	cmrg-hgsvc	extra reads, other	reads with errors from this place	143
+FastGA	cmrg-hgsvc	extra reads, other	the person's own bases, spelled by other nodes	4
+FastGA	cmrg-hgsvc	extra reads, the magnet is over twice the median length	bases of another panel sequence	57
+FastGA	cmrg-hgsvc	extra reads, the magnet is over twice the median length	reads with errors from this place	54
+FastGA	cmrg-hgsvc	missing and extra reads, both must be repaired	bases of another panel sequence	1
+FastGA	cmrg-hgsvc	missing and extra reads, both must be repaired	reads that fit more than one place of GRCh38	1
+FastGA	cmrg-hgsvc	missing and extra reads, both must be repaired	reads with errors from this place	1
+FastGA	cmrg-hgsvc	missing and extra reads, both must be repaired	the person's own bases, spelled by other nodes	1
+FastGA	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	25
+FastGA	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	mixed	4
+FastGA	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	reads that fit more than one place of GRCh38	6
+FastGA	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	reads with errors from this place	12
+FastGA	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	the person's own bases, spelled by other nodes	30
+FastGA	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	11
+FastGA	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	reads with errors from this place	1
+FastGA	cmrg-hprc	extra reads, other	bases of another panel sequence	13
+FastGA	cmrg-hprc	extra reads, other	mixed	1
+FastGA	cmrg-hprc	extra reads, other	reads that fit more than one place of GRCh38	1
+FastGA	cmrg-hprc	extra reads, other	reads with errors from this place	19
+FastGA	cmrg-hprc	extra reads, other	the person's own bases, spelled by other nodes	3
+FastGA	cmrg-hprc	extra reads, the magnet is over twice the median length	bases of another panel sequence	6
+FastGA	cmrg-hprc	extra reads, the magnet is over twice the median length	reads with errors from this place	9
+FastGA	cmrg-hprc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	11
+FastGA	cmrg-hprc	missing or extra reads, repairing one of them is enough	mixed	2
+FastGA	cmrg-hprc	missing or extra reads, repairing one of them is enough	reads with errors from this place	3
+FastGA	cmrg-hprc	missing or extra reads, repairing one of them is enough	the person's own bases, spelled by other nodes	16
+FastGA	cmrg-hprc	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	6
+FastGA	cmrg-hprc	the magnet wins also with error-free reads, person of the panel	reads with errors from this place	1
+FastGA	cmrg-new	extra reads, other	bases of another panel sequence	14
+FastGA	cmrg-new	extra reads, other	reads that fit more than one place of GRCh38	13
+FastGA	cmrg-new	extra reads, other	reads with errors from this place	68
+FastGA	cmrg-new	extra reads, other	the person's own bases, spelled by other nodes	3
+FastGA	cmrg-new	extra reads, the magnet is over twice the median length	bases of another panel sequence	16
+FastGA	cmrg-new	extra reads, the magnet is over twice the median length	reads with errors from this place	9
+FastGA	cmrg-new	missing or extra reads, repairing one of them is enough	bases of another panel sequence	5
+FastGA	cmrg-new	missing or extra reads, repairing one of them is enough	mixed	2
+FastGA	cmrg-new	missing or extra reads, repairing one of them is enough	reads with errors from this place	9
+FastGA	cmrg-new	missing or extra reads, repairing one of them is enough	the person's own bases, spelled by other nodes	5
+FastGA	cmrg-new	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	49
+FastGA	cmrg-new	the magnet wins also with error-free reads, new person	reads that fit more than one place of GRCh38	4
+FastGA	cmrg-new	the magnet wins also with error-free reads, new person	reads with errors from this place	23
+FastGA	cmrg-new	the magnet wins also with error-free reads, new person	the person's own bases, spelled by other nodes	131
+wfmash	all	extra reads, other	bases of another panel sequence	34
+wfmash	all	extra reads, other	mixed	2
+wfmash	all	extra reads, other	reads that fit more than one place of GRCh38	87
+wfmash	all	extra reads, other	reads with errors from this place	226
+wfmash	all	extra reads, other	the person's own bases, spelled by other nodes	11
+wfmash	all	extra reads, the magnet is over twice the median length	bases of another panel sequence	100
+wfmash	all	extra reads, the magnet is over twice the median length	mixed	6
+wfmash	all	extra reads, the magnet is over twice the median length	reads with errors from this place	110
+wfmash	all	missing and extra reads, both must be repaired	bases of another panel sequence	2
+wfmash	all	missing and extra reads, both must be repaired	reads with errors from this place	1
+wfmash	all	missing and extra reads, both must be repaired	the person's own bases, spelled by other nodes	1
+wfmash	all	missing or extra reads, repairing one of them is enough	bases of another panel sequence	21
+wfmash	all	missing or extra reads, repairing one of them is enough	mixed	2
+wfmash	all	missing or extra reads, repairing one of them is enough	reads that fit more than one place of GRCh38	6
+wfmash	all	missing or extra reads, repairing one of them is enough	reads with errors from this place	18
+wfmash	all	missing or extra reads, repairing one of them is enough	the person's own bases, spelled by other nodes	50
+wfmash	all	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	47
+wfmash	all	the magnet wins also with error-free reads, new person	reads that fit more than one place of GRCh38	6
+wfmash	all	the magnet wins also with error-free reads, new person	reads with errors from this place	26
+wfmash	all	the magnet wins also with error-free reads, new person	the person's own bases, spelled by other nodes	130
+wfmash	all	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	14
+wfmash	all	the magnet wins also with error-free reads, person of the panel	reads with errors from this place	3
+wfmash	all	the magnet wins also with error-free reads, person of the panel	the person's own bases, spelled by other nodes	9
+wfmash	cmrg-hgsvc	extra reads, other	bases of another panel sequence	20
+wfmash	cmrg-hgsvc	extra reads, other	mixed	1
+wfmash	cmrg-hgsvc	extra reads, other	reads that fit more than one place of GRCh38	67
+wfmash	cmrg-hgsvc	extra reads, other	reads with errors from this place	152
+wfmash	cmrg-hgsvc	extra reads, other	the person's own bases, spelled by other nodes	5
+wfmash	cmrg-hgsvc	extra reads, the magnet is over twice the median length	bases of another panel sequence	76
+wfmash	cmrg-hgsvc	extra reads, the magnet is over twice the median length	mixed	5
+wfmash	cmrg-hgsvc	extra reads, the magnet is over twice the median length	reads with errors from this place	93
+wfmash	cmrg-hgsvc	missing and extra reads, both must be repaired	bases of another panel sequence	1
+wfmash	cmrg-hgsvc	missing and extra reads, both must be repaired	reads with errors from this place	1
+wfmash	cmrg-hgsvc	missing and extra reads, both must be repaired	the person's own bases, spelled by other nodes	1
+wfmash	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	5
+wfmash	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	reads that fit more than one place of GRCh38	5
+wfmash	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	reads with errors from this place	11
+wfmash	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	the person's own bases, spelled by other nodes	26
+wfmash	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	no extra node pushes the magnet	14
+wfmash	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	reads with errors from this place	2
+wfmash	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	the person's own bases, spelled by other nodes	9
+wfmash	cmrg-hprc	extra reads, other	bases of another panel sequence	12
+wfmash	cmrg-hprc	extra reads, other	mixed	1
+wfmash	cmrg-hprc	extra reads, other	reads that fit more than one place of GRCh38	1
+wfmash	cmrg-hprc	extra reads, other	reads with errors from this place	6
+wfmash	cmrg-hprc	extra reads, other	the person's own bases, spelled by other nodes	3
+wfmash	cmrg-hprc	missing and extra reads, both must be repaired	bases of another panel sequence	1
+wfmash	cmrg-hprc	missing or extra reads, repairing one of them is enough	bases of another panel sequence	13
+wfmash	cmrg-hprc	missing or extra reads, repairing one of them is enough	mixed	2
+wfmash	cmrg-hprc	missing or extra reads, repairing one of them is enough	the person's own bases, spelled by other nodes	16
+wfmash	cmrg-hprc	the magnet wins also with error-free reads, person of the panel	reads with errors from this place	1
+wfmash	cmrg-new	extra reads, other	bases of another panel sequence	2
+wfmash	cmrg-new	extra reads, other	reads that fit more than one place of GRCh38	19
+wfmash	cmrg-new	extra reads, other	reads with errors from this place	68
+wfmash	cmrg-new	extra reads, other	the person's own bases, spelled by other nodes	3
+wfmash	cmrg-new	extra reads, the magnet is over twice the median length	bases of another panel sequence	24
+wfmash	cmrg-new	extra reads, the magnet is over twice the median length	mixed	1
+wfmash	cmrg-new	extra reads, the magnet is over twice the median length	reads with errors from this place	17
+wfmash	cmrg-new	missing or extra reads, repairing one of them is enough	bases of another panel sequence	3
+wfmash	cmrg-new	missing or extra reads, repairing one of them is enough	reads that fit more than one place of GRCh38	1
+wfmash	cmrg-new	missing or extra reads, repairing one of them is enough	reads with errors from this place	7
+wfmash	cmrg-new	missing or extra reads, repairing one of them is enough	the person's own bases, spelled by other nodes	8
+wfmash	cmrg-new	the magnet wins also with error-free reads, new person	no extra node pushes the magnet	47
+wfmash	cmrg-new	the magnet wins also with error-free reads, new person	reads that fit more than one place of GRCh38	6
+wfmash	cmrg-new	the magnet wins also with error-free reads, new person	reads with errors from this place	26
+wfmash	cmrg-new	the magnet wins also with error-free reads, new person	the person's own bases, spelled by other nodes	130

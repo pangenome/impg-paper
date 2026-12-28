@@ -1,0 +1,181 @@
+program	test	class	wrong_haplotypes_on_magnets	percent	tested	other_people_predict_the_same_magnet	shuffled_ratios_predict_it
+SYNG	cmrg-hprc	same score as a right pair, the first name wins	4	0.7	4	0	0
+SYNG	cmrg-hprc	reads missing on pieces that the magnet lacks	524	95.4	524	337	15
+SYNG	cmrg-hprc	extra reads, other	7	1.3	7	3	0
+SYNG	cmrg-hprc	missing or extra reads, repairing one of them is enough	14	2.6	14	8	0
+SYNG	cmrg-hgsvc	same score as a right pair, the first name wins	26	2.2	26	11	11
+SYNG	cmrg-hgsvc	reads missing on pieces that the magnet lacks	1036	86.5	1036	633	25
+SYNG	cmrg-hgsvc	extra reads, over 5 times the expected on one piece	59	4.9	59	59	0
+SYNG	cmrg-hgsvc	extra reads, other	21	1.8	21	7	0
+SYNG	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	41	3.4	41	16	1
+SYNG	cmrg-hgsvc	missing and extra reads, both must be repaired	9	0.8	9	6	0
+SYNG	cmrg-hgsvc	true sequence dropped before the score	3	0.3	0	0	0
+SYNG	cmrg-hgsvc	unknown	3	0.3	3	1	0
+SYNG	cmrg-new	same score as a right pair, the first name wins	10	1.9	10	4	4
+SYNG	cmrg-new	reads missing on pieces that the magnet lacks	251	48.4	251	177	6
+SYNG	cmrg-new	extra reads, over 5 times the expected on one piece	27	5.2	27	26	0
+SYNG	cmrg-new	extra reads, other	10	1.9	10	4	1
+SYNG	cmrg-new	missing or extra reads, repairing one of them is enough	18	3.5	18	4	0
+SYNG	cmrg-new	missing and extra reads, both must be repaired	6	1.2	6	5	1
+SYNG	cmrg-new	the magnet wins also with error-free reads, new person	194	37.4	194	90	8
+SYNG	cmrg-new	true sequence dropped before the score	1	0.2	0	0	0
+SYNG	cmrg-new	unknown	2	0.4	2	2	0
+SYNG	sv-hgsvc	reads missing on pieces that the magnet lacks	8	14.8	8	7	0
+SYNG	sv-hgsvc	extra reads, other	28	51.9	28	28	0
+SYNG	sv-hgsvc	missing or extra reads, repairing one of them is enough	18	33.3	18	18	0
+SYNG	sv-hprc	extra reads, other	30	83.3	30	30	0
+SYNG	sv-hprc	missing or extra reads, repairing one of them is enough	6	16.7	6	6	0
+SYNG	sv-new	reads missing on pieces that the magnet lacks	11	6.4	11	1	1
+SYNG	sv-new	extra reads, other	16	9.2	16	16	0
+SYNG	sv-new	missing or extra reads, repairing one of them is enough	15	8.7	15	5	1
+SYNG	sv-new	the magnet wins also with error-free reads, new person	131	75.7	131	45	4
+SYNG	all	same score as a right pair, the first name wins	40	1.6	40	15	15
+SYNG	all	reads missing on pieces that the magnet lacks	1830	72.4	1830	1155	47
+SYNG	all	extra reads, over 5 times the expected on one piece	86	3.4	86	85	0
+SYNG	all	extra reads, other	112	4.4	112	88	1
+SYNG	all	missing or extra reads, repairing one of them is enough	112	4.4	112	57	2
+SYNG	all	missing and extra reads, both must be repaired	15	0.6	15	11	1
+SYNG	all	the magnet wins also with error-free reads, new person	325	12.9	325	135	12
+SYNG	all	true sequence dropped before the score	4	0.2	0	0	0
+SYNG	all	unknown	5	0.2	5	3	0
+FastGA	cmrg-hprc	same score as a right pair, the first name wins	610	80.6	610	581	491
+FastGA	cmrg-hprc	reads missing on pieces that the magnet lacks	38	5.0	38	28	2
+FastGA	cmrg-hprc	extra reads, the magnet is over twice the median length	15	2.0	15	1	0
+FastGA	cmrg-hprc	extra reads, other	37	4.9	37	23	5
+FastGA	cmrg-hprc	missing or extra reads, repairing one of them is enough	32	4.2	32	16	0
+FastGA	cmrg-hprc	the magnet wins also with error-free reads, person of the panel	7	0.9	7	7	0
+FastGA	cmrg-hprc	unknown	18	2.4	18	4	2
+FastGA	cmrg-hgsvc	same score as a right pair, the first name wins	1109	64.2	1109	1031	697
+FastGA	cmrg-hgsvc	reads missing on pieces that the magnet lacks	103	6.0	103	56	12
+FastGA	cmrg-hgsvc	extra reads, the magnet is over twice the median length	111	6.4	111	111	45
+FastGA	cmrg-hgsvc	extra reads, other	244	14.1	244	161	20
+FastGA	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	77	4.5	77	31	1
+FastGA	cmrg-hgsvc	missing and extra reads, both must be repaired	4	0.2	4	3	0
+FastGA	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	12	0.7	12	10	3
+FastGA	cmrg-hgsvc	unknown	67	3.9	67	36	21
+FastGA	cmrg-new	same score as a right pair, the first name wins	514	57.3	514	452	288
+FastGA	cmrg-new	reads missing on pieces that the magnet lacks	14	1.6	14	11	1
+FastGA	cmrg-new	extra reads, the magnet is over twice the median length	25	2.8	25	25	12
+FastGA	cmrg-new	extra reads, other	98	10.9	98	76	10
+FastGA	cmrg-new	missing or extra reads, repairing one of them is enough	21	2.3	21	15	1
+FastGA	cmrg-new	the magnet wins also with error-free reads, new person	207	23.1	207	110	28
+FastGA	cmrg-new	unknown	18	2.0	18	5	6
+FastGA	sv-hgsvc	reads missing on pieces that the magnet lacks	47	37.3	47	39	1
+FastGA	sv-hgsvc	extra reads, over 5 times the expected on one piece	25	19.8	25	8	1
+FastGA	sv-hgsvc	extra reads, other	40	31.7	40	39	0
+FastGA	sv-hgsvc	missing or extra reads, repairing one of them is enough	14	11.1	14	13	0
+FastGA	sv-hprc	reads missing on pieces that the magnet lacks	12	10.1	12	12	1
+FastGA	sv-hprc	extra reads, over 5 times the expected on one piece	62	52.1	62	62	2
+FastGA	sv-hprc	extra reads, other	36	30.3	36	36	0
+FastGA	sv-hprc	missing or extra reads, repairing one of them is enough	7	5.9	7	7	0
+FastGA	sv-hprc	unknown	2	1.7	2	0	0
+FastGA	sv-new	reads missing on pieces that the magnet lacks	3	1.2	3	2	0
+FastGA	sv-new	extra reads, over 5 times the expected on one piece	45	17.8	45	41	2
+FastGA	sv-new	extra reads, other	21	8.3	21	20	0
+FastGA	sv-new	missing or extra reads, repairing one of them is enough	15	5.9	15	8	1
+FastGA	sv-new	the magnet wins also with error-free reads, new person	168	66.4	168	57	2
+FastGA	sv-new	unknown	1	0.4	1	0	0
+FastGA	all	same score as a right pair, the first name wins	2233	57.6	2233	2064	1476
+FastGA	all	reads missing on pieces that the magnet lacks	217	5.6	217	148	17
+FastGA	all	extra reads, the magnet is over twice the median length	151	3.9	151	137	57
+FastGA	all	extra reads, over 5 times the expected on one piece	132	3.4	132	111	5
+FastGA	all	extra reads, other	476	12.3	476	355	35
+FastGA	all	missing or extra reads, repairing one of them is enough	166	4.3	166	90	3
+FastGA	all	missing and extra reads, both must be repaired	4	0.1	4	3	0
+FastGA	all	the magnet wins also with error-free reads, person of the panel	19	0.5	19	17	3
+FastGA	all	the magnet wins also with error-free reads, new person	375	9.7	375	167	30
+FastGA	all	unknown	106	2.7	106	45	29
+wfmash	cmrg-hprc	same score as a right pair, the first name wins	602	84.3	602	570	453
+wfmash	cmrg-hprc	reads missing on pieces that the magnet lacks	42	5.9	42	29	6
+wfmash	cmrg-hprc	extra reads, other	23	3.2	23	11	4
+wfmash	cmrg-hprc	missing or extra reads, repairing one of them is enough	31	4.3	31	18	0
+wfmash	cmrg-hprc	missing and extra reads, both must be repaired	1	0.1	1	1	0
+wfmash	cmrg-hprc	the magnet wins also with error-free reads, person of the panel	1	0.1	1	0	0
+wfmash	cmrg-hprc	unknown	14	2.0	14	4	6
+wfmash	cmrg-hgsvc	same score as a right pair, the first name wins	1123	63.9	1123	1061	669
+wfmash	cmrg-hgsvc	reads missing on pieces that the magnet lacks	94	5.4	94	51	7
+wfmash	cmrg-hgsvc	extra reads, the magnet is over twice the median length	174	9.9	174	174	42
+wfmash	cmrg-hgsvc	extra reads, other	245	13.9	245	168	17
+wfmash	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	47	2.7	47	26	0
+wfmash	cmrg-hgsvc	missing and extra reads, both must be repaired	3	0.2	3	2	0
+wfmash	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	25	1.4	25	21	0
+wfmash	cmrg-hgsvc	unknown	46	2.6	46	21	11
+wfmash	cmrg-new	same score as a right pair, the first name wins	527	57.6	527	474	303
+wfmash	cmrg-new	reads missing on pieces that the magnet lacks	17	1.9	17	10	2
+wfmash	cmrg-new	extra reads, the magnet is over twice the median length	42	4.6	42	42	9
+wfmash	cmrg-new	extra reads, other	92	10.1	92	69	6
+wfmash	cmrg-new	missing or extra reads, repairing one of them is enough	19	2.1	19	12	0
+wfmash	cmrg-new	the magnet wins also with error-free reads, new person	209	22.8	209	120	24
+wfmash	cmrg-new	unknown	9	1.0	9	3	3
+wfmash	sv-hgsvc	reads missing on pieces that the magnet lacks	39	20.5	39	34	1
+wfmash	sv-hgsvc	extra reads, over 5 times the expected on one piece	97	51.1	97	88	1
+wfmash	sv-hgsvc	extra reads, other	38	20.0	38	38	0
+wfmash	sv-hgsvc	missing or extra reads, repairing one of them is enough	16	8.4	16	15	0
+wfmash	sv-hprc	reads missing on pieces that the magnet lacks	9	17.3	9	9	1
+wfmash	sv-hprc	extra reads, other	37	71.2	37	37	0
+wfmash	sv-hprc	missing or extra reads, repairing one of them is enough	6	11.5	6	6	0
+wfmash	sv-new	reads missing on pieces that the magnet lacks	3	1.5	3	2	0
+wfmash	sv-new	extra reads, other	25	12.6	25	21	0
+wfmash	sv-new	missing or extra reads, repairing one of them is enough	16	8.0	16	7	1
+wfmash	sv-new	the magnet wins also with error-free reads, new person	155	77.9	155	50	2
+wfmash	all	same score as a right pair, the first name wins	2252	58.8	2252	2105	1425
+wfmash	all	reads missing on pieces that the magnet lacks	204	5.3	204	135	17
+wfmash	all	extra reads, the magnet is over twice the median length	216	5.6	216	216	51
+wfmash	all	extra reads, over 5 times the expected on one piece	97	2.5	97	88	1
+wfmash	all	extra reads, other	460	12.0	460	344	27
+wfmash	all	missing or extra reads, repairing one of them is enough	135	3.5	135	84	1
+wfmash	all	missing and extra reads, both must be repaired	4	0.1	4	3	0
+wfmash	all	the magnet wins also with error-free reads, person of the panel	26	0.7	26	21	0
+wfmash	all	the magnet wins also with error-free reads, new person	364	9.5	364	170	26
+wfmash	all	unknown	69	1.8	69	28	20
+COSIGT	cmrg-hprc	same score as a right pair, the first name wins	546	62.0	43	43	19
+COSIGT	cmrg-hprc	reads missing on pieces that the magnet lacks	149	16.9	149	124	10
+COSIGT	cmrg-hprc	extra reads, other	47	5.3	47	34	6
+COSIGT	cmrg-hprc	missing or extra reads, repairing one of them is enough	65	7.4	65	47	0
+COSIGT	cmrg-hprc	missing and extra reads, both must be repaired	3	0.3	3	2	0
+COSIGT	cmrg-hprc	the magnet wins also with error-free reads, person of the panel	44	5.0	44	37	8
+COSIGT	cmrg-hprc	unknown	27	3.1	27	11	4
+COSIGT	cmrg-hgsvc	same score as a right pair, the first name wins	987	46.0	55	55	9
+COSIGT	cmrg-hgsvc	reads missing on pieces that the magnet lacks	391	18.2	391	333	10
+COSIGT	cmrg-hgsvc	extra reads, over 5 times the expected on one piece	2	0.1	2	2	0
+COSIGT	cmrg-hgsvc	extra reads, other	214	10.0	214	118	15
+COSIGT	cmrg-hgsvc	missing or extra reads, repairing one of them is enough	138	6.4	138	85	1
+COSIGT	cmrg-hgsvc	missing and extra reads, both must be repaired	16	0.7	16	12	0
+COSIGT	cmrg-hgsvc	the magnet wins also with error-free reads, person of the panel	327	15.2	327	150	9
+COSIGT	cmrg-hgsvc	unknown	72	3.4	72	33	11
+COSIGT	cmrg-new	same score as a right pair, the first name wins	454	46.4	36	33	3
+COSIGT	cmrg-new	reads missing on pieces that the magnet lacks	175	17.9	175	146	2
+COSIGT	cmrg-new	extra reads, other	61	6.2	61	41	6
+COSIGT	cmrg-new	missing or extra reads, repairing one of them is enough	32	3.3	32	19	0
+COSIGT	cmrg-new	missing and extra reads, both must be repaired	5	0.5	5	3	0
+COSIGT	cmrg-new	the magnet wins also with error-free reads, new person	230	23.5	230	84	16
+COSIGT	cmrg-new	unknown	22	2.2	22	7	4
+COSIGT	sv-hgsvc	reads missing on pieces that the magnet lacks	168	46.0	168	124	0
+COSIGT	sv-hgsvc	extra reads, over 5 times the expected on one piece	42	11.5	42	22	0
+COSIGT	sv-hgsvc	extra reads, other	38	10.4	38	12	0
+COSIGT	sv-hgsvc	missing or extra reads, repairing one of them is enough	43	11.8	43	25	0
+COSIGT	sv-hgsvc	missing and extra reads, both must be repaired	28	7.7	28	23	0
+COSIGT	sv-hgsvc	the magnet wins also with error-free reads, person of the panel	45	12.3	45	20	0
+COSIGT	sv-hgsvc	unknown	1	0.3	1	1	0
+COSIGT	sv-hprc	reads missing on pieces that the magnet lacks	82	36.6	82	73	0
+COSIGT	sv-hprc	extra reads, over 5 times the expected on one piece	62	27.7	62	60	3
+COSIGT	sv-hprc	extra reads, other	30	13.4	30	10	0
+COSIGT	sv-hprc	missing or extra reads, repairing one of them is enough	29	12.9	29	15	0
+COSIGT	sv-hprc	missing and extra reads, both must be repaired	18	8.0	18	15	1
+COSIGT	sv-hprc	the magnet wins also with error-free reads, person of the panel	3	1.3	3	1	0
+COSIGT	sv-new	reads missing on pieces that the magnet lacks	37	14.2	37	33	0
+COSIGT	sv-new	extra reads, over 5 times the expected on one piece	35	13.5	35	34	3
+COSIGT	sv-new	extra reads, other	18	6.9	18	7	0
+COSIGT	sv-new	missing or extra reads, repairing one of them is enough	15	5.8	15	6	0
+COSIGT	sv-new	missing and extra reads, both must be repaired	14	5.4	14	10	0
+COSIGT	sv-new	the magnet wins also with error-free reads, new person	137	52.7	137	17	5
+COSIGT	sv-new	unknown	4	1.5	4	2	0
+COSIGT	all	same score as a right pair, the first name wins	1987	40.9	134	131	31
+COSIGT	all	reads missing on pieces that the magnet lacks	1002	20.6	1002	833	22
+COSIGT	all	extra reads, over 5 times the expected on one piece	141	2.9	141	118	6
+COSIGT	all	extra reads, other	408	8.4	408	222	27
+COSIGT	all	missing or extra reads, repairing one of them is enough	322	6.6	322	197	1
+COSIGT	all	missing and extra reads, both must be repaired	84	1.7	84	65	1
+COSIGT	all	the magnet wins also with error-free reads, person of the panel	419	8.6	419	208	17
+COSIGT	all	the magnet wins also with error-free reads, new person	367	7.6	367	101	21
+COSIGT	all	unknown	126	2.6	126	54	19

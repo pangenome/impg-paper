@@ -1,0 +1,99 @@
+wrong haplotypes without the test of error-free reads {}
+SYNG	40 of 2529	1.6%	same score as a right pair, the first name wins	tested 40, predicted by the other people 15, shuffled 15
+SYNG	1830 of 2529	72.4%	reads missing on pieces that the magnet lacks	tested 1830, predicted by the other people 1155, shuffled 47
+SYNG	86 of 2529	3.4%	extra reads, over 5 times the expected on one piece	tested 86, predicted by the other people 85, shuffled 0
+SYNG	112 of 2529	4.4%	extra reads, other	tested 112, predicted by the other people 88, shuffled 1
+SYNG	112 of 2529	4.4%	missing or extra reads, repairing one of them is enough	tested 112, predicted by the other people 57, shuffled 2
+SYNG	15 of 2529	0.6%	missing and extra reads, both must be repaired	tested 15, predicted by the other people 11, shuffled 1
+SYNG	325 of 2529	12.9%	the magnet wins also with error-free reads, new person	tested 325, predicted by the other people 135, shuffled 12
+SYNG	4 of 2529	0.2%	true sequence dropped before the score	tested 0, predicted by the other people 0, shuffled 0
+SYNG	5 of 2529	0.2%	unknown	tested 5, predicted by the other people 3, shuffled 0
+FastGA	2233 of 3879	57.6%	same score as a right pair, the first name wins	tested 2233, predicted by the other people 2064, shuffled 1476
+FastGA	217 of 3879	5.6%	reads missing on pieces that the magnet lacks	tested 217, predicted by the other people 148, shuffled 17
+FastGA	151 of 3879	3.9%	extra reads, the magnet is over twice the median length	tested 151, predicted by the other people 137, shuffled 57
+FastGA	132 of 3879	3.4%	extra reads, over 5 times the expected on one piece	tested 132, predicted by the other people 111, shuffled 5
+FastGA	476 of 3879	12.3%	extra reads, other	tested 476, predicted by the other people 355, shuffled 35
+FastGA	166 of 3879	4.3%	missing or extra reads, repairing one of them is enough	tested 166, predicted by the other people 90, shuffled 3
+FastGA	4 of 3879	0.1%	missing and extra reads, both must be repaired	tested 4, predicted by the other people 3, shuffled 0
+FastGA	19 of 3879	0.5%	the magnet wins also with error-free reads, person of the panel	tested 19, predicted by the other people 17, shuffled 3
+FastGA	375 of 3879	9.7%	the magnet wins also with error-free reads, new person	tested 375, predicted by the other people 167, shuffled 30
+FastGA	106 of 3879	2.7%	unknown	tested 106, predicted by the other people 45, shuffled 29
+wfmash	2252 of 3827	58.8%	same score as a right pair, the first name wins	tested 2252, predicted by the other people 2105, shuffled 1425
+wfmash	204 of 3827	5.3%	reads missing on pieces that the magnet lacks	tested 204, predicted by the other people 135, shuffled 17
+wfmash	216 of 3827	5.6%	extra reads, the magnet is over twice the median length	tested 216, predicted by the other people 216, shuffled 51
+wfmash	97 of 3827	2.5%	extra reads, over 5 times the expected on one piece	tested 97, predicted by the other people 88, shuffled 1
+wfmash	460 of 3827	12.0%	extra reads, other	tested 460, predicted by the other people 344, shuffled 27
+wfmash	135 of 3827	3.5%	missing or extra reads, repairing one of them is enough	tested 135, predicted by the other people 84, shuffled 1
+wfmash	4 of 3827	0.1%	missing and extra reads, both must be repaired	tested 4, predicted by the other people 3, shuffled 0
+wfmash	26 of 3827	0.7%	the magnet wins also with error-free reads, person of the panel	tested 26, predicted by the other people 21, shuffled 0
+wfmash	364 of 3827	9.5%	the magnet wins also with error-free reads, new person	tested 364, predicted by the other people 170, shuffled 26
+wfmash	69 of 3827	1.8%	unknown	tested 69, predicted by the other people 28, shuffled 20
+COSIGT	1987 of 4856	40.9%	same score as a right pair, the first name wins	tested 134, predicted by the other people 131, shuffled 31
+COSIGT	1002 of 4856	20.6%	reads missing on pieces that the magnet lacks	tested 1002, predicted by the other people 833, shuffled 22
+COSIGT	141 of 4856	2.9%	extra reads, over 5 times the expected on one piece	tested 141, predicted by the other people 118, shuffled 6
+COSIGT	408 of 4856	8.4%	extra reads, other	tested 408, predicted by the other people 222, shuffled 27
+COSIGT	322 of 4856	6.6%	missing or extra reads, repairing one of them is enough	tested 322, predicted by the other people 197, shuffled 1
+COSIGT	84 of 4856	1.7%	missing and extra reads, both must be repaired	tested 84, predicted by the other people 65, shuffled 1
+COSIGT	419 of 4856	8.6%	the magnet wins also with error-free reads, person of the panel	tested 419, predicted by the other people 208, shuffled 17
+COSIGT	367 of 4856	7.6%	the magnet wins also with error-free reads, new person	tested 367, predicted by the other people 101, shuffled 21
+COSIGT	126 of 4856	2.6%	unknown	tested 126, predicted by the other people 54, shuffled 19
+graph programs, right call with error-free reads of the person's own two sequences:
+COSIGT	extra reads, other	wrong	157
+COSIGT	extra reads, other	right	251
+COSIGT	extra reads, over 5 times the expected on one piece	wrong	11
+COSIGT	extra reads, over 5 times the expected on one piece	right	130
+COSIGT	missing and extra reads, both must be repaired	wrong	8
+COSIGT	missing and extra reads, both must be repaired	right	76
+COSIGT	missing or extra reads, repairing one of them is enough	wrong	28
+COSIGT	missing or extra reads, repairing one of them is enough	right	294
+COSIGT	reads missing on pieces that the magnet lacks	wrong	222
+COSIGT	reads missing on pieces that the magnet lacks	right	780
+COSIGT	same score as a right pair, the first name wins	wrong	717
+COSIGT	same score as a right pair, the first name wins	right	56
+COSIGT	same score as a right pair, the first name wins	not tested	1214
+COSIGT	the magnet wins also with error-free reads, new person	wrong	340
+COSIGT	the magnet wins also with error-free reads, new person	right	27
+COSIGT	the magnet wins also with error-free reads, person of the panel	wrong	367
+COSIGT	the magnet wins also with error-free reads, person of the panel	right	52
+COSIGT	unknown	wrong	71
+COSIGT	unknown	right	55
+FastGA	extra reads, other	wrong	232
+FastGA	extra reads, other	right	244
+FastGA	extra reads, over 5 times the expected on one piece	wrong	14
+FastGA	extra reads, over 5 times the expected on one piece	right	118
+FastGA	extra reads, the magnet is over twice the median length	wrong	66
+FastGA	extra reads, the magnet is over twice the median length	right	85
+FastGA	missing and extra reads, both must be repaired	wrong	1
+FastGA	missing and extra reads, both must be repaired	right	3
+FastGA	missing or extra reads, repairing one of them is enough	wrong	26
+FastGA	missing or extra reads, repairing one of them is enough	right	140
+FastGA	reads missing on pieces that the magnet lacks	wrong	49
+FastGA	reads missing on pieces that the magnet lacks	right	168
+FastGA	same score as a right pair, the first name wins	wrong	787
+FastGA	same score as a right pair, the first name wins	right	45
+FastGA	same score as a right pair, the first name wins	not tested	1401
+FastGA	the magnet wins also with error-free reads, new person	wrong	359
+FastGA	the magnet wins also with error-free reads, new person	right	16
+FastGA	the magnet wins also with error-free reads, person of the panel	wrong	19
+FastGA	unknown	wrong	71
+FastGA	unknown	right	35
+wfmash	extra reads, other	wrong	211
+wfmash	extra reads, other	right	249
+wfmash	extra reads, over 5 times the expected on one piece	right	97
+wfmash	extra reads, the magnet is over twice the median length	wrong	81
+wfmash	extra reads, the magnet is over twice the median length	right	135
+wfmash	missing and extra reads, both must be repaired	wrong	1
+wfmash	missing and extra reads, both must be repaired	right	3
+wfmash	missing or extra reads, repairing one of them is enough	wrong	25
+wfmash	missing or extra reads, repairing one of them is enough	right	110
+wfmash	reads missing on pieces that the magnet lacks	wrong	44
+wfmash	reads missing on pieces that the magnet lacks	right	160
+wfmash	same score as a right pair, the first name wins	wrong	789
+wfmash	same score as a right pair, the first name wins	right	42
+wfmash	same score as a right pair, the first name wins	not tested	1421
+wfmash	the magnet wins also with error-free reads, new person	wrong	344
+wfmash	the magnet wins also with error-free reads, new person	right	20
+wfmash	the magnet wins also with error-free reads, person of the panel	wrong	24
+wfmash	the magnet wins also with error-free reads, person of the panel	right	2
+wfmash	unknown	wrong	48
+wfmash	unknown	right	21

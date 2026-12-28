@@ -29,7 +29,8 @@ In CUP1 the median over the 1,128 pairs is 0.9596 as printed, 0.9796 when we cou
 When we want the identity of two sequences alone, we must run impg on two haplotypes at a time (`--subset-sequence-list`), and then 6,729 of 6,730 pairs with S288C are within 0.01 of ksw2.
 A reader who has only the output of impg can use this rule: where `jaccard.similarity` is at least 0.95, `estimated.identity` is within 0.01 of the best alignment, in 855,646 of 856,306 pairs of the windows and in 1,692 of 1,692 pairs of the gene regions.
 
-We should fix the gap count before we draw Fig. 2d again, and write in the paper which build of impg we used.
+We fixed the gap count in impg 26e3327 (2026-12-28) and drew Fig. 2d again, and we must write in the paper which build of impg we used.
+The numbers of this README are those of impg 46ffa18, before the fix, and "with every gap counted once" is what the fixed impg prints.
 SPOA, the library that makes the common alignment, can return an alignment below its own best score.
 The default build of impg (`cargo build --release`) runs SPOA with the vector instructions of the processor, which handle several numbers at once, and a build with PORTABLE=1 runs it without them.
 We ran both builds on all regions, and their identities differ by more than 0.01 in 61,369 pairs of the windows (4.5%).
@@ -449,7 +450,9 @@ The identity of S288C and DBVPG6044 in CUP1 is 0.9485822 among 48 haplotypes, 0.
 This lowers `estimated.identity` by more than 0.001 in 339,759 and by more than 0.01 in 161,156 of 1,357,983 pairs of the windows, and it changes no other column.
 With every gap counted once 139,037 pairs of the windows are still more than 0.01 from ksw2, because the common alignment stays as it is.
 Command: `$IMPG similarity -a $PAF -i $IDX --sequence-files $FA -d 25k --gfa-engine poa --delim '#' --delim-pos 2 -r 'S288C#0#chrVIII:208042-238213'`, then the same with `--subset-sequence-list` and a file that holds S288C#0#chrVIII and DBVPG6044#0#chrVIII.
-Fix: do not update `prev_state` on a column where both have a gap.
+Fixed in impg 26e3327: impg no longer updates `prev_state` on a column where both have a gap.
+We ran the fixed impg on the 5 gene regions with the 48 haplotypes, and its identity equals our count with every gap once in 5,499 of 5,500 pairs of haplotypes.
+In the other pair (CQS_1a#0 and CRL#0 in ASP3) both haplotypes have two homologs, and impg counts one match more than we do, the other error of the haplotypes with several homologs.
 
 ### SPOA returns alignments below its own best score (dependency, called in src/graph.rs:473-486 and :498)
 
@@ -522,11 +525,12 @@ The line numbers are from /home/guarracino/git/impg-paper/drafts/bioinformatics-
   We propose "Gap-compressed identity between the haplotypes, and the first two principal coordinates of their Jaccard distances (`impg similarity`)".
 - 04.results.tex:28 and :41, "copies and identity" and "range of lengths and identity": in panel b we use another identity than in panel d.
   We propose to draw panel b with the tag `gi:f` of the PAF, which is also gap-compressed, or to name both measures in the caption.
-- Fig. 2d itself: we should draw it again after we fix the gap count in impg.
+- Fig. 2d itself: we drew it again on 2026-12-28 with the PORTABLE=1 build of impg 26e3327, `-d 25k` and the 12 haplotypes.
   The figure of commit dd9523b comes from impg a39d01a, run on 2026-12-12 with `-d 10k`, 12 haplotypes and the older default scores of `--poa-scoring` (5,4,6,2,24,1, which commit 728afbe changed to 2,4,6,2,24,1 on 2026-12-16).
   We drew it again from /home/guarracino/git/impg-paper/experiments/hapseeds/figures-run/data/yeast12nd and got the same bytes.
   The figure of commit 01d167a (2026-12-28) comes from the PORTABLE=1 build of impg 71b79f3 with `-d 25k`, 12 haplotypes and the new scores, and we got the same bytes from /home/guarracino/git/impg-paper/experiments/figures/data/yeast12nd.
-  This newer figure still has the error of the gap count, because 71b79f3 has the same src/commands/similarity.rs.
+  That figure had the error of the gap count, because 71b79f3 has the same src/commands/similarity.rs.
+  With 26e3327 only the identity changes: the lowest one of the 12 haplotypes goes from 0.7702 to 0.7957 in CUP1 and from 0.7713 to 0.7716 in ENA, and the principal coordinates stay the same.
   We did not check whether a39d01a was built with vector instructions.
   On the 48 haplotypes the fix changes 544 of 1,128 pairs of CUP1 by more than 0.01 and 0 of 1,128 pairs of ENA.
   After the fix 561 pairs of CUP1 and 141 pairs of ENA are still more than 0.01 from ksw2 (445 and 49 of the 903 pairs between S. cerevisiae haplotypes), so panel d would show the identity in the common alignment and not the identity of the two sequences alone.

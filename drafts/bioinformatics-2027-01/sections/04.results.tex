@@ -29,6 +29,7 @@ The cost of every step, and the comparisons of speed with other tools, are in Su
 (c) Graph of the region built from the query output.
 (d) \proposal{Gap-compressed identity between the haplotypes, and the first two principal coordinates of their Jaccard distances} (\texttt{impg similarity}).
 % old: (d) Pairwise identity of the homologs and its principal components (impg similarity). The coordinates come from 1 - Jaccard and not from the identity (experiments/similarity-check/README.md)
+% src: panel d: impg 26e3327 (every gap counted once), PORTABLE=1, -d 25k. Panels b, c and e: impg 71b79f3, same build and distance.
 % old: (e) The region before and after \texttt{impg refine}, with the haplotypes that span both of its ends.
 % src: experiments/figures/plot_figures.py, ACT1.refine.tsv, ACT1.refine.before.bed, ACT1.refine.support.bed, ACT1.refine.pieces.paf (experiments/yeast235/05-region.sh)
 \proposal{(e) Alignments of each haplotype to the \textit{ACT1} region of S288C (grey band) before and after \texttt{impg refine}, which moved its left end by 2\,kb. Filled: the haplotype spans both ends, with alignments over the whole first and last 1\,kb of the region.}}

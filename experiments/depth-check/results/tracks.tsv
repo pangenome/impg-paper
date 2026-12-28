@@ -1,0 +1,4 @@
+table	bins	bp	bp of these chromosomes	values	equal values	largest difference
+species_depth.CR85-0.1kb.tsv	11769	11759279	11759279	47076	47076	0.000162
+species_depth.S288C-0.1kb.tsv	12165	12157149	12157149	48660	48660	0.000462
+species_depth.YPS138-0.1kb.tsv	11820	11811722	11811722	47280	47280	0.000495

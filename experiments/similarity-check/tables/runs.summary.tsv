@@ -1,0 +1,15 @@
+regions	command	processes	wall_s_median	wall_s_max	max_rss_GB_median	max_rss_GB_max
+genes	hap	5	233.79	315.27	25.46	63.88
+genes	ind	5	242.27	251.15	25.46	63.88
+genes	pca10	5	235.37	254.11	25.46	63.88
+genes	pca	5	237.98	264.09	25.46	63.88
+genes	dist	5	246.06	262.11	25.46	63.88
+genes	maf	5	243.88	313.91	25.46	63.88
+genes	gfa	5	259.95	287.98	25.46	63.88
+genes	fasta	5	0.01	0.01	0.02	0.02
+windows	hap	1225	62.17	525.22	4.46	59.58
+windows	ind	1225	59.28	464.32	4.46	59.58
+windows	pca10	1225	61.94	502.18	4.46	59.58
+windows	maf	1225	61.88	596.69	4.46	59.58
+windows	gfa	1225	78.96	531.00	4.46	59.58
+windows	fasta	1225	0.01	0.05	0.02	0.03

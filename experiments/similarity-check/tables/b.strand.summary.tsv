@@ -1,0 +1,7 @@
+homologs	58032
+pieces_on_both_strands	253
+maf_on_the_strand_with_fewer_bases	6
+bed_on_the_strand_with_fewer_bases	6
+both_on_the_strand_with_fewer_bases	3
+other_strand_in_bed_than_in_maf	6
+not_in_the_bed	0

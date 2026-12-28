@@ -1,0 +1,9 @@
+regions	removed	regions_tested	pairs	run	median_below_ksw2	above_0.01	above_0.05	above_0.1
+genes	longest	3	94	before	0.123365	94	94	94
+genes	longest	3	94	after	0.121920	94	86	86
+genes	shortest	3	83	before	0.122938	83	83	83
+genes	shortest	3	83	after	0.122938	83	83	83
+windows	longest	82	4969	before	0.165124	4969	4969	4969
+windows	longest	82	4969	after	0.113934	3911	3320	2877
+windows	shortest	82	4782	before	0.161642	4782	4782	4782
+windows	shortest	82	4782	after	0.161642	4782	4782	4782

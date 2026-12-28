@@ -1,0 +1,9 @@
+alignments	other_strains_with_half_of_the_element	on_the_same_chromosome	only_on_other_chromosomes	strains_on_the_same_chromosome
+paper	1	1	0	BY4742
+before_the_filter	23	2	21	BY4742 DBVPG6765
+only1to1	8	1	7	BY4742
+onlyscaffold	1	1	0	BY4742
+asm20	12	3	9	AIS BFH BY4742
+sens	13	5	8	AIS APG BFH BY4742 DBVPG6044
+all.asm20	38	10	28	AFI AIS ALI AMM_1a APG BFH BPK BY4742 CEI_1a DBVPG6765
+all.sens	43	17	26	AFI AIS ALI AMM_1a APG AQG_2a BFH BPK BY4742 CDG_1a CEI_1a CFF CNT DBVPG6044 DBVPG6765 HLJ1 Y12

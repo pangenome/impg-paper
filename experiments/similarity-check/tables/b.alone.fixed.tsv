@@ -1,0 +1,4 @@
+regions	pairs_above_0.01_alone	returned_below_best_before	returned_best_score	best_score_equals_ksw2	within_0.01_with_the_correction	still_above_0.01	largest
+genes	40	40	40	40	32	8	0.0220114
+windows	2363	2356	2363	2363	2310	53	0.0750000
+all	2403	2396	2403	2403	2342	61	0.0750000

@@ -1,0 +1,9 @@
+regions	build	pairs	best_score_equals_ksw2	returned_below_best	median_loss	largest_loss	identity_above_0.001_from_ksw2	identity_above_0.01	identity_largest	jaccard_above_0.001	jaccard_above_0.01	jaccard_largest
+genes	plain	180	180	57	24	845	14	0	0.0048281	18	2	0.0166414
+genes	native	180	180	60	18	2085	15	2	0.0162482	15	1	0.0149060
+genes	new	180	180	57	24	845	14	0	0.0048281	18	2	0.0166414
+genes	fixed	180	180	0	0	0	7	0	0.0018856	1	0	0.0011673
+windows	plain	6550	6550	3494	45	1107	846	1	0.0226179	2389	143	0.0288837
+windows	native	6550	6550	3687	49	10551	1296	135	0.2298938	1857	97	0.0271463
+windows	new	6550	6550	3494	45	1107	846	1	0.0226179	2389	143	0.0288837
+windows	fixed	6550	6550	0	0	0	340	0	0.0093292	55	0	0.0034111

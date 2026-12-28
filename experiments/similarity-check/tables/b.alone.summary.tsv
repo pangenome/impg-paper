@@ -1,0 +1,13 @@
+regions	sequences	pairs	lengths_equal	measure	run	median_abs_from_ksw2	p99_abs	max_abs	above_0.001	above_0.01	above_0.05
+genes	one_each	180	180	identity	all_48	0.0286006	0.5067196	0.9393163	134	126	60
+genes	one_each	180	180	identity	alone	0.0000000	0.0036081	0.0048281	14	0	0
+genes	one_each	180	180	jaccard	all_48	0.0003311	0.0472937	0.2069679	64	15	2
+genes	one_each	180	180	jaccard	alone	0.0000000	0.0078815	0.0166414	18	2	0
+genes	several	52	52	identity	all_48	0.0026032	0.1929085	0.1930190	52	14	2
+genes	several	52	52	identity	alone	0.0017561	0.0166235	0.0225518	40	2	0
+genes	several	52	52	jaccard	all_48	0.0279618	0.2482800	0.3100582	50	50	6
+genes	several	52	52	jaccard	alone	0.0230707	0.1561952	0.1902417	52	50	5
+windows	one_each	6550	6548	identity	all_48	0.0274438	0.6734867	0.9970458	6550	6550	2169
+windows	one_each	6550	6548	identity	alone	0.0000185	0.0036722	0.0226179	846	1	0
+windows	one_each	6550	6548	jaccard	all_48	0.0172953	0.3075954	0.5821597	5679	4353	927
+windows	one_each	6550	6548	jaccard	alone	0.0001508	0.0138291	0.0288836	2389	143	0

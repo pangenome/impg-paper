@@ -1,0 +1,7 @@
+run	options	haplotypes	records	aligned_columns
+f2	-H -f2 H all	48	1640570	26732646205
+f2R	-H -f2 all H	48	1939694	27360350681
+f2S	-H -f2 -S H all	48	2368829	28161992143
+f10	-H -f10 H all	48	6589180	34344935792
+f50	-H -f50 H all	48	18020257	40569167617
+low	-H -f50 -i.6 -c42 H all	48	28186565	54404361046

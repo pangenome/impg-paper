@@ -1,0 +1,44 @@
+diff --git a/src/sisd_alignment_engine.cpp b/src/sisd_alignment_engine.cpp
+index aa66ef5..6994a7c 100644
+--- a/src/sisd_alignment_engine.cpp
++++ b/src/sisd_alignment_engine.cpp
+@@ -876,12 +876,15 @@ Alignment SisdAlignmentEngine::Convex(
+     i = prev_i;
+     j = prev_j;
+ 
++    bool second = extend_left ? H_ij != pimpl_->E[i * matrix_width + j] + e_
++                              : H_ij != pimpl_->F[i * matrix_width + j] + e_;
++
+     if (extend_left) {
+       while (true) {
+         alignment.emplace_back(-1, j - 1);
+         --j;
+-        if (pimpl_->E[i * matrix_width + j] + e_ != pimpl_->E[i * matrix_width + j + 1] &&  // NOLINT
+-            pimpl_->Q[i * matrix_width + j] + c_ != pimpl_->Q[i * matrix_width + j + 1]) {  // NOLINT
++        if (second ? pimpl_->Q[i * matrix_width + j] + c_ != pimpl_->Q[i * matrix_width + j + 1]  // NOLINT
++                   : pimpl_->E[i * matrix_width + j] + e_ != pimpl_->E[i * matrix_width + j + 1]) {  // NOLINT
+           break;
+         }
+       }
+@@ -892,8 +895,8 @@ Alignment SisdAlignmentEngine::Convex(
+         for (const auto& it : rank_to_node[i - 1]->inedges) {
+           std::uint32_t pred_i = pimpl_->node_id_to_rank[it->tail->id] + 1;
+ 
+-          if (pimpl_->F[i * matrix_width + j] == pimpl_->F[pred_i * matrix_width + j] + e_ ||  // NOLINT
+-              pimpl_->O[i * matrix_width + j] == pimpl_->O[pred_i * matrix_width + j] + c_) {  // NOLINT
++          if (second ? pimpl_->O[i * matrix_width + j] == pimpl_->O[pred_i * matrix_width + j] + c_  // NOLINT
++                     : pimpl_->F[i * matrix_width + j] == pimpl_->F[pred_i * matrix_width + j] + e_) {  // NOLINT
+             prev_i = pred_i;
+             stop = false;
+             break;
+@@ -903,8 +906,8 @@ Alignment SisdAlignmentEngine::Convex(
+           for (const auto& it : rank_to_node[i - 1]->inedges) {
+             std::uint32_t pred_i = pimpl_->node_id_to_rank[it->tail->id] + 1;
+ 
+-            if (pimpl_->F[i * matrix_width + j] == pimpl_->H[pred_i * matrix_width + j] + g_ ||  // NOLINT
+-                pimpl_->O[i * matrix_width + j] == pimpl_->H[pred_i * matrix_width + j] + q_) {  // NOLINT
++            if (second ? pimpl_->O[i * matrix_width + j] == pimpl_->H[pred_i * matrix_width + j] + q_  // NOLINT
++                       : pimpl_->F[i * matrix_width + j] == pimpl_->H[pred_i * matrix_width + j] + g_) {  // NOLINT
+               prev_i = pred_i;
+               break;
+             }

@@ -1,0 +1,48 @@
+impg 0.5.0
+impg 46ffa187482172f0ab481c863f9a390ee36347d4, built 2026-12-26 14:04:04 UTC on octopus01, PORTABLE=1
+
+impg depth -a merge.paf --ref A --merge-tolerance 0.05
+#id	length	depth	A	B	C	D
+1	300	4	A#0#c:0-300	B#0#c:0-300	C#0#c:0-150	D#0#c:0-150
+2	150	1	NA	NA	C#0#c:150-300	NA
+3	150	1	NA	NA	NA	D#0#c:150-300
+
+impg depth -a merge.paf --ref A --merge-tolerance 0
+#id	length	depth	A	B	C	D
+1	150	3	A#0#c:0-150	B#0#c:0-150	C#0#c:0-150	NA
+2	150	3	A#0#c:150-300	B#0#c:150-300	NA	D#0#c:0-150
+3	150	1	NA	NA	C#0#c:150-300	NA
+4	150	1	NA	NA	NA	D#0#c:150-300
+
+impg depth -a twohap.paf --ref A --merge-tolerance 0
+#id	length	depth	A	B
+1	300	2	A#0#c:0-300	B#1#c:0-300
+2	300	1	NA	B#2#c:0-300
+
+impg depth -a first1.paf --ref A --merge-tolerance 0
+#id	length	depth	A	B
+1	100	2	A#0#c:0-100	B#0#c:0-100
+2	50	1	A#0#c:100-150	NA
+3	10	1	A#0#c:150-160	NA
+4	90	1	A#0#c:160-250	NA
+5	50	2	A#0#c:250-300	B#0#c:250-300
+6	150	1	NA	B#0#c:100-250
+
+impg depth -a first2.paf --ref A --merge-tolerance 0
+#id	length	depth	A	B
+1	150	2	A#0#c:0-150	B#0#c:0-150
+2	10	2	A#0#c:150-160	B#0#c:200-210
+3	90	2	A#0#c:160-250	B#0#c:210-300
+4	50	1	A#0#c:250-300	NA
+5	50	1	NA	B#0#c:150-200
+
+impg depth -a first1.paf --ref A --merge-tolerance 0 --fai-list fai.list
+#id	length	depth	A	B
+1	100	2	A#0#c:0-100	B#0#c:0-100
+2	50	1	A#0#c:100-150	NA
+3	10	1	A#0#c:150-160	NA
+4	90	1	A#0#c:160-250	NA
+5	50	2	A#0#c:250-300	B#0#c:250-300
+6	150	1	NA	B#0#c:100-250
+7	500	1	NA	NA
+

@@ -1,0 +1,20 @@
+rows	44130
+merged rows	9565
+rows deeper than every part	478
+all	572353756	1.0000
+class 1-4, in rows deeper than every part	112277	0.0002
+class 1-4, part with 1-4 samples	35627725	0.0622
+class 24-46, in rows deeper than every part	4520900	0.0079
+class 24-46, part with 24-46 samples	117459475	0.2052
+class 24-46, part with 5-23 samples	314441	0.0005
+class 47, in rows deeper than every part	3772844	0.0066
+class 47, part with 42 samples	252	0.0000
+class 47, part with 43 samples	27307	0.0000
+class 47, part with 44 samples	290111	0.0005
+class 47, part with 45 samples	16499382	0.0288
+class 47, part with 46 samples	60000940	0.1048
+class 47, part with 47 samples	330857970	0.5781
+class 5-23, in rows deeper than every part	206924	0.0004
+class 5-23, part with 1-4 samples	64334	0.0001
+class 5-23, part with 5-23 samples	11211819	0.0196
+in rows deeper than every part	8612945	0.0150

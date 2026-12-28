@@ -1,0 +1,9 @@
+defect	example	impg	expected	source_of_expected
+gap_runs	CUP1 S288C#0 DBVPG6044#0 estimated.identity	0.9485822	0.9942071	impg on the two haplotypes alone
+several_sequences	chrI:10000-20000 DBVPG6044#0 HLJ1#0 intersection	4156	3670	odgi similarity on the same alignment
+eigenvector	chrV:100000-110000 axis 1, eigenvalue of the printed vector	0.417764	0.417764	squared length of the axis, numpy eigenvalue 0.417764
+eigenvector	chrV:100000-110000 axis 7, eigenvalue of the printed vector	-0.013666	0.017116	squared length of the axis, numpy eigenvalue 0.017116
+strand	chrVI:160000-170000 homolog CL216#0#chrVI 22703 bp	+	- (pieces on +: 1915 bp, on -: 6044 bp)	impg query --no-merge --consider-strandness
+long_homolog	chrXI:510000-520000 AIG#0 BHH#0 jaccard.similarity	0.074417	0.8198256	impg without the homolog of AMM_1a (35,873 bp)
+traceback	GCAGTGG GGCT estimated.identity	0.4	0.5000000	SPOA with spoa.patch: score -16, its best score -16, returned by our build -18, by 4.1.6 -18, by a vector build -18, identity in the vector build of the same impg commit 0.4
+build	GCCGAACGATGGAACTAGGCTCT GGGGGAACCCTCACTGAA estimated.identity	0.5882353	0.6315789	SPOA with spoa.patch: score -34, its best score -34, returned by our build -38, by 4.1.6 -38, by a vector build -40, identity in the vector build of the same impg commit 0.5294118

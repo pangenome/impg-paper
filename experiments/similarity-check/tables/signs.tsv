@@ -1,0 +1,6 @@
+test	windows	n	result	meaning
+identical_runs	20	20	20	different outputs of n identical runs
+identical_runs_without_signs	20	20	1	different outputs of the same runs after we remove the signs
+identical_runs_rule_off	20	20	1	different outputs of n identical runs with --polarize-n-prev 0
+sign_rule_all	200	101	0	n axes with one haplotype that sets the sign, and how many change sign
+sign_rule_missing	200	74	26	n axes with one haplotype that sets the sign, and how many change sign

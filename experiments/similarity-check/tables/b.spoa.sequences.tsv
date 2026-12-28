@@ -1,0 +1,9 @@
+regions	build	aligned_sequences	below_best_score	above_best_score	median_loss	largest_loss	regions_with_a_loss	regions_n
+genes	plain	238	38	0	25	832	5	5
+genes	native	238	36	0	19	1737	5	5
+genes	new	238	38	0	25	832	5	5
+genes	fixed	238	0	0	0	0	0	5
+windows	plain	56564	6045	0	17	1852	1219	1225
+windows	native	56564	5822	0	16	19276	1216	1225
+windows	new	56564	6045	0	17	1852	1219	1225
+windows	fixed	56564	0	0	0	0	0	1225

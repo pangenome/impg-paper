@@ -60,6 +60,11 @@ The first wrote the program again from the start, and 615,186 of 615,220 calls a
 - C1QTNF3 (chr5:33974170-34186479): 63 of 76, against 71 today. The called sequences are too short, and more reads are missing than in the people with a right call (26% against 18%).
 - SYNG loses where its mask leaves less than 10% of the syncmers, for example 118 haplotypes in 17 regions in the 63 people. We do not know why the few syncmers that are left give a wrong call.
 
+The same holds for the rule in impg (`length.py`, FastGA, all 118,676 pairs of person and region of the nine tests).
+Where the rule has fewer right haplotypes than the cosine, the called pair is longer than the true one by about 82 kb in all 30 people for PDPK1 (cmrg-hgsvc), by about 12 kb in all 12 people for CYP2D6 (cmrg-hgsvc), and by more than 1 kb in 15 of 18 people for GOLGA6L4 (sv-hgsvc).
+In sv-new it is more than 1 kb too long in 304 of the 453 calls with more very wrong haplotypes than the cosine, and more than 1 kb too short in 121.
+C1QTNF3 is the opposite: in sv-hprc the called pair is more than 1 kb too short in all 9 people.
+
 ## Cross-validation of the constants
 
 We chose the constants on 163 of the 326 CMRG regions and counted on the other 163.

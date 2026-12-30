@@ -11,7 +11,7 @@ A read that fits only one haplotype counts there as much as a read that fits all
 For every read pair we ask how well it fits each haplotype of the panel, with a cost for every mismatch and gap.
 Then we choose the pair of haplotypes that explains all read pairs, and that should have given as many read pairs as we see.
 `rule/RULE.md` holds the formula, which we fixed at 03:14 CET on 2026-12-28, before the count on the regions that we had set apart.
-Nothing of this is in impg: the rule is a Python and C++ prototype in `rule/final/`.
+The tables below come from the Python and C++ prototype in `rule/final/`. The same rule in impg is `impg genotype --sam` (branch `try/genotype-read-pairs`).
 
 ## Result
 
@@ -59,6 +59,27 @@ The first wrote the program again from the start, and 615,186 of 615,220 calls a
 - PDPK1 (chr16:2532529-2682668): 75 right of 108 in the 63 people, against 103 today. CYP2D6 (chr22:42122284-42152960): 112 of 124, against 121 today. GOLGA6L4 (chr15:84069272-84428216): 91 of 116, against 110 today. The called sequences are too long there: one more copy gains 0.69 per read pair and pays 0.5 per expected read pair.
 - C1QTNF3 (chr5:33974170-34186479): 63 of 76, against 71 today. The called sequences are too short, and more reads are missing than in the people with a right call (26% against 18%).
 - SYNG loses where its mask leaves less than 10% of the syncmers, for example 118 haplotypes in 17 regions in the 63 people. We do not know why the few syncmers that are left give a wrong call.
+
+## Cross-validation of the constants
+
+We chose the constants on 163 of the 326 CMRG regions and counted on the other 163.
+A ten-fold cross-validation uses all of them: we ran 3,888 combinations of the constants on every region at 1X, 2X, 5X and 30X with the FastGA graphs (`cv/grid.py`), and for each fold of whole chromosomes we took the combination with the most right haplotypes in the other nine folds (`cv/cv.py`, `cv/folds.tsv`, `cv/tests.tsv`).
+
+| Right haplotypes of 98,592 | |
+|---|---:|
+| cross-validation | 96,130 |
+| our constants | 96,127 |
+| best of the 3,888 combinations | 96,192 |
+| median combination | 95,711 |
+| worst combination | 94,658 |
+| impg today | 88,476 |
+| COSIGT | 86,613 |
+| Locityper | 85,888 |
+
+Eight of the ten folds choose the same combination: 0.8 instead of 0.4 per base of a gap and a closeness of 300 instead of 1,000, the other constants as ours.
+Every fold has more right haplotypes than impg today, COSIGT and Locityper.
+The cross-validation covers the constants, not the choice of the kind of rule, which we made after looking at all the regions.
+The group limit 0.3, the distance of the mates and the step of the virtual pairs did not vary.
 
 ## Limits
 

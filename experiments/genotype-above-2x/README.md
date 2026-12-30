@@ -81,6 +81,13 @@ Every fold has more right haplotypes than impg today, COSIGT and Locityper.
 The cross-validation covers the constants, not the choice of the kind of rule, which we made after looking at all the regions.
 The group limit 0.3, the distance of the mates and the step of the virtual pairs did not vary.
 
+## Time and memory
+
+`cost.sh` runs both scores with the same binary (impg 1fce338), alignments, node (tux09) and one thread per case, 48 cases at a time.
+The cosine is the sum of gfainject, `impg project` and `impg genotype`.
+For the 12,324 pairs of person and CMRG region at 30X, the cosine takes 3.3 processor seconds and at most 0.31 GB, the rule in impg 1.5 seconds and 0.53 GB.
+For the 2,102 pairs of 8 people and the SV regions, 18.5 seconds and 0.59 GB against 8.7 seconds and 1.33 GB (`cost/`).
+
 ## Limits
 
 - The regions that we set apart were not blind: the simpler idea in `idea-reads/` already had 12,207 right haplotypes at 30X on them, and the final rule has 12,215.

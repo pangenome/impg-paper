@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Length of the pair of haplotypes that impg --score read-pairs calls minus the length of the two true ones, for every person and region of the nine tests, FastGA graphs, next to the cosine of impg today.
-Usage: length.py OUT.tsv   Groups: worse / better = fewer / more right haplotypes than the cosine, vworse / vbetter = more / fewer very wrong ones"""
+Usage: length.py OUT.tsv CALLS   CALLS = try.impgd (kappa 0.5) or k75.impgd (0.75) in pairs/out. Groups: worse / better = fewer / more right haplotypes than the cosine, vworse / vbetter = more / fewer very wrong ones"""
 import collections, csv, os, statistics as st, sys
 from concurrent.futures import ProcessPoolExecutor
 G = '/moosefs/guarracino/impg-paper/genotype-above-2x'; sys.path.insert(0, f'{G}/scripts'); import harness as h
-O = '/moosefs/guarracino/tmp/impg-paper/pairs/out/try.impgd'
+O = f'/moosefs/guarracino/tmp/impg-paper/pairs/out/{sys.argv[2]}'
 size = lambda n: (lambda x: x[2] - x[1])(h.split(n)); hi = lambda v: sum(x > 33 for x in v); low = lambda v: sum(x <= 17 for x in v)
 def call(k):
     t, s, r = k
@@ -21,6 +21,6 @@ def show(n, X):
     d = [x[7] for x in X]; e = [x[8] for x in X if x[8] != '']
     if d: print(n, len(X), 'right', sum(x[3] for x in X), sum(x[5] for x in X), 'median', st.median(d), st.median(e) if e else '', 'over +1 kb', sum(v > 1000 for v in d), sum(v > 1000 for v in e), 'under -1 kb', sum(v < -1000 for v in d), sum(v < -1000 for v in e), sep='\t')
 for t in dict.fromkeys(x[0] for x in R):
-    X = [x for x in R if x[0] == t]; show(f'{t} all', X); show(f'{t} worse', [x for x in X if x[3] < x[5]]); show(f'{t} better', [x for x in X if x[3] > x[5]]); show(f'{t} vworse', [x for x in X if x[4] > x[6]]); show(f'{t} vbetter', [x for x in X if x[4] < x[6]])
+    X = [x for x in R if x[0] == t]; show(f'{t} all', X); show(f'{t} wrong', [x for x in X if x[3] < 2]); show(f'{t} worse', [x for x in X if x[3] < x[5]]); show(f'{t} better', [x for x in X if x[3] > x[5]]); show(f'{t} vworse', [x for x in X if x[4] > x[6]]); show(f'{t} vbetter', [x for x in X if x[4] < x[6]])
 for n, r in (('PDPK1', 'chr16_2532529_2682668'), ('GOLGA6L4', 'chr15_84069272_84428216'), ('CYP2D6', 'chr22_42122284_42152960'), ('C1QTNF3', 'chr5_33974170_34186479')):
     for t in ('cmrg-hprc', 'cmrg-hgsvc', 'cmrg-new', 'sv-hprc', 'sv-hgsvc', 'sv-new'): X = [x for x in R if x[0] == t and x[1] == r]; show(f'{n} {t} wrong', [x for x in X if x[3] < 2]); show(f'{n} {t} worse', [x for x in X if x[3] < x[5]])

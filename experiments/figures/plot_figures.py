@@ -31,6 +31,7 @@ FIG5_RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sub48
 FIG5_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'figures', 'data', 'sub48')  # the tables of Fig. 5 made by run-sub48.sh
 GENOTYPE_SAMPLE = 'sra.CIH'          # public reads of Fig. 4b (experiments/fig4-independent-reads)
 HUMAN_TSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'genotype-human', 'tables', 'tests.accuracy.tsv')  # Fig. 4c and d
+HUMAN_PAIRS = HUMAN_TSV.replace('accuracy', 'read-pairs')  # impg on read pairs, FastGA and wfmash graphs
 HUMAN_TOOLS = [('cosigt', 'COSIGT'), ('locityper-1.8.2', 'Locityper'), ('impg.fastga', 'impg, FastGA'), ('impg.wfmash', 'impg, wfmash'), ('impg.syng', 'impg, SYNG')]
 # Classes and colours of the COSIGT paper (its Fig. 2b and 2c), with its two lowest QV ratios in one class (at most 1% of the sample-regions)
 QV = [('high_qv', '#44AA99', 'above 33'), ('qv_23_33', '#117733', '23 to 33'), ('qv_17_23', '#999933', '17 to 23'), ('qv_to_17', '#DDCC77', 'up to 17')]
@@ -460,10 +461,10 @@ ax.legend(handles=[Patch(color=hcol[h], label=h) for h in panel], loc='upper lef
 letter(ax, 'b', x=-0.05)
 log(f'Fig. 4b {GENOTYPE_SAMPLE}: {len(drawn)} windows drawn on {REF}, {len(skipped)} windows not drawn, on {dict(collections.Counter(skipped.values()))}; bp per called haplotype (two phases) {dict(bp)}')
 # c, d: human tests, stacked bars: haplotypes by quality value (QV), and sample-regions by the QV of the called pair over the QV of the best pair
-hum = tsv(HUMAN_TSV); human = {(r['test'], r['people'], r['method']): r for r in hum}
-if len(human) != len(hum): sys.exit(f'{HUMAN_TSV}: {len(hum)} rows, but {len(human)} different test, people, method')
+hum = tsv(HUMAN_TSV) + tsv(HUMAN_PAIRS); human = {(r['test'], r['people'], r['method']): r for r in hum}
+if len(human) != len(hum): sys.exit(f'{HUMAN_TSV}, {HUMAN_PAIRS}: {len(hum)} rows, but {len(human)} different test, people, method')
 for x, top, gap, lo, step, label, tests in HUMAN:
-    rows = [[(l, human.get((t, p, m + '.5fac78a')) or human[(t, p, m)]) for m, l in HUMAN_TOOLS] + ([('best pair', human[(t, p, 'best.pair')])] if cls is QV and (t, p, 'best.pair') in human else []) for t, p, _, cls in tests]  # SYNG: the row with corrected haplotype names (impg PR 471) where the table has it
+    rows = [[(l, human.get((t, p, m + '.80a4638')) or human.get((t, p, m + '.5fac78a')) or human[(t, p, m)]) for m, l in HUMAN_TOOLS] + ([('best pair', human[(t, p, 'best.pair')])] if cls is QV and (t, p, 'best.pair') in human else []) for t, p, _, cls in tests]  # FastGA and wfmash: read pairs (impg 80a4638), SYNG: the row with corrected haplotype names (impg PR 471) where the table has it
     h = sum(1.4 + len(rs) + gap for rs in rows) - gap + 0.4; ax = axin(x, TOP4 + top * PITCH, 1.46, h * PITCH); ax.set_xlim(0, 1); ax.set_ylim(h, 0); y, names = 0, {}
     at = lambda v: 0.1 + 0.9 * (v - lo) / (100 - lo)  # place of a percent on the broken axis: 0, break, lo to 100
     for (t, p, title, cls), rs in zip(tests, rows):

@@ -765,6 +765,9 @@ Person in the panel, 30X, haplotypes with QV > 33:
 | SV regions, 63 HGSVCv3 people | 30,142 | 29,213 (96.92%) | 29,644 (98.35%) | 29,887 (99.15%) | 29,842 (99.00%) | 29,930 (99.30%) |
 | SV regions, 38 HPRCy1 people | 19,964 | 19,600 (98.18%) | 19,688 (98.62%) | 19,786 (99.11%) | 19,861 (99.48%) | 19,853 (99.44%) |
 
+The impg columns of this section are the calls on counts (`--score cos`, impg 9d150ec). The draft shows FastGA and wfmash on read pairs (`--score read-pairs`, impg 80a4638, `124-read-pairs.sh`, `125-read-pairs-table.py`, `tables/tests.read-pairs.tsv`), for example 24,439 and 24,440 of 24,648 haplotypes on the first row. The study is in `../genotype-above-2x/README.md`.
+Those calls use the sequences of HG00514 for other people in 187 and 191 of 39,338 haplotypes (CMRG, 63 people), 53 and 53 of 30,142 (SV, 63 people), and 141 and 141 of 22,050 (CMRG, 34 new people).
+
 Few reads, person in the panel, CMRG, 38 HPRCy1 people, 24,648 haplotypes (`samtools view -s` on the 30X reads, as in the paper):
 
 | depth | COSIGT | Locityper 1.8.2 | impg FastGA | impg wfmash | impg SYNG |

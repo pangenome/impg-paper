@@ -119,7 +119,7 @@ On the FastGA graphs the second copy alone gives 210,784 and 3,394, so kappa is 
 
 ### impg itself with kappa 0.75
 
-We ran all nine tests again with impg (118,676 cases on FastGA graphs and as many on wfmash graphs, no failed case, `copies/impg.py`, `copies/impg.impgd.txt`, `copies/impg.impgw.txt`).
+We ran all nine tests again with impg (123,044 cases on FastGA graphs and as many on wfmash graphs, no failed case, 118,676 of them with two true haplotypes and scored, `copies/impg.py`, `copies/impg.impgd.txt`, `copies/impg.impgw.txt`).
 
 | Graphs | Right, 0.75 | Right, 0.5 | Very wrong, 0.75 | Very wrong, 0.5 | Interval of the gain in right |
 |---|---:|---:|---:|---:|---:|
@@ -129,6 +129,7 @@ We ran all nine tests again with impg (118,676 cases on FastGA graphs and as man
 COSIGT has 195,981 right and 6,204 very wrong, Locityper 199,003 and 7,539.
 The interval of the very wrong haplotypes includes zero on both graphs (-342 to 97, -302 to 134).
 At 1X, 2X and 5X the new weight loses 5, 11 and 2 right haplotypes on FastGA graphs.
+The lengths of the called pairs are in `copies/length.txt` (`length.py`, FastGA): at 30X 194 of 12,324 person-regions are wrong in cmrg-hprc, 28 of them more than 1 kb too short and 15 more than 1 kb too long, and all 31 wrong ones of C1QTNF3 in sv-hgsvc are more than 1 kb too short.
 
 ## Limits
 

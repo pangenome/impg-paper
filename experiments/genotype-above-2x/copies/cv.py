@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Ten-fold cross-validation of the corrections of grid.py over the nine tests. A fold holds whole chromosomes, of the CMRG and of the SV regions. Choice = most right haplotypes minus very wrong ones in the other nine folds.
-Usage: cv.py OUT_DIR   Out: folds.tsv, tests.tsv, families.tsv (cross-validation with only some of the corrections allowed), regions.tsv"""
+Usage: cv.py INPUT OUT_DIR   INPUT = impgd or impgw.   Out: folds.tsv, tests.tsv, families.tsv (cross-validation with only some of the corrections allowed), regions.tsv"""
 import collections, sys, numpy as np
 G = '/moosefs/guarracino/impg-paper/genotype-above-2x'; sys.path.insert(0, f'{G}/scripts'); import harness as h
-T = ('cmrg-1X', 'cmrg-2X', 'cmrg-5X', 'cmrg-hprc', 'cmrg-hgsvc', 'cmrg-new', 'sv-hprc', 'sv-hgsvc', 'sv-new'); out = sys.argv[1]; PR = ('fastga', 'cosigt', 'locityper')
-Z = {t: np.load(f'{G}/copies/out/{t}.npz') for t in T}; S = [tuple(x) for x in Z[T[0]]['settings']]; assert all([tuple(x) for x in z['settings']] == S for z in Z.values()); K = [(t, r) for t in T for r in Z[t]['regions']]; at = {k: i for i, k in enumerate(K)}
+T = ('cmrg-1X', 'cmrg-2X', 'cmrg-5X', 'cmrg-hprc', 'cmrg-hgsvc', 'cmrg-new', 'sv-hprc', 'sv-hgsvc', 'sv-new'); inp, out = sys.argv[1:]; PR = ({'impgd': 'fastga', 'impgw': 'wfmash'}[inp], 'cosigt', 'locityper')
+Z = {t: np.load(f'{G}/copies/out.{inp}/{t}.npz') for t in T}; S = [tuple(x) for x in Z[T[0]]['settings']]; assert all([tuple(x) for x in z['settings']] == S for z in Z.values()); K = [(t, r) for t in T for r in Z[t]['regions']]; at = {k: i for i, k in enumerate(K)}
 R, B = (np.concatenate([Z[t][w] for t in T], 1).astype(int) for w in ('right', 'bad')); n = np.concatenate([Z[t]['n'] for t in T]); test = np.array([t for t, _ in K]); P = {p: np.zeros((len(K), 2), int) for p in PR}
 for t in T:
     for p in PR:

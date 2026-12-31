@@ -1,0 +1,23 @@
+impgw cmrg-1X PDPK1 n 76 k75 76 k50 76 cosigt 75 locityper 17
+impgw cmrg-1X CYP2D6 n 76 k75 74 k50 71 cosigt 53 locityper 5
+impgw cmrg-2X PDPK1 n 76 k75 76 k50 76 cosigt 74 locityper 45
+impgw cmrg-2X CYP2D6 n 76 k75 75 k50 75 cosigt 65 locityper 37
+impgw cmrg-5X PDPK1 n 76 k75 76 k50 76 cosigt 76 locityper 76
+impgw cmrg-5X CYP2D6 n 76 k75 75 k50 74 cosigt 69 locityper 73
+impgw cmrg-hprc PDPK1 n 76 k75 76 k50 76 cosigt 76 locityper 76
+impgw cmrg-hprc CYP2D6 n 76 k75 74 k50 75 cosigt 70 locityper 76
+impgw cmrg-hgsvc PDPK1 n 108 k75 108 k50 100 cosigt 108 locityper 108
+impgw cmrg-hgsvc CYP2D6 n 124 k75 121 k50 122 cosigt 120 locityper 121
+impgw cmrg-new PDPK1 n 68 k75 50 k50 38 cosigt 51 locityper 49
+impgw cmrg-new CYP2D6 n 68 k75 56 k50 51 cosigt 55 locityper 55
+impgw sv-hprc C1QTNF3 n 76 k75 54 k50 64 cosigt 39 locityper 72
+impgw sv-hprc GOLGA6L4 n 72 k75 64 k50 58 cosigt 49 locityper 67
+impgw sv-hgsvc C1QTNF3 n 114 k75 74 k50 94 cosigt 45 locityper 103
+impgw sv-hgsvc GOLGA6L4 n 116 k75 106 k50 89 cosigt 85 locityper 110
+impgw sv-new C1QTNF3 n 102 k75 13 k50 10 cosigt 12 locityper 11
+impgw sv-new GOLGA6L4 n 106 k75 56 k50 39 cosigt 41 locityper 58
+impgw right k75 k50, very wrong k75 k50, n 210931 210757 3504 3593 237352
+impgw right 174 interval 8 352
+impgw very wrong -89 interval -302 134
+impgw regions 591 up 158 down 84
+down most [(np.int64(-27), 'chr5_33974170_34186479'), (np.int64(-27), 'chr9_136428432_136439870'), (np.int64(-20), 'chr19_43504943_43527249'), (np.int64(-18), 'chr8_143204801_143220980'), (np.int64(-11), 'chr14_105140519_105169057')]

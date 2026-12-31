@@ -11,7 +11,7 @@ A read that fits only one haplotype counts there as much as a read that fits all
 For every read pair we ask how well it fits each haplotype of the panel, with a cost for every mismatch and gap.
 Then we choose the pair of haplotypes that explains all read pairs, and that should have given as many read pairs as we see.
 `rule/RULE.md` holds the formula, which we fixed at 03:14 CET on 2026-12-28, before the count on the regions that we had set apart.
-The tables below come from the Python and C++ prototype in `rule/final/`. The same rule in impg is `impg genotype --sam` (PR 476, in main since 65e4065).
+The tables below come from the Python and C++ prototype in `rule/final/`. The same rule in impg is `impg genotype --sam` (PR 476, in main since 65e4065, with kappa 0.75 since 80a4638).
 
 ## Result
 
@@ -112,6 +112,23 @@ With kappa alone all ten folds choose 0.75: +209 right haplotypes (95% interval 
 PDPK1 goes from 75 to 106 of 108 in cmrg-hgsvc, GOLGA6L4 from 91 to 106 of 116 in sv-hgsvc, CYP2D6 from 112 to 122 of 124 in cmrg-hgsvc.
 C1QTNF3, where the calls are already too short, falls from 95 to 74 of 114 in sv-hgsvc and from 63 to 54 of 76 in sv-hprc.
 We looked at PDPK1, GOLGA6L4 and CYP2D6 before we chose these three kinds of correction.
+
+On the wfmash graphs (`copies/wfmash/`) all ten folds again choose 0.75 when only kappa is allowed: 210,917 right and 3,452 very wrong against 210,716 and 3,597.
+There the second copy alone does more, 210,941 and 3,368, and C1QTNF3 falls only from 94 to 90 of 114.
+On the FastGA graphs the second copy alone gives 210,784 and 3,394, so kappa is the correction that gives more right haplotypes on FastGA and the second copy on wfmash.
+
+### impg itself with kappa 0.75
+
+We ran all nine tests again with impg (118,676 cases on FastGA graphs and as many on wfmash graphs, no failed case, `copies/impg.py`, `copies/impg.impgd.txt`, `copies/impg.impgw.txt`).
+
+| Graphs | Right, 0.75 | Right, 0.5 | Very wrong, 0.75 | Very wrong, 0.5 | Interval of the gain in right |
+|---|---:|---:|---:|---:|---:|
+| FastGA | 210,935 | 210,741 | 3,486 | 3,611 | 31 to 373 |
+| wfmash | 210,931 | 210,757 | 3,504 | 3,593 | 8 to 352 |
+
+COSIGT has 195,981 right and 6,204 very wrong, Locityper 199,003 and 7,539.
+The interval of the very wrong haplotypes includes zero on both graphs (-342 to 97, -302 to 134).
+At 1X, 2X and 5X the new weight loses 5, 11 and 2 right haplotypes on FastGA graphs.
 
 ## Limits
 

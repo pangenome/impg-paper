@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Corrections of the rule on read pairs against called haplotypes that are too long, on every person and region of a test, FastGA graphs. It imports rule/scripts/final/rule.py and changes only the length terms.
-Usage: grid.py TEST PROCESSES OUT.npz
+"""Corrections of the rule on read pairs against called haplotypes that are too long, on every person and region of a test. It imports rule/scripts/final/rule.py and changes only the length terms.
+Usage: grid.py INPUT TEST PROCESSES OUT.npz   INPUT = impgd (FastGA graphs) or impgw (wfmash graphs)
 A setting = kappa (weight of the expected read pairs), extra (more weight for the expected read pairs of a group above the smallest or the median number that a candidate with the group has, so for a second copy),
   total (what the length that the reads give, 2 x bases / depth, says about the length of the pair: relative error sigma, shape gauss, student or long = only against pairs that are too long).
 Out: right and bad [setting, region], settings, regions, n, and length = region, person, length by the reads, true length"""
 import itertools, os, sys, tempfile, time
 from concurrent.futures import ProcessPoolExecutor
-test, n, out = sys.argv[1:]; os.environ['FIT_COSTS'] = '2 4 0.4 4'
+inp, test, n, out = sys.argv[1:]; os.environ['FIT_COSTS'] = '2 4 0.4 4'
 G = '/moosefs/guarracino/impg-paper/genotype-above-2x'; sys.path[:0] = [f'{G}/rule/scripts/final', f'{G}/scripts']
 import numpy as np, rule as r, harness as h
 r.HERE = f'{G}/cv'   # fit.cpp with the costs of FIT_COSTS
@@ -14,7 +14,7 @@ KAPPA = (.5, .75, 1.); EXTRA = [('none', 0.)] + [(u, x) for u in ('min', 'median
 SET = list(itertools.product(KAPPA, EXTRA, TOTAL))
 def one(region):
     T = h.truth(test); full = lambda B: B + np.triu(B, 1).T
-    with tempfile.TemporaryDirectory(prefix='above2x.copies.', dir='/dev/shm') as tmp: s = r.Input('impgd', test, region, tmp)
+    with tempfile.TemporaryDirectory(prefix='above2x.copies.', dir='/dev/shm') as tmp: s = r.Input(inp, test, region, tmp)
     m = h.mat(h.SET[test], region); R = np.zeros((2, len(SET)), 'i4'); N = 0; Z = []
     P = np.where(s.E > 0, s.E, np.nan); P[-1] = np.nan; X = {'none': np.zeros_like(s.E)}   # the last row holds what no virtual pair covers
     for u, f in (('min', np.nanmin), ('median', np.nanmedian)): X[u] = np.zeros_like(s.E); ok = ~np.isnan(P).all(1); X[u][ok] = np.maximum(s.E[ok] - f(P[ok], 1)[:, None], 0)
@@ -37,10 +37,10 @@ def one(region):
         del s.cosine
     return region, N, R, Z
 if __name__ == '__main__':
-    t0 = time.time(); reg = sorted(h.regions(test), key=lambda x: int(x.split('_')[1]) - int(x.split('_')[2])); r.log(f'start {test}: {len(reg)} regions, {len(SET)} settings, {n} processes'); O = []
+    t0 = time.time(); reg = sorted(h.regions(test), key=lambda x: int(x.split('_')[1]) - int(x.split('_')[2])); r.log(f'start {inp} {test}: {len(reg)} regions, {len(SET)} settings, {n} processes'); O = []
     with ProcessPoolExecutor(int(n)) as ex:
         for k, o in enumerate(ex.map(one, reg)):
             O.append(o)
             if k % 25 == 0: r.log(f'{k + 1} regions')
     np.savez_compressed(out, right=np.stack([o[2][0] for o in O], 1), bad=np.stack([o[2][1] for o in O], 1), settings=np.array([(ka, u, x, q, v) for ka, (u, x), (q, v) in SET]), regions=np.array([o[0] for o in O]), n=np.array([o[1] for o in O]), length=np.array([z for o in O for z in o[3]]))
-    r.log(f'end {test}: {sum(o[1] for o in O)} haplotypes, {time.time() - t0:.0f} s; first setting right {sum(o[2][0][0] for o in O)} very wrong {sum(o[2][1][0] for o in O)}')
+    r.log(f'end {inp} {test}: {sum(o[1] for o in O)} haplotypes, {time.time() - t0:.0f} s; first setting right {sum(o[2][0][0] for o in O)} very wrong {sum(o[2][1][0] for o in O)}')

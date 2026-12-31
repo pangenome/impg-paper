@@ -1,0 +1,11 @@
+fold	chromosomes	haplotypes	kappa	extra_unit	extra	total_shape	total_sigma	right_cv	right_rule	bad_cv	bad_rule
+1	chr19	29728	0.75	median	0.25	long	0.3	26867	26864	352	346
+2	chr1	22474	0.75	median	0.25	none	0.0	19988	19946	372	382
+3	chr6	21084	0.75	median	0.25	long	0.3	19612	19605	188	181
+4	chr11,chr18,chr22	22948	0.5	median	0.25	long	0.1	20472	20427	416	461
+5	chr15,chr16,chr8	24192	0.5	median	0.25	long	0.1	20817	20766	533	604
+6	chr2,chr20,chr21	24118	0.75	median	0.25	long	0.3	20940	20967	272	263
+7	chr14,chr3,chr5	24532	0.75	median	0.25	student	0.1	21637	21659	512	486
+8	chr12,chr17	22556	0.75	median	0.25	student	0.2	19676	19674	267	288
+9	chr13,chr7,chr9	22796	0.75	median	0.25	long	0.3	19983	19933	368	404
+10	chr10,chr4	22924	0.75	median	0.25	long	0.3	20876	20853	186	210

@@ -11,7 +11,7 @@ A read that fits only one haplotype counts there as much as a read that fits all
 For every read pair we ask how well it fits each haplotype of the panel, with a cost for every mismatch and gap.
 Then we choose the pair of haplotypes that explains all read pairs, and that should have given as many read pairs as we see.
 `rule/RULE.md` holds the formula, which we fixed at 03:14 CET on 2026-12-28, before the count on the regions that we had set apart.
-The tables below come from the Python and C++ prototype in `rule/final/`. The same rule in impg is `impg genotype --sam` (branch `try/genotype-read-pairs`).
+The tables below come from the Python and C++ prototype in `rule/final/`. The same rule in impg is `impg genotype --sam` (PR 476, in main since 65e4065).
 
 ## Result
 
@@ -92,6 +92,26 @@ The group limit 0.3, the distance of the mates and the step of the virtual pairs
 The cosine is the sum of gfainject, `impg project` and `impg genotype`.
 For the 12,324 pairs of person and CMRG region at 30X, the cosine takes 3.3 processor seconds and at most 0.31 GB, the rule in impg 1.5 seconds and 0.53 GB.
 For the 2,102 pairs of 8 people and the SV regions, 18.5 seconds and 0.59 GB against 8.7 seconds and 1.33 GB (`cost/`).
+
+## A correction for called haplotypes that are too long
+
+`copies/grid.py` runs 351 settings of three corrections on all nine tests (prototype, FastGA): a larger weight kappa of the expected read pairs (0.5, 0.75, 1), more weight for a second copy inside a group, and the total length that the reads give.
+`copies/cv.py` chooses by ten-fold cross-validation over chromosomes, by right minus very wrong haplotypes (`copies/families.tsv`, `copies/folds.tsv`, `copies/tests.tsv`).
+
+| Allowed corrections | Settings | Right of 237,352 | Very wrong |
+|---|---:|---:|---:|
+| none (kappa 0.5) | 1 | 210,694 | 3,625 |
+| kappa | 3 | 210,903 | 3,443 |
+| second copy | 9 | 210,784 | 3,394 |
+| total length | 13 | 210,661 | 3,654 |
+| kappa and second copy | 27 | 210,932 | 3,411 |
+| kappa and total length | 39 | 210,898 | 3,450 |
+| all | 351 | 210,868 | 3,466 |
+
+With kappa alone all ten folds choose 0.75: +209 right haplotypes (95% interval over regions 45 to 386) and 182 fewer very wrong ones (interval -384 to 15), 175 regions gain and 95 lose.
+PDPK1 goes from 75 to 106 of 108 in cmrg-hgsvc, GOLGA6L4 from 91 to 106 of 116 in sv-hgsvc, CYP2D6 from 112 to 122 of 124 in cmrg-hgsvc.
+C1QTNF3, where the calls are already too short, falls from 95 to 74 of 114 in sv-hgsvc and from 63 to 54 of 76 in sv-hprc.
+We looked at PDPK1, GOLGA6L4 and CYP2D6 before we chose these three kinds of correction.
 
 ## Limits
 
